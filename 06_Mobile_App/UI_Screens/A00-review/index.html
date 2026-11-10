@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A00 Review · Plix</title>
+<!-- Phase 06 slice 4 · A00 Review. Demo data only (made up). Admin home, opened by the Review row on S60 (admins only). Four rows, one per admin screen (A01–A04), each with what is waiting; the numbers are items and add up to each screen's tabs. The 48 h takedown clock shows here too: plain words with time to spare, a warning chip at 6 h or less, an error chip once late (FR-MOD-05). iOS Settings-style list, no art (05b inventory: admin screens carry no art). -->
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/fonts.css">
+<link rel="stylesheet" href="../_shared/emoji.css">
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/tokens.css">
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/components.css">
+<link rel="stylesheet" href="../_shared/app.css">
+<link rel="stylesheet" href="../_shared/nav.css">
+<link rel="stylesheet" href="../_shared/pile.css">
+<link rel="stylesheet" href="../_shared/slice-3/s3.css">
+<link rel="stylesheet" href="../_shared/slice-4/s4.css">
+</head>
+<body>
+<script src="../_shared/icons.js"></script>
+<script src="../_shared/data.js"></script>
+<script src="../_shared/slice-3/data-s3.js"></script>
+<script src="../_shared/slice-4/data-s4.js"></script>
+<script src="../_shared/pages.js"></script>
+<script src="../_shared/nav.js"></script>
+<script src="../_shared/app.js"></script>
+<script src="../_shared/common.js"></script>
+<script src="../_shared/pile.js"></script>
+<script src="../_shared/slice-3/s3.js"></script>
+<script src="../_shared/slice-4/s4.js"></script>
+<script>
+const { num, pl } = P;
+const { set, v, offline, loading, failed, empty } = S4;
+const clear = empty;
+const W = S4.waiting();
+const tdLine = W.due === null ? 'No takedowns waiting' : W.due > 6 ? S4.dueWords(W.due) : '';
+const rows = [
+  { icon: 'review', label: 'Review queue', helper: clear ? 'Nothing waiting' : 'Oldest first. Textbooks always come here.', value: clear ? '' : num(W.queue), go: '../A01-review-queue/index.html' },
+  { icon: 'flag', label: 'Reports and takedowns', helper: clear ? 'Nothing waiting' : tdLine, urgent: clear || W.due === null ? '' : S4.urgent(W.due), value: clear ? '' : num(W.reports), go: '../A02-reports-takedowns/index.html' },
+  { icon: 'ranking', label: 'Points audit', helper: clear || !W.flagged ? 'Nothing flagged' : `${num(W.flagged)} flagged this month`, value: clear || !W.flagged ? '' : num(W.flagged), go: '../A03-points-audit/index.html' },
+  { icon: 'subject', label: 'Catalogue', helper: clear ? 'Nothing waiting' : `${num(W.names)} ${W.names === 1 ? 'name' : 'names'} typed under Not listed`, value: clear ? '' : num(W.names), go: '../A04-catalogue/index.html' }
+];
+const aria = (r) => `${r.label}${r.value ? `, ${r.value} waiting` : ''}. ${r.helper || ''}${!clear && r.urgent ? S4.dueWords(W.due) : ''}`;
+S4.admin({
+  screen: 'A00', back: '../S60-me/index.html',
+  render: () => `
+    ${S4.bar('Review', 'Back to Me')}
+    ${offline ? S4.banner('Offline · counts from 9:15. Reviewing needs a connection.') : ''}
+    ${loading ? `<div class="s3-group s3-group--set" aria-hidden="true">${'<div class="s3-skel-row"><span class="px-skel app-skel-chip"></span><span class="px-skel-stack"><span class="px-skel px-skel--title app-skel-w60"></span><span class="px-skel px-skel--line app-skel-w80"></span></span></div>'.repeat(4)}</div><p class="px-vh" role="status">Loading</p>`
+      : failed ? S3.errorState('Review didn’t load.')
+      : `<div class="s3-group s3-group--set s4-hub">${rows.map((r) => S4.setRow(Object.assign({ chev: true, aria: aria(r) }, r))).join('')}</div>
+         <p class="s4-foot">Every action here is logged with your handle, ${P.esc(S3.meTag.h)}, and the time.</p>`}
+    <div class="app-pad"></div>`
+});
+</script>
+</body>
+</html>

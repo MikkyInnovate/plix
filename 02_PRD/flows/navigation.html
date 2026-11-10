@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plix Navigation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--ink:#0a0a0a;--muted:#6b6b6b;--faint:#a3a3a3;--line:#e6e6e6;--line-2:#d4d4d4;--soft:#f5f5f5;--soft-2:#ececec;--phone:#fff;--frame:#0a0a0a;--badge:#0a0a0a;--badge-ink:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a0a0a;--ink:#f5f5f5;--muted:#a3a3a3;--faint:#6b6b6b;--line:#262626;--line-2:#333;--soft:#171717;--soft-2:#202020;--phone:#111;--frame:#2a2a2a;--badge:#f5f5f5;--badge-ink:#0a0a0a}}
+:root[data-theme="dark"]{--bg:#0a0a0a;--ink:#f5f5f5;--muted:#a3a3a3;--faint:#6b6b6b;--line:#262626;--line-2:#333;--soft:#171717;--soft-2:#202020;--phone:#111;--frame:#2a2a2a;--badge:#f5f5f5;--badge-ink:#0a0a0a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Geist,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 20px 60px;display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:40px;align-items:start}
+@media (max-width:900px){.wrap{grid-template-columns:1fr}.stage{order:-1}}
+h1{font-size:26px;letter-spacing:-.02em;margin:0 0 6px;font-weight:600}
+h2{font-size:17px;margin:28px 0 10px;font-weight:600}
+p{margin:0 0 12px;color:var(--muted);max-width:66ch}
+.mono{font-family:"Geist Mono",monospace;font-size:12px;color:var(--muted)}
+.seg{display:inline-flex;border:1px solid var(--line-2);border-radius:10px;padding:3px;gap:2px;flex-wrap:wrap}
+.seg button{border:0;background:none;color:var(--muted);font:500 13px Geist,sans-serif;padding:7px 12px;border-radius:7px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.seg button:focus-visible,.tab:focus-visible,.scan:focus-visible,.chip:focus-visible,.x:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.controls{display:grid;gap:10px;margin:18px 0 6px}
+.controls label{font-size:12px;color:var(--muted);display:block;margin-bottom:4px}
+table{width:100%;border-collapse:collapse;font-size:14px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--soft);font-weight:500;font-size:13px}
+tr:last-child td{border-bottom:0}
+td:first-child{white-space:nowrap;font-weight:500}
+.rec{border:1px solid var(--line-2);border-left:3px solid var(--ink);border-radius:10px;padding:12px 14px;margin:12px 0;font-size:14px}
+.rec b{color:var(--ink)}
+/* phone */
+.stage{position:sticky;top:20px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.phone{width:360px;height:760px;border:10px solid var(--frame);border-radius:44px;background:var(--phone);position:relative;overflow:hidden;display:flex;flex-direction:column}
+@media (max-width:400px){.phone{width:100%;max-width:340px}}
+.status{height:28px;display:flex;justify-content:space-between;align-items:center;padding:0 20px;font:500 12px "Geist Mono",monospace;color:var(--ink)}
+.screen{flex:1;overflow:hidden;padding:6px 16px 0;position:relative}
+.offline{display:none;background:var(--soft-2);color:var(--ink);font-size:12px;padding:7px 14px;border-top:1px solid var(--line)}
+.offline.on{display:block}
+/* nav bar: M3-style 80dp */
+.nav{height:80px;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);align-items:center;background:var(--phone);position:relative}
+.tab{background:none;border:0;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:4px;font:500 12px Geist,sans-serif;cursor:pointer;padding:0;height:64px;justify-content:center;position:relative}
+.pill{width:56px;height:30px;border-radius:15px;display:grid;place-items:center;position:relative;transition:background .15s}
+.tab[aria-current="page"]{color:var(--ink);font-weight:600}
+.tab[aria-current="page"] .pill{background:var(--soft-2)}
+.tab svg{width:24px;height:24px}
+.tab .fill{display:none}.tab[aria-current="page"] .fill{display:block}.tab[aria-current="page"] .line{display:none}
+.badge{position:absolute;top:-2px;right:8px;min-width:16px;height:16px;border-radius:8px;background:var(--badge);color:var(--badge-ink);font:600 10px/16px Geist,sans-serif;padding:0 4px;display:none}
+.dot{position:absolute;top:2px;right:14px;width:8px;height:8px;border-radius:50%;background:var(--badge);display:none}
+.badge.on,.dot.on{display:block}
+.scanwrap{display:flex;justify-content:center}
+.scan{width:60px;height:60px;border-radius:20px;border:0;background:var(--ink);color:var(--bg);display:grid;place-items:center;cursor:pointer;transform:translateY(-14px);box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.scan svg{width:28px;height:28px}
+.scanlbl{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);font:500 12px Geist,sans-serif;color:var(--muted);pointer-events:none}
+body.b .nav{grid-template-columns:repeat(4,1fr)}body.b .scanwrap,body.b .scanlbl{display:none}
+.fab{display:none;position:absolute;right:16px;bottom:96px;height:56px;padding:0 18px;border-radius:16px;border:0;background:var(--ink);color:var(--bg);font:600 14px Geist,sans-serif;align-items:center;gap:8px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+body.b .fab.show{display:flex}
+/* screen wireframes */
+.t{font-size:22px;font-weight:600;letter-spacing:-.02em;margin:4px 0 10px}
+.sk{background:var(--soft-2);border-radius:6px;height:10px;margin:6px 0}
+.row{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.th{width:40px;height:52px;border-radius:6px;background:var(--soft-2);flex:none;border:1px solid var(--line)}
+.row .meta{flex:1;min-width:0}.row b{font-size:13px;display:block;font-weight:500}.row small{font:11px "Geist Mono",monospace;color:var(--muted)}
+.tabs{display:flex;gap:14px;font-size:12px;color:var(--muted);border-bottom:1px solid var(--line);margin-bottom:4px;white-space:nowrap;overflow:hidden}
+.tabs span{padding:6px 0}.tabs .on{color:var(--ink);font-weight:600;border-bottom:2px solid var(--ink)}
+.search{border:1px solid var(--line-2);border-radius:12px;padding:10px 12px;font-size:13px;color:var(--faint);margin-bottom:12px}
+.shelf{display:flex;gap:8px;overflow:hidden;margin:6px 0 14px}.shelf div{flex:none;width:92px;height:116px;border-radius:10px;background:var(--soft);border:1px solid var(--line);padding:8px;font:500 11px "Geist Mono",monospace}
+.lbl{font-size:12px;font-weight:600;margin:6px 0 2px}
+.podium{display:flex;gap:8px;align-items:flex-end;margin:6px 0 10px}.podium div{flex:1;border:1px solid var(--line);border-radius:10px;background:var(--soft);text-align:center;font-size:11px;padding:8px 4px}
+.pinned{position:absolute;left:16px;right:16px;bottom:8px;border:1px solid var(--ink);border-radius:12px;padding:10px 12px;font-size:13px;background:var(--phone)}
+.tag{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:12px}.tag .av{width:44px;height:44px;border-radius:50%;background:var(--soft-2);display:grid;place-items:center;font-size:22px}
+.sheet{position:absolute;inset:auto 0 0 0;background:var(--phone);border-top:1px solid var(--line-2);border-radius:20px 20px 0 0;padding:14px 16px 18px;box-shadow:0 -10px 30px rgba(0,0,0,.12);display:none;z-index:5}
+.sheet.on{display:block}.grab{width:36px;height:4px;border-radius:2px;background:var(--line-2);margin:0 auto 10px}
+.target{display:flex;gap:10px;align-items:center;border:1px solid var(--ink);border-radius:12px;padding:10px;margin:8px 0}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 12px}.chip{border:1px solid var(--line-2);background:none;color:var(--ink);border-radius:8px;padding:5px 9px;font:12px Geist,sans-serif;cursor:pointer}
+.btn{display:block;width:100%;border:0;border-radius:12px;background:var(--ink);color:var(--bg);font:600 14px Geist,sans-serif;padding:12px;cursor:pointer}
+.x{position:absolute;top:10px;right:12px;border:0;background:none;color:var(--muted);font-size:18px;cursor:pointer}
+.toast{position:absolute;left:12px;right:12px;bottom:92px;background:var(--ink);color:var(--bg);border-radius:10px;padding:10px 12px;font-size:12px;display:none;justify-content:space-between;z-index:4}.toast.on{display:flex}
+.caption{font-size:12px;color:var(--muted);text-align:center;max-width:340px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <main>
+    <div class="mono">02_PRD · Navigation · wireframe (no brand yet)</div>
+    <h1>The bottom nav</h1>
+    <p>Five destinations from PRD §7: <b>Library · Explore · Scan · Leaderboard · Me</b>. Scan is a raised button in the middle because it's the one action that matters from anywhere. Tap the tabs on the phone. Use the controls to see each state.</p>
+
+    <div class="controls">
+      <div><label>Who's using it</label>
+        <div class="seg" id="who"><button aria-pressed="true" data-v="guest">New guest</button><button aria-pressed="false" data-v="member">Member with documents</button></div></div>
+      <div><label>State</label>
+        <div class="seg" id="state"><button aria-pressed="true" data-v="normal">Normal</button><button aria-pressed="false" data-v="badges">New items + update</button><button aria-pressed="false" data-v="offline">Offline</button></div></div>
+      <div><label>Layout option</label>
+        <div class="seg" id="layout"><button aria-pressed="false" data-v="a">A · Raised Scan in the bar</button><button aria-pressed="true" data-v="b">B · 4 tabs + floating Scan (picked)</button></div></div>
+      <div><label>Theme</label>
+        <div class="seg" id="theme"><button aria-pressed="true" data-v="auto">System</button><button aria-pressed="false" data-v="light">Light</button><button aria-pressed="false" data-v="dark">Dark</button></div></div>
+    </div>
+
+    <div class="rec"><b>Decision: B (Mikky, 2026-11-03).</b> Four calm tabs plus a floating "⊕ Scan". To keep Scan within reach: it appears on Library, Explore and inside a document (as "Add pages"), shrinks to an icon while you scroll, and hides on Leaderboard and Me so it never covers your pinned row. Long-press the Plix icon on the home screen for "Scan" and "Add pages to MTH 101 notes". Option A stays here for comparison.</div>
+
+    <h2>How it behaves</h2>
+    <table>
+      <tr><th>Rule</th><th>Detail</th></tr>
+      <tr><td>Landing tab</td><td><b>Explore</b> until the person has at least one document, then <b>Library</b>. A fresher sees the Fresher shelf first. A note-taker lands on their notebooks.</td></tr>
+      <tr><td>Scan</td><td>Floating button on Library and Explore (and "Add pages" in a document). Hidden on Leaderboard and Me. Long-press app shortcuts reach it from the home screen. Opens the ML Kit scanner straight away (no menu). After capture, the save sheet shows the target notebook large, the last 3 documents as chips, and the toast "Added 4 pages · [Undo] [Move…]" (PRD v0.4, H1). Try it on the phone.</td></tr>
+      <tr><td>No sign-in walls</td><td>Every tab works for guests. Sign-in appears only when someone publishes, backs up, reports or sends. The Leaderboard guest card goes to Library, not to sign-in (H5).</td></tr>
+      <tr><td>Library badge</td><td>A number for new items in Shared with me and Requests. It clears when they're opened.</td></tr>
+      <tr><td>Me dot</td><td>A dot when a publication changes status (live, needs a fix, removed). Clears when seen (H4).</td></tr>
+      <tr><td>Leaderboard</td><td>Nav label "Leaderboard", screen heading "Top contributors". Your row is pinned at the bottom with encouraging copy. No red, no "−3 places".</td></tr>
+      <tr><td>Selected state</td><td>Filled icon + label in ink + soft pill behind the icon (Material 3 pattern). Unselected uses outline icons (Hugeicons stroke-rounded). Labels always show.</td></tr>
+      <tr><td>Offline</td><td>A thin banner sits above the nav. All tabs still open. Explore shows cached shelves, and publishing queues (H3).</td></tr>
+      <tr><td>Back button</td><td>Close sheet → pop the stack → go to the landing tab → exit. Tapping the current tab again scrolls to the top.</td></tr>
+      <tr><td>Size and access</td><td>Bar 80 dp, targets 48 dp or more, works at 1.3× font scale, TalkBack reads "Library, tab, 2 new items".</td></tr>
+    </table>
+    <p class="mono" style="margin-top:14px">Icons here are stand-ins drawn in the Hugeicons stroke style. Real Hugeicons, plus our filled selected versions, come in step 4c.</p>
+  </main>
+
+  <div class="stage">
+    <div class="phone" id="phone">
+      <div class="status"><span>9:41</span><span>● ▲ ▮</span></div>
+      <div class="screen" id="screen"></div>
+      <div class="toast" id="toast"><span>Added 4 pages to MTH 101 notes</span><span><u>Undo</u> &nbsp; <u>Move…</u></span></div>
+      <button class="fab" id="fab"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M12 9v6M9 12h6"/></svg>Scan</button>
+      <div class="sheet" id="sheet" role="dialog" aria-label="Save scan">
+        <div class="grab"></div><button class="x" id="closeSheet" aria-label="Close">×</button>
+        <div style="font-weight:600;font-size:15px">Save 4 pages</div>
+        <div class="target"><div class="th"></div><div><b style="font-size:13px">Add to MTH 101 notes</b><br><small class="mono">12 pages · edited 9:52</small></div></div>
+        <div class="chips"><button class="chip">PHY 101 notes</button><button class="chip">GST 111</button><button class="chip">CHM 101</button><button class="chip">+ New document</button></div>
+        <button class="btn" id="save">Save</button>
+      </div>
+      <div class="offline" id="offline">Offline: your documents and downloads still work</div>
+      <nav class="nav" id="nav" aria-label="Main">
+        <button class="tab" data-tab="library"><span class="pill">
+          <svg class="line" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="13" height="14" rx="2"/><path d="M8 3h10a2 2 0 0 1 2 2v12"/></svg>
+          <svg class="fill" viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="7" width="13" height="14" rx="2"/><path d="M8 3h10a2 2 0 0 1 2 2v12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <span class="badge" id="libBadge">2</span></span>Library</button>
+        <button class="tab" data-tab="explore"><span class="pill">
+          <svg class="line" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg>
+          <svg class="fill" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="currentColor"/><path d="m15.5 8.5-2 5-5 2 2-5z" fill="var(--phone)"/></svg>
+          </span>Explore</button>
+        <div class="scanwrap"><button class="scan" id="scanBtn" aria-label="Scan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M12 9v6M9 12h6"/></svg></button></div>
+        <button class="tab" data-tab="leaderboard"><span class="pill">
+          <svg class="line" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21V10h6v11M3 21v-6h6M15 21v-8h6v8M2 21h20"/></svg>
+          <svg class="fill" viewBox="0 0 24 24" fill="currentColor"><path d="M9 10h6v11H9zM3 15h6v6H3zM15 13h6v8h-6z"/></svg>
+          </span>Leaderboard</button>
+        <button class="tab" data-tab="me"><span class="pill">
+          <svg class="line" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+          <svg class="fill" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4.5"/><path d="M3.5 21a8.5 8.5 0 0 1 17 0z"/></svg>
+          <span class="dot" id="meDot"></span></span>Me</button>
+        <span class="scanlbl">Scan</span>
+      </nav>
+    </div>
+    <div class="caption" id="caption"></div>
+  </div>
+</div>
+<script>
+const S={who:'guest',state:'normal',layout:'b',tab:'explore',theme:'auto'};
+const $=s=>document.querySelector(s);
+const screens={
+ library:()=>S.who==='guest'
+  ? `<div class="t">Library</div><div class="tabs"><span class="on">Documents</span><span>Shared with me</span><span>Saved</span><span>Downloads</span></div><div style="text-align:center;padding:70px 10px;color:var(--muted)"><div class="th" style="margin:0 auto 12px;width:56px;height:70px"></div><b style="color:var(--ink)">Scan your first class</b><p style="margin:6px auto 14px;font-size:13px">One document per subject. Add pages after every class.</p><span class="chip">Scan</span> <span class="chip">Import PDF</span></div>`
+  : `<div class="t">Library</div><div class="tabs"><span class="on">Documents</span><span>Shared with me${S.state==='badges'?' · 2':''}</span><span>Saved</span><span>Downloads</span></div>${['MTH 101 notes|16 pages · 3.1 MB · today','PHY 101 notes|9 pages · 1.8 MB · Mon','GST 111 essay|4 pages · 0.6 MB · Sep 30','CHM 101 past questions|22 pages · 4.0 MB'].map(r=>{const[a,b]=r.split('|');return`<div class="row"><div class="th"></div><div class="meta"><b>${a}</b><small>${b}</small></div></div>`}).join('')}`,
+ explore:()=>`<div class="t">Explore</div><div class="search">Search course code, e.g. MTH 101</div><div class="lbl">Fresher shelf</div><div class="shelf"><div>MTH 101</div><div>PHY 101</div><div>GST 111</div><div>CHM 101</div></div><div class="lbl">For you</div>${['MTH 101 past questions 2023|@tolu · 12 pages · 2.1 MB','PHY 101 lecture notes|@ade · 30 pages · 5.4 MB','GST 111 study guide|@kemi · 8 pages · 0.9 MB'].map(r=>{const[a,b]=r.split('|');return`<div class="row"><div class="th"></div><div class="meta"><b>${a}</b><small>${b}</small></div></div>`}).join('')}`,
+ leaderboard:()=>`<div class="t">Top contributors</div><div class="tabs"><span class="on">This month</span><span>All time</span></div><div class="podium"><div style="height:78px">🦊<br>@ade<br><b>14</b></div><div style="height:96px">🌻<br>@tolu<br><b>21</b></div><div style="height:66px">🐙<br>@kemi<br><b>9</b></div></div>${['4 · 🎧 @dayo · 8','5 · 🍉 @zee · 7','6 · ⚡ @femi · 6'].map(r=>`<div class="row" style="padding:8px 0"><div class="meta"><b>${r}</b><small>helped students with past questions</small></div></div>`).join('')}<div class="pinned">${S.who==='guest'?'<b>Share your notes to join the thank-you wall</b><br><small class="mono">Goes to Library → pick a document → Publish</small>':'<b>You · #142 · 7 people-helping points 🎉</b>'}</div>`,
+ me:()=>`<div class="t">Me</div>${S.who==='guest'?`<div class="tag"><div class="av">＋</div><div><b style="font-size:14px">Create your Tag</b><br><small class="mono">Only needed to publish, back up, report or send</small></div></div>`:`<div class="tag"><div class="av">🌻</div><div><b style="font-size:14px">@mikky</b><br><small class="mono">#142 · helped 23 students</small></div></div>`}<div class="lbl">My publications${S.state==='badges'&&S.who==='member'?' · 1 update':''}</div>${S.who==='member'?`<div class="row"><div class="th"></div><div class="meta"><b>MTH 101 notes</b><small>${S.state==='badges'?'Live now':'In review'}</small></div></div>`:'<p style="font-size:13px">Nothing published yet.</p>'}<div class="lbl">Settings</div>${['App icon','Who can send me files','Notifications','Storage'].map(r=>`<div class="row" style="padding:9px 0"><div class="meta"><b>${r}</b></div><small>›</small></div>`).join('')}`
+};
+function render(){
+  document.body.classList.toggle('b',S.layout==='b');
+  $('#screen').innerHTML=screens[S.tab]();
+  document.querySelectorAll('.tab').forEach(t=>{const on=t.dataset.tab===S.tab;t.toggleAttribute('aria-current',on);if(on)t.setAttribute('aria-current','page');});
+  const badges=S.state==='badges'&&S.who==='member';
+  $('#libBadge').classList.toggle('on',badges);$('#meDot').classList.toggle('on',badges);
+  $('#offline').classList.toggle('on',S.state==='offline');
+  $('#fab').classList.toggle('show',S.tab==='library'||S.tab==='explore');
+  const lib=document.querySelector('[data-tab="library"]');lib.setAttribute('aria-label',badges?'Library, 2 new items':'Library');
+  $('#caption').textContent=({library:'Library: your own space',explore:'Explore: the community library, no account needed',leaderboard:'Leaderboard: the thank-you wall',me:'Me: your Tag, publications, settings'})[S.tab]+(S.layout==='b'?' · option B: Scan floats on Library and Explore only':'');
+}
+function seg(id,key,after){document.querySelectorAll(`#${id} button`).forEach(b=>b.onclick=()=>{S[key]=b.dataset.v;document.querySelectorAll(`#${id} button`).forEach(x=>x.setAttribute('aria-pressed',x===b));after&&after();render();});}
+seg('who','who',()=>{S.tab=S.who==='guest'?'explore':'library'});
+seg('state','state');seg('layout','layout');
+seg('theme','theme',()=>{S.theme==='auto'?document.documentElement.removeAttribute('data-theme'):document.documentElement.setAttribute('data-theme',S.theme)});
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{S.tab=t.dataset.tab;render();});
+const openScan=()=>{$('#sheet').classList.add('on');$('#save').focus();};
+$('#scanBtn').onclick=openScan;$('#fab').onclick=openScan;
+$('#closeSheet').onclick=()=>$('#sheet').classList.remove('on');
+$('#save').onclick=()=>{$('#sheet').classList.remove('on');S.who='member';S.tab='library';document.querySelectorAll('#who button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v==='member'));render();const t=$('#toast');t.classList.add('on');setTimeout(()=>t.classList.remove('on'),3200);};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#sheet').classList.remove('on');});
+render();
+</script>
+</body>
+</html>

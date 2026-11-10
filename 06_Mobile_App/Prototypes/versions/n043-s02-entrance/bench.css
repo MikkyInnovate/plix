@@ -1,0 +1,33 @@
+/* n043 bench: white page, the controls on the left, one real 402 × 874 phone on the right. Tokens only. */
+.n43 { margin: 0; background: var(--plix-background); color: var(--plix-ink); font-family: var(--plix-font-sans); }
+.n43-wrap { display: flex; align-items: flex-start; justify-content: center; gap: var(--plix-space-13); padding: var(--plix-space-10) var(--plix-space-6); }
+.n43-side { position: sticky; top: var(--plix-space-10); width: 360px; flex: none; }
+.n43-title { margin: 0; font: var(--plix-type-headline-medium-weight) var(--plix-type-headline-medium-size)/var(--plix-type-headline-medium-line) var(--plix-font-sans); }
+.n43-sub { margin: var(--plix-space-3) 0 0; color: var(--plix-ink-muted); font: var(--plix-type-body-medium-weight) var(--plix-type-body-medium-size)/var(--plix-type-body-medium-line) var(--plix-font-sans); }
+.n43-controls { display: grid; gap: var(--plix-space-5); margin-top: var(--plix-space-8); }
+.n43-row { display: flex; align-items: center; justify-content: space-between; gap: var(--plix-space-5); }
+.n43-reduced { margin: var(--plix-space-6) 0 0; font: var(--plix-type-body-medium-weight) var(--plix-type-body-medium-size)/var(--plix-type-body-medium-line) var(--plix-font-sans); }
+.n43-reduced[hidden] { display: none; }
+.n43-vers { list-style: none; margin: var(--plix-space-9) 0 0; padding: 0; display: grid; gap: var(--plix-space-7); }
+.n43-ver { padding-top: var(--plix-space-7); box-shadow: inset 0 var(--plix-border-hairline) 0 var(--plix-line); }
+.n43-ver h2 { margin: 0; font: var(--plix-type-title-medium-weight) var(--plix-type-title-medium-size)/var(--plix-type-title-medium-line) var(--plix-font-sans); }
+.n43-ver p { margin: var(--plix-space-2) 0 0; font: var(--plix-type-body-medium-weight) var(--plix-type-body-medium-size)/var(--plix-type-body-medium-line) var(--plix-font-sans); color: var(--plix-ink-muted); }
+.n43-ver .n43-mine { color: var(--plix-ink); }
+.n43-ver__act { display: flex; align-items: center; gap: var(--plix-space-4); margin-top: var(--plix-space-4); }
+.n43-ver__status { color: var(--plix-ink-muted); font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); }
+/* phone: iPhone 18 Pro screen, 402 × 874 pt, the same shell as earlier benches */
+.n43-fit { position: relative; flex: none; width: 434px; height: 906px; }
+.n43-phone { position: absolute; left: 0; top: 0; width: 402px; height: 874px; padding: var(--plix-space-5); border-radius: 68px; background: var(--plix-grey-1000); transform-origin: 0 0; box-sizing: content-box; }
+.n43-glass { position: relative; width: 402px; height: 874px; border-radius: 56px; overflow: hidden; background: var(--plix-background); color: var(--plix-ink); isolation: isolate; }
+.n43-page { position: absolute; left: 0; top: 0; width: 402px; height: 874px; border: 0; display: block; opacity: 0; }
+.n43-sbar { position: absolute; left: 0; right: 0; top: 0; height: 59px; display: grid; grid-template-columns: minmax(0, 1fr) 126px minmax(0, 1fr); align-items: center; justify-items: center; z-index: 5; pointer-events: none; font: var(--plix-type-title-small-weight) var(--plix-type-title-medium-size)/1 var(--plix-font-sans); }
+.n43-sbar__time { padding-left: var(--plix-space-6); }
+.n43-island { width: 126px; height: 37px; border-radius: var(--plix-radius-full); background: var(--plix-grey-1000); }
+.n43-sbar__icons { display: flex; align-items: center; gap: var(--plix-space-3); padding-right: var(--plix-space-4); }
+.n43-sbar__icons svg { display: block; height: 12px; width: auto; }
+.n43-home { position: absolute; left: 0; right: 0; bottom: 0; height: 34px; display: grid; place-items: center; z-index: 5; pointer-events: none; }
+.n43-home i { width: 134px; height: 5px; border-radius: var(--plix-radius-full); background: var(--plix-ink); }
+@media (max-width: 900px) {
+  .n43-wrap { flex-direction: column; align-items: center; padding: var(--plix-space-6) var(--plix-space-5); gap: var(--plix-space-8); }
+  .n43-side { position: static; width: 100%; max-width: 434px; }
+}

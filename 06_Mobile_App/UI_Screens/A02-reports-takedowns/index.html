@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A02 Reports and takedowns · Plix</title>
+<!-- Phase 06 slice 4 · A02 Reports and takedowns. Demo data only (made up). FR-MOD-02 to 06, FR-SND-07, AC-MOD-04/05. Two tabs: Resources (takedowns first, by time left on the 48 h timer, then reports grouped by resource) and People (sender reports grouped by handle, with the reported send attached; only that copy opens). Hide and Dismiss are one tap with Undo; Remove opens a sheet with the reason and what it costs; Pause sending asks first. Grounded in (structure only, Selected_References A02): Todoist (a task with a due time and a flag, the shape for the takedown timer). -->
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/fonts.css">
+<link rel="stylesheet" href="../_shared/emoji.css">
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/tokens.css">
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/components.css">
+<link rel="stylesheet" href="../_shared/app.css">
+<link rel="stylesheet" href="../_shared/nav.css">
+<link rel="stylesheet" href="../_shared/pile.css">
+<link rel="stylesheet" href="../_shared/slice-3/s3.css">
+<link rel="stylesheet" href="../_shared/slice-4/s4.css">
+</head>
+<body>
+<script src="../_shared/icons.js"></script>
+<script src="../_shared/data.js"></script>
+<script src="../_shared/slice-3/data-s3.js"></script>
+<script src="../_shared/slice-4/data-s4.js"></script>
+<script src="../_shared/pages.js"></script>
+<script src="../_shared/nav.js"></script>
+<script src="../_shared/app.js"></script>
+<script src="../_shared/common.js"></script>
+<script src="../_shared/pile.js"></script>
+<script src="../_shared/slice-3/s3.js"></script>
+<script src="../_shared/slice-4/s4.js"></script>
+<script>
+const { esc, icon, num, pl } = P;
+const { D, set, v, offline, loading, failed, empty } = S4;
+const people = S4.tab === 'people' || ['uphold', 'paused'].includes(v);
+let res = D.resources[set].map((g) => Object.assign({}, g));
+let ppl = D.people[set].map((g) => Object.assign({}, g));
+// what an admin changed stays on the item, with who and when, until they leave the screen
+if (['hidden', 'restore', 'restored'].includes(v)) res[0] = Object.assign(res[0], { status: 'hidden', audit: S4.audit('Hidden', { tail: '17 h after the request' }) });
+if (v === 'restored') res[0] = Object.assign(res[0], { status: 'live', done: true, audit: S4.audit('Restored', { tail: 'Not a valid request' }) });
+if (v === 'dismissed') res[0] = Object.assign(res[0], { done: true, dismissed: true, audit: S4.audit('Dismissed') });
+if (v === 'removed') { const g = res.find((x) => x.r.id === 'a2g1'); Object.assign(g, { status: 'removed', done: true, audit: S4.audit('Removed', { tail: 'Copyright, or it’s being sold' }) }); }
+if (v === 'paused') ppl[0] = Object.assign(ppl[0], { paused: true, audit: S4.audit('Sending paused') });
+if (empty || loading || failed) { res = []; ppl = []; }
+// tab counts are items still open (resources, handles), so A00's number is the sum of the two tabs
+const resCount = res.filter((g) => !g.done).length;
+const pplCount = ppl.length;
+
+const tabs = () => `<div class="app-tabs"><div class="px-tabs app-tabs-fixed" role="tablist" aria-label="Reports">
+    <button class="px-tab px-focusable" role="tab" aria-selected="${!people}" data-go="../A02-reports-takedowns/index.html?tab=resources">Resources${resCount ? `<span class="px-tab__count">${P.badge(resCount)}</span>` : ''}</button>
+    <button class="px-tab px-focusable" role="tab" aria-selected="${people}" data-go="../A02-reports-takedowns/index.html?tab=people">People${pplCount ? `<span class="px-tab__count">${P.badge(pplCount)}</span>` : ''}</button></div></div>`;
+
+const reasons = (list) => `<ul class="s4-reasons">${list.map(([w, n]) => `<li><span>${esc(w)}</span><span>${num(n)}</span></li>`).join('')}</ul>`;
+const quote = (s) => s ? `<p class="s4-quote" dir="auto">“${esc(s)}”</p>` : '';
+
+const resItem = (g) => {
+  const r = g.r, hidden = g.status === 'hidden';
+  if (g.kind === 'takedown') {
+    // the clock stops once it's hidden, restored or dismissed
+    const chips = `${hidden || g.done ? '' : S4.due(g.due)}${g.dismissed ? S4.chip('', 'xCircle', 'Dismissed') : ''}${S3.statusChip(g.status)}`;
+    const extra = `<div class="s4-box"><p class="s4-box__head">Takedown request · ${esc(g.role)}</p><p class="s4-box__line">From the web form, ${esc(g.got)}</p>${quote(g.says)}
+      <a class="s4-link px-focusable" href="#" data-note="The full request (W02)">Read the full request</a>${g.dismissed ? '<p class="s4-box__line">The requester gets an email saying it was dismissed.</p>' : ''}</div>`;
+    // Restore puts back something a rights holder asked us to take down: it asks first, with a reason (a dialog)
+    const acts = g.dismissed ? S4.btn('text', 'Add a reason', { icon: 'plus', note: 'Reason field' }) : g.done ? ''
+      : hidden ? `${S4.btn('tonal', 'Remove', { note: 'Remove sheet' })}${S4.btn('text', 'Restore', { note: 'Restore dialog' })}`
+      : `${S4.btn('tonal', 'Hide', { icon: 'eyeSlash', note: 'Hidden' })}${S4.btn('text', 'Remove', { note: 'Remove sheet' })}${S4.btn('text', 'Dismiss', { note: 'Dismissed' })}`;
+    return S4.item({ id: `r-${r.id}`, lead: S3.thumb(r), chips, title: r.title, meta: [P.sizePages(r)], by: S4.by(r.by), audit: g.audit, extra, acts, label: `Takedown: ${r.title}` });
+  }
+  const chips = `${S4.chip('', 'flag', pl(g.count, 'report', 'reports'))}${S3.statusChip(g.status)}`;
+  const extra = `<div class="s4-box">${reasons(g.reasons)}${quote(g.note)}${hidden && g.count >= 3 ? '<p class="s4-box__line">Hidden on its own after 3 reports from different members.</p>' : ''}</div>`;
+  const acts = g.done ? '' : hidden ? `${S4.btn('tonal', 'Remove', { note: 'Remove sheet' })}${S4.btn('text', 'Dismiss', { note: 'Dismissed' })}`
+    : `${S4.btn('tonal', 'Hide', { icon: 'eyeSlash', note: 'Hidden' })}${S4.btn('text', 'Remove', { note: 'Remove sheet' })}${S4.btn('text', 'Dismiss', { note: 'Dismissed' })}`;
+  return S4.item({ id: `r-${r.id}`, lead: S3.thumb(r), chips, title: r.title, meta: [P.sizePages(r)], by: S4.by(r.by), audit: g.audit, extra, acts, label: `${pl(g.count, 'report', 'reports')}: ${r.title}` });
+};
+
+const pplItem = (g) => {
+  const f = g.file;
+  const chips = `${S4.chip('', 'flag', pl(g.count, 'report', 'reports'))}${g.paused ? S4.chip('px-status--hidden', 'pause', 'Sending paused') : ''}`;
+  const extra = `<div class="s4-box">${reasons(g.reasons)}
+      <div class="s4-file">${S3.thumb(f)}<div><p class="s4-box__head" dir="auto">${esc(f.title)}</p><p class="s4-box__line">Private copy · ${P.sizePages(f)}</p><p class="s4-box__line" dir="auto">Sent to ${esc(g.to)}, ${esc(g.when)}</p></div></div>
+      <p class="s4-box__line">Only this reported copy can be opened.</p>
+      <a class="s4-link px-focusable" href="#" data-note="Opens this copy only (S33)">Open this copy</a></div>`;
+  const acts = g.paused ? `${S4.btn('tonal', 'Restore sending', { icon: 'restore', note: 'Sending restored' })}`
+    : `${S4.btn('tonal', 'Pause sending', { icon: 'pause', note: 'Pause sending dialog' })}${S4.btn('text', 'Dismiss', { note: 'Dismissed' })}`;
+  return S4.item({ lead: `<span class="s4-avatar">${P.avatar(g.who, 40)}</span>`, chips, title: g.who.h, meta: g.upheld ? [`${pl(g.upheld, 'earlier report', 'earlier reports')} upheld`] : [], audit: g.audit, extra, acts, label: `${pl(g.count, 'report', 'reports')} about ${g.who.h}` });
+};
+
+const body = () => loading ? S4.skel(2) : failed ? S3.errorState('Reports didn’t load.')
+  : people ? (ppl.length ? `<p class="s4-count">Sender reports, grouped by handle</p><ul class="s4-list s4-list--people">${ppl.map(pplItem).join('')}</ul>`
+    : S3.empty('', 'No sender reports.', 'Reports about a sender, from Requests, land here with the send attached.'))
+  : (res.length ? `<p class="s4-count">Takedowns first, by time left</p><ul class="s4-list">${res.map(resItem).join('')}</ul>`
+    : S3.empty('', 'No reports right now.', 'Takedowns from the web form land here with a 48 h timer.'));
+
+// ---------- overlays ----------
+let overlay = '', snack = null;
+if (v === 'remove') {
+  const g = D.resources[set].find((x) => x.kind === 'reports') || D.resources[set][0];
+  const h = g.r.by.h;
+  overlay = S4.sheet({
+    title: 'Remove this resource', text: `${esc(g.r.title)} · ${esc(h)}`,
+    body: `${S3.radio('why', 'Copyright, or it’s being sold', true)}${S3.radio('why', 'Personal information', false)}${S3.radio('why', 'Unsafe or offensive', false)}${S3.radio('why', 'Duplicate or spam', false)}
+      ${S4.conseq([['eyeSlash', 'It leaves Explore, search and its link.'], ['ranking', `${h} loses this resource’s point and trusted status.`], ['prohibit', `${h} has 2 upheld reports. This makes 3, which suspends publishing.`, true]])}
+      ${S4.sees('Removed. It didn’t meet our rules. See why: Copyright, or it’s being sold.')}`,
+    acts: `${S3.btn('danger', 'Remove', { block: true, note: 'Removed' })}`
+  });
+}
+if (v === 'uphold') {
+  const g = D.people[set][0];
+  overlay = S4.dialog({ title: `Pause ${g.who.h}’s sending?`, body: 'They can’t send files until an admin restores it. Publishing and downloads still work. They won’t know who reported them.',
+    act: S3.btn('danger', 'Pause sending', { note: 'Sending paused' }) });
+}
+if (v === 'restore') {
+  const g = D.resources[set][0];
+  overlay = S4.dialog({ title: `Restore ${g.r.title}?`, body: 'It goes back into Explore, search and its link. Someone asked us to take it down, so the reason stays with their request.',
+    field: S3.field('Reason, kept with the request', { value: 'Not a valid request' }), act: S3.btn('filled', 'Restore', { note: 'Restored' }) });
+}
+if (v === 'restored') snack = ['Restored to Explore and its link', ['Undo']];
+if (v === 'dismissed') snack = ['Takedown dismissed', ['Undo']];
+if (v === 'removed') snack = ['Removed. @musa can see why.', ['Undo']];
+if (v === 'hidden') snack = ['Hidden from Explore and its link', ['Undo']];
+if (v === 'paused') snack = ['Sending paused for @bulk_sender_22', ['Undo']];
+
+S4.admin({
+  screen: 'A02', overlay, snack,
+  render: () => `
+    ${S4.bar('Reports and takedowns')}
+    ${tabs()}
+    ${offline ? S4.banner('Offline · reports from 9:15. Reviewing needs a connection.') : ''}
+    ${body()}
+    <div class="app-pad"></div>`
+});
+</script>
+</body>
+</html>

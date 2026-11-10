@@ -1,0 +1,122 @@
+[
+  {
+    "role": "displayLarge",
+    "size": 48,
+    "line": 52,
+    "weight": 800,
+    "tracking_em": -0.035,
+    "use": "Celebration numbers, poster lines"
+  },
+  {
+    "role": "displayMedium",
+    "size": 40,
+    "line": 44,
+    "weight": 800,
+    "tracking_em": -0.03,
+    "use": "Big celebration headline"
+  },
+  {
+    "role": "displaySmall",
+    "size": 32,
+    "line": 36,
+    "weight": 800,
+    "tracking_em": -0.025,
+    "use": "Onboarding and empty-state headline"
+  },
+  {
+    "role": "headlineLarge",
+    "size": 28,
+    "line": 32,
+    "weight": 700,
+    "tracking_em": -0.02,
+    "use": "Screen title (Library, Explore)"
+  },
+  {
+    "role": "headlineMedium",
+    "size": 24,
+    "line": 28,
+    "weight": 700,
+    "tracking_em": -0.015,
+    "use": "Section title"
+  },
+  {
+    "role": "headlineSmall",
+    "size": 20,
+    "line": 24,
+    "weight": 700,
+    "tracking_em": -0.01,
+    "use": "Sheet and dialog title"
+  },
+  {
+    "role": "titleLarge",
+    "size": 18,
+    "line": 24,
+    "weight": 600,
+    "tracking_em": -0.005,
+    "use": "Card title, document name in viewer"
+  },
+  {
+    "role": "titleMedium",
+    "size": 16,
+    "line": 22,
+    "weight": 600,
+    "tracking_em": 0,
+    "use": "List row title"
+  },
+  {
+    "role": "titleSmall",
+    "size": 14,
+    "line": 20,
+    "weight": 600,
+    "tracking_em": 0,
+    "use": "Small heading, tab label"
+  },
+  {
+    "role": "bodyLarge",
+    "size": 16,
+    "line": 24,
+    "weight": 400,
+    "tracking_em": 0,
+    "use": "Reading text, descriptions"
+  },
+  {
+    "role": "bodyMedium",
+    "size": 14,
+    "line": 20,
+    "weight": 400,
+    "tracking_em": 0,
+    "use": "Default UI text"
+  },
+  {
+    "role": "bodySmall",
+    "size": 12,
+    "line": 16,
+    "weight": 400,
+    "tracking_em": 0.005,
+    "use": "Meta: 16 pages \u00b7 3.1 MB \u00b7 today"
+  },
+  {
+    "role": "labelLarge",
+    "size": 14,
+    "line": 20,
+    "weight": 600,
+    "tracking_em": 0.005,
+    "use": "Buttons"
+  },
+  {
+    "role": "labelMedium",
+    "size": 12,
+    "line": 16,
+    "weight": 600,
+    "tracking_em": 0.01,
+    "use": "Chips, nav labels, Tag chip"
+  },
+  {
+    "role": "labelSmall",
+    "size": 11,
+    "line": 16,
+    "weight": 500,
+    "tracking_em": 0.02,
+    "use": "Badges, counters (the minimum size)"
+  }
+]

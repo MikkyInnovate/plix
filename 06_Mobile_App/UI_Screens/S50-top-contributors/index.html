@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S50 Top contributors · Plix</title>
+<!-- Phase 06 slice 3 · S50 Top contributors (Leaderboard tab root). Demo data only.
+     Grounded in (structure only, Selected_References S50): Monkeytype (the period switch beside the list), (the one-line points rule moved to S51, behind the title bar’s ⓘ, so 5 rows show at 360),
+     Chess.com (the top 3 shown larger before the plain rows), Lichess (compact rows: handle, meta, number right-aligned), Duolingo (your own row marked).
+     2026-11-09: The stage (n027 version A, Mikky's pick n037). Layout and colours in s50.css.
+     Left out on purpose: promotion zones, countdowns, leagues, medals and metal colours. Plix's own: every row says thank you, and your row sits on a slim dock above the nav (hidden when you're already in the list). -->
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/fonts.css">
+<link rel="stylesheet" href="../_shared/emoji.css">
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/tokens.css">
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/components.css">
+<link rel="stylesheet" href="../_shared/app.css">
+<link rel="stylesheet" href="../_shared/nav.css">
+<link rel="stylesheet" href="../_shared/pile.css">
+<link rel="stylesheet" href="../_shared/slice-3/s3.css">
+<link rel="stylesheet" href="s50.css">
+</head>
+<body>
+<script src="../_shared/icons.js"></script>
+<script src="../_shared/data.js"></script>
+<script src="../_shared/slice-3/data-s3.js"></script>
+<script src="../_shared/pages.js"></script>
+<script src="../_shared/nav.js"></script>
+<script src="../_shared/app.js"></script>
+<script src="../_shared/common.js"></script>
+<script src="../_shared/pile.js"></script>
+<script src="../_shared/slice-3/s3.js"></script>
+<script>
+  const { esc, icon, num, pl, params, offline, loading, failed, guest } = P;
+  const { v, D, setKey, me, meTag, avatar, pts, ptsWords } = S3;
+  const board = D.board[setKey];
+  const youIn = v === 'top10' ? 6 : -1; // v=top10: you're #7 this month, marked in place, and the dock is hidden
+  const unranked = v === 'unranked';
+  const more = setKey === 'demo'; // the demo list continues past #14 (you're #142): it pages in as you scroll
+  let allTime = v === 'alltime';
+
+  const emptyMonth = () => params.state === 'empty' && !allTime;
+  const getList = () => { const l = (allTime ? board.allTime : board.month).slice(); if (youIn >= 0 && !allTime) l[youIn] = { p: meTag, uni: me.uni, pts: 14, helped: 70, you: true }; return l; };
+  const mine = () => allTime ? { rank: setKey === 'worst' ? 99999 : 388, pts: setKey === 'worst' ? 99999 : 9, helped: me.helped } : { rank: me.rank, pts: me.pts, helped: me.helped };
+  const hasPodium = () => !failed && !emptyMonth() && (loading || getList().length >= 3);
+
+  const PROFILE = '../S61-public-profile/index.html', ME = '../S60-me/index.html', LIBRARY = '../S10-library/a-pile.html';
+  const thanks = (r, n) => `Rank ${n}, ${esc(r.p.h)}, ${ptsWords(r.pts)}, ${esc(r.uni)}, helped ${pl(r.helped, 'student', 'students')}. Thank you, ${esc(r.p.h)}`;
+
+  const seg = () => `<div class="ld-seg"><div class="px-seg px-seg--block" role="radiogroup" aria-label="Period">
+      <button type="button" class="px-seg__opt px-sl px-focusable" role="radio" aria-checked="${!allTime}" data-period="month">${icon('tick')}<span>This month</span></button>
+      <button type="button" class="px-seg__opt px-sl px-focusable" role="radio" aria-checked="${allTime}" data-period="all">${icon('tick')}<span>All time</span></button></div></div>`;
+
+  // reading and focus order is 1, 2, 3 in the DOM; CSS places 2 left, 1 centre, 3 right
+  const col = (r, n) => `<li class="ld-col ld-col--${n}"><button type="button" class="ld-pod px-focusable" data-to="${r.you ? ME : PROFILE}" aria-label="${thanks(r, n)}">
+      <span class="ld-who" aria-hidden="true">${avatar(r.p, n === 1 ? 72 : 56, 'px-avatar--cut')}<span class="ld-who__t">Thank you,</span><span class="ld-who__h" dir="auto">${esc(r.p.h)}</span><span class="ld-who__p plix-num">${pts(r.pts)}</span></span>
+      <span class="ld-block" aria-hidden="true"><i class="ld-block__top"></i><span class="ld-block__face"><b class="ld-num plix-num">${n}</b><span class="ld-meta" dir="auto">${esc(r.uni)}</span><span class="ld-meta">${P.helped(r.helped)}</span></span></span></button></li>`;
+  const skelCol = (n) => `<div class="ld-col ld-col--${n}"><span class="ld-who"><span class="px-skel s3-skel-av"></span><span class="px-skel px-skel--line app-skel-w80"></span></span><span class="ld-block"><i class="ld-block__top"></i><span class="ld-block__face"></span></span></div>`;
+  const podium = () => {
+    if (loading) return `<div class="ld-podium ld-podium--skel" role="status" aria-label="Loading top contributors">${skelCol(1)}${skelCol(2)}${skelCol(3)}</div>`;
+    if (!hasPodium()) return '';
+    const l = getList();
+    return `<ol class="ld-podium" aria-label="Top 3">${col(l[0], 1)}${col(l[1], 2)}${col(l[2], 3)}</ol>`;
+  };
+
+  const row = (r, n) => r.you
+    ? `<li><button type="button" class="ld-row px-focusable" data-to="${ME}" aria-label="You, rank ${n}, ${ptsWords(r.pts)}. Helped ${pl(r.helped, 'student', 'students')}. Open Me">
+        <span class="ld-row__n plix-num" aria-hidden="true">${num(n)}</span>${avatar(r.p, 40)}<span class="ld-row__who" aria-hidden="true"><span class="ld-row__t"><span class="s3-you">You</span> <span aria-hidden="true">🎉</span></span><span class="ld-row__m" dir="auto">${esc(r.uni)} · ${P.helped(r.helped)}</span></span><span class="ld-row__end" aria-hidden="true"><span class="ld-row__p plix-num">${pts(r.pts)}</span></span></button></li>`
+    : `<li><button type="button" class="ld-row px-focusable" data-to="${PROFILE}" aria-label="${thanks(r, n)}">
+        <span class="ld-row__n plix-num" aria-hidden="true">${num(n)}</span>${avatar(r.p, 40)}<span class="ld-row__who" aria-hidden="true"><span class="ld-row__t" dir="auto"><span class="ld-row__ty">Thank you,</span> ${esc(r.p.h)}</span><span class="ld-row__m" dir="auto">${esc(r.uni)} · ${P.helped(r.helped)}</span></span><span class="ld-row__end" aria-hidden="true"><span class="ld-row__p plix-num">${pts(r.pts)}</span></span></button></li>`;
+
+  const skelRows = () => `<div aria-hidden="true">${'<div class="s3-skel-rank"><span class="px-skel px-skel--line"></span><span class="px-skel s3-skel-av"></span><span class="px-skel-stack"><span class="px-skel px-skel--title app-skel-w60"></span><span class="px-skel px-skel--line app-skel-w80"></span></span></div>'.repeat(6)}</div>`;
+
+  const sheetBody = () => {
+    if (loading) return skelRows();
+    if (failed) return S3.errorState("The leaderboard didn't load.");
+    if (emptyMonth()) return S3.empty('s50-empty-month', 'Be first this month.', '', S3.btn('text', 'See all time', { attrs: ' data-period="all"' }));
+    const l = getList(), from = l.length >= 3 ? 3 : 0;
+    return `<i class="ld-handle" aria-hidden="true"></i><ol class="ld-rows" aria-label="${from ? 'Ranks 4 and down' : 'Top contributors'}">${l.slice(from).map((r, i) => row(r, i + from + 1)).join('')}</ol>
+      ${more ? '<div class="s3-more" role="status"><span class="px-spinner" aria-hidden="true"></span>Loading more</div>' : ''}`;
+  };
+
+  // the dock: your row, slim, one line. Guests get the invitation; it's hidden when you're already in the list (top 10)
+  const pinned = () => {
+    if (loading || failed || emptyMonth() || (youIn >= 0 && !allTime)) return '';
+    if (guest) return `<div class="s3-pinned s3-pinned--guest ld-pinned">${P.art('s50-guest')}<p>Share your notes to join the thank-you wall.</p>${S3.btn('text', 'Go to Library', { attrs: ` data-to="${LIBRARY}"` })}</div>`;
+    if (unranked) return `<div class="s3-pinned ld-pinned"><button type="button" class="px-rank is-you px-focusable" data-to="${LIBRARY}" aria-label="Share your notes to join the thank-you wall. Go to Library">${avatar(meTag, 32)}<span class="px-rank__who"><span class="px-rank__title">Share your notes to join the thank-you wall.</span></span>${icon('chev')}</button></div>`;
+    const m = mine();
+    return `<div class="s3-pinned ld-pinned"><button type="button" class="px-rank is-you px-focusable" data-to="${ME}" aria-label="You, rank ${num(m.rank)}, ${ptsWords(m.pts)}. Helped ${pl(m.helped, 'student', 'students')}. Open Me">
+      ${avatar(meTag, 32)}<span class="px-rank__who" aria-hidden="true"><span class="px-rank__title"><span class="s3-you">You</span> · #${num(m.rank)} · ${pts(m.pts)} <span aria-hidden="true">🎉</span></span></span>${icon('chev')}</button></div>`;
+  };
+
+  S3.mount({
+    screen: 'S50', nav: 'rank',
+    render: () => `<div class="ld" id="ld">
+      <div class="ld-stage${hasPodium() ? '' : ' ld-stage--flat'}" id="ld-stage">
+        <i class="ld-beam" aria-hidden="true"></i><i class="ld-floor" aria-hidden="true"></i>
+        <div class="ld-bar"><h1 class="ld-title">Top contributors</h1><button type="button" class="px-iconbtn ld-info px-focusable" data-to="../S51-how-points-work/index.html" aria-label="How points work">${icon('info')}</button></div>
+        ${seg()}
+        ${offline ? `<p class="s3-note s3-num s3-offline-note">${icon('offline')}Offline · showing the list from 9:15</p>` : ''}
+        <div id="ld-pod">${podium()}</div>
+      </div>
+      <section class="ld-sheet" aria-label="Ranks">
+        <div id="ld-list">${sheetBody()}</div>
+        <div class="app-pad"></div>
+      </section>
+    </div>`,
+    pinned: pinned()
+  });
+
+  const root = document.documentElement, sc = document.querySelector('.scroll'), status = document.querySelector('.app-status');
+  // at rest the list ends on a whole row above the dock: the stage takes the few px a cut row would have shown
+  const settle = () => {
+    const ld = document.getElementById('ld'); ld.style.setProperty('--nudge', '0px');
+    const dockTop = document.querySelector('.app-dock').getBoundingClientRect().top;
+    const cut = [...document.querySelectorAll('.ld-row')].find((r) => { const b = r.getBoundingClientRect(); return b.top < dockTop && b.bottom > dockTop; });
+    if (cut) ld.style.setProperty('--nudge', `${Math.ceil(dockTop - cut.getBoundingClientRect().top)}px`);
+  };
+  const syncStatus = () => { const s = document.querySelector('.ld-sheet'), stuck = sc.scrollTop > s.offsetTop - status.offsetHeight; status.classList.toggle('is-stuck', stuck); status.classList.toggle('is-over', !stuck && sc.scrollTop > 0); };
+  sc.addEventListener('scroll', syncStatus, { passive: true });
+
+  // The period switch (n045): the thumb springs at once, the podium plays a short entrance. The filter is never re-rendered.
+  // out → swap → in, one timer: a tap while leaving only changes who comes back; a tap while arriving leaves from wherever each piece is.
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const ms = (k) => parseFloat(getComputedStyle(root).getPropertyValue(k)) || 0;
+  const outMs = () => reduced.matches ? ms('--plix-motion-reduced-duration') / 2 : ms('--plix-duration-instant') * 1.6;
+  const inMs = () => reduced.matches ? ms('--plix-motion-reduced-duration') / 2 : ms('--plix-duration-instant') * 1.8 + ms('--plix-duration-medium');
+  let phase = 'idle', swTimer = 0, dockHtml = pinned();
+
+  const freeze = () => {
+    const y = (s) => (s.translate === 'none' ? 0 : parseFloat(s.translate.split(' ')[1] || 0));
+    const read = [];
+    document.querySelectorAll('.ld-block, .ld-who .px-avatar, .ld-who__t, .ld-who__h, .ld-who__p, #ld-pod, #ld-list').forEach((el) => { const s = getComputedStyle(el); read.push([el, y(s), s.scale === 'none' ? 1 : parseFloat(s.scale), s.opacity]); });
+    read.forEach(([el, ty, sc2, o]) => { el.style.setProperty('--y', `${ty}px`); el.style.setProperty('--s', sc2); el.style.setProperty('--o', o); });
+  };
+  const swap = () => {
+    const ld = document.getElementById('ld'), y = sc.scrollTop;
+    document.getElementById('ld-stage').classList.toggle('ld-stage--flat', !hasPodium());
+    document.getElementById('ld-pod').innerHTML = podium();
+    const list = document.getElementById('ld-list'); list.innerHTML = sheetBody();
+    list.style.removeProperty('--o');
+    const dock = document.querySelector('.app-dock'), html = pinned();
+    if (html !== dockHtml) { dockHtml = html; dock.innerHTML = html; dock.classList.toggle('app-dock--empty', !html); dock.toggleAttribute('aria-hidden', !html); dock.classList.add('ld-dock-in'); }
+    settle(); sc.scrollTop = y; syncStatus();
+    P.sizeSlots?.();
+    if (!document.activeElement || document.activeElement === document.body) document.querySelector('.px-seg [aria-checked="true"]')?.focus({ preventScroll: true });
+    ld.classList.replace('ld-sw-out', 'ld-sw-in'); phase = 'in';
+    clearTimeout(swTimer); swTimer = setTimeout(() => { ld.classList.remove('ld-sw-in'); document.querySelector('.app-dock').classList.remove('ld-dock-in'); phase = 'idle'; }, inMs() + 40);
+  };
+  const setPeriod = (all) => {
+    if (all === allTime) return;
+    allTime = all;
+    document.querySelectorAll('.px-seg [data-period]').forEach((o) => o.setAttribute('aria-checked', (o.dataset.period === 'all') === allTime));
+    if (loading || failed || phase === 'out') return;
+    const ld = document.getElementById('ld');
+    freeze();
+    root.classList.remove('ld-play');
+    ld.classList.remove('ld-sw-in'); ld.classList.add('ld-sw-out'); phase = 'out';
+    clearTimeout(swTimer); swTimer = setTimeout(swap, outMs() + 20);
+  };
+
+  // one listener for everything that re-renders with the period (podium, rows, dock, empty state) and the title bar's ⓘ
+  document.addEventListener('click', (e) => {
+    const opt = e.target.closest('[data-period]');
+    if (opt) { setPeriod(opt.dataset.period === 'all'); return; }
+    const to = e.target.closest('[data-to]');
+    if (to) { e.preventDefault(); S3.go(to.dataset.to); }
+  });
+
+  settle();
+  root.classList.add('ld-play');
+  if (document.fonts?.ready) document.fonts.ready.then(() => { if (sc.scrollTop === 0) settle(); });
+  new ResizeObserver(() => { if (sc.scrollTop === 0) settle(); }).observe(sc); // preloaded out of sight, then shown; the bench's Pro / Max switch
+</script>
+</body>
+</html>

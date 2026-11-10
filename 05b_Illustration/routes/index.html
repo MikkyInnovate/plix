@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plix brand system: illustration routes</title>
+<!-- LOCKED: Bricolage Grotesque 800 + Plus Jakarta Sans. Do not change (see SKILL.md, The locked standard). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* Brand system document template (style of @Mikky-Innovate's SKINNO brand document):
+     white sheet, running header, huge uppercase title, label + bullet columns, one big image panel.
+     Only the colour tokens are changed, to Orchid. */
+  :root { --brand:#5E1F5A; --accent:#B04FA8; --panel:#B04FA8; --panel-ink:#FFFFFF; --panel-hi:#F7DD5E; --paper:#FEF1FC; --rule:#e7dbe5; --desk:#0b0b0d;
+          --cotton:#FEF1FC; --etu:#FFE0FA; --gold:#F7DD5E; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--desk); font: 400 15px/1.5 "Plus Jakarta Sans", system-ui, sans-serif; color: var(--brand); -webkit-font-smoothing: antialiased; }
+  img { display: block; max-width: 100%; }
+
+  /* export bar */
+  .bar { position: sticky; top: 0; z-index: 10; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; padding: 12px 16px; background: rgba(11,11,13,.82); backdrop-filter: blur(14px); }
+  .bar a { color: #d4d4d8; text-decoration: none; font-size: 13px; font-weight: 500; padding: 8px 13px; border-radius: 999px; }
+  .bar a:hover, .bar a:focus-visible { background: rgba(255,255,255,.1); color: #fff; outline: none; }
+  .bar .sep { width: 1px; height: 18px; background: rgba(255,255,255,.15); margin: 0 4px; }
+
+  /* the sheet */
+  .sheet { width: min(1440px, calc(100vw - 48px)); aspect-ratio: 1440 / 860; margin: 28px auto; background: #fff; border-radius: 28px; padding: 3% 4.4% 4%;
+    display: grid; grid-template-rows: auto 1fr; box-shadow: 0 40px 90px -40px rgba(0,0,0,.8); overflow: hidden; }
+  .run { display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; padding-bottom: 14px; border-bottom: 1px solid var(--rule);
+    font: 500 clamp(12px, 1.25vw, 18px)/1 "Plus Jakarta Sans", sans-serif; text-transform: uppercase; letter-spacing: -.01em; }
+  .run span:nth-child(2) { text-align: center; }
+  .run span:nth-child(3) { text-align: right; }
+  .body { display: grid; grid-template-columns: 1fr 1fr; gap: 4%; padding-top: 5.5%; min-height: 0; }
+  h1 { margin: 0; font: 800 clamp(44px, 6.6vw, 104px)/.9 "Bricolage Grotesque", sans-serif; text-transform: uppercase; letter-spacing: -.045em; }
+  .lede { margin: 26px 0 0; max-width: 34ch; font-size: clamp(12px, 1.05vw, 15px); color: #4b4f68; }
+  .right { display: grid; grid-template-rows: auto 1fr; gap: 6%; min-height: 0; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 6%; font: 500 clamp(10px, .95vw, 14px)/1.25 "Plus Jakarta Sans", sans-serif; text-transform: uppercase; }
+  .cols h4 { margin: 0 0 10px; font: inherit; }
+  .cols h4 + h4 { margin-top: 0; }
+  .cols ul { margin: 0 0 18px; padding: 0; list-style: none; display: grid; gap: 8px; }
+  .cols li { position: relative; padding-left: 12px; }
+  .cols li::before { content: ""; position: absolute; left: 0; top: .42em; width: 4px; height: 4px; background: var(--accent); }
+  .panel { position: relative; border-radius: 4px; overflow: hidden; min-height: 0; }
+  .left { display: flex; flex-direction: column; }
+  .exp { margin-top: auto; display: flex; gap: 8px; flex-wrap: wrap; }
+  .exp a { display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 999px; font: 600 13px/1 "Plus Jakarta Sans", sans-serif; text-decoration: none; color: var(--brand); box-shadow: inset 0 0 0 1px var(--rule); }
+  .exp a.primary { background: var(--brand); color: #fff; box-shadow: none; }
+  .exp a:hover { box-shadow: inset 0 0 0 1px var(--brand); }
+  .exp a.primary:hover { background: #000; }
+  .exp a:focus-visible, .bar a:focus-visible, .cover-grid a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .exp svg { width: 14px; height: 14px; }
+
+  /* panels */
+  .p-hero { background: var(--panel); color: var(--panel-ink); }
+  .p-hero .mk { position: absolute; right: 5%; top: 10%; width: 48%; }
+  .p-hero .tag { position: absolute; left: 6%; top: 8%; font: 600 clamp(13px, 1.3vw, 19px)/1.25 "Plus Jakarta Sans", sans-serif; }
+  .p-hero .tag small { display: block; margin-top: 6px; font-weight: 400; font-size: .72em; opacity: .7; max-width: 26ch; }
+  .p-hero .big { position: absolute; left: 6%; bottom: 7%; font: 800 clamp(30px, 4.2vw, 64px)/.92 "Bricolage Grotesque", sans-serif; letter-spacing: -.04em; color: var(--panel-hi); }
+  .p-hero .yr { position: absolute; left: 6%; top: 34%; font-size: 12px; opacity: .55; }
+  .p-con { background: var(--paper); display: flex; align-items: center; justify-content: center; padding: 4%; }
+
+  /* cover + verdict */
+  .cover-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; height: 100%; }
+  .cover-grid a { position: relative; display: grid; place-items: center; background: var(--paper); border-radius: 4px; text-decoration: none; color: var(--brand); }
+  .cover-grid a img { width: 86%; }
+  .cover-grid a span { position: absolute; left: 8%; bottom: 7%; font: 500 12px/1 "Plus Jakarta Sans", sans-serif; text-transform: uppercase; opacity: .75; }
+  .cover-grid a:hover { outline: 2px solid var(--accent); outline-offset: -2px; }
+
+  /* ---- content: phone mockups (360 x 780 dp, real copy in Plix Sans) ---- */
+  @font-face { font-family: "Plix Sans"; font-weight: 400; src: url(../../03_Brand_Identity/brand/foundations/type/fonts/PlixSans-Regular.woff2) format("woff2"); }
+  @font-face { font-family: "Plix Sans"; font-weight: 500; src: url(../../03_Brand_Identity/brand/foundations/type/fonts/PlixSans-Medium.woff2) format("woff2"); }
+  @font-face { font-family: "Plix Sans"; font-weight: 600; src: url(../../03_Brand_Identity/brand/foundations/type/fonts/PlixSans-SemiBold.woff2) format("woff2"); }
+  @font-face { font-family: "Plix Sans"; font-weight: 700; src: url(../../03_Brand_Identity/brand/foundations/type/fonts/PlixSans-Bold.woff2) format("woff2"); }
+  @font-face { font-family: "Plix Sans"; font-weight: 800; src: url(../../03_Brand_Identity/brand/foundations/type/fonts/PlixSans-ExtraBold.woff2) format("woff2"); }
+  .p-ph { background: var(--etu); }
+  .phones { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 3.2%; --s: .5; }
+  .pw { width: calc(360px * var(--s)); height: calc(780px * var(--s)); flex: none; position: relative; }
+  .pw > .ph { transform: scale(var(--s)); transform-origin: 0 0; position: absolute; left: 0; top: 0; }
+  .ph { width: 360px; height: 780px; border-radius: 40px; background: #FDF9FC; box-shadow: 0 0 0 9px #1A151A; overflow: hidden; display: flex; flex-direction: column;
+        font: 400 15px/1.45 "Plix Sans", system-ui, sans-serif; color: #1A151A; text-transform: none; letter-spacing: 0; }
+  .sb { height: 36px; flex: none; display: flex; align-items: center; justify-content: space-between; padding: 6px 26px 0; font: 600 14px/1 "Plix Sans", sans-serif; }
+  .sb i { display: inline-block; width: 24px; height: 11px; border-radius: 3px; box-shadow: inset 0 0 0 1.5px #1A151A; position: relative; }
+  .sb i::after { content: ""; position: absolute; inset: 2.5px 7px 2.5px 2.5px; background: #1A151A; border-radius: 1px; }
+  .ab { height: 60px; flex: none; display: flex; align-items: center; justify-content: space-between; padding: 0 20px 0 24px; }
+  .ab h3 { margin: 0; font: 800 26px/1 "Plix Sans", sans-serif; letter-spacing: -.02em; }
+  .ab.sm h3 { font-size: 20px; font-weight: 700; }
+  .ab .back { width: 40px; height: 40px; margin-left: -10px; display: grid; place-items: center; }
+  .mini { width: 36px; height: 36px; border-radius: 12px; background: #F7DD5E; display: grid; place-items: center; font-size: 19px; }
+  .art { display: block; margin: 0 auto; }
+  .ct { flex: 1; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 0 24px; }
+  .ttl { text-wrap: balance; margin: 22px 0 0; font: 800 25px/1.15 "Plix Sans", sans-serif; letter-spacing: -.02em; }
+  .ln { margin: 10px 0 0; max-width: 290px; font-size: 15px; color: #5F585E; }
+  .btn { display: flex; align-items: center; justify-content: center; gap: 8px; height: 52px; border-radius: 999px; font: 700 16px/1 "Plix Sans", sans-serif; }
+  .btn.pri { background: #93398C; color: #fff; }
+  .btn.sec { color: #93398C; box-shadow: inset 0 0 0 1.5px #C2BBC1; }
+  .nav { height: 76px; flex: none; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid #ECE8EB; background: #fff; padding-top: 10px;
+         font: 600 12px/1 "Plix Sans", sans-serif; color: #5F585E; text-align: center; }
+  .nav span { display: grid; justify-items: center; gap: 6px; }
+  .nav b { width: 56px; height: 28px; border-radius: 999px; display: grid; place-items: center; }
+  .nav .on { color: #5E1F5A; } .nav .on b { background: #FFE0FA; }
+  .nav svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .fld { width: 100%; text-align: left; margin-top: 18px; }
+  .fld label { display: block; font: 600 13px/1 "Plix Sans", sans-serif; color: #5F585E; margin-bottom: 8px; }
+  .inp { height: 52px; border-radius: 14px; box-shadow: inset 0 0 0 2px #93398C; display: flex; align-items: center; padding: 0 16px; font: 600 17px/1 "Plix Sans", sans-serif; }
+  .inp em { font-style: normal; color: #1E7F55; font-size: 13px; margin-left: auto; font-weight: 600; }
+  .emo { display: flex; justify-content: space-between; }
+  .emo span { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; font-size: 22px; background: #F8F4F7; }
+  .emo .on { box-shadow: inset 0 0 0 2px #93398C; background: #FFE0FA; }
+  .sw { display: flex; justify-content: space-between; }
+  .sw span { width: 26px; height: 26px; border-radius: 50%; }
+  .sw .on { box-shadow: 0 0 0 2px #FDF9FC, 0 0 0 4px #1A151A; }
+  .x { width: 40px; height: 40px; display: grid; place-items: center; margin-left: -10px; }
+
+  /* compare grid */
+  .cmp { position: absolute; inset: 0; display: grid; grid-template-columns: 34px repeat(3, 1fr); grid-template-rows: 26px repeat(3, 1fr); gap: 6px; padding: 10px; background: var(--etu); }
+  .cmp .h { font: 500 clamp(9px, .8vw, 12px)/1 "Plus Jakarta Sans", sans-serif; text-transform: uppercase; display: flex; align-items: end; padding-bottom: 4px; }
+  .cmp .v { writing-mode: vertical-rl; transform: rotate(180deg); align-items: center; justify-content: center; padding: 0; display: flex; }
+  .cmp .c { background: #FDF9FC; border-radius: 4px; position: relative; overflow: hidden; min-height: 0; }
+  .cmp .c img { position: absolute; left: 6%; top: 6%; width: 88%; height: 88%; max-width: none; object-fit: contain; }
+
+  @media (max-width: 900px) {
+    .sheet { aspect-ratio: auto; width: calc(100vw - 24px); margin: 14px auto; border-radius: 20px; padding: 18px; }
+    .body { grid-template-columns: 1fr; gap: 24px; padding-top: 24px; }
+    .panel { aspect-ratio: 4 / 3; }
+    .panel.p-ph { aspect-ratio: 3 / 2.6; }
+    .panel.cmpw { aspect-ratio: 1 / 1; }
+    .cover-grid { height: 300px; aspect-ratio: auto; }
+  }
+  /* print / PDF export: one sheet per page, no chrome */
+  @page { size: 1440px 860px; margin: 0; }
+  @media print {
+    html, body { background: #fff; }
+    .bar, .exp { display: none !important; }
+    .sheet { width: 1440px; height: 860px; aspect-ratio: auto; margin: 0; border-radius: 0; box-shadow: none; page-break-after: always; break-after: page; }
+  }
+  body.only-1 .sheet:not(.d1), body.only-2 .sheet:not(.d2), body.only-3 .sheet:not(.d3) { display: none; }
+</style>
+<script>
+  // ?dir=N shows only sheets with class dN (used for per-item PDF export)
+  const d = new URLSearchParams(location.search).get('dir');
+  if (d) addEventListener('DOMContentLoaded', () => document.body.classList.add('only-' + d));
+</script>
+</head>
+<body>
+<nav class="bar" aria-label="Sections and exports">
+  <a href="#cover">Overview</a><a href="#d1">01 Sticker book</a><a href="#d2">02 Desk scenes</a><a href="#d3">03 Students</a><a href="#compare">Compare</a><a href="#v2">Route 1 v2</a><a href="#pick">Pick</a>
+  <span class="sep" aria-hidden="true"></span>
+  <a href="downloads/plix-illustration-routes.zip" download>Download SVGs</a>
+</nav>
+
+<!-- phone screen templates: filled per route by the script at the bottom -->
+<template id="t-b1">
+  <div class="ph">
+    <div class="sb"><span>9:41</span><i></i></div>
+    <div class="ab"><h3>Library</h3><div class="mini" aria-label="Your Tag">🌻</div></div>
+    <div class="ct" style="justify-content:center;padding-bottom:40px">
+      <img class="art" width="312" height="220" alt="">
+      <p class="ttl">Scan your first class</p>
+      <p class="ln">Your notes stay on your phone. Share only what you choose.</p>
+      <div class="btn pri" style="width:200px;margin-top:24px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M7 12h10"/></svg>Scan</div>
+    </div>
+    <div class="nav">
+      <span class="on"><b><svg viewBox="0 0 24 24"><path d="M5 4h10a4 4 0 0 1 4 4v12H9a4 4 0 0 1-4-4z"/><path d="M5 16a4 4 0 0 1 4-4h10"/></svg></b>Library</span>
+      <span><b><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></b>Explore</span>
+      <span><b><svg viewBox="0 0 24 24"><path d="M5 20v-6M12 20V5M19 20v-9"/></svg></b>Leaderboard</span>
+      <span><b><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg></b>Me</span>
+    </div>
+  </div>
+</template>
+<template id="t-e1">
+  <div class="ph">
+    <div class="sb"><span>9:41</span><i></i></div>
+    <div class="ab"><div class="x" aria-label="Close"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1A151A" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></div></div>
+    <div class="ct" style="padding-top:40px">
+      <img class="art" width="312" height="280" alt="">
+      <p class="ttl" style="font-size:30px;margin-top:30px;max-width:280px">Your notes helped 5 students</p>
+    </div>
+    <div style="padding:0 24px 34px;display:grid;gap:10px">
+      <div class="btn pri">Share</div>
+      <div class="btn sec">Done</div>
+    </div>
+  </div>
+</template>
+<template id="t-a4">
+  <div class="ph">
+    <div class="sb"><span>9:41</span><i></i></div>
+    <div class="ab sm"><div style="display:flex;align-items:center;gap:6px"><div class="back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1A151A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></div><h3>Create your Tag</h3></div></div>
+    <div class="ct" style="padding-top:8px">
+      <img class="art" width="312" height="240" alt="">
+      <div class="fld"><label>Handle</label><div class="inp">@tolu<em>Available</em></div></div>
+      <div class="fld"><label>Emoji</label><div class="emo"><span class="on">🌻</span><span>📚</span><span>🎧</span><span>🌙</span><span>🍉</span><span>⚡</span></div></div>
+      <div class="fld"><label>Colour</label><div class="sw">
+        <span class="on" style="background:#F7DD5E"></span><span style="background:#F6A564"></span><span style="background:#F2786E"></span><span style="background:#7FE0CF"></span><span style="background:#A6DAF8"></span>
+        <span style="background:#9C88EE"></span><span style="background:#D4BC94"></span><span style="background:#155E66"></span><span style="background:#2F3A66"></span><span style="background:#6B3E26"></span></div></div>
+    </div>
+    <div style="padding:0 24px 30px"><div class="btn pri">Continue</div></div>
+  </div>
+</template>
+
+<!-- COVER -->
+<section class="sheet" id="cover">
+  <div class="run"><span>Brand system document</span><span>01</span><span>Plix</span></div>
+  <div class="body">
+    <div class="left"><h1>Illustra&shy;tion<br>routes</h1><p class="lede">The squirrel is shelved. These are three ways to illustrate the whole app instead, each drawn on the same three screens with the same copy, so the only thing that changes is the drawing.</p>
+      <div class="exp"><a class="primary" href="downloads/plix-illustration-routes.zip" download><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v8m-3.5-3.5L8 10l3.5-3.5M3 13h10"/></svg>Download all 9 SVGs</a></div></div>
+    <div class="right">
+      <div class="cols">
+        <div><h4>Three routes. One Tag.</h4><h4>Routes</h4><ul><li>01 Sticker book: die-cut objects</li><li>02 Desk scenes: hands from above</li><li>03 Students: people at a real moment</li></ul></div>
+        <div><h4>Screens</h4><ul><li>B1 Library empty · 220 dp</li><li>E1 Helped 5 students · 280 dp</li><li>A4 Create your Tag · 240 dp</li></ul><h4>Same in all three</h4><ul><li>Orchid leads, Tag colours support</li><li>No gradients, glows or sparkles</li></ul></div>
+      </div>
+      <div class="panel cover-grid"><a href="#d1"><img src="svg/r1-e1.svg" alt="Route 1, Sticker book"><span>01 Sticker book</span></a><a href="#d2"><img src="svg/r2-e1.svg" alt="Route 2, Desk scenes"><span>02 Desk scenes</span></a><a href="#d3"><img src="svg/r3-e1.svg" alt="Route 3, Students"><span>03 Students</span></a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ROUTE 1 -->
+<section class="sheet d1" id="d1">
+  <div class="run"><span>Brand system document</span><span>02</span><span>Plix</span></div>
+  <div class="body">
+    <div class="left"><h1>01 Sticker<br>book</h1><p class="lede">Every object is a die-cut sticker, the same object as logo B. Your Tag is simply the sticker you made yourself, so it can sit in any scene.</p>
+      <div class="exp"><a class="primary" href="downloads/plix-illustration-routes.zip" download><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v8m-3.5-3.5L8 10l3.5-3.5M3 13h10"/></svg>Download SVGs</a></div></div>
+    <div class="right">
+      <div class="cols">
+        <div><h4>Peel, stick, share.</h4><h4>Idea</h4><ul><li>Chunky objects, white die-cut edge</li><li>Tilted, with a flat offset shadow</li><li>Logo B's peel on the hero</li><li>The Tag is a sticker in the scene</li></ul></div>
+        <div><h4>Pros</h4><ul><li>One system with the logo</li><li>No faces or skin to get wrong</li><li>The peel is an easy Lottie loop</li></ul><h4>Risks</h4><ul><li>Stickers are a trend; can date</li><li>Less human warmth</li></ul></div>
+      </div>
+      <div class="panel p-ph"><div class="phones" data-route="r1"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ROUTE 2 -->
+<section class="sheet d2" id="d2">
+  <div class="run"><span>Brand system document</span><span>03</span><span>Plix</span></div>
+  <div class="body">
+    <div class="left"><h1>02 Desk<br>scenes</h1><p class="lede">Top-down flat-lays of a real study desk. Hands in real skin tones scan, peel and celebrate among the notes and the phone.</p>
+      <div class="exp"><a class="primary" href="downloads/plix-illustration-routes.zip" download><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v8m-3.5-3.5L8 10l3.5-3.5M3 13h10"/></svg>Download SVGs</a></div></div>
+    <div class="right">
+      <div class="cols">
+        <div><h4>Seen from above.</h4><h4>Idea</h4><ul><li>A cropped desk, framed like a photo</li><li>Hands from deep brown to light</li><li>Orchid desk, white paper, plum shadows</li><li>The Tag sits on your notes</li></ul></div>
+        <div><h4>Pros</h4><ul><li>Human, without drawing faces</li><li>Shows the real scan action</li><li>Warm; each screen tells a story</li></ul><h4>Risks</h4><ul><li>Hands are hard to keep good</li><li>A heavy block on every screen</li></ul></div>
+      </div>
+      <div class="panel p-ph"><div class="phones" data-route="r2"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ROUTE 3 -->
+<section class="sheet d3" id="d3">
+  <div class="run"><span>Brand system document</span><span>04</span><span>Plix</span></div>
+  <div class="body">
+    <div class="left"><h1>03 Stu&shy;dents</h1><p class="lede">Flat young people at a real moment: a student scanning over her shoulder, Tolu holding up her Tag, five classmates watching.</p>
+      <div class="exp"><a class="primary" href="downloads/plix-illustration-routes.zip" download><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v8m-3.5-3.5L8 10l3.5-3.5M3 13h10"/></svg>Download SVGs</a></div></div>
+    <div class="right">
+      <div class="cols">
+        <div><h4>Real people, real moments.</h4><h4>Idea</h4><ul><li>Real proportions, simple faces</li><li>Puffs, braids, bobs, hijabs</li><li>Tolu recurs as the user</li><li>A global mix, Nigerian students in it</li></ul></div>
+        <div><h4>Pros</h4><ul><li>Most emotional at celebrations</li><li>Shows who Plix is for</li><li>Strong for the store and posters</li></ul><h4>Risks</h4><ul><li>Every pose is new art: costly</li><li>Faces drift toward caricature</li></ul></div>
+      </div>
+      <div class="panel p-ph"><div class="phones" data-route="r3"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARE -->
+<section class="sheet" id="compare">
+  <div class="run"><span>Brand system document</span><span>05</span><span>Plix</span></div>
+  <div class="body">
+    <div class="left"><h1>Side by<br>side</h1><p class="lede">All nine sketches at the same scale on the app background. Read across a row for one route's consistency, and down a column for how each screen changes.</p>
+      <div class="exp"><a class="primary" href="downloads/plix-illustration-routes.zip" download><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v8m-3.5-3.5L8 10l3.5-3.5M3 13h10"/></svg>Download SVGs</a></div></div>
+    <div class="right">
+      <div class="cols">
+        <div><h4>Nine sketches. Three ideas.</h4><h4>How to read</h4><ul><li>Rows are routes</li><li>Columns are screens</li></ul></div>
+        <div><h4>Look for</h4><ul><li>Is the Tag the hero at E1?</li><li>Does B1 say "scan" at a glance?</li><li>Is the Tag the art at A4?</li></ul></div>
+      </div>
+      <div class="panel cmpw"><div class="cmp">
+        <span></span><span class="h">B1 Library empty</span><span class="h">E1 Helped 5 students</span><span class="h">A4 Create your Tag</span>
+        <span class="h v">01 Sticker</span><div class="c"><img src="svg/r1-b1.svg" alt="Route 1, B1"></div><div class="c"><img src="svg/r1-e1.svg" alt="Route 1, E1"></div><div class="c"><img src="svg/r1-a4.svg" alt="Route 1, A4"></div>
+        <span class="h v">02 Desk</span><div class="c"><img src="svg/r2-b1.svg" alt="Route 2, B1"></div><div class="c"><img src="svg/r2-e1.svg" alt="Route 2, E1"></div><div class="c"><img src="svg/r2-a4.svg" alt="Route 2, A4"></div>
+        <span class="h v">03 Students</span><div class="c"><img src="svg/r3-b1.svg" alt="Route 3, B1"></div><div class="c"><img src="svg/r3-e1.svg" alt="Route 3, E1"></div><div class="c"><img src="svg/r3-a4.svg" alt="Route 3, A4"></div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ROUTE 1 · V2 (round 2: pin 07 rendering bar) -->
+<section class="sheet" id="v2">
+  <div class="run"><span>Brand system document</span><span>06</span><span>Plix</span></div>
+  <div class="body">
+    <div class="left"><h1>Route 1<br>v2</h1><p class="lede">The same sticker book, rendered at the pin 07 bar: real slabs with a top, a side and a near-black core, grain only inside the shadows, one hard cast shadow falling down-right, and one story per piece.</p>
+      <div class="exp"><a class="primary" href="downloads/plix-illustration-routes.zip" download><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v8m-3.5-3.5L8 10l3.5-3.5M3 13h10"/></svg>Download SVGs</a></div></div>
+    <div class="right">
+      <div class="cols">
+        <div><h4>Thick sticker, real light.</h4><h4>The story in each</h4><ul><li>B1: the coffee ring is in the scan too</li><li>E1: five pages, five students' tabs</li><li>A4: the Butter swatch is on your Tag</li></ul></div>
+        <div><h4>Changed from v1</h4><ul><li>A real sunflower, readable at 48 px</li><li>No social badges in E1</li><li>The peel curls up in 3D</li></ul><h4>Ships as</h4><ul><li>WebP @2x/@3x (flutter_svg drops grain)</li></ul></div>
+      </div>
+      <div class="panel p-ph"><div class="phones" data-route="r1v2"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- RECOMMENDATION -->
+<section class="sheet" id="pick">
+  <div class="run"><span>Brand system document</span><span>07</span><span>Plix</span></div>
+  <div class="body">
+    <div class="left"><h1>Pick 01<br>Sticker book</h1><p class="lede">My honest pick. It is the only route where the illustrations and the logo are the same idea, so every screen builds the brand instead of competing with it. Desk scenes is a close second.</p>
+      <div class="exp"><a class="primary" href="#d1">See route 01</a><a href="#compare">Compare again</a></div></div>
+    <div class="right">
+      <div class="cols">
+        <div><h4>One object, everywhere.</h4><h4>Why</h4><ul><li>Logo B is a sticker; so is the Tag</li><li>Objects can't misrepresent anyone</li><li>Reads from a 120 dp spot to a poster</li><li>Cheapest to make and to animate</li></ul></div>
+        <div><h4>Borrow</h4><ul><li>Route 02's hands for share cards only</li></ul><h4>Watch</h4><ul><li>Lock the tilts to a small set</li><li>At most 3 stickers per spot</li></ul></div>
+      </div>
+      <div class="panel p-hero"><div class="tag">Every Tag is a sticker.<small>Route 01 on E1, the big celebration.</small></div><img class="mk" src="svg/r1-e1.svg" alt="Route 1 celebration art"><span class="yr">Sketch round 1 · 2026-11-04</span><div class="big">Peel it.<br>Share it.</div></div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Build the three phones per route from the templates, then fit them to the panel.
+  document.querySelectorAll('.phones').forEach(row => {
+    const r = row.dataset.route;
+    ['b1', 'e1', 'a4'].forEach(s => {
+      const wrap = document.createElement('div'); wrap.className = 'pw';
+      const ph = document.getElementById('t-' + s).content.firstElementChild.cloneNode(true);
+      const img = ph.querySelector('.art'); img.src = `svg/${r}-${s}.svg`; img.alt = `${r.toUpperCase()} ${s.toUpperCase()} illustration`;
+      wrap.appendChild(ph); row.appendChild(wrap);
+    });
+  });
+  function fit() {
+    document.querySelectorAll('.phones').forEach(row => {
+      const W = row.clientWidth, H = row.clientHeight;
+      const s = Math.min((W * 0.9) / (3 * 360 + 2 * 40), (H * 0.9) / 780);
+      row.style.setProperty('--s', s.toFixed(4));
+    });
+  }
+  addEventListener('resize', fit); addEventListener('load', fit); fit();
+</script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S63 Delete account · Plix</title>
+<!-- Phase 06 slice 3 · S63 Delete account (from S62; no nav: a task surface). Copy: voice deck §4.14.
+     Grounded in (structure only, Selected_References S63): Notion (say what is lost, then type to confirm, a red delete with a quiet cancel) and
+     Discord (stop to deal with what other people depend on first: here, the choice about public resources). Plix types DELETE, not an email.
+     v=choose (default) · v=mismatch · v=confirm · v=deleting · v=deleted · state=error · state=offline. Afterwards: Explore as a guest (FR-ONB-09). -->
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/fonts.css">
+<link rel="stylesheet" href="../_shared/emoji.css">
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/tokens.css">
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/components.css">
+<link rel="stylesheet" href="../_shared/app.css">
+<link rel="stylesheet" href="../_shared/nav.css">
+<link rel="stylesheet" href="../_shared/pile.css">
+<link rel="stylesheet" href="../_shared/slice-3/s3.css">
+</head>
+<body>
+<script src="../_shared/icons.js"></script>
+<script src="../_shared/data.js"></script>
+<script src="../_shared/slice-3/data-s3.js"></script>
+<script src="../_shared/pages.js"></script>
+<script src="../_shared/nav.js"></script>
+<script src="../_shared/app.js"></script>
+<script src="../_shared/common.js"></script>
+<script src="../_shared/pile.js"></script>
+<script src="../_shared/slice-3/s3.js"></script>
+<script>
+  const { esc, icon, offline, failed } = P;
+  const { v } = S3;
+  const chosen = ['confirm', 'deleting', 'mismatch'].includes(v) || failed || offline;
+  const typed = v === 'mismatch' ? 'delete' : (['confirm', 'deleting'].includes(v) || failed || offline) ? 'DELETE' : '';
+  const ready = chosen && typed === 'DELETE' && !offline;
+  const fieldO = v === 'mismatch' ? { cls: 'is-error', helper: 'Type DELETE in capital letters.', helperIcon: 'warnCircle', hid: 'f-h' }
+    : offline ? { helper: 'Deleting needs a connection.', helperIcon: 'offline', hid: 'f-h' } : {};
+  const delBtn = v === 'deleting'
+    ? `<button type="button" class="px-btn px-btn--danger px-btn--block is-loading" aria-busy="true" aria-label="Deleting account"><span class="px-spinner" aria-hidden="true"></span>Deleting…</button>`
+    : S3.btn('danger', 'Delete account', { block: true, disabled: !ready, go: '../S63-delete-account/index.html?v=deleted' });
+
+  S3.mount({
+    screen: 'S63', nav: null, back: '../S62-settings/index.html',
+    render: () => v === 'deleted' ? `<div class="s3-done">${S3.empty('s63-deleted', 'Your account is deleted.', 'Private files are cleared within 24 h. You can keep exploring Plix without an account.', S3.btn('filled', 'Continue', { go: '../S30-explore/a-pile.html?state=guest' }), false)}</div>` : `
+      ${S3.appbar({ back: 'Back to Settings', title: 'Delete account' })}
+      ${offline ? P.offlineBanner() : ''}
+      ${failed ? `<div class="app-banner-wrap"><div class="px-banner px-banner--error" role="alert">${icon('alert')}<span class="px-banner__msg">We couldn't delete your account. Nothing has changed. Try again.</span></div></div>` : ''}
+      <div class="s3-form">
+        <p class="s3-body">This removes your Tag and your private documents from Plix. This can't be undone.</p>
+        <fieldset class="s3-radios" role="radiogroup" aria-labelledby="ch-l"><legend class="s3-legend" id="ch-l">What should happen to your public resources?</legend>
+          ${S3.radio('pub', 'Remove them', false, { helper: 'They leave Explore and their links stop working.' })}
+          ${S3.radio('pub', 'Keep them as “Deleted user”', chosen, { helper: 'Students can still find and download them.' })}</fieldset>
+        ${S3.field('Type DELETE to confirm', Object.assign({ value: typed }, fieldO))}
+        ${delBtn}
+      </div>
+      <div class="app-pad"></div>`
+  });
+</script>
+</body>
+</html>

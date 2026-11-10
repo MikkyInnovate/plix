@@ -1,0 +1,64 @@
+{
+ "source": "npm @phosphor-icons/core 2.1.1 (assets/regular/, assets/fill/)",
+ "files": {
+  "book-open": {
+   "line": "regular/book-open.svg",
+   "fill": "fill/book-open-fill.svg"
+  },
+  "compass": {
+   "line": "regular/compass.svg",
+   "fill": "fill/compass-fill.svg"
+  },
+  "ranking": {
+   "line": "regular/ranking.svg",
+   "fill": "fill/ranking-fill.svg"
+  },
+  "scan": {
+   "line": "regular/scan.svg",
+   "fill": "fill/scan-fill.svg"
+  },
+  "user-circle": {
+   "line": "regular/user-circle.svg",
+   "fill": "fill/user-circle-fill.svg"
+  },
+  "magnifying-glass": {
+   "line": "regular/magnifying-glass.svg"
+  },
+  "arrows-down-up": {
+   "line": "regular/arrows-down-up.svg"
+  },
+  "dots-three-vertical": {
+   "line": "regular/dots-three-vertical.svg"
+  },
+  "arrow-left": {
+   "line": "regular/arrow-left.svg"
+  },
+  "folder": {
+   "line": "regular/folder.svg"
+  },
+  "download-simple": {
+   "line": "regular/download-simple.svg"
+  },
+  "share-network": {
+   "line": "regular/share-network.svg"
+  },
+  "trash": {
+   "line": "regular/trash.svg"
+  },
+  "gear": {
+   "line": "regular/gear.svg"
+  },
+  "bell": {
+   "line": "regular/bell.svg"
+  },
+  "plus": {
+   "line": "regular/plus.svg"
+  },
+  "check": {
+   "line": "regular/check.svg"
+  }
+ },
+ "licence_files": [
+  "LICENSE"
+ ]
+}

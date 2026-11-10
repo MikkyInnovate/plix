@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S12 Document · B Album</title>
+<!-- Phase 06 slice 0 · Direction A "The pile". Demo data only.
+     Grounded in: Genius Scan multi-page PDF (one page large, the page count on it), Google Play Books title page (a fact row between title and buttons),
+     OneDrive "Add new" (Add pages offers Scan or Import as a short choice), Google Docs ⋯ (document actions as one full list). Structure only. -->
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/fonts.css">
+<link rel="stylesheet" href="../_shared/emoji.css">
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/tokens.css">
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/components.css">
+<link rel="stylesheet" href="../_shared/app.css">
+<link rel="stylesheet" href="../_shared/nav.css">
+<link rel="stylesheet" href="../_shared/doc-head.css">
+<link rel="stylesheet" href="added.css">
+<style>
+  /* S12 header, B Album (picked by Mikky 2026-11-09, n094; review: Prototypes/versions/s12-head). No picture, the page grid is the picture. */
+  .grid { padding: 0 var(--plix-inset-screen); }
+  .grid .px-page .paper { width: 100%; }
+  .grid .px-page.is-fresh { background: var(--plix-highlight-new); }
+  .app-prompt { margin: 0 var(--plix-inset-screen) var(--plix-space-6); }
+  .px-banner--offline, .px-banner--error { margin-bottom: var(--plix-space-4); }
+  .app-prompt .px-btn--text { color: var(--plix-ink); } /* near-black, as the Library's prompt cards */
+  .px-appbar__title { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  /* loading */
+  .head-b .px-skel { display: block; }
+  .skel-pill { width: calc(var(--plix-space-14) + var(--plix-space-8)); height: var(--plix-space-10); border-radius: var(--plix-radius-button); flex: none; }
+  .skel-grid { padding-top: var(--plix-space-9); }
+
+</style>
+</head>
+<body>
+<script src="../_shared/icons.js"></script>
+<script src="../_shared/data.js"></script>
+<script src="../_shared/pages.js"></script>
+<script src="../_shared/nav.js"></script>
+<script src="../_shared/app.js"></script>
+<script src="../_shared/common.js"></script>
+<script src="added.js"></script>
+<script>
+  const { guest, params, icon, esc, offline, loading, failed } = P;
+  const doc = P.currentDoc();
+  const first = params.state === 'empty';
+  if (failed) doc.sync = 'failed';
+  if (offline) doc.sync = 'waiting';
+
+  // newest class first (PM default), so the pages added after a class land on top. Pages keep their numbers.
+  const pagesGrid = () => {
+    let h = '';
+    doc.sessions.slice().reverse().forEach((s) => {
+      h += `<div class="px-session" role="separator">${esc(s.label)}</div>`;
+      for (let i = s.from; i <= s.to; i++) h += `<button class="px-page px-focusable" data-page ${s.fresh ? 'data-fresh' : ''} aria-label="Page ${i + 1} of ${doc.pages}">${P.docPaper(doc, i, 'paper--m', '')}<span class="px-page__n">${P.num(i + 1)}</span></button>`;
+    });
+    return `<div class="px-pages grid">${h}</div>`;
+  };
+  const fact = (html) => `<span class="fact">${html}</span>`;
+  const facts = () => `<p class="facts">${fact(`<span class="hero__count" aria-label="${esc(P.pages(doc.pages))}"><span data-count>${P.num(doc.pages)}</span> ${doc.pages === 1 ? 'page' : 'pages'}</span>`)}${fact(P.mb(doc.mb))}${fact(esc(P.pl(doc.sessions.length, 'class', 'classes')))}</p>`;
+  if (new URLSearchParams(location.search).get('priv') === doc.id) doc.status = 'private';
+  const flags = () => { const inner = `${P.status(doc)}${doc.status === 'live' && doc.helped ? `<span>${esc(P.helped(doc.helped))}</span>` : ''}${guest ? '' : P.syncState(doc)}`; return inner ? `<div class="flags">${inner}</div>` : ''; };
+  const hero = () => `<div class="head-b"><h1 class="hero__title" dir="auto">${esc(doc.title)}</h1><div class="head-b__row">${facts()}<button type="button" class="btn btn--pale btn--small px-hit px-focusable" data-note="Edit pages (S13)">${icon('edit')}Edit pages</button></div>${flags()}</div>`;
+  // Publish floats on Scan's line; gone once it's Live or In review, when there's nothing left to publish
+  const floatPublish = () => { if (loading || doc.status === 'live' || doc.status === 'review') return; document.querySelector('.app-main').insertAdjacentHTML('beforeend', `<button type="button" class="btn btn--ink float-pub px-focusable" aria-label="Publish to community" data-publish>${icon('publish')}Publish</button>`); };
+
+  const skeleton = () => `<div class="head-b" aria-hidden="true"><span class="px-skel px-skel--title app-skel-w60"></span><div class="head-b__row"><span class="px-skel px-skel--line app-skel-w60"></span><span class="px-skel skel-pill"></span></div></div>
+    <div class="px-pages grid skel-grid" role="status" aria-label="Loading pages">${'<span class="px-skel app-skel-page"></span>'.repeat(9)}</div>`;
+
+  function render() {
+    if (loading) return `
+      <div class="app-bar"><div class="px-appbar"><button class="px-iconbtn px-sl px-focusable" aria-label="Back to Library" data-back>${icon('back')}</button><h2 class="px-appbar__title"></h2></div></div>
+      ${skeleton()}<div class="app-pad"></div>`;
+    return `
+      <div class="app-bar"><div class="px-appbar"><button class="px-iconbtn px-sl px-focusable" aria-label="Back to Library" data-back>${icon('back')}</button>
+        <h2 class="px-appbar__title t-fade" aria-hidden="true" dir="auto">${esc(doc.title)}</h2>
+        <div class="px-appbar__actions"><button class="px-iconbtn px-sl px-focusable" ${offline ? 'disabled aria-label="Send to a handle. Sending needs a connection."' : 'aria-label="Send to a handle"'} data-send>${icon('send')}</button>
+        <button class="px-iconbtn px-sl px-focusable" aria-label="More options" aria-haspopup="menu" data-more>${icon('more')}</button></div></div></div>
+      ${offline ? P.offlineBanner() : ''}
+      ${failed ? P.errorBanner('Backup failed. Your pages are safe on this phone.') : ''}
+      <div data-hero>${hero()}</div>
+      ${first ? `<div class="px-prompt app-prompt">${P.art('t1-pages-added')}<div class="px-prompt__body"><p class="px-prompt__title">Add pages after every class</p><p class="px-prompt__text">This stays one document all semester. Tap Add pages to scan the next class into it.</p><div class="px-prompt__actions"><button class="px-btn px-btn--text px-sl px-focusable" data-prompt-add>Add pages</button></div></div><button class="px-iconbtn px-sl px-focusable" aria-label="Dismiss" data-dismiss>${icon('close')}</button></div>` : ''}
+      <div data-grid>${pagesGrid()}</div>
+      <div class="app-pad"></div>`;
+  }
+
+  function rerender() {
+    document.querySelector('[data-hero]').innerHTML = hero();
+    document.querySelector('[data-grid]').innerHTML = pagesGrid();
+    wirePages(); PlixPages.hydrate();
+  }
+  const wirePages = () => document.querySelectorAll('[data-page]').forEach((b) => b.addEventListener('click', () => P.note('Viewer (S33)')));
+
+  P.mount({
+    screen: 'S12', dir: 'a', render,
+    fab: () => P.fab('Add pages', 'stack', 'Add pages'),
+    after: () => {
+      wirePages();
+      floatPublish();
+      document.querySelector('[data-back]').addEventListener('click', () => P.go('S10'));
+      if (loading) return;
+      document.querySelector('[data-more]').addEventListener('click', (e) => P.moreMenu(e.currentTarget, doc));
+      document.querySelector('[data-send]').addEventListener('click', () => P.note(guest ? 'Sign-in to send (S05)' : 'Send to a handle (S42)'));
+      document.querySelector('[data-publish]')?.addEventListener('click', () => P.note(guest ? 'Sign-in to publish (S05)' : 'Publish to community (S40)'));
+      document.querySelectorAll('[data-dismiss]').forEach((b) => b.addEventListener('click', () => b.closest('.px-prompt').remove()));
+      const fab = document.querySelector('[data-fab]');
+      fab.setAttribute('aria-haspopup', 'menu');
+      fab.addEventListener('click', () => P.addMenu(fab, doc, rerender));
+      document.querySelector('[data-prompt-add]')?.addEventListener('click', () => P.addMenu(fab, doc, rerender));
+      if (params.added) setTimeout(() => PlixAdded.addPages(doc, +params.added, rerender, () => P.note('Move the new pages (S12-move)')), 350); // B Counted in; Move… is what the old snackbar did
+    }
+  });
+</script>
+</body>
+</html>

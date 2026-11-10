@@ -1,0 +1,64 @@
+{
+ "source": "npm @mynaui/icons 0.4.11 (icons/, icons-solid/)",
+ "files": {
+  "book-open": {
+   "line": "regular/book-open.svg",
+   "fill": "solid/book-open.svg"
+  },
+  "compass": {
+   "line": "regular/compass.svg",
+   "fill": "solid/compass.svg"
+  },
+  "chart-bar-one": {
+   "line": "regular/chart-bar-one.svg",
+   "fill": "solid/chart-bar-one.svg"
+  },
+  "scan": {
+   "line": "regular/scan.svg",
+   "fill": "solid/scan.svg"
+  },
+  "user-circle": {
+   "line": "regular/user-circle.svg",
+   "fill": "solid/user-circle.svg"
+  },
+  "search": {
+   "line": "regular/search.svg"
+  },
+  "arrow-up-down": {
+   "line": "regular/arrow-up-down.svg"
+  },
+  "dots-vertical": {
+   "line": "regular/dots-vertical.svg"
+  },
+  "arrow-left": {
+   "line": "regular/arrow-left.svg"
+  },
+  "folder": {
+   "line": "regular/folder.svg"
+  },
+  "download": {
+   "line": "regular/download.svg"
+  },
+  "share": {
+   "line": "regular/share.svg"
+  },
+  "trash": {
+   "line": "regular/trash.svg"
+  },
+  "cog": {
+   "line": "regular/cog.svg"
+  },
+  "bell": {
+   "line": "regular/bell.svg"
+  },
+  "plus": {
+   "line": "regular/plus.svg"
+  },
+  "check": {
+   "line": "regular/check.svg"
+  }
+ },
+ "licence_files": [
+  "LICENSE"
+ ]
+}

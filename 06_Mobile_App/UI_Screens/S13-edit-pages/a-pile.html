@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S13 Edit pages · A The pile</title>
+<!-- Phase 06 slice 2 · Direction A "The pile". Demo data only. A full-screen task surface: no nav bar, no Scan.
+     Grounded in: Xodo "Manage PDF" (page operations named in words, each with an icon), Adobe Scan (the tools sit in one row under the pages),
+     M3 snackbar in context (Delete leads to Undo, never "Are you sure?"). No reference shows drag-to-reorder: the lifted page uses the DS
+     page-grid drag state (flat sticker shadow, never tilted) and the drop slot. Pages run in reading order here, so moving one is literal. -->
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/fonts.css">
+<link rel="stylesheet" href="../_shared/emoji.css">
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/tokens.css">
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/components.css">
+<link rel="stylesheet" href="../_shared/app.css">
+<link rel="stylesheet" href="../_shared/nav.css">
+<link rel="stylesheet" href="../_shared/pile.css">
+<link rel="stylesheet" href="../_shared/slice-2/s2.css">
+<style>
+  body.app { grid-template-rows: var(--plix-space-8) minmax(0, 1fr) auto auto; }
+  .px-appbar__title { -webkit-line-clamp: 1; }
+  .hint { margin: 0; padding: var(--plix-space-2) var(--plix-inset-screen) var(--plix-space-4); color: var(--plix-ink-muted); font: var(--plix-type-body-medium-weight) var(--plix-type-body-medium-size)/var(--plix-type-body-medium-line) var(--plix-font-sans); }
+  .grid { padding: 0 var(--plix-inset-screen) var(--plix-space-8); }
+  .grid .px-page .paper { width: 100%; }
+  .px-page.is-selected .paper::after { box-shadow: inset 0 0 0 var(--plix-page-grid-selected-border-width) var(--plix-page-grid-selected-border); }
+  .px-page.is-dragging .paper { box-shadow: var(--plix-elevation-2); }
+  .px-page.is-dragging { z-index: 2; }
+  .px-page.is-dragging .px-page__n { visibility: hidden; } /* the number stays with the slot, not the lifted page */
+  .px-page.is-ghost .paper { opacity: var(--plix-state-disabled-container); }
+  .tools { display: flex; align-items: center; gap: var(--plix-space-2); min-height: var(--plix-space-14); padding: 0 var(--plix-space-4) 0 var(--plix-inset-screen);
+    background: var(--plix-background); box-shadow: inset 0 var(--plix-border-hairline) 0 var(--plix-line); }
+  .tools__n { flex: 1; min-width: 0; font: var(--plix-type-title-small-weight) var(--plix-type-title-small-size)/var(--plix-type-title-small-line) var(--plix-font-sans); font-variant-numeric: tabular-nums; }
+  .tools__n.muted { color: var(--plix-ink-muted); font-weight: var(--plix-type-body-medium-weight); }
+  body > .app-gesture { background: var(--plix-background); }
+  body.app .app-snack { bottom: var(--plix-snackbar-margin); }
+  .skel { display: grid; grid-template-columns: repeat(var(--plix-page-grid-columns), minmax(0, 1fr)); gap: var(--plix-page-grid-gap); padding: var(--plix-space-4) var(--plix-inset-screen); }
+</style>
+</head>
+<body>
+<script src="../_shared/icons.js"></script>
+<script src="../_shared/data.js"></script>
+<script src="../_shared/slice-2/s2-data.js"></script>
+<script src="../_shared/pages.js"></script>
+<script src="../_shared/nav.js"></script>
+<script src="../_shared/app.js"></script>
+<script src="../_shared/common.js"></script>
+<script src="../_shared/pile.js"></script>
+<script src="../_shared/slice-2/s2.js"></script>
+<script>
+  const { icon, esc, params, loading } = P;
+  const v = S2.v;
+  const doc = P.currentDoc();
+  const sel = v === 'selected' || v === 'deleted' ? [2, 4] : [];
+  const deleted = v === 'deleted' ? sel : [];
+  const drag = v === 'drag' ? { from: 5, slot: 1 } : null;
+
+  // reading order (page 1 first) with the S12 session dividers; numbers stay attached to their pages
+  const grid = () => {
+    let h = '', k = 0;
+    doc.sessions.forEach((s) => {
+      h += `<div class="px-session" role="separator">${esc(s.label)}</div>`;
+      for (let i = s.from; i <= s.to; i++) {
+        if (deleted.includes(i)) continue;
+        k++; // after a delete the remaining pages close up and renumber
+        const on = sel.includes(i) && !deleted.length;
+        const cls = [on ? 'is-selected' : '', drag && i === drag.from ? 'is-ghost' : '', drag && i === drag.slot ? 'is-slot' : ''].join(' ');
+        h += `<button class="px-page px-focusable ${cls}" aria-pressed="${on}" aria-label="Page ${k} of ${doc.pages - deleted.length}${on ? ', selected' : ''}" aria-roledescription="draggable page">${P.docPaper(doc, i, 'paper--m', '')}
+          <span class="px-page__tick" aria-hidden="true">${icon('tick')}</span><span class="px-page__n">${P.num(k)}</span></button>`;
+      }
+    });
+    return `<div class="px-pages grid" role="group" aria-label="Pages">${h}</div>`;
+  };
+
+  P.mount({
+    screen: 'S13', dir: 'a',
+    render: () => `
+      <div class="app-bar"><div class="px-appbar"><button class="px-iconbtn px-sl px-focusable" aria-label="Back to the document" data-back>${icon('back')}</button>
+        <h1 class="px-appbar__title">Edit pages</h1>
+        <div class="px-appbar__actions"><button class="px-btn px-btn--text px-sl px-focusable" data-done>Done</button></div></div></div>
+      ${loading ? `<div class="skel" role="status" aria-label="Loading pages">${'<span class="px-skel app-skel-page"></span>'.repeat(12)}</div>`
+        : `<p class="hint">Tap pages to select them. Hold one to move it.</p>${grid()}`}`,
+    after: () => {
+      S2.noNav();
+      const n = deleted.length ? 0 : sel.length;
+      document.body.insertAdjacentHTML('beforeend', `<div class="tools" role="toolbar" aria-label="Page tools">
+        <span class="tools__n ${n ? '' : 'muted'}" role="status">${n ? `${P.num(n)} selected` : 'Nothing selected'}</span>
+        <button class="px-btn px-btn--text px-sl px-focusable" ${n ? '' : 'disabled'}>${icon('rotate')}Rotate</button>
+        <button class="px-btn px-btn--text px-sl px-focusable" ${n ? '' : 'disabled'} data-del>${icon('del')}Delete</button></div>
+        <div class="app-gesture" aria-hidden="true"><i></i></div>`);
+      document.querySelector('[data-back]').addEventListener('click', () => P.go('S12', { doc: doc.id }));
+      document.querySelector('[data-done]').addEventListener('click', () => P.go('S12', { doc: doc.id }));
+      document.querySelectorAll('.px-page').forEach((b) => b.addEventListener('click', () => { b.classList.toggle('is-selected'); b.setAttribute('aria-pressed', b.classList.contains('is-selected')); }));
+      if (drag) {
+        // the lifted page: a copy of page 6 held over the slot before page 2 (DS page-grid drag state)
+        const src = document.querySelectorAll('.px-page')[drag.from], slot = document.querySelectorAll('.px-page')[drag.slot];
+        const g = src.cloneNode(true); g.classList.remove('is-ghost'); g.classList.add('is-dragging'); g.setAttribute('aria-hidden', 'true');
+        const sr = slot.getBoundingClientRect(), gr = document.querySelector('.grid').getBoundingClientRect();
+        Object.assign(g.style, { position: 'absolute', width: `${sr.width}px`, left: `${sr.left - gr.left - sr.width * 0.35}px`, top: `${sr.top - gr.top - sr.height * 0.12}px` });
+        document.querySelector('.grid').style.position = 'relative';
+        document.querySelector('.grid').appendChild(g); PlixPages.hydrate();
+      }
+      if (v === 'deleted') P.snackbar(`Deleted ${P.pages(sel.length)}`, [{ label: 'Undo' }], { ms: 1e9 });
+    }
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S02 versions · notes n002 + n003</title>
+<!-- Plix · S02 "What are you studying?" · 3 structurally different versions for Mikky (notes n002 "neat and well spaced" + n003 "I don't like this concept here", the top bar).
+     New file, review only. S02 and every shared file are unchanged. DS v0.2.3 tokens and components only; Phosphor via ../../../UI_Screens/_shared/icons.js (read only).
+     Refs (04_UI_Research/Selected_References.md, S02): Duolingo (full-width one-tap rows), Khan Academy (plain browsable list), Google Keep (chips under small headings), Babbel (one question, no account).
+     The 1-3 counter, the disabled 4th tap and the picks tray are our own (the reference set has no multi-select counter). All subjects are demo data. -->
+<link rel="stylesheet" href="../../../../03_Brand_Identity/shared/design-system/css/fonts.css">
+<link rel="stylesheet" href="../../../../03_Brand_Identity/shared/design-system/css/tokens.css">
+<link rel="stylesheet" href="../../../../03_Brand_Identity/shared/design-system/css/components.css">
+<style>
+/* ---------- bench (the page around the phone) ---------- */
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { min-height: 100vh; background: var(--plix-surface-container-low); color: var(--plix-ink); font: var(--plix-type-body-medium-weight) var(--plix-type-body-medium-size)/var(--plix-type-body-medium-line) var(--plix-font-sans); }
+.bench { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: var(--plix-space-10); max-width: 1180px; margin: 0 auto; padding: var(--plix-space-8) var(--plix-space-8); align-items: start; }
+.panel { display: grid; gap: var(--plix-space-8); position: sticky; top: var(--plix-space-8); }
+.panel h1 { margin: 0; font: var(--plix-type-headline-small-weight) var(--plix-type-headline-small-size)/var(--plix-type-headline-small-line) var(--plix-font-sans); }
+.panel__sub { margin: var(--plix-space-2) 0 0; color: var(--plix-ink-muted); }
+.ctl { display: grid; gap: var(--plix-space-4); min-width: 0; }
+.panel > *, .ctl > * { min-width: 0; }
+.ctl__label { margin: 0; color: var(--plix-ink-muted); font: var(--plix-type-title-small-weight) var(--plix-type-title-small-size)/var(--plix-type-title-small-line) var(--plix-font-sans); }
+.ctl .px-chips { gap: var(--plix-space-4); }
+.ctl .px-seg { max-width: 100%; grid-auto-columns: minmax(0, 1fr); }
+.ctl .px-seg__opt { min-width: 0; padding-left: var(--plix-space-2); padding-right: var(--plix-space-2); }
+.ideas { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--plix-space-5); }
+.ideas li { display: grid; grid-template-columns: var(--plix-space-8) minmax(0, 1fr); gap: var(--plix-space-4); color: var(--plix-ink-muted); }
+.ideas b { color: var(--plix-ink); font-weight: var(--plix-weight-semibold); }
+.ideas .k { font-weight: var(--plix-weight-bold); color: var(--plix-ink); }
+.ideas li.is-on .k { color: var(--plix-primary); }
+.pick { margin: 0; padding: var(--plix-space-5) var(--plix-space-6); border-radius: var(--plix-radius-card); background: var(--plix-surface); box-shadow: inset 0 0 0 var(--plix-border-hairline) var(--plix-line); }
+.pick b { font-weight: var(--plix-weight-semibold); }
+.stage { display: grid; justify-items: center; min-width: 0; }
+.sizer { position: relative; overflow: hidden; }
+.device { position: absolute; top: 0; left: 0; transform-origin: 0 0; padding: var(--plix-space-4); border-radius: calc(var(--plix-space-12) + var(--plix-space-4)); background: var(--plix-grey-900); box-shadow: inset 0 0 0 var(--plix-border-strong) var(--plix-grey-700); }
+
+/* ---------- the phone screen ---------- */
+.scr { position: relative; width: var(--w, 402px); height: var(--h, 874px); overflow: hidden; border-radius: var(--plix-space-12); background: var(--plix-background); color: var(--plix-ink); display: flex; flex-direction: column; font-family: var(--plix-font-sans); }
+.scr.is-android { border-radius: var(--plix-space-8); }
+.sb { flex: none; height: 54px; display: flex; align-items: center; justify-content: space-between; padding: 0 var(--plix-space-9) 0 var(--plix-space-9); font: var(--plix-weight-semibold) var(--plix-type-title-small-size)/1 var(--plix-font-sans); position: relative; }
+.sb__i { display: flex; gap: var(--plix-space-2); }
+.sb__i svg { width: var(--plix-icon-sm); height: var(--plix-icon-sm); }
+.sb__island { position: absolute; left: 50%; top: 11px; width: 124px; height: 36px; transform: translateX(-50%); border-radius: var(--plix-radius-full); background: var(--plix-grey-1000); }
+.is-android .sb { height: 36px; padding: 0 var(--plix-space-7) 0 var(--plix-space-8); }
+.is-android .sb__island { width: 12px; height: 12px; top: 12px; }
+.home { flex: none; height: 30px; display: grid; place-items: center; }
+.home i { width: 134px; height: 5px; border-radius: var(--plix-radius-full); background: var(--plix-ink); opacity: 0.9; }
+.is-android .home { height: 20px; }
+.is-android .home i { width: 108px; height: 4px; opacity: 0.6; }
+
+.body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
+.body::-webkit-scrollbar { display: none; }
+.foot { flex: none; padding: var(--plix-space-5) var(--plix-inset-screen) var(--plix-space-4); background: var(--plix-background); transition: box-shadow var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing); }
+.foot.is-over { box-shadow: inset 0 var(--plix-border-hairline) 0 var(--plix-line); }
+.end { height: var(--plix-space-8); }
+
+.ttl { margin: 0; overflow-wrap: anywhere; text-wrap: balance; font: var(--plix-type-headline-large-weight) var(--plix-type-headline-large-size)/var(--plix-type-headline-large-line) var(--plix-font-sans); letter-spacing: var(--plix-type-headline-large-tracking); }
+.lede { margin: var(--plix-space-4) 0 0; color: var(--plix-ink-muted); text-wrap: pretty; font: var(--plix-type-body-large-weight) var(--plix-type-body-large-size)/var(--plix-type-body-large-line) var(--plix-font-sans); }
+.sec { margin: 0; padding: var(--plix-space-8) var(--plix-inset-screen) var(--plix-space-4); color: var(--plix-ink-muted); font: var(--plix-type-title-small-weight) var(--plix-type-title-small-size)/var(--plix-type-title-small-line) var(--plix-font-sans); }
+.count { margin: 0; min-width: 0; color: var(--plix-ink-muted); font: var(--plix-type-body-medium-weight) var(--plix-type-body-medium-size)/var(--plix-type-body-medium-line) var(--plix-font-sans); font-variant-numeric: tabular-nums; }
+.count b { color: var(--plix-ink); font-weight: var(--plix-weight-semibold); }
+.mark { font-weight: var(--plix-weight-bold); }
+.none { display: flex; gap: var(--plix-space-5); margin: 0; padding: var(--plix-space-8) var(--plix-inset-screen); color: var(--plix-ink); font: var(--plix-type-body-large-weight) var(--plix-type-body-large-size)/var(--plix-type-body-large-line) var(--plix-font-sans); }
+.none svg { flex: none; width: var(--plix-icon-lg); height: var(--plix-icon-lg); color: var(--plix-ink-muted); margin-top: var(--plix-space-1); }
+.none span span { display: block; color: var(--plix-ink-muted); font-size: var(--plix-type-body-medium-size); line-height: var(--plix-type-body-medium-line); margin-top: var(--plix-space-2); }
+.px-search input { font: var(--plix-type-body-large-weight) var(--plix-type-body-large-size)/var(--plix-type-body-large-line) var(--plix-font-sans); }
+.px-search svg { flex: none; }
+.px-search .px-search__clear { appearance: none; border: 0; padding: 0; display: grid; place-items: center; cursor: pointer; flex: none; width: var(--plix-touch-target); height: var(--plix-touch-target); margin-right: calc(var(--plix-space-4) * -1); background: transparent; border-radius: var(--plix-radius-full); }
+.px-search .px-search__clear svg { width: var(--plix-icon-md); height: var(--plix-icon-md); }
+
+/* list rows (A and C): full-bleed press area, text on the 16 dp gutter, hairline divider inset to the text */
+.list { margin: 0; padding: 0; list-style: none; }
+.list li + li .row::after { content: ""; position: absolute; left: var(--plix-inset-screen); right: 0; top: 0; height: var(--plix-border-hairline); background: var(--plix-line); }
+.row { appearance: none; border: 0; margin: 0; width: 100%; position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--plix-space-6);
+  min-height: var(--plix-list-row-min-height); padding: var(--plix-space-5) var(--plix-inset-screen); background: transparent; color: var(--plix-ink); text-align: left; cursor: pointer;
+  font: var(--plix-type-body-large-weight) var(--plix-type-body-large-size)/var(--plix-type-body-large-line) var(--plix-font-sans); }
+.row__t { overflow-wrap: anywhere; }
+.row[aria-disabled="true"] { cursor: default; }
+.row[aria-disabled="true"] > * { opacity: var(--plix-state-disabled-content); }
+.row[aria-disabled="true"]::before { display: none; }
+.row .px-check__box { pointer-events: none; }
+.row[aria-checked="true"] .px-check__box { background: var(--plix-checkbox-checked-bg); box-shadow: inset 0 0 0 var(--plix-checkbox-border-width) var(--plix-checkbox-checked-border); }
+.row[aria-checked="true"] .px-check__box svg { opacity: 1; }
+.row[aria-checked="true"] .row__t { font-weight: var(--plix-weight-semibold); }
+.row__icon { width: var(--plix-icon-lg); height: var(--plix-icon-lg); display: grid; place-items: center; color: var(--plix-ink-muted); }
+.row__icon svg { width: var(--plix-icon-lg); height: var(--plix-icon-lg); }
+.row[aria-pressed="true"] .row__icon { color: var(--plix-primary); }
+.row[aria-pressed="true"] .row__t { font-weight: var(--plix-weight-semibold); }
+.row--link { color: var(--plix-link); font-weight: var(--plix-weight-semibold); }
+.row--link .row__icon { color: var(--plix-link); }
+
+/* ---------- A · calm list ---------- */
+.a-bar { flex: none; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; min-height: var(--plix-space-12); padding: 0 var(--plix-space-2); background: var(--plix-background); transition: box-shadow var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing); }
+.a-bar.is-scrolled { box-shadow: inset 0 calc(var(--plix-border-hairline) * -1) 0 var(--plix-line); }
+.a-bar .px-btn { justify-self: end; }
+.a-step { margin: 0; color: var(--plix-ink-muted); font: var(--plix-type-title-small-weight) var(--plix-type-title-small-size)/var(--plix-type-title-small-line) var(--plix-font-sans); font-variant-numeric: tabular-nums; }
+.a-head { padding: var(--plix-space-4) var(--plix-inset-screen) 0; }
+.a-search { padding: var(--plix-space-8) var(--plix-inset-screen) 0; }
+.a-foot { display: flex; align-items: center; justify-content: space-between; gap: var(--plix-space-6); }
+.a-foot .count { flex: 1 1 auto; }
+
+/* ---------- B · roomy grid ---------- */
+.b-top { flex: none; height: var(--plix-space-6); }
+/* title and subtitle left-aligned on the 16 dp gutter, full width, same left edge as "Popular" and the tiles (Mikky: no centre align) */
+.b-hero { display: grid; justify-items: start; text-align: left; padding: var(--plix-space-4) var(--plix-inset-screen) 0; }
+.b-hero img { display: block; width: 136px; height: auto; margin: 0 0 var(--plix-space-6) calc(var(--plix-space-8) * -1); } /* the art file has ~24 dp of air left of the books; pull it so the books meet the 16 dp edge */
+.b-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--plix-space-6); padding: var(--plix-space-8) var(--plix-inset-screen) var(--plix-space-5); }
+.b-head .sec { padding: 0; }
+.b-head .count { text-align: right; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--plix-space-4); padding: 0 var(--plix-inset-screen); margin: 0; list-style: none; }
+.grid li { display: grid; }
+.tile { appearance: none; border: 0; margin: 0; position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--plix-space-4);
+  min-height: var(--plix-space-13); padding: var(--plix-space-5) var(--plix-space-5) var(--plix-space-5) var(--plix-space-6); border-radius: var(--plix-radius-card); text-align: left; cursor: pointer;
+  background: var(--plix-chip-rest-bg); color: var(--plix-chip-rest-fg); box-shadow: inset 0 0 0 var(--plix-border-hairline) var(--plix-line-strong);
+  font: var(--plix-type-title-small-weight) var(--plix-type-title-small-size)/var(--plix-type-title-small-line) var(--plix-font-sans);
+  transition: transform var(--plix-duration-fast) var(--plix-motion-state-change-easing), background var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing), box-shadow var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing); }
+.tile span { overflow-wrap: anywhere; }
+.tile svg { width: var(--plix-icon-md); height: var(--plix-icon-md); }
+.tile i { width: var(--plix-icon-md); height: var(--plix-icon-md); display: block; }
+.tile:active:not([aria-disabled="true"]) { transform: scale(0.97); }
+.tile[aria-pressed="true"] { background: var(--plix-chip-selected-bg); color: var(--plix-chip-selected-fg); box-shadow: inset 0 0 0 var(--plix-chip-selected-border-width) var(--plix-chip-selected-border); }
+.tile[aria-pressed="true"] svg { color: var(--plix-primary); }
+.tile[aria-disabled="true"] { cursor: default; }
+.tile[aria-disabled="true"] > * { opacity: var(--plix-state-disabled-content); }
+.tile[aria-disabled="true"]::before { display: none; }
+.b-search { padding: calc(var(--plix-space-8) - var(--plix-space-1)) var(--plix-inset-screen) 0; margin-bottom: calc(var(--plix-space-1) * -1); } /* 24 from the subtitle to the drawn 44 dp field and from the field to "Popular" (.b-head's 24), net of the 2 dp hit-area air */
+
+/* ---------- B+ · grid with art (05b subject stickers, svg/subjects/) ----------
+   Tiles stay white with a neutral hairline; selected = white + 2 dp Orchid outline + a small Fill check in the corner (DS selected state, 2026-11-08).
+   Layout: art top-left, label below. Tested against art-left/label-right at 360 dp: there the label column is ~80 dp wide and
+   "Accounting", "Biochemistry" and "Mechanical Engineering" break mid-word; stacked, every label keeps the full tile width.
+   The sticker file has air around the object (cut edge + shadow), so the 48 dp image is pulled 4 dp up and left: the object's
+   edge lines up with the label, and the art reads at ~40 dp. */
+.v-bp .tile { box-shadow: inset 0 0 0 var(--plix-border-hairline) var(--plix-line-strong); }
+.v-bp .tile[aria-pressed="true"] { background: var(--plix-card-selected-bg); color: var(--plix-ink); box-shadow: inset 0 0 0 var(--plix-card-selected-border-width) var(--plix-card-selected-border); }
+.v-bp .tile__art { display: block; width: var(--plix-space-11); height: var(--plix-space-11); margin: calc(var(--plix-space-2) * -1) 0 calc(var(--plix-space-2) * -1) calc(var(--plix-space-2) * -1); }
+.v-bp .tile__check { position: absolute; top: var(--plix-space-4); right: var(--plix-space-4); width: var(--plix-icon-md); height: var(--plix-icon-md); color: var(--plix-list-row-selected-tick); }
+.v-bp .tile__check svg { width: var(--plix-icon-md); height: var(--plix-icon-md); color: inherit; }
+.v-bp .tile { grid-template-columns: minmax(0, 1fr); align-content: start; justify-items: start; gap: var(--plix-space-4); min-height: 0; padding: var(--plix-space-5); }
+/* the search field (B and B+): white + hairline at rest (Mikky: clean whites, no grey fills), the DS Orchid outline on focus */
+.v-grid .px-search { position: relative; isolation: isolate; box-sizing: border-box; min-height: var(--plix-search-height); gap: var(--plix-search-gap);
+  padding: 0 var(--plix-search-padding-end) 0 var(--plix-space-5); border-radius: var(--plix-search-radius); background: transparent; box-shadow: none; transition: none; }
+/* compact field, same as n006-s04 (Mikky, "too big"): the drawn field is 44 dp, inset 2 dp top and bottom inside the 48 dp hit area.
+   No outline transition: typing re-renders the field, so it would replay on every keystroke. */
+.v-grid .px-search::before { content: ""; position: absolute; z-index: -1; inset: var(--plix-space-1) 0; border-radius: var(--plix-search-radius);
+  background: var(--plix-search-bg); box-shadow: inset 0 0 0 var(--plix-search-border-width) var(--plix-search-border); }
+.v-grid .px-search:focus-within { background: transparent; box-shadow: none; }
+.v-grid .px-search:focus-within::before { box-shadow: inset 0 0 0 var(--plix-search-focused-border-width) var(--plix-search-focused-border); }
+.v-grid .px-search > svg { width: var(--plix-icon-md); height: var(--plix-icon-md); color: var(--plix-search-icon-color); }
+.v-grid .px-search input { min-height: var(--plix-search-height); }
+.b-foot { display: flex; align-items: center; justify-content: space-between; gap: var(--plix-space-6); }
+.b-foot .px-btn--text { margin-left: calc(var(--plix-button-text-padding-x) * -1); }
+
+/* ---------- C · search first ---------- */
+.c-head { padding: var(--plix-space-2) var(--plix-inset-screen) 0; }
+.c-step { display: flex; align-items: center; justify-content: space-between; min-height: var(--plix-touch-target); margin: 0 calc(var(--plix-space-4) * -1) var(--plix-space-2) 0; }
+.c-step p { margin: 0; color: var(--plix-ink-muted); font: var(--plix-type-title-small-weight) var(--plix-type-title-small-size)/var(--plix-type-title-small-line) var(--plix-font-sans); font-variant-numeric: tabular-nums; }
+.c-search { padding: var(--plix-space-8) var(--plix-inset-screen) 0; }
+.c-search .px-search { min-height: var(--plix-input-height); }
+.c-search .px-search input { min-height: var(--plix-input-height); }
+.c-hint { margin: var(--plix-space-4) 0 0; color: var(--plix-ink-muted); font: var(--plix-type-body-medium-weight) var(--plix-type-body-medium-size)/var(--plix-type-body-medium-line) var(--plix-font-sans); }
+.c-foot { display: grid; gap: var(--plix-space-5); }
+.tray { display: grid; gap: var(--plix-space-4); min-height: var(--plix-space-9); align-content: center; }
+.tray__chips { display: flex; flex-wrap: wrap; gap: var(--plix-space-4); }
+.tray .px-chip { height: auto; min-height: var(--plix-chip-height); white-space: normal; text-align: left; padding-top: var(--plix-space-2); padding-bottom: var(--plix-space-2); }
+.tray .px-chip span { overflow-wrap: anywhere; }
+.tray .px-chip { transition: opacity var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing), transform var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing); }
+@starting-style { .tray .px-chip.is-new { opacity: 0; transform: scale(0.95); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .tile, .tray .px-chip { transition: none; }
+  .tile:active:not([aria-disabled="true"]) { transform: none; }
+}
+
+/* ---------- bench at phone width ---------- */
+@media (max-width: 900px) {
+  .bench { grid-template-columns: minmax(0, 1fr); padding: var(--plix-space-6); gap: var(--plix-space-8); }
+  .panel { position: static; }
+}
+</style>
+</head>
+<body data-theme="light">
+<script src="../../../UI_Screens/_shared/icons.js"></script>
+<div class="bench">
+  <aside class="panel" aria-label="Version controls">
+    <div>
+      <h1>S02 What are you studying?</h1>
+      <p class="panel__sub">Notes n002 (neat and well spaced) and n003 (the top bar). Three layouts, each with its own top bar, plus B+ (Mikky picked B; B+ adds a subject sticker to every tile). Tap rows, tiles and chips; type in search.</p>
+    </div>
+    <div class="ctl">
+      <p class="ctl__label" id="l-ver">Version</p>
+      <div class="px-chips" role="group" aria-labelledby="l-ver" data-ctl="ver"></div>
+    </div>
+    <div class="ctl">
+      <p class="ctl__label" id="l-state">State</p>
+      <div class="px-chips" role="group" aria-labelledby="l-state" data-ctl="state"></div>
+    </div>
+    <div class="ctl">
+      <p class="ctl__label" id="l-theme">Theme</p>
+      <div class="px-seg px-seg--block" role="radiogroup" aria-labelledby="l-theme" data-ctl="theme"></div>
+    </div>
+    <div class="ctl">
+      <p class="ctl__label" id="l-w">Screen width (dp)</p>
+      <div class="px-seg px-seg--block" role="radiogroup" aria-labelledby="l-w" data-ctl="w"></div>
+    </div>
+    <ul class="ideas" id="ideas" aria-label="The versions"></ul>
+    <p class="pick"><b>My pick: C.</b> It shows the least at once, so it reads calmest, and it answers the one thing the references never showed us: you can see your picks right above Continue. Long subject names wrap inside the tray instead of breaking a grid. A is the safe runner-up.</p>
+  </aside>
+  <main class="stage" aria-label="Phone preview">
+    <div class="sizer" id="sizer"><div class="device" id="device"><div class="scr" id="scr"></div></div></div>
+  </main>
+</div>
+<script>
+(() => {
+  'use strict';
+  const I = window.PlixIcons || {};
+  const icon = (k) => I[k] || '';
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const MAX = 3;
+
+  // ---------- demo data (made up; real course names at Nigerian universities) ----------
+  const ALL = ['Accounting', 'Agricultural and Bioresources Engineering', 'Agricultural Economics', 'Agricultural Economics and Extension Services', 'Anatomy', 'Architecture', 'Banking and Finance',
+    'Biochemistry', 'Botany', 'Business Administration', 'Chemical Engineering', 'Chemistry', 'Civil Engineering', 'Computer Engineering', 'Computer Science', 'Dentistry', 'Ecology', 'Economics',
+    'Economics Education', 'Electrical and Electronics Engineering', 'Electrical Engineering', 'English', 'Estate Management', 'Geography', 'Geology', 'History and International Studies', 'Home Economics',
+    'Industrial Chemistry', 'Law', 'Mass Communication', 'Mathematics', 'Mechanical Engineering', 'Medical Laboratory Science', 'Medicine and Surgery', 'Microbiology', 'Nursing', 'Pharmacy', 'Philosophy',
+    'Physics', 'Physiology', 'Political Science', 'Psychology', 'Public Administration', 'Science Laboratory Technology', 'Sociology', 'Statistics', 'Theatre Arts', 'Zoology'];
+  const DATA = {
+    demo: {
+      groups: [['Health', ['Medicine and Surgery', 'Nursing', 'Pharmacy']], ['Sciences', ['Computer Science', 'Biochemistry', 'Microbiology']],
+        ['Engineering and building', ['Mechanical Engineering', 'Electrical Engineering', 'Architecture']], ['Law, business and society', ['Law', 'Economics', 'Accounting', 'Political Science', 'Mass Communication']]],
+      tiles: ['Computer Science', 'Medicine and Surgery', 'Law', 'Economics', 'Accounting', 'Nursing', 'Pharmacy', 'Biochemistry', 'Mass Communication', 'Mechanical Engineering'],
+      top: ['Computer Science', 'Medicine and Surgery', 'Law', 'Economics', 'Accounting', 'Nursing'],
+    },
+    worst: {
+      groups: [['Health', ['Medicine and Surgery', 'Medical Laboratory Science', 'Nursing']], ['Sciences', ['Science Laboratory Technology', 'Biochemistry', 'Computer Science']],
+        ['Engineering and building', ['Agricultural and Bioresources Engineering', 'Electrical and Electronics Engineering', 'Architecture']],
+        ['Law, business and society', ['Agricultural Economics and Extension Services', 'History and International Studies', 'Law', 'Mass Communication']]],
+      tiles: ['Agricultural and Bioresources Engineering', 'Medicine and Surgery', 'Agricultural Economics and Extension Services', 'Law', 'Electrical and Electronics Engineering', 'Science Laboratory Technology', 'History and International Studies', 'Nursing', 'Theatre Arts', 'Computer Science'],
+      top: ['Agricultural and Bioresources Engineering', 'Agricultural Economics and Extension Services', 'Electrical and Electronics Engineering', 'Medicine and Surgery', 'Science Laboratory Technology', 'Law'],
+    },
+  };
+  // B+ art: one 05b subject sticker per subject (svg/subjects/<slug>.svg, -dark.svg in dark)
+  const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const artSrc = (s) => `../../../../05b_Illustration/svg/subjects/${slug(s)}${S.theme === 'dark' ? '-dark' : ''}.svg`;
+  const STATES = [
+    ['none', 'None picked', { picks: [], query: '' }],
+    ['two', '2 picked', { picks: ['Computer Science', 'Economics'], query: '' }],
+    ['three', '3 picked', { picks: ['Computer Science', 'Economics', 'Accounting'], query: '' }],
+    ['search', 'Search', { picks: ['Computer Science'], query: 'eco', searching: true }],
+    ['nomatch', 'No results', { picks: ['Computer Science'], query: 'astrobotany', searching: true }],
+    ['worst', 'Worst case', { picks: ['Agricultural and Bioresources Engineering', 'Agricultural Economics and Extension Services', 'Electrical and Electronics Engineering'], query: '', worst: true }],
+  ];
+  const VERSIONS = [
+    ['A', 'Calm list', 'Grouped, checkable rows on an iOS settings rhythm; the top bar is a quiet centred “1 of 3” plus Skip. Why: one clean left edge that never goes ragged, even with long names.', 'List'],
+    ['B', 'Roomy grid', 'Title and art on the 16 dp edge, search right under them (typing filters the tiles), then two even columns of 64 dp tiles; no top bar, Skip sits beside Continue. Why: the biggest targets and the most visual.', 'Grid'],
+    ['BP', 'Grid with art', 'B, with a 40 dp sticker on every subject tile (05b, one object per subject, 48 drawn). Art top-left, label below, so long names keep the full tile width. Selected = white + Orchid outline + a Fill check in the corner; the search field is white with a hairline.', 'Grid with art', 'B+'],
+    ['C', 'Search first', 'Big search, six top picks, “See all” for the rest, and picks collect in a tray above Continue; “1 of 3” and Skip share a line over the title. Why: least on screen, and the count is the picks themselves.', 'Search'],
+  ];
+  const SIZES = [['402', 402, 874, '402 iPhone'], ['360', 360, 800, '360'], ['412', 412, 915, '412']];
+
+  const q = new URLSearchParams(location.search);
+  const S = { ver: (q.get('v') || 'A').toUpperCase().replace(/[+ ]$/, 'P'), state: q.get('state') || 'none', theme: q.get('theme') === 'dark' ? 'dark' : 'light', w: q.get('w') || '402',
+    picks: [], query: '', searching: false, worst: false, seeAll: false, fresh: '' };
+  if (!VERSIONS.some((v) => v[0] === S.ver)) S.ver = 'A';
+  if (!SIZES.some((s) => s[0] === S.w)) S.w = '402';
+  const applyState = (id) => {
+    const st = STATES.find((x) => x[0] === id) || STATES[0];
+    S.state = st[0]; S.picks = [...st[2].picks]; S.query = st[2].query; S.searching = !!st[2].searching; S.worst = !!st[2].worst; S.seeAll = false; S.fresh = '';
+  };
+  applyState(S.state);
+
+  // ---------- shared builders ----------
+  const full = () => S.picks.length >= MAX;
+  const isOn = (s) => S.picks.includes(s);
+  const off = (s) => full() && !isOn(s);
+  const data = () => DATA[S.worst ? 'worst' : 'demo'];
+  const results = () => {
+    const t = S.query.trim().toLowerCase();
+    if (!t) return [];
+    return ALL.filter((s) => s.toLowerCase().includes(t)).sort((a, b) => (b.toLowerCase().startsWith(t) - a.toLowerCase().startsWith(t)) || a.localeCompare(b));
+  };
+  const hl = (s) => {
+    const t = S.query.trim(); const i = t ? s.toLowerCase().indexOf(t.toLowerCase()) : -1;
+    return i < 0 ? esc(s) : `${esc(s.slice(0, i))}<span class="mark">${esc(s.slice(i, i + t.length))}</span>${esc(s.slice(i + t.length))}`;
+  };
+  const REASON = 'That’s 3. Remove one to pick another.';
+  const dis = (s) => off(s) ? ' aria-disabled="true" aria-describedby="why"' : '';
+  const search = (ph, o = {}) => `<label class="px-search ${o.cls || ''}"><span class="px-vh">Search subjects</span>${icon('search')}<input type="search" data-q placeholder="${esc(ph)}" value="${esc(S.query)}" autocomplete="off" enterkeyhint="search">` +
+    `<button class="px-search__clear px-sl px-focusable" type="button" data-clear aria-label="Clear search">${icon('xCircleFill') || icon('close')}</button></label>`;
+  const noMatch = () => `<p class="none" role="status">${icon('search')}<span>No subject matches “${esc(S.query.trim())}”.<span>Try a shorter word, or pick the closest field.</span></span></p>`;
+  const textBtn = (label, attr = '') => `<button type="button" class="px-btn px-btn--text px-sl px-focusable" ${attr}>${esc(label)}</button>`;
+  const cont = (o = {}) => `<button type="button" class="px-btn px-btn--filled px-focusable ${o.block ? 'px-btn--block' : ''}" data-continue${S.picks.length ? '' : ' disabled'}>Continue</button>`;
+  const countLine = () => {
+    const n = S.picks.length;
+    if (!n) return '<p class="count" aria-live="polite">Pick up to 3</p>';
+    if (n >= MAX) return `<p class="count" id="why" aria-live="polite"><b class="plix-num">3</b> of 3. Remove one to pick another.</p>`;
+    return `<p class="count" aria-live="polite"><b class="plix-num">${n}</b> of 3 picked</p>`;
+  };
+  const extras = (shown) => S.picks.filter((p) => !shown.includes(p));
+
+  // ---------- A · calm list ----------
+  const aRow = (s, label) => `<li><button type="button" class="row px-sl px-focusable" role="checkbox" aria-checked="${isOn(s)}" data-pick="${esc(s)}"${dis(s)}>` +
+    `<span class="row__t" dir="auto">${label || esc(s)}</span><span class="px-check__box" aria-hidden="true">${icon('tick')}</span></button></li>`;
+  function renderA() {
+    const top = `<header class="a-bar" id="abar">${'<span></span>'}<p class="a-step">1 of 3</p>${textBtn('Skip', 'data-skip')}</header>`;
+    let body = `<div class="a-head"><h1 class="ttl">What are you studying?</h1><p class="lede">Pick up to 3. We'll show matching notes first.</p></div><div class="a-search">${search('Search subjects')}</div>`;
+    if (S.query.trim()) {
+      const r = results();
+      body += r.length ? `<h2 class="sec">Results for “${esc(S.query.trim())}”</h2><ul class="list" role="group" aria-label="Results">${r.map((s) => aRow(s, hl(s))).join('')}</ul>` : noMatch();
+    } else {
+      const shown = data().groups.flatMap((g) => g[1]);
+      const ex = extras(shown);
+      if (ex.length) body += `<h2 class="sec">Your picks</h2><ul class="list" role="group" aria-label="Your picks">${ex.map((s) => aRow(s)).join('')}</ul>`;
+      body += data().groups.map(([g, list]) => `<h2 class="sec">${esc(g)}</h2><ul class="list" role="group" aria-label="${esc(g)}">${list.map((s) => aRow(s)).join('')}</ul>`).join('');
+    }
+    body += '<div class="end"></div>';
+    const foot = `<div class="a-foot">${countLine()}${cont()}</div>`;
+    return { top, body, foot };
+  }
+
+  // ---------- B · roomy grid ----------
+  const tile = (s, label) => (S.ver === 'BP'
+    ? `<li><button type="button" class="tile px-sl px-focusable" aria-pressed="${isOn(s)}" data-pick="${esc(s)}"${dis(s)}><img class="tile__art" src="${artSrc(s)}" alt="" width="48" height="48" decoding="async"><span dir="auto">${label || esc(s)}</span>${isOn(s) ? `<span class="tile__check" aria-hidden="true">${icon('checkCircleFill')}</span>` : ''}</button></li>`
+    : `<li><button type="button" class="tile px-sl px-focusable" aria-pressed="${isOn(s)}" data-pick="${esc(s)}"${dis(s)}><span dir="auto">${label || esc(s)}</span>${isOn(s) ? icon('checkCircleFill') : '<i aria-hidden="true"></i>'}</button></li>`);
+  function renderB() {
+    const art = `../../../../05b_Illustration/svg/s02-studying${S.theme === 'dark' ? '-dark' : ''}.svg`;
+    const n = S.picks.length;
+    const status = n ? `<p class="count" aria-live="polite"><b class="plix-num">${n}</b> of 3</p>` : '';
+    // search sits under the subtitle (Mikky, n002 round 3); typing filters the tiles in place, art and all
+    const top = '<div class="b-top"></div>'; let body = '';
+    const t = S.query.trim();
+    body += `<div class="b-hero">${S.ver === 'BP' ? '' : `<img id="art" src="${art}" alt="" width="136" height="96">`}<h1 class="ttl">What are you studying?</h1><p class="lede">Pick up to 3. We'll show matching notes first.</p></div>`;
+    body += `<div class="b-search">${search('Search subjects')}</div>`;
+    if (t) {
+      const r = results();
+      const st = full() ? `<p class="count" id="why" aria-live="polite"><b class="plix-num">3</b> of 3</p>` : status;
+      body += r.length ? `<div class="b-head"><h2 class="sec">Results for “${esc(t)}”</h2>${st}</div><ul class="grid" role="group" aria-label="Results">${r.map((x) => tile(x, hl(x))).join('')}</ul>` : noMatch();
+    } else {
+      const list = data().tiles; const ex = extras(list);
+      body += `<div class="b-head"><h2 class="sec" ${full() ? 'id="why"' : ''}>${full() ? REASON : 'Popular'}</h2>${full() ? '' : status}</div>`;
+      body += `<ul class="grid" role="group" aria-label="Popular subjects">${[...ex, ...list].map((x) => tile(x)).join('')}</ul>`;
+    }
+    body += '<div class="end"></div>';
+    const foot = `<div class="b-foot">${textBtn('Skip', 'data-skip')}${cont()}</div>`;
+    return { top, body, foot };
+  }
+
+  // ---------- C · search first ----------
+  const cRow = (s, label) => `<li><button type="button" class="row px-sl px-focusable" aria-pressed="${isOn(s)}" data-pick="${esc(s)}"${dis(s)}>` +
+    `<span class="row__t" dir="auto">${label || esc(s)}</span><span class="row__icon" aria-hidden="true">${isOn(s) ? icon('checkCircleFill') : icon('plus')}</span></button></li>`;
+  function renderC() {
+    const top = '';
+    let body = `<div class="c-head"><div class="c-step"><p>1 of 3</p>${textBtn('Skip', 'data-skip')}</div><h1 class="ttl">What are you studying?</h1></div>` +
+      `<div class="c-search">${search('Search subjects or courses')}<p class="c-hint">Pick up to 3. We'll show matching notes first.</p></div>`;
+    const t = S.query.trim();
+    if (t) {
+      const r = results();
+      body += r.length ? `<h2 class="sec">Results for “${esc(t)}”</h2><ul class="list" role="group" aria-label="Results">${r.map((s) => cRow(s, hl(s))).join('')}</ul>` : noMatch();
+    } else {
+      body += `<h2 class="sec">Most picked</h2><ul class="list" role="group" aria-label="Most picked">${data().top.map((s) => cRow(s)).join('')}</ul>`;
+      if (S.seeAll) {
+        const rest = ALL.filter((s) => !data().top.includes(s));
+        body += `<h2 class="sec">All subjects, A to Z</h2><ul class="list" role="group" aria-label="All subjects">${rest.map((s) => cRow(s)).join('')}</ul>`;
+      } else {
+        body += `<ul class="list"><li><button type="button" class="row row--link px-sl px-focusable" data-seeall aria-expanded="false"><span class="row__t">See all subjects</span><span class="row__icon" aria-hidden="true">${icon('down')}</span></button></li></ul>`;
+      }
+    }
+    body += '<div class="end"></div>';
+    const n = S.picks.length;
+    const chips = S.picks.map((s) => `<button type="button" class="px-chip px-chip--input px-sl px-focusable ${S.fresh === s ? 'is-new' : ''}" aria-pressed="true" data-pick="${esc(s)}" aria-label="Remove ${esc(s)}">${icon('tick')}<span dir="auto">${esc(s)}</span>${icon('close')}</button>`).join('');
+    const line = !n ? '<p class="count" aria-live="polite">Your picks will collect here.</p>'
+      : n >= MAX ? `<p class="count" id="why" aria-live="polite"><b class="plix-num">3</b> of 3. Tap one to remove it.</p>`
+        : `<p class="count" aria-live="polite"><b class="plix-num">${n}</b> of 3 picked. Tap one to remove it.</p>`;
+    const foot = `<div class="c-foot"><div class="tray" aria-label="Your picks">${n ? `<div class="tray__chips">${chips}</div>` : ''}${line}</div>${cont({ block: true })}</div>`;
+    return { top, body, foot };
+  }
+
+  // ---------- render ----------
+  const scr = document.getElementById('scr');
+  const statusBar = () => `<div class="sb" aria-hidden="true"><span class="plix-num">9:30</span><span class="sb__island"></span><span class="sb__i">
+    <svg viewBox="0 0 16 16"><path d="M8 13.5 1.2 6.3a9.6 9.6 0 0 1 13.6 0Z" fill="currentColor"/></svg>
+    <svg viewBox="0 0 16 16"><path d="M14.5 2v12H2.5Z" fill="currentColor"/></svg>
+    <svg viewBox="0 0 16 16"><rect x="4.5" y="1.5" width="7" height="13" rx="1.5" fill="none" stroke="currentColor"/><rect x="6" y="5" width="4" height="8" rx=".5" fill="currentColor"/></svg></span></div>`;
+
+  function render(keepFocus) {
+    const prev = scr.querySelector('.body'); const scroll = prev ? prev.scrollTop : 0;
+    const active = document.activeElement; const hadQ = active && active.matches && active.matches('[data-q]'); const caret = hadQ ? active.selectionStart : 0;
+    const v = { A: renderA, B: renderB, BP: renderB, C: renderC }[S.ver]();
+    const size = SIZES.find((s) => s[0] === S.w);
+    scr.style.setProperty('--w', `${size[1]}px`); scr.style.setProperty('--h', `${size[2]}px`);
+    scr.classList.toggle('is-android', S.w !== '402');
+    scr.setAttribute('data-theme', S.theme);
+    scr.classList.toggle('v-bp', S.ver === 'BP'); scr.classList.toggle('v-grid', S.ver === 'B' || S.ver === 'BP');
+    scr.innerHTML = `${statusBar()}${v.top}<div class="body" tabindex="-1">${v.body}</div><div class="foot">${v.foot}</div><div class="home" aria-hidden="true"><i></i></div>`;
+    const body = scr.querySelector('.body');
+    if (keepFocus) body.scrollTop = scroll;
+    if (keepFocus && hadQ) { const inp = scr.querySelector('[data-q]'); if (inp) { inp.focus({ preventScroll: true }); try { inp.setSelectionRange(caret, caret); } catch (e) { /* type=search */ } } }
+    S.fresh = ''; // the tray chip enters once, not on every re-render
+    untileArt();
+    body.addEventListener('scroll', edges, { passive: true });
+    edges();
+    syncControls();
+    fit();
+  }
+  function edges() {
+    const body = scr.querySelector('.body'); if (!body) return;
+    scr.querySelector('.foot')?.classList.toggle('is-over', body.scrollHeight - body.scrollTop - body.clientHeight > 1);
+    scr.querySelector('#abar')?.classList.toggle('is-scrolled', body.scrollTop > 0);
+  }
+  // the 05b art ships with its sticker backing tile; the app strips it (P.untile in _shared/common.js), so do the same here
+  const artCache = {};
+  async function untileArt() {
+    const img = scr.querySelector('#art'); if (!img) return;
+    const src = img.getAttribute('src');
+    try {
+      if (!artCache[src]) {
+        const svg = (await (await fetch(src)).text()).replace(/<g><rect x="8" y="8"[^>]*rx="22"[^>]*\/><\/g>/, '');
+        artCache[src] = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }));
+      }
+      if (img.isConnected) img.src = artCache[src];
+    } catch (e) { /* keep the file as it is */ }
+  }
+
+  // ---------- interaction ----------
+  scr.addEventListener('click', (e) => {
+    const t = e.target.closest('button'); if (!t || t.disabled) return;
+    if (t.hasAttribute('data-pick')) {
+      const s = t.getAttribute('data-pick');
+      if (isOn(s)) { S.picks = S.picks.filter((p) => p !== s); S.fresh = ''; }
+      else if (!full()) { S.picks.push(s); S.fresh = s; }
+      else { const why = scr.querySelector('#why'); if (why) why.animate([{ opacity: 0.4 }, { opacity: 1 }], { duration: 300, easing: 'ease-out' }); return; }
+      render(true); return;
+    }
+    if (t.hasAttribute('data-clear')) { S.query = ''; render(true); scr.querySelector('[data-q]')?.focus(); return; }
+    if (t.hasAttribute('data-cancel')) { S.query = ''; S.searching = false; render(false); return; }
+    if (t.hasAttribute('data-seeall')) { S.seeAll = true; render(true); return; }
+  });
+  scr.addEventListener('input', (e) => { if (e.target.matches('[data-q]')) { S.query = e.target.value; render(true); } });
+  scr.addEventListener('keydown', (e) => { if (e.key === 'Escape' && (S.ver === 'B' || S.ver === 'BP') && S.query) { S.query = ''; render(true); } });
+
+  // ---------- bench controls ----------
+  const seg = (name, items, cur) => items.map(([id, label]) => `<button type="button" class="px-seg__opt px-sl px-focusable" role="radio" aria-checked="${id === cur}" data-${name}="${id}">${icon('tick')}<span>${esc(label)}</span></button>`).join('');
+  function syncControls() {
+    // four versions: chips, not a segmented control (the DS segmented control is for 2-3 options)
+    document.querySelector('[data-ctl="ver"]').innerHTML = VERSIONS.map((v) => `<button type="button" class="px-chip px-sl px-focusable" aria-pressed="${v[0] === S.ver}" data-ver="${v[0]}">${v[0] === S.ver ? icon('tick') : ''}<span>${esc(`${v[4] || v[0]} · ${v[3]}`)}</span></button>`).join('');
+    document.querySelector('[data-ctl="theme"]').innerHTML = seg('theme', [['light', 'Light'], ['dark', 'Dark']], S.theme);
+    document.querySelector('[data-ctl="w"]').innerHTML = seg('w', SIZES.map((s) => [s[0], s[3]]), S.w);
+    document.querySelector('[data-ctl="state"]').innerHTML = STATES.map(([id, label]) => `<button type="button" class="px-chip px-sl px-focusable" aria-pressed="${id === S.state}" data-state="${id}">${id === S.state ? icon('tick') : ''}<span>${esc(label)}</span></button>`).join('');
+    document.getElementById('ideas').innerHTML = VERSIONS.map(([k, name, line, , shown]) => `<li class="${k === S.ver ? 'is-on' : ''}"><span class="k">${shown || k}</span><span><b>${esc(name)}.</b> ${esc(line)}</span></li>`).join('');
+    const u = new URL(location.href); u.searchParams.set('v', S.ver); u.searchParams.set('state', S.state); u.searchParams.set('theme', S.theme); u.searchParams.set('w', S.w);
+    history.replaceState(null, '', u);
+  }
+  document.querySelector('.panel').addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    const keep = document.activeElement === b ? b.getAttribute('data-ver') || b.getAttribute('data-state') || b.getAttribute('data-theme') || b.getAttribute('data-w') : null;
+    if (b.dataset.ver) { S.ver = b.dataset.ver; applyState(S.state); }
+    else if (b.dataset.state) applyState(b.dataset.state);
+    else if (b.dataset.theme) S.theme = b.dataset.theme;
+    else if (b.dataset.w) S.w = b.dataset.w;
+    else return;
+    render(false);
+    if (keep) document.querySelector(`.panel [data-ver="${keep}"], .panel [data-state="${keep}"], .panel [data-theme="${keep}"], .panel [data-w="${keep}"]`)?.focus();
+  });
+
+  // scale the phone to fit the stage (layout box follows the scaled size, so the page never scrolls sideways)
+  function fit() {
+    const dev = document.getElementById('device'); const sizer = document.getElementById('sizer');
+    const stage = document.querySelector('.stage');
+    const w = dev.offsetWidth; const h = dev.offsetHeight;
+    const narrow = window.innerWidth <= 900;
+    const availW = stage.clientWidth; const availH = narrow ? Infinity : window.innerHeight - 48;
+    const s = Math.min(1, availW / w, availH / h);
+    dev.style.transform = `scale(${s})`;
+    sizer.style.width = `${Math.floor(w * s)}px`; sizer.style.height = `${Math.floor(h * s)}px`;
+  }
+  window.addEventListener('resize', fit);
+  render(false);
+  window.N002 = { S, render, applyState };
+})();
+</script>
+</body>
+</html>

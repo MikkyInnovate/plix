@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S11 Folder · A The pile</title>
+<!-- Phase 06 slice 2 · Direction A "The pile". Demo data only.
+     Grounded in: Material Files (a plain list under the folder title with one ⋯ for the folder itself; structure only, the look is S10's pile grid),
+     Amaze (folder actions kept in one overflow, not on every row). The folder is the same grid as Documents, so opening it feels like zooming in. -->
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/fonts.css">
+<link rel="stylesheet" href="../_shared/emoji.css">
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/tokens.css">
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/components.css">
+<link rel="stylesheet" href="../_shared/app.css">
+<link rel="stylesheet" href="../_shared/nav.css">
+<link rel="stylesheet" href="../_shared/pile.css">
+<link rel="stylesheet" href="../_shared/slice-2/s2.css">
+<style>
+  .head { padding: 0 var(--plix-inset-screen); }
+  .head__meta { margin: 0; color: var(--plix-ink-muted); font: var(--plix-type-body-medium-weight) var(--plix-type-body-medium-size)/var(--plix-type-body-medium-line) var(--plix-font-sans); font-variant-numeric: tabular-nums; }
+  .px-appbar__title { -webkit-line-clamp: 1; }
+  .head__title { margin: 0 0 var(--plix-space-1); overflow-wrap: anywhere; font: var(--plix-type-headline-medium-weight) var(--plix-type-headline-medium-size)/var(--plix-type-headline-medium-line) var(--plix-font-sans); letter-spacing: var(--plix-type-headline-medium-tracking); }
+  .head .px-skel--title { width: 60%; }
+  .px-banner--offline { margin-bottom: var(--plix-space-4); }
+</style>
+</head>
+<body>
+<script src="../_shared/icons.js"></script>
+<script src="../_shared/data.js"></script>
+<script src="../_shared/slice-2/s2-data.js"></script>
+<script src="../_shared/pages.js"></script>
+<script src="../_shared/nav.js"></script>
+<script src="../_shared/app.js"></script>
+<script src="../_shared/common.js"></script>
+<script src="../_shared/pile.js"></script>
+<script src="../_shared/slice-2/s2.js"></script>
+<script>
+  const { icon, esc, params, offline, loading } = P;
+  const F = S2.D.folder;
+  const empty = params.state === 'empty';
+  // the folder's documents: the real S10 document where one exists (same pile, same sessions), otherwise the folder's own demo rows
+  const docs = (F.docs || P.data.docs).map((d) => P.data.docs.find((x) => x.id === d.id) || d);
+  if (offline && docs[0]) docs[0].sync = 'waiting';
+  const size = docs.reduce((a, d) => a + d.mb, 0);
+
+  P.mount({
+    screen: 'S11', dir: 'a',
+    render: () => `
+      <div class="app-bar"><div class="px-appbar"><button class="px-iconbtn px-sl px-focusable" aria-label="Back to Library" data-back>${icon('back')}</button>
+        <h2 class="px-appbar__title t-fade" aria-hidden="true" dir="auto">${esc(F.name)}</h2>
+        <div class="px-appbar__actions"><button class="px-iconbtn px-sl px-focusable" aria-label="Folder options" aria-haspopup="menu" data-more>${icon('more')}</button></div></div></div>
+      ${offline ? P.offlineBanner() : ''}
+      <div class="head">${loading ? '<span class="px-skel px-skel--title" aria-hidden="true"></span>' : `<h1 class="head__title" dir="auto">${esc(F.name)}</h1>
+        <p class="head__meta">${empty ? 'No documents yet' : `${P.pl(docs.length, 'document', 'documents')} · ${P.mb(size)}`}</p>`}</div>
+      ${loading ? `<div class="piles" role="status" aria-label="Loading this folder">${S2.skelTile().repeat(4)}</div>`
+        : empty ? `<div class="px-empty px-empty--compact s2-state">${P.art('s11-empty-folder')}<p class="px-empty__head">Move documents here.</p>
+            <p class="px-empty__body">Open a document, then choose Move to folder in its menu.</p></div>`
+        : `<div class="piles">${docs.map((d) => S2.docTile(d)).join('')}</div>`}
+      <div class="app-pad"></div>`,
+    fab: () => P.fab('Scan', 'scanFilled', 'Scan'),
+    after: () => {
+      document.querySelector('[data-back]').addEventListener('click', () => P.go('S10'));
+      const more = document.querySelector('[data-more]');
+      const open = () => P.menu(more, [
+        { label: 'Rename folder', icon: 'rename', run: () => S2.go('S11-dialogs', { v: 'rename' }) },
+        '-', { label: 'Delete folder', icon: 'del', danger: true, run: () => S2.go('S11-dialogs', { v: 'delete' }) }], 'app-menu--top');
+      more.addEventListener('click', open);
+      if (S2.v === 'menu') { open(); document.activeElement.blur(); }
+    }
+  });
+</script>
+</body>
+</html>

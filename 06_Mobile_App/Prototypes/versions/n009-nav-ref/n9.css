@@ -1,0 +1,252 @@
+/* n009 · Nav from the reference (2026-11-08). Preview only: nothing here ships. Tokens only (var(--plix-*)); --r-* and --n9-* are local knobs.
+   The grid is the locked one from nav.css (margin 16, gap 8, Scan 56, capsule 56 tall, inset 4, 12 above the 16 dp gesture band); n9.js does the arithmetic. */
+
+/* ---------- page ---------- */
+html { -webkit-text-size-adjust: 100%; }
+body.n9 { margin: 0; min-height: 100vh; overflow-x: hidden; --plix-font-sans: "Inter", "Plix Sans", system-ui, sans-serif; font-family: var(--plix-font-sans); } /* lint-ok: Inter for this preview, as n007-look */
+.n9-grid { display: grid; grid-template-columns: auto minmax(0, 420px); gap: var(--plix-space-11); justify-content: center; align-items: start;
+  padding: var(--plix-space-9) var(--plix-space-9) 0; max-width: 1180px; margin: 0 auto; box-sizing: border-box; }
+.n9-stage { display: grid; justify-items: center; min-width: 0; }
+.n9-panel { display: grid; gap: var(--plix-space-9); min-width: 0; }
+.n9-head h1 { margin: 0; font: var(--plix-type-headline-medium-weight) var(--plix-type-headline-medium-size)/var(--plix-type-headline-medium-line) var(--plix-font-sans);
+  letter-spacing: var(--plix-type-headline-medium-tracking); }
+.n9-head p { margin: var(--plix-space-2) 0 0; color: var(--plix-ink-muted);
+  font: var(--plix-type-body-medium-weight) var(--plix-type-body-medium-size)/var(--plix-type-body-medium-line) var(--plix-font-sans); }
+.n9-label { margin: 0 0 var(--plix-space-4); font: var(--plix-type-title-small-weight) var(--plix-type-title-small-size)/var(--plix-type-title-small-line) var(--plix-font-sans); }
+.n9-why { margin: var(--plix-space-4) 0 0; color: var(--plix-ink-muted);
+  font: var(--plix-type-body-medium-weight) var(--plix-type-body-medium-size)/var(--plix-type-body-medium-line) var(--plix-font-sans); }
+.n9-why b { color: var(--plix-ink); font-weight: var(--plix-weight-semibold); }
+.n9-why code { font-size: var(--plix-type-body-small-size); }
+.n9-label + .n9-sub { margin-top: 0; }
+.n9-sub { margin: var(--plix-space-6) 0 var(--plix-space-3); color: var(--plix-ink-muted); font: var(--plix-type-label-medium-weight) var(--plix-type-label-medium-size)/var(--plix-type-label-medium-line) var(--plix-font-sans); }
+.n9-ctl + .n9-ctl { padding-top: var(--plix-space-9); box-shadow: inset 0 var(--plix-border-hairline) 0 var(--plix-line); }
+.n9-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--plix-space-6); }
+.n9-row { display: flex; align-items: center; justify-content: space-between; gap: var(--plix-space-6); margin-top: var(--plix-space-6); }
+.n9-row .n9-label { margin: 0; }
+.n9-acts { display: flex; flex-wrap: wrap; gap: var(--plix-space-4); margin-top: var(--plix-space-7); }
+.n9-pick { padding-top: var(--plix-space-6); box-shadow: inset 0 var(--plix-border-hairline) 0 var(--plix-line); }
+.n9-pick h2 { margin: 0 0 var(--plix-space-3); font: var(--plix-type-title-medium-weight) var(--plix-type-title-medium-size)/var(--plix-type-title-medium-line) var(--plix-font-sans); }
+.n9-pick p { margin: 0; font: var(--plix-type-body-medium-weight) var(--plix-type-body-medium-size)/var(--plix-type-body-medium-line) var(--plix-font-sans); }
+
+/* ---------- phone (402 x 874 Pro, 440 x 956 Pro Max; scaled to fit by n9.js) ---------- */
+.n9-fit { position: relative; }
+.n9-phone { position: absolute; top: 0; left: 0; transform-origin: 0 0; padding: var(--plix-space-5); border-radius: calc(var(--n9-r) + var(--plix-space-5));
+  background: var(--plix-grey-900); box-shadow: 0 var(--plix-space-6) var(--plix-space-11) color-mix(in srgb, var(--plix-scrim) 18%, transparent); --n9-r: 44px; }
+[data-theme="dark"] .n9-phone { background: var(--plix-grey-800); }
+.n9-screen { position: relative; width: var(--n9-w, 402px); height: var(--n9-h, 874px); border-radius: var(--n9-r); overflow: hidden; background: var(--plix-background); isolation: isolate; }
+.n9-page { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; background: var(--plix-background); visibility: hidden; }
+.n9-page.is-on { visibility: visible; }
+.n9-home { position: absolute; left: 0; right: 0; bottom: 0; height: var(--plix-space-6); display: grid; place-items: center; z-index: 9; pointer-events: none; }
+.n9-home i { display: block; width: 108px; height: var(--plix-space-2); border-radius: var(--plix-radius-full); background: var(--plix-ink); opacity: 0.5; }
+.n9-toast { position: absolute; left: var(--plix-space-6); right: var(--plix-space-6); bottom: 132px; z-index: 10; padding: var(--plix-space-5) var(--plix-space-6);
+  border-radius: var(--plix-radius-card); background: var(--plix-inverse-surface); color: var(--plix-on-inverse-surface);
+  font: var(--plix-type-body-medium-weight) var(--plix-type-body-medium-size)/var(--plix-type-body-medium-line) var(--plix-font-sans);
+  opacity: 0; transform: translateY(var(--plix-space-4)); pointer-events: none;
+  transition: opacity var(--plix-motion-snackbar-exit-duration) linear, transform var(--plix-motion-snackbar-exit-duration) var(--plix-motion-state-change-easing); }
+.n9-toast.is-on { opacity: 1; transform: none; transition-duration: var(--plix-motion-snackbar-enter-duration); }
+
+/* ---------- the nav (one renderer for the phone and the strip) ---------- */
+.r-nav { position: absolute; inset: 0; z-index: 8; pointer-events: none;
+  /* R: the reference's soft grey pill, opaque. Light: surface-container (grey-100); dark: surface-container-low (grey-850).
+     Tried at 86 % over a 20 px backdrop blur first: text under the bar ghosted through as grey smudges, so it stays opaque (the DS's "no glass" rule) */
+  --r-pill: var(--plix-surface-container);
+  --r-ring: var(--r-pill);                                                                  /* the badge ring: the pill colour */
+  --r-fg: var(--plix-ink-muted);                                                            /* rest glyph: the reference's mid grey */
+  --r-on: var(--plix-nav-active);                                                           /* Orchid 600 (dark: Orchid 400) */
+  --r-lift: var(--plix-nav-surface);                                                        /* E1: the locked nav surface */
+  --r-shadow: var(--plix-nav-capsule-shadow);                                               /* the locked E1 soft shadow (dark 45 / 35 %) */
+  --r-lens: linear-gradient(180deg, color-mix(in srgb, var(--plix-grey-100) 40%, transparent), color-mix(in srgb, var(--plix-grey-100) 65%, transparent));
+  --r-rim: inset 0 var(--plix-border-hairline) 0 color-mix(in srgb, var(--plix-grey-0) 80%, transparent), inset 0 0 0 var(--plix-border-hairline) color-mix(in srgb, var(--plix-grey-0) 60%, transparent);
+  --k: 1;
+  --d: calc(var(--plix-motion-container-duration) * var(--k));          /* R2 fold: 500 ms on a critically damped spring (n007 B) */
+  --d-fast: calc(var(--plix-motion-state-change-duration) * var(--k));  /* M1: 200 ms */
+  --d-out: calc(var(--plix-motion-snackbar-exit-duration) * var(--k));  /* 150 ms */
+  --d-press: calc(var(--plix-nav-capsule-press-duration) * var(--k));   /* 100 ms */
+  --e: var(--n9-spring, var(--plix-motion-container-easing));
+  --e-std: var(--plix-motion-state-change-easing); }
+[data-theme="dark"] .r-nav { --r-pill: var(--plix-surface-container-low);
+  --r-lens: linear-gradient(180deg, color-mix(in srgb, var(--plix-grey-0) 10%, transparent), color-mix(in srgb, var(--plix-grey-0) 7%, transparent));
+  --r-rim: inset 0 var(--plix-border-hairline) 0 color-mix(in srgb, var(--plix-grey-0) 22%, transparent), inset 0 0 0 var(--plix-border-hairline) color-mix(in srgb, var(--plix-grey-0) 9%, transparent); }
+.r-nav.is-slow { --k: 4; }
+/* E1 (today) and S1-S3, which reuse it exactly: nav.css's values. White capsule (dark: surface-container, as nav.css), ink glyphs, the G1 lens */
+.r-nav.is-e1 { --r-e1: var(--plix-surface); --r-fg: var(--plix-nav-icon); --r-ring: var(--r-e1); --r-lift: var(--r-e1); }
+[data-theme="dark"] .r-nav.is-e1 { --r-e1: var(--plix-surface-container); }
+/* R3: the active glyph is the ink Fill; Orchid moves to the dot, so the Orchid badge never sits on an Orchid glyph */
+.r-nav[data-v="R3"] { --r-active-ico: var(--plix-nav-icon); }
+
+/* the surface: a bar-sized layer clipped to the pill (R1, R3) or to the full edge-to-edge bar and back (R2) */
+.r-surf { position: absolute; left: 0; right: 0; bottom: 0; background: var(--r-pill); transition: clip-path var(--d) var(--e), opacity var(--d-fast) linear; }
+.r-nav.is-e1 .r-surf { opacity: 0; }
+/* E1: white with the soft shadow, the capsule's size */
+.r-lift { position: absolute; border-radius: var(--plix-radius-full); background: var(--r-lift); box-shadow: var(--r-shadow); opacity: 0;
+  transition: opacity var(--d-fast) var(--e-std); }
+.r-nav.is-e1 .r-lift { opacity: 1; }
+
+/* E1 lens (G1), and R3's dot: both slide (M1) */
+.r-lens, .r-dot { position: absolute; top: 0; left: 0; display: none; transition: transform var(--d-fast) var(--e-std); will-change: transform; }
+.r-lens { border-radius: var(--plix-radius-full); background: var(--r-lens); box-shadow: var(--r-rim); }
+.r-nav.is-e1 .r-lens { display: block; }
+.r-dot { width: var(--plix-space-2); height: var(--plix-space-2); border-radius: var(--plix-radius-full); background: var(--r-on); }
+.r-nav[data-v="R3"] .r-dot { display: block; }
+.r-dot.is-gone { opacity: 0; }
+
+/* tabs */
+.r-tab { appearance: none; border: 0; margin: 0; padding: 0; position: absolute; top: 0; left: 0; height: var(--plix-nav-capsule-slot-height); border-radius: var(--plix-radius-full);
+  background: none; cursor: pointer; color: var(--r-fg); pointer-events: auto; display: grid; place-items: center; -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; transition: transform var(--d) var(--e); }
+.r-tab:focus-visible, .r-scan:focus-visible { outline: var(--plix-state-focus-ring-width) solid var(--plix-focus); outline-offset: calc(var(--plix-space-1) * -1); }
+.r-scan:focus-visible { outline-offset: var(--plix-state-focus-ring-offset); }
+.r-ico { position: relative; display: grid; place-items: center; width: var(--plix-nav-bar-icon-size); height: var(--plix-nav-bar-icon-size);
+  transition: transform var(--d-press) var(--e-std); }
+.r-nav[data-v="R3"] .r-ico { translate: 0 calc(var(--plix-space-2) * -1); }  /* icon + 4 gap + 4 dot sit centred as one group */
+.r-tab.is-pressed .r-ico, .r-scan.is-pressed .r-scan-in { transform: scale(var(--plix-nav-capsule-press-scale)); }
+.r-ico > * { grid-area: 1 / 1; }
+.r-g { display: grid; place-items: center; }
+.r-g svg, .r-scan svg { width: var(--plix-nav-bar-icon-size); height: var(--plix-nav-bar-icon-size); }
+/* tab switch: Regular out in 150 ms; Fill in over 200 ms with a small scale (0.88 -> 1), since there is no lens to carry the motion */
+.r-g--off { transition: opacity var(--d-out) linear; }
+.r-g--on { opacity: 0; transform: scale(0.88); color: var(--r-active-ico, var(--r-on));
+  transition: opacity var(--d-out) linear, transform var(--d-out) var(--e-std); }
+.r-tab[aria-selected="true"] .r-g--off { opacity: 0; }
+.r-tab[aria-selected="true"] .r-g--on { opacity: 1; transform: none; transition-duration: var(--d-fast); }
+/* Me, signed in: the 24 dp Tag; active = a 2 dp Orchid ring with a 2 dp gap. R3: no ring (it would touch the dot); the dot marks it */
+.r-me { width: var(--plix-nav-capsule-me-avatar-size); height: var(--plix-nav-capsule-me-avatar-size); border-radius: var(--plix-radius-full); background: var(--tag-bg); display: grid; place-items: center;
+  font-size: var(--plix-nav-capsule-me-emoji-size); line-height: 1; outline: var(--plix-nav-capsule-me-ring-width) solid transparent; outline-offset: var(--plix-nav-capsule-me-ring-gap);
+  transition: outline-color var(--d-fast) var(--e-std); }
+.r-tab[aria-selected="true"] .r-me { outline-color: var(--r-on); }
+.r-nav[data-v="R3"] .r-tab[aria-selected="true"] .r-me { outline-color: transparent; }
+/* badge: the locked spot (4 down, 12 right of the slot centre), Orchid 600 (dark 500), ringed in the pill colour */
+.r-tab .px-badge { position: absolute; top: var(--plix-space-2); left: calc(50% + var(--plix-space-5)); background: var(--plix-nav-badge); color: var(--plix-on-brand);
+  font-weight: var(--plix-weight-semibold); box-shadow: 0 0 0 var(--plix-badge-ring-width) var(--r-ring); transition: box-shadow var(--d-fast) linear; }
+.r-nav[data-v="R3"] .r-tab .px-badge { top: var(--plix-space-1); }
+/* long-press name */
+.r-tip { position: absolute; left: 50%; bottom: calc(100% + var(--plix-space-2) + var(--plix-space-4)); z-index: 3; pointer-events: none;
+  padding: var(--plix-space-2) var(--plix-space-4); border-radius: var(--plix-radius-xs); background: var(--plix-inverse-surface); color: var(--plix-on-inverse-surface);
+  font: var(--plix-weight-medium) var(--plix-type-label-medium-size)/var(--plix-type-label-medium-line) var(--plix-font-sans); white-space: nowrap;
+  opacity: 0; transform: translateX(-50%) scale(0.96); transform-origin: center bottom; transition: opacity var(--d-out) linear, transform var(--d-out) var(--e-std); }
+.r-tab.is-tip .r-tip { opacity: 1; transform: translateX(-50%); transition-duration: var(--d-fast); }
+.r-tab.is-tip { z-index: 6; }   /* a tab is its own stacking context (transform), so lift the whole tab: its name shows over S2's Scan */
+
+/* Scan: a solid Orchid circle (brand, white glyph 4.64:1), 56 dp, the soft shadow. It never moves; in R2's full bar it is docked, so its shadow fades out */
+.r-scanpos { position: absolute; top: 0; left: 0; }
+.r-scan { appearance: none; border: 0; margin: 0; padding: 0; position: relative; width: var(--plix-nav-capsule-scan-size); height: var(--plix-nav-capsule-scan-size);
+  border-radius: var(--plix-radius-full); background: none; color: var(--plix-on-brand); cursor: pointer; pointer-events: auto; display: grid; place-items: center;
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation; transition: opacity var(--d-fast) linear, transform var(--d-fast) var(--e-std), visibility 0s; }
+.r-scan.is-gone { opacity: 0; transform: scale(var(--plix-nav-capsule-scan-gone-scale)); visibility: hidden; pointer-events: none;
+  transition: opacity var(--d-out) linear, transform var(--d-out) var(--e-std), visibility 0s linear var(--d-out); }
+.r-disc { position: absolute; inset: 0; border-radius: var(--plix-radius-full); background: var(--plix-brand); transition: transform var(--d-press) var(--e-std); }
+.r-disc::after { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; box-shadow: var(--r-shadow); opacity: var(--r-sh, 1); transition: opacity var(--d) var(--e); }
+.r-scan.is-pressed .r-disc { transform: scale(var(--plix-nav-capsule-press-scale)); }
+.r-scan-in { position: relative; display: grid; place-items: center; transition: transform var(--d-press) var(--e-std); }
+.r-nav.is-e1 .r-disc { background: var(--r-e1); }
+/* S1-S3: Liquid Glass, from 04_UI_Research/liquid-glass-spec.md "Recipe for Plix" v0.1 (round 5), in tokens (white = grey-0, black = scrim).
+   On the capsule (.lg-capsule = .r-lift) and Scan's disc (.lg-button = .r-disc) themselves, above the page iframe in the same stacking context;
+   no ancestor makes a backdrop root. Layers: today's soft shadow; a half-dp hairline; blur(10px) saturate(180%) brightness; an 80 -> 72 % tint;
+   a white bevel glow + a bottom bevel shade (thickness); 1 dp specular lines top and bottom; a 1 dp angular rim, brightest top-left (::before). */
+.r-nav.is-glass { --lg-tint-top: color-mix(in srgb, var(--plix-grey-0) 84%, transparent); --lg-tint: color-mix(in srgb, var(--plix-grey-0) 76%, transparent);
+  --lg-hairline: color-mix(in srgb, var(--plix-scrim) 8%, transparent);
+  --lg-spec-top: color-mix(in srgb, var(--plix-grey-0) 95%, transparent); --lg-spec-bottom: color-mix(in srgb, var(--plix-grey-0) 35%, transparent);
+  --lg-inner-glow: color-mix(in srgb, var(--plix-grey-0) 45%, transparent); --lg-inner-shade: color-mix(in srgb, var(--plix-scrim) 8%, transparent);
+  --lg-rim-hi: color-mix(in srgb, var(--plix-grey-0) 95%, transparent); --lg-rim-lo: color-mix(in srgb, var(--plix-grey-0) 15%, transparent);
+  --lg-rim-mid: color-mix(in srgb, var(--plix-grey-0) 55%, transparent);
+  --lg-accent: var(--plix-orchid-600); --lg-accent-hc: var(--plix-orchid-700); --lg-on-accent: var(--plix-on-brand);
+  --lg-label: var(--plix-grey-700);                                     /* 4.89:1 worst case */
+  --r-ring: color-mix(in srgb, var(--plix-grey-0) 76%, var(--plix-background));
+  --r-active-ico: var(--lg-on-accent); }
+[data-theme="dark"] .r-nav.is-glass { --lg-tint-top: color-mix(in srgb, var(--plix-grey-900) 66%, transparent); --lg-tint: color-mix(in srgb, var(--plix-grey-900) 74%, transparent);
+  --lg-hairline: color-mix(in srgb, var(--plix-grey-0) 10%, transparent);
+  --lg-spec-top: color-mix(in srgb, var(--plix-grey-0) 28%, transparent); --lg-spec-bottom: color-mix(in srgb, var(--plix-grey-0) 8%, transparent);
+  --lg-inner-glow: color-mix(in srgb, var(--plix-grey-0) 6%, transparent); --lg-inner-shade: color-mix(in srgb, var(--plix-scrim) 35%, transparent);
+  --lg-rim-hi: color-mix(in srgb, var(--plix-grey-0) 40%, transparent); --lg-rim-lo: color-mix(in srgb, var(--plix-grey-0) 4%, transparent);
+  --lg-rim-mid: color-mix(in srgb, var(--plix-grey-0) 18%, transparent);
+  --lg-label: var(--plix-grey-200);                                     /* 5.02:1+ worst case */
+  --r-ring: color-mix(in srgb, var(--plix-grey-900) 74%, var(--plix-background)); }
+.r-nav.is-glass .lg-capsule, .r-nav.is-glass .lg-button { background: linear-gradient(180deg, var(--lg-tint-top), var(--lg-tint));
+  -webkit-backdrop-filter: blur(10px) saturate(180%) brightness(1.05); backdrop-filter: blur(10px) saturate(180%) brightness(1.05);
+  box-shadow: inset 0 var(--plix-border-hairline) 0 0 var(--lg-spec-top), inset 0 calc(var(--plix-border-hairline) * -1) 0 0 var(--lg-spec-bottom),
+    inset 0 0 var(--plix-space-4) 0 var(--lg-inner-glow), inset 0 calc(var(--plix-space-4) * -1) var(--plix-space-5) calc(var(--plix-space-5) * -1) var(--lg-inner-shade),
+    0 0 0 calc(var(--plix-border-hairline) / 2) var(--lg-hairline), var(--r-shadow); }
+[data-theme="dark"] .r-nav.is-glass .lg-capsule, [data-theme="dark"] .r-nav.is-glass .lg-button {
+  -webkit-backdrop-filter: blur(10px) saturate(180%) brightness(0.9); backdrop-filter: blur(10px) saturate(180%) brightness(0.9); }
+.r-nav.is-glass .lg-capsule::before, .r-nav.is-glass .lg-button::before { content: ""; position: absolute; inset: 0; padding: var(--plix-border-hairline);
+  border-radius: inherit; pointer-events: none;
+  background: linear-gradient(135deg, var(--lg-rim-hi) 0%, var(--lg-rim-lo) 38%, var(--lg-rim-lo) 70%, var(--lg-rim-mid) 100%), linear-gradient(180deg, var(--lg-rim-hi) 0%, transparent 50%);
+  -webkit-mask: linear-gradient(var(--plix-scrim) 0 0) content-box, linear-gradient(var(--plix-scrim) 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(var(--plix-scrim) 0 0) content-box, linear-gradient(var(--plix-scrim) 0 0); mask-composite: exclude; }
+/* Scan (.lg-button): "illuminates from within", from under the finger */
+.r-nav.is-glass .lg-button::after { z-index: auto; box-shadow: none; opacity: 0; transition: opacity 250ms ease-out;
+  background: radial-gradient(circle at var(--lg-press-x, 50%) var(--lg-press-y, 50%), color-mix(in srgb, var(--plix-grey-0) 45%, transparent), transparent 65%); }
+[data-theme="dark"] .r-nav.is-glass .lg-button::after { background: radial-gradient(circle at var(--lg-press-x, 50%) var(--lg-press-y, 50%), color-mix(in srgb, var(--plix-grey-0) 18%, transparent), transparent 65%); }
+.r-nav.is-glass .r-scan.is-pressed .lg-button::after { opacity: 1; transition-duration: 0ms; }
+/* fallbacks: no backdrop-filter -> near-opaque; Reduce Transparency (Chrome 118+, not Safari) -> the opaque nav surface; Increase Contrast -> solid + ink border */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .r-nav.is-glass .lg-capsule, .r-nav.is-glass .lg-button { background: color-mix(in srgb, var(--plix-grey-0) 94%, transparent); }
+  [data-theme="dark"] .r-nav.is-glass :is(.lg-capsule, .lg-button) { background: color-mix(in srgb, var(--plix-grey-900) 94%, transparent); } }
+@media (prefers-reduced-transparency: reduce) {
+  .r-nav.is-glass .lg-capsule, .r-nav.is-glass .lg-button { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--plix-nav-surface); } }
+@media (prefers-contrast: more) {
+  .r-nav.is-glass .lg-capsule, .r-nav.is-glass .lg-button { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--plix-nav-surface);
+    box-shadow: 0 0 0 calc(var(--plix-border-hairline) * 1.5) var(--plix-nav-icon), var(--r-shadow); }
+  .r-nav.is-glass .lg-capsule::before, .r-nav.is-glass .lg-button::before { display: none; }
+  .r-nav.is-glass .r-lens { background: var(--lg-accent-hc) !important; box-shadow: 0 0 0 calc(var(--plix-border-hairline) * 1.5) var(--lg-on-accent) !important; }
+  .r-nav.is-glass .r-lbl { color: var(--plix-nav-icon) !important; } }
+/* the active lens: Orchid 600 stained glass at 88 %, the white glyph and label on it 5.09:1 at worst. No backdrop-filter on it (no glass on glass).
+   The sheen stays in the top 40 %, above the glyph, so it never costs contrast */
+.r-nav.is-glass .r-lens { background: linear-gradient(180deg, color-mix(in srgb, var(--plix-grey-0) 10%, transparent) 0%, transparent 40%), color-mix(in srgb, var(--lg-accent) 88%, transparent);
+  box-shadow: inset 0 var(--plix-border-hairline) 0 color-mix(in srgb, var(--plix-grey-0) 45%, transparent),
+    inset 0 0 0 calc(var(--plix-border-hairline) / 2) color-mix(in srgb, var(--plix-grey-0) 22%, transparent),
+    inset 0 calc(var(--plix-space-1) * -1) var(--plix-space-2) color-mix(in srgb, var(--plix-orchid-950) 30%, transparent),
+    0 var(--plix-space-1) var(--plix-space-4) color-mix(in srgb, var(--lg-accent) 35%, transparent); }
+/* labels under the icons: 12 px medium, ink at rest, white on the droplet. They replace the long-press name */
+.r-lbl { display: none; }
+.r-nav.is-glass .r-tab { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--plix-space-1); }
+.r-nav.is-glass .r-lbl { display: block; color: var(--lg-label); white-space: nowrap; transition: color var(--d-fast) var(--e-std);
+  font: var(--plix-weight-medium) var(--plix-type-label-medium-size)/var(--plix-type-label-medium-line) var(--plix-font-sans); letter-spacing: var(--plix-type-label-medium-tracking); }
+.r-nav.is-glass .r-tab[aria-selected="true"] .r-lbl { color: var(--lg-on-accent); }
+.r-nav.is-glass .r-tip { display: none; }
+/* the badge sits at the icon's top right; on the droplet it flips to a white disc with Orchid numerals (6.55:1), so it never melts into it */
+.r-nav.is-glass .r-tab .px-badge { top: var(--plix-space-1); }
+.r-nav.is-glass .r-tab[aria-selected="true"] .px-badge { background: var(--lg-on-accent); color: var(--lg-accent); box-shadow: none; }
+/* focus: the ring sits outside the droplet, on the glass, so it never melts into the Orchid */
+.r-nav.is-glass .r-tab:focus-visible { outline-offset: var(--plix-state-focus-ring-offset); }
+/* Me on the droplet: a white ring instead of the Orchid one */
+.r-nav.is-glass .r-tab[aria-selected="true"] .r-me { outline-color: var(--plix-on-brand); }
+/* nav.css: the glyph only cross-fades (150 out / 200 in), no scale */
+.r-nav.is-e1 .r-g--on { transform: none; }
+/* S3: when Scan hides (Leaderboard, Me) it leaves first (150 ms), then the tabs slide into its seat at the tab-switch pace.
+   When it returns, the tabs make room first, then Scan fades in. So a fading Scan never sits over a moving tab */
+.r-nav[data-v="S3"] .r-tab { transition-property: transform, width; transition-duration: var(--d-fast); transition-timing-function: var(--e-std); }
+.r-nav[data-v="S3"] .r-lens { transition-property: transform, width; }
+.r-nav[data-v="S3"].is-seat-free .r-tab, .r-nav[data-v="S3"].is-seat-free .r-lens { transition-delay: var(--d-out); }
+.r-nav[data-v="S3"]:not(.is-seat-free) .r-scan:not(.is-gone) { transition-delay: var(--d-fast); }
+/* PRD §7: Scan hides while a toast shows */
+.r-nav.has-snack .r-scan { opacity: 0; pointer-events: none; }
+.r-nav.is-e1 .r-scan { color: var(--plix-nav-icon); }
+
+/* Reduced motion (the OS setting, or the preview switch): nothing moves; glyphs cross-fade in 150 ms linear; n9.js fades the bar on a fold */
+.r-nav.is-reduced *, .r-nav.is-reduced *::after { transition-property: opacity, outline-color, box-shadow !important; transition-duration: var(--plix-motion-reduced-duration) !important;
+  transition-timing-function: linear !important; transition-delay: 0s !important; }
+.r-nav.is-reduced .r-g--on, .r-nav.is-reduced .r-tab.is-pressed .r-ico, .r-nav.is-reduced .r-scan.is-pressed .r-disc, .r-nav.is-reduced .r-tip { transform: none; }
+.r-nav.is-reduced .r-tip { translate: -50% 0; }
+
+/* ---------- side-by-side strip ---------- */
+.n9-strip { max-width: 1180px; margin: 0 auto; padding: var(--plix-space-11) var(--plix-space-9) var(--plix-space-11); box-sizing: border-box; }
+.n9-strip h2 { margin: 0; font: var(--plix-type-title-large-weight) var(--plix-type-title-large-size)/var(--plix-type-title-large-line) var(--plix-font-sans); }
+.n9-round { margin: var(--plix-space-9) 0 0; font: var(--plix-type-title-medium-weight) var(--plix-type-title-medium-size)/var(--plix-type-title-medium-line) var(--plix-font-sans); }
+.n9-cells { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--plix-space-8) var(--plix-space-6); margin-top: var(--plix-space-7); }
+.n9-cell { margin: 0; min-width: 0; }
+.n9-cell figcaption { margin-top: var(--plix-space-4); font: var(--plix-type-title-small-weight) var(--plix-type-title-small-size)/var(--plix-type-title-small-line) var(--plix-font-sans); }
+.n9-cell figcaption span { display: block; color: var(--plix-ink-muted); font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); }
+.n9-mini { position: relative; overflow: hidden; border-radius: var(--plix-radius-card); }
+.n9-mini::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 var(--plix-border-hairline) var(--plix-line); pointer-events: none; }  /* the frame drawn over the scaled page, so every edge shows */
+.n9-mini__in { position: absolute; top: 0; left: 0; transform-origin: 0 0; background: var(--plix-background); overflow: hidden; }
+.n9-mini .r-nav, .n9-mini .r-nav * { pointer-events: none; }
+
+/* ---------- small screens: phone first, then the controls ---------- */
+@media (max-width: 960px) {
+  .n9-grid { grid-template-columns: minmax(0, 1fr); padding: var(--plix-space-6) var(--plix-space-6) 0; gap: var(--plix-space-9); }
+  .n9-head { order: -1; }
+  .n9-panel { display: contents; }
+  .n9-strip { padding: var(--plix-space-10) var(--plix-space-6); }
+}
+.n9-pick p + p { margin-top: var(--plix-space-4); }

@@ -1,0 +1,30 @@
+/* Document page header, B Album (Mikky's pick, 2026-11-09, n094). One copy for S12, the first document (S12f) and T1. Tokens only. */
+/* shared: the title, one quiet facts line, the status line */
+.hero__title { margin: 0; padding-block: var(--plix-space-1); margin-block: calc(var(--plix-space-1) * -1); overflow: hidden; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2;
+  font: var(--plix-type-headline-small-weight) var(--plix-type-headline-small-size)/var(--plix-type-headline-small-line) var(--plix-font-sans); letter-spacing: var(--plix-type-headline-small-tracking); }
+/* a dot sits between facts; a dot that would start a wrapped line falls outside the clip */
+.facts { --dot: var(--plix-space-4); display: flex; flex-wrap: wrap; min-width: 0; margin: 0; margin-inline-end: calc(var(--dot) * -1); overflow: hidden; color: var(--plix-ink-muted); font: var(--plix-type-body-medium-weight) var(--plix-type-body-medium-size)/var(--plix-type-body-medium-line) var(--plix-font-sans); font-variant-numeric: tabular-nums; }
+.fact { position: relative; margin-inline: calc(var(--dot) * -1) var(--dot); padding-inline-start: var(--dot); white-space: nowrap; }
+.fact::before { content: "·"; position: absolute; inset-inline-start: 0; width: var(--dot); text-align: center; }
+.flags { display: flex; flex-wrap: wrap; align-items: center; gap: var(--plix-space-2) var(--plix-space-4); color: var(--plix-ink-muted); font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); font-variant-numeric: tabular-nums; }
+.flags .px-status { background: none; padding: 0; min-height: 0; color: var(--plix-ink); font: var(--plix-type-label-medium-weight) var(--plix-type-label-medium-size)/var(--plix-type-label-medium-line) var(--plix-font-sans); }
+.flags .px-sync { white-space: normal; }
+.flags .px-sync svg { flex: none; }
+
+/* buttons, from S32 Viewer: near-black for the action, pale for the quiet one. No outline, no shadow. */
+.btn { appearance: none; border: 0; margin: 0; cursor: pointer; flex: none; display: inline-flex; align-items: center; justify-content: center; gap: var(--plix-space-3); min-height: var(--plix-touch-target); padding: 0 var(--plix-space-7); border-radius: var(--plix-radius-button); white-space: nowrap; font: var(--plix-type-label-large-weight) var(--plix-type-label-large-size)/var(--plix-type-label-large-line) var(--plix-font-sans); -webkit-tap-highlight-color: transparent; transition: transform var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing), opacity var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing), visibility var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing); }
+.btn:active { transform: scale(var(--plix-nav-capsule-press-scale)); }
+.btn svg { width: var(--plix-icon-md); height: var(--plix-icon-md); flex: none; }
+.btn--pale { background: var(--plix-surface-container-low); color: var(--plix-ink); }
+.btn--ink { background: var(--plix-inverse-surface); color: var(--plix-on-inverse-surface); }
+.px-appbar .px-focusable:focus-visible, .btn.px-focusable:focus-visible, .px-page.px-focusable:focus-visible { outline-color: var(--plix-ink); }
+
+/* ---------- B, Album: no picture, the grid is the picture. Edit pages beside the facts, Publish floats on Scan's line ---------- */
+.head-b { display: grid; gap: var(--plix-space-3); padding: var(--plix-space-2) var(--plix-inset-screen) var(--plix-space-4); }
+.head-b__row { display: flex; align-items: center; gap: var(--plix-space-5); min-width: 0; }
+.head-b__row .facts { flex: 1 1 0; }
+.btn--small { min-height: var(--plix-space-10); padding: 0 var(--plix-space-5); }
+/* Publish sits on Scan's line, right against it; the Added-pages bar takes this exact place, so Publish steps aside for it and for any snackbar */
+.float-pub { position: fixed; z-index: 3; right: calc(var(--pn-margin) + var(--pn-scan) + var(--plix-space-5)); bottom: calc(var(--pn-clear) + var(--pn-lift) + (var(--pn-scan) - var(--plix-touch-target)) / 2); }
+.app-main:has(.added-bar) .float-pub, .app-main:has(.app-snack) .float-pub { opacity: 0; visibility: hidden; }
+@media (prefers-reduced-motion: reduce) { .btn { transition-duration: var(--plix-motion-reduced-duration); transition-timing-function: linear; } .btn:active { transform: none; } }

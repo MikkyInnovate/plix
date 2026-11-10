@@ -1,0 +1,236 @@
+Text of https://docs.iconsax.io/license-and-terms/license as fetched on 2026-11-06 (HTML tags stripped, wording unchanged). The npm package iconsax 0.1.1 ships no LICENSE file; its package.json says "MIT", which conflicts with this page.
+
+License & Terms
+
+License
+Usage Rules: zero doubts so you play fair
+The Clear Rules to Create Full Throttle!
+Hey Creator!
+At Iconsax, we give you a visual arsenal and super broad usage rights because we want to see you succeed. To keep things flowing smoothly, we've created our own Iconsax licenses: one Free (zero cost, but with clear rules) and one Premium (with maximum flexibility). Here we present a Guide with the key points, without weird interpretations of generic licenses; we tell you straight up and unfiltered what you can and can't do with each one. Your ultimate cheat sheet to create without limits—smartly!
+Let's get to it! Choose your path and get creating!
+1. ICONSAX FREE LICENSE - (No General Attribution)
+The 6,000 icons that started it all, free forever under our rules!
+
+1.A For Designers & Content Creators (Propietary Free Licensed)
+
+Rules
+
+ Cost: FREE!
+ Users: ONE (Individual).
+ Duration: Forever!
+ Permitted Use: UNLIMITED! Personal and Commercial. Use them integrated into your final product.
+ Modify & Combine: Go wild! Yes, adapt them!
+    Not to resell/redistribute modified icons as such.
+ Derivative works: Use them INSIDE your final creations.
+    Don't distribute derivatives as new icons/sets or compete with us.
+ In Digital Items (UIKits, Templates, Frameworks...): Yes (e.g., for Figma Community, Envato, UI8, Framer, Wordpress, WIX, WebFlow...) BUT: Functional UI/UX resource (not product base), MANDATORY Attribution.
+ Attribution: NOT REQUIRED! (Except for Digital Items)
+ Quantity & Reuse: Final Project: Use as needed! (~6k). / Digital Items: Use as needed!
+ Resale / Sublicensing: FORBIDDEN!
+ Redistribution (Loose Icons): FORBIDDEN! (Neither loose nor in packs).
+
+1.B For Developers (Propietary Free Licensed)
+
+Rules
+
+ Cost: FREE!
+ Users: ONE (Individual).
+ Duration: Forever!
+ Permitted Use: Integrate into Source Code (Personal and Commercial).
+ Modify & Combine: Yes, as part of your code.
+ Derivative works: N/A (Code rules apply).
+ In Digital Items: Code rules apply. (If visual demo uses Free, see 1.A).
+ Attribution: NOT REQUIRED! in Code/Docs! (Keep notice).
+ Quantity & Reuse: As many as needed for integration! (~6k).
+ Resale / Sublicensing: Code rules apply. (If visual demo uses Free, see 1.A).
+ Redistribution (Loose Icons): Only as PART of code (w/ notice).
+    NO loose files.
+
+2. Iconsax PREMIUM License (Maximum Flexibility & No General Attribution)
+Full access to the Iconsax universe (+40k static & animated icons), AI features, and maximum freedom!
+
+Iconsax Premium License: Pro Plan (Quick Summary)
+
+Rules
+
+ Payment: Flexible (Monthly/Annual/Life). See current plans.
+ User: ONE (Individual).
+ Duration: Per Plan (Active subscription / Life).
+ Permitted Use: UNLIMITED! Personal and Commercial. Use them integrated into your final product.
+ Modify & Combine: Of course!
+ Derivative works: Use them INSIDE your creations.
+    Don't distribute/compete with derivatives.
+ Attribution: NOT REQUIRED (Except for Digital Items)
+ Resale / Sublicensing: FORBIDDEN! (Non-transferable license).
+ Redistribution (Loose Icons): FORBIDDEN!
+ In Digital Items (UIKits, Templates, Frameworks...): Yes (e.g., for Figma Community, Envato, UI8, Framer, Wordpress, WIX, WebFlow...) BUT: Functional UI/UX resource (not product base), MANDATORY Attribution.
+ Quantity & Reuse: Final Project: Use as needed! / Digital Items: Max 500 Premium icons. / Client: Needs own license to reuse.
+
+      Reuse: Downloaded icons can be used indefinitely.
+
+      Client: needs own license to reuse.
+
+Iconsax Premium License: Team Plan (Quick Summary)
+
+Rules
+
+ Payment: Owner pays Base + Cost x Seat (Subscription).
+ User: Owner + Invitees (Collaborate!).
+ Duration: While Team subscription is active.
+ Permitted Use: UNLIMITED! Personal and Commercial. Use them integrated into your final product.
+ Modify & Combine: Of course!
+ Derivative works: Use them INSIDE your creations.
+    Don't distribute/compete with derivatives.
+ Attribution: NOT REQUIRED! (Except for Digital Items/Frameworks for sale/distribution).
+ Resale / Sublicensing: FORBIDDEN! (Non-transferable license).
+ Redistribution (Loose Icons): FORBIDDEN!
+ In Digital Items (Kits, Templates, Frameworks...): Yes (e.g., Figma Community, Envato...) BUT: Functional resource, Max 500 icons, MANDATORY Attribution.
+ Quantity & Reuse: Final Project: Use as needed! / Digital Items: Max 500. / Client: Needs own license to reuse (and must attribute in their final web/app!).
+ Responsibility: Owner RESPONSIBLE for all! (Violation voids all).
+
+4. ICONSAX in action: The ultimate YES vs NO Cheat Sheet
+Still wondering what you can do and what crosses the line? Don't sweat it! Here's the ultimate visual guide with real-world examples. Play fair and unleash your creativity!
+
+Category 1: YOUR CREATIVE FLOW (General Use & Attribution)
+
+ YES
+Using Free icons on your commercial website or personal blog without adding attribution to Iconsax.
+Creating a logo for your brand or a client's brand using Free icons (modifying or combining them).
+Designing and printing merchandise (t-shirts, mugs) with Free icons for sale, and because you think it's cool, giving us attribution as part of the design.
+Including Free icons in social media posts (Instagram, X, Facebook) or in YouTube videos, without mentioning Iconsax.
+Using Premium icons in any personal or commercial project, without attribution.
+Embedding Free icons in a mobile app or software you develop for a client (that isn't a redistributable digital product), and by choice, attributing in the code.
+Always downloading icons from iconsax.io or our official plugins to ensure the correct license.
+
+ NO
+Using Free icons in a Template, UI Kit, or Theme that you are going to sell/distribute and NOT including attribution to Iconsax in that product.
+Declaring Iconsax icons (Free or Premium) as your own or reselling/re-uploading them as is on other stock platforms.
+Using Premium icons in a project if your subscription has expired or you don't have a valid license.
+Modifying a Free icon and then trying to sell that modified icon as an individual asset.
+Sharing your Premium account or downloaded Premium icons with people not covered by your license.
+Using Iconsax icons (Free or Premium) in content that promotes hatred, discrimination, or illegal activities.
+Assuming you can use the icons in the same way if you find them on an unofficial site (always check on iconsax.io!).
+
+Category 2: YOUR PERSONAL TOUCH (Modification, Authorship & Branding)
+
+ YES
+Tweak Icons (Color/Stroke) to Nail Your Design.
+Use Customized Premium Icon as Part of Your Logo.
+Always Acknowledge Iconsax as the Original Source.
+Reference "Iconsax" Correctly When Talking About Us.
+Use Premium Animated Icons to Bring Your App/Web to Life.
+Modify Icons and Use Them Inside Your Private/Client Project.
+
+ NO
+Download Icons, Animate Them & Resell as Your Own "Unique Animated Collection
+Slap a Stock Free Icon as Your Main Registered Trademark
+Say "I Made These Icons MYSELF" (Not Even if Modified!)
+Use Our Iconsax Logo As If It Were Yours or Part of Your Brand
+Download Premium Animated Icons and Resell Them as a Separate GIF/Lottie Pack
+Create an "Improved Set" and Upload to GitHub/Web for Public Download
+
+Category 3: CREATING FOR THE TRIBE (Kits, Templates, Frameworks & Code)
+
+ YES
+Create UI Kit for Sale (Icons as Functional Resource + Clear Rules)
+Distribute Framework with Integrated Icons (Following the Rules!)
+Share Your Source Code with Integrated Free Icons (Dev Rules OK!)
+Include Icons as Functional Part of a WordPress Theme for Sale (With Rules!)
+Use Icons WITHIN Your Final Design/Product Shown in Your Portfolio.
+
+ NO
+Sell UI Kit Based 100% on Iconsax Icons (and/or without Attribution!)
+Distribute Framework with Premium to Compete Directly WITHOUT Attributing.
+Upload All Icons (Free or Premium) to Your Website for Bulk Download.
+Make Your Theme for Sale Revolve Mainly Around How "Cool" Iconsax Icons Are.
+Upload Iconsax Icons (Loose or Packs) to Marketplaces like Envato Elements, Iconfinder, NounProject, etc.
+
+Category 4: FAIR PLAY (Licenses, Clients, Platform & Red Zone)
+
+ YES
+Deliver Final Web/App to Client (Icons Integrated, No Premium Source Files)
+Use Team Plan to Collaborate With Your Team Legally!
+Inform your clients in advance that your deliverables do not include the source files of the icons
+Use Icons for Positive, Creative, and Constructive Projects.
+Enjoy Your License (It's Your Non-Transferable Superpower!)
+Register at Iconsax.io! (Your Key to Free Icons & More)
+Use the Official Figma Plugin (With Your Valid License!)
+Grab Premium! (Unlocks Power + Broad Rights)
+See Iconsax Icons Elsewhere? ALWAYS Go to the Official Source (iconsax.io)!
+
+ NO
+Give Client Premium SVG Folder "Just in Case"
+Pass Your Pro Plan Password to Your Colleagues (Get a Team Plan!)
+Put Our Icons on Illegal, Offensive, or Harmful Content.
+Try to Sell or Transfer Your Premium License to Someone Else.
+Use "Pirated" Icons Downloaded from Sketchy Sites or Misused Derivatives.
+Create Your Own Unofficial "Iconsax" Plugin (That's Our Gig!)
+"Hack" Premium Access (Illegal Downloads / Sketchy Tricks)
+Trust Iconsax Icon Licenses Seen on Third-Party Websites.
+
+ Key Features 
+
+Free Icons Pro Plan (Premium) Team Plan (Premium) AI Icons (Usage) 
+ CostFree
+With registration Monthly
+Annual
+lifetime (V2) Owner +
+cost per seat Requires credits
+
+ Mandatory attribution? 
+
+ No No No No
+
+ Commercial & Personal use (no loose icons) 
+
+ Yes Yes Yes Yes
+
+ Modifying & Combinatory icons 
+
+ Yes Yes Yes Yes
+
+ Sell/Resell/Sublicense/Redistribute icons 
+
+ No No No No
+
+ In UIKits / Templates… for sale/Distribute
+
+ Yes (With attribution) Yes (With attribution) Yes (With attribution) Yes (With attribution)
+
+ Nº of users
+
+ 1 1 Owner + guestsAccording to base license
+
+ Transferable License
+
+ No No No No
+
+5. Burn This into your Brain! (For ALL Licenses)
+Okay, to wrap it up and so you NEVER forget, here are two golden rules that apply to EVERYTHING Iconsax:
+AUTHORSHIP ALWAYS ICONSAX'S: Let's make it CRYSTAL CLEAR! The icons are our creation(Iconsax Power!). The license gives you permission to USE THEM like crazy under the rules, but it DOES NOT give you ownership of the intellectual property or copyright! You can NEVER claim or imply you created them from scratch (not even with Premium, not even if modified!). Mutual respect, friend!
+LICENSES ARE NON-TRANSFERABLE: Your license is YOURS and no one else's! Whether it's Free, individual Pro, or a Team seat, it's personal and non-transferable. Don't even think about selling, gifting, assigning, or transferring it to another person, client, or company! It's your superpower, you can't pass it on!
+Want ALL the lawyer-level legal details?
+This guide is your quick map. For the complete version, with all the clauses and formal language (but with our touch), check out our full Usage Manifesto.
+
+The freedom we give you is BRUTAL! Just some clear rules to play fair and keep the flow. Now get out there and CREATE SOMETHING EPIC!
+
+Back to Top
+
+Atribution Guide
+Iconsax Atribution Formats (Copy & Paste Ready!)
+
+Privacy Policy
+What data Iconsax collects, why, and how you stay in control.
+
+On this page
+1. ICONSAX FREE LICENSE - (No General Attribution)
+2. Iconsax PREMIUM License (Maximum Flexibility & No General Attribution)
+4. ICONSAX in action: The ultimate YES vs NO Cheat SheetCategory 1: YOUR CREATIVE FLOW (General Use & Attribution)
+Category 2: YOUR PERSONAL TOUCH (Modification, Authorship & Branding)
+Category 3: CREATING FOR THE TRIBE (Kits, Templates, Frameworks & Code)
+Category 4: FAIR PLAY (Licenses, Clients, Platform & Red Zone)
+
+5. Burn This into your Brain! (For ALL Licenses)
+Want ALL the lawyer-level legal details?
+
+ Star on GitHub Create Issues

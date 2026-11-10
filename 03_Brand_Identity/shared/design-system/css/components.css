@@ -1,0 +1,884 @@
+/* Plix components v0.2.3: the web reference implementation of tokens.json -> component.*.
+   Hand-written, but uses ONLY var(--plix-*) from tokens.css (no hex, no raw font names).
+   Load order: fonts.css, tokens.css, components.css. Wrap a surface in data-theme="light|dark".
+   State classes (.is-hover, .is-focus, .is-pressed, .is-disabled) force a state for specimens; real
+   interaction uses :hover, :focus-visible, :active, [disabled]. */
+
+.px-surface { background: var(--plix-background); color: var(--plix-ink); font-family: var(--plix-font-sans);
+  font-size: var(--plix-type-body-medium-size); line-height: var(--plix-type-body-medium-line); -webkit-font-smoothing: antialiased; }
+.px-surface *, .px-surface *::before, .px-surface *::after { box-sizing: border-box; }
+.px-surface svg { display: block; flex: none; }
+
+/* shared state layer: ::before in the content colour at the token opacity */
+.px-sl { position: relative; isolation: isolate; }
+.px-sl::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: currentColor; opacity: 0; pointer-events: none;
+  transition: opacity var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing); z-index: -1; }
+.px-sl:hover::before, .px-sl.is-hover::before { opacity: var(--plix-state-hover); }
+.px-sl:focus-visible::before, .px-sl.is-focus::before { opacity: var(--plix-state-focus); }
+.px-sl:active::before, .px-sl.is-pressed::before { opacity: var(--plix-state-pressed); }
+.px-focusable:focus-visible, .px-focusable.is-focus { outline: var(--plix-state-focus-ring-width) solid var(--plix-focus); outline-offset: var(--plix-state-focus-ring-offset); }
+
+/* ---------- button ---------- */
+.px-btn { appearance: none; border: 0; margin: 0; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: var(--plix-button-gap);
+  min-height: var(--plix-button-height); min-width: var(--plix-button-min-width); padding: 0 var(--plix-button-padding-x); border-radius: var(--plix-button-radius);
+  font: var(--plix-type-label-large-weight) var(--plix-type-label-large-size)/var(--plix-type-label-large-line) var(--plix-font-sans);
+  letter-spacing: var(--plix-type-label-large-tracking); text-decoration: none; white-space: nowrap; }
+.px-btn svg { width: var(--plix-button-icon-size); height: var(--plix-button-icon-size); }
+.px-btn--filled { color: var(--plix-button-filled-fg); }
+/* v0.1.2 lift finish: filled button + Scan button only. Pill, 1.5 dp conic rim (rim, rim-highlight at
+   55-100 and 240-285 deg), the lift shadow (key + ambient + 1 dp top light), a 1 dp hover lift and a press
+   squish that springs back. Tonal, outlined, text and danger stay flat. */
+.px-btn--filled, .px-fab:where(:has(> span)) {
+  --px-lift-fill: var(--plix-button-filled-bg);
+  border: var(--plix-button-rim-width) solid transparent;
+  background:
+    linear-gradient(var(--px-lift-fill), var(--px-lift-fill)) padding-box,
+    conic-gradient(from 0deg, var(--plix-rim) 0deg, var(--plix-rim-highlight) 55deg, var(--plix-rim-highlight) 100deg, var(--plix-rim) 170deg, var(--plix-rim) 200deg,
+      var(--plix-rim-highlight) 240deg, var(--plix-rim-highlight) 285deg, var(--plix-rim) 345deg, var(--plix-rim) 360deg) border-box;
+  box-shadow: var(--plix-elevation-lift-rest);
+  transition: transform var(--plix-button-press-release-duration) var(--plix-ease-settle), box-shadow var(--plix-button-press-release-duration) var(--plix-ease-standard); }
+.px-btn--filled:hover:not([disabled]), .px-btn--filled.is-hover, .px-fab:where(:has(> span)):hover, .px-fab:where(:has(> span)).is-hover {
+  transform: translateY(var(--plix-button-press-hover-translate-y)); box-shadow: var(--plix-elevation-lift-hover); }
+.px-btn--filled:active:not([disabled]), .px-btn--filled.is-pressed, .px-fab:where(:has(> span)):active, .px-fab:where(:has(> span)).is-pressed {
+  transform: translateY(var(--plix-button-press-translate-y)) scale(var(--plix-button-press-scale-x), var(--plix-button-press-scale-y));
+  box-shadow: var(--plix-elevation-lift-press);
+  transition-duration: var(--plix-button-press-duration); transition-timing-function: var(--plix-ease-emphasized-decelerate); }
+.px-btn--tonal { background: var(--plix-button-tonal-bg); color: var(--plix-button-tonal-fg); }
+.px-btn--outlined { background: transparent; border: 0; color: var(--plix-button-outlined-fg); box-shadow: inset 0 0 0 var(--plix-button-outlined-border-width) var(--plix-button-outlined-border); }
+.px-btn--text { background: transparent; color: var(--plix-button-text-fg); padding: 0 var(--plix-button-text-padding-x); }
+.px-btn--danger { background: var(--plix-button-danger-bg); color: var(--plix-button-danger-fg); }
+.px-btn--block { display: flex; width: 100%; }
+.px-btn[disabled], .px-btn.is-disabled { cursor: default; color: color-mix(in srgb, var(--plix-ink) calc(var(--plix-state-disabled-content) * 100%), transparent);
+  background: color-mix(in srgb, var(--plix-ink) calc(var(--plix-state-disabled-container) * 100%), transparent); box-shadow: none; border-color: transparent; transform: none; }
+.px-btn--text[disabled], .px-btn--text.is-disabled, .px-btn--outlined.is-disabled { background: transparent; }
+.px-btn[disabled]::before, .px-btn.is-disabled::before { display: none; }
+.px-btn .px-spin { width: 20px; height: 20px; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; animation: px-spin 0.8s linear infinite; }
+@keyframes px-spin { to { transform: rotate(360deg); } }
+
+/* ---------- RETIRED 2026-11-06: the labelled, extended Scan button (component.fab) ----------
+   Matches only a .px-fab with a <span> label child, at the original specificity, so the frozen brand outputs (06.09, 05.01, 05.02)
+   render pixel-identical. App and docs use the v0.2.2 Scan circle below (no label child, name in aria-label). */
+.px-fab:where(:has(> span)) { appearance: none; cursor: pointer; display: inline-flex; align-items: center; gap: var(--plix-fab-gap); overflow: hidden; white-space: nowrap;
+  height: var(--plix-fab-height); padding: 0 var(--plix-fab-padding-end) 0 var(--plix-fab-padding-start); border-radius: var(--plix-fab-radius);
+  --px-lift-fill: var(--plix-fab-bg); color: var(--plix-fab-fg);
+  font: var(--plix-fab-label-weight) var(--plix-fab-label-size)/1 var(--plix-font-sans); max-width: 200px;
+  transition: max-width var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing), padding var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing),
+    transform var(--plix-button-press-release-duration) var(--plix-ease-settle), box-shadow var(--plix-button-press-release-duration) var(--plix-ease-standard); }
+/* Scan's state layer darkens: white on Orchid 500 is 4.64:1, so a white layer would drop the label under 4.5:1. */
+.px-fab:where(:has(> span)).px-sl::before { background: var(--plix-fab-state-layer); }
+.px-fab:where(:has(> span)) svg { width: var(--plix-fab-icon-size); height: var(--plix-fab-icon-size); }
+.px-fab:where(:has(> span)) span { transition: opacity var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing); }
+.px-fab:where(:has(> span)).is-collapsed { max-width: var(--plix-fab-collapsed-size); padding: 0 calc((var(--plix-fab-collapsed-size) - var(--plix-fab-icon-size)) / 2 - var(--plix-fab-rim-width)); }
+.px-fab:where(:has(> span)).is-collapsed span { opacity: 0; }
+
+/* ---------- RETIRED 2026-11-06: the labelled, docked nav bar (component.nav-bar) ----------
+   Matches only a .px-nav WITHOUT a .px-nav__lens child, at the original specificity, so the frozen brand outputs render
+   pixel-identical. App and docs use the v0.2.2 capsule below. */
+.px-nav:where(:not(:has(> .px-nav__lens))) { height: var(--plix-nav-bar-height); background: var(--plix-nav-bar-bg); border-top: var(--plix-border-hairline) solid var(--plix-nav-bar-border-top);
+  display: grid; grid-template-columns: repeat(4, 1fr); padding-top: var(--plix-space-5); }
+:where(.px-nav:not(:has(> .px-nav__lens))) .px-nav__tab { appearance: none; background: none; border: 0; cursor: pointer; display: grid; justify-items: center; align-content: start; gap: var(--plix-space-2);
+  min-height: var(--plix-touch-target); color: var(--plix-nav-bar-rest-label-color); padding: 0; border-radius: var(--plix-radius-lg);
+  font: var(--plix-nav-bar-rest-label-weight) var(--plix-type-label-medium-size)/var(--plix-type-label-medium-line) var(--plix-font-sans); letter-spacing: var(--plix-type-label-medium-tracking); }
+:where(.px-nav:not(:has(> .px-nav__lens))) .px-nav__tab .px-nav__icon { position: relative; width: var(--plix-nav-bar-icon-size); height: var(--plix-nav-bar-icon-size); color: var(--plix-nav-bar-rest-icon-color); display: grid; place-items: center; }
+:where(.px-nav:not(:has(> .px-nav__lens))) .px-nav__tab .px-nav__icon svg { width: 100%; height: 100%; }
+:where(.px-nav:not(:has(> .px-nav__lens))) .px-nav__tab .on { display: none; }
+:where(.px-nav:not(:has(> .px-nav__lens))) .px-nav__tab[aria-selected="true"] { color: var(--plix-nav-bar-selected-label-color); font-weight: var(--plix-nav-bar-selected-label-weight); }
+:where(.px-nav:not(:has(> .px-nav__lens))) .px-nav__tab[aria-selected="true"] .px-nav__icon { color: var(--plix-nav-bar-selected-icon-color); }
+:where(.px-nav:not(:has(> .px-nav__lens))) .px-nav__tab[aria-selected="true"] .on { display: block; }
+:where(.px-nav:not(:has(> .px-nav__lens))) .px-nav__tab[aria-selected="true"] .off { display: none; }
+:where(.px-nav:not(:has(> .px-nav__lens))) .px-nav__tab:focus-visible { outline: var(--plix-state-focus-ring-width) solid var(--plix-focus); outline-offset: calc(var(--plix-space-1) * -1); }
+/* Me tab, signed in: the person's own Tag at 22 dp, -8 deg. Rest = hairline ring; selected = 2 dp primary ring with a surface gap. */
+:where(.px-nav:not(:has(> .px-nav__lens))) .px-nav__me { width: 22px; height: 22px; border-radius: calc(22px * var(--plix-tag-radius-ratio)); transform: rotate(var(--plix-tag-tilt));
+  background: var(--tag-bg); display: grid; place-items: center; font-size: 13px; line-height: 1; flex: none;
+  box-shadow: 0 0 0 var(--plix-border-hairline) var(--plix-line-strong); }
+:where(.px-nav:not(:has(> .px-nav__lens))) .px-nav__tab[aria-selected="true"] .px-nav__me { box-shadow: 0 0 0 var(--plix-border-strong) var(--plix-surface), 0 0 0 calc(var(--plix-border-strong) * 2) var(--plix-primary); }
+
+/* ---------- v0.2.6 nav: the Liquid Glass capsule + the Orchid glass lens + M1 slide, and the glass Scan button (component.nav-capsule, nav-lens) ----------
+   Mikky's locked nav (n009 S1, 2026-11-08), on 04_UI_Research/liquid-glass-spec.md "Recipe for Plix". Markup (the lens is REQUIRED; it's what
+   makes .px-nav the capsule; the badge sits inside the icon so it rides on the glyph, never on the label):
+     <div class="px-navrow">
+       <nav class="px-nav" role="tablist" aria-label="Main">
+         <span class="px-nav__lens" aria-hidden="true"></span>
+         <button class="px-nav__tab" type="button" role="tab" aria-selected="true" tabindex="0" aria-label="Library, 2 new">
+           <span class="px-nav__icon" aria-hidden="true"><span class="px-nav__glyph">Regular svg</span><span class="px-nav__glyph px-nav__glyph--on">Fill svg</span>
+             <span class="px-badge px-nav__badge">2</span></span>
+           <span class="px-nav__label" aria-hidden="true">Library</span>
+           <span class="px-nav__tip" aria-hidden="true">Library</span>
+         </button>   x 4: Library, Explore, Leaderboard, Me. Me signed in: <span class="px-nav__me" data-tag="…">emoji</span> instead of the glyphs.
+       </nav>
+       <button class="px-fab" type="button" aria-label="Scan">Phosphor scan (Regular) svg</button>
+     </div>
+   The row stacks Scan 12 dp above the capsule's right end; the capsule runs the full width minus the 16 dp gutters. The lens follows the selected
+   tab by itself (:has), or set --px-nav-i. Behaviour to wire (see docs Navigation bar): a tap selects; a 500 ms long-press adds .is-tip and never
+   switches; arrow keys move between tabs; Scan gets .is-gone on Leaderboard and Me (it keeps its place, so the capsule never moves).
+   Glass sits on the capsule and Scan themselves (no glass on glass: the lens never blurs). Fallbacks: no backdrop-filter, Reduce Transparency
+   and Increase Contrast all end on the opaque nav-surface. */
+.px-navrow { display: flex; flex-direction: column-reverse; align-items: flex-end; gap: var(--plix-nav-capsule-scan-lift); padding: 0 var(--plix-nav-capsule-margin-x); }
+/* floating over the content, above the gesture band; lists end with --plix-nav-capsule-list-bottom-pad(-scan) so nothing finishes under it or Scan */
+.px-navrow--float { position: absolute; left: 0; right: 0; bottom: calc(var(--plix-nav-capsule-gesture-height) + var(--plix-nav-capsule-above-gesture)); z-index: 4; pointer-events: none; }
+.px-navrow--float > * { pointer-events: auto; }
+.px-nav:has(> .px-nav__lens) { --px-nav-i: 0; position: relative; isolation: isolate; box-sizing: border-box; flex: none; display: grid;
+  grid-template-columns: repeat(var(--plix-nav-capsule-slot-count), minmax(0, 1fr)); align-self: stretch;
+  width: 100%; height: var(--plix-nav-capsule-height); padding: var(--plix-nav-capsule-inset); border-radius: var(--plix-nav-capsule-radius); }
+.px-nav--solo:has(> .px-nav__lens) { width: 100%; }
+.px-nav:has(> .px-nav__tab:nth-child(3)[aria-selected="true"]) { --px-nav-i: 1; }
+.px-nav:has(> .px-nav__tab:nth-child(4)[aria-selected="true"]) { --px-nav-i: 2; }
+.px-nav:has(> .px-nav__tab:nth-child(5)[aria-selected="true"]) { --px-nav-i: 3; }
+/* the material, shared by the capsule and Scan: tint over blur + saturate + brightness, inner edge light and shade, a hairline, the soft shadow */
+.px-nav:has(> .px-nav__lens), .px-fab:where(:not(:has(> span))) { background: var(--plix-nav-glass-bg); box-shadow: var(--plix-nav-glass-edge);
+  -webkit-backdrop-filter: blur(10px) saturate(180%) brightness(1.05); backdrop-filter: var(--plix-nav-glass-filter); } /* -webkit- literal: Safari ignores var() there */
+[data-theme="dark"] :is(.px-nav:has(> .px-nav__lens), .px-fab:where(:not(:has(> span)))) { -webkit-backdrop-filter: blur(10px) saturate(180%) brightness(0.9); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) :is(.px-nav:has(> .px-nav__lens), .px-fab:where(:not(:has(> span)))) { -webkit-backdrop-filter: blur(10px) saturate(180%) brightness(0.9); } }
+/* the rim: a 1 dp ring, brightest top-left, dim through the middle, a soft glint bottom-right */
+.px-nav:has(> .px-nav__lens)::before, .px-fab:where(:not(:has(> span)))::before { content: ""; position: absolute; inset: 0; z-index: 3; padding: var(--plix-nav-capsule-glass-rim-width);
+  border-radius: inherit; pointer-events: none; background: var(--plix-nav-glass-rim);
+  -webkit-mask: linear-gradient(var(--plix-scrim) 0 0) content-box, linear-gradient(var(--plix-scrim) 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(var(--plix-scrim) 0 0) content-box, linear-gradient(var(--plix-scrim) 0 0); mask-composite: exclude; }
+/* the Orchid glass lens: one slot, concentric with the capsule. White sheen in the top 40 % only, so the white glyph keeps 5.07:1. M1 slides it. */
+.px-nav__lens { position: absolute; z-index: 0; top: var(--plix-nav-capsule-inset); bottom: var(--plix-nav-capsule-inset); left: var(--plix-nav-capsule-inset);
+  width: calc((100% - 2 * var(--plix-nav-capsule-inset)) / var(--plix-nav-capsule-slot-count)); pointer-events: none;
+  border-radius: var(--plix-nav-lens-radius); background: var(--plix-nav-lens-fill); box-shadow: var(--plix-nav-lens-rim);
+  transform: translateX(calc(var(--px-nav-i) * 100%)); transition: transform var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing); will-change: transform; }
+:where(.px-nav:has(> .px-nav__lens)) .px-nav__tab { appearance: none; border: 0; margin: 0; padding: 0; min-width: 0; background: none; cursor: pointer;
+  position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--plix-nav-capsule-label-gap);
+  height: var(--plix-nav-capsule-slot-height); border-radius: var(--plix-nav-capsule-radius);
+  color: var(--plix-nav-capsule-icon); -webkit-tap-highlight-color: transparent; touch-action: manipulation; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none;
+  transition: transform var(--plix-nav-capsule-press-duration) var(--plix-motion-state-change-easing); }
+:where(.px-nav:has(> .px-nav__lens)) .px-nav__tab:active, :where(.px-nav:has(> .px-nav__lens)) .px-nav__tab.is-pressed { transform: scale(var(--plix-nav-capsule-press-scale)); }
+/* focus: the ring sits outside the lens, on the glass, so it never melts into the Orchid */
+:where(.px-nav:has(> .px-nav__lens)) .px-nav__tab:focus-visible, :where(.px-nav:has(> .px-nav__lens)) .px-nav__tab.is-focus {
+  outline: var(--plix-state-focus-ring-width) solid var(--plix-focus); outline-offset: var(--plix-state-focus-ring-offset); }
+:where(.px-nav:has(> .px-nav__lens)) .px-nav__icon { position: relative; flex: none; display: grid; place-items: center; width: var(--plix-nav-capsule-icon-size); height: var(--plix-nav-capsule-icon-size); }
+:where(.px-nav:has(> .px-nav__lens)) .px-nav__icon > * { grid-area: 1 / 1; }
+/* Regular at rest in nav-icon; on the lens the Fill glyph in nav-on-lens cross-fades in (150 out / 200 in) */
+.px-nav__glyph { display: grid; place-items: center; transition: opacity var(--plix-motion-snackbar-exit-duration) linear; }
+.px-nav__glyph svg { width: var(--plix-nav-capsule-icon-size); height: var(--plix-nav-capsule-icon-size); }
+.px-nav__glyph--on { opacity: 0; color: var(--plix-nav-capsule-icon-active); }
+.px-nav__tab[aria-selected="true"] .px-nav__glyph:not(.px-nav__glyph--on) { opacity: 0; }
+.px-nav__tab[aria-selected="true"] .px-nav__glyph--on { opacity: 1; transition-duration: var(--plix-motion-state-change-duration); }
+/* the label: labelMedium size at medium weight, one line, fixed size (as iOS; the long-press tooltip is the large view) */
+.px-nav__label { display: block; white-space: nowrap; color: var(--plix-nav-capsule-label-fg); font: var(--plix-nav-capsule-label-weight) 12px/16px var(--plix-font-sans);
+  letter-spacing: var(--plix-type-label-medium-tracking); transition: color var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing); }
+.px-nav__tab[aria-selected="true"] .px-nav__label { color: var(--plix-nav-capsule-label-fg-active); }
+/* Me, signed in: the person's Tag as a round 24 dp avatar; active = a 2 dp nav-on-lens ring with a 2 dp clear gap (outline, so the lens shows through) */
+:where(.px-nav:has(> .px-nav__lens)) .px-nav__me { flex: none; width: var(--plix-nav-capsule-me-avatar-size); height: var(--plix-nav-capsule-me-avatar-size); border-radius: var(--plix-radius-full);
+  background: var(--tag-bg); display: grid; place-items: center; font-size: var(--plix-nav-capsule-me-emoji-size); line-height: 1;
+  outline: var(--plix-nav-capsule-me-ring-width) solid transparent; outline-offset: var(--plix-nav-capsule-me-ring-gap);
+  transition: outline-color var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing); }
+:where(.px-nav:has(> .px-nav__lens)) .px-nav__tab[aria-selected="true"] .px-nav__me { outline-color: var(--plix-nav-capsule-me-ring); }
+/* badge: 16 dp, on the glyph (its left edge on the glyph's right edge, 4 dp above its top), ringed in nav-surface. On the active lens it
+   flips to a white disc with Orchid numerals and no ring, so it never melts into the lens */
+.px-nav__icon > .px-nav__badge { z-index: 2; top: calc(var(--plix-nav-capsule-badge-offset-top) * -1); left: calc(50% + var(--plix-nav-capsule-badge-offset-from-centre));
+  min-width: var(--plix-nav-capsule-badge-size); height: var(--plix-nav-capsule-badge-size);
+  background: var(--plix-nav-capsule-badge-bg); color: var(--plix-nav-capsule-badge-fg); font-weight: var(--plix-weight-semibold);
+  box-shadow: 0 0 0 var(--plix-nav-capsule-badge-ring-width) var(--plix-nav-capsule-badge-ring); }
+.px-nav__icon > .px-nav__badge.px-badge--dot { min-width: var(--plix-badge-dot-size); width: var(--plix-badge-dot-size); height: var(--plix-badge-dot-size); top: calc(var(--plix-space-1) * -1); left: calc(50% + var(--plix-space-4)); }
+.px-nav__tab[aria-selected="true"] .px-nav__icon > .px-nav__badge { background: var(--plix-nav-capsule-badge-bg-on-lens); color: var(--plix-nav-capsule-badge-fg-on-lens); box-shadow: none; }
+/* long-press name (inverse surface); a long-press never switches the tab */
+.px-nav__tip { position: absolute; left: 50%; bottom: calc(100% + var(--plix-nav-capsule-inset) + var(--plix-nav-capsule-tooltip-gap)); z-index: 3; pointer-events: none;
+  padding: var(--plix-nav-capsule-tooltip-padding-y) var(--plix-nav-capsule-tooltip-padding-x); border-radius: var(--plix-nav-capsule-tooltip-radius);
+  background: var(--plix-nav-capsule-tooltip-bg); color: var(--plix-nav-capsule-tooltip-fg); white-space: nowrap;
+  font: var(--plix-weight-medium) var(--plix-type-label-medium-size)/var(--plix-type-label-medium-line) var(--plix-font-sans); letter-spacing: var(--plix-type-label-medium-tracking);
+  opacity: 0; transform: translateX(-50%) scale(var(--plix-nav-capsule-press-scale)); transform-origin: center bottom;
+  transition: opacity var(--plix-motion-snackbar-exit-duration) linear, transform var(--plix-motion-snackbar-exit-duration) var(--plix-motion-state-change-easing); }
+.px-nav__tab.is-tip { z-index: 6; }
+.px-nav__tab.is-tip .px-nav__tip { opacity: 1; transform: translateX(-50%); transition-duration: var(--plix-motion-state-change-duration); }
+.px-navrow:has(.px-nav__tab.is-tip) .px-fab { z-index: 0; }
+
+/* Scan: the 56 dp glass circle, 12 dp above the capsule's right end; ink glyph. Name in aria-label ("Scan"; S12 "Add pages" with file-plus).
+   Hidden (.is-gone) on Leaderboard and Me and while a snackbar shows; it keeps its place, so the capsule never moves.
+   On press it lights from under the finger: set --px-press-x / --px-press-y (%) on pointerdown. */
+.px-fab:where(:not(:has(> span))) { appearance: none; border: 0; margin: 0; padding: 0; cursor: pointer; flex: none; position: relative; isolation: isolate; display: grid; place-items: center;
+  width: var(--plix-nav-capsule-scan-size); height: var(--plix-nav-capsule-scan-size); border-radius: var(--plix-radius-full); color: var(--plix-nav-capsule-scan-fg);
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+  transition: transform var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing), opacity var(--plix-motion-state-change-duration) linear, visibility 0s; }
+.px-fab:where(:not(:has(> span)))::after { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; opacity: 0;
+  background: radial-gradient(circle at var(--px-press-x, 50%) var(--px-press-y, 50%), var(--plix-nav-glass-press), transparent 65%); transition: opacity 250ms ease-out; }
+.px-fab:where(:not(:has(> span))):active::after, .px-fab:where(:not(:has(> span))).is-pressed::after { opacity: 1; transition-duration: 0ms; }
+.px-fab:where(:not(:has(> span))) svg { width: var(--plix-nav-capsule-icon-size); height: var(--plix-nav-capsule-icon-size); }
+.px-fab:where(:not(:has(> span))):active, .px-fab:where(:not(:has(> span))).is-pressed { transform: scale(var(--plix-nav-capsule-press-scale)); transition-duration: var(--plix-nav-capsule-press-duration); }
+.px-fab:where(:not(:has(> span))):focus-visible, .px-fab:where(:not(:has(> span))).is-focus { outline: var(--plix-state-focus-ring-width) solid var(--plix-focus); outline-offset: var(--plix-state-focus-ring-offset); }
+.px-fab:where(:not(:has(> span))).is-gone { opacity: 0; transform: scale(var(--plix-nav-capsule-scan-gone-scale)); visibility: hidden; pointer-events: none;
+  transition: transform var(--plix-motion-snackbar-exit-duration) var(--plix-motion-state-change-easing), opacity var(--plix-motion-snackbar-exit-duration) linear, visibility 0s linear var(--plix-motion-snackbar-exit-duration); }
+
+/* fallbacks: no backdrop-filter -> the tint at 94 %; Reduce Transparency (Chrome 118+; not Safari) -> the opaque nav-surface; Increase Contrast ->
+   nav-surface with a 1.5 dp ink ring, no rim, the solid Orchid 700 lens and ink labels */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .px-nav:has(> .px-nav__lens), .px-fab:where(:not(:has(> span))) { background: var(--plix-nav-glass-fallback); } }
+@media (prefers-reduced-transparency: reduce) {
+  .px-nav:has(> .px-nav__lens), .px-fab:where(:not(:has(> span))) { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--plix-nav-capsule-bg); } }
+@media (prefers-contrast: more) {
+  .px-nav:has(> .px-nav__lens), .px-fab:where(:not(:has(> span))) { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--plix-nav-capsule-bg);
+    box-shadow: 0 0 0 var(--plix-nav-capsule-glass-hc-ring-width) var(--plix-nav-capsule-icon), var(--plix-nav-capsule-shadow); }
+  .px-nav:has(> .px-nav__lens)::before, .px-fab:where(:not(:has(> span)))::before { display: none; }
+  .px-nav__lens { background: var(--plix-nav-lens-tint-hc); box-shadow: 0 0 0 var(--plix-nav-capsule-glass-hc-ring-width) var(--plix-nav-lens-fg); }
+  .px-nav__label { color: var(--plix-nav-capsule-icon); } }
+
+/* Remove animations: the nav goes instant (no slide, fade, press or tooltip motion) */
+@media (prefers-reduced-motion: reduce) {
+  .px-nav__lens, .px-nav__glyph, .px-nav__label, .px-nav__tip, :where(.px-nav:has(> .px-nav__lens)) .px-nav__tab, :where(.px-nav:has(> .px-nav__lens)) .px-nav__me, .px-fab:where(:not(:has(> span))) { transition: none; }
+  :where(.px-nav:has(> .px-nav__lens)) .px-nav__tab:active, :where(.px-nav:has(> .px-nav__lens)) .px-nav__tab.is-pressed,
+  .px-fab:where(:not(:has(> span))):active, .px-fab:where(:not(:has(> span))).is-pressed { transform: none; }
+}
+
+/* ---------- text field ---------- */
+.px-field { display: grid; gap: var(--plix-space-2); }
+.px-field__label { font: var(--plix-type-label-medium-weight) var(--plix-type-label-medium-size)/var(--plix-type-label-medium-line) var(--plix-font-sans); color: var(--plix-ink-muted); }
+.px-field__box { display: flex; align-items: center; gap: var(--plix-space-4); min-height: var(--plix-input-height); padding: 0 var(--plix-input-padding-x);
+  background: var(--plix-input-bg); border-radius: var(--plix-input-radius); box-shadow: inset 0 0 0 var(--plix-input-border-width) var(--plix-input-border); color: var(--plix-input-fg);
+  transition: box-shadow var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing); }
+.px-field__box svg { width: var(--plix-icon-md); height: var(--plix-icon-md); color: var(--plix-ink-muted); }
+.px-field__box input { all: unset; flex: 1; min-width: 0; font: var(--plix-type-body-large-weight) var(--plix-type-body-large-size)/var(--plix-type-body-large-line) var(--plix-font-sans); color: inherit; }
+.px-field__box input::placeholder { color: var(--plix-input-placeholder); }
+.px-field__prefix { font: var(--plix-type-body-large-weight) var(--plix-type-body-large-size)/1 var(--plix-font-sans); color: var(--plix-ink-muted); margin-right: calc(var(--plix-space-4) * -1 + var(--plix-space-1)); }
+.px-field__helper { display: flex; gap: var(--plix-space-2); align-items: flex-start; font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); color: var(--plix-ink-muted); }
+.px-field__helper svg { width: 16px; height: 16px; }
+.px-field:focus-within .px-field__box, .px-field.is-focus .px-field__box { box-shadow: inset 0 0 0 var(--plix-input-focused-border-width) var(--plix-input-focused-border); }
+.px-field:focus-within .px-field__label, .px-field.is-focus .px-field__label { color: var(--plix-input-focused-label); }
+.px-field.is-error .px-field__box { box-shadow: inset 0 0 0 var(--plix-input-error-border-width) var(--plix-input-error-border); }
+.px-field.is-error .px-field__helper { color: var(--plix-input-error-helper); }
+.px-field.is-success .px-field__helper { color: var(--plix-input-success-helper); }
+.px-field.is-disabled { opacity: var(--plix-state-disabled-content); }
+
+/* ---------- chips ---------- */
+.px-chips { display: flex; flex-wrap: wrap; gap: var(--plix-space-4); }
+.px-chip { appearance: none; border: 0; cursor: pointer; display: inline-flex; align-items: center; gap: var(--plix-chip-gap); height: var(--plix-chip-height);
+  padding: 0 var(--plix-chip-padding-x); border-radius: var(--plix-chip-radius); background: var(--plix-chip-rest-bg); color: var(--plix-chip-rest-fg);
+  box-shadow: inset 0 0 0 var(--plix-chip-rest-border-width) var(--plix-chip-rest-border); white-space: nowrap;
+  font: var(--plix-type-label-medium-weight) var(--plix-type-label-medium-size)/var(--plix-type-label-medium-line) var(--plix-font-sans); letter-spacing: var(--plix-type-label-medium-tracking); }
+.px-chip svg { width: var(--plix-chip-icon-size); height: var(--plix-chip-icon-size); }
+/* Selected state (2026-11-08, Mikky n005): white + an Orchid outline (inset, so nothing moves) + the Orchid tick. Never a fill. */
+.px-chip.is-selected, .px-chip[aria-pressed="true"] { background: var(--plix-chip-selected-bg); color: var(--plix-chip-selected-fg); box-shadow: inset 0 0 0 var(--plix-chip-selected-border-width) var(--plix-chip-selected-border); padding-left: var(--plix-space-4); }
+.px-chip.is-selected > svg:first-child, .px-chip[aria-pressed="true"] > svg:first-child { color: var(--plix-chip-selected-tick); }
+.px-chip--input { background: var(--plix-chip-input-bg); padding-right: var(--plix-space-3); } /* white + the rest hairline, like every chip (n005) */
+.px-chip.is-disabled { opacity: var(--plix-state-disabled-content); cursor: default; }
+
+/* v0.2.3 hit area (component.hit-area): a control drawn under 48 dp (chip 32, Tag chip 28, a small icon button) keeps its visual size and gets an
+   invisible 48 x 48 minimum target, centred on it. ::after, so the ::before state layer is untouched; absolutely positioned, so no layout change.
+   .px-hit is the utility for any other small control. --plix-hit-area-min is new in v0.2.3: under the frozen tokens-brand.css it is undefined, so
+   width/height fall back to auto (a 0 x 0 box) and brand outputs render exactly as before. */
+.px-chip, .px-tag, .px-hit { position: relative; }
+.px-chip::after, .px-tag::after, .px-hit::after { content: ""; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  width: max(100%, var(--plix-hit-area-min)); height: max(100%, var(--plix-hit-area-min)); }
+.px-chip.is-disabled::after, .px-chip[disabled]::after, .px-tag[disabled]::after, .px-hit[disabled]::after { display: none; }
+
+/* ---------- status badge ---------- */
+/* component.status (v0.2.0): six states, always icon + words. More states are near the end of this file. */
+.px-status { display: inline-flex; align-items: center; gap: var(--plix-status-gap); min-height: var(--plix-status-height); padding: 0 var(--plix-status-padding-end) 0 var(--plix-status-padding-start); border-radius: var(--plix-status-radius);
+  font: var(--plix-type-label-medium-weight) var(--plix-type-label-medium-size)/1 var(--plix-font-sans); color: var(--plix-status-fg); background: var(--plix-surface-container-low); white-space: nowrap; flex-shrink: 0; }
+.px-status svg { width: var(--plix-status-icon-size); height: var(--plix-status-icon-size); }
+.px-status--live { background: var(--plix-status-live-bg); } .px-status--live svg { color: var(--plix-status-live-icon-color); }
+.px-status--review { background: var(--plix-status-review-bg); } .px-status--review svg { color: var(--plix-status-review-icon-color); }
+
+/* ---------- resource card ---------- */
+.px-card { display: grid; grid-template-columns: var(--plix-card-thumbnail-width) minmax(0, 1fr); gap: var(--plix-card-gap); padding: var(--plix-space-5); background: var(--plix-card-bg); color: var(--plix-ink);
+  border-radius: var(--plix-card-radius); box-shadow: inset 0 0 0 var(--plix-card-border-width) var(--plix-card-border); text-align: left; position: relative; }
+/* The thumbnail is the real first page: a scan is paper in both themes, so the demo page uses paper primitives. */
+.px-card__thumb { aspect-ratio: 1 / 1.414; border-radius: var(--plix-card-thumbnail-radius); background: var(--plix-grey-0); box-shadow: inset 0 0 0 var(--plix-border-hairline) var(--plix-card-thumbnail-border);
+  padding: 8px 7px; display: grid; align-content: start; gap: 4px; overflow: hidden; }
+.px-card__thumb i { display: block; height: 2px; border-radius: 1px; background: var(--plix-grey-300); }
+.px-card__thumb i:first-child { width: 60%; height: 3px; background: var(--plix-grey-600); margin-bottom: 2px; }
+.px-card__body { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--plix-space-2); align-content: start; min-width: 0; }
+.px-card__title { margin: 0; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; font: var(--plix-type-title-medium-weight) var(--plix-type-title-medium-size)/var(--plix-type-title-medium-line) var(--plix-font-sans); letter-spacing: var(--plix-type-title-medium-tracking); }
+.px-card__meta { margin: 0; font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); color: var(--plix-card-meta-color); font-variant-numeric: tabular-nums; }
+.px-card__tick { position: absolute; top: var(--plix-space-4); right: var(--plix-space-4); width: 24px; height: 24px; border-radius: var(--plix-radius-sm); background: var(--plix-primary); color: var(--plix-on-primary); display: none; place-items: center; }
+.px-card__tick svg { width: 16px; height: 16px; }
+.px-card.is-selected { background: var(--plix-card-selected-bg); box-shadow: inset 0 0 0 var(--plix-card-selected-border-width) var(--plix-card-selected-border); }
+.px-card.is-selected .px-card__tick { display: grid; }
+.px-card.is-removed .px-card__title { color: var(--plix-card-removed-title-color); }
+.px-card.is-removed .px-card__thumb { opacity: var(--plix-state-disabled-content); }
+.px-card.is-loading .px-card__thumb, .px-skel { background: var(--plix-skeleton); box-shadow: none; border-radius: var(--plix-radius-xs); }
+.px-card.is-loading .px-card__thumb i { display: none; }
+
+/* ---------- bottom sheet ---------- */
+.px-sheet { background: var(--plix-sheet-bg); border-radius: var(--plix-sheet-radius-top) var(--plix-sheet-radius-top) 0 0; padding: var(--plix-space-5) var(--plix-sheet-padding) var(--plix-sheet-padding); color: var(--plix-ink); }
+.px-sheet__handle { width: var(--plix-sheet-handle-width); height: var(--plix-sheet-handle-height); border-radius: var(--plix-radius-full); background: var(--plix-sheet-handle-color); margin: 0 auto var(--plix-space-6); }
+.px-sheet__title { overflow-wrap: anywhere; margin: 0 0 var(--plix-space-2); font: var(--plix-type-headline-small-weight) var(--plix-type-headline-small-size)/var(--plix-type-headline-small-line) var(--plix-font-sans); letter-spacing: var(--plix-type-headline-small-tracking); }
+.px-sheet__text { margin: 0 0 var(--plix-space-6); color: var(--plix-ink-muted); }
+.px-sheet__small { margin: var(--plix-space-5) 0 0; font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); color: var(--plix-ink-muted); text-align: center; }
+.px-scrim { background: color-mix(in srgb, var(--plix-scrim) calc(var(--plix-opacity-scrim) * 100%), transparent); }
+
+/* ---------- Tag chip + Tag avatar ---------- */
+[data-tag="butter"] { --tag-bg: var(--plix-tag-butter); --tag-on: var(--plix-tag-butter-on); }
+[data-tag="apricot"] { --tag-bg: var(--plix-tag-apricot); --tag-on: var(--plix-tag-apricot-on); }
+[data-tag="coral"] { --tag-bg: var(--plix-tag-coral); --tag-on: var(--plix-tag-coral-on); }
+[data-tag="aqua"] { --tag-bg: var(--plix-tag-aqua); --tag-on: var(--plix-tag-aqua-on); }
+[data-tag="sky"] { --tag-bg: var(--plix-tag-sky); --tag-on: var(--plix-tag-sky-on); }
+[data-tag="iris"] { --tag-bg: var(--plix-tag-iris); --tag-on: var(--plix-tag-iris-on); }
+[data-tag="sand"] { --tag-bg: var(--plix-tag-sand); --tag-on: var(--plix-tag-sand-on); }
+[data-tag="teal"] { --tag-bg: var(--plix-tag-teal); --tag-on: var(--plix-tag-teal-on); }
+[data-tag="night"] { --tag-bg: var(--plix-tag-night); --tag-on: var(--plix-tag-night-on); }
+[data-tag="cocoa"] { --tag-bg: var(--plix-tag-cocoa); --tag-on: var(--plix-tag-cocoa-on); }
+.px-tag { appearance: none; border: 0; cursor: pointer; display: inline-flex; align-items: center; gap: var(--plix-tag-chip-gap); min-height: var(--plix-tag-chip-height);
+  padding: var(--plix-space-3) var(--plix-tag-chip-padding-end) var(--plix-space-3) calc(var(--plix-tag-chip-padding-start) + var(--plix-space-1)); border-radius: calc(var(--plix-tag-chip-height) * var(--plix-tag-radius-ratio));
+  background: var(--tag-bg); color: var(--tag-on); flex-shrink: 0; max-width: 100%; text-align: left; overflow-wrap: anywhere;
+  font: var(--plix-type-label-medium-weight) var(--plix-type-label-medium-size)/var(--plix-type-label-medium-line) var(--plix-font-sans); letter-spacing: var(--plix-type-label-medium-tracking); }
+/* craft pass v0.2.0: the chip never squashes (flex-shrink 0) and never grows past its container; a long handle wraps inside it, never truncates */
+.px-tag__emoji { font-size: 16px; line-height: 1; flex: none; }
+.px-tag__h { min-width: 0; overflow-wrap: anywhere; } /* names never truncate (typography.md): a long handle wraps inside the chip */
+.px-tag.is-focus, .px-tag:focus-visible { outline: var(--plix-state-focus-ring-width) solid var(--plix-focus); outline-offset: var(--plix-state-focus-ring-offset); }
+.px-avatar { --size: 40px; width: var(--size); height: var(--size); flex: none; border-radius: calc(var(--size) * var(--plix-tag-radius-ratio)); background: var(--tag-bg);
+  transform: rotate(var(--plix-tag-tilt)); display: grid; place-items: center; font-size: calc(var(--size) * 0.58); line-height: 1; }
+.px-avatar--cut { box-shadow: 0 0 0 var(--plix-border-cut-small) var(--plix-sticker-cut); }
+.px-avatar--hero { box-shadow: 0 0 0 var(--plix-border-cut-large) var(--plix-sticker-cut), calc(var(--plix-border-cut-large) + 3px) calc(var(--plix-border-cut-large) + 4px) 0 var(--plix-sticker-shadow); }
+
+/* ---------- rank row ---------- */
+.px-rank { display: grid; grid-template-columns: minmax(var(--plix-rank-row-rank-width), auto) auto minmax(0, 1fr) auto; align-items: center; gap: var(--plix-rank-row-gap);
+  min-height: var(--plix-rank-row-min-height); padding: var(--plix-space-4) var(--plix-rank-row-padding-x); color: var(--plix-ink); background: transparent; text-align: left; width: 100%; border: 0; font-family: var(--plix-font-sans); cursor: pointer; }
+.px-rank__n { font: var(--plix-type-title-medium-weight) var(--plix-type-title-medium-size)/1 var(--plix-font-sans); color: var(--plix-rank-row-rank-color); font-variant-numeric: tabular-nums; }
+.px-rank__who { display: grid; gap: 2px; min-width: 0; }
+.px-rank__title { overflow-wrap: anywhere; font: var(--plix-type-title-medium-weight) var(--plix-type-title-medium-size)/var(--plix-type-title-medium-line) var(--plix-font-sans); letter-spacing: var(--plix-type-title-medium-tracking); }
+.px-rank__meta { overflow-wrap: anywhere; font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); color: var(--plix-rank-row-meta-color); }
+.px-rank__pts { white-space: nowrap; font: var(--plix-type-title-small-weight) var(--plix-type-title-small-size)/1 var(--plix-font-sans); font-variant-numeric: tabular-nums; color: var(--plix-rank-row-points-color); }
+.px-rank.is-top3 .px-rank__n { color: var(--plix-rank-row-top3-rank-color); }
+.px-rank.is-you { background: var(--plix-rank-row-you-pinned-bg); color: var(--plix-rank-row-you-pinned-fg); box-shadow: inset 0 var(--plix-border-hairline) 0 var(--plix-rank-row-you-pinned-border-top); }
+.px-rank.is-you .px-rank__meta, .px-rank.is-you .px-rank__n { color: var(--plix-rank-row-you-pinned-fg); }
+
+/* ---------- snackbar (tier 1) + celebration toast (tier 2) ---------- */
+.px-snackbar { display: flex; align-items: center; gap: var(--plix-space-5); min-height: var(--plix-snackbar-min-height); padding: var(--plix-space-4) var(--plix-space-4) var(--plix-space-4) var(--plix-space-5);
+  border-radius: var(--plix-snackbar-radius); background: var(--plix-snackbar-bg); color: var(--plix-snackbar-fg); }
+.px-snackbar { flex-wrap: wrap; row-gap: 0; } /* stress test v0.2.0: when the message has under 10rem beside the actions, the actions drop to their own line (M3 overflow rule) */
+.px-snackbar__msg + .px-snackbar__act, .px-snackbar__acts { margin-inline-start: auto; }
+.px-snackbar__acts { display: flex; flex: none; } /* two actions wrap together, never one at a time */
+.px-snackbar img { width: var(--plix-snackbar-art-size); height: var(--plix-snackbar-art-size); flex: none; }
+.px-snackbar__msg { flex: 1 1 var(--px-snackbar-msg-min, 10rem); min-width: 0; overflow-wrap: anywhere; }
+.px-snackbar__act { appearance: none; border: 0; background: none; cursor: pointer; color: var(--plix-snackbar-action); padding: 0 var(--plix-space-4); min-height: var(--plix-touch-target);
+  font: var(--plix-type-label-large-weight) var(--plix-type-label-large-size)/1 var(--plix-font-sans); border-radius: var(--plix-radius-sm); }
+.px-toast { display: flex; align-items: center; gap: var(--plix-celebration-toast-gap); min-height: var(--plix-celebration-toast-min-height); padding: var(--plix-space-4) var(--plix-space-4) var(--plix-space-4) var(--plix-celebration-toast-padding-x);
+  border-radius: var(--plix-celebration-toast-radius); background: var(--plix-celebration-toast-bg); color: var(--plix-celebration-toast-fg); box-shadow: var(--plix-elevation-2);
+  font: var(--plix-type-title-small-weight) var(--plix-type-title-small-size)/var(--plix-type-title-small-line) var(--plix-font-sans); }
+.px-toast img { width: var(--plix-celebration-toast-art-size); height: var(--plix-celebration-toast-art-size); flex: none; }
+.px-toast__msg { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.px-toast__act { appearance: none; border: 0; cursor: pointer; background: transparent; color: var(--plix-on-brand); min-height: var(--plix-touch-target); padding: 0 var(--plix-space-5); border-radius: var(--plix-radius-lg);
+  font: var(--plix-type-label-large-weight) var(--plix-type-label-large-size)/1 var(--plix-font-sans); box-shadow: inset 0 0 0 var(--plix-border-default) color-mix(in srgb, var(--plix-on-brand) 55%, transparent); }
+
+/* ---------- celebration moment (tiers 3 and 4) ---------- */
+.px-moment { background: var(--plix-surface-container-low); border-radius: var(--plix-radius-moment); padding: var(--plix-space-8) var(--plix-space-7) var(--plix-space-7); text-align: center; color: var(--plix-ink); display: grid; gap: var(--plix-space-5); justify-items: center; }
+.px-moment img { width: 100%; max-width: 280px; height: auto; }
+.px-moment__head { overflow-wrap: anywhere; margin: 0; font: var(--plix-type-headline-medium-weight) var(--plix-type-headline-medium-size)/var(--plix-type-headline-medium-line) var(--plix-font-sans); letter-spacing: var(--plix-type-headline-medium-tracking); text-wrap: balance; }
+.px-moment--huge .px-moment__head { font: var(--plix-type-display-small-weight) var(--plix-type-display-small-size)/var(--plix-type-display-small-line) var(--plix-font-sans); letter-spacing: var(--plix-type-display-small-tracking); }
+.px-moment__body { margin: 0; color: var(--plix-ink-muted); }
+.px-highlight { background: var(--plix-highlight-new); transition: background var(--plix-duration-medium) var(--plix-motion-highlight-easing); }
+
+@media (prefers-reduced-motion: reduce) {
+  .px-btn .px-spin { animation-duration: 2s; }
+  /* Remove animations: no lift or squish, the shadow still changes */
+  .px-btn--filled, .px-btn--filled:hover, .px-btn--filled.is-hover, .px-btn--filled:active, .px-btn--filled.is-pressed,
+  .px-fab:where(:has(> span)), .px-fab:where(:has(> span)):hover, .px-fab:where(:has(> span)).is-hover, .px-fab:where(:has(> span)):active, .px-fab:where(:has(> span)).is-pressed { transform: none; }
+}
+
+/* =====================================================================================================
+   v0.2.0 · Phase 05 component library. Every value below reads a component token (--plix-<component>-*)
+   or a semantic role. Shapes follow the radius rule: pills are buttons only; controls take the Tag corner.
+   ===================================================================================================== */
+
+/* ---------- icon button (app bar actions, overflow, clear, dismiss): 48 dp, a circle because it is a button ---------- */
+.px-iconbtn { appearance: none; border: 0; margin: 0; padding: 0; cursor: pointer; flex: none; display: inline-grid; place-items: center;
+  width: var(--plix-touch-target); height: var(--plix-touch-target); border-radius: var(--plix-radius-full); background: transparent; color: inherit; }
+.px-iconbtn svg { width: var(--plix-icon-lg); height: var(--plix-icon-lg); }
+.px-iconbtn[disabled], .px-iconbtn.is-disabled { opacity: var(--plix-state-disabled-content); cursor: default; }
+.px-iconbtn[disabled]::before { display: none; }
+.px-spinner { width: var(--plix-icon-lg); height: var(--plix-icon-lg); border-radius: 50%; border: var(--plix-border-strong) solid var(--plix-primary); border-right-color: transparent; animation: px-spin 0.8s linear infinite; flex: none; }
+.px-vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---------- app bar (CR-01) ---------- */
+.px-appbar { display: flex; align-items: center; gap: var(--plix-app-bar-title-gap); min-height: var(--plix-app-bar-height); padding: 0 var(--plix-app-bar-padding-x);
+  background: var(--plix-app-bar-bg); color: var(--plix-app-bar-fg); transition: box-shadow var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing); }
+.px-appbar .px-iconbtn { color: var(--plix-app-bar-icon-color); }
+.px-appbar__title { flex: 1; min-width: 0; margin: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font: var(--plix-type-headline-small-weight) var(--plix-type-headline-small-size)/var(--plix-type-headline-small-line) var(--plix-font-sans);
+  letter-spacing: var(--plix-type-headline-small-tracking); overflow-wrap: anywhere; }
+.px-appbar__title:first-child { padding-left: calc(var(--plix-inset-screen) - var(--plix-app-bar-padding-x)); }
+.px-appbar__actions { display: flex; align-items: center; margin-left: auto; }
+.px-appbar.is-scrolled, .px-appbar-large.is-scrolled .px-appbar { box-shadow: inset 0 calc(var(--plix-app-bar-scrolled-border-width) * -1) 0 var(--plix-app-bar-scrolled-border-bottom); }
+.px-appbar-large { background: var(--plix-app-bar-bg); color: var(--plix-app-bar-fg); }
+.px-appbar-large__title { margin: 0; padding: var(--plix-app-bar-large-title-padding-top) var(--plix-app-bar-large-title-padding-x) var(--plix-app-bar-large-title-padding-bottom);
+  font: var(--plix-type-headline-large-weight) var(--plix-type-headline-large-size)/var(--plix-type-headline-large-line) var(--plix-font-sans); letter-spacing: var(--plix-type-headline-large-tracking); }
+.px-appbar-large .px-appbar__title { opacity: 0; transition: opacity var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing); }
+.px-appbar-large.is-scrolled .px-appbar__title { opacity: 1; }
+.px-appbar-large.is-scrolled .px-appbar-large__title { display: none; }
+
+/* ---------- tabs with count (CR-02) ---------- */
+.px-tabs { display: flex; gap: calc(var(--plix-tabs-gap) - var(--plix-space-2) * 2); padding: 0 calc(var(--plix-tabs-padding-x) - var(--plix-space-2)); overflow-x: auto; scrollbar-width: none;
+  background: var(--plix-tabs-bg); box-shadow: inset 0 calc(var(--plix-border-hairline) * -1) 0 var(--plix-tabs-divider); }
+.px-tabs::-webkit-scrollbar { display: none; }
+.px-tab { appearance: none; border: 0; margin: 0; background: transparent; cursor: pointer; position: relative; flex: none; display: inline-flex; align-items: center; gap: var(--plix-space-3);
+  min-height: var(--plix-tabs-height); padding: 0 var(--plix-space-2); border-radius: var(--plix-radius-sm) var(--plix-radius-sm) 0 0; white-space: nowrap; color: var(--plix-tabs-rest-fg);
+  font: var(--plix-tabs-rest-weight) var(--plix-type-title-small-size)/var(--plix-type-title-small-line) var(--plix-font-sans); letter-spacing: var(--plix-type-title-small-tracking); }
+.px-tab::after { content: ""; position: absolute; left: var(--plix-space-2); right: var(--plix-space-2); bottom: 0; height: var(--plix-tabs-selected-indicator-height);
+  border-radius: var(--plix-tabs-selected-indicator-radius) var(--plix-tabs-selected-indicator-radius) 0 0; background: var(--plix-tabs-selected-indicator); transform: scaleX(0);
+  transition: transform var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing); }
+.px-tab[aria-selected="true"] { color: var(--plix-tabs-selected-fg); font-weight: var(--plix-tabs-selected-weight); }
+.px-tab[aria-selected="true"]::after { transform: scaleX(1); }
+.px-tab:focus-visible, .px-tab.is-focus { outline: var(--plix-state-focus-ring-width) solid var(--plix-focus); outline-offset: calc(var(--plix-space-1) * -1); }
+.px-tab__count { flex-shrink: 0; display: inline-grid; place-items: center; min-width: var(--plix-tabs-count-min-width); height: var(--plix-tabs-count-height); padding: 0 var(--plix-tabs-count-padding-x);
+  border-radius: var(--plix-tabs-count-radius); background: var(--plix-tabs-count-bg); color: var(--plix-tabs-count-fg); font-variant-numeric: tabular-nums;
+  font: var(--plix-type-label-small-weight) var(--plix-type-label-small-size)/1 var(--plix-font-sans); letter-spacing: var(--plix-type-label-small-tracking); }
+.px-tab[aria-selected="true"] .px-tab__count { background: var(--plix-tabs-count-selected-bg); color: var(--plix-tabs-count-selected-fg); }
+.px-tab[disabled], .px-tab.is-disabled { opacity: var(--plix-state-disabled-content); cursor: default; }
+
+/* ---------- segmented control (S50, A03) ----------
+   v0.2.9 (Mikky, n032, supersedes n005 and the n026 look): a fully round near-black capsule (inverse-surface; dark mode inverts to the light one) with a fully round
+   white thumb (surface) inset evenly, so a thin ring of the track shows all round it. Concentric by construction (both radius-full). No outline, shadow, check, hover or press tint.
+   Labels: ink on the thumb, a light neutral on the track (on-inverse mixed 72 % into the track: 8:1 light, 5.6:1 dark). The thumb slides on the nav-scan-rise spring
+   (response and damping tokens; the 24 samples below are that spring, settling in 1.19 x response) and stretches along its travel by up to 16 % (sin of the fractional
+   index), so it is longest mid-way and round again at rest. Reduced motion: no slide, no stretch, labels cross-fade in 150 ms. Height and 48 dp target unchanged. */
+@property --seg-x { syntax: "<number>"; inherits: true; initial-value: 0; }
+.px-seg { --seg-n: 2; --seg-i: 0; --seg-pad: var(--plix-space-2); --seg-x: var(--seg-i); position: relative; isolation: isolate; display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 0; padding: var(--seg-pad); min-height: var(--plix-segmented-height);
+  box-sizing: border-box; border-radius: var(--plix-radius-full); background: var(--plix-surface-container); box-shadow: none;
+  transition: --seg-x calc(var(--plix-spring-nav-scan-rise-response) * 1.192) linear(0, 0.043, 0.144, 0.276, 0.418, 0.551, 0.673, 0.776, 0.858, 0.922, 0.969, 1.001, 1.021, 1.033, 1.037, 1.037, 1.034, 1.03, 1.025, 1.019, 1.015, 1.01, 1.007, 1.004, 1); }
+.px-seg:has(> :nth-child(3)) { --seg-n: 3; }
+.px-seg:has(> :nth-child(2)[aria-checked="true"]) { --seg-i: 1; }
+.px-seg:has(> :nth-child(3)[aria-checked="true"]) { --seg-i: 2; }
+.px-seg::before { content: ""; position: absolute; z-index: 0; top: var(--seg-pad); bottom: var(--seg-pad); left: var(--seg-pad);
+  width: calc((100% - var(--seg-pad) * 2) / var(--seg-n)); border-radius: var(--plix-radius-full); background: var(--plix-segmented-selected-bg);
+  transform: translateX(calc(var(--seg-x) * 100%)) scaleX(calc(1 + 0.16 * abs(sin(var(--seg-x) * 180deg))));
+  scale: var(--seg-press, 1); transition: scale var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing); }
+/* n042: in dark the thumb is the lighter layer, as on iOS */
+:root[data-theme="dark"] .px-seg::before { background: var(--plix-surface-container-high); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .px-seg::before { background: var(--plix-surface-container-high); } }
+/* n042: the thumb gives slightly under a press, then springs across */
+.px-seg:has(> .px-seg__opt:active:not([disabled], .is-disabled)) { --seg-press: 0.96; }
+.px-seg--block { display: grid; width: 100%; }
+.px-seg__opt { appearance: none; border: 0; margin: 0; cursor: pointer; position: relative; z-index: 1; display: inline-flex; align-items: center; justify-content: center; gap: var(--plix-space-3);
+  min-height: calc(var(--plix-segmented-height) - var(--seg-pad) * 2); padding: 0 var(--plix-space-6); border-radius: var(--plix-radius-full);
+  background: transparent; color: var(--plix-segmented-rest-fg); white-space: nowrap;
+  font: var(--plix-type-label-large-weight) var(--plix-type-label-large-size)/var(--plix-type-label-large-line) var(--plix-font-sans); letter-spacing: var(--plix-type-label-large-tracking);
+  transition: color var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing); }
+.px-seg__opt.px-sl::before { content: none; }
+/* 48 dp target around the 40 dp control */
+.px-seg__opt::after { content: ""; position: absolute; left: 0; right: 0; top: calc((var(--plix-segmented-touch-target) - var(--plix-segmented-height)) / -2 - var(--seg-pad)); bottom: calc((var(--plix-segmented-touch-target) - var(--plix-segmented-height)) / -2 - var(--seg-pad)); }
+.px-seg__opt svg { display: none; }
+.px-seg__opt[aria-checked="true"] { background: transparent; color: var(--plix-ink); font-weight: var(--plix-weight-semibold); box-shadow: none; }
+.px-seg__opt[disabled], .px-seg__opt.is-disabled { opacity: var(--plix-state-disabled-content); cursor: default; }
+@media (prefers-reduced-motion: reduce) {
+  .px-seg { transition: none; }
+  .px-seg::before { transform: translateX(calc(var(--seg-i) * 100%)); scale: none; transition: none; }
+  .px-seg__opt { transition-duration: var(--plix-motion-reduced-duration); transition-timing-function: var(--plix-motion-reduced-easing); }
+}
+
+/* ---------- list row (CR-04) + import row ---------- */
+.px-list { display: grid; background: var(--plix-list-row-bg); }
+.px-list--divided > * + * { box-shadow: inset 0 var(--plix-border-hairline) 0 var(--plix-list-row-divider); }
+.px-row { appearance: none; border: 0; margin: 0; width: 100%; text-align: left; cursor: pointer; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center;
+  gap: var(--plix-list-row-gap); min-height: var(--plix-list-row-min-height); padding: var(--plix-list-row-padding-y) var(--plix-list-row-padding-x);
+  background: var(--plix-list-row-bg); color: var(--plix-list-row-fg); font-family: var(--plix-font-sans); text-decoration: none; }
+.px-row--two { min-height: var(--plix-list-row-two-line-min-height); }
+.px-row--no-lead { grid-template-columns: minmax(0, 1fr) auto; }
+.px-row__lead { flex-shrink: 0; width: var(--plix-list-row-leading-size); min-height: var(--plix-list-row-leading-size); display: grid; place-items: center; color: var(--plix-list-row-icon-color); }
+.px-row__lead > svg { width: var(--plix-icon-lg); height: var(--plix-icon-lg); }
+.px-row__thumb { width: var(--plix-list-row-thumb-width); aspect-ratio: 1 / 1.414; border-radius: var(--plix-list-row-thumb-radius); background: var(--plix-grey-0);
+  box-shadow: inset 0 0 0 var(--plix-border-hairline) var(--plix-line); padding: 5px 4px; display: grid; align-content: start; gap: 3px; overflow: hidden; }
+.px-row__thumb i { display: block; height: 2px; border-radius: 1px; background: var(--plix-grey-300); }
+.px-row__thumb i:first-child { width: 60%; background: var(--plix-grey-600); }
+.px-row__body { display: grid; gap: var(--plix-space-1); min-width: 0; }
+.px-row__title { margin: 0; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; font: var(--plix-type-title-medium-weight) var(--plix-type-title-medium-size)/var(--plix-type-title-medium-line) var(--plix-font-sans);
+  letter-spacing: var(--plix-type-title-medium-tracking); }
+.px-row__meta { margin: 0; font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); color: var(--plix-list-row-meta-color); font-variant-numeric: tabular-nums; }
+.px-row__trail { display: flex; align-items: center; gap: var(--plix-list-row-trailing-gap); color: var(--plix-list-row-meta-color);
+  font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); font-variant-numeric: tabular-nums; }
+.px-row__trail > svg { width: var(--plix-icon-lg); height: var(--plix-icon-lg); }
+.px-row__trail .px-iconbtn { margin-right: calc((var(--plix-touch-target) - var(--plix-icon-lg)) / -2); color: var(--plix-list-row-icon-color); }
+.px-row.is-selected { background: var(--plix-list-row-selected-bg); color: var(--plix-list-row-selected-fg); box-shadow: inset 0 0 0 var(--plix-list-row-selected-border-width) var(--plix-list-row-selected-border); }
+/* the row check: a bare 24 dp Orchid glyph (screens pass Phosphor checkCircleFill) */
+.px-row__check { width: var(--plix-icon-lg); height: var(--plix-icon-lg); display: grid; place-items: center; color: var(--plix-list-row-selected-tick); }
+.px-row__check svg { width: 100%; height: 100%; }
+.px-row[disabled], .px-row.is-disabled { cursor: default; }
+.px-row[disabled] > *, .px-row.is-disabled > * { opacity: var(--plix-state-disabled-content); }
+.px-sync { display: inline-flex; align-items: center; gap: var(--plix-space-2); color: var(--plix-list-row-sync-synced); white-space: nowrap; }
+.px-sync svg { width: var(--plix-list-row-sync-icon-size); height: var(--plix-list-row-sync-icon-size); }
+.px-sync--waiting { color: var(--plix-list-row-sync-waiting); }
+.px-sync--failed { color: var(--plix-list-row-sync-failed); }
+.px-row--import { min-height: var(--plix-import-row-min-height); }
+.px-row--import .px-progress { margin-top: var(--plix-space-2); }
+.px-row--import.is-failed .px-row__meta { color: var(--plix-import-row-failed-color); }
+
+/* ---------- settings row (CR-05) ---------- */
+.px-set-section { margin: 0; padding: var(--plix-settings-row-section-padding-top) var(--plix-settings-row-padding-x) var(--plix-settings-row-section-padding-bottom);
+  color: var(--plix-settings-row-section-color); font: var(--plix-type-title-small-weight) var(--plix-type-title-small-size)/var(--plix-type-title-small-line) var(--plix-font-sans); }
+.px-set { appearance: none; border: 0; margin: 0; width: 100%; text-align: left; cursor: pointer; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center;
+  gap: var(--plix-settings-row-gap); min-height: var(--plix-settings-row-min-height); padding: var(--plix-settings-row-padding-y) var(--plix-settings-row-padding-x);
+  background: var(--plix-settings-row-bg); color: var(--plix-settings-row-label-color); font-family: var(--plix-font-sans); position: relative; }
+.px-set--lead { grid-template-columns: auto minmax(0, 1fr) auto; }
+.px-set > svg:first-child { width: var(--plix-icon-lg); height: var(--plix-icon-lg); color: var(--plix-settings-row-icon-color); }
+.px-set__text { display: grid; gap: var(--plix-space-1); min-width: 0; }
+.px-set__label { font: var(--plix-type-body-large-weight) var(--plix-type-body-large-size)/var(--plix-type-body-large-line) var(--plix-font-sans); overflow-wrap: anywhere; }
+.px-set__helper { font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); color: var(--plix-settings-row-helper-color); }
+.px-set__end { flex-shrink: 0; display: flex; align-items: center; gap: var(--plix-space-2); color: var(--plix-settings-row-value-color);
+  font: var(--plix-type-body-medium-weight) var(--plix-type-body-medium-size)/var(--plix-type-body-medium-line) var(--plix-font-sans); font-variant-numeric: tabular-nums; text-align: right; }
+.px-set__end > svg { width: var(--plix-icon-lg); height: var(--plix-icon-lg); color: var(--plix-settings-row-icon-color); }
+.px-set--danger, .px-set--danger > svg:first-child, .px-set--danger .px-set__end > svg { color: var(--plix-settings-row-destructive-fg); }
+.px-set[disabled] > *, .px-set.is-disabled > * { opacity: var(--plix-state-disabled-content); }
+.px-set[disabled], .px-set.is-disabled { cursor: default; }
+
+/* ---------- search bar (CR-06) ---------- */
+.px-search { display: flex; align-items: center; gap: var(--plix-search-gap); min-height: var(--plix-search-height); padding: 0 var(--plix-search-padding-end) 0 var(--plix-search-padding-start);
+  border-radius: var(--plix-search-radius); background: var(--plix-search-bg); color: var(--plix-search-fg); width: 100%;
+  box-shadow: inset 0 0 0 var(--plix-search-border-width) var(--plix-search-border); /* clean white + hairline (2026-11-08, Mikky n005) */
+  transition: box-shadow var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing), background var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing); }
+.px-search > svg { width: var(--plix-search-icon-size); height: var(--plix-search-icon-size); color: var(--plix-search-icon-color); }
+.px-search input { all: unset; flex: 1; min-width: 0; min-height: var(--plix-search-height); color: inherit;
+  font: var(--plix-type-body-large-weight) var(--plix-type-body-large-size)/var(--plix-type-body-large-line) var(--plix-font-sans); }
+.px-search input::placeholder { color: var(--plix-search-placeholder); opacity: 1; }
+.px-search input::-webkit-search-cancel-button { display: none; }
+.px-search__prefix { color: var(--plix-search-icon-color); margin-right: calc(var(--plix-search-gap) * -1 + var(--plix-space-1));
+  font: var(--plix-type-body-large-weight) var(--plix-type-body-large-size)/1 var(--plix-font-sans); }
+.px-search__clear { color: var(--plix-search-icon-color); }
+.px-search:has(input:placeholder-shown) .px-search__clear { visibility: hidden; }
+.px-search:focus-within, .px-search.is-focus { background: var(--plix-search-focused-bg); box-shadow: inset 0 0 0 var(--plix-search-focused-border-width) var(--plix-search-focused-border); }
+.px-search.is-disabled { opacity: var(--plix-state-disabled-content); }
+.px-search-wrap { display: grid; gap: var(--plix-space-2); }
+
+/* ---------- dialog (CR-07) ---------- */
+.px-dialog { display: grid; gap: var(--plix-dialog-gap); width: 100%; min-width: min(var(--plix-dialog-min-width), 100%); max-width: var(--plix-dialog-max-width);
+  padding: var(--plix-dialog-padding); border-radius: var(--plix-dialog-radius); background: var(--plix-dialog-bg); color: var(--plix-dialog-fg); text-align: left; }
+.px-dialog__title { overflow-wrap: anywhere; margin: 0; font: var(--plix-type-headline-small-weight) var(--plix-type-headline-small-size)/var(--plix-type-headline-small-line) var(--plix-font-sans); letter-spacing: var(--plix-type-headline-small-tracking); }
+.px-dialog__body { margin: 0; color: var(--plix-dialog-body-color); font: var(--plix-type-body-medium-weight) var(--plix-type-body-medium-size)/var(--plix-type-body-medium-line) var(--plix-font-sans); }
+.px-dialog__actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--plix-dialog-actions-gap); padding-top: var(--plix-dialog-actions-padding-top); }
+.px-dialog-scrim { display: grid; place-items: center; padding: var(--plix-space-8) var(--plix-space-9);
+  background: color-mix(in srgb, var(--plix-scrim) calc(var(--plix-dialog-scrim-opacity) * 100%), transparent); }
+/* craft pass: entrances ease out and stay under 300 ms (snackbar-enter = 200 ms emphasized-decelerate). Dialogs scale from the centre; menus from their trigger. */
+.px-dialog.is-entering { animation: px-dialog-in var(--plix-motion-snackbar-enter-duration) var(--plix-motion-snackbar-enter-easing) both; transform-origin: center; }
+@keyframes px-dialog-in { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: none; } }
+
+/* ---------- menu and dropdown (CR-08) ---------- */
+.px-menu { display: grid; min-width: var(--plix-menu-min-width); max-width: var(--plix-menu-max-width); padding: var(--plix-menu-padding-y) 0; border-radius: var(--plix-menu-radius);
+  background: var(--plix-menu-bg); border: var(--plix-menu-border-width) solid var(--plix-menu-border); color: var(--plix-menu-item-fg); }
+.px-menu__item { appearance: none; border: 0; margin: 0; width: 100%; text-align: left; cursor: pointer; display: flex; align-items: center; gap: var(--plix-menu-item-gap);
+  min-height: var(--plix-menu-item-height); padding: 0 var(--plix-menu-item-padding-x); background: transparent; color: inherit;
+  font: var(--plix-type-body-large-weight) var(--plix-type-body-large-size)/var(--plix-type-body-large-line) var(--plix-font-sans); }
+.px-menu__item > svg { width: var(--plix-menu-icon-size); height: var(--plix-menu-icon-size); color: var(--plix-menu-icon-color); }
+.px-menu__item > svg:last-child:not(:first-child) { margin-left: auto; }
+.px-menu__item.is-selected, .px-menu__item[aria-checked="true"] { background: var(--plix-menu-selected-bg); color: var(--plix-menu-selected-fg); }
+.px-menu__item.is-selected > svg:last-child, .px-menu__item[aria-checked="true"] > svg:last-child { color: var(--plix-menu-selected-tick); }
+.px-menu__item--danger, .px-menu__item--danger > svg { color: var(--plix-menu-destructive-fg); }
+.px-menu__item[aria-disabled="true"], .px-menu__item.is-disabled { opacity: var(--plix-state-disabled-content); cursor: default; }
+.px-menu__sep { height: var(--plix-border-hairline); background: var(--plix-menu-divider); margin: var(--plix-menu-padding-y) 0; }
+.px-menu.is-entering { animation: px-menu-in var(--plix-motion-snackbar-enter-duration) var(--plix-motion-snackbar-enter-easing) both; transform-origin: var(--px-origin, top right); }
+.px-menu--from-start { --px-origin: top left; } .px-menu--from-above { --px-origin: bottom right; }
+@keyframes px-menu-in { from { opacity: 0; transform: scale(0.9) translateY(calc(var(--plix-space-2) * -1)); } to { opacity: 1; transform: none; } }
+/* Plix's own menu (Mikky, 2026-11-09, n092): white, no outline, no grey block on hover or press, near-black tick, one soft shadow because it truly floats */
+.px-menu { --plix-menu-bg: var(--plix-surface); --plix-menu-selected-bg: transparent; --plix-menu-selected-tick: var(--plix-ink); --plix-menu-icon-color: var(--plix-ink); border: 0; border-radius: var(--plix-radius-card); box-shadow: var(--plix-elevation-lift-rest); }
+:root[data-theme="dark"] .px-menu { --plix-menu-bg: var(--plix-surface-container); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .px-menu { --plix-menu-bg: var(--plix-surface-container); } }
+.px-menu__item.px-sl::before { content: none; }
+.px-menu__item.px-focusable:focus-visible, .px-menu__item.px-focusable.is-focus { outline-color: var(--plix-ink); outline-offset: calc(var(--plix-state-focus-ring-width) * -1); border-radius: var(--plix-radius-card); }
+.px-menu__item { transition: opacity var(--plix-motion-state-change-duration) linear; }
+.px-menu__item:active:not([aria-disabled="true"], .is-disabled) { opacity: var(--plix-state-disabled-content); transition-duration: 0s; }
+.px-menu.is-entering { animation-duration: var(--plix-motion-tab-switch-duration); animation-timing-function: var(--plix-ease-standard); }
+/* dropdown field: the text field box as a button that shows its value */
+button.px-field__box { appearance: none; border: 0; margin: 0; cursor: pointer; width: 100%; text-align: left; font-family: var(--plix-font-sans); }
+.px-field__value { flex: 1; min-width: 0; font: var(--plix-type-body-large-weight) var(--plix-type-body-large-size)/var(--plix-type-body-large-line) var(--plix-font-sans); }
+.px-field__value.is-placeholder { color: var(--plix-input-placeholder); }
+.px-field__box > svg:last-child { transition: transform var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing); }
+.px-field.is-open .px-field__box > svg:last-child { transform: rotate(180deg); }
+.px-field.is-open .px-field__box { box-shadow: inset 0 0 0 var(--plix-input-focused-border-width) var(--plix-input-focused-border); }
+
+/* ---------- checkbox and radio (CR-09) ---------- */
+.px-check { position: relative; display: flex; align-items: center; gap: var(--plix-checkbox-row-gap); min-height: var(--plix-checkbox-touch-target); cursor: pointer; color: var(--plix-checkbox-label-color);
+  font: var(--plix-type-body-large-weight) var(--plix-type-body-large-size)/var(--plix-type-body-large-line) var(--plix-font-sans); }
+.px-check--top { align-items: flex-start; padding: var(--plix-space-5) 0; }
+.px-check--top .px-check__box { margin-top: var(--plix-space-1); }
+.px-check__input { position: absolute; margin: 0; opacity: 0; cursor: pointer; width: var(--plix-checkbox-touch-target); height: var(--plix-checkbox-touch-target);
+  left: calc((var(--plix-checkbox-touch-target) - var(--plix-checkbox-size)) / -2); top: 50%; transform: translateY(-50%); z-index: 1; }
+.px-check--top .px-check__input { top: var(--plix-space-5); transform: translateY(calc((var(--plix-checkbox-touch-target) - var(--plix-checkbox-size)) / -2 + var(--plix-space-1))); }
+.px-check__box { position: relative; flex: none; display: grid; place-items: center; width: var(--plix-checkbox-size); height: var(--plix-checkbox-size); border-radius: var(--plix-checkbox-radius);
+  box-shadow: inset 0 0 0 var(--plix-checkbox-border-width) var(--plix-checkbox-border); color: var(--plix-checkbox-checked-fg);
+  transition: background var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing), box-shadow var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing); }
+.px-check__box::before { content: ""; position: absolute; inset: calc(var(--plix-space-4) * -1 - var(--plix-space-1)); border-radius: var(--plix-radius-full); background: var(--plix-primary); opacity: 0;
+  transition: opacity var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing); }
+.px-check__box svg { width: var(--plix-icon-sm); height: var(--plix-icon-sm); opacity: 0; position: relative; }
+.px-check__input:checked + .px-check__box, .px-check.is-checked .px-check__box { background: var(--plix-checkbox-checked-bg); box-shadow: inset 0 0 0 var(--plix-checkbox-border-width) var(--plix-checkbox-checked-border); }
+.px-check__input:checked + .px-check__box svg, .px-check.is-checked .px-check__box svg { opacity: 1; }
+.px-check:hover .px-check__box::before, .px-check.is-hover .px-check__box::before { opacity: var(--plix-state-hover); }
+.px-check:active .px-check__box::before, .px-check.is-pressed .px-check__box::before { opacity: var(--plix-state-pressed); }
+.px-check__input:focus-visible + .px-check__box, .px-check.is-focus .px-check__box { outline: var(--plix-state-focus-ring-width) solid var(--plix-focus); outline-offset: var(--plix-state-focus-ring-offset); }
+/* radio */
+.px-check__box--radio { border-radius: var(--plix-radius-full); width: var(--plix-radio-size); height: var(--plix-radio-size); box-shadow: inset 0 0 0 var(--plix-radio-border-width) var(--plix-radio-border); }
+.px-check__box--radio::after { content: ""; width: var(--plix-radio-dot); height: var(--plix-radio-dot); border-radius: var(--plix-radius-full); background: var(--plix-radio-selected-dot-color); transform: scale(0);
+  transition: transform var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing); }
+.px-check__input:checked + .px-check__box--radio, .px-check.is-checked .px-check__box--radio { background: transparent; box-shadow: inset 0 0 0 var(--plix-radio-border-width) var(--plix-radio-selected-border); }
+.px-check__input:checked + .px-check__box--radio::after, .px-check.is-checked .px-check__box--radio::after { transform: scale(1); }
+.px-check__text { display: grid; gap: var(--plix-space-1); min-width: 0; }
+.px-check__helper { font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); color: var(--plix-checkbox-helper-color); }
+.px-check.is-error .px-check__box { box-shadow: inset 0 0 0 var(--plix-checkbox-border-width) var(--plix-checkbox-error-border); }
+.px-check.is-error .px-check__helper { color: var(--plix-error); }
+.px-check.is-disabled, .px-check:has(.px-check__input:disabled) { opacity: var(--plix-state-disabled-content); cursor: default; }
+.px-check:has(.px-check__input:disabled) .px-check__box::before, .px-check.is-disabled .px-check__box::before { display: none; }
+
+/* ---------- switch (CR-10): Tag-cornered track, Tag-shaped thumb ---------- */
+.px-switch { position: relative; flex: none; display: inline-block; width: var(--plix-switch-track-width); height: var(--plix-switch-track-height); }
+.px-switch__input { position: absolute; margin: 0; opacity: 0; cursor: pointer; z-index: 1; left: 0; right: 0;
+  top: calc((var(--plix-switch-touch-target) - var(--plix-switch-track-height)) / -2); bottom: calc((var(--plix-switch-touch-target) - var(--plix-switch-track-height)) / -2); width: 100%; height: auto; }
+.px-switch__track { position: absolute; inset: 0; border-radius: var(--plix-switch-track-radius); background: var(--plix-switch-off-track);
+  box-shadow: inset 0 0 0 var(--plix-switch-off-border-width) var(--plix-switch-off-border);
+  transition: background var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing), box-shadow var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing); }
+.px-switch__thumb { position: absolute; top: 50%; left: calc((var(--plix-switch-track-height) - var(--plix-switch-off-thumb-size)) / 2);
+  width: var(--plix-switch-off-thumb-size); height: var(--plix-switch-off-thumb-size); border-radius: var(--plix-switch-off-thumb-radius); background: var(--plix-switch-off-thumb);
+  transform: translateY(-50%); display: grid; place-items: center; color: var(--plix-switch-on-icon-color);
+  transition: left var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing), width var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing),
+    height var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing), border-radius var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing),
+    background var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing); }
+.px-switch__thumb::before { content: ""; position: absolute; inset: calc(var(--plix-space-4) * -1); border-radius: var(--plix-radius-full); background: var(--plix-ink); opacity: 0;
+  transition: opacity var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing); }
+.px-switch__thumb svg { width: var(--plix-switch-on-icon-size); height: var(--plix-switch-on-icon-size); opacity: 0; position: relative; }
+.px-switch__input:checked ~ .px-switch__track, .px-switch.is-on .px-switch__track { background: var(--plix-switch-on-track); box-shadow: none; }
+.px-switch__input:checked ~ .px-switch__thumb, .px-switch.is-on .px-switch__thumb {
+  left: calc(var(--plix-switch-track-width) - var(--plix-switch-on-thumb-size) - (var(--plix-switch-track-height) - var(--plix-switch-on-thumb-size)) / 2);
+  width: var(--plix-switch-on-thumb-size); height: var(--plix-switch-on-thumb-size); border-radius: var(--plix-switch-on-thumb-radius); background: var(--plix-switch-on-thumb); }
+.px-switch__input:checked ~ .px-switch__thumb svg, .px-switch.is-on .px-switch__thumb svg { opacity: 1; }
+.px-switch:hover .px-switch__thumb::before, .px-switch.is-hover .px-switch__thumb::before { opacity: var(--plix-state-hover); }
+.px-switch:active .px-switch__thumb::before, .px-switch.is-pressed .px-switch__thumb::before { opacity: var(--plix-state-pressed); }
+.px-switch__input:focus-visible ~ .px-switch__track, .px-switch.is-focus .px-switch__track { outline: var(--plix-state-focus-ring-width) solid var(--plix-focus); outline-offset: var(--plix-state-focus-ring-offset); }
+.px-switch:has(.px-switch__input:disabled), .px-switch.is-disabled { opacity: var(--plix-state-disabled-content); }
+.px-switch:has(.px-switch__input:disabled) .px-switch__input { cursor: default; }
+
+/* ---------- banner + prompt card (CR-11) ---------- */
+.px-banner { display: flex; align-items: center; gap: var(--plix-banner-gap); min-height: var(--plix-banner-min-height); padding: var(--plix-banner-padding-y) var(--plix-banner-padding-x);
+  font: var(--plix-type-body-medium-weight) var(--plix-type-body-medium-size)/var(--plix-type-body-medium-line) var(--plix-font-sans); }
+.px-banner > svg { width: var(--plix-banner-icon-size); height: var(--plix-banner-icon-size); }
+.px-banner__msg { flex: 1; min-width: 0; }
+.px-banner--offline { background: var(--plix-banner-offline-bg); color: var(--plix-banner-offline-fg); }
+.px-banner--offline > svg { color: var(--plix-banner-offline-icon-color); }
+.px-banner--error { background: var(--plix-banner-error-bg); color: var(--plix-banner-error-fg); border-radius: var(--plix-banner-error-radius); padding-right: var(--plix-space-2); }
+.px-banner--error > svg { color: var(--plix-banner-error-icon-color); }
+.px-banner--error .px-btn--text { color: var(--plix-banner-error-fg); }
+.px-prompt { display: grid; grid-template-columns: var(--plix-prompt-card-art-size) minmax(0, 1fr) auto; align-items: start; gap: var(--plix-prompt-card-gap);
+  padding: var(--plix-prompt-card-padding); border-radius: var(--plix-prompt-card-radius); background: var(--plix-prompt-card-bg); color: var(--plix-prompt-card-fg); }
+.px-prompt > img { flex-shrink: 0; width: var(--plix-prompt-card-art-size); height: var(--plix-prompt-card-art-size); }
+.px-prompt__body { display: grid; gap: var(--plix-space-2); min-width: 0; }
+.px-prompt__title { overflow-wrap: anywhere; margin: 0; font: var(--plix-type-title-medium-weight) var(--plix-type-title-medium-size)/var(--plix-type-title-medium-line) var(--plix-font-sans); }
+.px-prompt__text { margin: 0; color: var(--plix-prompt-card-body-color); font: var(--plix-type-body-medium-weight) var(--plix-type-body-medium-size)/var(--plix-type-body-medium-line) var(--plix-font-sans); }
+.px-prompt__actions { display: flex; flex-wrap: wrap; gap: var(--plix-space-2); margin-left: calc(var(--plix-button-text-padding-x) * -1); }
+.px-prompt__actions .px-btn--text { color: var(--plix-prompt-card-action); }
+.px-prompt .px-iconbtn { margin: calc(var(--plix-space-4) * -1) calc(var(--plix-space-4) * -1) 0 0; color: var(--plix-ink-muted); }
+
+/* ---------- empty and error states (CR-12) ---------- */
+.px-empty { display: grid; justify-items: center; text-align: center; gap: var(--plix-empty-state-gap); width: 100%;
+  max-width: calc(var(--plix-empty-state-max-width) + var(--plix-empty-state-padding-x) * 2); margin: 0 auto; padding: var(--plix-empty-state-padding-y) var(--plix-empty-state-padding-x); color: var(--plix-empty-state-headline-color); }
+.px-empty > img { width: var(--plix-empty-state-art-size); max-width: 100%; height: auto; }
+.px-empty__head { margin: 0; text-wrap: balance; overflow-wrap: anywhere; font: var(--plix-type-headline-medium-weight) var(--plix-type-headline-medium-size)/var(--plix-type-headline-medium-line) var(--plix-font-sans);
+  letter-spacing: var(--plix-type-headline-medium-tracking); }
+.px-empty__body { margin: 0; color: var(--plix-empty-state-body-color); text-wrap: pretty; font: var(--plix-type-body-large-weight) var(--plix-type-body-large-size)/var(--plix-type-body-large-line) var(--plix-font-sans); }
+.px-empty__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--plix-empty-state-actions-gap); margin-top: var(--plix-space-2); }
+.px-empty--compact { padding-top: var(--plix-space-9); padding-bottom: var(--plix-space-9); }
+.px-empty--compact > img { width: var(--plix-empty-state-art-size-compact); }
+.px-empty--compact .px-empty__head { font: var(--plix-type-title-large-weight) var(--plix-type-title-large-size)/var(--plix-type-title-large-line) var(--plix-font-sans); letter-spacing: var(--plix-type-title-large-tracking); }
+.px-inline-error { display: flex; align-items: center; flex-wrap: wrap; gap: var(--plix-error-state-gap); color: var(--plix-error-state-fg);
+  font: var(--plix-type-body-medium-weight) var(--plix-type-body-medium-size)/var(--plix-type-body-medium-line) var(--plix-font-sans); }
+.px-inline-error > svg { width: var(--plix-error-state-icon-size); height: var(--plix-error-state-icon-size); color: var(--plix-error-state-icon-color); }
+.px-inline-error__msg { flex: 1; min-width: 0; }
+
+/* ---------- nav badge and dot (CR-13) ---------- */
+.px-badge-anchor { position: relative; display: inline-grid; }
+.px-badge { flex-shrink: 0; position: absolute; top: var(--plix-badge-offset-y); left: calc(100% - var(--plix-badge-min-width) - var(--plix-badge-offset-x)); /* grows outward: "99+" never covers the icon */ display: inline-grid; place-items: center; min-width: var(--plix-badge-min-width); height: var(--plix-badge-height);
+  padding: 0 var(--plix-badge-padding-x); border-radius: var(--plix-badge-radius); background: var(--plix-badge-bg); color: var(--plix-badge-fg); font-variant-numeric: tabular-nums;
+  box-shadow: 0 0 0 var(--plix-badge-ring-width) var(--plix-badge-ring); font: var(--plix-type-label-small-weight) var(--plix-type-label-small-size)/1 var(--plix-font-sans); white-space: nowrap; }
+.px-badge--dot { min-width: var(--plix-badge-dot-size); width: var(--plix-badge-dot-size); height: var(--plix-badge-dot-size); padding: 0; top: 0; left: calc(100% - var(--plix-badge-dot-size)); }
+.px-badge--inline { position: static; box-shadow: none; }
+
+/* ---------- progress, storage meter, earn progress (CR-14) ---------- */
+.px-progress { display: grid; gap: var(--plix-progress-gap); width: 100%; }
+.px-progress__bar { position: relative; height: var(--plix-progress-height); border-radius: var(--plix-progress-radius); background: var(--plix-progress-track); overflow: hidden; }
+.px-progress__bar > i { display: block; height: 100%; width: var(--value, 0%); border-radius: inherit; background: var(--plix-progress-indicator);
+  transition: width var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing); }
+.px-progress__label { display: flex; justify-content: space-between; align-items: baseline; gap: var(--plix-space-4); color: var(--plix-progress-label-color); font-variant-numeric: tabular-nums;
+  font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); }
+.px-progress__value { flex-shrink: 0; white-space: nowrap; color: var(--plix-ink); font: var(--plix-type-title-small-weight) var(--plix-type-title-small-size)/var(--plix-type-title-small-line) var(--plix-font-sans); font-variant-numeric: tabular-nums; }
+.px-progress--indeterminate .px-progress__bar > i { width: 30%; animation: px-indet var(--plix-progress-indeterminate-duration) var(--plix-ease-linear) infinite; }
+@keyframes px-indet { from { transform: translateX(-100%); } to { transform: translateX(340%); } }
+.px-progress--meter .px-progress__bar { height: var(--plix-progress-meter-height); }
+.px-progress--earn .px-progress__bar { height: var(--plix-progress-earn-height); }
+.px-progress.is-near-full .px-progress__bar > i { background: var(--plix-progress-meter-near-full); }
+.px-progress__warn { display: inline-flex; align-items: center; gap: var(--plix-space-2); color: var(--plix-progress-meter-near-full); }
+.px-progress__warn svg { width: var(--plix-icon-sm); height: var(--plix-icon-sm); }
+
+/* ---------- skeleton (loading) ---------- */
+.px-skel { background: var(--plix-skeleton-bg); border-radius: var(--plix-skeleton-radius); display: block; animation: px-pulse var(--plix-skeleton-pulse-duration) var(--plix-ease-standard) infinite alternate; }
+.px-skel--line { height: var(--plix-skeleton-line-height); }
+.px-skel--title { height: var(--plix-skeleton-title-height); }
+.px-skel-stack { display: grid; gap: var(--plix-skeleton-gap); }
+@keyframes px-pulse { from { opacity: 1; } to { opacity: var(--plix-skeleton-pulse-min-opacity); } }
+
+/* ---------- page grid and session divider (CR-15) ---------- */
+.px-pages { display: grid; grid-template-columns: repeat(var(--plix-page-grid-columns), minmax(0, 1fr)); gap: var(--plix-page-grid-gap); }
+@media (min-width: 600px) { .px-pages--wide { grid-template-columns: repeat(var(--plix-page-grid-columns-wide), minmax(0, 1fr)); } }
+.px-page { appearance: none; border: 0; margin: 0; cursor: pointer; position: relative; width: 100%; display: grid; gap: var(--plix-space-2); justify-items: center; padding: 0; background: transparent;
+  border-radius: var(--plix-page-grid-new-radius); color: var(--plix-page-grid-number-fg); font-family: var(--plix-font-sans);
+  transition: background var(--plix-duration-medium) var(--plix-motion-highlight-easing), transform var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing); }
+.px-page__paper { width: 100%; aspect-ratio: 1 / var(--plix-page-grid-tile-ratio); border-radius: var(--plix-page-grid-tile-radius); background: var(--plix-grey-0);
+  box-shadow: inset 0 0 0 var(--plix-page-grid-tile-border-width) var(--plix-page-grid-tile-border); padding: 12% 10%; display: grid; align-content: start; gap: 6%; overflow: hidden; position: relative; }
+.px-page__paper i { display: block; height: 3px; border-radius: 1px; background: var(--plix-grey-300); }
+.px-page__paper i:first-child { width: 60%; height: 4px; background: var(--plix-grey-600); }
+.px-page__n { font: var(--plix-type-label-small-weight) var(--plix-type-label-small-size)/var(--plix-type-label-small-line) var(--plix-font-sans); font-variant-numeric: tabular-nums; }
+.px-page.is-new { background: var(--plix-page-grid-new-bg); box-shadow: 0 0 0 var(--plix-page-grid-new-padding) var(--plix-page-grid-new-bg); }
+.px-page__tick { position: absolute; top: var(--plix-space-3); right: var(--plix-space-3); width: var(--plix-icon-lg); height: var(--plix-icon-lg); border-radius: var(--plix-radius-xs);
+  display: none; place-items: center; background: var(--plix-page-grid-selected-tick-bg); color: var(--plix-page-grid-selected-tick-fg); }
+.px-page__tick svg { width: var(--plix-icon-sm); height: var(--plix-icon-sm); }
+.px-page.is-selected .px-page__paper { box-shadow: inset 0 0 0 var(--plix-page-grid-selected-border-width) var(--plix-page-grid-selected-border); }
+.px-page.is-selected .px-page__tick { display: grid; }
+.px-page.is-dragging { transform: scale(var(--plix-page-grid-drag-scale)); z-index: 2; }
+.px-page.is-dragging .px-page__paper { box-shadow: inset 0 0 0 var(--plix-page-grid-tile-border-width) var(--plix-page-grid-tile-border), var(--plix-elevation-2); }
+.px-page.is-slot::before { content: ""; position: absolute; top: 0; bottom: var(--plix-space-7); left: calc(var(--plix-page-grid-gap) / -2 - var(--plix-page-grid-drag-slot-width) / 2);
+  width: var(--plix-page-grid-drag-slot-width); border-radius: var(--plix-radius-full); background: var(--plix-page-grid-drag-slot); }
+.px-page:focus-visible, .px-page.is-focus { outline: var(--plix-state-focus-ring-width) solid var(--plix-focus); outline-offset: var(--plix-state-focus-ring-offset); }
+.px-page--target { width: var(--plix-page-grid-target-width); }
+.px-page--target .px-page__paper { border-radius: var(--plix-page-grid-target-radius); }
+.px-session { grid-column: 1 / -1; display: flex; align-items: center; gap: var(--plix-session-divider-gap); padding: var(--plix-session-divider-padding-y) 0; color: var(--plix-session-divider-fg);
+  font: var(--plix-type-label-medium-weight) var(--plix-type-label-medium-size)/var(--plix-type-label-medium-line) var(--plix-font-sans); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.px-session::before, .px-session::after { content: ""; flex: 1; height: var(--plix-session-divider-line-width); background: var(--plix-session-divider-line); }
+
+/* ---------- shelf (CR-16) ---------- */
+.px-shelf { display: grid; gap: var(--plix-shelf-header-gap); min-width: 0; }
+.px-shelf__head { display: flex; align-items: center; justify-content: space-between; gap: var(--plix-space-4); padding: 0 var(--plix-space-2) 0 var(--plix-shelf-padding-x); }
+.px-shelf__title { min-width: 0; overflow-wrap: anywhere; margin: 0; color: var(--plix-shelf-title-color); font: var(--plix-type-title-large-weight) var(--plix-type-title-large-size)/var(--plix-type-title-large-line) var(--plix-font-sans);
+  letter-spacing: var(--plix-type-title-large-tracking); }
+.px-shelf__head .px-btn--text { color: var(--plix-shelf-see-all); }
+.px-shelf__list { display: flex; gap: var(--plix-shelf-card-gap); margin: 0; padding: 0 var(--plix-shelf-padding-x) var(--plix-space-2); list-style: none; overflow-x: auto;
+  scroll-snap-type: x mandatory; scroll-padding: 0 var(--plix-shelf-padding-x); scrollbar-width: none; }
+.px-shelf__list::-webkit-scrollbar { display: none; }
+.px-shelf__list > li { flex: 0 0 var(--plix-shelf-card-width); scroll-snap-align: start; display: grid; }
+.px-shelf-card { appearance: none; border: 0; margin: 0; padding: 0; cursor: pointer; background: transparent; color: var(--plix-ink); text-align: left; text-decoration: none; font-family: var(--plix-font-sans);
+  display: grid; gap: var(--plix-space-2); align-content: start; border-radius: var(--plix-radius-xs); }
+.px-shelf-card__thumb { aspect-ratio: 1 / var(--plix-shelf-card-thumb-ratio); border-radius: var(--plix-card-thumbnail-radius); background: var(--plix-grey-0); margin-bottom: var(--plix-space-2);
+  box-shadow: inset 0 0 0 var(--plix-border-hairline) var(--plix-card-thumbnail-border); padding: 14px 12px; display: grid; align-content: start; gap: 6px; overflow: hidden; }
+.px-shelf-card__thumb i { display: block; height: 3px; border-radius: 1px; background: var(--plix-grey-300); }
+.px-shelf-card__thumb i:first-child { width: 60%; height: 4px; background: var(--plix-grey-600); }
+.px-shelf-card__title { margin: 0; font: var(--plix-type-title-small-weight) var(--plix-type-title-small-size)/var(--plix-type-title-small-line) var(--plix-font-sans); overflow-wrap: anywhere;
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.px-shelf-card__meta { margin: 0; color: var(--plix-shelf-card-meta-color); font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); font-variant-numeric: tabular-nums; }
+.px-shelf-card:focus-visible, .px-shelf-card.is-focus { outline: var(--plix-state-focus-ring-width) solid var(--plix-focus); outline-offset: var(--plix-state-focus-ring-offset); }
+.px-shelf-card:hover .px-shelf-card__thumb, .px-shelf-card.is-hover .px-shelf-card__thumb { box-shadow: inset 0 0 0 var(--plix-border-default) var(--plix-line-strong); }
+.px-shelf-card:active .px-shelf-card__thumb, .px-shelf-card.is-pressed .px-shelf-card__thumb { box-shadow: inset 0 0 0 var(--plix-border-strong) var(--plix-line-strong); }
+
+/* ---------- Tag maker (CR-17) ---------- */
+.px-tagmaker { display: grid; gap: var(--plix-space-8); }
+.px-tagmaker__preview { display: grid; justify-items: center; gap: var(--plix-space-6); padding: var(--plix-space-8) 0 var(--plix-space-4); }
+.px-tagmaker__label { margin: 0 0 var(--plix-space-4); color: var(--plix-tag-maker-section-color); font: var(--plix-type-title-small-weight) var(--plix-type-title-small-size)/var(--plix-type-title-small-line) var(--plix-font-sans); }
+.px-emoji-grid { display: grid; grid-template-columns: repeat(var(--plix-tag-maker-emoji-columns), var(--plix-tag-maker-emoji-cell)); gap: var(--plix-tag-maker-emoji-gap); justify-content: space-between; }
+.px-emoji { appearance: none; border: 0; margin: 0; padding: 0; cursor: pointer; display: grid; place-items: center; width: var(--plix-tag-maker-emoji-cell); height: var(--plix-tag-maker-emoji-cell);
+  border-radius: var(--plix-tag-maker-emoji-radius); background: transparent; color: var(--plix-ink); font-size: var(--plix-tag-maker-emoji-size); line-height: 1; }
+.px-emoji[aria-checked="true"], .px-emoji.is-selected { background: var(--plix-tag-maker-emoji-selected-bg); box-shadow: inset 0 0 0 var(--plix-tag-maker-emoji-selected-border-width) var(--plix-tag-maker-emoji-selected-border); }
+.px-swatches { display: grid; grid-template-columns: repeat(var(--plix-tag-maker-swatch-columns), var(--plix-tag-maker-swatch-target)); gap: var(--plix-tag-maker-swatch-gap); justify-content: space-between; }
+.px-swatch { appearance: none; border: 0; margin: 0; padding: 0; cursor: pointer; display: grid; place-items: center; width: var(--plix-tag-maker-swatch-target); height: var(--plix-tag-maker-swatch-target);
+  background: transparent; border-radius: var(--plix-radius-lg); }
+.px-swatch > span { width: var(--plix-tag-maker-swatch-size); height: var(--plix-tag-maker-swatch-size); border-radius: calc(var(--plix-tag-maker-swatch-size) * var(--plix-tag-maker-swatch-radius-ratio));
+  background: var(--tag-bg); color: var(--tag-on); display: grid; place-items: center; transition: box-shadow var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing); }
+.px-swatch svg { width: var(--plix-icon-md); height: var(--plix-icon-md); display: none; }
+.px-swatch[aria-checked="true"] > span, .px-swatch.is-selected > span { box-shadow: 0 0 0 var(--plix-tag-maker-swatch-selected-gap-width) var(--plix-tag-maker-swatch-selected-gap),
+  0 0 0 calc(var(--plix-tag-maker-swatch-selected-gap-width) + var(--plix-tag-maker-swatch-selected-ring-width)) var(--plix-tag-maker-swatch-selected-ring); }
+.px-swatch[aria-checked="true"] svg, .px-swatch.is-selected svg { display: block; }
+.px-emoji:focus-visible, .px-emoji.is-focus, .px-swatch:focus-visible, .px-swatch.is-focus { outline: var(--plix-state-focus-ring-width) solid var(--plix-focus); outline-offset: var(--plix-state-focus-ring-offset); }
+
+/* ---------- app icon tile (CR-18): never a lock ---------- */
+.px-icontiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--plix-app-icon-tile-width), 1fr)); gap: var(--plix-space-4); }
+.px-icontile { appearance: none; border: 0; margin: 0; cursor: pointer; display: grid; justify-items: center; align-content: start; gap: var(--plix-app-icon-tile-gap); min-width: 0;
+  padding: var(--plix-app-icon-tile-padding); border-radius: var(--plix-app-icon-tile-radius); background: var(--plix-surface); color: var(--plix-app-icon-tile-label-color); text-align: center;
+  box-shadow: inset 0 0 0 var(--plix-border-hairline) var(--plix-line); font-family: var(--plix-font-sans); }
+.px-icontile > img { flex-shrink: 0; width: var(--plix-app-icon-tile-icon-size); height: var(--plix-app-icon-tile-icon-size); }
+.px-icontile__name { font: var(--plix-type-label-medium-weight) var(--plix-type-label-medium-size)/var(--plix-type-label-medium-line) var(--plix-font-sans); overflow-wrap: anywhere; }
+.px-icontile__state { display: inline-flex; align-items: center; gap: var(--plix-space-1); color: var(--plix-app-icon-tile-meta-color); font-variant-numeric: tabular-nums;
+  font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); }
+.px-icontile__state svg { width: var(--plix-icon-sm); height: var(--plix-icon-sm); }
+.px-icontile.is-current { background: var(--plix-app-icon-tile-current-bg); color: var(--plix-app-icon-tile-current-fg);
+  box-shadow: inset 0 0 0 var(--plix-app-icon-tile-current-border-width) var(--plix-app-icon-tile-current-border); }
+.px-icontile.is-current .px-icontile__state { color: var(--plix-app-icon-tile-current-fg); }
+.px-icontile.is-current .px-icontile__state svg { color: var(--plix-app-icon-tile-current-tick); }
+.px-icontile .px-progress { margin-top: var(--plix-space-1); }
+.px-icontile[aria-disabled="true"] { cursor: default; }
+
+/* ---------- page preview strip + page counter (CR-19) ---------- */
+.px-strip { display: flex; gap: var(--plix-page-strip-gap); min-width: 0; } /* never scrolls: the "+N pages" tail must stay on screen, so tiles shrink below 96 to fit */
+.px-strip__page, .px-strip__more { flex: 0 1 var(--plix-page-strip-page-width); min-width: 0; aspect-ratio: 1 / 1.414; border-radius: var(--plix-page-strip-radius); }
+.px-strip__page { background: var(--plix-grey-0); box-shadow: inset 0 0 0 var(--plix-border-hairline) var(--plix-page-strip-border); padding: 12px 10px; display: grid; align-content: start; gap: 6px; overflow: hidden; }
+.px-strip__page i { display: block; height: 3px; border-radius: 1px; background: var(--plix-grey-300); }
+.px-strip__page i:first-child { width: 60%; height: 4px; background: var(--plix-grey-600); }
+.px-strip__more { display: grid; place-items: center; text-align: center; padding: var(--plix-space-4); background: var(--plix-page-strip-more-bg); color: var(--plix-page-strip-more-fg);
+  font: var(--plix-type-title-small-weight) var(--plix-type-title-small-size)/var(--plix-type-title-small-line) var(--plix-font-sans); font-variant-numeric: tabular-nums; }
+.px-counter { flex-shrink: 0; display: inline-flex; align-items: center; height: var(--plix-page-counter-height); padding: 0 var(--plix-page-counter-padding-x); border-radius: var(--plix-page-counter-radius);
+  background: var(--plix-page-counter-bg); color: var(--plix-page-counter-fg); font-variant-numeric: tabular-nums; white-space: nowrap;
+  font: var(--plix-type-label-medium-weight) var(--plix-type-label-medium-size)/1 var(--plix-font-sans); letter-spacing: var(--plix-type-label-medium-tracking); }
+
+/* ---------- profile header and stats (CR-20) ---------- */
+.px-profile { container: plix-profile / inline-size; display: grid; justify-items: center; text-align: center; gap: var(--plix-profile-header-gap); padding: var(--plix-profile-header-padding-top) var(--plix-inset-screen) 0; color: var(--plix-ink); }
+.px-profile > .px-avatar { margin-bottom: var(--plix-space-5); }
+.px-profile__handle { margin: 0; color: var(--plix-profile-header-handle-color); overflow-wrap: anywhere;
+  font: var(--plix-type-headline-medium-weight) var(--plix-type-headline-medium-size)/var(--plix-type-headline-medium-line) var(--plix-font-sans); letter-spacing: var(--plix-type-headline-medium-tracking); }
+.px-profile__meta { margin: 0; color: var(--plix-profile-header-meta-color); font: var(--plix-type-body-medium-weight) var(--plix-type-body-medium-size)/var(--plix-type-body-medium-line) var(--plix-font-sans); }
+.px-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--plix-profile-header-stats-gap); width: 100%; margin: var(--plix-space-4) 0 0; padding: var(--plix-profile-header-stats-padding-y) 0;
+  box-shadow: inset 0 var(--plix-border-hairline) 0 var(--plix-profile-header-stats-divider), inset 0 calc(var(--plix-border-hairline) * -1) 0 var(--plix-profile-header-stats-divider); }
+.px-stats:has(> :nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@container plix-profile (min-width: 440px) { .px-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); } } /* 4 × stats.min-cell 96 + 3 gaps + 2 screen insets */
+.px-stat { display: grid; gap: var(--plix-space-1); justify-items: center; align-content: start; margin: 0; }
+.px-stat__v { white-space: nowrap; margin: 0; color: var(--plix-profile-header-stats-value-color); font-variant-numeric: tabular-nums;
+  font: var(--plix-type-title-large-weight) var(--plix-type-title-large-size)/var(--plix-type-title-large-line) var(--plix-font-sans); }
+.px-stat__l { margin: 0; color: var(--plix-profile-header-stats-label-color); font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); }
+
+/* ---------- status, more states (CR-21): component.status ---------- */
+.px-status--needs-fix { background: var(--plix-status-needs-fix-bg); } .px-status--needs-fix svg { color: var(--plix-status-needs-fix-icon-color); }
+.px-status--removed { background: var(--plix-status-removed-bg); } .px-status--removed svg { color: var(--plix-status-removed-icon-color); }
+.px-status--hidden { background: var(--plix-status-hidden-bg); } .px-status--hidden svg { color: var(--plix-status-hidden-icon-color); }
+.px-status--waiting { background: var(--plix-status-waiting-bg); } .px-status--waiting svg { color: var(--plix-status-waiting-icon-color); }
+
+/* ---------- request card (CR-22) ---------- */
+.px-request { display: grid; grid-template-columns: var(--plix-card-thumbnail-width) minmax(0, 1fr); grid-template-areas: "who who" "thumb body" "act act"; align-items: start;
+  gap: var(--plix-request-card-gap); padding: var(--plix-request-card-padding); border-radius: var(--plix-request-card-radius); background: var(--plix-request-card-bg); color: var(--plix-ink);
+  box-shadow: inset 0 0 0 var(--plix-request-card-border-width) var(--plix-request-card-border); }
+.px-request__who { grid-area: who; display: flex; align-items: center; flex-wrap: wrap; gap: var(--plix-space-2) var(--plix-space-3); padding-right: var(--plix-space-10); position: relative; min-height: var(--plix-touch-target);
+  font: var(--plix-type-body-medium-weight) var(--plix-type-body-medium-size)/var(--plix-type-body-medium-line) var(--plix-font-sans); }
+.px-request__who .px-iconbtn { position: absolute; top: 0; right: calc((var(--plix-touch-target) - var(--plix-icon-lg)) / -2); color: var(--plix-ink-muted); }
+.px-request .px-card__thumb { grid-area: thumb; }
+.px-request__body { grid-area: body; display: grid; gap: var(--plix-space-2); min-width: 0; }
+.px-request__title { margin: 0; overflow-wrap: anywhere; font: var(--plix-type-title-medium-weight) var(--plix-type-title-medium-size)/var(--plix-type-title-medium-line) var(--plix-font-sans); }
+.px-request__meta { margin: 0; color: var(--plix-request-card-meta-color); font-variant-numeric: tabular-nums; font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); }
+.px-request__actions { grid-area: act; display: grid; gap: var(--plix-space-2); }
+.px-request__buttons { display: flex; flex-wrap: wrap; gap: var(--plix-request-card-actions-gap); }
+.px-request__helper { margin: 0; color: var(--plix-request-card-helper-color); font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); }
+
+/* ---------- web page shell W01-W03 (CR-23) ---------- */
+.px-web { display: grid; grid-template-rows: auto 1fr auto; min-height: 100%; background: var(--plix-background); color: var(--plix-ink); }
+.px-web__header { display: flex; align-items: center; justify-content: space-between; gap: var(--plix-space-6); min-height: var(--plix-web-shell-header-height); padding: 0 var(--plix-web-shell-padding-x);
+  background: var(--plix-web-shell-header-bg); box-shadow: inset 0 calc(var(--plix-border-hairline) * -1) 0 var(--plix-web-shell-header-border); }
+.px-web__logo { display: inline-flex; align-items: center; min-height: var(--plix-touch-target); border-radius: var(--plix-radius-sm); }
+.px-web__logo img { height: var(--plix-web-shell-logo-height); width: auto; }
+.px-web__main { width: 100%; max-width: calc(var(--plix-web-shell-max-width) + var(--plix-web-shell-padding-x) * 2); margin: 0 auto; padding: var(--plix-web-shell-content-padding-y) var(--plix-web-shell-padding-x);
+  display: grid; gap: var(--plix-web-shell-section-gap); align-content: start; }
+.px-web__footer { background: var(--plix-web-shell-footer-bg); color: var(--plix-web-shell-footer-fg); padding: var(--plix-space-8) var(--plix-web-shell-padding-x); display: grid; gap: var(--plix-space-4);
+  justify-items: center; text-align: center; font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); }
+.px-web__links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 var(--plix-web-shell-footer-gap); margin: 0; padding: 0; list-style: none; }
+.px-web__links a { color: var(--plix-web-shell-footer-link); display: inline-flex; align-items: center; min-height: var(--plix-touch-target); text-underline-offset: 3px; border-radius: var(--plix-radius-2xs); }
+.px-web a:focus-visible, .px-web__logo:focus-visible { outline: var(--plix-state-focus-ring-width) solid var(--plix-focus); outline-offset: var(--plix-state-focus-ring-offset); }
+.px-play-slot { display: inline-grid; place-items: center; height: var(--plix-web-shell-play-badge-height); min-width: calc(var(--plix-web-shell-play-badge-height) * 2.6); padding: 0 var(--plix-space-5);
+  border-radius: var(--plix-radius-sm); box-shadow: inset 0 0 0 var(--plix-border-default) var(--plix-line-strong); color: var(--plix-ink-muted); text-align: center;
+  font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); }
+@media (min-width: 768px) {
+  .px-web__header, .px-web__footer { padding-left: var(--plix-web-shell-padding-x-wide); padding-right: var(--plix-web-shell-padding-x-wide); }
+}
+
+/* ---------- Tag sticker (share cards, banners, S06) ---------- */
+.px-tag-sticker { display: inline-flex; transform: rotate(var(--plix-tag-sticker-tilt)); --s: var(--plix-tag-sticker-scale); }
+.px-tag-sticker .px-tag { zoom: var(--s); cursor: default; }
+.px-tag-sticker .px-tag {
+  box-shadow: 0 0 0 calc(var(--plix-tag-sticker-cut-width) / var(--s)) var(--plix-tag-sticker-cut),
+    calc((var(--plix-tag-sticker-cut-width) + 3px) / var(--s)) calc((var(--plix-tag-sticker-cut-width) + 4px) / var(--s)) 0 var(--plix-tag-sticker-shadow-color); }
+.px-tag-sticker.is-landing { animation: px-sticker-land var(--plix-motion-sticker-settle-duration) var(--plix-motion-sticker-settle-easing) both; }
+@keyframes px-sticker-land { from { transform: rotate(var(--plix-tag-sticker-tilt)) scale(0.6); opacity: 0; } to { transform: rotate(var(--plix-tag-sticker-tilt)); opacity: 1; } }
+
+/* ---------- 1.3x font scale specimens: rows and controls grow, never clip ---------- */
+.plix-font-scale-130 .px-tag__emoji { font-size: 21px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .px-skel { animation: none; }
+  .px-progress--indeterminate .px-progress__bar > i { animation: none; width: 100%; opacity: var(--plix-state-disabled-content); }
+  .px-spinner { animation-duration: 2s; }
+  .px-dialog.is-entering, .px-menu.is-entering, .px-tag-sticker.is-landing { animation: none; }
+  .px-page.is-dragging { transform: none; }
+}
+
+/* craft pass v0.2.0: on touch screens a tap leaves :hover stuck, so hover-only feedback is gated. Press (:active) still shows.
+   The Lift squish stays the only press transform in the system. */
+@media (hover: none) {
+  .px-sl:hover:not(:active):not(.is-hover)::before { opacity: 0; }
+  .px-btn--filled:hover:not(:active):not(.is-hover), .px-fab:where(:has(> span)):hover:not(:active):not(.is-hover) { transform: none; box-shadow: var(--plix-elevation-lift-rest); }
+  .px-check:hover:not(:active):not(.is-hover) .px-check__box::before, .px-switch:hover:not(:active):not(.is-hover) .px-switch__thumb::before { opacity: 0; }
+  .px-shelf-card:hover:not(:active):not(.is-hover) .px-shelf-card__thumb { box-shadow: inset 0 0 0 var(--plix-border-hairline) var(--plix-card-thumbnail-border); }
+}

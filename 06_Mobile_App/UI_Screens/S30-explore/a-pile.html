@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S30 Explore · A Course wall</title>
+<!-- S30 Explore, Course wall (Mikky picked n025 version A, 2026-11-09; Prototypes/versions/n025-explore). Demo data only.
+     The Fresher shelf is a bento of course stickers; For you, Popular and New are rows. White and neutral only in the content.
+     A course opens under its row and the wall moves down (Mikky picked n044 version A, Unfold, 2026-11-09; Prototypes/versions/n044-course-open). -->
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/fonts.css">
+<link rel="stylesheet" href="../_shared/emoji.css">
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/tokens.css">
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/components.css">
+<link rel="stylesheet" href="../_shared/app.css">
+<link rel="stylesheet" href="../_shared/nav.css">
+<link rel="stylesheet" href="../_shared/pile.css">
+<style>
+  /* Tokens only. Borrowed tokens are in n025's HANDOFF: nav-capsule-press-scale (press), page-grid-drag-scale (sticker pop), sums of space tokens for tile sizes.
+     n044 borrows nav-lens-trail for the opening spring; springs are nav-only in the DS, so a course-open spring token is still owed. */
+  .scroll { overflow-anchor: none; }
+  .ex-search { padding: 0 var(--plix-inset-screen) var(--plix-space-2); }
+  .ex-search .px-search { background: var(--plix-surface-container-low); box-shadow: none; }
+  .ex-search .px-search:focus-within { box-shadow: inset 0 0 0 var(--plix-state-focus-ring-width) var(--plix-ink); }
+  .ex-secs { display: grid; gap: var(--plix-section); padding-top: var(--plix-space-8); }
+  .ex-sub { margin: 0; color: var(--plix-ink-muted); font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); }
+  .ex-sec { display: grid; gap: var(--plix-space-5); }
+  .ex-lead { display: flex; align-items: center; gap: var(--plix-space-5); min-width: 0; }
+  .ex-lead img { width: var(--plix-space-14); height: auto; flex: none; }
+  .ex-list { list-style: none; margin: 0; padding: 0 var(--plix-inset-screen); display: grid; gap: var(--plix-space-4); }
+
+  /* the dark spread: press, then the near-black fill grows out of the sticker and the sticker gives a small pop */
+  .spread { position: absolute; z-index: 0; border-radius: var(--plix-radius-full); background: var(--plix-inverse-surface); transform: scale(0); pointer-events: none;
+    transition: transform var(--plix-motion-container-duration) var(--plix-ease-emphasized-decelerate); }
+  .is-on > .spread { transform: scale(1); }
+  .is-on [data-art] { animation: ex-pop var(--plix-duration-settle) var(--plix-ease-settle); }
+  @keyframes ex-pop { 0% { transform: scale(var(--plix-nav-capsule-press-scale)); } 45% { transform: scale(var(--plix-page-grid-drag-scale)); } 100% { transform: scale(1); } }
+
+  /* the course wall */
+  .wall { display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: minmax(calc(var(--plix-space-14) + var(--plix-space-9)), auto); gap: var(--plix-space-4); padding: 0 var(--plix-inset-screen); }
+  .tile { position: relative; overflow: hidden; appearance: none; border: 0; border-radius: var(--plix-radius-card); background: var(--plix-surface-container-low); color: var(--plix-ink); padding: var(--plix-space-6); cursor: pointer; display: flex; flex-direction: column; justify-content: flex-end; text-align: start;
+    transition: transform var(--plix-duration-fast) var(--plix-ease-standard), color var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing); }
+  .tile:active { transform: scale(var(--plix-nav-capsule-press-scale)); }
+  .tile--tall { grid-row: span 2; }
+  .tile__art { position: absolute; z-index: 1; top: var(--plix-space-5); right: var(--plix-space-5); width: var(--plix-space-12); height: var(--plix-space-12); }
+  .tile--tall .tile__art { top: var(--plix-space-6); right: var(--plix-space-6); width: calc(var(--plix-space-14) + var(--plix-space-10)); height: calc(var(--plix-space-14) + var(--plix-space-10)); }
+  .tile__art img { display: block; width: 100%; height: 100%; }
+  .tile__text { position: relative; z-index: 1; display: grid; }
+  .tile__code { font: var(--plix-type-headline-small-weight) var(--plix-type-headline-small-size)/var(--plix-type-headline-small-line) var(--plix-font-sans); font-variant-numeric: tabular-nums; }
+  .tile--tall .tile__code { font: var(--plix-type-headline-medium-weight) var(--plix-type-headline-medium-size)/var(--plix-type-headline-medium-line) var(--plix-font-sans); }
+  .tile__sub { color: var(--plix-ink-muted); font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); font-variant-numeric: tabular-nums; transition: color var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing); }
+  .tile.is-on { color: var(--plix-on-inverse-surface); }
+  .tile.is-on .tile__sub { color: var(--plix-on-inverse-surface); }
+
+  /* A course opens under its row and the wall moves down (n044 A). Each course's notes are one prebuilt layer, so nothing loads mid-motion; no height animates: the panel is revealed with clip-path and what sits below moves by transform. */
+  .wall--band2 { margin-top: var(--plix-space-4); position: relative; z-index: 2; }
+  .wall-slot { position: relative; height: 0; z-index: 1; }
+  .wall-panel { position: absolute; left: 0; right: 0; top: 0; visibility: hidden; }
+  .wall-layer { position: absolute; left: 0; right: 0; top: 0; display: grid; gap: var(--plix-space-5); padding: var(--plix-space-6) 0 var(--plix-space-2); visibility: hidden; opacity: 0; }
+  .wall-layer__head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--plix-space-4); padding: 0 var(--plix-inset-screen); }
+  .wall-layer__head h3 { margin: 0; font: var(--plix-type-title-large-weight) var(--plix-type-title-large-size)/var(--plix-type-title-large-line) var(--plix-font-sans); font-variant-numeric: tabular-nums; }
+
+  /* neutral content: no Orchid text or focus ring, no outlines, no grey hover fill. The nav keeps its own. */
+  .px-shelf__head .px-btn--text, .app-prompt .px-btn--text { color: var(--plix-ink-muted); }
+  .state .px-btn--outlined { background: var(--plix-surface-container-low); box-shadow: none; color: var(--plix-ink); }
+  :is(.ex-search, .ex-secs, .state, .app-prompt) .px-sl::before { content: none; }
+  :is(.ex-search, .ex-secs, .state, .app-prompt) .px-focusable:focus-visible { outline-color: var(--plix-ink); }
+  :is(.ex-secs, .state, .app-prompt) .px-btn { transition: transform var(--plix-duration-fast) var(--plix-ease-standard); }
+  :is(.ex-secs, .state, .app-prompt) .px-btn:active { transform: scale(var(--plix-nav-capsule-press-scale)); }
+
+  /* states */
+  .app-prompt { margin-bottom: var(--plix-space-2); }
+  .px-search.is-disabled { opacity: var(--plix-state-disabled-content); }
+  .skel-head { padding: 0 var(--plix-shelf-padding-x); }
+  .skel-tile, .skel-row { border-radius: var(--plix-radius-card); }
+  .skel-row { height: calc(var(--plix-space-14) + var(--plix-space-9)); }
+  .state { padding: var(--plix-space-8) var(--plix-inset-screen) 0; }
+  .state + .ex-secs { padding-top: var(--plix-space-10); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .spread { transform: scale(1); opacity: 0; transition: opacity var(--plix-duration-fast) var(--plix-ease-linear); }
+    .is-on > .spread { opacity: 1; }
+    .is-on [data-art] { animation: none; }
+    .tile:active, :is(.ex-secs, .state, .app-prompt) .px-btn:active { transform: none; }
+  }
+  /* Remove animations: the course opens or closes inside one 150 ms cross-fade */
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: var(--plix-motion-reduced-duration); animation-timing-function: var(--plix-motion-reduced-easing); }
+</style>
+</head>
+<body>
+<script src="../_shared/icons.js"></script>
+<script src="../_shared/data.js"></script>
+<script src="../_shared/pages.js"></script>
+<script src="../_shared/nav.js"></script>
+<script src="../_shared/app.js"></script>
+<script src="../_shared/common.js"></script>
+<script src="../_shared/pile.js"></script>
+<script src="demo-levels.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { data, icon, esc, params, offline, loading, failed } = P;
+  const PG = window.PlixPages;
+  const X = data.explore;
+  const empty = params.state === 'empty';
+  const dark = params.theme === 'dark';
+
+  // the course stickers are shown whole, so they skip P.art's backing-sheet removal. There is no biology sticker in 05b yet: BIO 101 uses microbiology.
+  const sticker = (name) => `<img class="app-art" src="../../../05b_Illustration/svg/subjects/${name}${dark ? '-dark' : ''}.svg" alt="">`;
+  const COURSES = { 'MTH 101': ['mathematics', 'Mathematics'], 'CHM 101': ['chemistry', 'Chemistry'], 'GST 111': ['english', 'Use of English'], 'PHY 101': ['physics', 'Physics'], 'BIO 101': ['microbiology', 'Biology'] };
+  const SECTIONS = [['fresher', 'Fresher shelf'], ['foryou', 'For you'], ['popular', 'Popular this week'], ['newest', 'New']];
+  const extraOf = (id, r) => (id === 'popular' && r.helped ? P.helped(r.helped) : id === 'newest' && r.ago ? r.ago : ''); // spoken in the row's label; the card leaves these to S32
+  const seen = new Set();
+  const unique = SECTIONS.flatMap(([id]) => X[id].map((r) => ({ r, id }))).filter(({ r }) => (seen.has(r.id) ? false : seen.add(r.id)));
+  // the wall's content: the fresher shelf (the demo data's 100-level courses) or, for later years, the mock set in demo-levels.js. paintWall() swaps it.
+  const walled = new Set();
+  const FRESH = { title: 'Fresher shelf', sub: '100-level courses, shared by students', courses: COURSES, pool: unique, items: X.fresher.filter((r) => COURSES[r.code] && !walled.has(r.code) && walled.add(r.code)) };
+  let W = FRESH;
+  const wallItems = () => W.items, countOf = (code) => W.pool.filter(({ r }) => r.code === code).length;
+  const levelWall = (label) => {
+    const yr = window.PlixDemoLevels.year(label); if (yr === 1) return FRESH;
+    const set = window.PlixDemoLevels.set(yr), l = label.trim(), courses = {};
+    set.forEach((c) => { courses[c.code] = [c.art, c.name]; c.res.forEach((r) => PG.register(r.id, Object.assign({ code: r.code }, r.spec))); });
+    return { title: 'Your courses', sub: `${/^\d00\s*level$/i.test(l) ? `${l.slice(0, 3)}-level` : l} courses, shared by students`, courses,
+      pool: set.flatMap((c) => c.res.map((r) => ({ r, id: 'level' }))), items: set.map((c) => c.res[0]) };
+  };
+
+  const lead = () => `<div class="ex-lead">${P.art('s30-fresher-shelf')}<div><h2 class="px-shelf__title">${esc(W.title)}</h2><p class="ex-sub">${esc(W.sub)}</p></div></div>`;
+  const head = (title, inner) => `<div class="px-shelf__head">${inner || `<h2 class="px-shelf__title">${esc(title)}</h2>`}<button class="px-btn px-btn--text px-sl px-focusable" data-all aria-label="See all: ${esc(title)}">See all</button></div>`;
+  const row = (r, extra) => `<li>${P.resCard(r, `${r.title}, ${r.type}, ${P.sizePages(r)}, ${r.uni}, shared by ${r.by.h}${extra ? `, ${extra}` : ''}`)}</li>`;
+  const rows = (id, title) => X[id].length ? `<section class="ex-sec" data-follow aria-label="${esc(title)}">${head(title)}<ul class="ex-list">${X[id].map((r) => row(r, extraOf(id, r))).join('')}</ul></section>` : '';
+
+  const tile = (r, i) => { const n = P.pl(countOf(r.code), 'resource', 'resources'), name = W.courses[r.code][1];
+    return `<button class="tile px-focusable ${i === 0 ? 'tile--tall' : ''}" data-course="${esc(r.code)}" aria-pressed="false" aria-label="${esc(`${r.code}, ${name}, ${n}`)}"><span class="spread"></span><span class="tile__art" data-art>${sticker(W.courses[r.code][0])}</span><span class="tile__text"><span class="tile__code">${esc(r.code)}</span><span class="tile__sub">${esc(name)}</span><span class="tile__sub">${n}</span></span></button>`; };
+  // the notes of one course, built once at load (the heading names the course, so CHM's notes read as CHM's when they open below GST)
+  const layer = (r) => { const hits = W.pool.filter((u) => u.r.code === r.code);
+    return `<div class="wall-layer" data-layer="${esc(r.code)}"><div class="wall-layer__head"><h3>${esc(r.code)}</h3><span class="ex-sub">${P.pl(hits.length, 'resource', 'resources')}</span></div><ul class="ex-list">${hits.map(({ r: x, id }) => row(x, extraOf(id, x))).join('')}</ul></div>`; };
+  const slot = (i, items) => `<div class="wall-slot" data-slot="${i}"><div class="wall-panel">${items.map(layer).join('')}</div></div>`;
+  // the wall is two bands: MTH (two rows tall), CHM and GST share the first, so their notes open under it; the rest open under the second
+  const BAND = 3;
+  const wall = () => { if (!wallItems().length) return '';
+    const first = wallItems().slice(0, BAND), rest = wallItems().slice(BAND);
+    return `<section class="ex-sec" aria-label="${esc(W.title)}">${head(W.title, lead())}
+      <div><div class="wall" data-band="0">${first.map(tile).join('')}</div>${slot(0, first)}
+      ${rest.length ? `<div class="wall wall--band2" data-band="1">${rest.map((r, i) => tile(r, i + BAND)).join('')}</div>${slot(1, rest)}` : ''}</div>
+    </section>`; };
+
+  const skeleton = () => `<div class="ex-secs" role="status" aria-label="Loading Explore"><section class="ex-sec" aria-hidden="true"><div class="skel-head"><span class="px-skel px-skel--title app-skel-w40"></span></div>
+      <div class="wall">${[0, 1, 2, 3, 4].map((i) => `<span class="px-skel skel-tile ${i === 0 ? 'tile--tall' : ''}"></span>`).join('')}</div></section>
+      <section class="ex-sec" aria-hidden="true"><div class="skel-head"><span class="px-skel px-skel--title app-skel-w40"></span></div>
+      <div class="ex-list"><span class="px-skel skel-row"></span><span class="px-skel skel-row"></span></div></section></div>`;
+  // offline: search needs the internet (voice deck §4.5 "Search off", 05b s30-offline). Library still works, so the banner says so.
+  const offlineState = () => `<div class="px-empty px-empty--compact state">${P.art('s30-offline')}<p class="px-empty__head">Connect to the internet to search Explore.</p></div>`;
+  const errorState = () => `<div class="px-empty px-empty--compact state"><p class="px-empty__head">Explore didn't load.</p><p class="px-empty__body">Check your connection, then try again.</p>
+      <div class="px-empty__actions"><button class="px-btn px-btn--outlined px-sl px-focusable" data-note="Retry">${icon('refresh')}Retry</button></div></div>`;
+  // empty: nobody from the student's courses has shared yet (05b s31-no-results). Popular across Plix still shows below.
+  const emptyState = () => `<div class="px-empty px-empty--compact state">${P.art('s31-no-results')}<p class="px-empty__head">Nobody from your courses has shared yet. Be the first.</p>
+      <div class="px-empty__actions"><button class="px-btn px-btn--outlined px-sl px-focusable" data-note="Scanner (S20)">${icon('scan')}Scan</button><button class="px-btn px-btn--outlined px-sl px-focusable" data-note="Import (S22)">${icon('fileImport')}Import</button></div></div>`;
+
+  // the dark spread starts at the sticker centre and is sized to reach the farthest corner of the tile
+  function setOn(el, on) {
+    // layout sizes, not getBoundingClientRect: a press still squeezing the tile would undersize the circle and leave a grey corner
+    const a = el.querySelector('[data-art]'), w = el.offsetWidth, h = el.offsetHeight;
+    const cx = a.offsetLeft + a.offsetWidth / 2, cy = a.offsetTop + a.offsetHeight / 2;
+    const d = 2 * Math.ceil(Math.max(Math.hypot(cx, cy), Math.hypot(w - cx, cy), Math.hypot(cx, h - cy), Math.hypot(w - cx, h - cy)) + 2);
+    Object.assign(el.querySelector(':scope > .spread').style, { width: `${d}px`, height: `${d}px`, left: `${cx - d / 2}px`, top: `${cy - d / 2}px` });
+    el.classList.toggle('is-on', on);
+  }
+
+  // ---------- course open (n044 A, Unfold): one spring loop, every value retargets from where it is, so a tap mid-motion never jumps ----------
+  const css = getComputedStyle(document.documentElement);
+  const num = (n) => parseFloat(css.getPropertyValue(`--plix-${n}`));
+  const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const cfg = (name) => { const r = num(`spring-${name}-response`) / 1000, z = num(`spring-${name}-damping`); return { w: (2 * Math.PI) / r, z }; };
+  const live = new Set(); let raf = 0, last = 0, draw = () => {};
+  const frame = (t) => {
+    let dt = Math.min((t - last) / 1000, 1 / 20); last = t;
+    while (dt > 0) { const h = Math.min(dt, 1 / 240); dt -= h; live.forEach((s) => { s.v += (-s.c.w * s.c.w * (s.x - s.goal) - 2 * s.c.z * s.c.w * s.v) * h; s.x += s.v * h; }); }
+    live.forEach((s) => { if (Math.abs(s.x - s.goal) < s.eps && Math.abs(s.v) < s.eps * 10) { s.x = s.goal; s.v = 0; live.delete(s); } s.fmt?.(s.x); });
+    draw();
+    raf = live.size ? requestAnimationFrame(frame) : 0;
+  };
+  const spring = (x, eps, fmt) => {
+    const s = { x, v: 0, goal: x, eps, fmt, c: null };
+    s.to = (goal, name) => { s.goal = goal; s.c = cfg(name); if (reduced()) { s.x = goal; s.v = 0; live.delete(s); s.fmt?.(goal); return; } live.add(s); if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } };
+    s.set = (val) => { s.x = val; s.goal = val; s.v = 0; live.delete(s); s.fmt?.(val); };
+    return s;
+  };
+  // Remove animations: the state changes inside one 150 ms cross-fade, with the springs already at their goals
+  const act = (fn) => { if (reduced() && document.startViewTransition) document.startViewTransition(() => { fn(); draw(); }); else { fn(); draw(); } };
+  const docY = (el, sc) => { let y = 0, n = el; while (n && n !== sc) { y += n.offsetTop; n = n.offsetParent; } return y; };
+  // one layer per course; only opacity and a small transform change, so a fast retap crosses them from wherever they are
+  const makeLayers = (root, name) => {
+    const ls = {};
+    root.querySelectorAll('[data-layer]').forEach((el) => {
+      const l = { el, o: spring(0, 0.002), off: spring(0, 0.1), on: false };
+      l.paint = () => { el.style.opacity = Math.pow(Math.max(0, l.o.x), 1.6); el.style.visibility = l.on || l.o.x > 0.01 ? 'visible' : 'hidden'; el.style.transform = `translateY(${l.off.x}px)`; };
+      el.inert = true; ls[el.dataset.layer] = l;
+    });
+    return { ls, on: false,
+      show(code, from) { Object.entries(ls).forEach(([c, l]) => { const on = c === code; if (on && !l.on && l.o.x < 0.02) l.off.set(from); l.on = on; l.el.inert = !on; l.o.to(on ? 1 : 0, name); l.off.to(on ? 0 : -from * 0.5, name); }); },
+      height: (code) => ls[code]?.el.offsetHeight || 0,
+      tallest: () => Math.max(...Object.values(ls).map((l) => l.el.offsetHeight)),
+      paint() { Object.values(ls).forEach((l) => l.paint()); } };
+  };
+
+  let teardown = null;
+  function wireWall() {
+    if (teardown) teardown(); // a re-render wires fresh tiles; the old springs, scroll hooks and Escape handler go first
+    live.clear(); draw = () => {};
+    const tiles = [...document.querySelectorAll('[data-course]')];
+    if (!tiles.length) { draw = () => {}; return; }
+    const SPRING = 'nav-lens-trail', sc = document.querySelector('.scroll');
+    const slots = [...document.querySelectorAll('[data-slot]')], band2 = document.querySelector('[data-band="1"]');
+    const followers = [...document.querySelectorAll('[data-follow]')];
+    const panels = slots.map((s) => s.querySelector('.wall-panel')), layers = panels.map((p) => makeLayers(p, SPRING));
+    // fill every page thumbnail now: the observer in pages.js would otherwise fill them mid-opening, when the clip first lets them through
+    panels.forEach((p) => p.querySelectorAll('[data-pg]').forEach((el) => PG.fill(el)));
+    const H = panels.map(() => spring(0, 0.3)), full = panels.map(() => 0);
+    let current = null;
+    // the page glides on the same spring as the opening; a finger on the list takes over
+    const glide = spring(sc.scrollTop, 0.3, (x) => { sc.scrollTop = x; });
+    const grab = () => { live.delete(glide); glide.v = 0; };
+    ['wheel', 'touchstart', 'pointerdown'].forEach((n) => sc.addEventListener(n, grab, { passive: true }));
+    const bandOf = (t) => (t.closest('[data-band]').dataset.band === '0' ? 0 : 1);
+    draw = () => {
+      const h0 = H[0].x, h1 = H[1] ? H[1].x : 0;
+      panels.forEach((p, i) => { p.style.clipPath = `inset(0 0 ${Math.max(0, full[i] - H[i].x)}px 0)`; p.style.visibility = H[i].x > 0.5 || layers[i].on ? 'visible' : 'hidden'; layers[i].paint(); });
+      if (band2) { band2.style.transform = `translateY(${h0}px)`; slots[1].style.transform = `translateY(${h0}px)`; }
+      followers.forEach((el) => { el.style.transform = `translateY(${h0 + h1}px)`; });
+    };
+    const choose = (t) => act(() => {
+      const was = current, code = t.dataset.course, closing = was === t;
+      if (was) { setOn(was, false); was.setAttribute('aria-pressed', 'false'); was.setAttribute('aria-expanded', 'false'); }
+      const targets = panels.map(() => 0);
+      if (closing) { current = null; layers.forEach((l) => { l.show(null, 0); l.on = false; }); }
+      else {
+        current = t; setOn(t, true); t.setAttribute('aria-pressed', 'true'); t.setAttribute('aria-expanded', 'true');
+        const b = bandOf(t), l = layers[b];
+        full[b] = l.tallest(); panels[b].style.height = `${full[b]}px`;
+        targets[b] = l.height(code);
+        l.show(code, -num('space-4'));
+        layers.forEach((o, i) => { if (i !== b) o.show(null, 0); o.on = i === b; });
+      }
+      H.forEach((s, i) => s.to(targets[i], SPRING));
+      // keep the tile in place and bring its notes above Scan, on the same spring; never so far that the tile leaves the screen
+      if (!closing) {
+        const b = bandOf(t), shift = b === 1 ? targets[0] : 0;
+        const wantBottom = docY(slots[b], sc) + shift + targets[b] - (sc.clientHeight - num('nav-capsule-list-bottom-pad-scan') - num('space-4'));
+        const tileTop = docY(t, sc) + shift - (document.querySelector('.app-bar')?.offsetHeight || num('app-bar-height')) - num('space-4');
+        const anchored = b === 1 ? sc.scrollTop + (targets[0] - H[0].x) : sc.scrollTop;
+        let y = Math.max(0, Math.min(Math.max(anchored, wantBottom), tileTop));
+        // never come to rest with the large title half out of the top of the list (a sliver of it, and no bar title yet): stop just past it
+        const lt = document.querySelector('.app-largetitle'), titleClear = lt ? Math.ceil(lt.getBoundingClientRect().bottom - document.querySelector('.app-main').getBoundingClientRect().top + sc.scrollTop) + 1 : 0;
+        if (y > 0 && y < titleClear) y = Math.min(titleClear, tileTop);
+        glide.x = sc.scrollTop;
+        glide.to(y, SPRING);
+      }
+    });
+    tiles.forEach((t) => t.addEventListener('click', () => choose(t)));
+    const esc_ = (e) => { if (e.key === 'Escape' && current) choose(current); };
+    addEventListener('keydown', esc_);
+    teardown = () => { removeEventListener('keydown', esc_); ['wheel', 'touchstart', 'pointerdown'].forEach((n) => sc.removeEventListener(n, grab)); teardown = null; };
+    draw();
+  }
+
+  // the wall re-renders in place for the student's level: wire.js calls this from SETUP.S30 and after the S08 answer (onboarding or an edit from Me), so nothing reloads
+  window.S30Wall = (label) => {
+    const m = document.querySelector('[data-wall-mount]'); if (!m) return;
+    const next = levelWall(label);
+    if (next === W && m.firstElementChild) return;
+    W = next; m.innerHTML = wall(); P.untile?.(); wireWall(); // untile: fresh sticker art loses its backing tile, as at first paint
+    m.querySelectorAll('[data-res]').forEach((b) => b.addEventListener('click', () => P.note('Resource (S32)'))); // wireExplore only reaches what existed at load
+    m.querySelectorAll('[data-all]').forEach((b) => b.addEventListener('click', () => P.note('Results (S31)')));
+  };
+
+  P.mount({
+    screen: 'S30', dir: 'a',
+    render: () => `
+      <div class="app-bar"><div class="px-appbar"><h2 class="px-appbar__title t-fade" aria-hidden="true">Explore</h2></div></div>
+      <h1 class="app-largetitle">Explore</h1>
+      ${offline ? P.offlineBanner() : ''}
+      <div class="ex-search">${P.exploreSearch(offline ? 'is-disabled' : '')}</div>
+      ${loading ? skeleton()
+        : offline ? offlineState()
+        : failed ? errorState()
+        : empty ? `${emptyState()}<div class="ex-secs">${rows('popular', 'Popular this week')}</div>`
+        : `${P.finishCard()}
+      <div class="ex-secs">
+        <div data-wall-mount>${wall()}</div>
+        ${SECTIONS.slice(1).map(([id, title]) => rows(id, title)).join('')}
+      </div>`}
+      <div class="app-pad" data-follow></div>`,
+    fab: () => P.fab('Scan', 'scanFilled', 'Scan'),
+    after: () => {
+      P.wireExplore();
+      wireWall();
+      if (offline) { const i = document.querySelector('[data-xsearch]'); i.disabled = true; i.setAttribute('aria-describedby', 'off-why'); document.querySelector('.state .px-empty__head').id = 'off-why'; }
+    }
+  });
+})();
+</script>
+</body>
+</html>

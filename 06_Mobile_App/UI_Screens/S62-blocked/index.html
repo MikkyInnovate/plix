@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S62b Blocked handles · Slice 3</title>
+<!-- Settings › Blocked handles (Mikky 2026-11-10). Demo data. Unblock is wired in Prototypes/wire.js SETUP.S62b. -->
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/fonts.css">
+<link rel="stylesheet" href="../_shared/emoji.css">
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/tokens.css">
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/components.css">
+<link rel="stylesheet" href="../_shared/app.css">
+<link rel="stylesheet" href="../_shared/nav.css">
+<link rel="stylesheet" href="../_shared/pile.css">
+<link rel="stylesheet" href="../_shared/slice-1/s1.css">
+</head>
+<body>
+<script src="../_shared/icons.js"></script>
+<script src="../_shared/data.js"></script>
+<script src="../_shared/pages.js"></script>
+<script src="../_shared/nav.js"></script>
+<script src="../_shared/app.js"></script>
+<script src="../_shared/common.js"></script>
+<script src="../_shared/pile.js"></script>
+<script src="../_shared/slice-1/s1.js"></script>
+<script>
+(() => {
+  const { ib } = S1;
+  const PEOPLE = [{ h: '@ade', t: 'coral', e: '🦊' }, { h: '@kemi', t: 'aqua', e: '🦉' }];
+  const row = (t) => `<li class="px-row" data-blocked><span class="px-row__lead">${P.avatar(t, 40)}</span><span class="px-row__body"><span class="px-row__title" dir="auto">${P.esc(t.h)}</span></span><span class="px-row__trail"><button type="button" class="px-btn px-btn--text px-sl px-focusable" data-unblock="${P.esc(t.h)}">Unblock</button></span></li>`;
+  S1.screen({
+    screen: 'S62b',
+    top: `<div class="app-bar"><div class="px-appbar">${ib('back', 'Back to Settings')}<h1 class="px-appbar__title">Blocked handles</h1></div></div>`,
+    body: `<p class="s1-lede" style="padding: 0 var(--plix-inset-screen) var(--plix-space-5); margin: 0;">They can’t send you files. They aren’t told you blocked them.</p><ul style="list-style: none; margin: 0; padding: 0;">${PEOPLE.map(row).join('')}</ul><div class="px-empty px-empty--compact" data-none hidden><h2 class="px-empty__head">Nobody’s blocked.</h2></div>`
+  });
+})();
+</script>
+</body>
+</html>

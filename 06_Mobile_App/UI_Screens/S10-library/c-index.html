@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S10 Library · C The index</title>
+<!-- Phase 06 slice 0 · Direction C "The index". Demo data only.
+     Grounded in: Google Drive home (search pinned at the top, dense rows with "edited · date"), Genius Scan organise (filter chips under the search),
+     Google Play Books shelves (each row carries its count on the right), Files by Google categories (size on every item). Structure only. -->
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/fonts.css">
+<link rel="stylesheet" href="../_shared/emoji.css">
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/tokens.css">
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/components.css">
+<link rel="stylesheet" href="../_shared/app.css">
+<link rel="stylesheet" href="../_shared/nav.css">
+<link rel="stylesheet" href="../_shared/index.css">
+<style>
+  .top { position: sticky; top: 0; z-index: 3; background: var(--plix-background); }
+  /* the tabs already draw the line under the pinned block */
+  .top .px-appbar.is-scrolled { box-shadow: none; }
+  .top .px-appbar__title { padding-left: calc(var(--plix-inset-screen) - var(--plix-app-bar-padding-x)); }
+  .top .search { padding: 0 var(--plix-inset-screen) var(--plix-space-4); }
+  .app-chiprow { padding-top: var(--plix-space-5); }
+</style>
+</head>
+<body>
+<script src="../_shared/icons.js"></script>
+<script src="../_shared/data.js"></script>
+<script src="../_shared/pages.js"></script>
+<script src="../_shared/nav.js"></script>
+<script src="../_shared/app.js"></script>
+<script src="../_shared/common.js"></script>
+<script src="../_shared/index.js"></script>
+<script>
+  const { data, guest, params, icon, esc } = P;
+  const empty = params.state === 'empty';
+  let folder = 'all';
+
+  const list = () => {
+    const docs = data.docs.filter((d) => folder === 'all' || d.folder === folder);
+    return docs.length ? `<div class="px-list px-list--divided">${docs.map((d) => P.ledgerRow(d, guest)).join('')}</div>`
+      : `<div class="px-empty px-empty--compact">${P.art('s11-empty-folder')}<p class="px-empty__head">Move documents here.</p></div>`;
+  };
+  const chips = () => `<div class="app-chiprow" role="group" aria-label="Folders">
+      <button class="px-chip px-sl px-focusable ${folder === 'all' ? 'is-selected' : ''}" aria-pressed="${folder === 'all'}" data-f="all">${folder === 'all' ? icon('tick') : ''}All <span class="num">${P.num(data.docs.length)}</span></button>
+      ${data.folders.map((f) => `<button class="px-chip px-sl px-focusable ${folder === f.id ? 'is-selected' : ''}" aria-pressed="${folder === f.id}" data-f="${f.id}">${folder === f.id ? icon('tick') : icon('folder')}${esc(f.name)} <span class="num">${P.num(f.n)}</span></button>`).join('')}
+      <button class="px-chip px-sl px-focusable" data-note="New folder (S10-folder)" >${icon('folderAdd')}New folder</button></div>`;
+
+  function wireChips(again) {
+    document.querySelectorAll('[data-f]').forEach((b) => b.addEventListener('click', () => {
+      folder = b.dataset.f;
+      document.querySelector('[data-chips]').innerHTML = chips();
+      document.querySelector('[data-list]').innerHTML = list();
+      wireChips(true); wireRows(); PlixPages.hydrate();
+    }));
+    if (again) document.querySelectorAll('[data-chips] [data-note]').forEach((b) => b.addEventListener('click', () => P.note(b.dataset.note)));
+  }
+  const wireRows = () => document.querySelectorAll('[data-list] [data-open-doc]').forEach((b) => b.addEventListener('click', () => P.go('S12', { doc: b.dataset.openDoc })));
+
+  P.mount({
+    screen: 'S10', dir: 'c',
+    render: () => `
+      <div class="top"><div class="px-appbar"><h1 class="px-appbar__title">Library</h1>
+        <div class="px-appbar__actions"><button class="px-iconbtn px-sl px-focusable" aria-label="Sort and new folder" aria-haspopup="menu" data-sort>${icon('sort')}</button></div></div>
+        <div class="search"><label class="px-search"><span class="vh">Search your documents</span>${icon('search')}<input type="search" placeholder="Search your documents"><button class="px-iconbtn px-search__clear px-sl px-focusable" type="button" aria-label="Clear search">${icon('close')}</button></label></div>
+        ${P.libTabs()}</div>
+      <section id="panel-docs" role="tabpanel" aria-labelledby="tab-docs">
+        ${empty ? P.libEmpty() : `<div data-chips>${chips()}</div>${guest && data.docs.length >= 3 ? P.backupPrompt() : ''}<div data-list>${list()}</div>`}
+        <div class="app-pad"></div></section>
+      ${P.libPanels()}`,
+    fab: () => P.fab('Scan', 'scanFilled', 'Scan'),
+    after: () => { P.wireLibrary(); if (!empty) wireChips(); }
+  });
+</script>
+</body>
+</html>

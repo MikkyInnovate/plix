@@ -1,0 +1,183 @@
+/* Plix Phase 06 · nav bar + Scan button. Swappable with nav.js (see the contract there). Tokens only.
+   FINAL NAV (v0.2.6 look, Mikky 2026-11-08, n009 S1; v0.2.7 motion, n010 L1 "Droplet stretch"): the Liquid Glass capsule · labels under the glyphs ·
+   the Orchid glass lens · the glass Scan button floating above the capsule's right end. Exploration: Prototypes/versions/n009-nav-ref/ (S1) and
+   n010-liquid-nav/ (L1); recipe: 04_UI_Research/liquid-glass-spec.md.
+   GRID (360 dp, DS component.nav-capsule): capsule = 360 - 16 - 16 = 328 x 68, inset 6 -> four 79 x 56 slots (glyph 24 + 2 + label 16). The lens is
+   one slot, radius 28 = 34 - 6 (concentric). It floats 12 above the 16 dp gesture band (clear 96). Scan = a 56 dp glass circle 12 dp above the
+   capsule, its right edge on the capsule's right edge (top 164 from the screen bottom). Scan hides on Leaderboard and Me (PRD 7).
+   The floating bar sits over content: lists end with .app-pad, which clears the bar by 16, or Scan by 24 when Scan shows.
+   Material (DS --plix-nav-glass-*): tint over blur(10) saturate(180 %) brightness, edge light and shade, a hairline, the soft shadow, and a 1 dp
+   rim brightest top-left. No glass on glass: the lens never blurs. Fallbacks end on the opaque nav-surface.
+   MOTION (L1): nav.js moves the lens with two edge springs and writes its droplet shape as a clip-path on .pn-lens / .pn-lensfill; at rest it hands
+   the pose back to this file (the --i rules below), so the narrow-phone rule and a resize just work. Scan is moved with transform + mask. */
+
+body.app { --pn-margin: var(--plix-nav-capsule-margin-x); --pn-h: var(--plix-nav-capsule-height); --pn-inset: var(--plix-nav-capsule-inset);
+  --pn-above: var(--plix-nav-capsule-above-gesture); --pn-gesture: var(--plix-nav-capsule-gesture-height);
+  --pn-clear: calc(var(--pn-gesture) + var(--pn-above) + var(--pn-h));                  /* 96: bottom of the screen to the top of the capsule */
+  --pn-scan: var(--plix-nav-capsule-scan-size); --pn-lift: var(--plix-nav-capsule-scan-lift);
+  --pn-scan-top: calc(var(--pn-clear) + var(--pn-lift) + var(--pn-scan));              /* 164: bottom of the screen to the top of Scan */
+  --pn-bg: var(--plix-nav-surface);                                                      /* the opaque fallback, and the badge ring */
+  --pn-fg: var(--plix-nav-icon);
+  --pn-dur: var(--plix-motion-state-change-duration); --pn-out: var(--plix-motion-snackbar-exit-duration); --pn-ease: var(--plix-motion-state-change-easing);
+  --pn-press: var(--plix-nav-capsule-press-duration); }
+
+/* the bar floats over the content: the body's third grid row collapses and the main area runs to the bottom edge */
+.app-bottom.pn { position: absolute; left: 0; right: 0; bottom: 0; z-index: 4; background: transparent; pointer-events: none; }
+body.app:has(.pn-tab.is-tip) .app-bottom.pn { z-index: 6; }                                  /* a tab's name shows over Scan */
+.pn-row { display: flex; padding: 0 var(--pn-margin); margin-bottom: var(--pn-above); }
+.pn-row > * { pointer-events: auto; }
+.app-gesture { height: var(--pn-gesture); display: grid; place-items: center; }
+.app-gesture i { display: block; width: 108px; height: var(--plix-space-2); border-radius: var(--plix-radius-full); background: var(--plix-ink); opacity: 0.5; }
+/* lists end clear of the floating bar (96 + 16), and of Scan when it shows (164 + 24) */
+body.app .app-pad { height: calc(var(--pn-clear) + var(--plix-space-6)); }
+body.app:where(:has(.pn-scan:not(.is-gone, .pn-scan--ghost))) .app-pad { height: calc(var(--pn-scan-top) + var(--plix-space-8)); }
+body.app .app-snack { bottom: calc(var(--pn-clear) + var(--plix-snackbar-margin)); }
+body.app .app-menu--fab { bottom: calc(var(--pn-scan-top) + var(--plix-space-4)); right: var(--pn-margin); }
+
+/* ---------- the material: the capsule and Scan share it ---------- */
+.pn-cap, .pn-scan { background: var(--plix-nav-glass-bg); box-shadow: var(--plix-nav-glass-edge);
+  -webkit-backdrop-filter: blur(10px) saturate(180%) brightness(1.05); backdrop-filter: var(--plix-nav-glass-filter); } /* -webkit- literal: Safari ignores var() there */
+[data-theme="dark"] :is(.pn-cap, .pn-scan) { -webkit-backdrop-filter: blur(10px) saturate(180%) brightness(0.9); }
+/* the rim: 1 dp, brightest top-left, dim through the middle, a soft glint bottom-right */
+.pn-cap::before, .pn-scan::before { content: ""; position: absolute; inset: 0; z-index: 3; padding: var(--plix-nav-capsule-glass-rim-width); border-radius: inherit; pointer-events: none;
+  background: var(--plix-nav-glass-rim);
+  -webkit-mask: linear-gradient(var(--plix-scrim) 0 0) content-box, linear-gradient(var(--plix-scrim) 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(var(--plix-scrim) 0 0) content-box, linear-gradient(var(--plix-scrim) 0 0); mask-composite: exclude; }
+
+/* ---------- the capsule ---------- */
+.pn-cap { position: relative; isolation: isolate; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); box-sizing: border-box; flex: none;
+  width: 100%; height: var(--pn-h); padding: var(--pn-inset); border-radius: var(--plix-radius-full);
+  --pn-sw: calc((100% - 2 * var(--pn-inset)) / 4);                                       /* one slot */
+  --pn-lr: calc(var(--pn-h) / 2 - var(--pn-inset));                                      /* the lens radius: 34 - 6 = 28 (concentric) */
+  /* the lens paints. It's opaque (Orchid 600 at 88 % flattened onto the glass's white), so the ink tab under it never shows through */
+  --pn-under: var(--plix-grey-0);
+  --pn-lens-base: color-mix(in srgb, var(--plix-nav-lens) 88%, var(--pn-under));
+  --pn-lens-top: color-mix(in srgb, var(--plix-grey-0) 45%, var(--pn-lens-base));       /* the rim: sheen line on top, faint all round, depth below */
+  --pn-lens-side: color-mix(in srgb, var(--plix-grey-0) 22%, var(--pn-lens-base));
+  --pn-lens-depth: color-mix(in srgb, var(--plix-orchid-950) 30%, var(--pn-lens-base));
+  --pn-lens-sheen: color-mix(in srgb, var(--plix-grey-0) 10%, transparent);
+  --pn-lens-shade: color-mix(in srgb, var(--plix-orchid-950) 22%, transparent);
+  --pn-lens-glow: color-mix(in srgb, var(--plix-nav-lens) 35%, transparent);
+  /* the liquid: the neck Scan rises on and the rings it sends through the glass */
+  --pn-liquid: color-mix(in srgb, var(--plix-grey-0) 90%, transparent);
+  --pn-edge: color-mix(in srgb, var(--plix-scrim) 20%, transparent);
+  --pn-ripple: color-mix(in srgb, var(--plix-grey-0) 95%, transparent);
+  --pn-ripple-under: color-mix(in srgb, var(--plix-scrim) 9%, transparent); }
+[data-theme="dark"] .pn-cap { --pn-under: var(--plix-grey-900); --pn-liquid: color-mix(in srgb, var(--plix-grey-900) 86%, transparent);
+  --pn-edge: color-mix(in srgb, var(--plix-grey-0) 16%, transparent); --pn-ripple: color-mix(in srgb, var(--plix-grey-0) 30%, transparent);
+  --pn-ripple-under: color-mix(in srgb, var(--plix-scrim) 30%, transparent); }
+
+/* the Orchid glass lens, in three layers over the real row: the soft Orchid light (a pill nav.js scales), the rim (the exact shape) and the fill
+   1 dp inside it, which carries the white copy of the row. At rest the clips come from --i; in flight nav.js writes the droplet */
+.pn-lensset { position: absolute; inset: 0; z-index: 2; pointer-events: none; border-radius: inherit; }
+.pn-lensset > * { position: absolute; }
+.pn-glow { top: var(--pn-inset); left: var(--pn-inset); width: var(--pn-sw); height: calc(100% - 2 * var(--pn-inset)); border-radius: var(--plix-radius-full);
+  transform-origin: 0 0; transform: translateX(calc(var(--i, 0) * 100%));
+  box-shadow: 0 var(--plix-nav-lens-glow-y) var(--plix-nav-lens-glow-blur) var(--pn-lens-glow); }
+.pn-lens, .pn-lensfill { inset: 0; }
+.pn-lens { background: linear-gradient(180deg, var(--pn-lens-top) var(--pn-inset), var(--pn-lens-side) calc(var(--pn-inset) + var(--plix-space-2)),
+    var(--pn-lens-side) calc(100% - var(--pn-inset) - var(--plix-space-3)), var(--pn-lens-depth) calc(100% - var(--pn-inset)));
+  clip-path: inset(var(--pn-inset) calc(100% - var(--pn-inset) - (var(--i, 0) + 1) * var(--pn-sw)) var(--pn-inset) calc(var(--pn-inset) + var(--i, 0) * var(--pn-sw)) round var(--pn-lr)); }
+.pn-lensfill { overflow: hidden;
+  background: linear-gradient(180deg, var(--pn-lens-sheen) var(--pn-inset), transparent calc(var(--pn-inset) + 0.4 * (100% - 2 * var(--pn-inset)))),
+    linear-gradient(0deg, var(--pn-lens-shade) calc(var(--pn-inset) + var(--plix-border-hairline)), transparent calc(var(--pn-inset) + var(--plix-space-4))), var(--pn-lens-base);
+  clip-path: inset(calc(var(--pn-inset) + var(--plix-border-hairline)) calc(100% - var(--pn-inset) - (var(--i, 0) + 1) * var(--pn-sw) + var(--plix-border-hairline))
+    calc(var(--pn-inset) + var(--plix-border-hairline)) calc(var(--pn-inset) + var(--i, 0) * var(--pn-sw) + var(--plix-border-hairline)) round calc(var(--pn-lr) - var(--plix-border-hairline))); }
+.pn-ov { position: absolute; inset: var(--pn-inset); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+/* tabs: the real row (ink glyph + grey label), and its white copy inside the lens */
+.pn-tab, .pn-ovtab { min-width: 0; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: var(--plix-nav-capsule-label-gap); border-radius: var(--plix-radius-full); transition: transform var(--pn-press) var(--pn-ease); }
+.pn-tab { appearance: none; border: 0; margin: 0; padding: 0; background: none; cursor: pointer; z-index: 1; color: var(--pn-fg);
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.pn-ovtab { color: var(--plix-nav-capsule-icon-active); }
+.pn-tab.is-pressed, .pn-ovtab.is-pressed { transform: scale(var(--plix-nav-capsule-press-scale)); }
+/* focus: outside the lens, on the glass, so it never melts into the Orchid */
+.pn-tab:focus-visible { outline: var(--plix-state-focus-ring-width) solid var(--plix-focus); outline-offset: var(--plix-state-focus-ring-offset); }
+.pn-ico { position: relative; flex: none; display: grid; place-items: center; width: var(--plix-nav-bar-icon-size); height: var(--plix-nav-bar-icon-size); }
+.pn-ico > * { grid-area: 1 / 1; }
+.pn-g { display: grid; place-items: center; }
+.pn-g svg { width: var(--plix-nav-bar-icon-size); height: var(--plix-nav-bar-icon-size); }
+/* the label: 12 / 16 medium, one line, grey-700 (dark grey-200), white on the lens. Fixed size, as iOS: the long-press name is the large view */
+.pn-lbl { display: block; white-space: nowrap; color: var(--plix-nav-capsule-label-fg); font: var(--plix-nav-capsule-label-weight) 12px/16px var(--plix-font-sans);
+  letter-spacing: var(--plix-type-label-medium-tracking); }
+.pn-ovtab .pn-lbl { color: var(--plix-nav-capsule-label-fg-active); }
+/* narrow phones (< 390 dp, PM 2026-11-08): "Leaderboard" touched the lens curve at 360. Inset 6 -> 4 widens each slot by 1 dp per side,
+   tracking -0.2 px buys ~2 dp more; the label then clears the curve by ~6 dp. nav.js reads the inset back, so the droplet keeps to it too */
+@media (max-width: 389.98px) { body.app { --pn-inset: 4px; } .pn-lbl { letter-spacing: -0.2px; } }
+
+/* Me, signed in: the 24 dp Tag; on the lens = a 2 dp white ring with a 2 dp clear gap (outline, so the lens shows through) */
+.pn-me { width: var(--plix-nav-bar-icon-size); height: var(--plix-nav-bar-icon-size); border-radius: var(--plix-radius-full); background: var(--tag-bg); display: grid; place-items: center;
+  font-size: var(--plix-type-label-medium-size); line-height: 1; outline: var(--plix-border-default) solid transparent; outline-offset: var(--plix-border-default); }
+.pn-ovtab .pn-me { outline-color: var(--plix-nav-capsule-me-ring); }
+
+/* badge: 16 dp, on the glyph, never on the label: its left edge on the glyph's right edge, 4 dp above its top; ringed in the capsule colour.
+   On the lens it flips to a white disc with Orchid numerals and no ring. Colour: DS nav-badge (Orchid 600; dark Orchid 500, >= 3:1) */
+.pn-ico > .pn-badge { position: absolute; z-index: 2; top: calc(var(--plix-nav-capsule-badge-offset-top) * -1); left: calc(50% + var(--plix-nav-capsule-badge-offset-from-centre));
+  background: var(--plix-nav-badge); color: var(--plix-on-brand); font-weight: var(--plix-weight-semibold); box-shadow: 0 0 0 var(--plix-badge-ring-width) var(--pn-bg); }
+.pn-ovtab .pn-ico > .pn-badge { background: var(--plix-nav-capsule-badge-bg-on-lens); color: var(--plix-nav-capsule-badge-fg-on-lens); box-shadow: none; }
+/* the Me dot (CR-13): a publication's status changed. On the Tag's top-right, ringed in the capsule colour; white on the lens */
+.pn-ico > .pn-medot { position: absolute; z-index: 2; top: calc(var(--plix-space-1) * -1); left: calc(50% + var(--plix-space-4)); box-shadow: 0 0 0 var(--plix-badge-ring-width) var(--pn-bg); }
+.pn-ovtab .pn-ico > .pn-medot { background: var(--plix-nav-capsule-badge-bg-on-lens); box-shadow: none; }
+
+/* long-press name (kept with the labels: it's the large view of a fixed-size label) */
+.pn-tip { position: absolute; left: 50%; bottom: calc(100% + var(--pn-inset) + var(--plix-space-4)); z-index: 3; pointer-events: none;
+  padding: var(--plix-space-2) var(--plix-space-4); border-radius: var(--plix-radius-xs); background: var(--plix-inverse-surface); color: var(--plix-on-inverse-surface);
+  font: var(--plix-weight-medium) var(--plix-type-label-medium-size)/var(--plix-type-label-medium-line) var(--plix-font-sans); white-space: nowrap;
+  opacity: 0; transform: translateX(-50%) scale(var(--plix-nav-capsule-press-scale)); transform-origin: center bottom; transition: opacity var(--pn-out) linear, transform var(--pn-out) var(--pn-ease); }
+.pn-tab.is-tip { z-index: 4; }
+.pn-tab.is-tip .pn-tip { opacity: 1; transform: translateX(-50%); transition-duration: var(--pn-dur); }
+
+/* the rings Scan sends through the glass when it lands (clipped to the capsule), and the neck it rises on (nav.js writes its hourglass clip) */
+.pn-rip { position: absolute; inset: 0; z-index: 2; overflow: hidden; border-radius: inherit; pointer-events: none; }
+.pn-ring { position: absolute; top: 0; left: 0; width: 80px; height: var(--plix-space-6); border-radius: 50%; opacity: 0; transform-origin: 40px var(--plix-space-4);
+  box-shadow: inset 0 0 0 var(--plix-border-default) var(--pn-ripple), 0 var(--plix-border-hairline) 0 0 var(--pn-ripple-under); }
+.pn-neck { position: absolute; top: 0; left: 0; z-index: 2; width: 72px; height: var(--plix-space-11); pointer-events: none;
+  filter: drop-shadow(0 0 var(--plix-border-hairline) var(--pn-edge)) drop-shadow(0 var(--plix-border-hairline) var(--plix-space-1) var(--pn-edge)); }
+.pn-neck[hidden] { display: none; }
+.pn-neck > i { position: absolute; inset: 0; background: var(--pn-liquid); }
+
+/* ---------- Scan: the 56 dp glass circle, 12 dp above the capsule's right end (drawn inside .app-main by app.js) ----------
+   Fixed to the screen, like the capsule (absolute to the body), so the two stay locked together even when the body is padded (the iPhone bench).
+   nav.js moves it (transform from the bottom centre, so it squashes on the bar) and masks it while it sinks; the press uses `scale`, apart from that */
+.pn-scan { appearance: none; border: 0; margin: 0; padding: 0; cursor: pointer; position: fixed; z-index: 5; isolation: isolate; right: var(--pn-margin);
+  bottom: calc(var(--pn-clear) + var(--pn-lift)); display: grid; place-items: center; width: var(--pn-scan); height: var(--pn-scan); border-radius: var(--plix-radius-full);
+  color: var(--pn-fg); -webkit-tap-highlight-color: transparent; touch-action: manipulation; transform-origin: 50% 100%;
+  transition: scale var(--pn-press) var(--pn-ease); }
+.pn-scan > svg { grid-area: 1 / 1; width: var(--plix-nav-bar-icon-size); height: var(--plix-nav-bar-icon-size); }
+/* it lights from under the finger on press (nav.js sets --pn-press-x / --pn-press-y) */
+.pn-scan::after { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; opacity: 0;
+  background: radial-gradient(circle at var(--pn-press-x, 50%) var(--pn-press-y, 50%), var(--plix-nav-glass-press), transparent 65%); transition: opacity 250ms ease-out; }
+.pn-scan.is-pressed { scale: var(--plix-nav-capsule-press-scale); }
+.pn-scan.is-pressed::after { opacity: 1; transition-duration: 0ms; }
+.pn-scan:focus-visible { outline: var(--plix-state-focus-ring-width) solid var(--plix-focus); outline-offset: var(--plix-state-focus-ring-offset); }
+.pn-scan.is-gone { visibility: hidden; pointer-events: none; }
+/* the stand-in nav.js draws on pages without a Scan, only while Scan falls out of or rises into the bar: never focusable or tappable */
+.pn-scan--ghost { pointer-events: none; cursor: default; }
+.pn-scan--ghost[hidden] { display: none; }
+/* PRD 7: Scan leaves while a snackbar shows (nav.js plays it out; this keeps it untappable on the way) */
+.has-snack .pn-scan { pointer-events: none; }
+body.app.has-snack .pn-scan[style*="visibility"] { opacity: 1; }   /* slice-1's older "opacity: 0" rule must not blank the fall */
+
+/* ---------- fallbacks: no backdrop-filter -> the tint at 94 %; Reduce Transparency (Chrome 118+; not Safari) -> the opaque nav-surface;
+   Increase Contrast -> nav-surface + a 1.5 dp ink ring, no rim, the solid Orchid 700 lens and ink labels ---------- */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .pn-cap, .pn-scan { background: var(--plix-nav-glass-fallback); } }
+@media (prefers-reduced-transparency: reduce) {
+  .pn-cap, .pn-scan { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--pn-bg); }
+  .pn-cap { --pn-liquid: var(--pn-bg); } }
+@media (prefers-contrast: more) {
+  .pn-cap, .pn-scan { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--pn-bg);
+    box-shadow: 0 0 0 var(--plix-nav-capsule-glass-hc-ring-width) var(--pn-fg), var(--plix-nav-capsule-shadow); }
+  .pn-cap::before, .pn-scan::before { display: none; }
+  .pn-cap { --pn-lens-base: var(--plix-nav-lens-tint-hc); --pn-lens-top: var(--plix-nav-lens-fg); --pn-lens-side: var(--plix-nav-lens-fg); --pn-lens-depth: var(--plix-nav-lens-fg);
+    --pn-lens-sheen: transparent; --pn-lens-shade: transparent; --pn-lens-glow: transparent; --pn-liquid: var(--pn-bg); --pn-edge: var(--pn-fg); }
+  .pn-lbl { color: var(--pn-fg); }
+  .pn-ovtab .pn-lbl { color: var(--plix-nav-capsule-label-fg-active); } }
+
+/* reduced motion: nav.js cross-fades the lens and Scan in 150 ms; nothing moves, presses don't squeeze */
+@media (prefers-reduced-motion: reduce) {
+  .pn-tip, .pn-scan, .pn-scan::after, .pn-tab, .pn-ovtab { transition: none; }
+  .pn-tab.is-pressed, .pn-ovtab.is-pressed { transform: none; }
+  .pn-scan.is-pressed { scale: none; }
+}

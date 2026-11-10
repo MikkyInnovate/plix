@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nav motion · Plix design system</title>
+<!-- v0.2.7: the live L1 nav motion for the docs' Navigation bar page (an iframe there). It runs the app's own nav
+     (06_Mobile_App/UI_Screens/_shared/nav.js + nav.css), so the docs show exactly what the screens and the prototype do.
+     ?theme=dark for dark. Demo data: the Library badge and the Tag are examples. -->
+<link rel="stylesheet" href="../css/fonts.css">
+<link rel="stylesheet" href="../../../../06_Mobile_App/UI_Screens/_shared/emoji.css">
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/components.css">
+<link rel="stylesheet" href="../../../../06_Mobile_App/UI_Screens/_shared/nav.css">
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; }
+  body.app { position: relative; background: var(--plix-background); font-family: var(--plix-font-sans); }
+  .nm-hint { position: absolute; left: var(--plix-space-6); right: var(--plix-space-6); top: var(--plix-space-6); margin: 0; color: var(--plix-ink-muted);
+    font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); }
+</style>
+</head>
+<body class="px-surface app">
+<p class="nm-hint">Tap the tabs. Scan falls into the bar on Leaderboard and Me and rises back on Library and Explore. Tap fast: every tap retargets from where the lens is.</p>
+<main class="app-main" id="main"></main>
+<script src="../../../../06_Mobile_App/UI_Screens/_shared/icons.js"></script>
+<script src="../../../../06_Mobile_App/UI_Screens/_shared/nav.js"></script>
+<script>
+  (function () {
+    var dark = /[?&]theme=dark/.test(location.search);
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    var I = window.PlixIcons;
+    var ctx = { guest: false, libraryBadge: 2, me: { t: 'apricot', e: '🦒', h: '@ifeoma' }, meDot: false,
+      icon: function (n) { return I[n] || ''; }, num: String, badge: function (n) { return n > 99 ? '99+' : String(n); } };
+    document.getElementById('main').innerHTML = window.PlixNav.fab('Scan', 'scan', 'Scan', ctx);
+    document.body.insertAdjacentHTML('beforeend', window.PlixNav.bottom('library', ctx));
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+/* ICON earned-icon moment, two versions. Tokens only. The art is the only colour: everything else is greys on the dim. */
+:root { --ei-dim: calc(var(--plix-opacity-scrim) * 2.3); --ei-dim-deep: calc(var(--plix-opacity-scrim) * 2.8); --ei-flap: var(--plix-grey-100); --ei-wall: var(--plix-grey-950); --ei-wall-tile: var(--plix-grey-800); }
+[data-theme="dark"] { --ei-flap: var(--plix-grey-0); --ei-wall: var(--plix-grey-1000); --ei-wall-tile: var(--plix-grey-850); }
+
+html, body { margin: 0; height: 100%; overflow: hidden; background: var(--plix-background); }
+.stage { position: fixed; inset: 0; overflow: hidden; font-family: var(--plix-font-sans); -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
+
+/* the real document page behind everything; version B peels this whole layer */
+.page { position: absolute; inset: 0; z-index: 1; }
+.page iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; pointer-events: none; display: block; }
+.scrim { position: absolute; inset: 0; background: var(--plix-scrim); opacity: 0; pointer-events: none; transition: opacity var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing); }
+.scrim.is-on { opacity: var(--ei-dim); }
+.scrim.is-deep { opacity: var(--ei-dim-deep); }
+
+.layers { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.layers > * { position: absolute; inset: 0; }
+.is-fading { transition: opacity var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing); opacity: 0; }
+
+/* the UI block: object and title in the middle, actions at the thumb */
+.ui { display: flex; flex-direction: column; padding: var(--plix-space-10) var(--plix-inset-screen) calc(var(--plix-nav-capsule-clear-height) + var(--plix-space-4)); box-sizing: border-box; pointer-events: none; outline: none; }
+.ui__mid { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--plix-space-8); }
+.ui__foot { display: grid; gap: var(--plix-space-7); }
+.ui__acts { display: grid; gap: var(--plix-space-1); pointer-events: auto; opacity: 0; transition: opacity var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing); }
+.ui__title { margin: 0; text-align: center; color: var(--plix-grey-0); font: var(--plix-type-headline-medium-weight) var(--plix-type-headline-medium-size)/var(--plix-type-headline-medium-line) var(--plix-font-sans); opacity: 0; transition: opacity var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing); }
+.ui__hint { margin: calc(var(--plix-space-5) * -1) 0 0; text-align: center; color: var(--plix-grey-300); font: var(--plix-type-body-medium-weight) var(--plix-type-body-medium-size)/var(--plix-type-body-medium-line) var(--plix-font-sans); opacity: 0; transition: opacity var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing); }
+.ui__fade { opacity: 0; transition: opacity var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing); }
+.is-shown { opacity: 1; }
+
+.ei-btn { appearance: none; border: 0; margin: 0; width: 100%; min-height: var(--plix-button-height); border-radius: var(--plix-radius-button); cursor: pointer; pointer-events: auto; font: var(--plix-type-label-large-weight) var(--plix-type-title-medium-size)/var(--plix-type-label-large-line) var(--plix-font-sans); transition: transform var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing); }
+.ei-btn:active { transform: scale(var(--plix-nav-capsule-press-scale)); }
+.ei-btn:focus-visible { outline: var(--plix-state-focus-ring-width) solid var(--plix-grey-0); outline-offset: var(--plix-state-focus-ring-offset); }
+.ei-btn--use { background: var(--plix-grey-0); color: var(--plix-grey-950); }
+.ei-btn--no { background: none; color: var(--plix-grey-200); }
+
+/* the home row where a sticker lands (A, C) */
+.row-layer { display: flex; align-items: center; justify-content: center; opacity: 0; }
+.row-layer.is-shown { opacity: 1; transition: opacity var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing); }
+.row { display: grid; justify-items: center; gap: var(--plix-space-5); }
+.row__tiles { display: grid; grid-template-columns: repeat(4, var(--plix-app-icon-tile-icon-size)); gap: var(--plix-space-7); }
+.row__cell { display: grid; justify-items: center; gap: var(--plix-space-2); width: var(--plix-app-icon-tile-icon-size); }
+.row__tile { width: var(--plix-app-icon-tile-icon-size); height: var(--plix-app-icon-tile-icon-size); border-radius: var(--plix-radius-xl); background: var(--plix-grey-700); }
+.row__cell--slot .row__tile { background: var(--plix-grey-600); }
+.row__label { color: var(--plix-grey-200); font: var(--plix-type-label-medium-weight) var(--plix-type-label-medium-size)/var(--plix-type-label-medium-line) var(--plix-font-sans); }
+.row__cap { margin: 0; max-width: calc(var(--plix-space-14) * 3.6); text-align: center; color: var(--plix-grey-300); font: var(--plix-type-body-medium-weight) var(--plix-type-body-medium-size)/var(--plix-type-body-medium-line) var(--plix-font-sans); opacity: 0; transition: opacity var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing); }
+
+.flight { pointer-events: none; }
+.flying { position: absolute; left: 0; top: 0; will-change: transform; }
+
+.art { display: block; width: 100%; height: 100%; }
+.art [data-part] { transform-box: fill-box; transform-origin: center; }
+.art [data-part="flap"] { transform-origin: 100% 0; }
+.art [data-part="ear"] { transform-origin: 0 100%; }
+.art [data-part="tongue"] { transform-origin: 50% 0; }
+
+.snackslot { position: absolute; left: var(--plix-inset-screen); right: var(--plix-inset-screen); bottom: var(--plix-space-9); z-index: 6; pointer-events: none; display: flex; justify-content: center; }
+.snackslot .px-snackbar { width: 100%; box-sizing: border-box; }
+
+/* A sticker on its liner */
+.a-sheet { position: relative; width: calc(var(--a-s) + var(--plix-space-10)); height: calc(var(--a-s) + var(--plix-space-10)); flex: none; border-radius: var(--plix-radius-sheet); background: var(--plix-surface); pointer-events: auto; touch-action: none; cursor: grab; }
+.a-sheet.is-grabbing { cursor: grabbing; }
+.a-ghost { position: absolute; inset: var(--plix-space-7); border-radius: var(--plix-radius-3xl); background: var(--plix-surface-container-low); display: grid; place-items: center; padding: var(--plix-space-5); text-align: center; color: var(--plix-ink-muted); font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); }
+.a-sticker { position: absolute; left: var(--plix-space-7); top: var(--plix-space-7); width: var(--a-s); height: var(--a-s); }
+.a-tile, .a-flap, .a-sh { position: absolute; inset: 0; border-radius: var(--plix-radius-3xl); }
+.a-tile { overflow: hidden; }
+.a-flap { background: var(--ei-flap); transform-origin: 0 0; }
+.a-sh { background: var(--plix-scrim); opacity: var(--plix-state-dragged); transform-origin: 0 0; }
+
+/* B the screen is the sticker */
+.b-home { position: absolute; inset: 0; z-index: 0; background: var(--ei-wall); overflow: hidden; }
+.b-grid { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; display: grid; grid-template-columns: repeat(4, var(--b-t)); gap: var(--plix-space-7) var(--b-gap); }
+.b-cell { display: grid; justify-items: center; gap: var(--plix-space-2); }
+.b-cell__tile { width: var(--b-t); height: var(--b-t); border-radius: var(--plix-radius-xl); background: var(--ei-wall-tile); overflow: hidden; }
+.b-cell__name { color: var(--plix-grey-200); font: var(--plix-type-label-medium-weight) var(--plix-type-label-medium-size)/var(--plix-type-label-medium-line) var(--plix-font-sans); }
+.b-flap { position: absolute; inset: 0; z-index: 3; transform-origin: 0 0; pointer-events: none; background: var(--plix-surface); }
+/* the soft shadow is only along the crease: a strip laid on the fold line, inside the flap's clip */
+.b-crease { position: absolute; left: -200vmax; top: 0; width: 400vmax; height: var(--plix-space-9); transform-origin: 200vmax 0; background: linear-gradient(to bottom, color-mix(in srgb, var(--plix-scrim) calc(var(--plix-state-dragged) * 100%), transparent), transparent); }
+.b-badge { justify-self: center; width: var(--plix-space-14); height: var(--plix-space-14); }
+.b-badge__in { width: 100%; height: 100%; border-radius: var(--plix-radius-xl); overflow: hidden; }
+.b-copy { display: grid; gap: var(--plix-space-5); }
+.b-copy .ui__hint { margin: 0; }
+.is-grab-stage { cursor: grab; touch-action: none; }
+
+/* Remove animations: one cross-fade, nothing moves. Motion itself lives in screen.js, which reads the same preference and skips every transform. */
+@media (prefers-reduced-motion: reduce) {
+  .ui__acts, .ui__title, .ui__hint, .row-layer, .row__cap, .is-fading, .scrim, .ei-btn { transition-duration: var(--plix-motion-reduced-duration); transition-timing-function: var(--plix-motion-reduced-easing); }
+  .ei-btn:active { transform: none; }
+}

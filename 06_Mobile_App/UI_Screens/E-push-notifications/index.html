@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E-push Push notifications · Plix</title>
+<!-- Phase 06 slice 4 · E-push Push notifications. Demo data only (made up). FR-NOT-02/03/04, FR-SND-06, FR-PUB-08, FR-LDB-07, FR-PRF-06; copy from voice-and-tone §4.13 verbatim except the Removed push (draft, flagged in HANDOFF-slice-4). The Android shade is system UI: it is drawn on a labelled grey ground and only approximates Android's layout. What Plix supplies is real: the small icon (ic_stat_plix, untouched), the accent colour, the title, the text, the large icon (the sender's Tag, or the earned icon) and where a tap lands. Never a reminder, never a rank drop. -->
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/fonts.css">
+<link rel="stylesheet" href="../_shared/emoji.css">
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/tokens.css">
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/components.css">
+<link rel="stylesheet" href="../_shared/app.css">
+<link rel="stylesheet" href="../_shared/nav.css">
+<link rel="stylesheet" href="../_shared/pile.css">
+<link rel="stylesheet" href="../_shared/slice-3/s3.css">
+<link rel="stylesheet" href="../_shared/slice-4/s4.css">
+</head>
+<body>
+<script src="../_shared/icons.js"></script>
+<script src="../_shared/data.js"></script>
+<script src="../_shared/slice-3/data-s3.js"></script>
+<script src="../_shared/slice-4/data-s4.js"></script>
+<script src="../_shared/pages.js"></script>
+<script src="../_shared/nav.js"></script>
+<script src="../_shared/app.js"></script>
+<script src="../_shared/common.js"></script>
+<script src="../_shared/pile.js"></script>
+<script src="../_shared/slice-3/s3.js"></script>
+<script src="../_shared/slice-4/s4.js"></script>
+<script>
+const { esc } = P;
+const { v, q } = S4;
+const worst = P.params.data === 'worst';
+const k = q.get('k');
+const me = S3.meTag;
+const ppl = window.PlixData.people;
+const iconSrc = (key) => S3.ICONS.find((i) => i.k === key).src;
+// a handle at the start of a title is bidi-isolated (Android BidiFormatter.unicodeWrap), so an Arabic handle never flips an English line
+const iso = (h) => `\u2068${h}\u2069`;
+const N = {
+  send: { t: `${iso(ppl.tolu.h)} sent you a file`, b: 'MTH 101 tutorial sheet 3 solutions · 0.8 MB', when: '9:30', large: ppl.tolu, lands: 'Shared with me (S16), in Library' },
+  request: { t: `${iso(ppl.wanjiru.h)} wants to send you a file`, b: 'Accept or decline in Requests.', when: 'Wed 18:05', large: ppl.wanjiru, lands: 'Requests (S17)' },
+  live: { t: 'Your PHY 101 notes are live', b: 'Share the link with your class.', when: 'Wed 11:00', lands: 'Me (S60), where the row says Live' },
+  fix: { t: 'One fix needed on MTH 101 past questions 2019–2023', b: 'Add the course code, then publish again.', when: 'Tue 16:40', lands: 'Me (S60): the dot, the row and See why' },
+  removed: { t: 'CSC 101 notes was removed', b: 'It didn’t meet our rules. See why in Me.', when: 'Mon 9:15', lands: 'Me (S60): the Removed row and See why', draft: true },
+  helped: { t: 'Your GST 111 notes helped 5 students 🎉', b: '5 people opened them. That’s a point.', when: 'Wed 14:20', lands: 'the T3 moment over the screen you were on' },
+  icon: { t: 'You earned the Wink icon', b: 'You’ve sent 5 files. It’s in Settings › App icon.', when: 'Tue 11:00', large: iconSrc('wink'), lands: 'the ICON moment: Use it or Not now' },
+  top10: { t: 'You’re in this month’s top 10', b: `Thank you, ${me.h}.`, when: 'Mon 8:00', lands: 'the T4 full-screen moment' }
+};
+if (worst) {
+  N.send = Object.assign({}, N.send, { t: `${iso(ppl.long.h)} sent you a file`, b: `${window.PlixS4Data.LONG_YOR} · 49.9 MB`, large: ppl.long });
+  N.fix = Object.assign({}, N.fix, { t: `One fix needed on ${window.PlixS4Data.LONG_YOR}` });
+  N.request = Object.assign({}, N.request, { t: `${iso('@محمد_الكيميائي')} wants to send you a file`, large: { h: '@محمد_الكيميائي', t: 'teal', e: '🧪' } });
+}
+
+const day = (d) => `<p class="app-sys__day">${esc(d)}</p>`;
+let content;
+if (k && N[k]) {
+  const n = N[k];
+  content = `${S4.sysLabel('System UI, approximate.', 'Android draws the notification. Plix supplies the icon, colour, words and where a tap lands.')}
+    ${S4.notif(n, { solo: true, expanded: true, pressed: true })}
+    <p class="app-tap">${P.icon('handTap')}<span>Tap opens <b>${esc(n.lands)}</b>.${n.draft ? ' Copy is a draft.' : ''}</span></p>`;
+} else if (v === 'batched') {
+  content = `${S4.sysLabel('System UI, approximate.', 'At most one push an hour (FR-NOT-04). Anything more waits and arrives together in the next one, as one group.')}
+    ${day('Thu 5 Nov')}
+    <div class="app-notifs">${S4.notif({ when: '10:30', kids: [N.live, N.helped] }, { solo: true })}</div>
+    <p class="app-tap">${P.icon('handTap')}<span>Each line opens its own place. The group never adds its own words.</span></p>`;
+} else if (v === 'celebrate') {
+  content = `${S4.sysLabel('System UI, approximate.', 'Celebrations. Only the tier 3 push has an emoji. Each can be switched off in Settings › Notifications.')}
+    ${day('This week')}<div class="app-notifs">${S4.notif(N.helped)}${S4.notif(N.icon)}${S4.notif(N.top10)}</div>`;
+} else {
+  content = `${S4.sysLabel('System UI, approximate.', 'Files and status changes, one by one. Android groups 4 or more from one app.')}
+    ${day('This week')}<div class="app-notifs">${S4.notif(N.send)}${S4.notif(N.request)}${S4.notif(N.live)}${S4.notif(N.fix)}${S4.notif(N.removed)}</div>`;
+}
+S3.mount({ screen: 'E-push', nav: null, render: () => `<div class="app-sys">${content}</div>` });
+</script>
+</body>
+</html>

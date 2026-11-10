@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S42 Send sheet · A The pile</title>
+<!-- Phase 06 slice 2 · Direction A "The pile". Demo data only. A bottom sheet over the real S12 (a private document) or S32 (a public resource).
+     Grounded in: Slack "Add people" (picked people as chips, a list to tick below, one full-width Send), Android sharesheet direct row
+     (recent people as big one-tap picks), Instagram share (one tap to send to someone you know). The sheet always says what is sent:
+     a private copy, or a link to a public resource. -->
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/fonts.css">
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/tokens.css">
+<link rel="stylesheet" href="../_shared/slice-2/s2.css">
+<style>
+  .sd-file { display: grid; grid-template-columns: var(--plix-space-10) minmax(0, 1fr); gap: var(--plix-space-5); align-items: center; padding: var(--plix-space-4); margin-bottom: var(--plix-space-5);
+    border-radius: var(--plix-radius-card); box-shadow: inset 0 0 0 var(--plix-border-hairline) var(--plix-line); }
+  .sd-file .pile { --step: 2px; }
+  .sd-label { margin: var(--plix-space-5) 0 var(--plix-space-3); color: var(--plix-ink-muted); font: var(--plix-type-title-small-weight) var(--plix-type-title-small-size)/var(--plix-type-title-small-line) var(--plix-font-sans); }
+  .sd-chips { display: flex; flex-wrap: wrap; gap: var(--plix-space-3); margin-top: var(--plix-space-4); }
+  .sd-chips .px-chip { max-width: 100%; min-width: 0; padding-left: var(--plix-space-2); }
+  .sd-chips .px-chip .chip__name { min-width: 0; overflow-wrap: anywhere; white-space: normal; }
+  .sd-chips .px-chip[hidden] { display: none; }
+  .sd-more { font-variant-numeric: tabular-nums; }
+  .sd-chips .px-chip { height: auto; min-height: var(--plix-chip-height); }
+  .sd-help { margin: var(--plix-space-3) 0 0; color: var(--plix-ink-muted); font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); }
+  .sd-recent { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--plix-space-4); }
+  .sd-person { appearance: none; border: 0; margin: 0; padding: var(--plix-space-2) 0; background: none; color: var(--plix-ink); cursor: pointer; display: grid; justify-items: center; gap: var(--plix-space-2); min-width: 0;
+    font: var(--plix-type-label-medium-weight) var(--plix-type-label-medium-size)/var(--plix-type-label-medium-line) var(--plix-font-sans); border-radius: var(--plix-radius-card); }
+  .sd-person > span:last-child { max-width: 100%; overflow-wrap: anywhere; text-align: center; }
+  .sd-results { display: grid; margin: var(--plix-space-3) calc(var(--plix-sheet-padding) * -1) 0; }
+  .sd-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--plix-space-5); align-items: center; min-height: var(--plix-list-row-two-line-min-height); padding: var(--plix-space-3) var(--plix-sheet-padding); cursor: pointer; }
+  .sd-row.is-off { cursor: default; }
+  .sd-row.is-off .px-avatar, .sd-row.is-off .px-check__box { opacity: var(--plix-state-disabled-content); }
+  .sd-row .s2-row__title { font: var(--plix-type-title-small-weight) var(--plix-type-title-small-size)/var(--plix-type-title-small-line) var(--plix-font-sans); }
+  .sd-row .px-check__box { position: relative; }
+  .sd-row.is-on .px-check__box { background: var(--plix-checkbox-checked-bg); box-shadow: inset 0 0 0 var(--plix-checkbox-border-width) var(--plix-checkbox-checked-border); }
+  .sd-row.is-on .px-check__box svg { opacity: 1; }
+  .sd-msg { display: grid; grid-template-columns: var(--plix-space-11) minmax(0, 1fr); gap: var(--plix-space-5); align-items: center; margin-top: var(--plix-space-5); padding: var(--plix-space-4); border-radius: var(--plix-radius-card); background: var(--plix-surface-container); }
+  .sd-msg img { width: var(--plix-space-11); height: auto; }
+  .sd-msg p { margin: 0; font: var(--plix-type-body-medium-weight) var(--plix-type-body-medium-size)/var(--plix-type-body-medium-line) var(--plix-font-sans); }
+  .sd-note { margin-top: var(--plix-space-5); }
+  .sd-note .px-field__helper { justify-content: flex-end; font-variant-numeric: tabular-nums; }
+  .sd-send { position: sticky; bottom: calc(var(--plix-sheet-padding) * -1); margin: var(--plix-space-5) calc(var(--plix-sheet-padding) * -1) calc(var(--plix-sheet-padding) * -1); padding: var(--plix-space-4) var(--plix-sheet-padding) var(--plix-sheet-padding); background: var(--plix-sheet-bg); z-index: 1; }
+  .px-search.is-disabled { opacity: var(--plix-state-disabled-content); }
+  .px-search { background: var(--plix-background); }
+</style>
+</head>
+<body>
+<script src="../_shared/icons.js"></script>
+<script src="../_shared/data.js"></script>
+<script src="../_shared/slice-2/s2-data.js"></script>
+<script src="../_shared/slice-2/s2.js"></script>
+<script>
+  const { v, sheet, field, layer, esc, icon, D } = S2;
+  const st = S2.params.state;
+  const pub = v === 'public';
+  const off = st === 'offline', limit = v === 'limit';
+  S2.host({ screen: pub ? 'S32' : 'S12', extra: off ? { state: 'offline' } : {}, title: pub ? 'S32 Resource' : 'S12 Document',
+    ready: (win, doc) => {
+      const P = win.P;
+      const f = pub ? D.resource : P.currentDoc();
+      const picked = v === 'picked' || v === 'large' ? D.picked.slice(0, 3) : v === 'max' ? D.picked : pub ? [D.picked[0]] : [];
+      const typed = v === 'typing' ? D.typed.slice(1) : v === 'nomatch' ? 'zzq' : '';
+      const av = (t, s) => P.avatar(t, s);
+      const chip = (t) => `<button class="px-chip px-chip--input px-sl px-focusable" aria-label="${esc(`Remove ${t.h}`)}">${av(t, 20)}<span class="chip__name" dir="auto">${esc(t.h)}</span>${icon('close')}</button>`;
+      const person = (t) => `<button class="sd-person px-focusable" aria-label="${esc(`Add ${t.h}`)}">${av(t, 48)}<span dir="auto">${esc(t.h)}</span></button>`;
+      const row = (t) => {
+        const closed = D.closed.includes(t.h), on = picked.includes(t);
+        return `<div class="sd-row ${closed ? 'is-off' : ''} ${on ? 'is-on' : ''}" role="checkbox" aria-checked="${on}" ${closed ? 'aria-disabled="true"' : ''} tabindex="0">${av(t, 40)}
+          <span class="s2-row__body"><span class="s2-row__title" dir="auto">${esc(t.h)}</span><span class="s2-row__meta" dir="auto">${closed ? `${esc(t.h)} isn’t accepting files` : esc(S2.uni(t))}</span></span>
+          <span class="px-check__box">${icon('tick')}</span></div>`;
+      };
+      const msg = (art, text) => `<div class="sd-msg" role="status">${P.art(art)}<p>${text}</p></div>`;
+      const note = v === 'picked' || v === 'large' || v === 'max' ? D.note : '';
+      const blocked = off || limit;
+      const inner = `<h2 class="px-sheet__title">Send to a handle</h2>
+        <div class="sd-file">${P.pile(f, '', { paper: 'paper--s', hidden: true })}<span class="s2-row__body"><span class="s2-row__title" dir="auto">${esc(f.title)}</span>
+          <span class="s2-row__meta">${P.sizePages(f)}</span><span class="s2-row__flags s2-row__meta"><span class="s2-flag">${pub ? `${icon('globe')}Public resource` : `${icon('lock')}Private copy, not published`}</span></span></span></div>
+        <label class="px-search ${blocked ? 'is-disabled' : 'is-focus'}"><span class="vh">Search for a handle</span><span class="px-search__prefix">@</span><input type="search" placeholder="Search for a handle" value="${esc(typed)}" ${blocked ? 'disabled' : ''}>
+          <button class="px-iconbtn px-search__clear px-sl px-focusable" type="button" aria-label="Clear">${icon('close')}</button></label>
+        ${picked.length ? `<div class="sd-chips" aria-label="Sending to">${picked.map(chip).join('')}</div>${picked.length >= 10 ? '<p class="sd-help">That’s the most for one send: 10 people.</p>' : ''}` : ''}
+        ${off ? msg('s42-offline', 'Sending needs a connection.')
+          : limit ? msg('s42-limit', 'You’ve reached today’s sending limit. Try again tomorrow.')
+          : v === 'nomatch' ? msg('s42-no-match', 'No one with that handle')
+          : typed ? `<div class="sd-results" role="group" aria-label="Matching handles">${D.matches.map(row).join('')}</div>`
+          : picked.length >= 10 ? ''
+          : `<p class="sd-label">Recent</p><div class="sd-recent">${D.recents.filter((t) => !picked.includes(t)).slice(0, 4).map(person).join('')}</div>`}
+        ${blocked || typed ? '' : `<div class="sd-note">${field({ label: 'Note', value: note, placeholder: 'Add a note · 140 characters', helper: `${P.num(note.length)} / 140` })}</div>`}
+        <div class="sd-send"><button class="px-btn px-btn--filled px-btn--block px-sl px-focusable" ${!picked.length || blocked ? 'disabled' : ''}>${icon('send')}Send</button></div>`;
+      const l = layer(doc, sheet(inner, { label: 'Send to a handle' }));
+      if (v === 'large') l.querySelector('.px-sheet').classList.add('plix-font-scale-130');
+      // picked people take at most 2 rows; the rest fold into "+N more" (tap shows them all), so the note and Send always fit
+      const wrap = l.querySelector('.sd-chips');
+      if (wrap) {
+        const chips = [...wrap.children], row2 = () => { const tops = [...new Set(chips.filter((c) => !c.hidden).map((c) => c.offsetTop))]; return tops.length; };
+        if (row2() > 2) {
+          const more = doc.createElement('button'); more.className = 'px-chip px-sl px-focusable sd-more'; wrap.appendChild(more);
+          const set = () => { const n = chips.filter((c) => c.hidden).length; more.textContent = `+${n} more`; more.setAttribute('aria-label', `${n} more people. Show all`); };
+          for (let i = chips.length - 1; i > 0; i--) { chips[i].hidden = true; set(); if (new Set([...wrap.children].filter((c) => !c.hidden).map((c) => c.offsetTop)).size <= 2) break; }
+        }
+      }
+      win.PlixPages.hydrate();
+    } });
+</script>
+</body>
+</html>

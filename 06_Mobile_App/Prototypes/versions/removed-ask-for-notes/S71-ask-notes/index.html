@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S71 Ask for notes</title>
+<!-- FR-ASK-02/03/05 (PRD v0.8, Mikky 2026-11-10). Two sheets: ask (default) and v=answer (scan or pick, then S40 filled in). Other states: v=limit.
+     URL params: code · ask · need · theme. Choices are dispatched to Prototypes/wire.js as plix-ask and plix-answer. -->
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/fonts.css">
+<link rel="stylesheet" href="../_shared/emoji.css">
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/tokens.css">
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/components.css">
+<link rel="stylesheet" href="../_shared/app.css">
+<link rel="stylesheet" href="../_shared/nav.css">
+<link rel="stylesheet" href="../_shared/pile.css">
+<link rel="stylesheet" href="../_shared/slice-1/s1.css">
+<style>
+  .s71-title { margin: 0 0 var(--plix-space-5); padding: 0; font: var(--plix-type-headline-small-weight) var(--plix-type-headline-small-size)/var(--plix-type-headline-small-line) var(--plix-font-sans); }
+  .s71-title:has(+ .s71-sub) { margin-bottom: 0; }
+  .s71-sub { margin: var(--plix-space-1) 0 0; padding: 0; color: var(--plix-ink-muted); font: var(--plix-type-body-medium-weight) var(--plix-type-body-medium-size)/var(--plix-type-body-medium-line) var(--plix-font-sans); }
+  .s71-ask.px-btn--tonal { background: var(--plix-inverse-surface); color: var(--plix-on-inverse-surface); }
+  .s71-rows { list-style: none; margin: var(--plix-space-4) 0 var(--plix-space-5); padding: 0; }
+  .s71-row { display: flex; align-items: center; gap: var(--plix-space-5); width: 100%; min-height: var(--plix-space-13); padding: 0; border: 0; background: none; color: var(--plix-ink); text-align: left; cursor: pointer; font: var(--plix-type-title-medium-weight) var(--plix-type-title-medium-size)/var(--plix-type-title-medium-line) var(--plix-font-sans); }
+  .s71-row svg { width: var(--plix-icon-md); height: var(--plix-icon-md); flex: none; }
+  [data-state]:empty { display: none; }
+</style>
+</head>
+<body>
+<script src="../_shared/icons.js"></script>
+<script src="../_shared/data.js"></script>
+<script src="../_shared/pages.js"></script>
+<script src="../_shared/nav.js"></script>
+<script src="../_shared/app.js"></script>
+<script src="../_shared/common.js"></script>
+<script src="../_shared/pile.js"></script>
+<script src="../_shared/slice-1/s1.js"></script>
+<script src="../S70-course-timeline/data.js"></script>
+<script>
+(() => {
+  const { field, dropdown, chip, note, card } = S1, { esc, icon } = P, A = PlixAsk;
+  const q = new URLSearchParams(location.search), v = S1.v;
+  const fire = (name, detail) => document.dispatchEvent(new CustomEvent(name, { detail }));
+
+  if (v === 'answer') {
+    const key = q.get('ask') || 'Thu 5 Nov', need = Number(q.get('need') || 2);
+    S1.sheet({
+      screen: 'S71', label: `Notes for ${key}`, backdrop: '../S70-course-timeline/index.html',
+      head: `<h2 class="s71-title">Notes for ${esc(key)}</h2><p class="s71-sub">${esc(A.need(need))}</p>`,
+      body: `<ul class="s71-rows"><li><button type="button" class="s71-row px-sl px-focusable" data-how="scan">${icon('scan')}<span>Scan them</span></button></li><li><button type="button" class="s71-row px-sl px-focusable" data-how="pick">${icon('navLibrary')}<span>Choose from Library</span></button></li></ul>`
+    });
+    document.addEventListener('click', (ev) => { const b = ev.target.closest('[data-how]'); if (b) fire('plix-answer', { how: b.dataset.how, key, need }); });
+    return;
+  }
+
+  const code = q.get('code') || 'MTH 101', uni = (q.get('myuni') || '').split('|')[0] || 'University of Lagos';
+  const limit = v === 'limit';
+  let more = false, key = A.days[0];
+  const taken = (k) => A.LECTURES.find((l) => l.key === k);
+  const chipFor = (k, i) => chip(i === 0 ? 'Today' : A.short(k), k === key, { cls: 'px-sl' }).replace('<button', `<button data-day="${esc(k)}" role="radio" aria-checked="${k === key}"`);
+  const chips = () => A.days.slice(0, more ? 15 : 7).map(chipFor).join('') + (more ? '' : '<button type="button" class="px-chip px-sl px-focusable" data-more><span>Earlier</span></button>');
+  const state = () => {
+    const t = taken(key);
+    if (t && t.notes) return card({ icon: 'tick', title: 'These notes are already here.', text: `${t.notes.title}, by ${t.notes.by.h}.` });
+    if (t) return card({ icon: 'info', title: `${A.need(t.need)} already.`, text: 'You’ll join them and get told when the notes are added.' });
+    return '';
+  };
+  const foot = () => {
+    const t = taken(key);
+    if (limit) return '<p class="s1-reason" role="status">You’ve asked 5 times today. You can ask again tomorrow.</p><button type="button" class="px-btn px-btn--filled px-btn--block px-sl px-focusable" disabled>Ask</button>';
+    if (t && t.notes) return '<button type="button" class="px-btn px-btn--tonal px-btn--block s71-ask px-sl px-focusable" data-view>View notes</button>';
+    return `<button type="button" class="px-btn px-btn--tonal px-btn--block s71-ask px-sl px-focusable" data-send-ask>${t ? 'Add me' : 'Ask'}</button>`;
+  };
+
+  S1.sheet({
+    screen: 'S71', label: 'Ask for notes', backdrop: '../S70-course-timeline/index.html',
+    head: '<h2 class="s71-title">Ask for notes</h2>',
+    body: `<div class="s1-form">
+      ${field('Course code', { value: code, req: true })}
+      ${dropdown('University', uni, { req: true })}
+      <div class="s1-radio"><p class="px-tagmaker__label">Which lecture?</p><div class="s1-chips" role="radiogroup" aria-label="Which lecture?" data-days>${chips()}</div></div>
+      <div data-state>${state()}</div>
+      ${field('Topic', { ph: 'For example, limits', helper: 'Optional' })}
+      ${note('info', 'No one sees who asked, only how many.')}
+    </div><div class="s1-gap"></div>`,
+    foot: `<div data-foot>${foot()}</div>`
+  });
+
+  const paint = () => {
+    document.querySelector('[data-days]').innerHTML = chips();
+    document.querySelector('[data-state]').innerHTML = state();
+    document.querySelector('[data-foot]').innerHTML = foot();
+  };
+  const inputs = document.querySelectorAll('.s1-form input');
+  inputs[1]?.setAttribute('maxlength', '60');
+  document.addEventListener('click', (ev) => {
+    const day = ev.target.closest('[data-day]');
+    if (day) { key = day.dataset.day; paint(); return; }
+    if (ev.target.closest('[data-more]')) { more = true; paint(); return; }
+    if (ev.target.closest('[data-view]')) { fire('plix-ask-view', {}); return; }
+    if (ev.target.closest('[data-send-ask]')) fire('plix-ask', { key, code: inputs[0].value.trim() || code, topic: inputs[1].value.trim() });
+  });
+})();
+</script>
+</body>
+</html>

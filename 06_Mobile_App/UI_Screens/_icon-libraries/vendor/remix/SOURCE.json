@@ -1,0 +1,67 @@
+{
+ "source": "npm remixicon 4.9.1 (icons/<Category>/<name>-line.svg, -fill.svg)",
+ "files": {
+  "book-open": {
+   "line": "line/book-open-line.svg",
+   "fill": "fill/book-open-fill.svg"
+  },
+  "compass-3": {
+   "line": "line/compass-3-line.svg",
+   "fill": "fill/compass-3-fill.svg"
+  },
+  "bar-chart-2": {
+   "line": "line/bar-chart-2-line.svg",
+   "fill": "fill/bar-chart-2-fill.svg"
+  },
+  "qr-scan-2": {
+   "line": "line/qr-scan-2-line.svg",
+   "fill": "fill/qr-scan-2-fill.svg"
+  },
+  "account-circle": {
+   "line": "line/account-circle-line.svg",
+   "fill": "fill/account-circle-fill.svg"
+  },
+  "search": {
+   "line": "line/search-line.svg"
+  },
+  "arrow-up-down": {
+   "line": "line/arrow-up-down-line.svg"
+  },
+  "more-2": {
+   "line": "line/more-2-line.svg"
+  },
+  "arrow-left": {
+   "line": "line/arrow-left-line.svg"
+  },
+  "folder": {
+   "line": "line/folder-line.svg"
+  },
+  "download": {
+   "line": "line/download-line.svg"
+  },
+  "share": {
+   "line": "line/share-line.svg"
+  },
+  "delete-bin": {
+   "line": "line/delete-bin-line.svg"
+  },
+  "settings-3": {
+   "line": "line/settings-3-line.svg"
+  },
+  "notification-3": {
+   "line": "line/notification-3-line.svg"
+  },
+  "add": {
+   "line": "line/add-line.svg"
+  },
+  "check": {
+   "line": "line/check-line.svg"
+  },
+  "trophy": {
+   "line": "line/trophy-line.svg"
+  }
+ },
+ "licence_files": [
+  "License"
+ ]
+}

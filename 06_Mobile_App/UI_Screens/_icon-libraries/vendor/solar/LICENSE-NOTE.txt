@@ -1,0 +1,12 @@
+Solar Icon Set by 480 Design: licence note (2026-11-06)
+
+There is NO LICENSE file in the official repo (github.com/480-Design/Solar-Icon-Set) and its README
+(saved here as README-official-repo.md) names no licence.
+
+Iconify's metadata for the set (saved here as iconify-info.json, from npm @iconify-json/solar 1.2.13) lists
+"CC BY 4.0" and links the author's Figma Community file 1166831539721848736. Figma Community files are
+normally published under CC BY 4.0, but that page returned HTTP 403 to us, so the licence is UNVERIFIED
+at the primary source. Treat it as CC BY 4.0: commercial use allowed, attribution required.
+
+The npm package "solar-icon-set" (third party, by chebarash) says GPL-3.0. That is a repackager's claim,
+not 480 Design's, and is a reason not to use that package.

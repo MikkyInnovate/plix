@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S10-folder New folder · A The pile</title>
+<!-- Phase 06 slice 2 · Direction A "The pile". Demo data only. Opened from the S10 sort menu (New folder), over the real S10.
+     A DS text-field dialog (CR-07): one field, Create stays off until there's a name. One level of folders only. -->
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/fonts.css">
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/tokens.css">
+<link rel="stylesheet" href="../_shared/slice-2/s2.css">
+</head>
+<body>
+<script src="../_shared/icons.js"></script>
+<script src="../_shared/data.js"></script>
+<script src="../_shared/slice-2/s2-data.js"></script>
+<script src="../_shared/slice-2/s2.js"></script>
+<script>
+  const { v, dialog, field, layer } = S2;
+  const f = v === 'named' ? { value: 'Year 1 notes', state: 'focus' }
+    : v === 'taken' ? { value: 'Forms', state: 'error', helper: 'You already have a Forms folder. Try another name.' }
+    : v === 'long' ? { value: 'Ọ̀rọ̀ àti àkọsílẹ̀ fún ìdánwò ìparí ọdún', state: 'focus', helper: '40 of 40 characters' }
+    : { value: '', state: 'focus' };
+  S2.host({ screen: 'S10', title: 'S10 Library',
+    ready: (win, doc) => layer(doc, dialog({ title: 'New folder', field: field(Object.assign({ label: 'Folder name' }, f)),
+      actions: [{ label: 'Cancel' }, { label: 'Create', kind: 'filled', disabled: !f.value || v === 'taken' }] })) });
+</script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A04 Catalogue · Plix</title>
+<!-- Phase 06 slice 4 · A04 Catalogue. Demo data only (made up). FR-ONB-02/04, AC-ONB-04b. Three tabs: Not listed (names typed on S04, no name or email attached), Subjects, Universities. Merge folds a typed name or a duplicate into an existing entry; Add makes a new one. Both are sheets, then a snackbar with Undo. Grounded in (structure only, Selected_References A04): Material Files (a list with an add action) and Amaze (a row overflow menu for Merge). -->
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/fonts.css">
+<link rel="stylesheet" href="../_shared/emoji.css">
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/tokens.css">
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/components.css">
+<link rel="stylesheet" href="../_shared/app.css">
+<link rel="stylesheet" href="../_shared/nav.css">
+<link rel="stylesheet" href="../_shared/pile.css">
+<link rel="stylesheet" href="../_shared/slice-3/s3.css">
+<link rel="stylesheet" href="../_shared/slice-4/s4.css">
+</head>
+<body>
+<script src="../_shared/icons.js"></script>
+<script src="../_shared/data.js"></script>
+<script src="../_shared/slice-3/data-s3.js"></script>
+<script src="../_shared/slice-4/data-s4.js"></script>
+<script src="../_shared/pages.js"></script>
+<script src="../_shared/nav.js"></script>
+<script src="../_shared/app.js"></script>
+<script src="../_shared/common.js"></script>
+<script src="../_shared/pile.js"></script>
+<script src="../_shared/slice-3/s3.js"></script>
+<script src="../_shared/slice-4/s4.js"></script>
+<script>
+const { esc, icon, num, pl } = P;
+const { D, set, v, offline, loading, failed, empty } = S4;
+const tab = ['subjects', 'unis'].includes(S4.tab) ? S4.tab : 'notlisted';
+let nl = D.notListed[set].map((n) => Object.assign({}, n));
+// a merged or dismissed name stays in place, with who and when, until the admin leaves the screen
+if (v === 'merged') Object.assign(nl[0], { done: S4.chip('', 'merge', 'Merged'), audit: S4.audit(`Merged into ${nl[0].near}`) });
+if (v === 'dismissed') { const j = nl.find((n) => n.junk); if (j) Object.assign(j, { done: S4.chip('', 'xCircle', 'Dismissed'), audit: S4.audit('Dismissed') }); }
+if (empty || loading || failed) nl = [];
+
+const T = [['notlisted', 'Not listed', nl.filter((n) => !n.done).length], ['subjects', 'Subjects', 0], ['unis', 'Universities', 0]];
+const tabs = () => `<div class="app-tabs"><div class="px-tabs app-tabs-fixed" role="tablist" aria-label="Catalogue">${T.map(([k, label, n]) =>
+  `<button class="px-tab px-focusable" role="tab" aria-selected="${k === tab}" data-go="../A04-catalogue/index.html?tab=${k}">${label}${n ? `<span class="px-tab__count">${P.badge(n)}</span>` : ''}</button>`).join('')}</div></div>`;
+const search = (ph) => `<div class="s4-search"><label class="px-search">${icon('search')}<input placeholder="${esc(ph)}" aria-label="${esc(ph)}"${offline ? ' disabled' : ''}></label></div>`;
+
+// Dismiss clears a name that isn't a university (one tap, Undo). For obvious junk (flagged: no close match and not a name) it is the main action.
+const dismiss = (main) => S4.btn(main ? 'tonal' : 'text', 'Dismiss', { icon: main ? 'xCircle' : undefined, note: 'Dismissed' });
+const nlItem = (n, i) => S4.item({
+  id: `n-${i}`, lead: `<span class="s4-ic" aria-hidden="true">${icon('uni')}</span>`, chips: n.done || '',
+  title: n.typed, quoted: true, meta: [`${pl(n.n, 'person', 'people')} typed this · first ${esc(n.first)}`, n.near ? `Closest: ${esc(n.near)}` : 'No close match'],
+  flag: n.junk && !n.done ? S4.flag('Doesn’t look like a university name') : '', audit: n.audit,
+  acts: n.done ? '' : n.junk ? `${dismiss(true)}${S4.btn('text', 'Add', { note: 'Add sheet' })}`
+    : n.near ? `${S4.btn('tonal', 'Merge', { icon: 'merge', note: 'Merge sheet' })}${S4.btn('text', 'Add', { note: 'Add sheet' })}${dismiss()}`
+    : `${S4.btn('tonal', 'Add', { icon: 'plus', note: 'Add sheet' })}${S4.btn('text', 'Merge', { note: 'Merge sheet' })}${dismiss()}`,
+  label: `${n.typed}, ${pl(n.n, 'person', 'people')}`
+});
+const plainRow = (title, meta, o = {}) => `<li><div class="px-row px-row--two px-row--no-lead s4-crow"><span class="px-row__body"><span class="px-row__title" dir="auto">${esc(title)}</span><span class="px-row__meta" dir="auto">${meta}</span>${o.flag || ''}${o.acts ? `<span class="s4-acts s4-acts--row app-ink-acts">${o.acts}</span>` : ''}</span>
+  <span class="px-row__trail">${S3.iconBtn('more', `More for ${title}`, ' data-note="Rename · Merge into…"')}</span></div></li>`;
+
+const body = () => {
+  if (loading) return S4.skel(4);
+  if (failed) return S3.errorState('The catalogue didn’t load.');
+  if (tab === 'subjects') return `${search('Search subjects')}<p class="s4-count">${num(D.subjects.length)} subjects</p><ul class="s3-group s3-group--row s4-cgroup">${D.subjects.map(([s, n, dup]) =>
+    plainRow(s, pl(n, 'resource', 'resources'), dup ? { flag: S4.flag(`Looks like ${dup}`), acts: S4.btn('tonal', 'Merge', { icon: 'merge', note: 'Merge sheet' }) } : {})).join('')}</ul>`;
+  if (tab === 'unis') return `${search('Search universities')}<p class="s4-count">${num(D.unis.length)} universities</p><ul class="s3-group s3-group--row s4-cgroup">${D.unis.map(([u, m, n]) => plainRow(u, `${esc(m)} · ${pl(n, 'resource', 'resources')}`)).join('')}</ul>`;
+  return nl.length ? `<p class="s4-count">Typed on the university question. No name or email is attached.</p><ul class="s4-list s4-list--people">${nl.map(nlItem).join('')}</ul>`
+    : S3.empty('', 'Nothing waiting.', 'Names students type under Not listed land here, so you can add, merge or dismiss them.');
+};
+
+// ---------- overlays ----------
+let overlay = '', snack = null;
+const n0 = D.notListed[set][0];
+if (v === 'merge') overlay = S4.sheet({
+  title: 'Merge into a university', text: `${pl(n0.n, 'person', 'people')} typed “<bdi>${esc(n0.typed)}</bdi>”. Their pick becomes the one you choose.`,
+  body: `<label class="px-search">${icon('search')}<input value="Lagos" aria-label="Search universities"></label>
+    <div class="s4-fields--gap">${S3.radio('to', 'University of Lagos', true, { helper: 'UNILAG · Nigeria' })}${S3.radio('to', 'Lagos State University', false, { helper: 'LASU · Nigeria' })}</div>`,
+  acts: `${S3.btn('filled', 'Merge', { block: true, note: 'Merged' })}`
+});
+if (v === 'add') overlay = S4.sheet({
+  title: 'Add a university', text: '2 people typed “Federal Poly Nekede”. They’ll see the name you add.',
+  body: `<div class="s4-fields">${S3.field('Name', { value: 'Federal Polytechnic Nekede' })}${S3.field('Short name', { value: 'FPNO', helper: 'Shown on results and profiles' })}${S4.dropdown('Country', 'Nigeria')}</div>`,
+  acts: `${S3.btn('filled', 'Add', { block: true, note: 'Added' })}`
+});
+if (v === 'merged') snack = ['Merged into University of Lagos', ['Undo']];
+if (v === 'dismissed') snack = [`Dismissed “${(D.notListed[set].find((n) => n.junk) || n0).typed}”`, ['Undo']];
+
+S4.admin({
+  screen: 'A04', overlay, snack,
+  render: () => `
+    ${S4.bar('Catalogue', 'Back to Review', S3.iconBtn('plus', tab === 'subjects' ? 'Add a subject' : 'Add a university', ` data-note="Add sheet"${offline ? ' disabled' : ''}`))}
+    ${tabs()}
+    ${offline ? S4.banner('Offline · the catalogue from 9:15. Changes need a connection.') : ''}
+    ${body()}
+    <div class="app-pad"></div>`
+});
+</script>
+</body>
+</html>

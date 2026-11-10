@@ -1,0 +1,68 @@
+{
+ "source": "GitHub 480-Design/Solar-Icon-Set main (icons/SVG/<Style>/<Category>/<Name>.svg)",
+ "files": {
+  "Book": {
+   "line": "Linear/Book.svg",
+   "fill": "Bold/Book.svg"
+  },
+  "Compass": {
+   "line": "Linear/Compass.svg",
+   "fill": "Bold/Compass.svg"
+  },
+  "Chart": {
+   "line": "Linear/Chart.svg",
+   "fill": "Bold/Chart.svg"
+  },
+  "Scanner": {
+   "line": "Linear/Scanner.svg",
+   "fill": "Bold/Scanner.svg"
+  },
+  "User Circle": {
+   "line": "Linear/User Circle.svg",
+   "fill": "Bold/User Circle.svg"
+  },
+  "Magnifer": {
+   "line": "Linear/Magnifer.svg"
+  },
+  "Sort Vertical": {
+   "line": "Linear/Sort Vertical.svg"
+  },
+  "Menu Dots": {
+   "line": "Linear/Menu Dots.svg"
+  },
+  "Arrow Left": {
+   "line": "Linear/Arrow Left.svg"
+  },
+  "Folder": {
+   "line": "Linear/Folder.svg"
+  },
+  "Download Minimalistic": {
+   "line": "Linear/Download Minimalistic.svg"
+  },
+  "Share": {
+   "line": "Linear/Share.svg"
+  },
+  "Trash Bin Minimalistic": {
+   "line": "Linear/Trash Bin Minimalistic.svg"
+  },
+  "Settings": {
+   "line": "Linear/Settings.svg"
+  },
+  "Bell": {
+   "line": "Linear/Bell.svg"
+  },
+  "Add Circle": {
+   "line": "Linear/Add Circle.svg"
+  },
+  "Check Circle": {
+   "line": "Linear/Check Circle.svg"
+  },
+  "Ranking": {
+   "line": "Linear/Ranking.svg"
+  }
+ },
+ "licence_files": [
+  "README-official-repo.md",
+  "iconify-info.json"
+ ]
+}

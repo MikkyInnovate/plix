@@ -1,0 +1,62 @@
+{
+ "source": "npm @hugeicons/core-free-icons 4.4.0 (dist/esm/<Name>Icon.js: icon node arrays, the official free package; no SVG files ship)",
+ "files": {
+  "BookOpen01": {
+   "line": "stroke-rounded/BookOpen01Icon.js"
+  },
+  "DiscoverCircle": {
+   "line": "stroke-rounded/DiscoverCircleIcon.js"
+  },
+  "Chart01": {
+   "line": "stroke-rounded/Chart01Icon.js"
+  },
+  "ScanText": {
+   "line": "stroke-rounded/ScanTextIcon.js"
+  },
+  "UserCircle": {
+   "line": "stroke-rounded/UserCircleIcon.js"
+  },
+  "Search01": {
+   "line": "stroke-rounded/Search01Icon.js"
+  },
+  "ArrowUpDown": {
+   "line": "stroke-rounded/ArrowUpDownIcon.js"
+  },
+  "MoreVertical": {
+   "line": "stroke-rounded/MoreVerticalIcon.js"
+  },
+  "ArrowLeft02": {
+   "line": "stroke-rounded/ArrowLeft02Icon.js"
+  },
+  "Folder01": {
+   "line": "stroke-rounded/Folder01Icon.js"
+  },
+  "Download04": {
+   "line": "stroke-rounded/Download04Icon.js"
+  },
+  "Share08": {
+   "line": "stroke-rounded/Share08Icon.js"
+  },
+  "Delete02": {
+   "line": "stroke-rounded/Delete02Icon.js"
+  },
+  "Settings01": {
+   "line": "stroke-rounded/Settings01Icon.js"
+  },
+  "Notification03": {
+   "line": "stroke-rounded/Notification03Icon.js"
+  },
+  "Add01": {
+   "line": "stroke-rounded/Add01Icon.js"
+  },
+  "Tick02": {
+   "line": "stroke-rounded/Tick02Icon.js"
+  },
+  "Ranking": {
+   "line": "stroke-rounded/RankingIcon.js"
+  }
+ },
+ "licence_files": [
+  "LICENSE.md"
+ ]
+}

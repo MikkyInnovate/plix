@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plix · Slice 4 · Admin and the ways in</title>
+<!-- Phase 06 · Slice 4 design board (2026-11-06). Admin (A00–A04) and the ways in (E-push, E-scan, E-sharein, E-link, E-referrer).
+     Same frame rules as the other boards: fitFrame in _shared/app.js picks each app frame's height so no text sits under the nav or is cut.
+     Every state in light and dark at 360 and 412 dp. Journeys show one key frame per step; grey tiles are system UI Plix doesn't draw. All data is made up. -->
+<link rel="stylesheet" href="../../03_Brand_Identity/shared/design-system/css/fonts.css">
+<link rel="stylesheet" href="_shared/emoji.css">
+<link rel="stylesheet" href="../../03_Brand_Identity/shared/design-system/css/tokens.css">
+<link rel="stylesheet" href="../../03_Brand_Identity/shared/design-system/css/components.css">
+<style>
+  html, body { margin: 0; background: var(--plix-surface-container-low); color: var(--plix-ink); font-family: var(--plix-font-sans); }
+  body { overflow-x: hidden; }
+  .wrap { max-width: calc(var(--plix-space-14) * 23); margin: 0 auto; padding: var(--plix-space-10) var(--plix-inset-screen) var(--plix-space-14); }
+  h1 { margin: 0; font: var(--plix-type-display-small-weight) var(--plix-type-display-small-size)/var(--plix-type-display-small-line) var(--plix-font-sans); letter-spacing: var(--plix-type-display-small-tracking); }
+  .lede { margin: var(--plix-space-4) 0 0; max-width: 72ch; color: var(--plix-ink-muted); font: var(--plix-type-body-large-weight) var(--plix-type-body-large-size)/var(--plix-type-body-large-line) var(--plix-font-sans); }
+  .jump { display: flex; flex-wrap: wrap; gap: 0 var(--plix-space-2); margin: var(--plix-space-6) 0 0 calc(var(--plix-button-text-padding-x) * -1); }
+  .group { margin: var(--plix-space-14) 0 0; font: var(--plix-type-title-small-weight) var(--plix-type-title-small-size)/var(--plix-type-title-small-line) var(--plix-font-sans); color: var(--plix-ink-muted); }
+  .screen { margin-top: var(--plix-space-10); scroll-margin-top: var(--plix-space-8); }
+  .screen__title { margin: 0; font: var(--plix-type-headline-large-weight) var(--plix-type-headline-large-size)/var(--plix-type-headline-large-line) var(--plix-font-sans); }
+  .screen__note { margin: var(--plix-space-2) 0 0; max-width: 80ch; color: var(--plix-ink-muted); font: var(--plix-type-body-medium-weight) var(--plix-type-body-medium-size)/var(--plix-type-body-medium-line) var(--plix-font-sans); }
+  .state { margin-top: var(--plix-space-10); padding-top: var(--plix-space-6); box-shadow: inset 0 var(--plix-border-hairline) 0 var(--plix-line); }
+  .state__name { margin: 0; font: var(--plix-type-title-large-weight) var(--plix-type-title-large-size)/var(--plix-type-title-large-line) var(--plix-font-sans); }
+  .state__note { margin: var(--plix-space-1) 0 0; max-width: 80ch; color: var(--plix-ink-muted); font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); }
+  .state__open { margin-left: var(--plix-space-2); color: var(--plix-primary); }
+  .frames { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--plix-space-8) var(--plix-space-7); margin-top: var(--plix-space-6); }
+  .frame { margin: 0; display: grid; gap: var(--plix-space-3); align-content: start; }
+  .frame__box { --s: 0.7; position: relative; width: calc(var(--w) * var(--s)); height: calc(var(--h) * var(--s)); border-radius: calc(var(--plix-radius-3xl) * var(--s) * 1.4);
+    overflow: hidden; background: var(--plix-background); box-shadow: 0 0 0 var(--plix-border-hairline) var(--plix-line-strong); }
+  .frame__box--web { border-radius: var(--plix-radius-sm); }
+  .frame iframe { position: absolute; top: 0; left: 0; border: 0; transform: scale(var(--s)); transform-origin: 0 0; pointer-events: none; }
+  .frame figcaption { color: var(--plix-ink-muted); font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); font-variant-numeric: tabular-nums; }
+  .foot { margin-top: var(--plix-space-14); max-width: 80ch; color: var(--plix-ink-muted); font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); }
+  .foot a, .lede a, .state__open { color: var(--plix-primary); }
+
+  /* journeys: one key frame per step, wrap, never scroll sideways */
+  .journey { margin-top: var(--plix-space-10); padding-top: var(--plix-space-6); box-shadow: inset 0 var(--plix-border-hairline) 0 var(--plix-line); }
+  .journey__list { display: grid; grid-template-columns: repeat(auto-fill, minmax(calc(360px * var(--js)), 1fr)); gap: var(--plix-space-7) var(--plix-space-5); margin: var(--plix-space-6) 0 0; padding: 0; list-style: none; --js: 0.42; }
+  .journey .frame__box { --s: var(--js); }
+  .step__n { color: var(--plix-ink); font: var(--plix-type-label-large-weight) var(--plix-type-label-large-size)/var(--plix-type-label-large-line) var(--plix-font-sans); }
+  .step__note { display: block; color: var(--plix-ink-muted); }
+  .step__sys { display: grid; place-items: center; width: calc(360px * var(--js)); height: calc(780px * var(--js)); padding: var(--plix-space-5); box-sizing: border-box; border-radius: calc(var(--plix-radius-3xl) * var(--js) * 1.4);
+    background: var(--plix-surface-container); color: var(--plix-ink-muted); text-align: center; font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); }
+  .step__sys b { display: block; margin-bottom: var(--plix-space-2); color: var(--plix-ink); font-weight: var(--plix-type-title-small-weight); }
+
+  /* push → landing pairs */
+  .pairs { display: grid; grid-template-columns: repeat(auto-fill, minmax(calc(360px * var(--js) * 2 + var(--plix-space-9)), 1fr)); gap: var(--plix-space-9) var(--plix-space-7); margin: var(--plix-space-6) 0 0; padding: 0; list-style: none; --js: 0.42; }
+  .pairs .frame__box { --s: var(--js); }
+  .pair { display: grid; gap: var(--plix-space-3); }
+  .pair__frames { display: flex; align-items: center; gap: var(--plix-space-3); }
+  .pair__arrow { flex: none; width: var(--plix-icon-md); height: var(--plix-icon-md); color: var(--plix-ink-muted); }
+  .pair__name { margin: 0; font: var(--plix-type-label-large-weight) var(--plix-type-label-large-size)/var(--plix-type-label-large-line) var(--plix-font-sans); }
+  .pair__note { margin: 0; color: var(--plix-ink-muted); font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1>Admin and the ways in</h1>
+  <p class="lede">Slice 4: the four admin screens, reached from Me by the Plix team only, and every way into the app that Plix draws something for: push notifications, the launcher shortcut, Share to Plix, and landing from a shared link. Every state in light and dark at 360 and 412 dp. Grey tiles are Android system UI that Plix doesn’t draw. All names, numbers and links are made up for the demo.</p>
+  <nav class="jump" aria-label="Jump to" data-jump></nav>
+  <div data-board></div>
+  <p class="foot">Built on the approved pile direction, the shared nav and the Slice 3 Me shell (<a href="index-slice-3.html">Slice 3 board</a>). New slice code is in _shared/slice-4/ (s4.css, s4.js, data-s4.js); its icons are in _shared/icons.js, and the Review row, push landings and notification UI are core since merge pass 2. Admin screens carry no illustration (05b inventory: task screens). Hand-off: HANDOFF-slice-4.md.</p>
+</main>
+<script>
+  const A = (id, path, title, note, states, group) => ({ id, path, title, note, states, group });
+  const S = (qs, name, note) => ({ qs, name, note });
+  const SYS = (title, note) => ({ sys: true, title, note });
+  const F = (src, name, note, o = {}) => Object.assign({ src, name, note }, o);
+
+  // ---------- journeys ----------
+  const JOURNEYS = [
+    { id: 'j-admin', group: 'Admin', title: 'Into review', note: 'Admins get one more row on Me. It opens Review, then each admin screen. Everyone else never sees it.', steps: [
+      F('S60-me/index.html?v=admin&scroll=end', 'S60 Me', 'The Review row, admins only, with everything waiting'), F('A00-review/index.html?', 'Review', 'Four queues with what is waiting'), F('A01-review-queue/index.html?', 'A01 Review queue', 'Oldest first'),
+      F('A01-review-queue/index.html?v=reject', 'Reject', 'The reason the publisher will read'), F('A01-review-queue/index.html?v=rejected', 'Sent back', 'Undo in the snackbar')] },
+    { id: 'j-scan', group: 'Ways in', title: 'E-scan · Scan from the home screen', note: 'One tap from the home screen to the scanner, even before the first run.', steps: [
+      SYS('Home screen', 'Long-press the Plix icon. The launcher draws its own menu. System UI, not drawn.'), F('E-scan-shortcut/index.html?', 'What Plix supplies', 'Scan and Add pages'),
+      SYS('ML Kit Document Scanner', 'Auto-capture, crop, filters. System UI, not drawn.'), F('S21-save-sheet/index.html?v=fixed', 'S21 Save', 'From Add pages: the document is fixed', { fit: false }), F('T1-pages-added/index.html?v=existing', 'S12 + T1', 'The pages land, tinted', { fit: false })] },
+    { id: 'j-sharein', group: 'Ways in', title: 'E-sharein · Share a PDF into Plix', note: 'From WhatsApp or Files, through the Android share sheet, into Import and Save.', steps: [
+      SYS('WhatsApp chat', 'Long-press a PDF someone sent, then Share. Another app’s UI, not drawn.'), SYS('Android share sheet', 'Plix appears as one target with its label and icon. System UI, not drawn.'),
+      F('E-sharein-import/index.html?', 'What Plix supplies', 'One target, the file types'), F('S22-import/index.html?v=checking', 'S22 Import', 'The file is checked', { fit: false }),
+      F('S21-save-sheet/index.html?v=import', 'S21 Save', 'Add to the last document, or a new one', { fit: false }), F('T1-pages-added/index.html?v=existing', 'S12 + T1', 'The pages land', { fit: false }),
+      F('S22-import/index.html?v=password', 'If it can’t open', 'S22 says why, kindly. Nothing else changes', { fit: false })] },
+    { id: 'j-link', group: 'Ways in', title: 'E-link · A link, with Plix installed', note: 'A verified App Link opens the resource straight away, with no chooser. Explore owns S32, so Back goes to Explore.', steps: [
+      SYS('WhatsApp chat', 'A friend’s message with useplix.app/r/… and the W01 preview image. Another app’s UI, not drawn.'), F('S32-resource/a-pile.html?', 'S32 Resource', 'Opens straight away'),
+      F('S30-explore/a-pile.html?picks=done', 'Back: S30 Explore', 'Explore owns S32'), F('S32-resource/a-pile.html?v=unavailable', 'If it’s gone', '“This resource is no longer available.”')] },
+    { id: 'j-referrer', group: 'Ways in', title: 'E-referrer · A link, without Plix', note: 'The web preview, the Play listing, then the first launch opens the shared resource. The three questions are skipped and offered later on Explore.', steps: [
+      SYS('WhatsApp chat', 'The link and its preview. Another app’s UI, not drawn.'), F('W01-share-preview/index.html?', 'W01 Share preview', 'Get it on Google Play', { web: true }),
+      SYS('Google Play listing', 'Install, then Open (SYS-play). Play’s UI, not drawn. The install referrer carries the link.'), F('S01-splash/index.html?', 'S01 Splash', 'First launch, under 1 s', { fit: false }),
+      F('S32-resource/a-pile.html?state=guest', 'S32 Resource', 'The shared resource, as a guest. No questions first'), F('S30-explore/a-pile.html?state=guest', 'Later: S30 Explore', '“Finish your picks” offers the questions'),
+      SYS('No referrer', 'Installed from the store or sideloaded with no link: the normal first run, S01 then the questions (S02).')] }
+  ];
+
+  // ---------- push → where a tap lands ----------
+  const PAIRS = [
+    ['send', '@tolu sent you a file', 'Shared with me (S16), in Library', 'S16-shared-with-me/a-pile.html?'],
+    ['request', '@wanjiru wants to send you a file', 'Requests (S17)', 'S17-requests/a-pile.html?'],
+    ['live', 'Your PHY 101 notes are live', 'Me (S60), with the PHY 101 row tinted', 'S60-me/index.html?land=phy101&s3focus=.is-landed'],
+    ['fix', 'One fix needed on MTH 101 past questions 2019–2023', 'Me (S60): the dot, the tinted row and See why', 'S60-me/index.html?v=dot&land=mthpq&s3focus=.is-landed'],
+    ['helped', 'Your GST 111 notes helped 5 students 🎉', 'The T3 moment, over Me', 'T3-helped/index.html?land=1'],
+    ['top10', 'You’re in this month’s top 10', 'The T4 full-screen moment', 'T4-top10/index.html?'],
+    ['icon', 'You earned the Wink icon', 'The earned-icon moment for Wink (sent 5 files)', 'ICON-earned-icon/index.html?icon=wink&land=1']
+  ];
+
+  // ---------- screens and states ----------
+  const SCREENS = [
+    A('a00', 'A00-review/index.html', 'A00 Review', 'New: the admin home behind S60’s Review row (App_Architecture routes that one row to A01–A04, so they need a home). Four rows with what is waiting, iOS Settings style; the numbers are items and add up to each screen’s tabs. The takedown clock: plain words with time to spare, warning at 6 h, error once late. Not a PRD ID: a PM-level call, flagged in the hand-off.', [
+      S('state=populated', 'Default', ''), S('state=empty', 'All clear', 'Nothing waiting anywhere.'), S('v=soon', 'Takedown due soon', 'At 6 h or less the clock turns to a warning chip, with an icon and words.'), S('state=offline', 'Offline', 'Counts from the last sync. Reviewing needs a connection.'), S('state=loading', 'Loading', ''), S('state=error', 'Error', ''), S('data=worst', 'Worst case', '128 waiting, a takedown overdue by 2 hours (error chip), 3 flagged.')], 'Admin'),
+    A('a00me', 'S60-me/index.html', 'The Review row on Me', 'S60 for an admin, at the end of the page. The row counts everything waiting (the sum of A00) and carries the 48 h takedown clock once it’s 6 h or less (FR-MOD-05). s60.js draws the row (merged in pass 2).', [
+      S('v=admin&scroll=end', 'Default', 'The takedown has 31 h left: just the count.'), S('v=admin&due=soon&scroll=end', 'Takedown due soon', 'Warning chip.'), S('v=admin&data=worst&scroll=end', 'Takedown overdue', 'Error chip.')], 'Admin'),
+    A('a01', 'A01-review-queue/index.html', 'A01 Review queue', 'Oldest first (FR-MOD-01). Each item: how long it has waited (warning past 24 h, the promise the publisher was given), the first page, the details, who and why it’s here. Textbooks show their licence and source (FR-PUB-04). Approve is tonal and one tap with Undo; Reject asks for the reason; Edit fixes small things.', [
+      S('state=populated', 'Queue', ''), S('v=approved', 'Approved', 'One tap, then Undo.'), S('v=reject', 'Reject: send back for a fix', 'Picks a reason and the fix. Shows exactly what the publisher will read.'),
+      S('v=reject-remove', 'Reject: don’t publish', 'A duplicate, named and linked so it can be checked first. The button turns to the danger style.'), S('v=rejected', 'Sent back', ''), S('v=edit', 'Edit details', 'Fix small things, then approve.'),
+      S('state=empty', 'Empty', ''), S('state=loading', 'Loading', ''), S('state=error', 'Error', ''), S('state=offline', 'Offline', 'Actions are off; the reason is in the banner.'), S('data=worst', 'Worst case', '14 days waiting, 300 pages, 50 MB, long titles and handles, a one-letter title.')], 'Admin'),
+    A('a02', 'A02-reports-takedowns/index.html', 'A02 Reports and takedowns', 'Two tabs (AC-MOD-04). Resources: takedowns first by time left on the 48 h timer (neutral, then warning at 6 h, then overdue), then reports grouped by resource with the reasons counted. People: sender reports grouped by handle, the reported send attached, and only that copy opens (FR-SND-07). Hide and Dismiss are one tap with Undo. Remove shows what it costs first. Pause sending asks first.', [
+      S('state=populated', 'Resources', 'Tab counts are items: 3 resources, 1 handle.'), S('focus=r-a2g1', 'Reports on one resource', 'Hidden on its own after 3 reports from different members (FR-MOD-03), the reasons counted.'), S('tab=people', 'People', ''),
+      S('v=hidden', 'Takedown hidden', 'Who and when stay on the item. Then Remove or Restore.'), S('v=restore', 'Restore', 'It puts back what someone asked us to take down: a dialog, Cancel first, and a reason kept with the request.'), S('v=restored', 'Restored', ''),
+      S('v=dismissed', 'Takedown dismissed', 'Who and when stay on the item; the requester gets an email; Add a reason.'), S('v=remove&focus=r-a2g1', 'Remove', 'The reason, and what it costs: the point, trusted status, and here a third upheld report that suspends publishing (FR-MOD-06).'),
+      S('v=removed&focus=r-a2g1', 'Removed', 'Who, when and why stay on the item.'), S('v=uphold', 'Pause sending', 'A dialog, Cancel first.'), S('v=paused', 'Sending paused', 'Who and when stay on the item. Restore sending undoes it later.'),
+      S('state=empty', 'Empty', ''), S('state=loading', 'Loading', ''), S('state=error', 'Error', ''), S('state=offline', 'Offline', ''), S('data=worst', 'Worst case: resources', 'An overdue takedown, 1,204 reports, an Arabic note.'), S('tab=people&data=worst', 'Worst case: people', '99 reports, 2 upheld before, a 40-character handle.')], 'Admin'),
+    A('a03', 'A03-points-audit/index.html', 'A03 Points audit', 'The top ranks with their opener mix (FR-LDB-04), so a farm stands out without a chart. One member: who opened their notes, then the append-only ledger (FR-LDB-03). Reversing adds a −1 row and keeps the original. Students helped never goes down.', [
+      S('state=populated', 'This month', 'Flagged rows come first, under Needs a look, with their real rank.'), S('v=alltime', 'All time', ''), S('v=person', 'One member', 'The opener mix, then the ledger.'), S('v=person&scroll=end', 'One member: end of page', 'Suspend publishing, in the danger style.'), S('v=reverse', 'Reverse a point', 'A reason, kept in the ledger.'),
+      S('v=reversed', 'Point reversed', 'A new −1 row on top; the original is marked Reversed.'), S('v=suspend', 'Suspend', ''), S('v=suspended', 'Suspended', 'The Publishing suspended chip, with who and when.'), S('v=suspended&scroll=end&snack=off', 'Suspended: end of page', 'Restore publishing replaces Suspend, and says who suspended them and when.'),
+      S('state=empty', 'Empty month', ''), S('state=loading', 'Loading', ''), S('state=error', 'Error', ''), S('state=offline', 'Offline', ''), S('data=worst', 'Worst case', '99,999 points, 100 % from one source.')], 'Admin'),
+    A('a04', 'A04-catalogue/index.html', 'A04 Catalogue', 'Not listed first: names students typed on S04, with no name or email attached (AC-ONB-04b), and the closest match. Merge folds a name into an existing university; Add makes a new one; Dismiss clears a name that isn’t one (the main action when it’s flagged as junk). Subjects and Universities are plain lists with a ⋯ menu, and a likely duplicate is flagged.', [
+      S('state=populated', 'Not listed', ''), S('tab=subjects', 'Subjects', '“Maths” looks like Mathematics: Merge.'), S('tab=unis', 'Universities', ''), S('v=merge', 'Merge', ''), S('v=merged', 'Merged', 'The name stays in place with who and when until you leave.'), S('v=dismissed&focus=n-2', 'Dismissed', 'Junk is cleared in one tap, with Undo.'), S('v=add', 'Add', ''),
+      S('state=empty', 'Empty', ''), S('state=loading', 'Loading', ''), S('state=error', 'Error', ''), S('state=offline', 'Offline', ''), S('data=worst', 'Worst case', 'A 90-character Yoruba name typed by 99,999 people.')], 'Admin'),
+    A('epush', 'E-push-notifications/index.html', 'E-push Push notifications', 'Only the six FR-NOT-02 kinds, copy from voice-and-tone §4.13. Plix fills each card: the small icon, its colour, the title, the text, and the sender’s Tag (or the earned icon) as the large icon. Only the tier 3 title has an emoji. Never a reminder.', [
+      S('', 'Files and status', 'The Removed push is new copy, a draft.'), S('v=celebrate', 'Celebrations', 'Each can be switched off in Settings.'), S('v=batched', 'Batched', 'Two events in one hour arrive together (FR-NOT-04).'), S('data=worst', 'Worst case', 'A 40-character handle, a 90-character title, Arabic: Android cuts the collapsed lines.')], 'Ways in'),
+    A('escan', 'E-scan-shortcut/index.html', 'E-scan Launcher shortcuts', 'What Plix hands the launcher: two shortcuts, each with an icon on a light ground, a short label (10 characters at most) and a long label (25).', [
+      S('', 'Default', ''), S('v=first', 'Before the first document', 'Scan works from the first run; Add pages waits.'), S('data=worst', 'Worst case', 'A long document title, cut at 25 characters on a whole letter.')], 'Ways in'),
+    A('eshare', 'E-sharein-import/index.html', 'E-sharein Share to Plix', 'What Plix hands the share sheet: one target, and the files it takes. Everything after is S22 and S21 (Slice 1).', [S('', 'Default', '')], 'Ways in')
+  ];
+
+  const SIZES = [{ w: 360, min: 640, max: 780 }, { w: 412, min: 732, max: 915 }];
+  const THEMES = [['light', 'Light'], ['dark', 'Dark']];
+  const qs = (...p) => p.filter(Boolean).join('&');
+  const ARROW = '<svg class="pair__arrow" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg>';
+  let n = 0, html = '', group = '';
+
+  const stepHTML = (st, i) => {
+    if (st.sys) return `<li><figure class="frame"><div class="step__sys"><span><b>${st.title}</b>${st.note}</span></div><figcaption><span class="step__n">${i + 1}. ${st.title}</span></figcaption></figure></li>`;
+    const id = `j${n++}`;
+    const w = st.web ? 375 : 360;
+    const src = st.web ? `${st.src}theme=light&fid=${id}` : `${st.src}${st.src.endsWith('?') ? '' : '&'}theme=light${st.fit === false ? '' : `&fit=640-780&fid=${id}`}`;
+    return `<li><figure class="frame"><div class="frame__box ${st.web ? 'frame__box--web' : ''}" id="${id}" style="--w:${w}px;--h:780px"><iframe src="${src}" width="${w}" height="780" title="Step ${i + 1}, ${st.name}" loading="lazy" tabindex="-1"></iframe></div>
+      <figcaption><span class="step__n">${i + 1}. ${st.name}</span><span class="step__note">${st.note}</span></figcaption></figure></li>`;
+  };
+  const journey = (j) => `<section class="journey" id="${j.id}" aria-labelledby="h-${j.id}"><h3 class="state__name" id="h-${j.id}">${j.title}</h3><p class="state__note">${j.note}</p><ol class="journey__list">${j.steps.map(stepHTML).join('')}</ol></section>`;
+  const frames = (path, st, title) => SIZES.map((z) => THEMES.map(([t, tl]) => {
+    const id = `f${n++}`;
+    return `<figure class="frame"><div class="frame__box" id="${id}" style="--w:${z.w}px;--h:${z.max}px"><iframe src="${path}?${qs(`theme=${t}`, st.qs, `fit=${z.min}-${z.max}`, `fid=${id}`)}" width="${z.w}" height="${z.max}" title="${title}, ${st.name}, ${z.w} dp, ${tl}" loading="lazy" tabindex="-1"></iframe></div><figcaption data-cap="${id}">${z.w} × ${z.max} dp · ${tl}</figcaption></figure>`;
+  }).join('')).join('');
+  const screen = (sc) => `<section class="screen" id="${sc.id}" aria-labelledby="h-${sc.id}"><h2 class="screen__title" id="h-${sc.id}">${sc.title}</h2><p class="screen__note">${sc.note}</p>` +
+    sc.states.map((st) => `<div class="state"><h3 class="state__name">${st.name}<a class="state__open" href="${sc.path}${st.qs ? '?' + st.qs : ''}">Open</a></h3>${st.note ? `<p class="state__note">${st.note}</p>` : ''}<div class="frames">${frames(sc.path, st, sc.title)}</div></div>`).join('') + '</section>';
+  const pairs = () => `<section class="journey" id="j-pairs" aria-labelledby="h-pairs"><h3 class="state__name" id="h-pairs">E-push · Tap, then where it lands</h3><p class="state__note">Each push opens in the tab that owns its target (S16 and S17 in Library, S60 in Me), on the thing it names: the publication row is tinted and scrolled into view, the earned icon is the one in the push. A Removed push lands on Me like a fix does: the row says Removed, with See why. Every landing uses one set of numbers (#7, 14 pts, 70 helped; ?land in slice-3/data-s3.js), so S60, T3, T4 and the icon moment agree.</p>
+    <ul class="pairs">${PAIRS.map(([k, name, lands, dest]) => { const a = `p${n++}`, b = `p${n++}`; return `<li class="pair"><div class="pair__frames">
+      <div class="frame__box" id="${a}" style="--w:360px;--h:780px"><iframe src="E-push-notifications/index.html?k=${k}&theme=light" width="360" height="780" title="Push: ${name}" loading="lazy" tabindex="-1"></iframe></div>${ARROW}
+      <div class="frame__box" id="${b}" style="--w:360px;--h:780px"><iframe src="${dest}${dest.endsWith('?') ? '' : '&'}theme=light&fit=640-780&fid=${b}" width="360" height="780" title="Lands on ${lands}" loading="lazy" tabindex="-1"></iframe></div></div>
+      <p class="pair__name">${name}</p><p class="pair__note">Opens ${lands}</p></li>`; }).join('')}</ul></section>`;
+
+  html += '<h2 class="group">Admin</h2>' + journey(JOURNEYS[0]);
+  SCREENS.forEach((sc) => {
+    if (sc.group !== group) {
+      group = sc.group;
+      if (group === 'Ways in') html += '<h2 class="group">Ways in</h2>' + JOURNEYS.slice(1).map(journey).join('') + pairs();
+    }
+    html += screen(sc);
+  });
+  document.querySelector('[data-board]').innerHTML = html;
+  document.querySelector('[data-jump]').innerHTML = [['j-admin', 'Into review'], ...SCREENS.map((s) => [s.id, s.title.split(' ')[0]]), ['j-scan', 'Journeys'], ['j-pairs', 'Push → landing']].map(([id, l]) => `<a class="px-btn px-btn--text px-sl px-focusable" href="#${id}">${l}</a>`).join('');
+
+  addEventListener('message', (e) => {
+    const m = e.data; if (!m) return;
+    const f = m.plixFit ? { id: m.id, h: m.plixFit.h } : m.plixWeb ? { id: m.plixWeb.id, h: m.plixWeb.h } : null;
+    if (!f || !f.id) return;
+    const box = document.getElementById(f.id); if (!box) return;
+    box.style.setProperty('--h', `${f.h}px`); box.querySelector('iframe').height = f.h;
+    const cap = document.querySelector(`[data-cap="${f.id}"]`); if (cap) cap.textContent = cap.textContent.replace(/× \d+/, `× ${f.h}`);
+  });
+  function scale() {
+    const W = document.querySelector('.wrap').clientWidth - 32, gap = 28;
+    let s = Math.min(0.7, (W - gap * 3) / (360 * 2 + 412 * 2));
+    if (s < 0.45) s = Math.min(0.7, (W - gap) / (412 * 2));
+    if (s < 0.45) s = Math.min(1, W / 412);
+    document.querySelectorAll('.screen .frame__box').forEach((b) => b.style.setProperty('--s', s.toFixed(3)));
+    const js = Math.min(0.42, W / 360);
+    document.querySelectorAll('.journey__list').forEach((l) => l.style.setProperty('--js', js.toFixed(3)));
+    const ps = Math.min(0.42, (W - 48) / (360 * 2));
+    document.querySelectorAll('.pairs').forEach((l) => l.style.setProperty('--js', ps.toFixed(3)));
+  }
+  scale(); addEventListener('resize', scale);
+</script>
+</body>
+</html>

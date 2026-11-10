@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>n007 · Nav fold, white Me, font · Plix</title>
+<!-- n007 (2026-11-08): three asks from Mikky's bench session. Preview only: _shared, nav.js/nav.css, the screens, proto.js and the DS are untouched.
+     The phone runs the real S60 Me, S10 Library, S30 Explore and S50 pages (?proto=1) in frames; look.js hides their own nav and draws versions A, B and C over them. -->
+<link rel="stylesheet" href="../../../../03_Brand_Identity/shared/design-system/css/fonts.css">
+<link rel="stylesheet" href="../../../UI_Screens/_shared/emoji.css">
+<link rel="stylesheet" href="../../../../03_Brand_Identity/shared/design-system/css/tokens.css">
+<link rel="stylesheet" href="../../../../03_Brand_Identity/shared/design-system/css/components.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&family=Geist:wght@400..800&family=Schibsted+Grotesk:wght@400..800&display=swap"> <!-- lint-ok: preview-only font candidates (OFL, Google Fonts), allowed by the n007 brief -->
+<link rel="stylesheet" href="look.css">
+</head>
+<body class="px-surface n7">
+<main class="n7-grid">
+  <section class="n7-stage" aria-label="Preview">
+    <div class="n7-fit" id="fit">
+      <div class="n7-phone" id="phone">
+        <div class="n7-screen" id="screen">
+          <div class="n7-nav" id="nav" data-v="A" data-state="full"></div>
+          <div class="n7-toast" id="toast" role="status"></div>
+          <div class="n7-home" aria-hidden="true"><i></i></div>
+        </div>
+      </div>
+    </div>
+
+    <section class="n7-cov" id="cov" aria-labelledby="cov-h">
+      <h2 id="cov-h">Coverage in <span id="cov-font">Plix Sans</span></h2>
+      <p class="n7-why">Each line is set in the font's full file with a monospace fallback, so a missing letter shows up in a different face and turns red. Tone marks are checked against the same letter without the dot below.</p>
+      <div id="cov-lines"></div>
+      <table class="n7-table" id="cov-table" aria-label="All six fonts checked">
+        <thead><tr><th scope="col">Font</th><th scope="col">Yoruba</th><th scope="col">Igbo</th><th scope="col">Hausa</th><th scope="col">Tone marks</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <p class="n7-hint" style="margin-top: var(--plix-space-4)">Checked by rendering the files Google Fonts serves today. Hanken Grotesk and Instrument Sans were checked and left out of the switcher.</p>
+    </section>
+  </section>
+
+  <aside class="n7-panel" aria-label="Controls">
+<header class="n7-head">
+  <h1>Nav fold, white Me, font</h1>
+  <p>Scroll the phone. At the top of a page the bar runs edge to edge; leave the top and it folds back into today's capsule. Tap Library or Explore to see Scan (it stays hidden on Leaderboard and Me, PRD §7).</p>
+</header>
+    <div class="n7-ctl">
+      <p class="n7-label" id="l-nav">Nav</p>
+      <div class="px-seg px-seg--block" role="radiogroup" aria-labelledby="l-nav" data-ctl="v"></div>
+      <p class="n7-why" id="why-v"></p>
+    </div>
+
+    <div class="n7-ctl">
+      <p class="n7-label" id="l-font">Font</p>
+      <div class="n7-fonts" role="radiogroup" aria-labelledby="l-font" id="fonts"></div>
+    </div>
+
+    <div class="n7-ctl">
+      <p class="n7-label" id="l-theme">Theme</p>
+      <div class="px-seg px-seg--block" role="radiogroup" aria-labelledby="l-theme" data-ctl="theme"></div>
+      <div class="n7-row" style="margin-top: var(--plix-space-6)">
+        <p class="n7-label" id="l-slow">Slow motion ×4</p>
+        <span class="px-switch"><input type="checkbox" role="switch" class="px-switch__input" id="slow" aria-labelledby="l-slow"><span class="px-switch__track"></span><span class="px-switch__thumb" data-icon="tick"></span></span>
+      </div>
+      <div class="n7-row" style="margin-top: var(--plix-space-6)">
+        <p class="n7-label" id="l-white">Me all white</p>
+        <span class="px-switch"><input type="checkbox" role="switch" class="px-switch__input" id="white" aria-labelledby="l-white" checked><span class="px-switch__track"></span><span class="px-switch__thumb" data-icon="tick"></span></span>
+      </div>
+      <p class="n7-why">Me all white: the page and every group sit on the page colour (dark: the base surface). Groups are split by space and hairlines, no grey panels. Turn it off to compare with today.</p>
+    </div>
+
+    <section class="n7-pick" aria-labelledby="pick-h">
+      <h2 id="pick-h">My picks</h2>
+      <ol>
+        <li><b>Nav: B.</b> Scan already sits where its circle will be, so the fold only moves the bar and Scan stays put under the thumb. A breaks the capsule's left-to-right order (Scan jumps from the centre to the right); C hides three tabs behind a tap, which is one tap too many for a four-tab app.</li>
+        <li><b>Font: Inter</b> (optical sizes on). It is the only free candidate that sets Yoruba, Igbo and Hausa in full with the tone marks in the right place, and the closest of those to Graphik's neat, even rhythm.</li>
+        <li><b>Me all white:</b> ship it. Dark mode is where it changes most: the grey publication panel goes.</li>
+      </ol>
+    </section>
+  </aside>
+</main>
+
+<script src="../../../UI_Screens/_shared/icons.js"></script>
+<script src="look.js"></script>
+</body>
+</html>

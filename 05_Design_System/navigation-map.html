@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plix navigation map</title>
+<meta name="description" content="Every Plix screen, sheet and way in: the 4 tabs, the Scan button, deep links and guest vs member paths. Phase 05 app architecture.">
+<!-- Phase 05 Step 3 · Product Designer. Data comes from _src/architecture-data.mjs (run _src/build-architecture.mjs). Tokens and components only. -->
+<link rel="stylesheet" href="../03_Brand_Identity/shared/design-system/css/fonts.css">
+<link rel="stylesheet" href="../03_Brand_Identity/shared/design-system/css/tokens.css">
+<link rel="stylesheet" href="../03_Brand_Identity/shared/design-system/css/components.css">
+<style>
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--plix-background); color: var(--plix-ink); font-family: var(--plix-font-sans); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  svg { display: block; }
+  .page { max-width: 1440px; margin: 0 auto; padding: var(--plix-space-9) var(--plix-space-10) var(--plix-space-14); }
+
+  /* ---------- header ---------- */
+  .crumb { margin: 0 0 var(--plix-space-4); color: var(--plix-ink-muted); }
+  .crumb a { color: inherit; }
+  h1 { margin: 0; }
+  .lede { margin: var(--plix-space-4) 0 0; max-width: 72ch; color: var(--plix-ink-muted); }
+  .stats { display: flex; flex-wrap: wrap; gap: var(--plix-space-4) var(--plix-space-9); margin: var(--plix-space-8) 0 0; padding: 0; list-style: none; }
+  .stats b { display: block; }
+  .stats span { color: var(--plix-ink-muted); }
+
+  .toolbar { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--plix-space-6) var(--plix-space-9); align-items: end; margin: var(--plix-space-10) 0 var(--plix-space-6); padding-top: var(--plix-space-8); border-top: var(--plix-border-hairline) solid var(--plix-line); }
+  .ctl-label { display: block; margin: 0 0 var(--plix-space-3); color: var(--plix-ink-muted); }
+  .path-help { margin: var(--plix-space-4) 0 0; color: var(--plix-ink-muted); min-height: calc(var(--plix-type-body-medium-line) * 2); max-width: 70ch; }
+  .find { position: relative; width: 280px; max-width: 100%; }
+  .find svg { position: absolute; left: var(--plix-space-6); top: 50%; width: var(--plix-icon-md); height: var(--plix-icon-md); transform: translateY(-50%); color: var(--plix-ink-muted); pointer-events: none; }
+  .find input { width: 100%; height: var(--plix-touch-target); padding: 0 var(--plix-space-6) 0 calc(var(--plix-space-6) + var(--plix-icon-md) + var(--plix-space-4)); border: 0; border-radius: var(--plix-radius-field); background: var(--plix-surface); color: var(--plix-ink);
+    box-shadow: inset 0 0 0 var(--plix-input-border-width) var(--plix-field-border); font: var(--plix-type-body-medium-weight) var(--plix-type-body-medium-size)/var(--plix-type-body-medium-line) var(--plix-font-sans); }
+  .find input::placeholder { color: var(--plix-ink-muted); }
+  .find input:focus { outline: none; box-shadow: inset 0 0 0 var(--plix-input-focused-border-width) var(--plix-focus); }
+  .theme { display: flex; gap: var(--plix-space-3); flex-wrap: wrap; }
+
+  .legend { display: flex; flex-wrap: wrap; gap: var(--plix-space-4) var(--plix-space-8); margin: 0 0 var(--plix-space-9); padding: 0; list-style: none; color: var(--plix-ink-muted); }
+  .legend li { display: inline-flex; align-items: center; gap: var(--plix-space-4); }
+  .sw { width: 28px; height: 18px; flex: none; background: var(--plix-surface); box-shadow: inset 0 0 0 var(--plix-border-hairline) var(--plix-line-strong); border-radius: var(--plix-radius-xs); }
+  .sw--sheet { border-radius: var(--plix-radius-md) var(--plix-radius-md) var(--plix-radius-2xs) var(--plix-radius-2xs); }
+  .sw--dialog { background: var(--plix-surface-container-low); }
+  .sw--toast { background: var(--plix-inverse-surface); box-shadow: none; }
+  .sw--moment { border-radius: var(--plix-radius-md); box-shadow: inset 0 0 0 var(--plix-border-hairline) var(--plix-line-strong), var(--plix-elevation-2); }
+  .sw--system { background: var(--plix-surface-container); box-shadow: none; }
+  .sw--web { box-shadow: inset 0 var(--plix-space-2) 0 var(--plix-line-strong), inset 0 0 0 var(--plix-border-hairline) var(--plix-line-strong); }
+  .sw--entry { box-shadow: inset var(--plix-space-2) 0 0 var(--plix-outline), inset 0 0 0 var(--plix-border-hairline) var(--plix-line-strong); }
+  .ln { width: 28px; height: 0; border-top: 2px solid var(--plix-primary); }
+  .ln--in { border-top-color: var(--plix-outline); }
+  .ln--gate { border-top-style: dashed; border-top-color: var(--plix-ink-muted); }
+
+  /* ---------- layout ---------- */
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: var(--plix-space-9); align-items: start; }
+  .map { position: relative; min-width: 0; }
+  .wires { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; z-index: 2; }
+  .wires path { fill: none; stroke-width: 1.75; stroke-linecap: round; }
+  .wires .w-out { stroke: var(--plix-primary); }
+  .wires .w-in { stroke: var(--plix-outline); }
+  .wires .w-gate { stroke-dasharray: 5 5; }
+  .wires .ah-out { fill: var(--plix-primary); }
+  .wires .ah-in { fill: var(--plix-outline); }
+
+  .band { margin: 0 0 var(--plix-space-11); }
+  .band > h2 { margin: 0; }
+  .band > p { margin: var(--plix-space-2) 0 var(--plix-space-7); color: var(--plix-ink-muted); max-width: 70ch; }
+  .cols { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--plix-space-6); align-items: start; }
+  .lane { display: grid; gap: var(--plix-space-4); align-content: start; min-width: 0; }
+  .lane--row { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--plix-space-4); }
+  .lane__head { display: grid; gap: var(--plix-space-2); padding: 0 0 var(--plix-space-4); border-bottom: var(--plix-border-hairline) solid var(--plix-line); min-height: 112px; align-content: start; }
+  .lane__title { display: flex; align-items: center; gap: var(--plix-space-4); margin: 0; }
+  .lane__title .ic { width: var(--plix-icon-md); height: var(--plix-icon-md); color: var(--plix-ink-muted); display: grid; place-items: center; }
+  .lane__title .ic svg { width: 100%; height: 100%; }
+  .lane.is-active .lane__title .ic { color: var(--plix-primary); }
+  .lane__note, .lane__fab { margin: 0; color: var(--plix-ink-muted); }
+  .lane__fab { color: var(--plix-ink); }
+
+  /* the real nav (DS v0.2.2: floating icon-only capsule + Scan circle), under the tab columns */
+  .shell { display: grid; justify-items: center; gap: var(--plix-space-6); margin-top: var(--plix-space-8); }
+  .shell .px-navrow { width: 100%; max-width: 360px; box-sizing: border-box; }
+  .shell .px-nav:not(:has(> .px-nav__tab[aria-selected="true"])) > .px-nav__lens { opacity: 0; } /* no lane picked yet: no lens */
+  .shell__cap { margin: 0; color: var(--plix-ink-muted); text-align: center; }
+
+  /* ---------- nodes ---------- */
+  .node { appearance: none; border: 0; margin: 0; cursor: pointer; text-align: left; width: 100%; min-height: var(--plix-touch-target); position: relative; display: grid; gap: var(--plix-space-1);
+    padding: var(--plix-space-5) var(--plix-space-6); background: var(--plix-surface); color: var(--plix-ink); border-radius: var(--plix-radius-card);
+    box-shadow: inset 0 0 0 var(--plix-border-hairline) var(--plix-line-strong); font-family: var(--plix-font-sans); z-index: 3;
+    transition: opacity var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing), background-color var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing); }
+  .node__top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 var(--plix-space-4); }
+  .node__id { font-weight: var(--plix-weight-bold); white-space: nowrap; }
+  .node__kind, .node__flag, .node__rel { color: var(--plix-ink-muted); }
+  .node__name { overflow-wrap: anywhere; }
+  .node__flag:empty, .node__rel:empty { display: none; }
+  .node__tick { position: absolute; right: var(--plix-space-4); bottom: var(--plix-space-4); width: var(--plix-icon-sm); height: var(--plix-icon-sm); color: var(--plix-primary); display: none; }
+  .node__tick svg { width: 100%; height: 100%; }
+  .node--child { margin-left: var(--plix-space-7); width: calc(100% - var(--plix-space-7)); }
+  .node--sheet { border-radius: var(--plix-radius-sheet) var(--plix-radius-sheet) var(--plix-radius-xs) var(--plix-radius-xs); padding-top: var(--plix-space-7); }
+  .node--sheet::before { content: ""; position: absolute; top: var(--plix-space-3); left: 50%; width: var(--plix-space-9); height: var(--plix-sheet-handle-height); margin-left: calc(var(--plix-space-9) / -2); border-radius: var(--plix-radius-full); background: var(--plix-sheet-handle-color); }
+  .node--dialog, .node--menu { background: var(--plix-surface-container-low); }
+  .node--toast { background: var(--plix-inverse-surface); color: var(--plix-on-inverse-surface); box-shadow: none; border-radius: var(--plix-radius-snackbar); }
+  .node--toast .node__kind, .node--toast .node__flag, .node--toast .node__rel { color: var(--plix-on-inverse-surface); }
+  .node--moment { border-radius: var(--plix-radius-moment); box-shadow: inset 0 0 0 var(--plix-border-hairline) var(--plix-line-strong), var(--plix-elevation-2); }
+  .node--system { background: var(--plix-surface-container); box-shadow: none; }
+  .node--web { box-shadow: inset 0 var(--plix-space-2) 0 var(--plix-line-strong), inset 0 0 0 var(--plix-border-hairline) var(--plix-line-strong); padding-top: var(--plix-space-6); }
+  .node--entry { box-shadow: inset var(--plix-space-2) 0 0 var(--plix-outline), inset 0 0 0 var(--plix-border-hairline) var(--plix-line-strong); padding-left: var(--plix-space-7); }
+  .node--control { justify-items: start; gap: var(--plix-space-4); }
+  .node--control .px-fab { pointer-events: none; }
+
+  .node.is-in { box-shadow: inset 0 0 0 var(--plix-border-strong) var(--plix-outline); }
+  .node.is-out { box-shadow: inset 0 0 0 var(--plix-border-strong) var(--plix-primary); }
+  .node.is-gated { box-shadow: none; outline: var(--plix-border-strong) dashed var(--plix-outline); outline-offset: calc(var(--plix-border-strong) * -1); }
+  .node.is-dim { opacity: var(--plix-state-disabled-content); }
+  .node[aria-pressed="true"] { background: var(--plix-primary-container); color: var(--plix-on-primary-container); box-shadow: inset 0 0 0 var(--plix-border-strong) var(--plix-primary); opacity: 1; }
+  .node[aria-pressed="true"] .node__kind, .node[aria-pressed="true"] .node__flag, .node[aria-pressed="true"] .node__rel { color: var(--plix-on-primary-container); }
+  .node[aria-pressed="true"] .node__tick { display: block; }
+  .node.is-match { box-shadow: inset 0 0 0 var(--plix-border-strong) var(--plix-ink); }
+
+  /* ---------- detail panel ---------- */
+  .detail { position: sticky; top: var(--plix-space-6); max-height: calc(100vh - var(--plix-space-9)); overflow: auto; background: var(--plix-surface); border-radius: var(--plix-radius-card);
+    box-shadow: inset 0 0 0 var(--plix-border-hairline) var(--plix-line); padding: var(--plix-space-8); overscroll-behavior: contain; }
+  .detail__close { display: none; }
+  .detail h2 { margin: var(--plix-space-2) 0 0; overflow-wrap: anywhere; }
+  .detail h3 { margin: var(--plix-space-9) 0 var(--plix-space-4); }
+  .detail p { margin: var(--plix-space-4) 0 0; }
+  .detail .muted { color: var(--plix-ink-muted); }
+  .facts { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--plix-space-3) var(--plix-space-6); margin: var(--plix-space-7) 0 0; }
+  .facts dt { color: var(--plix-ink-muted); }
+  .facts dd { margin: 0; overflow-wrap: anywhere; }
+  .detail ul { margin: 0; padding-left: var(--plix-space-8); display: grid; gap: var(--plix-space-2); }
+  .links { display: grid; gap: var(--plix-space-3); }
+  .link { appearance: none; border: 0; cursor: pointer; text-align: left; width: 100%; min-height: var(--plix-touch-target); display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--plix-space-4); align-items: center;
+    padding: var(--plix-space-3) var(--plix-space-5); border-radius: var(--plix-radius-md); background: var(--plix-surface-container-low); color: var(--plix-ink); font-family: var(--plix-font-sans); }
+  .link b { font-weight: var(--plix-weight-bold); }
+  .link small { display: block; color: var(--plix-ink-muted); }
+  .link svg { width: var(--plix-icon-sm); height: var(--plix-icon-sm); color: var(--plix-ink-muted); }
+  .chiplist { display: flex; flex-wrap: wrap; gap: var(--plix-space-3); }
+  .comp { display: inline-flex; align-items: center; gap: var(--plix-space-2); min-height: 28px; padding: 0 var(--plix-space-4); border-radius: var(--plix-radius-chip); background: var(--plix-surface-container-low); }
+  .comp.is-req { background: var(--plix-surface); box-shadow: inset 0 0 0 var(--plix-border-hairline) var(--plix-outline); }
+  .comp em { font-style: normal; color: var(--plix-ink-muted); }
+  .art { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: var(--plix-space-4); }
+  .art figure { margin: 0; display: grid; gap: var(--plix-space-2); }
+  .art img { width: 100%; aspect-ratio: 1; object-fit: contain; border-radius: var(--plix-radius-md); background: var(--plix-surface-container-low); }
+  .art figcaption { color: var(--plix-ink-muted); overflow-wrap: anywhere; }
+  .note { margin-top: var(--plix-space-8); padding: var(--plix-space-5) var(--plix-space-6); border-radius: var(--plix-radius-md); background: var(--plix-warning-container); color: var(--plix-ink); }
+  .note b { display: block; }
+  .rules { margin: var(--plix-space-4) 0 0; }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 1180px) {
+    .layout { grid-template-columns: minmax(0, 1fr); }
+    .detail { position: fixed; left: 0; right: 0; bottom: 0; top: auto; max-height: 72vh; z-index: 20; border-radius: var(--plix-sheet-radius-top) var(--plix-sheet-radius-top) 0 0;
+      box-shadow: 0 calc(var(--plix-border-hairline) * -1) 0 var(--plix-line-strong); padding: var(--plix-space-9) var(--plix-space-7) var(--plix-space-10); transform: translateY(105%); visibility: hidden;
+      transition: transform var(--plix-motion-sheet-exit-duration) var(--plix-motion-sheet-exit-easing), visibility 0s linear var(--plix-motion-sheet-exit-duration); }
+    .detail.is-open { transform: none; visibility: visible; transition: transform var(--plix-motion-sheet-enter-duration) var(--plix-motion-sheet-enter-easing); }
+    .detail::before { content: ""; position: absolute; top: var(--plix-sheet-handle-top); left: 50%; width: var(--plix-sheet-handle-width); height: var(--plix-sheet-handle-height); margin-left: calc(var(--plix-sheet-handle-width) / -2); border-radius: var(--plix-sheet-handle-radius); background: var(--plix-sheet-handle-color); }
+    .detail__close { display: inline-flex; position: absolute; top: var(--plix-space-4); right: var(--plix-space-4); }
+    .detail__default { display: none; }
+    body.panel-open .page { padding-bottom: 72vh; }
+  }
+  @media (max-width: 900px) {
+    .page { padding: var(--plix-space-8) var(--plix-space-6) var(--plix-space-12); }
+    .cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .lane__head { min-height: 0; }
+    .toolbar { grid-template-columns: minmax(0, 1fr); }
+    .find { width: 100%; }
+    .map .wires { display: none; }
+  }
+  @media (max-width: 480px) {
+    .cols { grid-template-columns: minmax(0, 1fr); }
+    .lane--row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (prefers-reduced-motion: reduce) { .detail, .detail.is-open, .node { transition: none; } }
+</style>
+</head>
+<body class="px-surface">
+<div class="page">
+  <header>
+    <p class="crumb plix-body-small">Plix · Phase 05 · <a href="App_Architecture.md">App architecture</a></p>
+    <h1 class="plix-display-small">Navigation map</h1>
+    <p class="lede plix-body-large">Every screen, sheet and way into Plix: the 4 tabs, the Scan button and their stacks, the sign-in gate, share links and pushes. Click a screen to see its purpose, states, components, art and data.</p>
+    <ul class="stats" id="stats"></ul>
+  </header>
+
+  <div class="toolbar">
+    <div>
+      <span class="ctl-label plix-label-large" id="path-label">Show the path for</span>
+      <div class="px-chips" role="group" aria-labelledby="path-label" id="paths"></div>
+      <p class="path-help plix-body-medium" id="path-help" aria-live="polite"></p>
+    </div>
+    <div>
+      <label class="ctl-label plix-label-large" for="find">Find a screen</label>
+      <div class="find"><span id="find-icon"></span><input id="find" type="search" placeholder="S32, Publish, Tag…" autocomplete="off"></div>
+    </div>
+  </div>
+
+  <ul class="legend plix-body-small" aria-label="Legend">
+    <li><span class="sw"></span>Screen</li>
+    <li><span class="sw sw--sheet"></span>Sheet</li>
+    <li><span class="sw sw--dialog"></span>Dialog or menu</li>
+    <li><span class="sw sw--toast"></span>Toast</li>
+    <li><span class="sw sw--moment"></span>Celebration moment</li>
+    <li><span class="sw sw--system"></span>Android system UI</li>
+    <li><span class="sw sw--web"></span>Web page</li>
+    <li><span class="sw sw--entry"></span>Way in</li>
+    <li><span class="ln"></span>Goes to</li>
+    <li><span class="ln ln--in"></span>Comes from</li>
+    <li><span class="ln ln--gate"></span>Guests sign in first</li>
+  </ul>
+
+  <div class="layout">
+    <div class="map" id="map">
+      <svg class="wires" id="wires" aria-hidden="true">
+        <defs>
+          <marker id="ah-out" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah-out" d="M0 0 L10 5 L0 10 z"/></marker>
+          <marker id="ah-in" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah-in" d="M0 0 L10 5 L0 10 z"/></marker>
+        </defs>
+        <g id="wire-g"></g>
+      </svg>
+
+      <section class="band" aria-labelledby="b-in">
+        <h2 class="plix-headline-small" id="b-in">Ways in</h2>
+        <p class="plix-body-medium">Cold start, home-screen shortcuts, share links, install referrer, pushes and "Share to Plix". A link or referrer always wins over the landing rule.</p>
+        <div class="lane lane--row" data-lane="entry"></div>
+      </section>
+
+      <section class="band" aria-labelledby="b-tabs">
+        <h2 class="plix-headline-small" id="b-tabs">The app: 4 tabs and the Scan button</h2>
+        <p class="plix-body-medium">Each column is a tab's stack, root first. Indented items are sheets, menus, dialogs and toasts that open over the screen above them.</p>
+        <div class="cols">
+          <div class="lane" data-lane="library"></div>
+          <div class="lane" data-lane="explore"></div>
+          <div class="lane" data-lane="leaderboard"></div>
+          <div class="lane" data-lane="me"></div>
+          <div class="lane" data-lane="scan"></div>
+        </div>
+        <div class="shell">
+          <div class="px-navrow"><nav class="px-nav" id="nav" role="tablist" aria-label="Plix nav bar (jumps to each tab's root)"></nav><span id="shell-fab" style="display:contents"></span></div>
+          <p class="shell__cap plix-body-small">The real nav from the design system (v0.2.2): a floating, icon-only capsule. The active tab's glyph fills in Orchid on a light lens; each tab's name is in TalkBack and a long-press tooltip. The white Scan circle sits beside it. Me shows the person's Tag once they sign in (switch the path to Member).</p>
+        </div>
+      </section>
+
+      <section class="band" aria-labelledby="b-shared">
+        <h2 class="plix-headline-small" id="b-shared">Shared flows</h2>
+        <p class="plix-body-medium">Reached from more than one tab: first run and the sign-in gate, the publish and send sheets, admin tools, the web pages and the Android hand-offs.</p>
+        <div class="cols">
+          <div class="lane" data-lane="first"></div>
+          <div class="lane" data-lane="publish"></div>
+          <div class="lane" data-lane="admin"></div>
+          <div class="lane" data-lane="web"></div>
+          <div class="lane" data-lane="system"></div>
+        </div>
+      </section>
+    </div>
+
+    <aside class="detail" id="detail" aria-label="Screen details" tabindex="-1">
+      <button class="detail__close px-btn px-btn--text px-sl px-focusable" id="close" type="button">Close</button>
+      <div id="detail-body"></div>
+    </aside>
+  </div>
+
+  <p class="plix-body-small" style="color: var(--plix-ink-muted); margin-top: var(--plix-space-10)">Theme:
+    <span class="theme" id="theme" role="group" aria-label="Theme" style="display: inline-flex; vertical-align: middle; margin-left: var(--plix-space-3)"></span>
+  </p>
+</div>
+
+<script id="nav-data" type="application/json">{"version":"v0.2 · 2026-11-06","components":{"btn":["Button",null],"fab":["Scan button",null],"nav":["Nav bar",null],"field":["Text field",null],"chip":["Chip",null],"status":["Status",null],"card":["Resource card",null],"sheet":["Bottom sheet",null],"tag":["Tag chip",null],"avatar":["Tag avatar",null],"rank":["Rank row",null],"snack":["Snackbar",null],"toast":["Celebration toast",null],"moment":["Celebration moment",null],"skel":["Skeleton",null],"appbar":["App bar","CR-01"],"tabs":["Tabs","CR-02"],"seg":["Segmented control","CR-03"],"row":["List row","CR-04"],"setrow":["Settings row","CR-05"],"search":["Search bar","CR-06"],"dialog":["Dialog","CR-07"],"menu":["Menu and dropdown","CR-08"],"select":["Radio and checkbox","CR-09"],"switch":["Switch","CR-10"],"banner":["Banner and prompt card","CR-11"],"empty":["Empty and error state","CR-12"],"badge":["Nav badge and dot","CR-13"],"progress":["Progress and storage meter","CR-14"],"pages":["Page grid and session divider","CR-15"],"shelf":["Shelf","CR-16"],"tagmaker":["Tag maker (emoji + colour)","CR-17"],"icontile":["App icon tile","CR-18"],"preview":["Page preview strip","CR-19"],"profile":["Profile header and stats","CR-20"],"statusx":["Status: more states","CR-21"],"request":["Request card","CR-22"],"web":["Web page shell","CR-23"]},"kinds":{"entry":"Way in","screen":"Screen","sheet":"Sheet","dialog":"Dialog","menu":"Menu","toast":"Toast","moment":"Moment","system":"System UI","web":"Web page","control":"Control"},"lanes":{"entry":{"title":"Ways in","band":"in","note":"Cold start, home-screen shortcuts, links, pushes and the Android share sheet."},"library":{"title":"Library","band":"tabs","icon":"library","root":"S10","fab":"Scan button shown (Add pages on S12)","note":"Your own space: Documents, Shared with me, Saved, Downloads."},"explore":{"title":"Explore","band":"tabs","icon":"explore","root":"S30","fab":"Scan button shown on S30","note":"The community library. Landing tab until you have a document."},"leaderboard":{"title":"Leaderboard","band":"tabs","icon":"leaderboard","root":"S50","fab":"Scan button hidden","note":"Heading \"Top contributors\". Celebrations live here."},"me":{"title":"Me","band":"tabs","icon":"me","root":"S60","fab":"Scan button hidden","note":"Guests see the outline icon. Members see their own Tag."},"scan":{"title":"Scan","band":"tabs","icon":"scan","root":"FAB","fab":"Floating, not a tab","note":"Opens the scanner straight away. Long-press the app icon for shortcuts."},"first":{"title":"First run and sign-in","band":"shared","note":"The 3 skippable questions, and the one sign-in interrupt."},"publish":{"title":"Publish and send","band":"shared","note":"Sheets opened from S12 and S32."},"admin":{"title":"Admin","band":"shared","note":"Role-gated. Reached from the Review row in Me."},"web":{"title":"Web pages","band":"shared","note":"Next.js on Vercel. Share links land here when Plix is not installed."},"system":{"title":"Android system","band":"shared","note":"Not drawn by Plix. Hand-offs must feel instant."}},"nodes":[{"access":"all","nav":false,"fab":"—","states":["First launch: S01 → S02","No documents: Explore","Has a document: Library","Link or referrer waiting: S32"],"comps":[],"art":[],"tables":[],"fns":[],"ints":["Local DB (drift) + app files","Play Install Referrer"],"fr":["ONB-01","PRD §7"],"to":[["S01","Every cold start"]],"id":"E-launch","name":"Cold launch","kind":"entry","lane":"entry","purpose":"Picks the first screen (F15): a waiting link or referrer wins, then the 3 questions on first launch, then Explore until the person has a document, then Library."},{"access":"all","nav":false,"fab":"—","states":["Works before first run","Label ≤ 10 characters"],"comps":[],"art":[],"tables":[],"fns":[],"ints":["App shortcuts"],"fr":["PRD §7","F21"],"to":[["S20","Opens the scanner"]],"id":"E-scan","name":"Shortcut: Scan","kind":"entry","lane":"entry","purpose":"Static long-press shortcut on the Plix icon. One tap from the home screen to the scanner."},{"access":"all","nav":false,"fab":"—","states":["Hidden until a document exists (Flow Lab, assumed)","Title cut to fit 25 characters","Renamed document updates the label"],"comps":[],"art":[],"tables":[],"fns":[],"ints":["App shortcuts","Local DB (drift) + app files"],"fr":["PRD §7","F21"],"to":[["S20","Scanner, target fixed"]],"id":"E-addpages","name":"Shortcut: Add pages to \u003clast document>","kind":"entry","lane":"entry","purpose":"Dynamic shortcut that follows the last edited document. The save sheet opens with that target fixed."},{"access":"all","nav":false,"fab":"—","states":["Installed + verified: opens S32, no chooser","Not installed: W01","Resource removed: \"No longer available\""],"comps":[],"art":[],"tables":["share_links (visits)"],"fns":[],"ints":["App Links"],"fr":["SHR-01","SHR-03"],"to":[["S32","Installed: App Link"],["W01","Not installed"]],"id":"E-link","name":"Share link /r/\u003cslug>","kind":"entry","lane":"entry","purpose":"Someone taps a Plix link in WhatsApp. Installed: Android App Link opens S32. Not installed: the web preview.","note":"Domain is still TBD in PRD §15. Technical_Feasibility assumes useplix.app (not bought yet)."},{"access":"all","nav":false,"fab":"—","states":["Referrer found: S32","No referrer (sideloaded): normal first run"],"comps":[],"art":[],"tables":["share_links (installs)"],"fns":[],"ints":["Play Install Referrer"],"fr":["SHR-03","AC-SHR-03"],"to":[["S32","Opens the shared resource"]],"id":"E-referrer","name":"First launch after a shared link","kind":"entry","lane":"entry","purpose":"Play Install Referrer is read once on first launch and opens the shared resource. The 3 questions are skipped and offered later as a card on Explore."},{"access":"member","nav":false,"fab":"—","states":["\"@tolu sent you a file\"","\"@tolu wants to send you a file\"","\"Your MTH 101 notes are live\" / \"One fix needed…\"","\"Your MTH 101 notes helped 5 students 🎉\"","\"You're in this month's top 10\"","\"You earned the {icon} icon\""],"comps":[],"art":[],"tables":["devices (FCM tokens, gap)","sends","resources","points_ledger"],"fns":["notify (proposed)"],"ints":["FCM"],"fr":["SND-06","PUB-08","LDB-07","PRF-06"],"to":[["S16","Sent you a file"],["S17","Wants to send you a file"],["S60","Status changed"],["T3","Helped 5 students"],["T4","Top 10 this month"],["ICON","Earned an icon"]],"id":"E-push","name":"Push notification","kind":"entry","lane":"entry","purpose":"Only things that concern the person: a file sent to them, a publication status change, a resource earning its point, a top 10 month, an earned icon. Never reminders."},{"access":"all","nav":false,"fab":"—","states":[],"comps":[],"art":[],"tables":[],"fns":[],"ints":["File picker / share intent"],"fr":["DOC-04"],"to":[["S22","Share to Plix"]],"id":"E-sharein","name":"Share to Plix","kind":"entry","lane":"entry","purpose":"A PDF or image shared from WhatsApp or Files through the Android share sheet."},{"access":"all","nav":false,"fab":"—","states":["—"],"comps":[],"art":[],"tables":[],"fns":[],"ints":["Local DB (drift) + app files"],"fr":["ONB-01"],"to":[["S02","First launch"],["S30","No documents yet"],["S10","Has documents"],["S32","Link waiting"]],"id":"S01","name":"Splash","kind":"screen","lane":"first","purpose":"Logo only, under 1 s (Android 12+ splash API). Then the landing rule."},{"access":"all","nav":false,"fab":"—","states":["Default (1 of 3)","Search, no match","Edit mode from Me"],"comps":["search","chip","btn"],"art":["s02-studying"],"tables":["subjects (read, cached)","installs.onboarding_answers"],"fns":[],"ints":["Local DB (drift) + app files"],"fr":["ONB-02","ONB-05"],"to":[["S03","Continue or Skip"]],"id":"S02","name":"Q1 What are you studying?","kind":"screen","lane":"first","purpose":"Pick 1–3 subjects. Shapes \"For you\". Skippable."},{"access":"all","nav":false,"fab":"—","states":["Default (2 of 3)","Edit mode from Me"],"comps":["chip","btn"],"art":["s03-looking-for"],"tables":["installs.onboarding_answers"],"fns":[],"ints":["Local DB (drift) + app files"],"fr":["ONB-03","ONB-05"],"to":[["S04","Continue or Skip"]],"id":"S03","name":"Q2 What are you looking for?","kind":"screen","lane":"first","purpose":"Pick any of the 4 resource types. Skippable."},{"access":"all","nav":false,"fab":"—","states":["Default (3 of 3)","No match: \"Not listed\"","Edit mode from Me"],"comps":["search","row","btn"],"art":["s04-university"],"tables":["institutions (read)","installs.onboarding_answers","\"Not listed\" queue (gap: no table)"],"fns":[],"ints":["Local DB (drift) + app files"],"fr":["ONB-04","ONB-05"],"to":[["S30","Continue, Skip or Not listed"]],"id":"S04","name":"Q3 Which university?","kind":"screen","lane":"first","purpose":"Optional. Used to rank results, never to limit them. \"Not listed\" keeps the typed name for the catalogue."},{"access":"guest","nav":false,"fab":"—","states":["Reason: Publish","Reason: Back up","Reason: Report","Reason: Send","Cancelled or failed: stay, inline error, nothing lost"],"comps":["sheet","btn","empty"],"art":["s05-reason-publish","s05-reason-backup","s05-reason-report","s05-reason-send"],"tables":["profiles (does this Google account have a Tag?)"],"fns":[],"ints":["Google sign-in"],"fr":["ONB-06","AC-ONB-06"],"to":[["SYS-google","Continue with Google"]],"id":"S05","name":"Sign-in sheet","kind":"sheet","lane":"first","purpose":"The only sign-in interrupt. The reason line names the action (publish, back up, report, send). Afterwards the person is back where they were and the action carries on."},{"access":"member","nav":false,"fab":"—","states":["Default","Handle taken: 3 suggestions within 1 s","Edit mode from Me (Save)"],"comps":["appbar","field","tagmaker","avatar","tag","btn"],"art":["s06-tag-peel","s06-tag-edit"],"tables":["profiles"],"fns":["check_handle() RPC (proposed)"],"ints":["Local DB (drift) + app files"],"fr":["ONB-07","ONB-08","PRF-03"],"to":[["S40","Done (first Tag): back to the publish form"],["S60","Save (edit mode)"]],"id":"S06","name":"Create your Tag","kind":"screen","lane":"first","purpose":"Handle (suggested, checked live), emoji and colour, with a live Tag preview. Name and email are never shown."},{"access":"member","nav":false,"fab":"—","states":["\"Get told when someone sends you a file or your notes help people\"","Allow · Not now","Denied: Library badge and Me dot still work"],"comps":["sheet","btn"],"art":["not-permission","not-permission-again"],"tables":["devices (FCM token, gap)"],"fns":[],"ints":["FCM"],"fr":["AC-NOT-01","PRD §11"],"to":[["S40","Resume: publish"],["S42","Resume: send"],["S34","Resume: report"],["S10","Resume: back up"]],"id":"SYS-perm","name":"Notification ask","kind":"sheet","lane":"first","purpose":"Plix pre-permission ask, then the Android 13 dialog. First ask: on S41 In review / Live (\"We'll tell you when it's live\"), taking over the S41 sheet, never at cold start or right after the Tag (Decision_Log 2026-11-06). Second chance: the S16 inline prompt; the system dialog only follows an accept."},{"access":"all","nav":true,"fab":"Scan","states":["Empty: \"Scan your first class\" + Scan, Import PDF","Populated","Loading skeleton","Offline banner","Guest: backup card after the 3rd document","After sign-in: guest notes kept, offered for backup","Row sync: synced · waiting · failed (tap to retry)","Library badge for new received items"],"comps":["appbar","tabs","search","chip","row","banner","empty","badge","skel","fab","nav"],"art":["s10-empty-library","s10-backup-offer"],"tables":["documents","folders","pages"],"fns":["backup sync (client, Storage RLS)"],"ints":["Local DB (drift) + app files","Supabase Storage"],"fr":["DOC-06","DOC-08","ONB-08"],"to":[["S11","Open a folder"],["S10-folder","New folder"],["S12","Open a document"],["S16","Shared with me tab"],["S14","Saved tab"],["S15","Downloads tab"],["FAB","Scan button"],["S22","Import PDF (empty state)"],["S05","Back up (guest card)"]],"id":"S10","name":"Library · Documents","kind":"screen","lane":"library","purpose":"Folders row, then documents with first-page thumbnail, pages, size, updated time and sync state. The landing tab once you have a document."},{"access":"all","nav":false,"fab":"—","states":[],"comps":["dialog","field","btn"],"art":[],"tables":["folders"],"fns":[],"ints":["Local DB (drift) + app files"],"fr":["DOC-08"],"to":[["S11","Create"]],"id":"S10-folder","name":"New folder","kind":"dialog","lane":"library","parent":"S10","purpose":"Name a folder. One level of folders only."},{"access":"all","nav":true,"fab":"Scan (proposed)","states":["Empty: \"Move documents here.\"","Populated"],"comps":["appbar","row","menu","empty","fab","nav"],"art":["s11-empty-folder"],"tables":["folders","documents"],"fns":[],"ints":["Local DB (drift) + app files"],"fr":["DOC-08"],"to":[["S12","Open a document"],["S11-dialogs","Rename or delete"]],"id":"S11","name":"Folder","kind":"screen","lane":"library","purpose":"The documents inside one folder. Rename or delete the folder."},{"access":"all","nav":false,"fab":"—","states":[],"comps":["dialog","field","btn"],"art":[],"tables":["folders"],"fns":[],"ints":["Local DB (drift) + app files"],"fr":["DOC-08"],"to":[["S10","Folder deleted"]],"id":"S11-dialogs","name":"Rename / delete folder","kind":"dialog","lane":"library","parent":"S11","purpose":"Rename the folder, or delete it."},{"access":"all","nav":true,"fab":"Add pages","states":["Default with session dividers","Just added: new pages tinted 1.5 s + T1 snackbar","Large document loads in pages","Published badge (snapshot version)","Offline: Send disabled with the reason, Publish queues","Sync waiting or failed"],"comps":["appbar","pages","fab","menu","btn","status","snack"],"art":["s12-first-document"],"tables":["documents","pages","resources (published version)"],"fns":["backup sync (client, Storage RLS)"],"ints":["Local DB (drift) + app files","PDF engine (pdfrx_engine)","PDF viewer (pdfrx)"],"fr":["DOC-03","DOC-07","DOC-09","PUB-01","PUB-06","SND-01"],"to":[["S12-add","Add pages"],["S13","Edit pages"],["S40","Publish to community","g"],["S42","Send to @handle","g"],["S12-more","More (⋯)"]],"id":"S12","name":"Document","kind":"screen","lane":"library","purpose":"One document, many sessions. Pages grouped by quiet session dividers (\"Tue 9:00\"). Add pages, edit, publish, send, export.","note":"\"Make private\" (FR-PUB-01, one tap away) has no home yet: S12 ⋯ or the S60 publication row."},{"access":"all","nav":false,"fab":"—","states":[],"comps":["menu"],"art":[],"tables":[],"fns":[],"ints":[],"fr":["DOC-03"],"to":[["S20","Scan"],["S22","Import PDF or images"]],"id":"S12-add","name":"Add pages: Scan or Import","kind":"menu","lane":"library","parent":"S12","purpose":"The Add pages button on S12 offers Scan or Import. New pages always go at the end."},{"access":"all","nav":false,"fab":"—","states":["Delete: \"A published version stays public until you make it private.\""],"comps":["menu","dialog","field","btn"],"art":[],"tables":["documents","folders"],"fns":[],"ints":["Local DB (drift) + app files","Android share sheet"],"fr":["DOC-08","DOC-09"],"to":[["SYS-share","Export or share file"],["S11","Move to folder"],["S10","Deleted"]],"id":"S12-more","name":"Document menu and dialogs","kind":"menu","lane":"library","parent":"S12","purpose":"Rename, Move to folder, Subject, Export, Share file, Delete. Each edit is a small dialog."},{"access":"all","nav":false,"fab":"—","states":["Undo: the document goes back exactly as it was","Move…: only the new pages move"],"comps":["snack"],"art":["t1-pages-added"],"tables":[],"fns":[],"ints":["Local DB (drift) + app files"],"fr":["DOC-02","DOC-07","AC-DOC-02b"],"to":[["S12-move","Move…"],["S12","Undo"]],"id":"T1","name":"Pages added (tier 1, micro)","kind":"toast","lane":"library","parent":"S12","purpose":"\"Added 4 pages to MTH 101 notes · Undo · Move…\" over S12 while the new pages are tinted. Light haptic. No emoji."},{"access":"all","nav":false,"fab":"—","states":[],"comps":["dialog","row"],"art":[],"tables":[],"fns":[],"ints":["Local DB (drift) + app files","PDF engine (pdfrx_engine)"],"fr":["DOC-02","AC-DOC-02b"],"to":[["S12","Pages moved"]],"id":"S12-move","name":"Move the new pages to…","kind":"dialog","lane":"library","parent":"S12","purpose":"Pick another document. Only the just-added pages move, in one step, nothing lost."},{"access":"all","nav":false,"fab":"—","states":["Grid","Dragging (dragged page uses the sticker shadow)","Deleted: undo snackbar"],"comps":["appbar","pages","snack","btn"],"art":[],"tables":[],"fns":[],"ints":["Local DB (drift) + app files","PDF engine (pdfrx_engine)"],"fr":["DOC-07"],"to":[["S12","Done"]],"id":"S13","name":"Edit pages","kind":"screen","lane":"library","purpose":"Grid of pages: drag to reorder, rotate, delete with an undo snackbar."},{"access":"member","nav":true,"fab":"Scan (proposed)","states":["Empty: \"Files your friends send you land here.\"","Requests row hidden when there are none","Second-chance notification ask: inline prompt (Allow · Not now); the system dialog only after Allow","Reference removed: \"No longer available\"","Guest: not specified (gap)"],"comps":["tabs","row","tag","btn","badge","empty"],"art":["s16-empty-shared","s16-requests-row","toast-saved-library"],"tables":["sends","contacts","documents (saved copy)"],"fns":["save to Library (Storage copy, proposed)"],"ints":["Supabase Storage","FCM"],"fr":["SND-04","SND-05"],"to":[["S17","Requests"],["S33","Open an item"],["S12","Save to my Library"],["SYS-perm","Inline prompt: Allow (second chance)"]],"id":"S16","name":"Library · Shared with me","kind":"screen","lane":"library","purpose":"A Requests row at the top, then received items: sender Tag, title, note, pages, size, time. Save to my Library."},{"access":"member","nav":true,"fab":"—","states":["Incoming request","Accepted: moves to Shared with me, sender becomes accepted","Declined: silent","Blocked: future sends fail quietly"],"comps":["appbar","request","btn","menu"],"art":["s17-request"],"tables":["sends","contacts","reports (sender report)"],"fns":["respond_request() RPC (proposed)"],"ints":[],"fr":["SND-04","SND-07"],"to":[["S16","Accept"]],"id":"S17","name":"Requests","kind":"screen","lane":"library","parent":"S16","purpose":"First-time senders wait here: sender, first-page preview, title, size. Accept, Decline, or ⋯ Block / Report.","note":"A sender report goes to admin, but A02 is specified for resource reports only."},{"access":"all","nav":true,"fab":"Scan (proposed)","states":["Empty: \"Save resources from Explore.\"","Row after a takedown: \"No longer available\""],"comps":["tabs","row","empty"],"art":["s14-empty-saved","s14-removed-row"],"tables":["saves (members)"],"fns":[],"ints":["Local DB (drift) + app files"],"fr":["EXP-06"],"to":[["S32","Open a saved resource"]],"id":"S14","name":"Library · Saved","kind":"screen","lane":"library","purpose":"Bookmarked resources. On the device for guests, across devices for members."},{"access":"all","nav":true,"fab":"Scan (proposed)","states":["Empty: \"Downloads you make show up here, ready offline.\"","Populated with storage meter"],"comps":["tabs","row","progress","empty"],"art":["s15-empty-downloads"],"tables":[],"fns":[],"ints":["Local DB (drift) + app files"],"fr":["EXP-05"],"to":[["S33","Open offline"]],"id":"S15","name":"Library · Downloads","kind":"screen","lane":"library","purpose":"Offline copies, the storage they use, delete."},{"access":"all","nav":false,"fab":"—","states":["Extended","Collapsed (scrolling down)","Add pages (S12)","Hidden"],"comps":["fab"],"art":[],"tables":[],"fns":[],"ints":["ML Kit scanner"],"fr":["PRD §7","DOC-01"],"to":[["S20","Opens the scanner"]],"id":"FAB","name":"Scan button","kind":"control","lane":"scan","purpose":"Extended floating button \"Scan\" on Library and Explore, \"Add pages\" on S12. Shrinks to an icon on scroll down, grows back on scroll up. Hidden on Leaderboard and Me and while a toast shows. Opens the scanner straight away, no menu."},{"access":"all","nav":false,"fab":"—","states":["Cancel: back, nothing saved","First run: module downloads","Play services missing or under 1.7 GB RAM: fallback scanner, or Import","Fallback scanner: camera ask, camera denied"],"comps":[],"art":["s20-no-scanner","s20-camera-ask","s20-camera-denied"],"tables":[],"fns":[],"ints":["ML Kit scanner","Fallback scanner (CAMERA)"],"fr":["DOC-01","AC-DOC-01"],"to":[["S21","Pages captured"],["S22","No scanner: import instead"]],"id":"S20","name":"Scanner","kind":"system","lane":"scan","purpose":"The ML Kit Document Scanner (system UI): auto-capture, crop, filters. Plix doesn't draw it.","note":"FR-DOC-01 and AC-DOC-01 say no camera permission. The PM default (accept CAMERA for the fallback) adds one on that path."},{"access":"all","nav":false,"fab":"—","states":["Add to most recent (preselected)","Switch target with a chip","New document with a suggested title","Target fixed (shortcut or S12)","Storage full: error, nothing lost","Over 300 pages"],"comps":["sheet","select","chip","menu","pages","btn"],"art":["s21-storage-full"],"tables":["documents","pages"],"fns":[],"ints":["Local DB (drift) + app files","PDF engine (pdfrx_engine)"],"fr":["DOC-02","DOC-03","DOC-05","NFR Limits"],"to":[["S12","Save"],["T1","Pages added"]],"id":"S21","name":"Save sheet","kind":"sheet","lane":"scan","purpose":"Where the pages go. The target document shows large with the last 3 documents as chips. Add to it (default) or start a new one. Folder, subject, Standard or Text mode."},{"access":"all","nav":false,"fab":"—","states":["Unsupported or corrupt: \"We can't open that file. Try another.\"","Too big: \"That file is over 50 MB.\"","Password-protected: refused kindly","300-page cap"],"comps":["empty"],"art":["s22-too-big","s22-password","s22-corrupt"],"tables":[],"fns":[],"ints":["File picker / share intent","PDF engine (pdfrx_engine)"],"fr":["DOC-04"],"to":[["S21","File checked"]],"id":"S22","name":"Import","kind":"system","lane":"scan","purpose":"Android file picker or a share intent. The file is checked, then the save sheet opens (add to existing or new).","note":"Size cap conflict: S22 says 50 MB, the PM default says refuse over 100 MB."},{"access":"all","nav":true,"fab":"Scan","states":["Cached shelves first, then fresh","Loading skeleton","Offline: cached shelves + banner","Search offline: \"Connect to the internet to search Explore.\"","Finish-questions card if skipped (or arrived by link)"],"comps":["appbar","search","shelf","card","banner","skel","fab","nav"],"art":["s30-fresher-shelf","s30-finish-picks","s30-offline-banner","s30-offline","res-card-fresher"],"tables":["resources (live)","subjects","institutions","installs.onboarding_answers"],"fns":["shelf queries (views or RPC, proposed)"],"ints":["Local DB (drift) + app files","Analytics (PostHog / Sentry)"],"fr":["EXP-01"],"to":[["S31","Search"],["S32","Open a resource"],["S02","Finish your picks (card)"],["FAB","Scan button"]],"id":"S30","name":"Explore home","kind":"screen","lane":"explore","purpose":"Search, then the Fresher shelf, For you, Popular this week, New. No account needed."},{"access":"all","nav":true,"fab":"—","states":["Results","No results: \"Nobody has shared this yet. Be the first.\" + Scan, Import","Loading","Offline"],"comps":["search","chip","menu","row","tag","empty"],"art":["s31-no-results"],"tables":["resources","subjects","institutions"],"fns":["search_resources() RPC (proposed)"],"ints":[],"fr":["EXP-02","EXP-03"],"to":[["S32","Open a result"],["S20","Scan (no results)"],["S22","Import (no results)"]],"id":"S31","name":"Results","kind":"screen","lane":"explore","purpose":"Rows with type, title, course code, subject, university, pages, size and uploader. Filters: type, subject, university, level, year."},{"access":"all","nav":true,"fab":"—","states":["Default","Downloading","Download failed: \"Download stopped at 40%. Retry?\"","Downloaded: \"Saved. It's ready offline.\"","Saved","Hidden or removed: \"This resource is no longer available.\""],"comps":["appbar","preview","btn","tag","menu","snack"],"art":["s32-unavailable","s32-download-failed","toast-ready-offline","toast-saved"],"tables":["resources","saves","resource_opens","public_profiles (view)"],"fns":["record_open (proposed) → award_points"],"ints":["Supabase Storage","Local DB (drift) + app files"],"fr":["EXP-04","EXP-05","EXP-06","EXP-07","SHR-01"],"to":[["S33","Download, then open"],["S61","Tap the uploader"],["S32-share","Share"],["S34","Report","g"],["S14","Save"]],"id":"S32","name":"Resource detail","kind":"screen","lane":"explore","purpose":"3-page preview, metadata, licence for textbooks, uploader Tag, downloads, date. Download (size shown), Save, Share, Report."},{"access":"all","nav":false,"fab":"—","states":[],"comps":["menu"],"art":[],"tables":["share_links (slug)"],"fns":[],"ints":["Android share sheet"],"fr":["SHR-01","SND-01"],"to":[["SYS-share","Link"],["S42","Send to @handle","g"]],"id":"S32-share","name":"Share: Link or Send","kind":"menu","lane":"explore","parent":"S32","purpose":"Link opens the Android share sheet, WhatsApp first. Send to @handle opens the send sheet."},{"access":"all","nav":false,"fab":"—","states":["Online","Offline (downloaded)"],"comps":["appbar","chip","menu"],"art":[],"tables":["resource_opens"],"fns":["record_open (proposed)"],"ints":["PDF viewer (pdfrx)","Local DB (drift) + app files"],"fr":["EXP-05"],"to":[],"id":"S33","name":"Viewer","kind":"screen","lane":"explore","purpose":"PDF viewer: pinch zoom, page jump, share. Works offline once downloaded."},{"access":"member","nav":false,"fab":"—","states":["Reasons","Sent: \"Thanks. We'll take a look.\"","Guest: sign-in sheet first"],"comps":["sheet","select","field","btn"],"art":["s34-report-sent"],"tables":["reports"],"fns":["report_resource (proposed; auto-hide at 3)"],"ints":[],"fr":["MOD-02","MOD-03"],"to":[["S32","Thanks"]],"id":"S34","name":"Report sheet","kind":"sheet","lane":"explore","parent":"S32","purpose":"Pick a reason, add a note, send. Three reports from different members hide the resource until it's reviewed."},{"access":"all","nav":true,"fab":"Hidden","states":["Member: pinned You row","Guest: \"Share your notes to join the thank-you wall.\" + Go to Library","Empty month: \"Be first this month.\"","Loading","Offline"],"comps":["appbar","seg","rank","avatar","banner","empty","nav"],"art":["s50-guest","s50-empty-month"],"tables":["leaderboard (materialised view over points_ledger)","public_profiles (view)"],"fns":["refresh_leaderboard (pg_cron, 15 min)"],"ints":[],"fr":["LDB-01","LDB-05","LDB-07"],"to":[["S51","How points work"],["S61","Tap a contributor (assumed)"],["S10","Guest: Go to Library"]],"id":"S50","name":"Top contributors","kind":"screen","lane":"leaderboard","purpose":"This month / All time. Top 3 large, then the list that says thank you. Your row pinned at the bottom: \"You · #142 · 7 pts 🎉\"."},{"access":"all","nav":true,"fab":"—","states":[],"comps":["appbar","row"],"art":["s51-points"],"tables":[],"fns":[],"ints":[],"fr":["LDB-02"],"to":[],"id":"S51","name":"How points work","kind":"screen","lane":"leaderboard","purpose":"The qualifying rules and the fair-play rules in plain words. \"You earn a point when 5 people open something you shared.\""},{"access":"member","nav":false,"fab":"—","states":["In-app moment","Push (can be turned off)","Share: 9:16 and 4:5 cards"],"comps":["moment","avatar","btn"],"art":["t3-helped","t3-card-story","t3-card-feed"],"tables":["points_ledger","resource_opens","seen state (gap)"],"fns":["award_points","notify (proposed)"],"ints":["FCM","Android share sheet"],"fr":["LDB-07","AC-LDB-07"],"to":[["SYS-share","Share a card"]],"id":"T3","name":"Helped 5 students (tier 3, big)","kind":"moment","lane":"leaderboard","purpose":"\"Your MTH 101 notes just helped 5 students 🎉\". A moment card over the current screen. One tap dismisses. Sharing is an offer."},{"access":"member","nav":false,"fab":"—","states":["In-app full screen","Push (can be turned off)","Share: 9:16 card first"],"comps":["moment","avatar","btn"],"art":["t4-top10","t4-card-story","t4-card-feed"],"tables":["leaderboard (materialised view)","seen state (gap)"],"fns":["notify (proposed)"],"ints":["FCM","Android share sheet"],"fr":["celebration.md (no FR yet)"],"to":[["SYS-share","Share a card"]],"id":"T4","name":"Top 10 this month (tier 4, huge)","kind":"moment","lane":"leaderboard","purpose":"\"You're in this month's top 10. Thank you, @ade.\" Full screen, the Tag is the hero.","note":"Tier 4 is in celebration.md and the 05b art, but no PRD FR names it."},{"access":"all","nav":true,"fab":"Hidden","states":["Member","Guest: \"You never need an account to explore or download.\" + Sign in with Google, interests, settings","My publications empty: \"Nothing published yet. Share what helped you.\"","Waiting to publish (offline)","Me dot after a status change","Admin: Review row"],"comps":["appbar","profile","avatar","status","statusx","row","setrow","banner","badge","empty","nav"],"art":["s60-guest-card","s60-empty-publications","s41-needs-fix","s41-removed","prf-contributor-mark"],"tables":["profiles","resources (own, every status)","points_ledger (own)","leaderboard (view)"],"fns":["my_totals() RPC (proposed)"],"ints":["Local DB (drift) + app files"],"fr":["PRF-02","PUB-08","LDB-05","MOD-04"],"to":[["S06","Edit Tag"],["S02","Edit interests"],["S62","Settings"],["S32","Open a publication (assumed)"],["S05","Sign in (guest card)"],["A01","Review (admins)"],["A02","Review (admins)"],["A03","Review (admins)"],["A04","Review (admins)"]],"id":"S60","name":"Me","kind":"screen","lane":"me","purpose":"Your Tag, rank, points, helped N students, My publications with status, interests, settings. Admins also see a Review row."},{"access":"all","nav":true,"fab":"—","states":["Default","Nothing published yet","Contributor mark (1 point or more)"],"comps":["appbar","profile","avatar","row","tag","empty"],"art":["s61-empty","prf-contributor-mark"],"tables":["public_profiles (view)","resources (live)","leaderboard (view)"],"fns":[],"ints":[],"fr":["PRF-01","EXP-07"],"to":[["S32","Open a resource"]],"id":"S61","name":"Public profile","kind":"screen","lane":"me","purpose":"Someone's Tag, university, rank, points, students helped, downloads of their work, and their live resources."},{"access":"all","nav":true,"fab":"—","states":["App icon: current ticked, earned, not yet earned with \"62 of 100 students\"","Who can send me files: Anyone · Only people I've accepted · No one","Guest: which rows show is not specified"],"comps":["appbar","setrow","switch","select","icontile","progress","btn"],"art":["s62-icon-earned-1","s62-icon-earned-2","s62-icon-slot"],"tables":["privacy_settings","contacts (blocked)","notification settings (gap)","earned totals (gap)"],"fns":["my_totals() RPC (proposed)"],"ints":["Activity-alias icons","FCM","Local DB (drift) + app files"],"fr":["PRF-02","PRF-06","SND-07","DOC-06"],"to":[["S62-icon","Pick an app icon"],["S63","Delete account"]],"id":"S62","name":"Settings","kind":"screen","lane":"me","purpose":"App icon, who can send me files, blocked handles, notification switches, Wi-Fi-only backup, Text mode default, storage, sign out, delete account, privacy, terms.","note":"Earned icons now come from 05b_Illustration/app-icons/ (Ship Six). Inventory rows s62-icon-earned-1/2 predate that pick."},{"access":"all","nav":false,"fab":"—","states":["Launcher note","How to earn","App icon changed"],"comps":["dialog","sheet","btn"],"art":[],"tables":[],"fns":[],"ints":["Activity-alias icons"],"fr":["PRF-06","AC-PRF-06"],"to":[["S62","Icon switched"]],"id":"S62-icon","name":"Launcher note / how to earn","kind":"dialog","lane":"me","parent":"S62","purpose":"Before switching: a note that some launchers move the icon. A not-yet-earned icon opens a sheet that says how to earn it. Copy always says \"earned\"."},{"access":"member","nav":false,"fab":"—","states":[],"comps":["moment","btn"],"art":["app-icons (Ship Six)"],"tables":["earned totals (gap)"],"fns":["my_totals() RPC (proposed)"],"ints":["FCM"],"fr":["PRF-06","celebration.md"],"to":[["S62","Use it"]],"id":"ICON","name":"Earned an app icon (tier 3)","kind":"moment","lane":"me","purpose":"\"You earned the {icon} icon 🎉\" with Use it / Not now. The icon stays earned either way.","note":"The moment and its copy are drafts in celebration.md, not yet in the PRD."},{"access":"member","nav":false,"fab":"—","states":["Choose","Confirm (type DELETE)","Deleted: \"Your account is deleted.\""],"comps":["appbar","select","field","btn"],"art":["s63-deleted"],"tables":["profiles","resources","documents","pages","sends","contacts","saves"],"fns":["delete_account (proposed; private files purged within 24 h)"],"ints":["Supabase Storage"],"fr":["ONB-09","AC-ONB-09"],"to":[["S30","Deleted: back as a guest (assumed)"]],"id":"S63","name":"Delete account","kind":"screen","lane":"me","purpose":"Choose what happens to public resources (remove, or keep as \"Deleted user\"), type DELETE."},{"access":"member","nav":false,"fab":"—","states":["Default","Past questions: course code + university required","Textbook: licence + source link","Required field missing (inline)","Duplicate: \"Someone already shared this. View it.\"","Near-duplicate title warning","Daily limit reached (20)","Offline: queues","Publishing suspended"],"comps":["sheet","menu","field","select","pages","btn"],"art":["s40-duplicate","s40-limit"],"tables":["resources","subjects","institutions","profiles (trust)"],"fns":["publish_resource (proposed): hash check, limit, review routing, snapshot, thumbnail, slug"],"ints":["PDF engine (pdfrx_engine)","Supabase Storage","Local DB (drift) + app files"],"fr":["PUB-02","PUB-03","PUB-04","PUB-05","PUB-06","PUB-07","PUB-09","MOD-01"],"to":[["S41","Publish"],["S32","Duplicate: view it"]],"id":"S40","name":"Publish sheet","kind":"sheet","lane":"publish","purpose":"Type, title, subject, course code and university (required for past questions), level, year. Textbooks add licence and source link. One confirmation tick. First-page preview.","note":"Up to 9 fields. The design-system sheet rule is ≤ 4 fields, so use a full-height sheet."},{"access":"member","nav":false,"fab":"—","states":["Live","In review","Queued or failed: retries on its own","Needs a fix","Removed (with a reason)"],"comps":["sheet","card","status","statusx","btn","toast"],"art":["s41-live","s41-in-review","s41-queued","s41-needs-fix","s41-removed","toast-queued"],"tables":["resources (status)"],"fns":[],"ints":[],"fr":["PUB-08"],"to":[["SYS-perm","In review or Live: first notification ask"],["T2","Live or in review"],["SYS-share","Share"],["S51","How points work"],["S60","Queued: see My publications"]],"id":"S41","name":"Published","kind":"sheet","lane":"publish","purpose":"Live: \"It's live. Share it.\" In review: \"Usually within 24 h.\" Queued when offline. Explains points: \"You earn a point when 5 people open it.\""},{"access":"member","nav":false,"fab":"—","states":[],"comps":["toast"],"art":["s41-live"],"tables":[],"fns":[],"ints":[],"fr":["PUB-08","celebration.md"],"to":[],"id":"T2","name":"Published toast (tier 2, small)","kind":"toast","lane":"publish","parent":"S41","purpose":"The Orchid celebration toast. Light haptic when the Tag sticks. No emoji, no auto-share."},{"access":"member","nav":false,"fab":"—","states":["Results as you type (\"@to\")","No match: \"No one with that handle\"","Not accepting: \"@x isn't accepting files\"","Daily limit (30)","Offline: \"Sending needs a connection.\""],"comps":["sheet","search","field","chip","row","tag","btn"],"art":["s42-no-match","s42-limit","s42-offline"],"tables":["public_profiles (view)","privacy_settings","contacts","sends"],"fns":["send_file (proposed): snapshot copy or reference, privacy and block checks, limit","notify (proposed)"],"ints":["Supabase Storage","FCM"],"fr":["SND-01","SND-02","SND-03","SND-08"],"to":[["S43","Send"]],"id":"S42","name":"Send sheet","kind":"sheet","lane":"publish","purpose":"Search handles (avatar, handle, university), up to 10 recipients, optional note (140). Says \"Private copy, not published\" or \"Public resource\"."},{"access":"member","nav":false,"fab":"—","states":["Sent","Unsent","Can't unsend (already saved)"],"comps":["snack"],"art":["toast-sent"],"tables":["sends"],"fns":["unsend() RPC (proposed)"],"ints":[],"fr":["SND-08"],"to":[],"id":"S43","name":"Sent","kind":"toast","lane":"publish","parent":"S42","purpose":"\"Sent to @tolu and 2 others · Unsend\". Unsend works until the recipient saves it."},{"access":"admin","nav":false,"fab":"—","states":[],"comps":["appbar","card","select","btn","status"],"art":[],"tables":["resources (in_review)","profiles (trust, approved_count)"],"fns":["moderate (proposed, admin only)","notify (proposed)"],"ints":[],"fr":["MOD-01","MOD-04","PUB-04"],"to":[],"id":"A01","name":"Review queue","kind":"screen","lane":"admin","purpose":"Oldest first. Textbooks flagged with licence and source link. Approve, Reject with a reason, Edit metadata."},{"access":"admin","nav":false,"fab":"—","states":[],"comps":["appbar","card","status","btn"],"art":[],"tables":["reports","takedown_requests","resources","points_ledger","profiles (trust)"],"fns":["moderate (proposed, admin only)"],"ints":[],"fr":["MOD-02","MOD-03","MOD-05","MOD-06"],"to":[],"id":"A02","name":"Reports + takedowns","kind":"screen","lane":"admin","purpose":"Grouped by resource. Takedowns show a 48 h timer. Hide, Remove (uphold), Dismiss.","note":"Sender reports from S17 have no specified home here."},{"access":"admin","nav":false,"fab":"—","states":[],"comps":["appbar","seg","row","btn"],"art":[],"tables":["points_ledger","resource_opens","installs","profiles"],"fns":["moderate (proposed, admin only)"],"ints":[],"fr":["LDB-03","LDB-04","LDB-06"],"to":[],"id":"A03","name":"Points audit","kind":"screen","lane":"admin","purpose":"Top ranks with their opener mix and ledger entries. Reverse a point, Suspend."},{"access":"admin","nav":false,"fab":"—","states":[],"comps":["appbar","tabs","row","btn"],"art":[],"tables":["subjects","institutions","\"Not listed\" queue (gap)"],"fns":["moderate (proposed, admin only)"],"ints":[],"fr":["ONB-02","ONB-04"],"to":[],"id":"A04","name":"Catalogue","kind":"screen","lane":"admin","purpose":"Subjects, universities, the \"Not listed\" queue. Add, Merge."},{"access":"all","nav":false,"fab":"—","states":["Default","Hidden or removed: \"This resource is no longer available.\"","Unknown link: 404"],"comps":["web","btn","card","tag"],"art":["w01-og","w01-hero","w01-unavailable","w-404"],"tables":["resources (public read)","share_links (visits)","public_profiles (view)"],"fns":["share page (Next.js server render)"],"ints":["Next.js on Vercel","App Links","Play Install Referrer"],"fr":["SHR-02","AC-SHR-01/02"],"to":[["S32","Open in Plix (installed)"],["SYS-play","Get it on Google Play"]],"id":"W01","name":"Share preview /r/\u003cslug>","kind":"web","lane":"web","purpose":"Title, type, thumbnail, size, uploader Tag, Open in Plix, Get it on Google Play. Open Graph tags for a rich WhatsApp preview. Under 100 KB."},{"access":"all","nav":false,"fab":"—","states":["Form","Received"],"comps":["web","field","select","btn"],"art":["w02-received","w-404"],"tables":["takedown_requests"],"fns":["takedown intake (web route, proposed)"],"ints":["Next.js on Vercel"],"fr":["MOD-05"],"to":[["A02","Lands with a 48 h timer"]],"id":"W02","name":"Takedown form","kind":"web","lane":"web","purpose":"For rights holders: name, email, role, link, statement, declaration. Valid requests are acted on within 48 h."},{"access":"all","nav":false,"fab":"—","states":["Sign in","Confirm","Deleted"],"comps":["web","select","field","btn"],"art":["s63-deleted","w-404"],"tables":["profiles","resources","documents","pages"],"fns":["delete_account (proposed)"],"ints":["Next.js on Vercel","Google sign-in"],"fr":["ONB-09"],"to":[],"id":"W03","name":"Account deletion (web)","kind":"web","lane":"web","purpose":"The Play-required web route: Google sign-in, choose what happens to public resources, type DELETE."},{"access":"all","nav":false,"fab":"—","states":[],"comps":[],"art":[],"tables":[],"fns":[],"ints":["Google sign-in"],"fr":["ONB-06"],"to":[["S06","New member"]],"id":"SYS-google","name":"Google account picker","kind":"system","lane":"system","purpose":"Credential Manager sheet after \"Continue with Google\". New Google account: create a Tag. Existing Tag: straight back to the action."},{"access":"all","nav":false,"fab":"—","states":[],"comps":[],"art":[],"tables":[],"fns":[],"ints":["Android share sheet"],"fr":["SHR-01","DOC-09"],"to":[["E-link","A friend taps the link"]],"id":"SYS-share","name":"Android share sheet","kind":"system","lane":"system","purpose":"Out of Plix: share links (WhatsApp first), exported PDFs and celebration cards."},{"access":"all","nav":false,"fab":"—","states":[],"comps":[],"art":[],"tables":[],"fns":[],"ints":["Play Install Referrer"],"fr":["SHR-03"],"to":[["E-referrer","Install, then first launch"]],"id":"SYS-play","name":"Google Play listing","kind":"system","lane":"system","purpose":"Opened from W01 with the referrer (slug + source only, never personal data)."}],"groups":[{"name":"First run and identity","fr":"FR-ONB","ids":["S01","S02","S03","S04","S05","S06","SYS-perm","SYS-google"]},{"name":"Notebook: library and capture","fr":"FR-DOC","ids":["S10","S10-folder","S11","S11-dialogs","S12","S12-add","S12-more","T1","S12-move","S13","FAB","S20","S21","S22","E-scan","E-addpages","E-sharein"]},{"name":"Community library: explore and keep","fr":"FR-EXP","ids":["S30","S31","S32","S33","S14","S15"]},{"name":"Publish","fr":"FR-PUB","ids":["S40","S41","T2"]},{"name":"Send to a handle","fr":"FR-SND","ids":["S42","S43","S16","S17"]},{"name":"Recognition: leaderboard, profiles, earned icons","fr":"FR-LDB, FR-PRF","ids":["S50","S51","T3","T4","S61","ICON","S62-icon"]},{"name":"Account and settings","fr":"FR-PRF-02, FR-ONB-09","ids":["S60","S62","S63","W03"]},{"name":"Sharing and links","fr":"FR-SHR","ids":["S32-share","E-link","E-referrer","W01","SYS-share","SYS-play"]},{"name":"Trust and moderation","fr":"FR-MOD","ids":["S34","A01","A02","A03","A04","W02"]},{"name":"Notifications","fr":"FR-SND-06, FR-PUB-08, FR-LDB-07","ids":["E-push","SYS-perm"]}],"prd":["S01","S02","S03","S04","S05","S06","S10","S11","S12","S13","S14","S15","S16","S17","S20","S21","S22","S30","S31","S32","S33","S34","S40","S41","S42","S43","S50","S51","S60","S61","S62","S63","A01","A02","A03","A04","W01","W02","W03"],"icons":{"library":"\u003csvg aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\">\u003cpath d=\"M232,48H160a40,40,0,0,0-32,16A40,40,0,0,0,96,48H24a8,8,0,0,0-8,8V200a8,8,0,0,0,8,8H96a24,24,0,0,1,24,24,8,8,0,0,0,16,0,24,24,0,0,1,24-24h72a8,8,0,0,0,8-8V56A8,8,0,0,0,232,48ZM96,192H32V64H96a24,24,0,0,1,24,24V200A39.81,39.81,0,0,0,96,192Zm128,0H160a39.81,39.81,0,0,0-24,8V88a24,24,0,0,1,24-24h64Z\"/>\u003c/svg>","library-filled":"\u003csvg aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\">\u003cpath d=\"M240,56V200a8,8,0,0,1-8,8H160a24,24,0,0,0-24,23.94,7.9,7.9,0,0,1-5.12,7.55A8,8,0,0,1,120,232a24,24,0,0,0-24-24H24a8,8,0,0,1-8-8V56a8,8,0,0,1,8-8H88a32,32,0,0,1,32,32v87.73a8.17,8.17,0,0,0,7.47,8.25,8,8,0,0,0,8.53-8V80a32,32,0,0,1,32-32h64A8,8,0,0,1,240,56Z\"/>\u003c/svg>","explore":"\u003csvg aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\">\u003cpath d=\"M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216ZM172.42,72.84l-64,32a8.05,8.05,0,0,0-3.58,3.58l-32,64A8,8,0,0,0,80,184a8.1,8.1,0,0,0,3.58-.84l64-32a8.05,8.05,0,0,0,3.58-3.58l32-64a8,8,0,0,0-10.74-10.74ZM138,138,97.89,158.11,118,118l40.15-20.07Z\"/>\u003c/svg>","explore-filled":"\u003csvg aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\">\u003cpath d=\"M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm51.58,57.79-32,64a4.08,4.08,0,0,1-1.79,1.79l-64,32a4,4,0,0,1-5.37-5.37l32-64a4.08,4.08,0,0,1,1.79-1.79l64-32A4,4,0,0,1,179.58,81.79Z\"/>\u003c/svg>","leaderboard":"\u003csvg aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\">\u003cpath d=\"M112.41,102.53a8,8,0,0,1,5.06-10.12l12-4A8,8,0,0,1,140,96v40a8,8,0,0,1-16,0V107.1l-1.47.49A8,8,0,0,1,112.41,102.53ZM248,208a8,8,0,0,1-8,8H16a8,8,0,0,1,0-16h8V104A16,16,0,0,1,40,88H80V56A16,16,0,0,1,96,40h64a16,16,0,0,1,16,16v72h40a16,16,0,0,1,16,16v56h8A8,8,0,0,1,248,208Zm-72-64v56h40V144ZM96,200h64V56H96Zm-56,0H80V104H40Z\"/>\u003c/svg>","leaderboard-filled":"\u003csvg aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\">\u003cpath d=\"M240,200h-8V144a16,16,0,0,0-16-16H176V56a16,16,0,0,0-16-16H96A16,16,0,0,0,80,56V88H40a16,16,0,0,0-16,16v96H16a8,8,0,0,0,0,16H240a8,8,0,0,0,0-16ZM80,200H40V104H80Zm60-64a8,8,0,0,1-16,0V107.1l-1.47.49a8,8,0,0,1-5.06-15.18l12-4A8,8,0,0,1,140,96Zm76,64H176V144h40Z\"/>\u003c/svg>","me":"\u003csvg aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\">\u003cpath d=\"M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24ZM74.08,197.5a64,64,0,0,1,107.84,0,87.83,87.83,0,0,1-107.84,0ZM96,120a32,32,0,1,1,32,32A32,32,0,0,1,96,120Zm97.76,66.41a79.66,79.66,0,0,0-36.06-28.75,48,48,0,1,0-59.4,0,79.66,79.66,0,0,0-36.06,28.75,88,88,0,1,1,131.52,0Z\"/>\u003c/svg>","me-filled":"\u003csvg aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\">\u003cpath d=\"M172,120a44,44,0,1,1-44-44A44.05,44.05,0,0,1,172,120Zm60,8A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88.09,88.09,0,0,0-91.47-87.93C77.43,41.89,39.87,81.12,40,128.25a87.65,87.65,0,0,0,22.24,58.16A79.71,79.71,0,0,1,84,165.1a4,4,0,0,1,4.83.32,59.83,59.83,0,0,0,78.28,0,4,4,0,0,1,4.83-.32,79.71,79.71,0,0,1,21.79,21.31A87.62,87.62,0,0,0,216,128Z\"/>\u003c/svg>","scan":"\u003csvg aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\">\u003cpath d=\"M224,40V80a8,8,0,0,1-16,0V48H176a8,8,0,0,1,0-16h40A8,8,0,0,1,224,40ZM80,208H48V176a8,8,0,0,0-16,0v40a8,8,0,0,0,8,8H80a8,8,0,0,0,0-16Zm136-40a8,8,0,0,0-8,8v32H176a8,8,0,0,0,0,16h40a8,8,0,0,0,8-8V176A8,8,0,0,0,216,168ZM40,88a8,8,0,0,0,8-8V48H80a8,8,0,0,0,0-16H40a8,8,0,0,0-8,8V80A8,8,0,0,0,40,88ZM80,72h96a8,8,0,0,1,8,8v96a8,8,0,0,1-8,8H80a8,8,0,0,1-8-8V80A8,8,0,0,1,80,72Zm8,96h80V88H88Z\"/>\u003c/svg>","scan-filled":"\u003csvg aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\">\u003cpath d=\"M224,40V80a8,8,0,0,1-16,0V48H176a8,8,0,0,1,0-16h40A8,8,0,0,1,224,40ZM80,208H48V176a8,8,0,0,0-16,0v40a8,8,0,0,0,8,8H80a8,8,0,0,0,0-16Zm136-40a8,8,0,0,0-8,8v32H176a8,8,0,0,0,0,16h40a8,8,0,0,0,8-8V176A8,8,0,0,0,216,168ZM40,88a8,8,0,0,0,8-8V48H80a8,8,0,0,0,0-16H40a8,8,0,0,0-8,8V80A8,8,0,0,0,40,88Zm32-8v96a8,8,0,0,0,8,8h96a8,8,0,0,0,8-8V80a8,8,0,0,0-8-8H80A8,8,0,0,0,72,80Z\"/>\u003c/svg>","stack":"\u003csvg aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\">\u003cpath d=\"M213.66,82.34l-56-56A8,8,0,0,0,152,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V88A8,8,0,0,0,213.66,82.34ZM160,51.31,188.69,80H160ZM200,216H56V40h88V88a8,8,0,0,0,8,8h48V216Zm-40-64a8,8,0,0,1-8,8H136v16a8,8,0,0,1-16,0V160H104a8,8,0,0,1,0-16h16V128a8,8,0,0,1,16,0v16h16A8,8,0,0,1,160,152Z\"/>\u003c/svg>","Tick02":"\u003csvg aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\">\u003cpath d=\"M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z\"/>\u003c/svg>","Search01":"\u003csvg aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\">\u003cpath d=\"M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z\"/>\u003c/svg>","Cancel01":"\u003csvg aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\">\u003cpath d=\"M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z\"/>\u003c/svg>","ArrowRight01":"\u003csvg aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\" fill=\"currentColor\">\u003cpath d=\"M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z\"/>\u003c/svg>"}}</script>
+<script>
+(() => {
+  const D = JSON.parse(document.getElementById('nav-data').textContent);
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const NODES = new Map(D.nodes.map((n) => [n.id, n]));
+  const FROM = new Map(D.nodes.map((n) => [n.id, []]));
+  D.nodes.forEach((n) => n.to.forEach(([t, l, g]) => FROM.get(t).push([n.id, l, g])));
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const ACCESS = { all: 'Everyone', member: 'Members. Guests sign in first (S05)', guest: 'Guests only. Members never see it', admin: 'Admins only (role-gated)' };
+  const FLAG = { member: 'Members', guest: 'Guests', admin: 'Admins', all: '' };
+  const state = { sel: null, path: 'all', q: '' };
+  const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* private mode */ } } };
+
+  // ---------- stats ----------
+  const prdApp = D.prd.filter((i) => i[0] === 'S').length;
+  const sub = D.nodes.filter((n) => !D.prd.includes(n.id) && !['entry', 'system', 'control'].includes(n.kind)).length;
+  $('#stats').innerHTML = [
+    [D.prd.length, `PRD screens (${prdApp} app, 4 admin, 3 web)`],
+    [sub, 'sheets, menus, dialogs, toasts and moments'],
+    [D.nodes.filter((n) => n.kind === 'entry').length, 'ways in'],
+    [D.nodes.reduce((s, n) => s + n.to.length, 0), 'connections'],
+    [Object.values(D.components).filter((c) => c[1]).length, 'components requested'],
+  ].map(([n, l]) => `<li><b class="plix-headline-small plix-num">${n}</b><span class="plix-body-small">${l}</span></li>`).join('');
+  $('#find-icon').outerHTML = D.icons.Search01;
+
+  // ---------- lanes and nodes ----------
+  const nodeHtml = (n) => {
+    const child = n.parent && n.lane === NODES.get(n.parent).lane ? ' node--child' : '';
+    const inner = n.kind === 'control'
+      ? `<span class="px-fab" aria-hidden="true">${D.icons.scan}</span><span class="node__top"><span class="node__id plix-label-medium">${n.id}</span><span class="node__kind plix-label-small">${D.kinds[n.kind]}</span></span>`
+      : `<span class="node__top"><span class="node__id plix-label-medium plix-num">${n.id}</span><span class="node__kind plix-label-small">${D.kinds[n.kind]}</span></span><span class="node__name plix-body-small">${esc(n.name)}</span>`;
+    return `<button type="button" class="node node--${n.kind}${child} px-focusable" data-id="${n.id}" data-access="${n.access}" aria-pressed="false" aria-label="${esc(n.id + ', ' + n.name + ', ' + D.kinds[n.kind])}">${inner}<span class="node__flag plix-label-small">${FLAG[n.access]}</span><span class="node__rel plix-label-small"></span><span class="node__tick">${D.icons.Tick02}</span></button>`;
+  };
+  $$('.lane').forEach((el) => {
+    const k = el.dataset.lane, L = D.lanes[k];
+    const head = L.band === 'in' ? '' : `<div class="lane__head"><h3 class="lane__title plix-title-medium">${L.icon ? `<span class="ic" data-ic="${L.icon}"></span>` : ''}${esc(L.title)}</h3><p class="lane__note plix-body-small">${esc(L.note)}</p>${L.fab ? `<p class="lane__fab plix-body-small">${esc(L.fab)}</p>` : ''}</div>`;
+    el.innerHTML = head + D.nodes.filter((n) => n.lane === k).map(nodeHtml).join('');
+  });
+  const meTag = '<span class="px-nav__me" data-tag="butter" aria-hidden="true">🌻</span>';
+  const paintIcons = () => $$('.lane__title .ic').forEach((ic) => {
+    const k = ic.dataset.ic, active = ic.closest('.lane').classList.contains('is-active');
+    ic.innerHTML = (k === 'me' && state.path === 'member') ? meTag : D.icons[active ? `${k}-filled` : k];
+  });
+
+  // nav bar + fab
+  const tabs = [['library', 'Library', 'S10'], ['explore', 'Explore', 'S30'], ['leaderboard', 'Leaderboard', 'S50'], ['me', 'Me', 'S60']];
+  const paintNav = () => {
+    const lane = state.sel ? NODES.get(state.sel).lane : null;
+    $('#nav').innerHTML = tabs.map(([k, l, root]) => {
+      const sel = lane === k;
+      const icon = (k === 'me' && state.path === 'member') ? meTag : `<span class="px-nav__glyph">${D.icons[k]}</span><span class="px-nav__glyph px-nav__glyph--on">${D.icons[k + '-filled']}</span>`;
+      return `<button type="button" class="px-nav__tab" role="tab" data-root="${root}" aria-selected="${sel}" aria-label="${l} tab, go to ${root}"><span class="px-nav__icon" aria-hidden="true">${icon}</span><span class="px-nav__tip" aria-hidden="true">${l}</span></button>`;
+    }).join('');
+    $('#nav').insertAdjacentHTML('afterbegin', '<span class="px-nav__lens" aria-hidden="true"></span>');
+  };
+  $('#shell-fab').innerHTML = `<button type="button" class="px-fab px-sl px-focusable" data-root="FAB" aria-label="Scan button, show details">${D.icons.scan}</button>`;
+
+  // ---------- paths ----------
+  const PATHS = [
+    ['all', 'Everything', 'Every screen and surface. Click one to trace where it comes from and where it goes.'],
+    ['guest', 'Guest', 'A guest can use every tab, explore and download with no account. Screens with a dashed edge ask for sign-in first: S05, then the Tag (S06) for new members, then the action carries on. Admin tools are hidden.'],
+    ['member', 'Member', 'Signed in with a Tag. The Me tab shows that Tag. The sign-in sheet and account picker never appear. Admin tools are hidden.'],
+    ['admin', 'Admin', 'Role-gated tools reached from the Review row in Me. Points can only be written by server functions.'],
+    ['links', 'Deep links', 'How people arrive from outside: shortcuts, share links, the install referrer, pushes and the Android share sheet, and the screens they land on.'],
+  ];
+  $('#paths').innerHTML = PATHS.map(([k, l]) => `<button type="button" class="px-chip px-sl px-focusable" data-path="${k}" aria-pressed="false">${l}</button>`).join('');
+  const linkSet = () => {
+    const s = new Set();
+    D.nodes.filter((n) => n.kind === 'entry').forEach((n) => { s.add(n.id); n.to.forEach(([t]) => s.add(t)); });
+    ['W01', 'SYS-play', 'SYS-share'].forEach((i) => s.add(i));
+    return s;
+  };
+  const visibleIn = (n) => {
+    if (state.path === 'guest') return n.access !== 'admin';
+    if (state.path === 'member') return n.access !== 'admin' && n.access !== 'guest';
+    if (state.path === 'admin') return n.access === 'admin' || n.id === 'S60' || n.id === 'W02';
+    if (state.path === 'links') return linkSet().has(n.id);
+    return true;
+  };
+
+  // ---------- paint ----------
+  const relOf = (id) => {
+    if (!state.sel) return null;
+    const n = NODES.get(state.sel);
+    const out = n.to.find(([t]) => t === id), inn = FROM.get(state.sel).find(([f]) => f === id);
+    return out ? ['out', out] : inn ? ['in', inn] : null;
+  };
+  const paint = () => {
+    const q = state.q.trim().toLowerCase();
+    $$('.node').forEach((el) => {
+      const n = NODES.get(el.dataset.id);
+      const sel = state.sel === n.id, rel = relOf(n.id);
+      const match = q && (n.id.toLowerCase().includes(q) || n.name.toLowerCase().includes(q));
+      el.setAttribute('aria-pressed', String(sel));
+      el.classList.toggle('is-out', !sel && rel?.[0] === 'out');
+      el.classList.toggle('is-in', !sel && rel?.[0] === 'in');
+      el.classList.toggle('is-match', !!match && !sel);
+      const gated = state.path === 'guest' && n.access === 'member';
+      el.classList.toggle('is-gated', gated && !sel && !rel);
+      el.classList.toggle('is-dim', !sel && !rel && ((q && !match) || (!q && !visibleIn(n))));
+      el.querySelector('.node__flag').textContent = gated ? 'Sign in first' : FLAG[n.access];
+      el.querySelector('.node__rel').textContent = sel ? 'Selected' : rel ? (rel[0] === 'out' ? `Goes to · ${rel[1][1]}` : `Comes from · ${rel[1][1]}`) : '';
+    });
+    $$('.lane').forEach((l) => l.classList.toggle('is-active', !!state.sel && NODES.get(state.sel).lane === l.dataset.lane));
+    $$('#paths .px-chip').forEach((c) => {
+      const on = c.dataset.path === state.path;
+      c.setAttribute('aria-pressed', String(on)); c.classList.toggle('is-selected', on);
+      c.innerHTML = (on ? D.icons.Tick02 : '') + PATHS.find((p) => p[0] === c.dataset.path)[1];
+    });
+    $('#path-help').textContent = PATHS.find((p) => p[0] === state.path)[2];
+    paintIcons(); paintNav(); renderDetail(); requestAnimationFrame(drawWires);
+  };
+
+  // ---------- wires ----------
+  const drawWires = () => {
+    const g = $('#wire-g'); g.innerHTML = '';
+    if (!state.sel || getComputedStyle($('#wires')).display === 'none') return;
+    const box = $('#map').getBoundingClientRect();
+    const r = (id) => { const el = $(`.node[data-id="${id}"]`); return el ? el.getBoundingClientRect() : null; };
+    const a = r(state.sel); if (!a) return;
+    const line = (s, t, cls, toSel) => {
+      if (!s || !t) return;
+      const sx = s.left + s.width / 2 - box.left, sy = s.top + s.height / 2 - box.top, tx = t.left + t.width / 2 - box.left, ty = t.top + t.height / 2 - box.top;
+      let x1, y1, x2, y2, d;
+      if (Math.abs(sx - tx) < s.width * 0.6) { // same column: loop out to the right edge
+        x1 = s.right - box.left; y1 = sy; x2 = t.right - box.left; y2 = ty;
+        const bulge = Math.max(x1, x2) + 18 + Math.min(40, Math.abs(y2 - y1) / 6);
+        d = `M${x1} ${y1} C${bulge} ${y1} ${bulge} ${y2} ${x2 + 2} ${y2}`;
+      } else {
+        const right = tx > sx;
+        x1 = right ? s.right - box.left : s.left - box.left; y1 = sy;
+        x2 = right ? t.left - box.left : t.right - box.left; y2 = ty;
+        const mx = (x1 + x2) / 2;
+        d = `M${x1} ${y1} C${mx} ${y1} ${mx} ${y2} ${x2} ${y2}`;
+      }
+      const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      p.setAttribute('d', d); p.setAttribute('class', cls); p.setAttribute('marker-end', `url(#${toSel ? 'ah-in' : 'ah-out'})`);
+      g.appendChild(p);
+    };
+    NODES.get(state.sel).to.forEach(([t, , gate]) => line(a, r(t), `w-out${gate && state.path !== 'member' ? ' w-gate' : ''}`, false));
+    FROM.get(state.sel).forEach(([f, , gate]) => line(r(f), a, `w-in${gate && state.path !== 'member' ? ' w-gate' : ''}`, true));
+  };
+  let raf = 0; window.addEventListener('resize', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(drawWires); });
+
+  // ---------- detail ----------
+  const theme = () => { const t = document.documentElement.getAttribute('data-theme'); return t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); };
+  const linkBtn = ([id, label, gate]) => { const n = NODES.get(id); return `<button type="button" class="link px-sl px-focusable" data-go="${id}"><b class="plix-label-large plix-num">${id}</b><span class="plix-body-small">${esc(n.name)}<small>${esc(label)}${gate ? ' · guests sign in first' : ''}</small></span>${D.icons.ArrowRight01}</button>`; };
+  const ul = (a) => `<ul class="plix-body-small">${a.map((s) => `<li>${esc(s)}</li>`).join('')}</ul>`;
+  const renderDetail = () => {
+    const body = $('#detail-body');
+    if (!state.sel) {
+      body.innerHTML = `<div class="detail__default"><p class="plix-label-large muted">How to read it</p><h2 class="plix-headline-small">Pick a screen</h2>
+        <p class="plix-body-medium">Click any card to see where it comes from, where it goes, its states, components, illustration and data. Lines show the connections: Orchid goes out, grey comes in, dashed means a guest signs in first.</p>
+        <h3 class="plix-title-small">Rules every screen follows</h3>
+        <ul class="plix-body-small rules">
+          <li>Landing: a link or referrer first, then the 3 questions on first launch, then Explore until there's a document, then Library.</li>
+          <li>Back: close the sheet, pop the stack, go to the landing tab, exit.</li>
+          <li>Tapping the current tab scrolls it to the top.</li>
+          <li>Scan button on Library and Explore ("Add pages" on S12). Hidden on Leaderboard and Me and while a toast shows. Lists keep 88 dp of bottom padding under it.</li>
+          <li>Nav bar on tab roots and their lists. Hidden on task screens: S13, S20, S33, S63, first run and the moments (proposed).</li>
+          <li>No sign-in walls. Only publish, back up, report and send ask, and the person returns to where they were.</li>
+          <li>Offline: a thin banner, every tab still opens, publishing queues, sending waits.</li>
+          <li>Library shows a count badge for received items. Me shows a dot when a publication changes status.</li>
+        </ul></div>`;
+      return;
+    }
+    const n = NODES.get(state.sel), from = FROM.get(n.id);
+    const art = n.art.map((a) => /\s/.test(a) ? `<figure><figcaption class="plix-body-small">${esc(a)}</figcaption></figure>`
+      : `<figure><img src="../05b_Illustration/svg/${a}${theme() === 'dark' ? '-dark' : ''}.svg" alt="" loading="lazy" width="92" height="92"><figcaption class="plix-label-small">${a}</figcaption></figure>`).join('');
+    const comps = n.comps.map((k) => { const [l, r] = D.components[k]; return `<span class="comp plix-label-medium${r ? ' is-req' : ''}">${esc(l)}${r ? ` <em>· ${r} requested</em>` : ''}</span>`; }).join('');
+    const data = [['Supabase', n.tables], ['Functions', n.fns], ['Device and services', n.ints]].filter(([, v]) => v.length);
+    body.innerHTML = `<p class="plix-label-large muted">${D.kinds[n.kind]} · ${esc(D.lanes[n.lane].title)}</p>
+      <h2 class="plix-headline-small"><span class="plix-num">${n.id}</span> ${esc(n.name)}</h2>
+      <p class="plix-body-medium">${esc(n.purpose)}</p>
+      <dl class="facts plix-body-small">
+        <dt>Who</dt><dd>${ACCESS[n.access]}</dd>
+        ${['screen'].includes(n.kind) ? `<dt>Nav bar</dt><dd>${n.nav ? 'Shown' : 'Hidden'}</dd>` : ''}
+        ${n.fab !== '—' ? `<dt>Scan button</dt><dd>${esc(n.fab)}</dd>` : ''}
+        ${n.parent ? `<dt>Opens over</dt><dd>${n.parent}</dd>` : ''}
+        ${n.fr.length ? `<dt>Requirements</dt><dd>${esc(n.fr.join(', '))}</dd>` : ''}
+      </dl>
+      <h3 class="plix-title-small">Comes from</h3>${from.length ? `<div class="links">${from.map(linkBtn).join('')}</div>` : '<p class="plix-body-small muted">Nothing inside Plix: it is a way in.</p>'}
+      <h3 class="plix-title-small">Goes to</h3>${n.to.length ? `<div class="links">${n.to.map(linkBtn).join('')}</div>` : '<p class="plix-body-small muted">Back only.</p>'}
+      ${n.states.length ? `<h3 class="plix-title-small">States</h3>${ul(n.states)}` : ''}
+      ${n.comps.length ? `<h3 class="plix-title-small">Components</h3><div class="chiplist">${comps}</div>` : ''}
+      <h3 class="plix-title-small">Illustration</h3>${n.art.length ? `<div class="art">${art}</div>` : '<p class="plix-body-small muted">None. Task screens and system UI stay clean.</p>'}
+      ${data.length ? `<h3 class="plix-title-small">Data and integrations</h3><dl class="facts plix-body-small">${data.map(([k, v]) => `<dt>${k}</dt><dd>${v.map(esc).join('<br>')}</dd>`).join('')}</dl>` : ''}
+      ${n.note ? `<div class="note plix-body-small"><b>Gap</b>${esc(n.note)}</div>` : ''}`;
+  };
+
+  // ---------- interaction ----------
+  const panel = $('#detail');
+  let lastNode = null;
+  const select = (id, focusPanel) => {
+    state.sel = id && NODES.has(id) ? id : null;
+    if (state.sel) { lastNode = id; history.replaceState(null, '', '#' + id); } else history.replaceState(null, '', location.pathname + location.search);
+    panel.classList.toggle('is-open', !!state.sel);
+    document.body.classList.toggle('panel-open', !!state.sel);
+    paint();
+    if (state.sel) {
+      panel.scrollTop = 0;
+      const el = $(`.node[data-id="${state.sel}"]`), r = el.getBoundingClientRect();
+      if (r.top < 0 || r.bottom > innerHeight * (matchMedia('(max-width: 1180px)').matches ? 0.28 : 1)) el.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      if (focusPanel) panel.focus({ preventScroll: true });
+    }
+  };
+  document.addEventListener('click', (e) => {
+    const node = e.target.closest('.node'), go = e.target.closest('[data-go]'), root = e.target.closest('[data-root]'), path = e.target.closest('[data-path]'), th = e.target.closest('[data-theme-pick]');
+    if (node) select(node.dataset.id === state.sel ? null : node.dataset.id);
+    else if (go) select(go.dataset.go, true);
+    else if (root) select(root.dataset.root);
+    else if (path) { state.path = path.dataset.path; paint(); }
+    else if (th) setTheme(th.dataset.themePick);
+  });
+  $('#close').addEventListener('click', () => { const back = lastNode; select(null); if (back) $(`.node[data-id="${back}"]`)?.focus(); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && state.sel) { const back = state.sel; select(null); $(`.node[data-id="${back}"]`)?.focus(); }
+  });
+  const find = $('#find');
+  find.addEventListener('input', () => { state.q = find.value; paint(); });
+  find.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter') return;
+    const q = find.value.trim().toLowerCase(); if (!q) return;
+    const hit = D.nodes.find((n) => n.id.toLowerCase() === q) || D.nodes.find((n) => n.id.toLowerCase().includes(q) || n.name.toLowerCase().includes(q));
+    if (hit) { state.q = ''; find.value = ''; select(hit.id); }
+  });
+
+  // theme
+  const THEMES = [['system', 'System'], ['light', 'Light'], ['dark', 'Dark']];
+  const setTheme = (t) => {
+    if (t === 'system') document.documentElement.removeAttribute('data-theme'); else document.documentElement.setAttribute('data-theme', t);
+    store.set('plix-navmap-theme', t);
+    $('#theme').innerHTML = THEMES.map(([k, l]) => `<button type="button" class="px-chip px-sl px-focusable${k === t ? ' is-selected' : ''}" data-theme-pick="${k}" aria-pressed="${k === t}">${k === t ? D.icons.Tick02 : ''}${l}</button>`).join('');
+    renderDetail();
+  };
+  setTheme(store.get('plix-navmap-theme') || 'system');
+  matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', renderDetail);
+
+  const fromHash = () => { const h = decodeURIComponent(location.hash.slice(1)); if (h !== (state.sel || '')) select(NODES.has(h) ? h : null); };
+  window.addEventListener('hashchange', fromHash);
+  const start = decodeURIComponent(location.hash.slice(1));
+  if (NODES.has(start)) select(start); else paint();
+})();
+</script>
+</body>
+</html>

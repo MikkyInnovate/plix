@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="plix-preset" content="og">
+<title>09.01 Share-link OG image (W01) · variation A · skill test</title>
+<!-- Template slots (W01 generator fills these from the resource): {title} {size} {pages} {handle} {emoji} {tagColour}.
+     The values below are EXAMPLES from voice-and-tone §4.15 (ex.), not facts. -->
+<link rel="stylesheet" href="../../../../css/fonts.css">
+<link rel="stylesheet" href="../../../../css/tokens.css">
+<link rel="stylesheet" href="../../../../css/components.css">
+<style>
+  html, body { margin: 0; }
+  #canvas { width: 1200px; height: 630px; position: relative; overflow: hidden; background: var(--plix-background); }
+  /* Text column: inside the safe band (y 15-615) with a 64 px margin = space-13. */
+  .copy { position: absolute; left: var(--plix-space-13); top: calc(var(--plix-space-13) + var(--plix-space-4)); width: 520px; display: grid; gap: var(--plix-space-7); }
+  .logo { height: calc(var(--plix-space-11) * 1); width: auto; justify-self: start; margin-bottom: var(--plix-space-9); }
+  .title { margin: 0; color: var(--plix-ink); font: var(--plix-type-display-large-weight) calc(var(--plix-type-display-large-size) * 1.5)/1 var(--plix-font-sans);
+    letter-spacing: var(--plix-type-display-large-tracking); text-wrap: balance; }
+  .meta { margin: 0; color: var(--plix-ink-muted); font: var(--plix-type-title-medium-weight) calc(var(--plix-type-body-large-size) * 1.75)/1.2 var(--plix-font-sans); }
+  .by { display: flex; align-items: center; gap: var(--plix-space-5); margin-top: var(--plix-space-4); color: var(--plix-ink-muted);
+    font: var(--plix-type-body-large-weight) calc(var(--plix-type-body-large-size) * 1.5)/1 var(--plix-font-sans); }
+  /* Tag chip at 2x: the component, scaled evenly. */
+  .by .px-tag { transform: scale(2); transform-origin: left center; margin-right: calc(var(--plix-space-14) + var(--plix-space-4)); }
+  /* Key mark: the 05b S41 "live" sticker art, untouched, filling the right and most of the centre 630 square. */
+  .art { position: absolute; right: var(--plix-space-9); top: 50%; width: 560px; height: auto; transform: translateY(-50%); }
+</style>
+</head>
+<body>
+<div id="canvas" class="px-surface" data-theme="light">
+  <img class="art" data-art data-bleed src="../../../../../../../05b_Illustration/svg/s41-live.svg" alt="">
+  <div class="copy">
+    <img class="logo" data-logo data-logo-ground="neutral.25" src="../../../../../brand/logo/lockup/plix-lockup-horizontal.svg" alt="Plix">
+    <p class="title">MTH 101 past questions</p>
+    <p class="meta plix-num">2.1 MB · 18 pages</p>
+    <p class="by">Shared by <span class="px-tag" data-tag="butter"><span class="px-tag__emoji" aria-hidden="true">🌻</span>@tolu</span></p>
+  </div>
+</div>
+</body>
+</html>

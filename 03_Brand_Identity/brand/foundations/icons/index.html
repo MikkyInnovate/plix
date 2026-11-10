@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plix brand system: icons</title>
+<!-- LOCKED document template (same as 05b_Illustration/routes): Bricolage Grotesque 800 + Plus Jakarta Sans. App UI inside panels is Plix Sans. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  @font-face { font-family: "Plix Sans"; font-weight: 400; src: url(../type/fonts/PlixSans-Regular.woff2) format("woff2"); }
+  @font-face { font-family: "Plix Sans"; font-weight: 600; src: url(../type/fonts/PlixSans-SemiBold.woff2) format("woff2"); }
+  @font-face { font-family: "Plix Sans"; font-weight: 700; src: url(../type/fonts/PlixSans-Bold.woff2) format("woff2"); }
+  @font-face { font-family: "Plix Sans"; font-weight: 800; src: url(../type/fonts/PlixSans-ExtraBold.woff2) format("woff2"); }
+
+  :root { --brand:#5E1F5A; --accent:#B04FA8; --panel:#B04FA8; --paper:#FEF1FC; --etu:#FFE0FA; --rule:#e7dbe5; --desk:#0b0b0d; --mut:#4b4f68;
+          /* app tokens (colour.md) */
+          --l-bg:#FDF9FC; --l-surf:#FFFFFF; --l-line:#ECE8EB; --l-ink:#1A151A; --l-mut:#5F585E; --l-pri:#93398C;
+          --d-bg:#110C11; --d-surf:#1A151A; --d-line:#2F292E; --d-ink:#F8F4F7; --d-mut:#9D969C; --d-pri:#F2A0E9; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--desk); font: 400 15px/1.5 "Plus Jakarta Sans", system-ui, sans-serif; color: var(--brand); -webkit-font-smoothing: antialiased; }
+  svg { display: block; }
+
+  .bar { position: sticky; top: 0; z-index: 10; display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; justify-content: center; padding: 12px 16px; background: rgba(11,11,13,.82); backdrop-filter: blur(14px); }
+  .bar a { color: #d4d4d8; text-decoration: none; font-size: 13px; font-weight: 500; padding: 8px 13px; border-radius: 999px; }
+  .bar a:hover, .bar a:focus-visible { background: rgba(255,255,255,.1); color: #fff; outline: none; }
+  .bar .sep { width: 1px; height: 18px; background: rgba(255,255,255,.15); margin: 0 4px; }
+
+  .sheet { width: min(1440px, calc(100vw - 48px)); aspect-ratio: 1440 / 860; margin: 28px auto; background: #fff; border-radius: 28px; padding: 3% 4.4% 4%;
+    display: grid; grid-template-rows: auto 1fr; box-shadow: 0 40px 90px -40px rgba(0,0,0,.8); overflow: hidden; }
+  .sheet.tall { aspect-ratio: auto; }
+  .run { display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; padding-bottom: 14px; border-bottom: 1px solid var(--rule);
+    font: 500 clamp(12px, 1.25vw, 18px)/1 "Plus Jakarta Sans", sans-serif; text-transform: uppercase; letter-spacing: -.01em; }
+  .run span:nth-child(2) { text-align: center; } .run span:nth-child(3) { text-align: right; }
+  .body { display: grid; grid-template-columns: 1fr 1fr; gap: 4%; padding-top: 5.5%; min-height: 0; }
+  .body.wide { grid-template-columns: 1fr; padding-top: 3.2%; gap: 28px; }
+  h1 { margin: 0; font: 800 clamp(44px, 6.6vw, 104px)/.9 "Bricolage Grotesque", sans-serif; text-transform: uppercase; letter-spacing: -.045em; }
+  .wide h1 { font-size: clamp(40px, 5vw, 76px); }
+  .lede { margin: 26px 0 0; max-width: 36ch; font-size: clamp(12px, 1.05vw, 15px); color: var(--mut); }
+  .lede code, .note code { font: 500 .92em ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--paper); padding: 1px 5px; border-radius: 4px; color: var(--brand); }
+  .left { display: flex; flex-direction: column; min-width: 0; }
+  .right { display: grid; grid-template-rows: auto 1fr; gap: 6%; min-height: 0; min-width: 0; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 6%; font: 500 clamp(10px, .95vw, 14px)/1.25 "Plus Jakarta Sans", sans-serif; text-transform: uppercase; }
+  .cols h4 { margin: 0 0 10px; font: inherit; }
+  .cols ul { margin: 0 0 18px; padding: 0; list-style: none; display: grid; gap: 8px; }
+  .cols li { position: relative; padding-left: 12px; }
+  .cols li::before { content: ""; position: absolute; left: 0; top: .42em; width: 4px; height: 4px; background: var(--accent); }
+  .panel { position: relative; border-radius: 4px; overflow: hidden; min-height: 0; background: var(--paper); }
+  .exp { margin-top: auto; display: flex; gap: 8px; flex-wrap: wrap; padding-top: 20px; }
+  .exp a { display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 999px; font: 600 13px/1 "Plus Jakarta Sans", sans-serif; text-decoration: none; color: var(--brand); box-shadow: inset 0 0 0 1px var(--rule); }
+  .exp a.primary { background: var(--brand); color: #fff; box-shadow: none; }
+  .exp a:hover { box-shadow: inset 0 0 0 1px var(--brand); } .exp a.primary:hover { background: #000; }
+  .exp a:focus-visible, .bar a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .exp svg { width: 14px; height: 14px; }
+  .note { font-size: 12px; color: var(--mut); margin: 10px 0 0; }
+  .cap { font: 500 11px/1.2 "Plus Jakarta Sans", sans-serif; text-transform: uppercase; letter-spacing: .01em; color: var(--brand); opacity: .8; }
+
+  /* 01 cover */
+  .p-hero { background: var(--panel); color: #fff; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: 1fr 1fr; padding: 5% 6% 9%; gap: 4%; }
+  .p-hero .cell { display: grid; place-items: center; align-content: center; gap: 10px; }
+  .p-hero .cell svg { width: min(9vw, 120px); height: auto; aspect-ratio: 1; }
+  .p-hero .cell span { font: 500 clamp(10px, .9vw, 13px)/1 "Plus Jakarta Sans", sans-serif; text-transform: uppercase; opacity: .85; }
+  .p-hero .foot { position: absolute; left: 6%; bottom: 5%; font: 500 clamp(10px, .9vw, 13px)/1 "Plus Jakarta Sans", sans-serif; text-transform: uppercase; color: #F7DD5E; }
+
+  /* 02 grid */
+  .p-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 4%; padding: 5%; align-items: center; }
+  .kl { width: 100%; height: auto; aspect-ratio: 1; background: #fff; border-radius: 4px; }
+  .sw-test { display: grid; gap: 14px; align-content: center; }
+  .sw-row { display: grid; grid-template-columns: 58px repeat(4, 1fr); align-items: center; gap: 6px; color: #1A151A; padding: 6px 0 6px 8px; border-radius: 4px; }
+  .sw-row svg { width: 100%; max-width: 48px; height: auto; aspect-ratio: 1; }
+  .sw-row.pick { background: #fff; box-shadow: inset 0 0 0 1.5px var(--accent); }
+
+  /* 03 base set */
+  .p-base { display: grid; grid-template-columns: repeat(7, 1fr); grid-template-rows: repeat(4, 1fr); gap: 6px; padding: 10px; }
+  .p-base div { background: #fff; border-radius: 4px; display: grid; justify-items: center; align-content: center; gap: 8px; padding: 14px 4px 10px; color: #1A151A; min-width: 0; }
+  .p-base svg { width: 32px; height: 32px; }
+  .p-base span { font: 500 9.5px/1.15 "Plus Jakarta Sans", sans-serif; color: var(--mut); text-align: center; overflow-wrap: anywhere; }
+
+  /* 04 custom vs hugeicons */
+  .p-pairs { display: grid; grid-template-rows: 1fr auto; padding: 4%; gap: 4%; }
+  .pairs { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: 1fr 1fr; gap: 8px; min-height: 0; }
+  .pair { background: #fff; border-radius: 4px; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr auto auto; align-items: center; justify-items: center; padding: 10px 8px; color: #1A151A; min-height: 0; }
+  .pair .g { width: min(4.2vw, 56px); height: auto; aspect-ratio: 1; }
+  .pair .g svg { width: 100%; height: auto; }
+  .pair .g.c { color: var(--l-pri); }
+  .pair .s { display: flex; gap: 6px; align-items: center; margin: 6px 0 4px; }
+  .pair .s svg { width: 24px; height: 24px; }
+  .pair .cap { text-align: center; font-size: 9.5px; }
+  .sentence { background: #fff; border-radius: 4px; padding: 14px 16px 18px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px 8px; align-items: center; color: #1A151A; }
+  .sentence svg { width: 24px; height: 24px; }
+  .sentence .c { position: relative; }
+  .sentence .c::after { content: ""; position: absolute; left: 50%; bottom: -7px; width: 4px; height: 4px; margin-left: -2px; background: var(--accent); }
+
+  .whead { display: grid; grid-template-columns: 1fr 1fr; gap: 4%; align-items: end; }
+  .whead .lede { margin-top: 0; max-width: 60ch; }
+  /* 05 nav */
+  .p-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 10px; }
+  .theme { border-radius: 4px; padding: 18px 18px 0; display: grid; grid-template-rows: auto auto 1fr; gap: 18px; overflow: hidden; }
+  .theme.light { background: var(--l-bg); color: var(--l-ink); --bg: var(--l-bg); --surf: var(--l-surf); --line: var(--l-line); --ink: var(--l-ink); --mut2: var(--l-mut); --pri: var(--l-pri); }
+  .theme.dark { background: var(--d-bg); color: var(--d-ink); --bg: var(--d-bg); --surf: var(--d-surf); --line: var(--d-line); --ink: var(--d-ink); --mut2: var(--d-mut); --pri: var(--d-pri); }
+  .theme .cap { color: inherit; }
+  .states { max-width: 440px; display: grid; grid-template-columns: 70px repeat(5, 1fr); gap: 8px 4px; align-items: center; justify-items: center; font: 600 11px/1 "Plix Sans", sans-serif; }
+  .states .rl { justify-self: start; color: var(--mut2); font-weight: 600; }
+  .states svg { width: 24px; height: 24px; }
+  .states .off { color: var(--mut2); } .states .on { color: var(--pri); }
+  .phone-bot { position: relative; width: 100%; max-width: 412px; justify-self: center; }
+  .fab { position: absolute; right: 16px; bottom: 96px; height: 56px; padding: 0 20px 0 16px; border-radius: 16px; background: #B04FA8; color: #fff; display: flex; align-items: center; gap: 10px;
+         font: 700 16px/1 "Plix Sans", sans-serif; box-shadow: 0 6px 16px -6px rgba(69,20,65,.55); }
+  .fab svg { width: 24px; height: 24px; }
+  .fab.mini { width: 56px; padding: 0; justify-content: center; }
+  .navbar { height: 80px; border-radius: 0; background: var(--surf); border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(4, 1fr); padding-top: 12px; }
+  .navbar span { display: grid; justify-items: center; align-content: start; gap: 6px; font: 600 12px/1 "Plix Sans", sans-serif; color: var(--mut2); }
+  .navbar span svg { width: 24px; height: 24px; }
+  .navbar .on { color: var(--ink); font-weight: 700; } .navbar .on svg { color: var(--pri); }
+  .navbar .avatar { width: 24px; height: 24px; border-radius: 7px; transform: rotate(-8deg); display: grid; place-items: center; font-size: 14px; line-height: 1; }
+  .navbar .on .avatar { box-shadow: 0 0 0 2px var(--surf), 0 0 0 4px var(--pri); }
+  .spacer { height: 84px; }
+  .theme { padding-bottom: 18px; }
+
+  /* 06 size test */
+  .p-size { display: grid; grid-template-rows: auto 1fr; padding: 3.2% 4%; gap: 12px; }
+  .sz-head, .sz-row { display: grid; grid-template-columns: 1.1fr repeat(3, 1fr); gap: 10px; align-items: center; }
+  .sz-row { background: #fff; border-radius: 4px; padding: 8px 12px; }
+  .sz-rows { display: grid; gap: 6px; align-content: start; }
+  .sz-row canvas { image-rendering: pixelated; width: 72px; height: 72px; justify-self: start; }
+  .p-size { padding: 18px; }
+  .sz-row .real { display: flex; gap: 6px; align-items: center; }
+  .sz-row .nm { font: 600 12px/1.2 "Plix Sans", sans-serif; color: #1A151A; }
+
+  /* 07 screen map */
+  .map { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .scr { background: var(--paper); border-radius: 4px; padding: 12px 12px 10px; min-width: 0; }
+  .scr h5 { margin: 0 0 8px; font: 500 11px/1.2 "Plus Jakarta Sans", sans-serif; text-transform: uppercase; }
+  .scr h5 b { font-weight: 600; margin-right: 6px; }
+  .scr ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 5px; }
+  .scr li { display: grid; grid-template-columns: 20px 1fr; gap: 8px; align-items: start; font: 400 11.5px/1.3 "Plus Jakarta Sans", sans-serif; color: #2a2230; }
+  .scr li svg { width: 20px; height: 20px; color: #1A151A; }
+  .scr li.custom svg { color: var(--l-pri); }
+  .scr li em { font-style: normal; display: block; font: 500 10.5px/1.25 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--mut); overflow-wrap: anywhere; }
+  .scr li.custom em { color: var(--l-pri); }
+  .scr li .na { width: 20px; height: 20px; border-radius: 5px; box-shadow: inset 0 0 0 1px var(--rule); }
+  .legend { display: flex; gap: 18px; flex-wrap: wrap; font: 500 12px/1 "Plus Jakarta Sans", sans-serif; color: var(--mut); align-items: center; }
+  .legend i { display: inline-block; width: 10px; height: 10px; vertical-align: -1px; margin-right: 6px; background: var(--l-pri); }
+  .legend i.k { background: #1A151A; }
+
+  /* 08 rules */
+  .p-rules { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 10px; }
+  .rule { background: #fff; border-radius: 4px; padding: 14px; display: grid; grid-template-rows: auto 1fr auto; gap: 10px; min-height: 0; color: #1A151A; }
+  .rule .demo { display: flex; gap: 14px; align-items: center; justify-content: center; }
+  .rule .demo svg { width: 40px; height: 40px; }
+  .rule p { margin: 0; font: 400 12px/1.35 "Plus Jakarta Sans", sans-serif; color: var(--mut); }
+  .rule .tagl { font: 600 11px/1 "Plus Jakarta Sans", sans-serif; text-transform: uppercase; }
+  .rule.do .tagl { color: #1E7F55; } .rule.dont .tagl { color: #C42B3A; }
+  pre.code { margin: 0; background: #1A151A; color: #F8F4F7; border-radius: 4px; padding: 12px 14px; font: 400 11px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; overflow-x: auto; white-space: pre; }
+
+  @media (max-width: 900px) {
+    .sheet { aspect-ratio: auto; width: calc(100vw - 24px); margin: 14px auto; border-radius: 20px; padding: 18px; }
+    .body { grid-template-columns: 1fr; gap: 24px; padding-top: 24px; }
+    .bar { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; padding: 8px 10px; scrollbar-width: none; }
+    .bar a { white-space: nowrap; flex: none; padding: 8px 10px; }
+    .right { display: block; } .right > .cols { margin-bottom: 20px; }
+    .p-hero { aspect-ratio: auto; padding: 22px 14px 18px; grid-template-rows: auto auto auto; row-gap: 22px; } .p-hero .cell svg { width: 15vw; } .p-hero .cell span { text-align: center; }
+    .p-hero .foot { position: static; grid-column: 1 / -1; grid-row: 3; line-height: 1.3; }
+    .theme { padding: 14px 10px 14px; } .states { grid-template-columns: 52px repeat(5, 1fr); font-size: 10px; }
+    .p-grid { grid-template-columns: 1fr; }
+    .p-base { grid-template-columns: repeat(4, 1fr); grid-template-rows: none; }
+    .sentence { justify-content: flex-start; gap: 16px 14px; }
+    .p-pairs { padding: 10px; } .pairs { grid-template-columns: 1fr 1fr; grid-template-rows: none; } .pair .g { width: 44px; }
+    .p-nav { grid-template-columns: 1fr; } .whead { grid-template-columns: 1fr; gap: 14px; }
+    .sz-head, .sz-row { grid-template-columns: 1fr repeat(3, 56px); gap: 6px; } .sz-row canvas { width: 48px; height: 48px; } .sz-row .real { display: none; }
+    .map { grid-template-columns: 1fr; }
+    .p-rules { grid-template-columns: 1fr; }
+    .cols { grid-template-columns: 1fr; gap: 0; }
+  }
+  @media (min-width: 901px) and (max-width: 1200px) { .map { grid-template-columns: repeat(3, 1fr); } }
+  @page { size: 1440px 860px; margin: 0; }
+  @media print {
+    html, body { background: #fff; } .bar, .exp { display: none !important; }
+    .sheet { width: 1440px; height: 860px; aspect-ratio: auto; margin: 0; border-radius: 0; box-shadow: none; break-after: page; }
+    .sheet.tall { height: auto; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+<nav class="bar" aria-label="Sections and exports">
+  <a href="#cover">Overview</a><a href="#grid">Grid</a><a href="#base">Base set</a><a href="#custom">Custom</a><a href="#nav">Nav states</a><a href="#size">1x / 2x</a><a href="#map">Screen map</a><a href="#rules">Rules</a>
+  <span class="sep" aria-hidden="true"></span>
+  <a href="downloads/plix-icons.zip" download>Download SVGs</a>
+</nav>
+
+<!-- 01 COVER -->
+<section class="sheet" id="cover">
+  <div class="run"><span>Brand system document</span><span>01</span><span>Plix</span></div>
+  <div class="body">
+    <div class="left"><h1>Icon<br>system</h1>
+      <p class="lede">Hugeicons does the everyday work. Six icons that only Plix needs are drawn in the same stroke, and they carry the Tag sticker and its peel. The four tabs and Scan get filled states for when they're selected.</p>
+      <div class="exp"><a class="primary" href="downloads/plix-icons.zip" download><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v8m-3.5-3.5L8 10l3.5-3.5M3 13h10"/></svg>Download all SVGs</a><a href="../icons.md">Read icons.md</a></div></div>
+    <div class="right">
+      <div class="cols">
+        <div><h4>One stroke. One family.</h4><h4>Base</h4><ul><li>Hugeicons free · stroke rounded</li><li>Flutter <span style="text-transform:none">hugeicons</span> 4.4.0 · MIT</li><li>6,052 icons in the free set</li></ul></div>
+        <div><h4>Plix rules</h4><ul><li>24 dp grid · 2 dp padding</li><li>1.75 stroke · round caps + joins</li><li>Outline at rest · filled when selected</li><li>Orchid only on selected + Scan</li></ul></div>
+      </div>
+      <div class="panel p-hero" id="hero"><div class="foot">6 custom icons · same stroke as the base set</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 GRID -->
+<section class="sheet" id="grid">
+  <div class="run"><span>Brand system document</span><span>02</span><span>Plix</span></div>
+  <div class="body">
+    <div class="left"><h1>24 dp<br>grid</h1>
+      <p class="lede">The canvas is 24 × 24 with art kept inside 2–22. Every stroke is 1.75 with round caps and round joins. Corners use Hugeicons' smooth curve, never a plain arc. Tilted things lean −8°, like logo B.</p>
+      <p class="note">The free Hugeicons ship at 1.5. We draw at 1.75 (<code>HugeIcon(strokeWidth: 1.75)</code>) to sit with Plix Sans ExtraBold and the chunky sticker art. At 2.0 small details close up, like the Ranking star.</p></div>
+    <div class="right">
+      <div class="cols">
+        <div><h4>Keylines</h4><ul><li>Live area 20 × 20 (2–22)</li><li>Circle ⌀ 20 · square 18</li><li>Portrait 16 × 20 · landscape 20 × 16</li></ul></div>
+        <div><h4>Corners</h4><ul><li>Big shapes: smooth corner 4–6</li><li>Small parts: 2–3</li><li>Gaps ≥ 1.25 between strokes</li><li>Knock-outs ≥ 1.3 wide</li></ul></div>
+      </div>
+      <div class="panel p-grid"><svg class="kl" id="keyline" viewBox="0 0 24 24" role="img" aria-label="24 dp keyline grid with the Plix scan icon drawn on it"></svg><div class="sw-test" id="swtest"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 BASE SET -->
+<section class="sheet" id="base">
+  <div class="run"><span>Brand system document</span><span>03</span><span>Plix</span></div>
+  <div class="body">
+    <div class="left"><h1>Base<br>set</h1>
+      <p class="lede">Hugeicons free, stroke rounded. These are real glyphs pulled from the <code>hugeicons</code> 4.4.0 package on pub.dev, shown at our 1.75 weight. Names are the Flutter constants without the <code>strokeRounded</code> prefix.</p>
+      <p class="note">Credit: Hugeicons (hugeicons.com), MIT, © 2024 Halal Labs. Package: pub.dev/packages/hugeicons · source: github.com/hugeicons/hugeicons. The free set is stroke rounded only. Solid, duotone and other styles are Pro.</p>
+      <div class="exp"><a href="hugeicons/">Open the 77 SVGs we use</a></div></div>
+    <div class="right" style="grid-template-rows:1fr">
+      <div class="panel p-base" id="basegrid"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 CUSTOM -->
+<section class="sheet" id="custom">
+  <div class="run"><span>Brand system document</span><span>04</span><span>Plix</span></div>
+  <div class="body">
+    <div class="left"><h1>Custom,<br>same stroke</h1>
+      <p class="lede">Each custom icon sits next to the nearest Hugeicon (in black) so you can judge the match. The bottom row puts them in a line together, and custom icons have a dot under them. If you can't spot them without the dot, the match works.</p>
+      <p class="note">The Tag icon borrows logo B's sticker and peel, but it isn't the logo: no P counter and never used as the mark.</p>
+      <div class="exp"><a class="primary" href="downloads/plix-icons.zip" download><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v8m-3.5-3.5L8 10l3.5-3.5M3 13h10"/></svg>Download SVGs</a></div></div>
+    <div class="right">
+      <div class="cols">
+        <div><h4>Plix-only meanings</h4><ul><li>Scan · Add pages · Send to @handle</li><li>Tag · Rank · Celebrate</li></ul></div>
+        <div><h4>Shared grammar</h4><ul><li>Pages fold at bottom-right</li><li>The Tag is the person</li><li>No stars, sparkles or trophies</li></ul></div>
+      </div>
+      <div class="panel p-pairs"><div class="pairs" id="pairs"></div><div class="sentence" id="sentence" aria-label="Custom and Hugeicons icons mixed in one row"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 NAV -->
+<section class="sheet tall" id="nav">
+  <div class="run"><span>Brand system document</span><span>05</span><span>Plix</span></div>
+  <div class="body wide">
+    <div class="whead"><h1>Nav states</h1>
+      <div><p class="lede">At rest: an outline in the muted ink. Selected: the filled glyph in primary and the label in ink at 700. That's three cues, so the state never depends on colour alone. There's no indicator pill. Scan is the only Orchid 500 surface, with the filled glyph in white. On S12 it reads "Add pages".</p>
+      <p class="note">Everything is at 24 dp, real size, on 412 dp bars. <b>Proposal:</b> once someone has a Tag, the Me tab shows it (emoji on their Tag colour, tilted −8°) with a primary ring when selected. Guests see the Tag outline. The third bar shows this.</p></div></div>
+    <div class="panel p-nav" id="navpanel"></div>
+  </div>
+</section>
+
+<!-- 06 SIZE TEST -->
+<section class="sheet tall" id="size">
+  <div class="run"><span>Brand system document</span><span>06</span><span>Plix</span></div>
+  <div class="body wide">
+    <div class="whead"><h1>1x / 2x test</h1>
+      <div><p class="lede">Each icon is rasterised into a real 24, 48 and 72 px bitmap (mdpi, xhdpi, xxhdpi) and then blown up without smoothing, so you see the actual pixels. Budget Android phones sit around 2x.</p>
+      <p class="note">What to look for: knock-outs stay open at 1x, the flap on the Tag stays a line and doesn't turn into a blob, and the filled states don't clog. The minimum size is 20 dp for custom icons and 16 dp for Hugeicons.</p></div></div>
+    <div class="panel p-size"><div class="sz-head cap"><span>Icon · real size</span><span>1x · 24 px</span><span>2x · 48 px</span><span>3x · 72 px</span></div><div class="sz-rows" id="sizerows"></div></div>
+  </div>
+</section>
+
+<!-- 07 SCREEN MAP -->
+<section class="sheet tall" id="map">
+  <div class="run"><span>Brand system document</span><span>07</span><span>Plix</span></div>
+  <div class="body wide">
+    <div style="display:flex;flex-wrap:wrap;gap:16px 40px;align-items:end;justify-content:space-between"><h1>Every screen's icons</h1>
+      <div class="legend"><span><i class="k"></i>Hugeicons (name = <code style="font-family:ui-monospace,monospace">HugeIcons.strokeRounded&lt;Name&gt;</code>)</span><span><i></i>Plix custom</span><span>Screen IDs from PRD v0.4 Feature_Specifications.md</span></div></div>
+    <div class="map" id="mapgrid"></div>
+  </div>
+</section>
+
+<!-- 08 RULES -->
+<section class="sheet" id="rules">
+  <div class="run"><span>Brand system document</span><span>08</span><span>Plix</span></div>
+  <div class="body">
+    <div class="left"><h1>Use<br>rules</h1>
+      <p class="lede">Icons are tinted by the theme, never hard-coded. Every icon-only button gets a TalkBack label and a 48 dp touch target.</p>
+      <pre class="code" style="margin-top:22px">// pubspec: hugeicons: ^4.4.0, flutter_svg
+HugeIcon(
+  icon: HugeIcons.strokeRoundedSearch01,
+  size: 24, strokeWidth: 1.75,
+  color: cs.onSurfaceVariant,
+);
+SvgPicture.asset('assets/icons/nav/me-filled.svg',
+  width: 24, height: 24,
+  colorFilter: ColorFilter.mode(cs.primary, BlendMode.srcIn),
+  semanticsLabel: 'Me',
+);</pre></div>
+    <div class="right" style="grid-template-rows:1fr">
+      <div class="panel p-rules" id="rulespanel"></div>
+    </div>
+  </div>
+</section>
+
+<script src="icons-data.js"></script>
+<script>
+(() => {
+  const D = window.PLIX_ICONS;
+  const W = String(D.sw);
+  const hz = n => (D.huge[n] || '').replace(/stroke-width="1\.5"/g, `stroke-width="${W}"`).replace(/<!--.*?-->/, '');
+  const cu = k => D.custom[k].svg.replace(/<!--.*?-->/, '');
+  const nv = (k, filled) => (filled ? D.nav[k].filled : D.nav[k].svg).replace(/<!--.*?-->/, '');
+  const aria = (s, label) => s.replace('<svg ', `<svg role="img" aria-label="${label}" `);
+  const $ = id => document.getElementById(id);
+
+  // 01 hero: the six custom icons in white on Orchid
+  $('hero').insertAdjacentHTML('afterbegin', Object.entries(D.custom).map(([k, v]) =>
+    `<div class="cell">${aria(cu(k), v.label)}<span>${v.label}</span></div>`).join(''));
+
+  // 02 keyline grid + stroke test
+  let g = '';
+  for (let i = 0; i <= 24; i++) g += `<path d="M${i} 0V24M0 ${i}H24" stroke="#E5D9E3" stroke-width=".05"/>`;
+  g += `<rect x="2" y="2" width="20" height="20" fill="none" stroke="#B04FA8" stroke-width=".06" stroke-dasharray=".3 .2"/>
+        <circle cx="12" cy="12" r="10" fill="none" stroke="#D879CF" stroke-width=".05"/>
+        <rect x="3" y="3" width="18" height="18" rx="3" fill="none" stroke="#D879CF" stroke-width=".05"/>
+        <rect x="4" y="2" width="16" height="20" rx="2.5" fill="none" stroke="#FDC3F6" stroke-width=".05"/>
+        <rect x="2" y="4" width="20" height="16" rx="2.5" fill="none" stroke="#FDC3F6" stroke-width=".05"/>`;
+  const scanInner = cu('scan').replace(/^<svg[^>]*>/, '').replace('</svg>', '').replace('stroke="currentColor"', 'stroke="#1A151A"').replace(/stroke-opacity="[^"]*"/, '');
+  $('keyline').innerHTML = g + `<g fill="none" opacity=".92">${scanInner}</g>
+    <text x="2.2" y="1.5" font-size=".75" font-family="Plus Jakarta Sans" fill="#5E1F5A">2</text><text x="21.2" y="1.5" font-size=".75" font-family="Plus Jakarta Sans" fill="#5E1F5A">22</text>`;
+  const swNames = ['Ranking', 'Library', 'DiscoverCircle'];
+  $('swtest').innerHTML = '<div class="sw-row cap"><span></span><span>Ranking</span><span>Library</span><span>Discover</span><span>Plix tag</span></div>' +
+    ['1.5', '1.75', '2'].map(w => `<div class="sw-row${w === W ? ' pick' : ''}"><span class="cap">${w}${w === W ? ' ✓' : ''}</span>` +
+      swNames.map(n => D.huge[n].replace(/stroke-width="1\.5"/g, `stroke-width="${w}"`)).join('') +
+      cu('tag').replace(new RegExp(`stroke-width="${W}"`, 'g'), `stroke-width="${w}"`) + '</div>').join('');
+
+  // 03 base grid
+  $('basegrid').innerHTML = D.samples.map(n => `<div>${aria(hz(n), n)}<span>${n}</span></div>`).join('');
+
+  // 04 pairs + sentence
+  $('pairs').innerHTML = D.pairs.map(([k, h]) => `<div class="pair">
+      <div class="g c">${aria(cu(k), 'Plix ' + D.custom[k].label)}</div><div class="g">${aria(hz(h), 'Hugeicons ' + h)}</div>
+      <div class="s" style="grid-column:1/-1">${cu(k)}${hz(h)}</div>
+      <div class="cap" style="grid-column:1/-1">plix:${k} · ${h}</div></div>`).join('');
+  const sent = [['h', 'Search01'], ['c', 'scan'], ['h', 'Download04'], ['c', 'stack'], ['h', 'Share08'], ['c', 'send'], ['h', 'Bookmark02'], ['c', 'tag'],
+                ['h', 'Folder01'], ['c', 'rank'], ['h', 'Upload04'], ['c', 'celebrate'], ['h', 'Settings01'], ['h', 'FileImport']];
+  $('sentence').innerHTML = sent.map(([t, n]) => t === 'c' ? `<span class="c">${aria(cu(n), 'Plix ' + n)}</span>` : `<span>${aria(hz(n), n)}</span>`).join('');
+
+  // 05 nav panel (light + dark)
+  const order = ['library', 'explore', 'leaderboard', 'me', 'scan'];
+  const labels = { library: 'Library', explore: 'Explore', leaderboard: 'Leaderboard', me: 'Me', scan: 'Scan' };
+  const bar = (sel, meTag) => `<div class="navbar" role="tablist">` + ['library', 'explore', 'leaderboard', 'me'].map(k => {
+      const on = k === sel;
+      const ic = (k === 'me' && meTag) ? `<span class="avatar" style="background:#F7DD5E" aria-hidden="true">🌻</span>` : nv(k, on);
+      return `<span class="${on ? 'on' : ''}" role="tab" aria-selected="${on}">${ic}${labels[k]}</span>`; }).join('') + `</div>`;
+  const themeBlock = (cls, name) => `<div class="theme ${cls}">
+      <div class="cap">${name} · 24 dp, real size</div>
+      <div class="states"><span class="rl">Rest</span>${order.map(k => `<span class="off">${aria(nv(k, false), labels[k] + ' at rest')}</span>`).join('')}
+        <span class="rl">Selected</span>${order.map(k => `<span class="on">${aria(nv(k, true), labels[k] + ' selected')}</span>`).join('')}
+        <span></span>${order.map(k => `<span style="color:var(--mut2)">${labels[k]}</span>`).join('')}</div>
+      <div style="display:grid;gap:16px;align-content:start">
+        <div class="cap">Library · Scan extended</div>
+        <div class="phone-bot"><div class="spacer"></div><div class="fab">${nv('scan', true)}Scan</div>${bar('library')}</div>
+        <div class="cap">Explore · scrolling down, Scan shrinks</div>
+        <div class="phone-bot"><div class="spacer"></div><div class="fab mini" role="img" aria-label="Scan, collapsed">${nv('scan', true)}</div>${bar('explore')}</div>
+        <div class="cap">Me · signed in, Tag as the icon · no Scan here</div>
+        <div class="phone-bot">${bar('me', true)}</div>
+        <div class="cap">S12 Document · the same button reads Add pages</div>
+        <div class="phone-bot" style="height:72px"><div class="fab" style="bottom:8px">${cu('stack')}Add pages</div></div>
+      </div></div>`;
+  $('navpanel').innerHTML = themeBlock('light', 'Light') + themeBlock('dark', 'Dark');
+
+  // 06 size test: real bitmaps at 24 / 48 / 72
+  const rows = [['nav', 'library', 0], ['nav', 'library', 1], ['nav', 'explore', 1], ['nav', 'me', 1], ['nav', 'leaderboard', 1], ['nav', 'scan', 1],
+                ['c', 'tag'], ['c', 'stack'], ['c', 'send'], ['c', 'celebrate'], ['h', 'Search01']];
+  const src = r => r[0] === 'nav' ? nv(r[1], r[2]) : r[0] === 'c' ? cu(r[1]) : hz(r[1]);
+  const nm = r => r[0] === 'nav' ? `nav/${r[1]}${r[2] ? '-filled' : ''}` : r[0] === 'c' ? `custom/${r[1]}` : `Hugeicons ${r[1]}`;
+  $('sizerows').innerHTML = rows.map((r, i) => `<div class="sz-row"><div class="real"><span style="color:#1A151A">${src(r)}</span><span class="nm">${nm(r)}</span></div>` +
+    [24, 48, 72].map(px => `<canvas data-i="${i}" data-px="${px}" width="${px}" height="${px}" role="img" aria-label="${nm(r)} at ${px} px"></canvas>`).join('') + '</div>').join('');
+  document.querySelectorAll('#sizerows canvas').forEach(cv => {
+    const r = rows[+cv.dataset.i], px = +cv.dataset.px;
+    const svg = src(r).replace(/currentColor/g, '#1A151A').replace('width="24" height="24"', `width="${px}" height="${px}"`);
+    const img = new Image();
+    img.onload = () => { const c = cv.getContext('2d'); c.fillStyle = '#fff'; c.fillRect(0, 0, px, px); c.drawImage(img, 0, 0, px, px); };
+    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  });
+
+  // 07 screen map
+  const glyph = name => {
+    const first = name.split(/\s*\/\s*|\s+\(/)[0].trim();
+    if (first.startsWith('plix:')) { const k = first.slice(5).split(' ')[0]; return { cls: 'custom', svg: cu(k) }; }
+    if (first === 'plix nav') return { cls: 'custom', svg: nv('library', true) };
+    if (D.huge[first]) return { cls: '', svg: hz(first) };
+    return { cls: '', svg: '<span class="na" aria-hidden="true"></span>' };
+  };
+  $('mapgrid').innerHTML = D.screens.map(([id, title, items]) => `<div class="scr"><h5><b>${id}</b>${title}</h5><ul>` +
+    (items.length ? items.map(([what, name]) => { const gl = glyph(name); return `<li class="${gl.cls}">${gl.svg}<span>${what}<em>${name}</em></span></li>`; }).join('')
+                  : '<li><span class="na"></span><span>No icons. Logo only.</span></li>') + '</ul></div>').join('');
+
+  // 08 rules
+  const R = [
+    ['do', 'One weight', 'Hugeicons and Plix icons both at 1.75. Never mix 1.5 and 1.75 on one screen.', hz('Search01') + cu('scan') + hz('Share08')],
+    ['dont', 'No lock for earned app icons', '"Unlock" is a banned word, so not-yet-earned icons show celebrate and how to earn them.', hz('Lock') + '<span style="font:700 20px/1 Plix Sans;color:#C42B3A">→</span>' + cu('celebrate')],
+    ['do', 'Filled means selected', 'Only nav tabs (and Scan on Orchid) use filled glyphs. Everything else stays outline.', `<span style="color:#93398C">${nv('explore', 1)}</span>${nv('explore', 0)}`],
+    ['dont', 'No Hugeicons Tag for subjects', 'Tag means the person in Plix. Subjects use BookOpen01 and app icons use DashboardSquare02.', hz('Tag01') + '<span style="font:700 20px/1 Plix Sans;color:#C42B3A">→</span>' + hz('BookOpen01')],
+    ['do', 'Official marks stay official', 'Use the Google "G" for sign-in and the Google Play badge on W01 exactly as Google supplies them. Hugeicons\' Google glyph is not used.', '<span class="cap" style="color:#1E7F55">Official asset files only</span>'],
+    ['dont', 'No fire, stars or trophies', 'Fire reads as streaks and trophies read as winners. Plix thanks people instead: rank, celebrate.', cu('rank') + cu('celebrate')],
+  ];
+  $('rulespanel').innerHTML = R.map(([t, h, p, demo]) => `<div class="rule ${t}"><div class="tagl">${t === 'do' ? 'Do' : 'Don\'t'} · ${h}</div><div class="demo">${demo}</div><p>${p}</p></div>`).join('');
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S33 Viewer · A The pile</title>
+<!-- Phase 06 slice 2 · Direction A "The pile". Demo data only. A full-screen task surface: no nav bar, no Scan.
+     Grounded in: Xodo (the PDF fills the screen under one thin bar), Genius Scan (a small "1/4" counter chip, here the tap-to-jump control),
+     Kindle (nothing else on screen while you read). The pages are the same paper as everywhere else, on a quiet grey ground. -->
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/fonts.css">
+<link rel="stylesheet" href="../_shared/emoji.css">
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/tokens.css">
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/components.css">
+<link rel="stylesheet" href="../_shared/app.css">
+<link rel="stylesheet" href="../_shared/nav.css">
+<link rel="stylesheet" href="../_shared/pile.css">
+<link rel="stylesheet" href="../_shared/slice-2/s2.css">
+<style>
+  body.app { grid-template-rows: var(--plix-space-8) minmax(0, 1fr) auto auto; }
+  .px-appbar__title { -webkit-line-clamp: 2; /* the viewer has no other place for the title, so it gets two lines */ font: var(--plix-type-title-medium-weight) var(--plix-type-title-medium-size)/var(--plix-type-title-medium-line) var(--plix-font-sans); }
+  .app-main, .scroll { background: var(--plix-surface-container); }
+  .app-bar .px-appbar { box-shadow: inset 0 calc(var(--plix-border-hairline) * -1) 0 var(--plix-line); }
+  .pages { display: grid; gap: var(--plix-space-5); padding: var(--plix-space-5) var(--plix-space-5) var(--plix-space-14); }
+  .pages .paper { box-shadow: 0 var(--plix-border-hairline) var(--plix-space-1) color-mix(in srgb, var(--plix-scrim) 10%, transparent); }
+  .zoom { overflow: hidden; padding: 0; }
+  .pages .paper::before { content: "Shared on Plix by " var(--stamp) " · useplix.app"; z-index: 1; max-width: 60%; text-align: right; position: absolute; top: auto; left: auto; right: var(--plix-space-5); bottom: var(--plix-space-1); pointer-events: none; color: var(--plix-grey-600); font: var(--plix-type-label-small-weight) var(--plix-type-label-small-size)/var(--plix-type-label-small-line) var(--plix-font-sans); } /* the footer stamp on published PDFs (FR-PUB-23) */
+  .zoom .paper { width: 200%; margin: calc(var(--plix-space-14) * -1) 0 0 -46%; border-radius: 0; }
+  .counter { position: absolute; left: 50%; bottom: var(--plix-space-6); z-index: 5; transform: translateX(-50%); appearance: none; border: 0; cursor: pointer; }
+  .counter:focus-visible { outline: var(--plix-state-focus-ring-width) solid var(--plix-focus); outline-offset: var(--plix-state-focus-ring-offset); }
+  .zoomchip { position: absolute; right: var(--plix-space-6); bottom: var(--plix-space-6); z-index: 5; }
+  .bar { display: grid; gap: var(--plix-space-3); padding: var(--plix-space-5) var(--plix-inset-screen) var(--plix-space-4); background: var(--plix-background); box-shadow: inset 0 var(--plix-border-hairline) 0 var(--plix-line); }
+  .bar p { margin: 0; color: var(--plix-ink-muted); text-align: center; font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); }
+  body > .app-gesture { background: var(--plix-background); }
+  body > .app-gesture.viewer-gesture--on-grey { background: var(--plix-surface-container); }
+  .loading { display: grid; justify-items: center; gap: var(--plix-space-5); padding: var(--plix-space-5); }
+  .loading .px-skel { background: var(--plix-background); /* a blank page on the viewer's grey ground */ width: 100%; aspect-ratio: 1 / 1.414; border-radius: var(--plix-radius-thumbnail); }
+  .px-banner--offline { position: relative; z-index: 1; }
+</style>
+</head>
+<body>
+<script src="../_shared/icons.js"></script>
+<script src="../_shared/data.js"></script>
+<script src="../_shared/slice-2/s2-data.js"></script>
+<script src="../_shared/pages.js"></script>
+<script src="../_shared/nav.js"></script>
+<script src="../_shared/app.js"></script>
+<script src="../_shared/common.js"></script>
+<script src="../_shared/pile.js"></script>
+<script src="../_shared/slice-2/s2.js"></script>
+<script>
+  const { icon, esc, params, offline, loading } = P;
+  const v = S2.v;
+  const shared = v === 'shared' || v === 'shared-saved';
+  const r = shared ? S2.D.shared[0].r : S2.D.resource;
+  const at = v === 'zoom' ? 3 : 1;
+  const n = Math.min(r.pages, 6);
+  // the viewer's page art prints this document's real "Page n of N" footer (core pages.js opt.pages)
+  if (r.by && r.by.h) document.documentElement.style.setProperty('--stamp', JSON.stringify(r.by.h));
+  PlixPages.register(r.id, Object.assign({ code: r.code }, r.spec, { pages: r.pages }));
+
+  P.mount({
+    screen: 'S33', dir: 'a',
+    render: () => `
+      <div class="app-bar"><div class="px-appbar"><button class="px-iconbtn px-sl px-focusable" aria-label="Close viewer" data-back>${icon('back')}</button>
+        <h1 class="px-appbar__title" dir="auto">${esc(r.title)}</h1>
+        <div class="px-appbar__actions"><button class="px-iconbtn px-sl px-focusable" aria-label="Share" data-note="Android share sheet">${icon('share')}</button></div></div></div>
+      ${offline ? P.offlineBanner() : ''}
+      ${loading ? `<div class="loading" role="status" aria-label="Opening ${esc(r.title)}"><span class="px-skel"></span></div>`
+        : v === 'zoom' ? `<div class="pages zoom">${P.paper(r.id, 2, 'paper--m', `${r.title}, page 3, zoomed to 200%`)}</div>`
+        : `<div class="pages">${Array.from({ length: n }, (_, i) => P.paper(r.id, i, 'paper--m', `${r.title}, page ${i + 1} of ${r.pages}`)).join('')}</div>`}`,
+    after: () => {
+      S2.noNav();
+      const main = document.querySelector('.app-main');
+      if (!loading) main.insertAdjacentHTML('beforeend', `<button class="px-counter px-hit counter plix-num" aria-label="${esc(`Page ${at} of ${r.pages}. Go to page`)}" data-jump>${P.num(at)} / ${P.num(r.pages)}</button>
+        ${v === 'zoom' ? '<span class="px-counter zoomchip plix-num" aria-hidden="true">200%</span>' : ''}`);
+      if (shared) document.body.insertAdjacentHTML('beforeend', `<div class="bar">${v === 'shared-saved'
+        ? `<button class="px-btn px-btn--tonal px-btn--block px-sl px-focusable" data-open-doc="mth101">${icon('checkCircle')}In your Library · Open</button>`
+        : `<button class="px-btn px-btn--filled px-btn--block px-sl px-focusable" data-save>Save to my Library</button><p>Becomes your own document. Add pages, organise it, publish it.</p>`}</div>`);
+      document.body.insertAdjacentHTML('beforeend', '<div class="app-gesture" aria-hidden="true"><i></i></div>');
+      if (!shared) document.querySelector('body > .app-gesture').classList.add('viewer-gesture--on-grey');
+      document.querySelector('[data-back]').addEventListener('click', () => history.length > 1 ? history.back() : S2.go('S32'));
+      document.querySelector('[data-jump]')?.addEventListener('click', () => jump());
+      document.querySelector('[data-save]')?.addEventListener('click', () => S2.go('S33', { v: 'shared-saved' }));
+      function jump() {
+        const l = S2.layer(document, S2.dialog({ title: 'Go to page', field: S2.field({ label: 'Page', value: '12', helper: `1 to ${P.num(r.pages)}`, state: 'focus' }),
+          actions: [{ label: 'Cancel' }, { label: 'Go', kind: 'filled' }] }));
+        l.querySelectorAll('.px-dialog .px-btn').forEach((b) => b.addEventListener('click', () => l.remove()));
+      }
+      if (v === 'jump') jump();
+    }
+  });
+</script>
+</body>
+</html>

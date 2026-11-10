@@ -1,0 +1,49 @@
+/* n020 bench: the page around the phone, and the phone itself (geometry from n004 / device.html). Tokens only. */
+html, body { height: auto; min-height: 100%; }
+body.n20-page { margin: 0; background: var(--plix-background); color: var(--plix-ink); font-family: var(--plix-font-sans); overflow-x: hidden; }
+.n20-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 420px; min-height: 100vh; }
+.n20-stagecol { display: flex; align-items: center; justify-content: center; padding: var(--plix-space-8); min-width: 0; box-sizing: border-box; position: sticky; top: 0; height: 100vh; }
+.n20-panel { padding: var(--plix-space-10) var(--plix-space-9); }
+@media (max-width: 860px) {
+  .n20-wrap { grid-template-columns: minmax(0, 1fr); }
+  .n20-panel { order: -1; padding: var(--plix-space-9) var(--plix-inset-screen) var(--plix-space-4); }
+  .n20-stagecol { position: static; height: auto; padding: var(--plix-space-6) var(--plix-inset-screen) var(--plix-space-10); }
+}
+.n20-h1 { margin: 0; font: var(--plix-type-headline-medium-weight) var(--plix-type-headline-medium-size)/var(--plix-type-headline-medium-line) var(--plix-font-sans); letter-spacing: var(--plix-type-headline-medium-tracking); }
+.n20-sub { margin: var(--plix-space-3) 0 0; color: var(--plix-ink-muted); font: var(--plix-type-body-medium-weight) var(--plix-type-body-medium-size)/var(--plix-type-body-medium-line) var(--plix-font-sans); }
+.n20-seg { margin-top: var(--plix-space-8); }
+.n20-actions { display: flex; align-items: center; gap: var(--plix-space-8); margin-top: var(--plix-space-6); }
+.n20-toggle { display: flex; align-items: center; gap: var(--plix-space-4); min-height: var(--plix-touch-target); font: var(--plix-type-body-medium-weight) var(--plix-type-body-medium-size)/var(--plix-type-body-medium-line) var(--plix-font-sans); }
+.n20-vers { list-style: none; margin: var(--plix-space-9) 0 0; padding: 0; display: grid; gap: var(--plix-space-9); }
+.n20-ver h2 { margin: 0; font: var(--plix-type-title-large-weight) var(--plix-type-title-large-size)/var(--plix-type-title-large-line) var(--plix-font-sans); }
+.n20-ver p { margin: var(--plix-space-2) 0 0; color: var(--plix-ink-muted); text-wrap: pretty; font: var(--plix-type-body-medium-weight) var(--plix-type-body-medium-size)/var(--plix-type-body-medium-line) var(--plix-font-sans); }
+.n20-ver p.n20-mine { margin-top: var(--plix-space-4); color: var(--plix-ink); }
+.n20-ver p.n20-mine b { font-weight: var(--plix-weight-semibold); }
+.n20-ver__pick { display: flex; align-items: center; gap: var(--plix-space-5); margin-top: var(--plix-space-5); }
+.n20-ver__status { color: var(--plix-ink-muted); font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); }
+.n20-load { padding: var(--plix-space-10) var(--plix-inset-screen); color: var(--plix-ink-muted); }
+
+/* phone: iPhone 18 Pro screen, 402 × 874 pt (bezel drawn as an approximation, like device.html) */
+.n20-fit { position: relative; flex: none; }
+.n20-phone { position: absolute; left: 0; top: 0; width: 402px; height: 874px; padding: var(--plix-space-5); border-radius: 68px; background: var(--plix-grey-1000); transform-origin: 0 0; box-sizing: content-box; box-shadow: 0 0 0 var(--plix-border-strong) var(--plix-grey-800); }
+.n20-glass { position: relative; width: 402px; height: 874px; border-radius: 56px; overflow: hidden; background: var(--plix-background); color: var(--plix-ink); isolation: isolate; }
+.n20-sbar { position: absolute; left: 0; right: 0; top: 0; height: 59px; display: grid; grid-template-columns: minmax(0, 1fr) 126px minmax(0, 1fr); align-items: center; justify-items: center; z-index: 5; font: var(--plix-type-title-small-weight) var(--plix-type-title-medium-size)/1 var(--plix-font-sans); }
+.n20-sbar__time { padding-left: var(--plix-space-6); }
+.n20-island { width: 126px; height: 37px; border-radius: var(--plix-radius-full); background: var(--plix-grey-1000); }
+.n20-sbar__icons { display: flex; align-items: center; gap: var(--plix-space-3); padding-right: var(--plix-space-4); }
+.n20-sbar__icons svg { display: block; height: 12px; width: auto; }
+.n20-home { position: absolute; left: 0; right: 0; bottom: 0; height: 34px; display: grid; place-items: center; z-index: 5; pointer-events: none; }
+.n20-home i { width: 134px; height: 5px; border-radius: var(--plix-radius-full); background: var(--plix-ink); }
+.n20-glass > .app-main { position: absolute; left: 0; right: 0; top: 59px; bottom: 34px; }
+.n20-stage { position: relative; flex: 1 1 auto; min-height: 0; overflow: hidden; z-index: 1; }
+.n20-layer { position: absolute; inset: 0; display: flex; flex-direction: column; min-height: 0; }
+.n20-layer[hidden] { display: none; }
+.n20-layer .s1-scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; }
+.n20-glass .s1-foot { position: relative; z-index: 3; justify-content: space-between; }
+.n20-glass .s1-foot .s02-skip, .n20-glass .s1-foot .s1-skip { margin-left: calc(var(--plix-button-text-padding-x) * -1); }
+.n20-glass .s1-foot .px-btn--filled { margin-left: auto; }
+.n20-harvest { position: fixed; left: -9999px; top: 0; width: 402px; height: 781px; border: 0; visibility: hidden; }
+
+/* B: the stickers that travel with you, in the empty end of the back row of S03 and S04 */
+.n20-carried { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
+.n20-carried img { position: absolute; display: block; width: var(--plix-space-9); height: var(--plix-space-9); transform-origin: 0 0; }

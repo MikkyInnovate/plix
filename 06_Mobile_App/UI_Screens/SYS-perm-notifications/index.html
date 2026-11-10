@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SYS-perm Notification ask · Slice 1</title>
+<!-- Phase 06 slice 1 · SYS-perm. Plix's own pre-permission sheet before the Android 13 dialog (not drawn). First asked on S41 In review or Live (PM 2026-11-06): the S41 sheet hands over to it. Copy from voice-and-tone 4.13 plus the S41 reason. Art: 05b not-permission. -->
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/fonts.css">
+<link rel="stylesheet" href="../_shared/emoji.css">
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/tokens.css">
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/components.css">
+<link rel="stylesheet" href="../_shared/app.css">
+<link rel="stylesheet" href="../_shared/nav.css">
+<link rel="stylesheet" href="../_shared/pile.css">
+<link rel="stylesheet" href="../_shared/slice-1/s1.css">
+</head>
+<body>
+<script src="../_shared/icons.js"></script>
+<script src="../_shared/data.js"></script>
+<script src="../_shared/pages.js"></script>
+<script src="../_shared/nav.js"></script>
+<script src="../_shared/app.js"></script>
+<script src="../_shared/common.js"></script>
+<script src="../_shared/pile.js"></script>
+<script src="../_shared/slice-1/s1.js"></script>
+<script src="../_shared/slice-1/s41.js"></script>
+<script src="../_shared/slice-1/doc.js"></script>
+<script>
+(() => {
+  // SYS-perm · the notification pre-permission sheet (PM 2026-11-06, inspector #11): the first ask comes on S41, once there is
+  // something to be told about. Never at cold start, never between Publish and the form.
+  // Variants: review (first publish goes to review: over S41 In review) · live (first publish goes live: over S41 after Peek is closed)
+  // The second chance is Slice 2's inline prompt on S16 (v=ask), not this sheet. Allow hands off to the Android 13 dialog, which Plix doesn't draw.
+  const { v, btn, art } = S1;
+  const live = v === 'live';
+  // The S41 sheet hands over to the ask (same sheet, the content swaps), so two sheets never stack: the backdrop is S12, already published.
+  const backdrop = '../S12-first-document/index.html?v=live';
+  const title = live ? 'We’ll tell you when your notes help people' : 'We’ll tell you when it’s live';
+  const head = `<div class="s1-center">${art('not-permission', 's1-sheet__art')}
+    <h2 class="s1-sheet__title">${title}</h2><p class="s1-sheet__text">Get told when someone sends you a file or your notes help people.</p></div>`;
+  const foot = `${btn('Allow', 'filled', { block: true })}${btn('Not now', 'text', { block: true })}<p class="px-sheet__small">Nothing else. No reminders.</p>`;
+  S1.sheet({ screen: 'SYS-perm', label: 'Notifications', backdrop, head, body: '', foot });
+})();
+</script>
+</body>
+</html>

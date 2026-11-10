@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S20 Scanner, Plix's parts · Slice 1</title>
+<!-- Phase 06 slice 1 · S20. ML Kit's scanner is system UI and is not drawn. These frames are only Plix's parts: first-run download, the fallback scanner (phones without Play services or under 1.7 GB RAM), its camera ask and denial, and no scanner. Refs: Files by Google / Drive scan (ML Kit look), Evernote (one shutter between close and done). Demo data. -->
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/fonts.css">
+<link rel="stylesheet" href="../_shared/emoji.css">
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/tokens.css">
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/components.css">
+<link rel="stylesheet" href="../_shared/app.css">
+<link rel="stylesheet" href="../_shared/nav.css">
+<link rel="stylesheet" href="../_shared/pile.css">
+<link rel="stylesheet" href="../_shared/slice-1/s1.css">
+</head>
+<body>
+<script src="../_shared/icons.js"></script>
+<script src="../_shared/data.js"></script>
+<script src="../_shared/pages.js"></script>
+<script src="../_shared/nav.js"></script>
+<script src="../_shared/app.js"></script>
+<script src="../_shared/common.js"></script>
+<script src="../_shared/pile.js"></script>
+<script src="../_shared/slice-1/s1.js"></script>
+<script src="../_shared/slice-1/s41.js"></script>
+<script src="../_shared/slice-1/doc.js"></script>
+<script>
+(() => {
+  // S20 Scanner · only Plix's parts. The ML Kit Document Scanner is system UI and is not drawn here.
+  // Entry: Scan (Library, Explore) and Add pages (S12) open ML Kit directly. No pre-scan hint: it would add a tap before every class.
+  // Hand-off: ML Kit returns the pages → S21 Save sheet. Cancel in ML Kit → back where you were, nothing saved, no message.
+  // Variants: download (first run, module) · camera (fallback scanner, our own camera UI) · ask (camera pre-ask, fallback only) · denied · none (no scanner at all)
+  const { v, btn, ib, art, progress } = S1;
+  const { icon } = P;
+  const from = '../S10-library/a-pile.html?state=populated';
+  if (v === 'camera') {
+    const doc = P.data.docs[0];
+    document.body.classList.add('px-surface', 'app', 's1-static');
+    document.body.dataset.theme = 'dark';
+    document.body.innerHTML = `<main class="s1-cam" aria-label="Scanner">
+      <div class="s1-cam__bar">${ib('close', 'Close scanner')}${ib('flash', 'Flash off')}</div>
+      <div class="s1-cam__view">${P.docPaper(doc, 4, 's1-cam__page paper--m', 'Page in view')}<span class="s1-cam__edge" aria-hidden="true"></span><span class="s1-cam__hint" role="status">Fit the page in the frame</span></div>
+      <div class="s1-cam__ctrl"><span class="s1-cam__thumbs">${P.docPaper(doc, 3, 'paper--s', 'Last page captured')}<span class="s1-cam__count" aria-label="3 pages captured">3</span></span>
+        <button type="button" class="s1-cam__shutter px-focusable" aria-label="Capture page"></button>${btn('Done', 'text', { cls: 's1-cam__done' })}</div></main>`;
+    window.PlixPages.hydrate(); window.__s1Ready = true;
+    return;
+  }
+  const C = {
+    download: { head: `<h2 class="s1-sheet__title">Getting the scanner ready</h2><p class="s1-sheet__text">This happens once, the first time you scan.</p>`, body: `<div class="s1-gap--s"></div>${progress(0, 'Getting the scanner ready', { cls: 'px-progress--indeterminate', indet: true })}<div class="s1-gap--s"></div>`, foot: btn('Cancel', 'text', { block: true }) },
+    ask: { art: 's20-camera-ask', title: 'Scan with your camera', text: 'This phone uses Plix’s own scanner, so it needs the camera. Only while you scan.', foot: btn('Continue', 'filled', { block: true }) + btn('Import instead', 'text', { block: true }) },
+    denied: { art: 's20-camera-denied', title: 'The camera is off for Plix', text: 'Import a PDF instead. Nothing was lost. You can turn the camera on in Settings.', foot: btn('Import', 'filled', { block: true, icon: 'fileImport' }) + btn('Open Settings', 'text', { block: true }) },
+    none: { art: 's20-no-scanner', title: 'Scanning isn’t available on this phone', text: 'Import a PDF instead.', foot: btn('Import', 'filled', { block: true, icon: 'fileImport' }) + btn('Not now', 'text', { block: true }) }
+  };
+  const c = C[v] || C.download;
+  const head = c.head || `<div class="s1-center">${art(c.art, 's1-sheet__art')}<h2 class="s1-sheet__title">${c.title}</h2><p class="s1-sheet__text">${c.text}</p></div>`;
+  S1.sheet({ screen: 'S20', label: c.title || 'Getting the scanner ready', backdrop: from, head, body: c.body || '', foot: c.foot });
+})();
+</script>
+</body>
+</html>

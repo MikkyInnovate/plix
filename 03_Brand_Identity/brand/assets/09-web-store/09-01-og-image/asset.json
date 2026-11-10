@@ -1,0 +1,155 @@
+{
+  "id": "09.01",
+  "name": "Share-link OG image (W01)",
+  "presets": [
+    "og"
+  ],
+  "theme": "light",
+  "status": "Done: V3 (Mikky)",
+  "picked": "V3",
+  "created": "2026-11-04",
+  "category": "09-web-store",
+  "size": "1200 × 630 JPG ≤ 300 KB (aim ≤ 100 KB)",
+  "use": "Every shared resource link in WhatsApp and X. Slots: {title} {size} {pages} {handle} {emoji} {tagColour}",
+  "copy": "Shared by @tolu on Plix",
+  "draft": false,
+  "ab": "A is art-first on an Orchid ground with text right. B is text-first on white with the art right (closest to the skill test).",
+  "example": "Title, size, pages and @tolu are examples from voice-and-tone §4.15. @tolu is the example persona; the app renders the real handle live (Phase 07).",
+  "kit": false,
+  "kitNote": null,
+  "kitImages": null,
+  "variations": {
+    "A": {
+      "idea": "Card tier: the 05b W01 scene on Orchid 100 (key art left, Tag inside the centre square), live text on the right, lockup on a white plate.",
+      "images": [
+        {
+          "src": "A.png",
+          "label": "1200 × 630",
+          "from": "variations/A/og.html",
+          "preset": "og",
+          "theme": "light",
+          "size": "1200 × 630",
+          "verify": "1200x630 OK export≈49KB/300KB OK",
+          "check": "pass"
+        }
+      ]
+    },
+    "B": {
+      "idea": "On white: lockup, title, size and the uploader Tag chip on the left, the W01 page-and-Tag sheet on the right.",
+      "images": [
+        {
+          "src": "B.png",
+          "label": "1200 × 630",
+          "from": "variations/B/og.html",
+          "preset": "og",
+          "theme": "light",
+          "size": "1200 × 630",
+          "verify": "1200x630 OK export≈52KB/300KB OK",
+          "check": "pass"
+        }
+      ]
+    }
+  },
+  "emoji": {
+    "font": "Noto Color Emoji",
+    "licence": "SIL Open Font License 1.1",
+    "source": "github.com/googlefonts/noto-emoji",
+    "file": "brand/assets/_tools/fonts/NotoColorEmoji-Regular.ttf"
+  },
+  "generator": "brand/assets/_src/gen.mjs",
+  "updated": "2026-11-04",
+  "rendered": "2026-11-04T13:23:05.994Z",
+  "pmPick": null,
+  "pmReason": "The uploader Tag is a live chip rendered per share and the lockup sits on an approved ground with no plate; A’s art bakes @tolu.",
+  "pickedBy": "Mikky, 2026-11-05 (Round 2)",
+  "finals": [
+    "final/09-01-og-image-og@1x.jpg",
+    "final/09-01-og-image-og@2x.jpg",
+    "final/09-01-og-image-square-crop-preview.png",
+    "final/09-01-og-image-long-title-square-crop-preview.png"
+  ],
+  "finalised": "2026-11-05",
+  "round2": {
+    "kept": [
+      "V3"
+    ],
+    "decision": "Mikky picked V3 Type-led editorial (2026-11-05). V1 and V2 not picked. Fixed for the square crop: the lockup, {title}, {size} · {pages} and the Tag now sit inside the centred 630 × 630. Finals in final/.",
+    "round": 2,
+    "opened": "2026-11-04",
+    "refs": "16-id-team/_round2-refs/refs.md (Mikky's references; structure only, creators not verified)",
+    "why": "Mikky flagged the text-left/art-right layout as generic; Round 2 brings in the ID-card language.",
+    "recommendation": "V3",
+    "recommendReason": "Picked by Mikky (2026-11-05). Original recommendation was V1: an Orchid flood stands out in a WhatsApp chat full of white previews, the title is the biggest thing, and the uploader badge sits in the centre square, so the small square thumbnail still shows a person. V3 is the strongest type; its Tag first landed outside the square crop, now fixed.",
+    "generator": "brand/assets/_src/round2-16-09.mjs",
+    "photos": null,
+    "versions": [
+      {
+        "id": "V1",
+        "name": "Hanging badge",
+        "why": "The uploader hangs in as a badge, so every shared link carries a person, not just a file.",
+        "idea": "Orchid 500. Big white {title} and {size} · {pages} on the left. A white badge drops in on an Orchid 800 lanyard from the top edge: \"Shared by\", the {emoji} avatar on {tagColour}, {handle}, a {tagColour} band. L3 lockup bottom-right.",
+        "images": [
+          {
+            "src": "V1.png",
+            "label": "1200 × 630",
+            "size": "1200 × 630",
+            "from": "variations/V1/index.html",
+            "preset": "og",
+            "verify": "1200x630 OK export≈50KB/300KB OK",
+            "check": "pass"
+          }
+        ]
+      },
+      {
+        "id": "V2",
+        "name": "Hi, I'm {title}",
+        "why": "The document introduces itself (\"Hi, I'm MTH 101 past questions\"), the same joke as the ID.",
+        "idea": "Orchid 100 with a ghost wall of \"hi\". A white landscape name badge: \"Hi, I'm\" with a star doodle, {title} in an Orchid 500 label bar, \"shared by\" + the Tag chip, {size} · {pages}, L1 lockup.",
+        "images": [
+          {
+            "src": "V2.png",
+            "label": "1200 × 630",
+            "size": "1200 × 630",
+            "from": "variations/V2/index.html",
+            "preset": "og",
+            "verify": "1200x630 OK export≈72KB/300KB OK",
+            "check": "pass"
+          }
+        ]
+      },
+      {
+        "id": "V3",
+        "name": "Type-led editorial",
+        "why": "The title as a poster: biggest possible type for thumbnail size, the Tag stuck on like a sticker.",
+        "idea": "Orchid 900. One column inside the centred 630 × 630 square (so WhatsApp's square thumbnail keeps it all): L3 lockup, {title} in white (1–3 lines, the column flows), an Orchid 300 rule, {size} · {pages} in Orchid 200, then the Tag chip stuck on at −8° as a die-cut sticker. \"notes\" runs up the left edge and down the right as ghost structure.",
+        "images": [
+          {
+            "src": "V3.png",
+            "label": "1200 × 630",
+            "size": "1200 × 630",
+            "from": "variations/V3/index.html",
+            "preset": "og",
+            "verify": "1200x630 OK export≈48KB/300KB OK",
+            "check": "pass"
+          },
+          {
+            "src": "V3-long-title.png",
+            "label": "Long-title test (3 lines)",
+            "size": "1200 × 630",
+            "from": "variations/V3/long-title.html",
+            "preset": "og",
+            "verify": "1200x630 OK export≈57KB/300KB OK",
+            "check": "pass"
+          }
+        ]
+      }
+    ],
+    "rendered": "2026-11-05T04:47:05.456Z",
+    "finals": [
+      "final/09-01-og-image-og@1x.jpg",
+      "final/09-01-og-image-og@2x.jpg",
+      "final/09-01-og-image-square-crop-preview.png",
+      "final/09-01-og-image-long-title-square-crop-preview.png"
+    ]
+  }
+}

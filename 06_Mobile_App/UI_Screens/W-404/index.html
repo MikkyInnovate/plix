@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found · Plix</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../../03_Brand_Identity/shared/brand/logo/favicon/favicon.svg" type="image/svg+xml">
+<!-- Phase 06 slice 3 · the 404 for every web route (unknown /r/<slug>, W02, W03), in the DS web shell (CR-23). 05b w-404. The headline is a draft, not yet in the copy deck. -->
+<link rel="stylesheet" href="../_shared/slice-3/web/web.css">
+</head>
+<body class="px-surface">
+<a class="w-skip" href="#main">Skip to content</a>
+<div class="px-web w-page">
+  <header class="px-web__header"><a class="px-web__logo" href="/"><picture><source data-dark srcset="../../../03_Brand_Identity/shared/brand/logo/lockup/plix-lockup-horizontal-on-dark.svg" media="(prefers-color-scheme: dark)"><img data-logo src="../../../03_Brand_Identity/shared/brand/logo/lockup/plix-lockup-horizontal.svg" alt="Plix" width="71" height="28"></picture></a></header>
+  <main class="px-web__main" id="main" data-main></main>
+  <footer class="px-web__footer"><ul class="px-web__links"><li><a href="/terms">Terms</a></li><li><a href="/privacy">Privacy</a></li><li><a href="../W02-takedown/index.html">Takedown</a></li></ul></footer>
+</div>
+<script src="../_shared/slice-3/web/web.js"></script>
+<script>
+  var th = W.theme, st = W.state, main = document.querySelector('[data-main]');
+  var art = function (id, w) { return '<img src="../../../05b_Illustration/svg/' + id + (th === 'dark' ? '-dark' : '') + '.svg" alt="" width="' + (w || 240) + '">'; };
+  var ic = { tick: '<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg>',
+    warn: '<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm-8-80V80a8,8,0,0,1,16,0v56a8,8,0,0,1-16,0Zm20,36a12,12,0,1,1-12-12A12,12,0,0,1,140,172Z"/></svg>' };
+  var field = function (label, o) { o = o || {}; var cls = o.cls || ''; return '<label class="px-field ' + cls + '"><span class="px-field__label">' + label + '</span><span class="px-field__box">' +
+    (o.area ? '<textarea placeholder="' + (o.ph || '') + '"' + (o.hid ? ' aria-describedby="' + o.hid + '"' : '') + '>' + (o.value || '') + '</textarea>' : '<input type="' + (o.type || 'text') + '" value="' + (o.value || '') + '" placeholder="' + (o.ph || '') + '"' + (cls.indexOf('is-error') > -1 ? ' aria-invalid="true"' : '') + (o.hid ? ' aria-describedby="' + o.hid + '"' : '') + (o.id ? ' id="' + o.id + '"' : '') + ' autocomplete="' + (o.ac || 'off') + '">') +
+    '</span>' + (o.helper ? '<span class="px-field__helper" id="' + o.hid + '">' + (cls.indexOf('is-error') > -1 ? ic.warn : '') + '<span>' + o.helper + '</span></span>' : '') + '</label>'; };
+  var check = function (type, name, label, checked, helper) { return '<label class="px-check' + (helper ? ' px-check--top' : '') + '"><input type="' + type + '" class="px-check__input" name="' + name + '"' + (checked ? ' checked' : '') + '><span class="px-check__box' + (type === 'radio' ? ' px-check__box--radio' : '') + '">' + (type === 'radio' ? '' : ic.tick) + '</span><span class="px-check__text"><span>' + label + '</span>' + (helper ? '<span class="px-check__helper">' + helper + '</span>' : '') + '</span></label>'; };
+  var btn = function (kind, label, o) { o = o || {}; return '<button type="' + (o.submit ? 'submit' : 'button') + '" class="px-btn px-btn--' + kind + ' px-sl px-focusable"' + (o.disabled ? ' disabled' : '') + (o.busy ? ' aria-busy="true"' : '') + '>' + (o.busy ? '<span class="px-spinner" aria-hidden="true"></span>' : (o.icon || '')) + label + '</button>'; };
+  var play = '<a class="w-play" href="https://play.google.com/store/apps/details?id=PLIX_APP_ID"><img src="../../../03_Brand_Identity/brand/assets/_tools/google-play/en_badge_web_generic.png" alt="Get it on Google Play" width="145" height="56"></a>';
+  var back = '<p class="w-back"><a class="w-link" href="/">Back to Plix</a></p>';
+  var err = function (msg) { return '<div class="px-banner px-banner--error" role="alert">' + ic.warn + '<span class="px-banner__msg">' + msg + '</span></div>'; };
+  document.addEventListener('submit', function (e) { e.preventDefault(); });
+  main.innerHTML = '<div class="px-empty w-state">' + art('w-404') + '<h1 class="px-empty__head">We can’t find that page.</h1><p class="px-empty__body">Check the link, or find notes from students in the Plix app.</p><div class="px-empty__actions">' + play + '</div></div>';
+
+</script>
+</body>
+</html>

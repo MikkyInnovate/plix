@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S01b Intro · Slice 1</title>
+<!-- Phase 06 slice 1 · S01b intro (Mikky 2026-11-09): the one screen that says what Plix is, between the splash and "What are you studying?".
+     Motion reference, not copied: the Family iOS app splash (one object bounces in, then a burst of stickers), pinterest.com/pin/1110770695616667533.
+     Ours: a page of lecture notes bounces in and study stickers from 05b burst out of it. Art is untouched 05b. The text and button are there from the first frame (no entrance animation on content), so taps work throughout.
+     URL params: theme=light|dark · v=end (default, the resting frame) | play (plays it; tap the art to replay). The prototype (?proto=1) starts with the art hidden and calls window.S01b.play() (Prototypes/wire.js). -->
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/fonts.css">
+<link rel="stylesheet" href="../_shared/emoji.css">
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/tokens.css">
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/components.css">
+<link rel="stylesheet" href="../_shared/app.css">
+<link rel="stylesheet" href="../_shared/nav.css">
+<link rel="stylesheet" href="../_shared/pile.css">
+<link rel="stylesheet" href="../_shared/slice-1/s1.css">
+<style>
+  .s01b { display: flex; flex-direction: column; min-height: 100%; }
+  .s01b-art { position: relative; flex: 1 1 0; min-height: calc(var(--plix-space-14) * 2.5); container-type: size; }
+  .s01b-st { position: absolute; left: calc(var(--x) * 1%); top: calc(var(--y) * 1%); width: calc(min(100cqw, 72cqh) * var(--s) / 100); translate: -50% -50%; }
+  .s01b-st--hero { z-index: 1; }
+  .s01b-st img { display: block; width: 100%; height: auto; rotate: calc(var(--r) * 1deg); }
+  .s01b-wait .s01b-st { opacity: 0; }
+  .s01b-copy { flex: none; padding: var(--plix-space-4) var(--plix-inset-screen) 0; text-align: center; }
+  /* Mikky 2026-11-09: type and button larger than the question screens, this is the one screen that sells Plix. Short phones keep the art with the 32 headline. */
+  .s01b-copy .s1-title { font: var(--plix-type-display-small-weight) var(--plix-type-display-small-size)/var(--plix-type-display-small-line) var(--plix-font-sans); letter-spacing: var(--plix-type-display-small-tracking); }
+  @media (min-height: 720px) { .s01b-copy .s1-title { font: var(--plix-type-display-medium-weight) var(--plix-type-display-medium-size)/var(--plix-type-display-medium-line) var(--plix-font-sans); letter-spacing: var(--plix-type-display-medium-tracking); } }
+  .s01b-copy .s1-lede { font: var(--plix-type-body-large-weight) var(--plix-type-title-large-size)/var(--plix-type-title-large-line) var(--plix-font-sans); }
+  .s1-foot .s01b-cta { height: var(--plix-space-12); min-height: var(--plix-space-12); font: var(--plix-type-title-large-weight) var(--plix-type-title-large-size)/var(--plix-type-title-large-line) var(--plix-font-sans); }
+</style>
+</head>
+<body>
+<script src="../_shared/icons.js"></script>
+<script src="../_shared/data.js"></script>
+<script src="../_shared/pages.js"></script>
+<script src="../_shared/nav.js"></script>
+<script src="../_shared/app.js"></script>
+<script src="../_shared/common.js"></script>
+<script src="../_shared/pile.js"></script>
+<script src="../_shared/slice-1/s1.js"></script>
+<script>
+(() => {
+  'use strict';
+  const q = new URLSearchParams(location.search);
+  const dark = S1.theme === 'dark';
+  const src = (name) => `../../../05b_Illustration/svg/${name}${dark ? '-dark' : ''}.svg`;
+
+  // [file, x %, y % of the art area, size % of the art unit, tilt in degrees]. The hero comes first.
+  const HERO = ['looking-for/lecture-notes', 50, 67, 42, -4];
+  const FIELD = [
+    ['looking-for/study-materials', 50, 28, 27, 4],
+    ['looking-for/past-questions', 18, 46, 27, -9],
+    ['looking-for/textbooks', 82, 46, 27, 8],
+    ['subjects/physics', 50, 47, 13, -12],
+    ['subjects/economics', 25, 26, 15, -5],
+    ['subjects/statistics', 75, 27, 15, 7],
+    ['subjects/geography', 11, 71, 18, 6],
+    ['subjects/law', 89, 71, 18, -6],
+    ['subjects/mathematics', 11, 14, 18, -8],
+    ['subjects/english', 89, 15, 16, 11],
+    ['subjects/accounting', 31, 8, 16, 9],
+    ['subjects/electrical-and-electronics-engineering', 50, 8, 14, -6],
+    ['subjects/biochemistry', 69, 8, 17, -7],
+    ['subjects/medicine-and-surgery', 12, 92, 17, -7],
+    ['subjects/chemistry', 31, 92, 15, 8],
+    ['subjects/microbiology', 50, 94, 15, 5],
+    ['subjects/philosophy', 69, 92, 15, -6],
+    ['subjects/computer-science', 88, 92, 18, 6]
+  ];
+  const sticker = ([f, x, y, s, r], cls = '') => `<span class="s01b-st ${cls}" style="--x:${x};--y:${y};--s:${s};--r:${r}"><img src="${src(f)}" alt=""></span>`;
+
+  if (window.P.proto) document.documentElement.classList.add('s01b-wait');
+
+  S1.screen({
+    screen: 'S01b',
+    body: `<div class="s01b">
+      <div class="s01b-art" aria-hidden="true">${sticker(HERO, 's01b-st--hero')}${FIELD.map((s) => sticker(s)).join('')}</div>
+      <div class="s01b-copy"><h1 class="s1-title">Missed class?<br>Get the notes.</h1><p class="s1-lede">Scan your notes, find what other students shared, and get thanked for helping.</p></div>
+    </div>`,
+    foot: '<button type="button" class="px-btn px-btn--filled px-btn--block px-sl px-focusable s01b-cta">Get started</button>',
+    done: () => Promise.all([...document.querySelectorAll('.s01b-st img')].map((i) => i.decode().catch(() => {})))
+  });
+
+  // ---------- the timeline. Tokens where one exists; the flight beats and the stagger are this screen's own (no token for them) ----------
+  const css = getComputedStyle(document.documentElement);
+  const tok = (n) => css.getPropertyValue(n).trim();
+  const SETTLE = parseFloat(tok('--plix-motion-sticker-settle-duration')), CURVE = tok('--plix-motion-sticker-settle-easing');
+  const REDUCED = parseFloat(tok('--plix-motion-reduced-duration')), LINEAR = tok('--plix-ease-linear'), SHOW = parseFloat(tok('--plix-duration-instant'));
+  const FLIGHT = 760, BURST_AT = 700, GAP = 16;
+  const FALL = 'cubic-bezier(0.5, 0, 1, 0.6)', RISE = 'cubic-bezier(0, 0.4, 0.5, 1)'; // gravity: accelerating into a bounce, slowing out of it
+
+  let anims = [];
+  function play(o = {}) {
+    anims.forEach((a) => a.cancel()); anims = [];
+    const reduce = o.reduce !== undefined ? o.reduce : matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const art = document.querySelector('.s01b-art'), { width: W, height: H } = art.getBoundingClientRect();
+    const hero = art.querySelector('.s01b-st--hero'), rest = [...art.querySelectorAll('.s01b-st:not(.s01b-st--hero)')];
+    const anim = (el, kf, t) => { const a = el.animate(kf, Object.assign({ fill: 'backwards' }, t)); anims.push(a); return a; };
+    const shown = () => document.documentElement.classList.remove('s01b-wait');
+
+    if (reduce) { anim(art, [{ opacity: 0 }, { opacity: 1 }], { duration: REDUCED, easing: LINEAR }); shown(); return; }
+
+    const box = hero.getBoundingClientRect(), hx = box.left + box.width / 2, hy = box.top + box.height / 2;
+    const mid = (r) => [r.left + r.width / 2, r.top + r.height / 2];
+
+    // the page of notes: drops in from the top left, bounces once, lands in the middle
+    const at = (x, y) => `translate(${Math.round(x * W)}px, ${Math.round(y * H)}px)`;
+    anim(hero, [
+      { transform: at(-0.62, -0.98), easing: FALL },
+      { transform: at(-0.2, 0.2), offset: 0.42, easing: RISE },
+      { transform: at(0.11, -0.09), offset: 0.74, easing: FALL },
+      { transform: at(0, 0) }
+    ], { duration: FLIGHT });
+    const img = hero.querySelector('img');
+    anim(img, [
+      { rotate: '-50deg', scale: '0.8' },
+      { rotate: '-18deg', scale: '1.12 0.86', offset: 0.42 },
+      { rotate: '10deg', scale: '1', offset: 0.74 },
+      { rotate: `${HERO[4]}deg`, scale: '1' }
+    ], { duration: FLIGHT, easing: LINEAR });
+    anim(hero, [{ scale: '1.14 0.88' }, { scale: '1' }], { duration: SETTLE, delay: FLIGHT, easing: CURVE, fill: 'none' });
+
+    // the burst: nearest stickers first, each thrown from the middle of the page
+    rest.map((el) => { const [x, y] = mid(el.getBoundingClientRect()); return { el, dx: hx - x, dy: hy - y }; })
+      .sort((a, b) => Math.hypot(a.dx, a.dy) - Math.hypot(b.dx, b.dy))
+      .forEach(({ el, dx, dy }, i) => {
+        const delay = BURST_AT + i * GAP, r = parseFloat(el.style.getPropertyValue('--r')), spin = (i % 2 ? 1 : -1) * (24 + (i * 7) % 16);
+        anim(el, [{ transform: `translate(${dx}px, ${dy}px)` }, { transform: 'translate(0, 0)' }], { duration: SETTLE, delay, easing: CURVE });
+        anim(el, [{ opacity: 0 }, { opacity: 1 }], { duration: SHOW, delay, easing: LINEAR });
+        anim(el.querySelector('img'), [{ scale: '0.3', rotate: `${r + spin}deg` }, { scale: '1', rotate: `${r}deg` }], { duration: SETTLE, delay, easing: CURVE });
+      });
+    shown();
+  }
+
+  window.S01b = { play };
+
+  if (q.get('v') === 'play') {
+    window.addEventListener('load', () => setTimeout(play, 200));
+    document.querySelector('.s01b-art').addEventListener('pointerdown', () => play());
+  }
+})();
+</script>
+</body>
+</html>

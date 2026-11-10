@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>n020 · The move to the next page · 3 versions</title>
+<!-- Plix · feedback n020 (Mikky, 2026-11-09): "when I click next, the way it enters the next page, come up with three versions". Harness copied from n004-onboarding-motion: a phone running the real S02, S03 and S04, cloned from hidden frames (the live warm cards included). Tokens only. -->
+<link rel="stylesheet" href="../../../../03_Brand_Identity/shared/design-system/css/fonts.css">
+<link rel="stylesheet" href="../../../UI_Screens/_shared/emoji.css">
+<link rel="stylesheet" href="../../../../03_Brand_Identity/shared/design-system/css/tokens.css">
+<link rel="stylesheet" href="../../../../03_Brand_Identity/shared/design-system/css/components.css">
+<link rel="stylesheet" href="../../../UI_Screens/_shared/app.css">
+<link rel="stylesheet" href="../../../UI_Screens/_shared/slice-1/s1.css">
+<link rel="stylesheet" href="bench.css">
+</head>
+<body class="px-surface n20-page">
+<div class="n20-wrap">
+  <section class="n20-stagecol" aria-label="Phone">
+    <div class="n20-fit" id="fit">
+      <div class="n20-phone" id="phone">
+        <div class="n20-glass app" id="glass">
+          <div class="n20-sbar" aria-hidden="true">
+            <span class="n20-sbar__time plix-num">9:30</span><span class="n20-island"></span>
+            <span class="n20-sbar__icons">
+              <svg viewBox="0 0 17 11"><rect x="0" y="7" width="3" height="4" rx="1" fill="currentColor"/><rect x="4.5" y="5" width="3" height="6" rx="1" fill="currentColor"/><rect x="9" y="2.5" width="3" height="8.5" rx="1" fill="currentColor"/><rect x="13.5" y="0" width="3" height="11" rx="1" fill="currentColor"/></svg>
+              <svg viewBox="0 0 16 12"><path d="M8 11.5 5.4 8.6a3.7 3.7 0 0 1 5.2 0Zm-4.2-4.6L2.1 5a8.4 8.4 0 0 1 11.8 0l-1.7 1.9a6 6 0 0 0-8.4 0Z" fill="currentColor"/></svg>
+              <svg viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="18" height="9" rx="2" fill="currentColor"/><rect x="24.5" y="4.5" width="1.6" height="4" rx=".8" fill="currentColor" opacity=".4"/></svg>
+            </span>
+          </div>
+          <main class="app-main"><div class="s1-main" id="main"><p class="n20-load">Loading S02, S03 and S04</p></div></main>
+          <div class="n20-home" aria-hidden="true"><i></i></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="n20-panel">
+    <h1 class="n20-h1">The move to the next page</h1>
+    <p class="n20-sub">Choose a subject, press Continue, then Back. Or press Replay.</p>
+    <div class="px-seg n20-seg" role="radiogroup" aria-label="Version" id="seg"></div>
+    <div class="n20-actions">
+      <button type="button" class="px-btn px-btn--outlined px-focusable" id="replay">Replay</button>
+      <label class="n20-toggle"><span>Slow-mo ×4</span><span class="px-switch"><input type="checkbox" role="switch" class="px-switch__input" id="slow" aria-label="Slow-mo ×4"><span class="px-switch__track"></span><span class="px-switch__thumb" data-tick></span></span></label>
+    </div>
+    <ul class="n20-vers" id="vers"></ul>
+  </div>
+</div>
+<div id="harvest" aria-hidden="true"></div>
+<script src="../../../UI_Screens/_shared/icons.js"></script>
+<script src="bench.js"></script>
+</body>
+</html>

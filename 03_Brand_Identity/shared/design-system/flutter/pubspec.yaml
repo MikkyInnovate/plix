@@ -1,0 +1,47 @@
+name: plix_design_system
+description: Plix tokens, ThemeData, ThemeExtension, haptics, celebration tiers and Plix-only widgets. Generated from shared/design-system/tokens.json.
+version: 0.2.5
+publish_to: none
+
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+  flutter: ">=3.29.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_svg: ^2.0.10
+  # v0.2.2: the app icon library is Phosphor (MIT, (c) 2023 Phosphor Icons), icons.md §4. Hugeicons is retired for the app.
+  phosphor_flutter: ^2.1.0
+
+flutter:
+  assets:
+    - assets/icons/nav/
+    - assets/icons/custom/
+  fonts:
+    # v0.2.8 (Mikky, 2026-11-09): the app face is SN Pro (google/fonts, OFL 1.1, fonts/OFL-SNPro.txt).
+    - family: SNPro
+      fonts:
+        - asset: fonts/SNPro-Regular.ttf
+          weight: 400
+        - asset: fonts/SNPro-Medium.ttf
+          weight: 500
+        - asset: fonts/SNPro-SemiBold.ttf
+          weight: 600
+        - asset: fonts/SNPro-Bold.ttf
+          weight: 700
+        - asset: fonts/SNPro-ExtraBold.ttf
+          weight: 800
+    # Brand face: Plix Sans, for share cards rendered in the app only (PlixFont.brand). Never app chrome.
+    - family: PlixSans
+      fonts:
+        - asset: fonts/PlixSans-Regular.ttf
+          weight: 400
+        - asset: fonts/PlixSans-Medium.ttf
+          weight: 500
+        - asset: fonts/PlixSans-SemiBold.ttf
+          weight: 600
+        - asset: fonts/PlixSans-Bold.ttf
+          weight: 700
+        - asset: fonts/PlixSans-ExtraBold.ttf
+          weight: 800

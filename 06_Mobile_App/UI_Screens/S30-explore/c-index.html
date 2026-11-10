@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S30 Explore · C The index</title>
+<!-- Phase 06 slice 0 · Direction C "The index". Demo data only.
+     Grounded in: Files by Google search (filter chips under the field, then a short "Top results" list with size in the meta),
+     Google Drive search chips (a chip shows the value it filters by), Khan Academy browse (subjects as a plain list you scan). Structure only. -->
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/fonts.css">
+<link rel="stylesheet" href="../_shared/emoji.css">
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/tokens.css">
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/components.css">
+<link rel="stylesheet" href="../_shared/app.css">
+<link rel="stylesheet" href="../_shared/nav.css">
+<style>
+  .top { position: sticky; top: 0; z-index: 3; background: var(--plix-background); }
+  /* the scrolled line belongs under the pinned search, not between title and search */
+  .top .px-appbar.is-scrolled { box-shadow: none; }
+  .top:has(.is-scrolled) { box-shadow: inset 0 calc(var(--plix-border-hairline) * -1) 0 var(--plix-line); }
+  .top .px-appbar__title { padding-left: calc(var(--plix-inset-screen) - var(--plix-app-bar-padding-x)); }
+  .top .search { padding: 0 var(--plix-inset-screen) var(--plix-space-4); }
+  .sec { padding-top: var(--plix-space-8); }
+  .sec-head { display: flex; align-items: center; justify-content: space-between; gap: var(--plix-space-4); padding: 0 var(--plix-space-2) 0 var(--plix-inset-screen); }
+  .sec-sub { margin: 0; padding: 0 var(--plix-inset-screen); color: var(--plix-ink-muted); font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); }
+  .app-chiprow { padding-top: var(--plix-space-4); }
+  .px-row { align-items: start; }
+  .px-row__thumb { padding: 0; }
+  .foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--plix-space-2) var(--plix-space-4); margin-top: var(--plix-space-2); }
+  .px-row__meta { font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<script src="../_shared/icons.js"></script>
+<script src="../_shared/data.js"></script>
+<script src="../_shared/pages.js"></script>
+<script src="../_shared/nav.js"></script>
+<script src="../_shared/app.js"></script>
+<script src="../_shared/common.js"></script>
+<script>
+  const { data, icon, esc } = P;
+  const X = data.explore;
+  let code = 'all';
+  const codes = [...new Set(X.fresher.map((r) => r.code).filter(Boolean))];
+
+  // one dense line of facts, then who shared it and how much it helped
+  const row = (r, extra) => `<button class="px-row px-row--two px-sl px-focusable" data-res aria-label="${esc(`${r.title}, ${r.type}, ${P.sizePages(r)}, ${r.uni}, shared by ${r.by.h}${extra ? `, ${extra}` : ''}`)}">
+      <span class="px-row__thumb" aria-hidden="true">${P.paper(r.id, 0, 'paper--s', '')}</span>
+      <span class="px-row__body"><span class="px-row__title" dir="auto">${esc(r.title)}</span>
+        <span class="px-row__meta">${P.sizePages(r)} · ${esc(r.uni)}</span>
+        <span class="foot">${P.tag(r.by)}${extra ? `<span class="px-row__meta">${esc(extra)}</span>` : ''}</span></span></button>`;
+  const list = (items, extra) => `<div class="px-list px-list--divided">${items.map((r) => row(r, extra && extra(r))).join('')}</div>`;
+  const see = (title) => `<button class="px-btn px-btn--text px-sl px-focusable" data-all aria-label="See all: ${esc(title)}">See all</button>`;
+  const sec = (title, body, sub = '') => `<section class="sec" aria-label="${esc(title)}"><div class="sec-head"><h2 class="px-shelf__title">${esc(title)}</h2>${see(title)}</div>${sub}${body}</section>`;
+
+  const chips = () => `<div class="app-chiprow" role="group" aria-label="Filter by course">
+      <button class="px-chip px-sl px-focusable ${code === 'all' ? 'is-selected' : ''}" aria-pressed="${code === 'all'}" data-code="all">${code === 'all' ? icon('tick') : ''}All courses</button>
+      ${codes.map((c) => `<button class="px-chip px-sl px-focusable ${code === c ? 'is-selected' : ''}" aria-pressed="${code === c}" data-code="${esc(c)}">${code === c ? icon('tick') : ''}${esc(c)}</button>`).join('')}</div>`;
+  const fresher = () => list(X.fresher.filter((r) => code === 'all' || r.code === code), (r) => r.helped ? P.helped(r.helped) : '');
+  function wireChips() {
+    document.querySelectorAll('[data-code]').forEach((b) => b.addEventListener('click', () => {
+      code = b.dataset.code;
+      document.querySelector('[data-chips]').innerHTML = chips();
+      document.querySelector('[data-fresher]').innerHTML = fresher();
+      wireChips();
+      document.querySelectorAll('[data-fresher] [data-res]').forEach((x) => x.addEventListener('click', () => P.note('Resource (S32)')));
+      PlixPages.hydrate();
+    }));
+  }
+
+  P.mount({
+    screen: 'S30', dir: 'c',
+    render: () => `
+      <div class="top"><div class="px-appbar"><h1 class="px-appbar__title">Explore</h1></div>
+        <div class="search">${P.exploreSearch()}</div></div>
+      ${P.finishCard()}
+      ${X.fresher.length ? sec('Fresher shelf', `<div data-fresher>${fresher()}</div>`, `<p class="sec-sub">100-level courses, shared by students</p><div data-chips>${chips()}</div>`) : ''}
+      ${X.foryou.length ? sec('For you', list(X.foryou)) : ''}
+      ${X.popular.length ? sec('Popular this week', list(X.popular, (r) => r.helped ? P.helped(r.helped) : '')) : ''}
+      ${X.newest.length ? sec('New', list(X.newest, (r) => r.ago || '')) : ''}
+      <div class="app-pad"></div>`,
+    fab: () => P.fab('Scan', 'scanFilled', 'Scan'),
+    after: () => { P.wireExplore(); wireChips(); }
+  });
+</script>
+</body>
+</html>

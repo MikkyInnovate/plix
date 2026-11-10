@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S51 How points work · Plix</title>
+<!-- Phase 06 slice 3 · S51 How points work (pushed from S50 and S41). The board: Mikky's pick C from Prototypes/versions/how-points (2026-11-09).
+     Rules from PRD FR-LDB-02/03/04 in plain words, unchanged (voice deck §4.11). Motion: the five Tags land in the hero meter once and it pays the point; final state under reduced motion and on static review frames. -->
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/fonts.css">
+<link rel="stylesheet" href="../_shared/emoji.css">
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/tokens.css">
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/components.css">
+<link rel="stylesheet" href="../_shared/app.css">
+<link rel="stylesheet" href="../_shared/nav.css">
+<link rel="stylesheet" href="../_shared/pile.css">
+<link rel="stylesheet" href="../_shared/slice-3/s3.css">
+<link rel="stylesheet" href="s51.css">
+</head>
+<body>
+<script src="../_shared/icons.js"></script>
+<script src="../_shared/data.js"></script>
+<script src="../_shared/slice-3/data-s3.js"></script>
+<script src="../_shared/pages.js"></script>
+<script src="../_shared/nav.js"></script>
+<script src="../_shared/app.js"></script>
+<script src="../_shared/common.js"></script>
+<script src="../_shared/pile.js"></script>
+<script src="../_shared/slice-3/s3.js"></script>
+<script>
+  const { esc, icon, params } = P;
+  const PPL = PlixData.people;
+  const OPENERS = [PPL.tolu, PPL.ade, PPL.kemi, PPL.chidi, PPL.wanjiru];
+  const dark = params.theme === 'dark';
+  const q = S3.q;
+  // static frames (review boards, deep links to the reasons) and reduced motion open on the final state; the meter never plays where nobody can see it
+  const FINAL = matchMedia('(prefers-reduced-motion: reduce)').matches || q.has('fit') || q.has('scroll') || q.get('at') === 'reasons';
+
+  const STEPS = [
+    ['Publish something that helped you', 'Notes, past questions or a handout, from your Library.'],
+    ['It goes live', 'After review, or after 7 days live with no upheld report.'],
+    ['5 different people open it', "That's 1 point. Each resource earns 1 point."]
+  ];
+  const FAIR = [
+    { ic: 'users', t: 'Each person counts once', b: 'Opening it again, or on two phones, still counts as one.' },
+    { ic: 'prohibit', t: "New phones that only open one person's work don't count", b: 'This keeps the wall fair for everyone.' },
+    { t: "Copies don't earn points", b: 'If someone already shared it, the first one keeps the point.' },
+    { t: 'Removed resources lose their point', b: 'If moderators remove something, its point goes too.' },
+    { ic: 'globe', t: 'Making it private keeps the point', b: 'The people it already helped still count.' }
+  ];
+  const FIX = [
+    { ic: 'edit', t: 'Details are missing or wrong', b: 'Like the course code, subject or university. Fix them, then publish again.' },
+    { ic: 'scan', t: 'Pages are hard to read', b: 'Scan blurry or dark pages again, then publish again.' }
+  ];
+  const REMOVED = [
+    { ic: 'copyright', t: "Copyright, or it's being sold", b: "If it's sold, it can't be shared here." },
+    { ic: 'user', t: 'Personal information', b: "Someone's phone number, address or ID." },
+    { ic: 'prohibit', t: 'Unsafe or offensive', b: '' },
+    { ic: 'files', t: 'Duplicate or spam', b: 'If it is already on Plix, the first one stays.' }
+  ];
+
+  // real 05b stickers, cropped and without the backing sheet (art/, light and dark)
+  const art = (name, cls = '') => `<img class="s51-art ${cls}" src="art/${name}${dark ? '-dark' : ''}.svg" alt="">`;
+  const disc = (ic) => `<span class="s51-disc">${icon(ic)}</span>`;
+  const rule = (r) => `<li class="s51-rule"><span class="s51-rule__lead">${disc(r.ic)}</span><span class="s51-rule__text"><span class="s51-rule__t">${esc(r.t)}</span>${r.b ? `<span class="s51-rule__b">${esc(r.b)}</span>` : ''}</span></li>`;
+  const rules = (list) => `<ul class="s51-rules">${list.map(rule).join('')}</ul>`;
+  const slots = (filled) => OPENERS.map((t, i) => `<span class="s51-slot${i < filled ? ' is-in' : ''}">${P.avatar(t, 40)}</span>`).join('');
+  const label = (n, paid) => `${n} of 5 people opened it${paid ? ', 1 point' : ''}`;
+  const meter = (filled, paid) => `<div class="s51-meter" data-meter role="img" aria-label="${label(filled, paid)}"><span class="s51-slots">${slots(filled)}</span><span class="s51-eq" aria-hidden="true">=</span><span class="s51-token${paid ? ' is-paid' : ''}" aria-hidden="true">1</span></div>`;
+
+  const tile = (cls, inner) => `<div class="s51-tile ${cls}">${inner}</div>`;
+  const stepBody = (i) => `<span class="s51-step__n" aria-hidden="true">${i + 1}</span><span class="s51-rule__t"><span class="px-vh">Step ${i + 1}. </span>${esc(STEPS[i][0])}</span><span class="s51-rule__b">${esc(STEPS[i][1])}</span>`;
+  const ruleTile = (r, fig, cls = '') => tile(cls, `${fig}<span class="s51-rule__t">${esc(r.t)}</span><span class="s51-rule__b">${esc(r.b)}</span>`);
+  const onceFig = () => `<span class="s51-once" aria-hidden="true">${P.avatar(PPL.tolu, 32)}${P.avatar(PPL.tolu, 32)}<span class="s51-once__to">${icon('arrowRight')}</span><span class="s51-slots s51-slots--mini"><span class="s51-slot is-in">${P.avatar(PPL.tolu, 32)}</span>${'<span class="s51-slot"></span>'.repeat(4)}</span></span>`;
+
+  S3.mount({
+    screen: 'S51', nav: ['explore', 'me', 'library'].includes(S3.q.get('tab')) ? S3.q.get('tab') : 'rank', pushed: true, back: '../S50-top-contributors/index.html',
+    render: () => `
+      ${S3.appbar({ back: 'Back to Top contributors', title: 'How points work' })}
+      <div class="s51-board">
+        <section class="s51-tile s51-tile--hero s51-wide" aria-label="5 people equals 1 point">
+          ${meter(FINAL ? 5 : 0, FINAL)}
+          <p class="s51-eqline plix-num">5 people = 1 point</p>
+          <h1 class="s51-sent">You earn a point when 5 people open something you shared.</h1>
+        </section>
+        <h2 class="s51-boardhead s51-wide">How a point is earned</h2>
+        ${tile('s51-wide s51-tile--row', `${art('plane', 's51-tile__art')}<div class="s51-tile__col">${stepBody(0)}</div>`)}
+        ${tile('', stepBody(1))}${tile('', stepBody(2))}
+        <h2 class="s51-boardhead s51-wide">Fair play</h2>
+        ${ruleTile(FAIR[0], onceFig(), 's51-wide')}
+        ${ruleTile(FAIR[1], disc(FAIR[1].ic), 's51-wide')}
+        ${ruleTile(FAIR[2], art('copies', 's51-tile__art'))}${ruleTile(FAIR[3], art('removed', 's51-tile__art'))}
+        ${ruleTile(FAIR[4], disc(FAIR[4].ic), 's51-wide')}
+        <h2 class="s51-boardhead s51-wide">This month and all time</h2>
+        ${tile('', `<span class="s51-rule__t">This month</span><span class="s51-rule__b">Counts points earned since the 1st.</span>`)}
+        ${tile('', `<span class="s51-rule__t">All time</span><span class="s51-rule__b">Counts every point you've earned.</span>`)}
+      </div>
+      <section id="reasons" aria-labelledby="reasons-h">
+        <h2 class="s3-sec" id="reasons-h">Why something needs a fix or is removed</h2>
+        <p class="s3-para">We always tell you which reason applies, and what to change when it can be fixed.</p>
+        <h3 class="s3-sub">Needs a fix</h3>
+        ${rules(FIX)}
+        <h3 class="s3-sub">Removed</h3>
+        ${rules(REMOVED)}
+        <p class="s3-note">A removed resource loses its point.</p>
+      </section>
+      <div class="app-pad"></div>`,
+    after: () => {
+      if (S3.q.get('at') === 'reasons') { const sc = document.querySelector('.scroll'), r = document.getElementById('reasons'); sc.scrollTop = r.offsetTop - document.querySelector('.app-bar').offsetHeight; }
+      if (FINAL) return;
+      const m = document.querySelector('[data-meter]'), cells = [...m.querySelectorAll('.s51-slot')], token = m.querySelector('.s51-token');
+      const set = (n, paid) => { cells.forEach((c, i) => c.classList.toggle('is-in', i < n)); token.classList.toggle('is-paid', paid); m.setAttribute('aria-label', label(n, paid)); };
+      const play = (lead) => { OPENERS.forEach((_, i) => setTimeout(() => set(i + 1, false), lead + i * 420)); setTimeout(() => set(5, true), lead + 5 * 420 + 250); };
+      // the prototype preloads this page off screen, so the meter waits for the reveal (html.proto-in) and for the 400 ms push to land
+      const root = document.documentElement;
+      if (!P.proto) play(450);
+      else if (root.classList.contains('proto-in')) play(850);
+      else { const once = new MutationObserver(() => { if (root.classList.contains('proto-in')) { once.disconnect(); play(850); } }); once.observe(root, { attributes: true, attributeFilter: ['class'] }); }
+    }
+  });
+</script>
+</body>
+</html>

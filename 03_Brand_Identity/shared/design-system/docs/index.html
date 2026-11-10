@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plix design system</title>
+<meta name="description" content="Plix design system: foundations, components and patterns, built from tokens.json.">
+<link rel="icon" href="../../brand/logo/favicon/favicon.svg" type="image/svg+xml">
+<script>
+  // Set the theme before first paint so nothing flashes.
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem('plix-docs-theme'); } catch (e) {}
+    if (t !== 'light' && t !== 'dark') t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', t);
+  })();
+</script>
+<link rel="stylesheet" href="../css/fonts.css">
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/components.css">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="tb">
+  <button class="tb__btn tb__menu" id="menu" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg>
+  </button>
+  <a class="tb__brand" href="#/overview">
+    <img src="../../brand/logo/symbol/plix-symbol-small.svg" alt="Plix">
+    <span class="tb__name">Design system</span>
+    <span class="tb__ver" id="ver">v0.2.2</span>
+  </a>
+  <div class="tb__search" role="search">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.75"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg>
+    <input id="q" type="search" placeholder="Search" aria-label="Search the docs" autocomplete="off">
+    <kbd aria-hidden="true">/</kbd>
+  </div>
+  <button class="tb__btn tb__theme" id="theme" aria-label="Switch previews to dark">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9c0-.5 0-1-.1-1.4A6 6 0 0 1 13.4 3.1C13 3 12.5 3 12 3Z" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/></svg>
+    <span>Dark</span>
+  </button>
+</header>
+
+<div class="shell">
+  <nav class="sb" id="sidebar" aria-label="Docs">
+    <div class="sb__search">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.75"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg>
+      <input id="q2" type="search" placeholder="Search" aria-label="Search the docs" autocomplete="off">
+    </div>
+    <div id="navlist"></div>
+  </nav>
+  <main class="main" id="main" tabindex="-1">
+    <article class="doc" id="doc"><p class="lede">Loading the design system…</p></article>
+  </main>
+  <aside class="toc" id="toc" aria-label="On this page"></aside>
+</div>
+<div class="scrim" id="scrim" hidden></div>
+
+<script src="docs-data.js"></script>
+<script src="docs.js"></script>
+<script src="pages-start.js"></script>
+<script src="pages-foundations.js"></script>
+<script src="pages-components.js"></script>
+<script src="pages-library-a.js"></script>
+<script src="pages-library-b.js"></script>
+<script src="pages-library-c.js"></script>
+<script src="pages-patterns.js"></script>
+<script src="pages-stress.js"></script>
+<script>DOCS.start();</script>
+</body>
+</html>

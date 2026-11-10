@@ -1,0 +1,64 @@
+{
+ "source": "GitHub google/material-design-icons master (symbols/web/<name>/materialsymbolsrounded/<name>_24px.svg, _fill1_24px.svg)",
+ "files": {
+  "menu_book": {
+   "line": "rounded/menu_book_24px.svg",
+   "fill": "rounded-fill/menu_book_fill1_24px.svg"
+  },
+  "explore": {
+   "line": "rounded/explore_24px.svg",
+   "fill": "rounded-fill/explore_fill1_24px.svg"
+  },
+  "leaderboard": {
+   "line": "rounded/leaderboard_24px.svg",
+   "fill": "rounded-fill/leaderboard_fill1_24px.svg"
+  },
+  "document_scanner": {
+   "line": "rounded/document_scanner_24px.svg",
+   "fill": "rounded-fill/document_scanner_fill1_24px.svg"
+  },
+  "account_circle": {
+   "line": "rounded/account_circle_24px.svg",
+   "fill": "rounded-fill/account_circle_fill1_24px.svg"
+  },
+  "search": {
+   "line": "rounded/search_24px.svg"
+  },
+  "swap_vert": {
+   "line": "rounded/swap_vert_24px.svg"
+  },
+  "more_vert": {
+   "line": "rounded/more_vert_24px.svg"
+  },
+  "arrow_back": {
+   "line": "rounded/arrow_back_24px.svg"
+  },
+  "folder": {
+   "line": "rounded/folder_24px.svg"
+  },
+  "download": {
+   "line": "rounded/download_24px.svg"
+  },
+  "share": {
+   "line": "rounded/share_24px.svg"
+  },
+  "delete": {
+   "line": "rounded/delete_24px.svg"
+  },
+  "settings": {
+   "line": "rounded/settings_24px.svg"
+  },
+  "notifications": {
+   "line": "rounded/notifications_24px.svg"
+  },
+  "add": {
+   "line": "rounded/add_24px.svg"
+  },
+  "check": {
+   "line": "rounded/check_24px.svg"
+  }
+ },
+ "licence_files": [
+  "LICENSE"
+ ]
+}

@@ -1,0 +1,62 @@
+{
+ "source": "GitHub untitleduico/icons main (icons/<name>.svg), the source of npm @untitledui/icons 0.0.23",
+ "files": {
+  "book-open-01": {
+   "line": "line/https___raw.githubusercontent.com_untitleduico_icons_main_icons_book-open-01.svg"
+  },
+  "compass-03": {
+   "line": "line/https___raw.githubusercontent.com_untitleduico_icons_main_icons_compass-03.svg"
+  },
+  "bar-chart-10": {
+   "line": "line/https___raw.githubusercontent.com_untitleduico_icons_main_icons_bar-chart-10.svg"
+  },
+  "scan": {
+   "line": "line/https___raw.githubusercontent.com_untitleduico_icons_main_icons_scan.svg"
+  },
+  "user-circle": {
+   "line": "line/https___raw.githubusercontent.com_untitleduico_icons_main_icons_user-circle.svg"
+  },
+  "search-md": {
+   "line": "line/https___raw.githubusercontent.com_untitleduico_icons_main_icons_search-md.svg"
+  },
+  "switch-vertical-01": {
+   "line": "line/https___raw.githubusercontent.com_untitleduico_icons_main_icons_switch-vertical-01.svg"
+  },
+  "dots-vertical": {
+   "line": "line/https___raw.githubusercontent.com_untitleduico_icons_main_icons_dots-vertical.svg"
+  },
+  "arrow-left": {
+   "line": "line/https___raw.githubusercontent.com_untitleduico_icons_main_icons_arrow-left.svg"
+  },
+  "folder": {
+   "line": "line/https___raw.githubusercontent.com_untitleduico_icons_main_icons_folder.svg"
+  },
+  "download-01": {
+   "line": "line/https___raw.githubusercontent.com_untitleduico_icons_main_icons_download-01.svg"
+  },
+  "share-07": {
+   "line": "line/https___raw.githubusercontent.com_untitleduico_icons_main_icons_share-07.svg"
+  },
+  "trash-01": {
+   "line": "line/https___raw.githubusercontent.com_untitleduico_icons_main_icons_trash-01.svg"
+  },
+  "settings-01": {
+   "line": "line/https___raw.githubusercontent.com_untitleduico_icons_main_icons_settings-01.svg"
+  },
+  "bell-01": {
+   "line": "line/https___raw.githubusercontent.com_untitleduico_icons_main_icons_bell-01.svg"
+  },
+  "plus": {
+   "line": "line/https___raw.githubusercontent.com_untitleduico_icons_main_icons_plus.svg"
+  },
+  "check": {
+   "line": "line/https___raw.githubusercontent.com_untitleduico_icons_main_icons_check.svg"
+  },
+  "trophy-01": {
+   "line": "line/https___raw.githubusercontent.com_untitleduico_icons_main_icons_trophy-01.svg"
+  }
+ },
+ "licence_files": [
+  "LICENSE"
+ ]
+}

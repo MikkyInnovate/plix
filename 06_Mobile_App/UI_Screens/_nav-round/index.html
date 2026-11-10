@@ -1,0 +1,777 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nav · T3 spacing and motion</title>
+<!-- Nav round 2 (top) + round 1 (collapsed), 2026-11-05. Round 1: three versions of the floating capsule + detached round Scan, built on Mikky's two pins (refs-mikky/).
+     Structure only from the pins; the glass is not taken. Tokens only. See README.md. -->
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/fonts.css">
+<link rel="stylesheet" href="vendor/emoji.css">
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/tokens.css">
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/components.css">
+<link rel="stylesheet" href="nav-round.css">
+<link rel="stylesheet" href="r2.css">
+<link rel="stylesheet" href="r3.css">
+<link rel="stylesheet" href="board.css">
+</head>
+<body class="px-surface board">
+<script src="vendor/icons.js"></script>
+<script src="nav-round.js"></script>
+<script src="nav-icons.js"></script>
+<script src="hg-icons.js"></script>
+<script src="ph-icons.js"></script>
+<script src="hg-picker.js"></script>
+<script src="r2.js"></script>
+<script src="r3.js"></script>
+<main class="board__wrap">
+<section id="edge" aria-labelledby="edge-title">
+  <h1 class="b-h1" id="edge-title">Nav: the capsule edge, clean and glassy</h1>
+  <p class="b-lead">Mikky, on the G1 bar at 3×: "the outside outline of the nav bar, there's something off about it… that's not totally white. It should be neat and glassy." It was the grey hairline around the capsule and the Scan circle. All three treatments below drop it entirely, on both the capsule and Scan. The G1 lens and Phosphor glyphs are unchanged. Each is shown over the real S10 piles scrolled under the bar (live screens, so the glass actually has something to blur) and over a plain white area.</p>
+
+  <section class="b-rec" aria-labelledby="edge-rec">
+    <h2 id="edge-rec">Recommendation: E2 Glass</h2>
+    <p id="edge-rec-p"></p>
+  </section>
+
+  <div class="vgrid" id="edge-heads"></div>
+  <h2 class="b-h2">Light</h2>
+  <div id="edge-light"></div>
+  <h2 class="b-h2">Dark</h2>
+  <div id="edge-dark"></div>
+
+  <h2 class="b-h2">3× zoom, over the piles</h2>
+  <div id="edge-zoom"></div>
+  <hr class="b-rule">
+</section>
+<section id="ph" aria-labelledby="ph-title">
+  <h1 class="b-h1" id="ph-title">Nav: Phosphor, the Orchid icon on a glass lens</h1>
+  <p class="b-lead">Mikky picked Phosphor ("this is cool"), with one issue: "when it's clicked, you don't show the purple icon." So the selected tab is now <strong>the icon itself, in Orchid, on a glass lens</strong>, like his iOS pins. There's no solid disc. At rest it's Phosphor Regular in ink on the white capsule; active, it's the same icon in Phosphor Fill. Three lens treatments follow.</p>
+
+  <section class="b-rec" aria-labelledby="ph-rec">
+    <h2 id="ph-rec">Recommendation: G1 Clear glass</h2>
+    <p id="ph-rec-p"></p>
+  </section>
+
+  <h2 class="b-h2">The details</h2>
+  <ul class="b-list">
+    <li><strong>Icons:</strong> stock Phosphor, <code>@phosphor-icons/core</code> 2.1.1 (MIT, licence in <code>vendor/PHOSPHOR-LICENSE.txt</code>). The paths are unmodified, and every file was compared byte for byte with the package: <code>book-open</code>, <code>compass</code>, <code>ranking</code>, <code>scan</code> and <code>user-circle</code> (Regular + Fill), plus <code>file-plus</code> (Regular) for Add pages.</li>
+    <li><strong>Size:</strong> 24 dp (<code>nav-bar-icon-size</code>), which is Phosphor's design size, so the Regular stroke lands at exactly 1.5 dp.</li>
+    <li><strong>Active colour:</strong> Orchid 600 in light mode, 5.3–5.9:1 on the three lenses. In dark mode, Orchid 400 is the only step that holds 3:1 on every dark lens (3.2–3.5:1); Orchid 500 gets 2.0:1.</li>
+    <li><strong>Lens:</strong> one slot (64 × 48) with a 4 dp inset, as before. G1 and G2 are glass: a translucent fill, a 20 px backdrop blur, a 1 px top highlight, a hairline rim and a soft shadow. G2 adds about 10% Orchid. G3 is the flat grey lens with no blur.</li>
+    <li><strong>Me, signed in:</strong> the 24 dp Tag. Active, a 2 dp Orchid ring with a 2 dp clear gap, so the glass shows through the gap.</li>
+    <li><strong>Badge and Me dot:</strong> unchanged. The 16 dp count is pinned to the slot's top-right and the dot to the Tag's. Both keep a ring in the capsule colour, so they stay crisp over the glass.</li>
+    <li><strong>Scan:</strong> Phosphor <code>scan</code> Regular in ink, inside the 56 dp white circle.</li>
+    <li><strong>Glass is a nav-only exception</strong>, logged in TOKEN-REQUESTS. On an opaque white capsule the blur only samples white, so what reads as glass is the fill, the highlight and the rim. The blur would only do real work if the capsule were translucent over content.</li>
+  </ul>
+
+  <h2 class="b-h2">3× zoom: Library active</h2>
+  <div id="ph-zoom"></div>
+
+  <h2 class="b-h2">Every tab, light</h2>
+  <div class="vgrid" id="ph-heads"></div>
+  <div id="ph-light"></div>
+  <h2 class="b-h2">Every tab, dark</h2>
+  <div id="ph-dark"></div>
+
+  <h2 class="b-h2">Tab switch, live: G1 Clear glass on the E2 Glass bar</h2>
+  <p class="b-p">Tap the tabs on the phone (G1 Clear glass, Phosphor), and press and hold one to see its name. Try tapping fast across them mid-animation: every motion picks up from wherever it is, with no jump. Slow motion plays at 0.25×.</p>
+  <div class="demo">
+    <div class="demo__ctl">
+      <div class="px-seg" role="radiogroup" aria-label="Tab-switch motion" id="m-seg">
+        <button type="button" class="px-seg__opt" role="radio" aria-checked="true" data-m="1"><span>M1 Slide</span></button>
+        <button type="button" class="px-seg__opt" role="radio" aria-checked="false" data-m="2"><span>M2 Liquid</span></button>
+        <button type="button" class="px-seg__opt" role="radio" aria-checked="false" data-m="3"><span>M3 Quiet</span></button>
+      </div>
+      <div class="demo__toggles">
+        <label class="demo__tog"><span class="px-switch"><input type="checkbox" role="switch" class="px-switch__input" id="m-slow"><span class="px-switch__track"></span><span class="px-switch__thumb"></span></span>Slow motion 0.25×</label>
+        <label class="demo__tog"><span class="px-switch"><input type="checkbox" role="switch" class="px-switch__input" id="m-rm"><span class="px-switch__track"></span><span class="px-switch__thumb"></span></span>Reduce motion</label>
+        <label class="demo__tog"><span class="px-switch"><input type="checkbox" role="switch" class="px-switch__input" id="m-dark"><span class="px-switch__track"></span><span class="px-switch__thumb"></span></span>Dark</label>
+      </div>
+      <div id="m-spec"></div>
+    </div>
+    <div class="phone demo__phone"><iframe id="m-frame" title="Live tab-switch demo on S10 Library" src="screen.html?round=3&amp;t=3&amp;io=1&amp;ph=1&amp;edge=2&amp;m=1"></iframe></div>
+  </div>
+
+  <h2 class="b-h2">What every motion shares</h2>
+  <ul class="b-list">
+    <li><strong>Transform and opacity only.</strong> Nothing else animates. Under reduced motion, the state changes instantly.</li>
+    <li><strong>Press:</strong> the tapped slot scales to 0.96 over 100 ms while held, from its centre. Scan does the same.</li>
+    <li><strong>Timing:</strong> 200 ms with the state-change token (cubic-bezier 0.2, 0, 0, 1) for arriving, and 150 ms (snackbar-exit) for leaving, so the old tab clears before the new one settles. M2's travel is 260 ms (token request).</li>
+    <li><strong>Interruptible:</strong> M1 and M3 are CSS transitions, which retarget from their current value. M2 reads the lens's live transform and starts the new animation from there.</li>
+    <li><strong>Haptic:</strong> none. The Plix token <code>haptic.everyday</code> = none, and the design system rules out tab-switch haptics.</li>
+    <li><strong>Reduced motion:</strong> instant. The lens and glyph switch with no movement or fade. It follows the OS setting, and the toggle above shows it.</li>
+    <li><strong>Glass (G1/G2):</strong> the lens only ever moves by transform, and the 20 px backdrop blur is limited to the 64 × 48 lens, so the compositor does the work. On M3, each slot's glass lens fades in place. There's a solid fallback where backdrop-filter isn't supported.</li>
+  </ul>
+  <hr class="b-rule">
+</section>
+<details class="r1-old">
+<summary class="r1-old__sum">Glyph picker (Hugeicons). Superseded: Mikky picked Phosphor. Open to see it.</summary>
+<section id="gp" aria-labelledby="gp-title">
+  <h1 class="b-h1" id="gp-title">Nav: pick the glyphs</h1>
+  <p class="b-lead">Mikky asked for different glyphs, with the same style and size. Everything here is I1 Disc (1.5 stroke, 22 dp; active = the white glyph in the 32 dp Orchid disc on the grey lens). Each tab has 4–5 stock Hugeicons free candidates (stroke-rounded 4.4.0, every name checked against the package). Each one is shown in the real bar at 1×, active and at rest, plus a 3× tile. The other tabs in each strip wear the recommended set.</p>
+
+  <section class="b-rec" aria-labelledby="gp-rec">
+    <h2 id="gp-rec">Recommendation</h2>
+    <p id="gp-rec-p"></p>
+  </section>
+
+  <div id="gp-tabs"></div>
+
+  <h2 class="b-h2">Two full bars</h2>
+  <p class="b-p">Two strips per bar: Library active and signed in (with the badge and Tag), and Explore active as a guest (showing the guest Me glyph).</p>
+  <div id="gp-bars"></div>
+</section>
+
+</details>
+<details class="r1-old">
+<summary class="r1-old__sum">The neat icon pass (Hugeicons I1, I2, I3) and the long-press tooltip. Superseded by Phosphor. Open to see it.</summary>
+<section id="t3" aria-labelledby="t3-title">
+  <h1 class="b-h1" id="t3-title">Nav: T3 icon-only, the neat icon pass</h1>
+  <p class="b-lead">Mikky: "I need neat icons, these are not neat." Our custom filled glyphs were blobby at this size, their weights clashed with Explore's thin stroke, the badge covered a third of the disc, and the Tag read bigger than the icons. This pass drops the custom nav glyphs for <strong>stock Hugeicons free stroke icons</strong>, one family at one weight, and offers three treatments of the active tab.</p>
+
+  <section class="b-rec" aria-labelledby="hg-rec">
+    <h2 id="hg-rec">Recommendation: I1 Disc</h2>
+    <p>It keeps the look Mikky picked (the Orchid disc on the grey lens) but makes it neat. Every glyph is the same 1.5 stroke, and the active one is simply the same line drawing in white, so nothing changes shape when you switch. I2 is the lightest, but a thin Orchid line is a weak "you are here", especially in dark mode. I3's 2.0 stroke is closer to iOS, but at 22 dp the book's text lines and the compass needle start to clog.</p>
+  </section>
+
+  <h2 class="b-h2">The glyphs</h2>
+  <ul class="b-list">
+    <li><strong>Stock Hugeicons free</strong>, <code>@hugeicons/core-free-icons</code> 4.4.0 (stroke-rounded, MIT, licence in <code>vendor/HUGEICONS-LICENSE.md</code>). The paths are unmodified, and every name was checked against the package's files.</li>
+    <li><strong>Library</strong> <code>Book02</code>: the cleanest of Book02, Books01 and Library at 22 dp. <strong>Explore</strong> <code>DiscoverCircle</code>. <strong>Leaderboard</strong> <code>Chart01</code>: three rounded bars with the middle one tallest, which reads as a podium, with no star, trophy, medal or crown (icons.md §6). <code>Podium</code> is a trophy cup and <code>Ranking</code> carries a star, so both are out. <strong>Scan</strong> <code>Scan</code>. <strong>Me, guest</strong> <code>User</code>.</li>
+    <li><strong>Optical balance at 22 dp:</strong> Book02 is drawn at 0.96 (a dense, tall shape), Chart01 at 1.08 (sparse bars read lighter), User at 1.04, and DiscoverCircle and Scan at 1.0.</li>
+    <li><strong>Badge:</strong> 16 dp, pinned to the slot's top-right (2 dp down, 12 dp right of centre). Its rounded corner clears the 32 dp disc, so it never covers it.</li>
+    <li><strong>Me:</strong> the Tag stays 24 dp. Active, its 2 dp gap and 2 dp Orchid ring make 32 dp, exactly the disc. I didn't take it to 26–28 dp: a filled colour disc already reads bigger than a line icon, so a larger one would be worse. The 8 dp dot sits on its top-right.</li>
+    <li><strong>Grid, unchanged:</strong> the capsule is 264 × 56 at 360 dp, the inset 4 on every side, and four 64 × 48 slots. The disc is now 32 dp: 8 above and below, 16 either side. Scan is the 56 dp white circle with the stock Scan glyph in ink.</li>
+  </ul>
+
+  <h2 class="b-h2">3× zoom: Library active, light</h2>
+  <div id="hg-zoom"></div>
+
+  <h2 class="b-h2">Every tab, light</h2>
+  <div class="vgrid" id="hg-heads"></div>
+  <div id="hg-light"></div>
+  <h2 class="b-h2">Every tab, dark</h2>
+  <div id="hg-dark"></div>
+
+  <h2 class="b-h2">Long-press: the name (I1)</h2>
+  <p class="b-p">Hold any tab for 500 ms and its name appears above the bar. It disappears 1.5 s after you let go, and a long-press doesn't switch tabs. TalkBack reads "Library, 2 new", "Explore", "Leaderboard" and "Me, @ifeoma, publication status changed".</p>
+  <div class="vgrid" id="t3-tip"></div>
+
+  <hr class="b-rule">
+</section>
+</details>
+<details class="r1-old">
+<summary class="r1-old__sum">Round 3 explorations: T1, T2 and the first T3. Open to see them.</summary>
+<section id="round3" aria-labelledby="r3-title">
+  <h2 class="b-h2" id="r3-title">Nav round 3: the iOS tab bar, in Orchid</h2>
+  <p class="b-lead">Mikky's primary reference is now an iOS notes app (ref 4): <strong>a pure white capsule, every tab a solid filled black glyph with a small semibold black label, the active tab simply its glyph and label in the accent colour (no circle, no lens), and a solid accent circle with a white "+" to the right.</strong> T1 is exactly that, in Orchid. T2 adds a grey lens. T3 keeps the finance-app version from ref 3.</p>
+  <p class="b-p">Icons are Plix's approved nav set from icons.md, untouched at 24 dp: on T1 and T2 every tab uses its <strong>filled</strong> file, black at rest and Orchid when active. Labels are 11 sp semibold. Dark mode mirrors it: white filled glyphs on a neutral dark capsule, the active tab in Orchid 400 (the lightest step that holds contrast), and the same Orchid Scan circle. Shown on Direction A's S10 Library at 360 dp. Demo data, and the phones are live: tap a tab.</p>
+
+  <section class="b-rec" aria-labelledby="r3-rec">
+    <h2 id="r3-rec">Recommendation: T1</h2>
+    <p>It's ref 4, point for point, and the calmest bar of every round. The whole nav is black and white, and colour appears in only two places: the tab you're on, and Scan, the one thing Plix wants you to do. That's the "purple in a few places" rule, applied to the nav.</p>
+    <p>T2's lens makes the active tab easier to find for anyone who doesn't see colour well. It's a cheap addition if testing asks for it. T3 is ref 3, with two colours competing on the bar, the circle and the white Scan, so the main action is the quietest thing there.</p>
+  </section>
+
+  <h2 class="b-h2">The three versions</h2>
+  <div class="vgrid" id="r3-heads"></div>
+
+  <h2 class="b-h2">In context: S10 Library</h2>
+  <p class="b-p">Real 360 × 740 dp screens, signed in as @ifeoma, with 2 new received items and a publication status change.</p>
+  <h3 class="b-h3">Light</h3>
+  <div class="vgrid" data-r3phones="theme=light" data-label="light"></div>
+  <h3 class="b-h3">Dark</h3>
+  <div class="vgrid" data-r3phones="theme=dark" data-label="dark"></div>
+  <h3 class="b-h3">Scrolled down</h3>
+  <p class="b-p">Nothing changes on scroll. Content runs under the floating capsule.</p>
+  <div class="vgrid" data-r3phones="theme=light&amp;scroll=1&amp;st=400" data-label="scrolled down"></div>
+
+  <h2 class="b-h2">Every state, 360 dp</h2>
+  <p class="b-p">The bottom of the screen with the gesture handle. The capsule floats 12 dp above it and 16 dp in from each edge. Every target is 48 dp or more.</p>
+  <div id="r3-states"></div>
+
+  <h2 class="b-h2">How each one behaves</h2>
+  <div class="vgrid" id="r3-specs"></div>
+
+  <h2 class="b-h2">Rules this round sets aside (nav only)</h2>
+  <ul class="b-list">
+    <li><strong>Brand exception, at Mikky's request for the iOS style:</strong> no sticker cut, no flat Orchid offset and no Lift on the nav or on Scan. They use a soft neutral ambient shadow instead. There's no glass in this round; it stays in round 2's archive. Logged in <code>TOKEN-REQUESTS.md</code>.</li>
+    <li><strong>Filled at rest (T1, T2):</strong> icons.md §4 and §6 keep filled glyphs for the selected tab and Scan. Mikky's references show filled black at rest, so T1 and T2 use the filled files for every tab, with colour and weight marking the active one. T3 keeps the spec: outline at rest.</li>
+    <li><strong>Colour:</strong> Scan, T3's circle and the badge use Orchid 600 in both themes (white on it is 6.55:1). The active tab is Orchid 600 in light (6.55:1 on white). In dark it's Orchid 400: 600 is 2.2:1 and 500 is 3.05:1 on the dark capsule, which works for a glyph but not for an 11 sp label. 400 gives 5.1:1, and the pastel 300 isn't used.</li>
+    <li><strong>Badge:</strong> Orchid 600 with white numerals, in both themes.</li>
+    <li><strong>Neutrals:</strong> the capsule is pure white (#FFFFFF), the lens a neutral light grey, and the dark capsule a neutral dark grey. They're mixed from white and black because the v0.2.0 neutrals carry an Orchid tint, and they swap to DS v0.2.1's neutral surfaces when those land. The S10 page behind the nav still shows v0.2.0 surfaces until then.</li>
+    <li><strong>Me avatar:</strong> your Tag, small, round and untilted, with an Orchid ring when active. The Tag corner at −8° stays everywhere else.</li>
+    <li><strong>Icons, unchanged:</strong> the approved nav set in <code>icons/nav/</code> (icons.md §4), copied untouched. Library and Explore (DiscoverCircle) come from Hugeicons; Leaderboard (plix:rank, a podium with a Tag) and Me (plix:tag) are Plix's own. Scan uses <code>scan-filled</code>, and Add pages uses plix:stack. The S10 header uses Hugeicons <code>Search01</code> and <code>ArrowUpDown</code>. No trophies (§6).</li>
+    <li><strong>T3's circle:</strong> 36 dp, to hold the filled glyph at its full 24 dp (token request).</li>
+  </ul>
+  <hr class="b-rule">
+</section>
+</details>
+<details class="r1-old">
+<summary class="r1-old__sum">Round 2: a standard tab bar. Not picked (thin, grey, outlined, lilac). Open to see it.</summary>
+<section id="round2" aria-labelledby="r2-title">
+  <h2 class="b-h2" id="r2-title">Nav round 2: a standard tab bar</h2>
+  <p class="b-lead">Mikky: "please give me the normal iOS standard nav, I don't need anything gamey." So everything gamey is gone: the Orchid offset slab, the white sticker cut, the chunky filled icons, the heavy Orchid disc and the tilt. What's left is three plain, calm tab bars, the kind nobody notices.</p>
+  <p class="b-p">All three use the approved Plix nav icons (outline at rest, filled when active), 12 sp labels in a medium weight, an Orchid tint on the active tab, a small Orchid count on Library and a dot on Me. Signed in, Me shows your Tag as a small round avatar. Shown on Direction A's S10 Library at 360 dp. Demo data, and the phones are live: tap a tab.</p>
+
+  <section class="b-rec" aria-labelledby="r2-rec">
+    <h2 id="r2-rec">Recommendation: R1 Floating capsule, solid, with the plain Scan</h2>
+    <p>It's your pins' structure without their cost. A white capsule with a soft shadow, a barely-there lens, and Scan as a plain white circle with an Orchid icon. It reads standard and quiet, every tab keeps its label and its place, and it costs nothing at runtime.</p>
+    <p>R2 is the literal look of your pins, but the blur is the most expensive thing we could put on every screen of a budget Android phone. R3 is the most familiar, but it brings back the button floating over the content, which is where this whole round started.</p>
+  </section>
+
+  <h2 class="b-h2">The three versions</h2>
+  <div class="vgrid" id="r2-heads"></div>
+
+  <h2 class="b-h2">In context: S10 Library</h2>
+  <p class="b-p">Real 360 × 740 dp screens, signed in as @ifeoma, with 2 new received items and a publication status change.</p>
+  <h3 class="b-h3">Light</h3>
+  <div class="vgrid" data-r2phones="theme=light" data-label="light"></div>
+  <h3 class="b-h3">Dark</h3>
+  <div class="vgrid" data-r2phones="theme=dark" data-label="dark"></div>
+  <h3 class="b-h3">Scrolled down</h3>
+  <p class="b-p">Nothing changes on scroll in any of the three. Content runs under the floating capsule, and R2's glass blurs it. Scan keeps its place: an icon-only round button has nothing left to shrink.</p>
+  <div class="vgrid" data-r2phones="theme=light&amp;scroll=1&amp;st=400" data-label="scrolled down"></div>
+
+  <h2 class="b-h2">Scan: plain or solid</h2>
+  <p class="b-p">You asked for both, so here they are side by side. <strong>Picked: plain.</strong> Its Orchid icon still makes it the one coloured action on the bar. A solid Orchid disc is the heavy thing you called gamey, even without the Lift.</p>
+  <div id="r2-scanstyles"></div>
+
+  <h2 class="b-h2">Every state, 360 dp</h2>
+  <p class="b-p">The bottom of the screen with the gesture handle. The capsule floats 12 dp above it and 16 dp in from each edge. Every target is 48 dp or more.</p>
+  <div id="r2-states"></div>
+
+  <h2 class="b-h2">How each one behaves</h2>
+  <div class="vgrid" id="r2-specs"></div>
+
+  <h2 class="b-h2">Rules this round sets aside (nav only)</h2>
+  <ul class="b-list">
+    <li><strong>Brand exception, at Mikky's request for a standard nav:</strong> no sticker cut, no flat Orchid offset and no Lift on the nav or on Scan. The capsule and Scan use a soft neutral ambient shadow instead. Blur appears on R2 only, as glass. Logged in <code>TOKEN-REQUESTS.md</code>.</li>
+    <li><strong>Me avatar:</strong> round and untilted in the nav, in place of the Tag corner at −8°. The Tag stays the hero everywhere else.</li>
+    <li><strong>Icons:</strong> the approved Plix nav set (icons.md §4), untouched: outline at rest, filled when active, plus plix:stack for Add pages.</li>
+    <li><strong>Still standing:</strong> Scan on Library and Explore only, "Add pages" on S12, hidden on Leaderboard and Me and while a snackbar shows. The nav hides on full-screen tasks. No haptic on tab switches. Orchid, never red, for the badge.</li>
+  </ul>
+</section>
+</details>
+<details class="r1-old">
+<summary class="r1-old__sum">Round 1: the floating capsule. Not picked ("too gamey"). Open to see it.</summary>
+  <h2 class="b-h2">Round 1: the floating capsule</h2>
+  <p class="b-lead">Mikky set the standard: a capsule tab bar floating off the screen edges, the active tab in a lens, and Scan as its own round button beside it. All three versions share that structure. They differ in <strong>how the lens shows the active tab</strong>, <strong>what the capsule does on scroll</strong> and <strong>what happens when Scan leaves</strong>.</p>
+  <p class="b-p">Plix takes the pins' structure, not their glass: every capsule is a solid surface token, a hairline and the flat level-2 offset. Shown on Direction A's S10 Library at 360 dp. Demo data. The phones are live: tap a tab, and scroll V2 to see it fold.</p>
+
+  <section class="b-rec" aria-labelledby="rec">
+    <h2 id="rec">Recommendation: V3 Sticker lens</h2>
+    <p>It's the only version that answers "the nav has no Plix identity". The active tab becomes a die-cut Tag sticker, turned −8° the way your Tag turns its handle, and on Me that sticker is your own Tag colour, so the tab is literally your Tag. Everything around it stays quiet: labels on every tab, tabs that never move, the same capsule as V1. One bold idea, in one place.</p>
+    <p>It costs one decoration on top of V1 in Flutter (about half a day). It does need two yeses from you, because it bends written rules: the Tag sticker appears in app chrome, and Scan swaps the Lift for the flat sticker finish. If the sticker feels busy after a week of living with it, V1 is the same nav without it.</p>
+    <p>V2 isn't recommended. It hides three of the four labels, moves the most and costs the most to build.</p>
+  </section>
+
+  <h2 class="b-h2">The three versions</h2>
+  <div class="vgrid" id="heads"></div>
+
+  <h2 class="b-h2">In context: S10 Library</h2>
+  <p class="b-p">Real 360 × 740 dp screens: Direction A "The pile", signed in as @ifeoma, with 2 new received items and a publication status change.</p>
+  <h3 class="b-h3">Light</h3>
+  <div class="vgrid" data-phones="theme=light" data-label="light"></div>
+  <h3 class="b-h3">Dark</h3>
+  <div class="vgrid" data-phones="theme=dark" data-label="dark"></div>
+  <h3 class="b-h3">Scrolled down</h3>
+  <p class="b-p">V2 folds to the active tab and keeps Scan. V1 and V3 stay as they are: the capsule is already the compact form.</p>
+  <div class="vgrid" data-phones="theme=light&amp;scroll=1&amp;st=400" data-label="scrolled down"></div>
+
+  <h2 class="b-h2">Every state, 360 dp</h2>
+  <p class="b-p">The bottom 120 dp of the screen, with the gesture handle. The capsule sits 12 dp above it and 16 dp from each edge. Every target is 48 dp or more.</p>
+  <div id="states"></div>
+
+  <h2 class="b-h2">One rule exception to judge: glass V1</h2>
+  <p class="b-p"><strong>Rule exception: glass. Plix bans blur everywhere except the Lift.</strong> Shown so you can judge your pins' look fairly: V1 with the surface at 68% over a 24 dp backdrop blur, in light and dark, next to the solid rule.</p>
+  <p class="b-p">The trade-off: in Flutter it's a BackdropFilter that re-blurs whatever scrolls under it every frame. On a budget Android phone, behind a grid of page bitmaps, that's the likeliest cause of dropped frames in the whole app. It also makes the bar's colour depend on the page under it.</p>
+  <div class="vgrid">
+    <div class="vcell"><p class="vcell__name">V1 · solid <span>the rule</span></p><div class="phone"><iframe title="V1 solid capsule on S10 Library" loading="lazy" src="screen.html?v=1&amp;theme=light&amp;scroll=1&amp;st=400"></iframe></div></div>
+    <div class="vcell"><p class="vcell__name">V1 · glass, light <span>rule exception</span></p><div class="phone"><iframe title="V1 glass capsule on S10 Library, light" loading="lazy" src="screen.html?v=1&amp;theme=light&amp;scroll=1&amp;st=400&amp;glass=1"></iframe></div></div>
+    <div class="vcell"><p class="vcell__name">V1 · glass, dark <span>rule exception</span></p><div class="phone"><iframe title="V1 glass capsule on S10 Library, dark" loading="lazy" src="screen.html?v=1&amp;theme=dark&amp;scroll=1&amp;st=400&amp;glass=1"></iframe></div></div>
+  </div>
+
+  <h2 class="b-h2">How each one behaves</h2>
+  <div class="vgrid" id="specs"></div>
+
+  <h2 class="b-h2">What all three share</h2>
+  <ul class="b-list">
+    <li><strong>Capsule:</strong> <code>nav-bar-bg</code> (surface), a hairline in <code>line</code>, the flat <code>elevation.level2</code> offset. 16 dp from each edge, 12 dp above the gesture handle. 64 dp tall with a 64 dp Scan (V2: 56 and 56). In 3-button navigation it rises above the 48 dp button bar.</li>
+    <li><strong>Scan:</strong> round, the only Orchid 500 control, on Library and Explore. "Add pages" on S12 swaps the icon to the stack. Hidden on Leaderboard and Me and while a snackbar shows. It never covers content's last row: lists get 108 dp of bottom padding.</li>
+    <li><strong>Badges</strong> (CR-13): a count on Library for new received items, 99+ cap, and a dot on Me after a publication changes status. Primary, never red, with the surface ring. Guests get neither.</li>
+    <li><strong>Me:</strong> signed in, your Tag (22 dp, −8°) replaces the icon; guests see the outline Me icon.</li>
+    <li><strong>Unchanged:</strong> the nav hides on full-screen tasks (S01–S06, S13, S20, S33, S63, T4); sheets sit over it; re-tapping a tab scrolls to the top; no haptic on tab switches (<code>haptic.everyday</code> = none).</li>
+    <li><strong>TalkBack:</strong> each tab reads its name and its news ("Library, 2 new"; "Me, @ifeoma, publication status changed"). Scan reads "Scan" or "Add pages".</li>
+  </ul>
+
+  <h2 class="b-h2">Decisions this reopens</h2>
+  <ul class="b-list">
+    <li><strong>"No indicator pill on the nav bar"</strong> (Decision_Log 2026-11-04). Every version uses a lens, because your standard asks for one.</li>
+    <li><strong>"Pills are for buttons only"</strong> (PRD §13b). The capsule and the V1 and V2 lenses are pills.</li>
+    <li><strong>Scan loses its word.</strong> A round Scan is icon-only everywhere, so "Scan" and "Add pages" live in TalkBack, the empty state's Scan button and the launcher shortcut.</li>
+    <li><strong>V1 only:</strong> the selected label turns primary instead of ink (5.40:1 light, 5.28:1 dark on the lens).</li>
+    <li><strong>V2 only:</strong> "labels always" on the nav.</li>
+    <li><strong>V3 only:</strong> the Tag sticker in app chrome (today: share cards, banners and S06 only), and the flat sticker finish on Scan in place of the Lift.</li>
+    <li><strong>App_Architecture §2.2:</strong> "a floating Scan button" becomes "a round Scan beside the capsule"; nothing else in the nav rules changes.</li>
+  </ul>
+  <p class="b-p b-after-list">Token requests are logged in <code>03_Brand_Identity/shared/TOKEN-REQUESTS.md</code> (component.nav-capsule, its list padding and the lens roles).</p>
+
+  <hr class="b-rule">
+  <h2 class="b-h2">Credits</h2>
+  <p class="b-p">Structure from Mikky's two Pinterest pins (creators not verified): pin 1071012355153208692, "Expandable Tab Bar" (icon-only capsule, lens, detached round action), and pin 874965033869981103 (labelled capsule with a tinted active tab). Both are iOS Liquid Glass renders; only the layout is used. Native grounding: Material 3 Expressive's floating toolbar paired with a FAB (from memory, not re-checked for this round). Labelled tabs as in Google Classroom (<code>04_UI_Research/…/navigation/04-navigation__classroom-classwork.jpg</code>). Nothing copied.</p>
+  <div class="b-refs">
+    <figure><img src="refs-mikky/pin-1071012355153208692.jpg" alt="Pin 1: a dark floating capsule with four icon tabs and a round plus button beside it"><figcaption class="b-small">Pin 1 · structure for V2</figcaption></figure>
+    <figure><img src="refs-mikky/pin-874965033869981103.jpg" alt="Pin 2: a light floating capsule with three labelled tabs, the active one tinted"><figcaption class="b-small">Pin 2 · structure for V1 and V3</figcaption></figure>
+  </div>
+</details>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  const NR = window.NavRound;
+  const V = [
+    { v: 1, name: 'V1 Labelled capsule', short: 'V1', line: 'Four labelled tabs in a floating capsule. The active tab sits in a neutral lens with an Orchid icon and label. Scan is its own round Lift button beside it.' },
+    { v: 2, name: 'V2 Expandable capsule', short: 'V2', line: 'Icon-only tabs; the active one opens to icon and label in a tonal Orchid lens. Scrolling down folds the capsule to that one tab, and Scan stays.' },
+    { v: 3, name: 'V3 Sticker lens', short: 'V3', pick: true, line: 'V1’s labelled capsule on a toned surface, but the active tab becomes a die-cut Tag sticker: Tag corner, white cut, flat Orchid offset, turned −8° with its icon and label. On Me it turns your own Tag colour. Scan is a round sticker too.' }
+  ];
+  const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+
+  document.getElementById('heads').innerHTML = V.map((x) => `<div class="vhead"><h3>${x.name}${x.pick ? ' <span class="is-pick">Recommended</span>' : ''}</h3><p class="b-p">${x.line}</p></div>`).join('');
+
+  document.querySelectorAll('[data-phones]').forEach((g) => {
+    const q = g.dataset.phones;
+    g.innerHTML = V.map((x) => `<div class="vcell"><p class="vcell__name">${x.name}</p><div class="phone"><iframe title="${x.name} on S10 Library, ${g.dataset.label}" loading="lazy" src="screen.html?v=${x.v}&${q}"></iframe></div></div>`).join('');
+  });
+
+  // ---------- state strips ----------
+  const rankYou = '<div class="strip__ctx"><div class="px-rank is-you" role="img" aria-label="You, rank 142, 7 points"><span class="px-rank__n plix-num"></span><span style="display:grid"><span class="px-avatar" data-tag="apricot" style="--size:40px" aria-hidden="true">🦒</span></span><span class="px-rank__who"><span class="px-rank__title">You · #142 · 7 pts <span aria-hidden="true">🎉</span></span><span class="px-rank__meta">MTH 101 notes · helped 12 students</span></span><span class="px-rank__pts plix-num"></span></div></div>';
+  const hiddenNote = { 1: 'Scan leaves; the capsule keeps its place, so no tab moves under your thumb.', 2: 'Scan leaves; the capsule re-centres and the lens opens to fit "Leaderboard".', 3: 'Scan leaves; the capsule keeps its place, like V1.' };
+  const STATES = [
+    { title: 'Library · signed in · 2 new · Me dot', o: { active: 'library' }, note: () => 'Default. The count rides the Library icon; the dot rides your Tag.' },
+    { title: 'Explore', o: { active: 'explore' }, note: () => 'Scan stays on Explore.' },
+    { title: 'Leaderboard · Scan hidden', o: { active: 'rank', scan: false }, ctx: rankYou, note: (v) => hiddenNote[v] + ' Your pinned row stays clear.' },
+    { title: 'Me · signed in', o: { active: 'me', scan: false }, note: (v) => v === 3 ? 'The sticker takes your Tag colour: the tab becomes your Tag.' : v === 2 ? 'The lens opens around your Tag.' : 'Your Tag, with the 2 dp primary ring.' },
+    { title: 'Me · guest', o: { active: 'me', scan: false, guest: true }, note: () => 'Outline Me icon. No badge or dot: both need an account.' },
+    { title: 'Library · guest', o: { active: 'library', guest: true }, note: () => 'What a fresher sees before signing in.' },
+    { title: 'Scrolled down', o: { active: 'library', condensed: true }, note: (v) => v === 2 ? 'Folds to the active tab; Scan stays. Scroll up or tap to open.' : 'No change. Nothing to shrink, one fewer moving part.' },
+    { title: 'S12 Document · Add pages', o: { active: 'library', scanKind: 'add' }, note: () => 'Same spot, the stack icon. TalkBack: "Add pages".' },
+    { title: 'Pressed: Explore tab and Scan', o: { active: 'library', pressed: 'explore' }, pressScan: true, note: (v) => v === 3 ? 'Tab: 10% state layer. Scan presses into its own shadow.' : 'Tab: 10% state layer, no scale. Scan: the Lift squish.' },
+    { title: 'Worst case: 99+ new', o: { active: 'explore', badge: 100000 }, note: () => 'The badge grows outward and never covers the icon.' },
+    { title: 'Dark · Library', theme: 'dark', o: { active: 'library' }, note: () => '' },
+    { title: 'Dark · Me signed in', theme: 'dark', o: { active: 'me', scan: false }, note: () => '' },
+    { title: 'Dark · Leaderboard', theme: 'dark', o: { active: 'rank', scan: false }, note: () => '' }
+  ];
+  document.getElementById('states').innerHTML = STATES.map((s) => {
+    const notes = V.map((x) => s.note(x.v));
+    const shared = notes.every((n) => n === notes[0]);
+    return `<h3 class="b-h3">${esc(s.title)}</h3>${shared && notes[0] ? `<p class="b-p">${esc(notes[0])}</p>` : ''}<div class="vgrid">${V.map((x, i) => {
+      const o = Object.assign({ v: x.v }, s.o);
+      let html = NR.row(o);
+      if (s.pressScan) html = html.replace('cap-scan"', 'cap-scan is-pressed"');
+      const n = shared ? '' : notes[i];
+      return `<div class="vcell"><p class="vcell__name">${x.name}</p><div class="strip px-surface" data-theme="${s.theme || 'light'}"><div class="strip__screen">${s.ctx || ''}${html}<div class="app-gesture" aria-hidden="true"><i></i></div></div></div>${n ? `<p class="vcell__note">${esc(n)}</p>` : ''}</div>`;
+    }).join('')}</div>`;
+  }).join('');
+  // strips are pictures of states: keep their buttons out of the tab order
+  document.querySelectorAll('.strip button').forEach((b) => { b.tabIndex = -1; });
+  document.querySelectorAll('.strip').forEach((s) => s.setAttribute('inert', ''));
+
+  // ---------- behaviour per version ----------
+  const SPEC = {
+    1: [
+      ['Scan discoverability', 'Good. One Orchid circle in the same spot on Library and Explore, always the brightest thing on the bar. Icon-only, so the word moves to TalkBack.'],
+      ['Thumb reach', 'Scan at bottom right, the easiest reach for a right thumb. Library at far left is a stretch one-handed, as today.'],
+      ['Android convention', 'Closest native relative: the M3 Expressive floating toolbar beside a FAB. M3 still docks top-level destinations in a navigation bar, so this bends convention a little.'],
+      ['Flutter build cost', 'Low to medium, about 1 to 2 days. A custom row in bottomNavigationBar with extendBody, an AnimatedPositioned lens, PlixScanButton made round, safe insets and TalkBack.'],
+      ['Select', 'One lens slides to the new tab (shared element): state-change, 200 ms, standard ease-out. The icon cross-fades outline to filled in 150 ms (duration-fast). No haptic.'],
+      ['Press', 'Tab: the 10% pressed state layer, no scale. Scan: the Lift squish, button-press 100 ms in, then the settle back.'],
+      ['Scan leaves and returns', 'Fade and scale to 0.9 in 150 ms on snackbar-exit (accelerate); back in 200 ms on snackbar-enter (decelerate). Never from scale 0.'],
+      ['Scroll', 'Nothing collapses.'],
+      ['Fragile', 'At 1.3× text "Leaderboard" needs about 96 dp and its tab has about 85. Proposed fallback: the capsule takes the full width and Scan sits above it on the right.']
+    ],
+    2: [
+      ['Scan discoverability', 'Best while reading: when the capsule folds, Scan becomes the biggest control on screen. The cost is the tabs: three of four have no label at any moment.'],
+      ['Thumb reach', 'A short capsule on the left and Scan on the right. Folded, the bottom centre of the screen is clear.'],
+      ['Android convention', 'Labels only on the selected tab is an M3 option, not its default. Same floating toolbar plus FAB relative as V1.'],
+      ['Flutter build cost', 'Medium to high, about 3 to 4 days. AnimatedSize per tab, label measuring, a ScrollNotification listener to fold and open, AnimatedAlign to re-centre, all kept at 60 fps on a budget phone.'],
+      ['Select', 'The old lens folds as the new one opens: a width change on state-change, 200 ms, standard ease-out. The label fades in over 150 ms with it. No haptic.'],
+      ['Press', 'The 10% pressed state layer on the tab. Scan: the Lift squish.'],
+      ['Scan leaves and returns', 'Scan fades out in 150 ms and the capsule re-centres in 200 ms (state-change).'],
+      ['Scroll', 'Down: folds to the active tab in 200 ms. Up, or a tap on the folded lens: opens again.'],
+      ['Fragile', 'Its widest lens ("Leaderboard", 130 dp) only appears when Scan is hidden, which is why it fits at 360 dp. At 1.3× text the open lens grows and pushes Scan, so the margins shrink.']
+    ],
+    3: [
+      ['Scan discoverability', 'As V1. The sticker Scan trades the Lift for a white cut and a flat offset: on brand, a touch less "lifted".'],
+      ['Thumb reach', 'As V1.'],
+      ['Android convention', 'As V1. The sticker is a brand layer on a standard structure, so it fights no platform pattern.'],
+      ['Flutter build cost', 'Low to medium, V1 plus about half a day: the selected tab wrapped in an AnimatedRotation (−8°) over a DecoratedBox with two zero-blur BoxShadows for the cut and the offset.'],
+      ['Select', 'The sticker sticks: it fades and scales from 0.92 to 1 while the tab turns to −8°, state-change 200 ms, ease-out. Deliberately not sticker-settle (600 ms overshoot): tabs switch tens of times a day, so the bounce would wear thin. No haptic.'],
+      ['Press', 'Tab: the 10% pressed state layer. Scan presses into its own shadow (moves 2, 3 dp onto it) in 100 ms and springs back in 200 ms.'],
+      ['Scan leaves and returns', 'As V1. The capsule keeps its place.'],
+      ['Scroll', 'Nothing collapses.'],
+      ['Fragile', 'Same 1.3× label limit and fallback as V1. The sticker is 42 dp tall with the small level-2 offset, so even the widest (Leaderboard) stays inside the 64 dp capsule when turned.']
+    ]
+  };
+  document.getElementById('specs').innerHTML = V.map((x) => `<div class="vcell"><p class="vcell__name">${x.name}</p><dl class="spec">${SPEC[x.v].map(([k, d]) => `<div><dt>${k}</dt><dd>${esc(d)}</dd></div>`).join('')}</dl></div>`).join('');
+})();
+</script>
+<script>
+(function () {
+  'use strict';
+  const B = window.NavR2.bottom;
+  const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const R = [
+    { r: 1, name: 'R1 Floating capsule, solid', pick: true, line: 'A white capsule (dark: an elevated neutral) with a hairline and a soft neutral shadow. The active tab is an Orchid icon and label on a very light lens. Scan is a plain round button beside it.' },
+    { r: 2, name: 'R2 Floating capsule, glass', line: 'R1 in frosted glass: a translucent surface over a 24 dp backdrop blur, the way your pins are rendered. Rule exception.' },
+    { r: 3, name: 'R3 Classic docked tab bar', line: 'The standard full-width bar, edge to edge, with a hairline on top and four icon and label tabs; the active one is tinted Orchid. Scan is a plain round button above the bar, bottom right.' }
+  ];
+  document.getElementById('r2-heads').innerHTML = R.map((x) => `<div class="vhead"><h3>${x.name}${x.pick ? ' <span class="is-pick">Recommended</span>' : ''}</h3><p class="b-p">${x.line}</p></div>`).join('');
+  document.querySelectorAll('[data-r2phones]').forEach((g) => {
+    g.innerHTML = R.map((x) => `<div class="vcell"><p class="vcell__name">${x.name}</p><div class="phone"><iframe title="${x.name} on S10 Library, ${g.dataset.label}" loading="lazy" src="screen.html?round=2&r=${x.r}&${g.dataset.r2phones}"></iframe></div></div>`).join('');
+  });
+
+  const strip = (html, theme, ctx = '') => `<div class="strip px-surface" data-theme="${theme}"><div class="strip__screen">${ctx}${html}</div></div>`;
+  const cell = (name, html, note = '') => `<div class="vcell"><p class="vcell__name">${name}</p>${html}${note ? `<p class="vcell__note">${esc(note)}</p>` : ''}</div>`;
+
+  document.getElementById('r2-scanstyles').innerHTML = `<div class="vgrid">${[
+    ['Plain, light <span>picked</span>', 'light', 'plain'], ['Solid, light', 'light', 'solid'], ['Plain, dark <span>picked</span>', 'dark', 'plain'], ['Solid, dark', 'dark', 'solid']
+  ].map(([n, t, st]) => cell(n, strip(B({ r: 1, scanStyle: st }), t))).join('')}</div>`;
+
+  const you = '<div class="strip__ctx"><div class="px-rank is-you" role="img" aria-label="You, rank 142, 7 points"><span class="px-rank__n plix-num"></span><span style="display:grid"><span class="px-avatar" data-tag="apricot" style="--size:40px" aria-hidden="true">🦒</span></span><span class="px-rank__who"><span class="px-rank__title">You · #142 · 7 pts <span aria-hidden="true">🎉</span></span><span class="px-rank__meta">MTH 101 notes · helped 12 students</span></span><span class="px-rank__pts plix-num"></span></div></div>';
+  const S = [
+    { t: 'Library · signed in · 2 new · Me dot', o: { active: 'library' }, n: 'The count sits on the Library icon and the dot on your Tag.' },
+    { t: 'Explore', o: { active: 'explore' }, n: 'Scan stays on Explore.' },
+    { t: 'Leaderboard · Scan hidden', o: { active: 'rank', scan: false }, ctx: you, n: 'Scan leaves. The capsule keeps its place, so no tab moves under your thumb, and your pinned row stays clear.', n3: 'Scan leaves; the bar doesn’t change. Your pinned row sits on the bar.' },
+    { t: 'Me · signed in', o: { active: 'me', scan: false }, n: 'Your Tag, small and round, with a thin Orchid ring when active.' },
+    { t: 'Me · guest', o: { active: 'me', scan: false, guest: true }, n: 'The outline person icon. No badge or dot: both need an account.' },
+    { t: 'Library · guest', o: { active: 'library', guest: true }, n: 'What a fresher sees before signing in.' },
+    { t: 'S12 Document · Add pages', o: { active: 'library', scanKind: 'add' }, n: 'Same spot, the plix:stack icon. TalkBack reads "Add pages".' },
+    { t: 'Pressed: Explore tab and Scan', o: { active: 'library', pressed: 'explore' }, scanPressed: true, n: 'A 10% state layer on both. No squish, no bounce.' },
+    { t: 'Worst case: 99+ new', o: { active: 'explore', badge: 100000 }, n: 'The badge grows outward and never covers the icon.' },
+    { t: 'Dark · Library', theme: 'dark', o: { active: 'library' } },
+    { t: 'Dark · Me signed in', theme: 'dark', o: { active: 'me', scan: false } },
+    { t: 'Dark · Leaderboard', theme: 'dark', o: { active: 'rank', scan: false }, ctx: you }
+  ];
+  document.getElementById('r2-states').innerHTML = S.map((s) => {
+    const notes = R.map((x) => (x.r === 3 && s.n3) ? s.n3 : (s.n || ''));
+    const shared = notes.every((n) => n === notes[0]);
+    return `<h3 class="b-h3">${esc(s.t)}</h3>${shared && notes[0] ? `<p class="b-p">${esc(notes[0])}</p>` : ''}<div class="vgrid">${R.map((x, i) => {
+      let html = B(Object.assign({ r: x.r }, s.o));
+      if (s.scanPressed) html = html.replace('class="r2-scan"', 'class="r2-scan is-pressed"');
+      return cell(x.name, strip(html, s.theme || 'light', s.ctx || ''), shared ? '' : notes[i]);
+    }).join('')}</div>`;
+  }).join('');
+
+  const SPEC = {
+    1: [
+      ['Scan discoverability', 'Good. It’s the one coloured icon on the bar, always in the same spot on Library and Explore. It’s icon-only, so the word lives in TalkBack, the empty state’s Scan button and the launcher shortcut.'],
+      ['Thumb reach', 'Scan sits bottom right, the easiest reach for a right thumb. All four tabs sit in the bottom 76 dp.'],
+      ['Android convention', 'A floating capsule with a round action is iOS 26’s shape. On Android the nearest relative is the M3 Expressive floating toolbar with a FAB. M3 still docks top-level destinations, so this bends convention a little. With 3-button navigation it sits above the 48 dp button bar.'],
+      ['Flutter build cost', 'Low, about 1 to 2 days. A DecoratedBox capsule (one BoxShadow, 1 px border) and a round IconButton in bottomNavigationBar with extendBody, plus the Plix nav SVGs through flutter_svg.'],
+      ['Motion', 'Select: the lens fades in over 200 ms (state-change, standard ease-out) as the icon swaps outline to fill. Press: the 10% state layer, nothing more. Scan leaving or returning: fade and scale to 0.9, 150 ms out and 200 ms in. No haptic. Remove animations: a 150 ms linear cross-fade.'],
+      ['Scan hidden', 'The capsule keeps its place and width.']
+    ],
+    2: [
+      ['Scan discoverability', 'As R1, but the glass takes the colour of the page under it, so the Orchid icon sits on a ground that keeps changing.'],
+      ['Thumb reach', 'As R1.'],
+      ['Android convention', 'Android has no system glass material, so this is iOS’s language on Android, more than R1 is.'],
+      ['Flutter build cost', 'Medium, about 2 to 3 days. R1 plus a ClipRRect and a BackdropFilter (24 dp blur) on each surface. BackdropFilter re-blurs whatever scrolls under it every frame; on budget phones it’s the likeliest dropped frame in the app, so low-end devices need an R1 fallback.'],
+      ['Motion', 'As R1.'],
+      ['Legibility', 'In dark mode over white pages the glass turns grey and the labels lose contrast. An 88% surface keeps them readable, which makes it nearly solid anyway.']
+    ],
+    3: [
+      ['Scan discoverability', 'The most findable: the classic floating-button spot. But it floats over content again, the bolted-on feeling from the first round.'],
+      ['Thumb reach', 'Edge-to-edge tabs, each 90 dp wide: the biggest targets of the three.'],
+      ['Android convention', 'The most conventional: Material’s docked navigation bar with a FAB, and iOS’s docked tab bar.'],
+      ['Flutter build cost', 'Lowest, under a day. A themed NavigationBar (indicator off, Plix nav SVGs) and a round FloatingActionButton.'],
+      ['Motion', 'Select: the tint changes over 200 ms (state-change). Scan as R1.'],
+      ['Scan hidden', 'It leaves and the bar doesn’t change. Lists need 168 dp of bottom padding (bar 80 + 88).']
+    ]
+  };
+  document.getElementById('r2-specs').innerHTML = R.map((x) => `<div class="vcell"><p class="vcell__name">${x.name}</p><dl class="spec">${SPEC[x.r].map(([k, d]) => `<div><dt>${k}</dt><dd>${esc(d)}</dd></div>`).join('')}</dl></div>`).join('');
+  document.querySelectorAll('#round2 .strip button').forEach((b) => { b.tabIndex = -1; });
+  document.querySelectorAll('#round2 .strip').forEach((s) => s.setAttribute('inert', ''));
+})();
+</script>
+<script>
+(function () {
+  'use strict';
+  const B = window.NavR3.bottom;
+  const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const T = [
+    { t: 1, name: 'T1 Accent only', pick: true, line: 'Ref 4. Every tab is its filled glyph in black, with a black label. The active tab is the same glyph and label in Orchid, with no circle and no lens. Scan is a solid Orchid circle with the white filled scan glyph.' },
+    { t: 2, name: 'T2 Accent + lens', line: 'T1 plus a neutral grey lens behind the active tab.' },
+    { t: 3, name: 'T3 Orchid circle', line: 'Ref 3, the previous version. Outline glyphs at rest, and the white filled glyph in a solid Orchid circle on a grey lens. Scan is a plain white circle with a black glyph.' }
+  ];
+  document.getElementById('r3-heads').innerHTML = T.map((x) => `<div class="vhead"><h3>${x.name}${x.pick ? ' <span class="is-pick">Recommended</span>' : ''}</h3><p class="b-p">${x.line}</p></div>`).join('');
+  document.querySelectorAll('[data-r3phones]').forEach((g) => {
+    g.innerHTML = T.map((x) => `<div class="vcell"><p class="vcell__name">${x.name}</p><div class="phone"><iframe title="${x.name} on S10 Library, ${g.dataset.label}" loading="lazy" src="screen.html?round=3&t=${x.t}&${g.dataset.r3phones}"></iframe></div></div>`).join('');
+  });
+  const strip = (html, theme, ctx = '') => `<div class="strip px-surface" data-theme="${theme}"><div class="strip__screen">${ctx}${html}</div></div>`;
+  const cell = (name, html, note = '') => `<div class="vcell"><p class="vcell__name">${name}</p>${html}${note ? `<p class="vcell__note">${esc(note)}</p>` : ''}</div>`;
+  const you = '<div class="strip__ctx"><div class="px-rank is-you" role="img" aria-label="You, rank 142, 7 points"><span class="px-rank__n plix-num"></span><span style="display:grid"><span class="px-avatar" data-tag="apricot" style="--size:40px" aria-hidden="true">🦒</span></span><span class="px-rank__who"><span class="px-rank__title">You · #142 · 7 pts <span aria-hidden="true">🎉</span></span><span class="px-rank__meta">MTH 101 notes · helped 12 students</span></span><span class="px-rank__pts plix-num"></span></div></div>';
+  const S = [
+    { t: 'Library · signed in · 2 new · Me dot', o: { active: 'library' }, n: 'A small Orchid count on Library and an Orchid dot on your Tag.' },
+    { t: 'Explore', o: { active: 'explore' }, n: 'Scan stays on Explore.' },
+    { t: 'Leaderboard · Scan hidden', o: { active: 'rank', scan: false }, ctx: you, n: 'Scan leaves. The capsule keeps its place, so no tab moves under your thumb, and your pinned row stays clear.' },
+    { t: 'Me · signed in', o: { active: 'me', scan: false }, n: 'Your Tag stays your Tag: small and round, with an Orchid ring when active.' },
+    { t: 'Me · guest', o: { active: 'me', scan: false, guest: true }, n: 'The plix:tag glyph. No badge or dot: both need an account.' },
+    { t: 'Library · guest', o: { active: 'library', guest: true }, n: 'What a fresher sees before signing in.' },
+    { t: 'S12 Document · Add pages', o: { active: 'library', scanKind: 'add' }, n: 'Same spot, the plix:stack glyph. TalkBack reads "Add pages".' },
+    { t: 'Pressed: Explore tab and Scan', o: { active: 'library', pressed: 'explore' }, scanPressed: true, n: 'A 10% state layer on both. No squish, no bounce.' },
+    { t: 'Worst case: 99+ new', o: { active: 'explore', badge: 100000 }, n: 'The badge grows outward and never covers the glyph.' },
+    { t: 'Dark · Library', theme: 'dark', o: { active: 'library' }, n: 'White filled glyphs on a neutral dark capsule. The active tab is Orchid 400 on T1 and T2, and T3 keeps the Orchid 600 circle.' },
+    { t: 'Dark · Me signed in', theme: 'dark', o: { active: 'me', scan: false } },
+    { t: 'Dark · Leaderboard', theme: 'dark', o: { active: 'rank', scan: false }, ctx: you }
+  ];
+  document.getElementById('r3-states').innerHTML = S.map((s) => `<h3 class="b-h3">${esc(s.t)}</h3>${s.n ? `<p class="b-p">${esc(s.n)}</p>` : ''}<div class="vgrid">${T.map((x) => {
+    let html = B(Object.assign({ t: x.t }, s.o));
+    if (s.scanPressed) html = html.replace('class="r3-scan"', 'class="r3-scan is-pressed"');
+    return cell(x.name, strip(html, s.theme || 'light', s.ctx || ''));
+  }).join('')}</div>`).join('');
+  const SPEC = {
+    1: [
+      ['Where am I', 'Colour, plus a bolder label. On an all-black bar a single Orchid tab is easy to spot, and it matches iOS.'],
+      ['Scan discoverability', 'The best of the three: the only solid colour shape on screen, always in the same spot on Library and Explore. The word lives in TalkBack, the empty state’s Scan button and the launcher shortcut.'],
+      ['Flutter build cost', 'Lowest, about a day. A DecoratedBox capsule (one BoxShadow, 1 px border), tab items that recolour a filled SVG and a Text, and a round Orchid IconButton. The Plix nav SVGs go through flutter_svg.'],
+      ['Motion', 'Select: the glyph and label recolour over 200 ms (state-change, standard ease-out). Press: the 10% state layer. Scan leaving or returning: fade and scale to 0.9. No haptic. Remove animations: a 150 ms linear cross-fade.']
+    ],
+    2: [
+      ['Where am I', 'Strongest, with three cues: colour, weight and the lens. It also passes for anyone who can’t tell Orchid from black.'],
+      ['Scan discoverability', 'As T1.'],
+      ['Flutter build cost', 'As T1, plus an AnimatedContainer lens.'],
+      ['Motion', 'Select: the lens fades in as the glyph and label recolour, over 200 ms.']
+    ],
+    3: [
+      ['Where am I', 'Very clear: a solid Orchid circle.'],
+      ['Scan discoverability', 'The weakest: a white circle beside an Orchid circle, so the main action is the quieter of the two.'],
+      ['Flutter build cost', 'About 1 to 2 days: a circle, a lens and swapping the outline file for the filled one.'],
+      ['Motion', 'Select: the lens and the circle fade in over 200 ms, the circle from 90% scale.']
+    ]
+  };
+  document.getElementById('r3-specs').innerHTML = T.map((x) => `<div class="vcell"><p class="vcell__name">${x.name}</p><dl class="spec">${SPEC[x.t].map(([k, d]) => `<div><dt>${k}</dt><dd>${esc(d)}</dd></div>`).join('')}</dl></div>`).join('');
+  document.querySelectorAll('#round3 .strip button').forEach((b) => { b.tabIndex = -1; });
+  document.querySelectorAll('#round3 .strip').forEach((s) => s.setAttribute('inert', ''));
+})();
+</script>
+<script>
+(function () {
+  'use strict';
+  const B = window.NavR3.bottom;
+  const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const strip = (html, theme, ctx = '') => `<div class="strip px-surface" data-theme="${theme}"><div class="strip__screen">${ctx}${html}</div></div>`;
+  const cell = (name, html, note = '') => `<div class="vcell"><p class="vcell__name">${name}</p>${html}${note ? `<p class="vcell__note">${esc(note)}</p>` : ''}</div>`;
+  const IC = [{ ic: 1, name: 'I1 Disc', pick: true, line: '1.5 stroke, 22 dp, ink. Active: the same line glyph in white inside a 32 dp Orchid disc on the lens.' },
+    { ic: 2, name: 'I2 Tint', line: '1.5 stroke, 22 dp. Active: the line glyph in Orchid on the lens, no disc. The lightest.' },
+    { ic: 3, name: 'I3 iOS weight', line: '2.0 stroke, 22 dp, with the I1 disc. Closest to iOS weight.' }];
+  const S = [
+    { t: 'Library · 2 new · Scan shown', o: { active: 'library' } },
+    { t: 'Explore · Scan shown', o: { active: 'explore' } },
+    { t: 'Leaderboard · Scan hidden', o: { active: 'rank', scan: false } },
+    { t: 'Me, signed in · Scan hidden', o: { active: 'me', scan: false } },
+    { t: 'Me, guest · Scan hidden', o: { active: 'me', scan: false, guest: true } }
+  ];
+  const nav = (ic, o) => B(Object.assign({ t: 3, io: true, ic }, o));
+  document.getElementById('hg-heads').innerHTML = IC.map((x) => `<div class="vhead"><h3>${x.name}${x.pick ? ' <span class="is-pick">Recommended</span>' : ''}</h3><p class="b-p">${x.line}</p></div>`).join('');
+  ['light', 'dark'].forEach((th) => {
+    document.getElementById('hg-' + th).innerHTML = S.map((s) => `<h3 class="b-h3">${esc(s.t)}</h3><div class="vgrid">${IC.map((x) => cell(x.name, strip(nav(x.ic, s.o), th))).join('')}</div>`).join('');
+  });
+  document.getElementById('hg-zoom').innerHTML = IC.map((x) => `<p class="vcell__name">${x.name}</p><div class="zoomwrap"><div class="zoom3">${strip(nav(x.ic, { active: 'library' }), 'light')}</div></div>`).join('');
+  document.getElementById('t3-tip').innerHTML =
+    cell('Long-press Leaderboard <span>light</span>', strip(nav(1, { active: 'library', tip: 'rank' }), 'light', '<div class="strip__air"></div>')) +
+    cell('Long-press Leaderboard <span>dark</span>', strip(nav(1, { active: 'library', tip: 'rank' }), 'dark', '<div class="strip__air"></div>'));
+  document.querySelectorAll('#t3 .strip button').forEach((b) => { b.tabIndex = -1; });
+  document.querySelectorAll('#t3 .strip').forEach((s) => s.setAttribute('inert', ''));
+
+  /* live demo */
+  const SPEC = {   /* G1 Clear glass, Phosphor: no disc; the glyph swaps Regular ink -> Fill Orchid */
+    1: { name: 'M1 Slide', rows: [
+      ['Glass lens', 'Lead', '0 ms', '200 ms', 'slides to the new slot (translateX)'],
+      ['Glyph, new tab', 'Lead', '0 ms', '200 ms', 'Regular ink fades out, Fill Orchid fades in'],
+      ['Glyph, old tab', 'Support', '0 ms', '150 ms', 'Fill Orchid fades out, Regular ink fades in']],
+      feel: 'The glass shows where you went and the icon turns Orchid as it lands. Both end at 200 ms.' },
+    2: { name: 'M2 Liquid stretch', rows: [
+      ['Glass lens', 'Lead', '0 ms', '260 ms', 'stretches toward the target (leading edge first), then settles to one slot, with no overshoot'],
+      ['Glyph, new tab', 'Support', '0 ms', '200 ms', 'Regular ink fades out, Fill Orchid fades in'],
+      ['Glyph, old tab', 'Support', '0 ms', '150 ms', 'Fill Orchid fades out, Regular ink fades in']],
+      feel: 'iOS 26’s feel: the glass moves like a drop of liquid, and the Orchid icon is waiting under it when it settles.' },
+    3: { name: 'M3 Quiet', rows: [
+      ['Glass lens, new tab', 'Lead', '0 ms', '200 ms', 'fade in + scale 0.92 → 1 in place'],
+      ['Glass lens, old tab', 'Support', '0 ms', '150 ms', 'fade out in place'],
+      ['Glyph', 'Support', '0 ms', '150 / 200 ms', 'Regular ink ↔ Fill Orchid crossfade']],
+      feel: 'Nothing travels. The calmest, and the closest to Material’s own indicator.' }
+  };
+  const frame = document.getElementById('m-frame');
+  const seg = document.getElementById('m-seg');
+  const st = { m: 1, slow: false, rm: false, dark: false };
+  function render() {
+    seg.querySelectorAll('[data-m]').forEach((b) => b.setAttribute('aria-checked', String(Number(b.dataset.m) === st.m)));
+    const s = SPEC[st.m];
+    document.getElementById('m-spec').innerHTML = `<table class="tl"><caption>${s.name}: timeline</caption><thead><tr><th scope="col">Element</th><th scope="col">Role</th><th scope="col">Starts</th><th scope="col">Duration</th><th scope="col">Motion</th></tr></thead><tbody>${
+      s.rows.map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table><p class="b-p">${esc(s.feel)}</p>`;
+    frame.src = `screen.html?round=3&t=3&io=1&ph=1&edge=2&m=${st.m}${st.slow ? '&slow=1' : ''}${st.rm ? '&rm=1' : ''}&theme=${st.dark ? 'dark' : 'light'}`;
+  }
+  seg.addEventListener('click', (e) => { const b = e.target.closest('[data-m]'); if (!b) return; st.m = Number(b.dataset.m); render(); });
+  seg.addEventListener('keydown', (e) => {
+    const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return;
+    e.preventDefault(); st.m = ((st.m - 1 + d + 3) % 3) + 1; render(); seg.querySelector(`[data-m="${st.m}"]`).focus();
+  });
+  document.getElementById('m-slow').addEventListener('change', (e) => { st.slow = e.target.checked; render(); });
+  document.getElementById('m-rm').addEventListener('change', (e) => { st.rm = e.target.checked; render(); });
+  document.getElementById('m-dark').addEventListener('change', (e) => { st.dark = e.target.checked; render(); });
+  render();
+})();
+</script>
+<script>
+/* glyph picker (2026-11-06): I1 Disc with candidate stock Hugeicons glyphs (hg-picker.js) via NavR3.bottom({ g }) */
+(function () {
+  'use strict';
+  const B = window.NavR3.bottom, P = window.PlixHGP;
+  const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const strip = (html, theme) => `<div class="strip px-surface" data-theme="${theme}"><div class="strip__screen">${html}</div></div>`;
+  const BAN = 'breaks icons.md §6 ban: Mikky can lift it';
+  const REC = { library: 'BookOpen01', explore: 'DiscoverCircle', rank: 'Chart01', scan: 'ScanText', me: 'UserCircle' };
+  const FAM = { library: 'Library', explore: 'Search01', rank: 'Champion', scan: 'Camera01', me: 'UserCircle' };
+  const NOW = { library: 'Book02', explore: 'DiscoverCircle', rank: 'Chart01', scan: 'Scan', me: 'User' };
+  const gOf = (set) => Object.fromEntries(Object.entries(set).map(([k, n]) => [k, P[n]]));
+  const G_REC = gOf(REC);
+  const T = [
+    { k: 'library', name: 'Library', on: { active: 'library' }, off: { active: 'explore' }, c: [
+      ['Book02', 'A closed book with text lines. Tall and narrow, so it can read as "a document" more than "my library".'],
+      ['BookOpen01', 'An open book. The widest, calmest shape, and it reads as "reading" at a glance.'],
+      ['Library', 'Books on a shelf, the Library glyph Apple Books and Spotify use. Dense at 22 dp.'],
+      ['Notebook', 'A ringed notebook, the most "notes app" option. The square body is heavy next to round glyphs.'],
+      ['Folder01', 'A folder. It says "files" and is generic.']] },
+    { k: 'explore', name: 'Explore', on: { active: 'explore' }, off: { active: 'library' }, c: [
+      ['DiscoverCircle', 'A compass in a circle, as in Safari and the App Store.'],
+      ['DiscoverSquare', 'The same compass in a rounded square. It fights the round disc.'],
+      ['Search01', 'A magnifier, as in Instagram\'s Explore. It\'s already the Library header\'s search icon, so two magnifiers would show on one screen.'],
+      ['Globe02', 'A globe, which reads as "web" or "language" more than "discover".'],
+      ['Navigation03', 'A pointer arrow, which reads as "location" or "send".']] },
+    { k: 'rank', name: 'Leaderboard', on: { active: 'rank', scan: false }, off: { active: 'library' }, c: [
+      ['Chart01', 'Three bars with the middle tallest, a podium read with no banned shapes. Can read as "stats".'],
+      ['ChartBarLine', 'Bars with a trend line. Reads as analytics, not standing.'],
+      ['Ranking', 'A podium with a star, the most literal "leaderboard".', true],
+      ['Champion', 'A trophy cup, the glyph most apps use for a leaderboard.', true],
+      ['Crown', 'A crown. It reads as "premium" or "king" more than "leaderboard".', true]] },
+    { k: 'scan', name: 'Scan', on: { active: 'library' }, off: { active: 'library' }, themes: true, c: [
+      ['Scan', 'Empty corner brackets with one line. It reads as "QR or barcode".'],
+      ['ScanText', 'Corner brackets around text lines, so it says "scan a page of notes", which is exactly Plix.'],
+      ['ScanImage', 'Brackets around a picture. It says "scan a photo".'],
+      ['FileScan', 'A page with a dashed scan corner. Busy at 22 dp.'],
+      ['Camera01', 'A camera. Familiar, but it says "take a photo", not "scan pages".']] },
+    { k: 'me', name: 'Me, guest', on: { active: 'me', scan: false, guest: true }, off: { active: 'library', guest: true }, c: [
+      ['User', 'A head and shoulders. Neutral.'],
+      ['User02', 'A slightly rounder head and shoulders. Almost the same as User.'],
+      ['UserCircle', 'A person in a circle. It echoes the round Tag avatar that replaces it once signed in.'],
+      ['UserAccount', 'An ID card. It reads as "account settings", not "me".']] }
+  ];
+  const nav = (o, g) => B(Object.assign({ t: 3, io: true, ic: 1, g }, o));
+  const crop = (html, k) => `<div class="gp-crop" data-k="${k}"><div class="zoom3">${html}</div></div>`;
+  const tags = (n, k, ban) => {
+    const t = [];
+    if (REC[k] === n) t.push('<span class="gp-tag gp-tag--pick">Recommended</span>');
+    if (FAM[k] === n) t.push('<span class="gp-tag">Most familiar</span>');
+    if (NOW[k] === n) t.push('<span class="gp-tag">In the bar now</span>');
+    if (ban) t.push(`<span class="gp-tag gp-tag--ban">${esc(BAN)}</span>`);
+    return t.length ? `<div class="gp-tags">${t.join('')}</div>` : '';
+  };
+  document.getElementById('gp-tabs').innerHTML = T.map((tab) => `<h2 class="b-h2">${tab.name}</h2><div class="vgrid">${tab.c.map(([n, note, ban]) => {
+    if (!P[n]) throw new Error('missing glyph ' + n);
+    const g = Object.assign({}, G_REC, { [tab.k]: P[n] });
+    const a = tab.themes ? strip(nav(tab.on, g), 'light') : strip(nav(tab.on, g), 'light');
+    const b = tab.themes ? strip(nav(tab.on, g), 'dark') : strip(nav(tab.off, g), 'light');
+    const la = tab.themes ? 'Light' : 'Active', lb = tab.themes ? 'Dark' : 'At rest';
+    return `<div class="vcell"><p class="vcell__name"><code>${n}</code></p>${tags(n, tab.k, ban)}<p class="vcell__note">${esc(note)}</p>
+      <p class="gp-sub">${la}</p>${a}<p class="gp-sub">${lb}</p>${b}
+      <p class="gp-sub">3×: ${lb.toLowerCase()} · ${la.toLowerCase()}</p><div class="gp-pair">${crop(b, tab.k)}${crop(a, tab.k)}</div></div>`;
+  }).join('')}</div>`).join('');
+
+  const BARS = [
+    { set: REC, name: 'Recommended', pick: true, line: 'BookOpen01 · DiscoverCircle · Chart01 · ScanText · UserCircle. Calm, wide shapes at one weight, all inside the rules.' },
+    { set: FAM, name: 'Most familiar', line: `Library · Search01 · Champion · Camera01 · UserCircle. The glyphs people know from Apple Books, Instagram and game leaderboards. Champion ${BAN}; Search01 repeats the header search icon.` }
+  ];
+  document.getElementById('gp-bars').innerHTML = BARS.map((x) => {
+    const g = gOf(x.set);
+    const row = (th) => `<div class="vgrid gp-2">${[['Library active, signed in', { active: 'library' }], ['Explore active, guest', { active: 'explore', guest: true }]].map(([t, o]) => `<div class="vcell"><p class="vcell__name">${t} <span>${th}</span></p>${strip(nav(o, g), th)}</div>`).join('')}</div>`;
+    const zoom = (th) => `<p class="vcell__name">3× <span>Library active, guest, ${th}</span></p><div class="zoomwrap"><div class="zoom3">${strip(nav({ active: 'library', guest: true }, g), th)}</div></div>`;
+    return `<div class="vhead"><h3>${x.name}${x.pick ? ' <span class="is-pick">Recommended</span>' : ''}</h3><p class="b-p">${esc(x.line)}</p></div>${row('light')}${row('dark')}${zoom('light')}${zoom('dark')}`;
+  }).join('');
+  document.getElementById('gp-rec-p').textContent = 'Library BookOpen01, Explore DiscoverCircle, Leaderboard Chart01, Scan ScanText and Me UserCircle. ' +
+    'An open book is the widest, calmest shape and reads as "reading", not "a file". ScanText is the one Scan glyph that says "scan a page of notes", which is the whole app. UserCircle echoes the round Tag it turns into once you sign in. DiscoverCircle stays, because it\'s the best compass, and Search01 would put a second magnifier under the header\'s search. Chart01 stays as the only clean leaderboard glyph inside icons.md §6. If Mikky lifts the ban, Champion (the trophy) is the one people recognise.';
+
+  document.querySelectorAll('#gp .strip button').forEach((b) => { b.tabIndex = -1; });
+  document.querySelectorAll('#gp .strip').forEach((s) => s.setAttribute('inert', ''));
+  /* centre each 3× crop on its slot */
+  const centre = () => document.querySelectorAll('.gp-crop').forEach((c) => {
+    const k = c.dataset.k;
+    const el = c.querySelector(k === 'scan' ? '.r3-scan' : `[data-nav="${k}"]`);
+    if (!el) return;
+    c.scrollLeft = 0; c.scrollTop = 0;
+    const r = el.getBoundingClientRect(), cr = c.getBoundingClientRect();
+    c.scrollLeft = r.left + r.width / 2 - (cr.left + cr.width / 2);
+    c.scrollTop = r.top + r.height / 2 - (cr.top + cr.height / 2);
+  });
+  centre();
+  if (document.fonts) document.fonts.ready.then(centre);
+})();
+</script>
+<script>
+/* Phosphor pass (2026-11-06): G1 Clear glass / G2 Orchid glass / G3 grey lens via NavR3.bottom({ ph }) */
+(function () {
+  'use strict';
+  const B = window.NavR3.bottom;
+  const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const strip = (html, theme) => `<div class="strip px-surface" data-theme="${theme}"><div class="strip__screen">${html}</div></div>`;
+  const cell = (name, html) => `<div class="vcell"><p class="vcell__name">${name}</p>${html}</div>`;
+  const G = [{ ph: 1, name: 'G1 Clear glass', pick: true, line: 'A neutral glass lens: translucent fill, backdrop blur, a 1 px top highlight and a hairline rim. Orchid is only in the icon.' },
+    { ph: 2, name: 'G2 Orchid glass', line: 'The same glass with about 10% Orchid, so the purple carries into the lens.' },
+    { ph: 3, name: 'G3 Grey lens', line: 'The flat neutral grey lens, with no blur or rim, and the Orchid Fill icon.' }];
+  const S = [
+    { t: 'Library · 2 new · Scan shown', o: { active: 'library' } },
+    { t: 'Explore · Scan shown', o: { active: 'explore' } },
+    { t: 'Leaderboard · Scan hidden', o: { active: 'rank', scan: false } },
+    { t: 'Me, signed in · Scan hidden', o: { active: 'me', scan: false } },
+    { t: 'Me, guest · Scan hidden', o: { active: 'me', scan: false, guest: true } }
+  ];
+  const nav = (ph, o) => B(Object.assign({ t: 3, io: true, ph }, o));
+  document.getElementById('ph-heads').innerHTML = G.map((x) => `<div class="vhead"><h3>${x.name}${x.pick ? ' <span class="is-pick">Recommended</span>' : ''}</h3><p class="b-p">${x.line}</p></div>`).join('');
+  ['light', 'dark'].forEach((th) => {
+    document.getElementById('ph-' + th).innerHTML = S.map((s) => `<h3 class="b-h3">${esc(s.t)}</h3><div class="vgrid">${G.map((x) => cell(x.name, strip(nav(x.ph, s.o), th))).join('')}</div>`).join('');
+  });
+  document.getElementById('ph-zoom').innerHTML = G.map((x) => ['light', 'dark'].map((th) => `<p class="vcell__name">${x.name} <span>${th}</span></p><div class="zoomwrap"><div class="zoom3">${strip(nav(x.ph, { active: 'library' }), th)}</div></div>`).join('')).join('');
+  document.getElementById('ph-rec-p').textContent = 'It\'s the iOS pin exactly: neutral glass, with the colour living only in the selected icon, so the purple reads as "you are here" and nothing else. ' +
+    'G2\'s tint makes the lens itself look lilac, which spends the Orchid twice and drifts back toward the pastel look Mikky rejected. G3 is the safest and cheapest, but flat grey loses the glass he asked for.';
+  document.querySelectorAll('#ph .strip button').forEach((b) => { b.tabIndex = -1; });
+  document.querySelectorAll('#ph .strip').forEach((s) => s.setAttribute('inert', ''));
+})();
+</script>
+<script>
+/* capsule edge (2026-11-06): E1 Clean white / E2 Glass / E3 Liquid glass on the Phosphor G1 bar via NavR3.bottom({ ph: 1, edge }) */
+(function () {
+  'use strict';
+  const B = window.NavR3.bottom;
+  const strip = (html, theme) => `<div class="strip px-surface" data-theme="${theme}"><div class="strip__screen">${html}</div></div>`;
+  const cell = (name, html) => `<div class="vcell"><p class="vcell__name">${name}</p>${html}</div>`;
+  const live = (e, th, z) => `<div class="ecrop${z ? ' ecrop--z' : ''}"><iframe src="screen.html?round=3&amp;t=3&amp;io=1&amp;ph=1&amp;edge=${e}&amp;theme=${th}" title="E${e} over the S10 piles, ${th}" tabindex="-1" aria-hidden="true"></iframe></div>`;
+  const E = [{ e: 1, name: 'E1 Clean white', line: 'Opaque white with no border. The edge is only a soft, wide, very light shadow (0 8 24 at 8% + 0 1 4 at 6%).' },
+    { e: 2, name: 'E2 Glass', pick: true, line: 'White at 72% (dark: 86% of the dark surface) with a 22 px backdrop blur, a white inset rim (80% on top, 60% around) and the E1 shadow. No grey line.' },
+    { e: 3, name: 'E3 Liquid glass', line: 'E2 plus a specular top-edge gradient and a faint bright bottom rim, iOS 26 style.' }];
+  document.getElementById('edge-heads').innerHTML = E.map((x) => `<div class="vhead"><h3>${x.name}${x.pick ? ' <span class="is-pick">Recommended</span>' : ''}</h3><p class="b-p">${x.line}</p></div>`).join('');
+  ['light', 'dark'].forEach((th) => {
+    document.getElementById('edge-' + th).innerHTML =
+      `<h3 class="b-h3">Over the piles (live screen)</h3><div class="vgrid">${E.map((x) => cell(x.name, live(x.e, th))).join('')}</div>` +
+      `<h3 class="b-h3">Over a plain area</h3><div class="vgrid">${E.map((x) => cell(x.name, strip(B({ t: 3, io: true, ph: 1, edge: x.e, active: 'library' }), th))).join('')}</div>`;
+  });
+  document.getElementById('edge-zoom').innerHTML = E.map((x) => ['light', 'dark'].map((th) => `<p class="vcell__name">${x.name} <span>${th}</span></p><div class="zoomwrap"><div class="zoom3">${live(x.e, th, true)}</div></div>`).join('')).join('');
+  document.getElementById('edge-rec-p').textContent = 'It answers both halves of "neat and glassy". Over white it reads as clean white, because 72% white over white is white and the rim is white, so there\'s no line at all. Over the piles the blur turns the handwriting into a soft wash and the bar becomes glass. ' +
+    'E1 is the neatest but never glassy. E3\'s specular band adds a shine that starts to look like a skeuomorphic button at this size, and it doubles the rim work in dark mode for little gain.';
+  document.querySelectorAll('#edge .strip button').forEach((b) => { b.tabIndex = -1; });
+  document.querySelectorAll('#edge .strip').forEach((s) => s.setAttribute('inert', ''));
+})();
+</script>
+</body>
+</html>

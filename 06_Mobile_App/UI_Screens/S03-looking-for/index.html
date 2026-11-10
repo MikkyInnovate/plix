@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S03 What are you looking for? · Slice 1</title>
+<!-- Phase 06 slice 1 · S03 Q2. Refs: Duolingo (unmistakable selected state, not only a tick), Google Keep. Demo data.
+     2026-11-08 (PM): the S02 B+ frame. No progress bar; a plain back arrow top-left (48 dp row, nothing else in it), title and subtitle left, Skip bottom-left, Continue bottom-right. -->
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/fonts.css">
+<link rel="stylesheet" href="../_shared/emoji.css">
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/tokens.css">
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/components.css">
+<link rel="stylesheet" href="../_shared/app.css">
+<link rel="stylesheet" href="../_shared/nav.css">
+<link rel="stylesheet" href="../_shared/pile.css">
+<link rel="stylesheet" href="../_shared/slice-1/s1.css">
+</head>
+<body>
+<script src="../_shared/icons.js"></script>
+<script src="../_shared/data.js"></script>
+<script src="../_shared/pages.js"></script>
+<script src="../_shared/nav.js"></script>
+<script src="../_shared/app.js"></script>
+<script src="../_shared/common.js"></script>
+<script src="../_shared/pile.js"></script>
+<script src="../_shared/slice-1/s1.js"></script>
+<script src="../_shared/slice-1/s41.js"></script>
+<script src="../_shared/slice-1/doc.js"></script>
+<script>
+(() => {
+  // S03 Q2 · What are you looking for? Variants: default · picked · edit · large (1.3x text). Frame: the S02 B+ frame (PM 2026-11-08)
+  const { v, btn, ib } = S1;
+  const { icon } = P;
+  const edit = v === 'edit';
+  // Offset rows (Mikky n023, resized n028 pick B). Order sets the 3+2 / 2+3 rows in s1.css; Past questions leads: it's the reason most students open Plix before an exam. Same tile language as S02 (C · Warm cards). Art: 05b svg/looking-for/.
+  const OPTS = [['past-questions', 'Past questions'], ['lecture-notes', 'Lecture notes'], ['textbooks', 'Textbooks'], ['study-materials', 'Study materials']];
+  const picked = { default: [], picked: ['Past questions', 'Lecture notes'], edit: ['Past questions', 'Study materials'], large: ['Past questions'] }[v] || [];
+  const top = edit
+    ? `<div class="app-bar"><div class="px-appbar">${ib('back', 'Back to Me')}<h1 class="px-appbar__title">Interests</h1></div></div>`
+    : `<div class="s1-backrow">${ib('back', 'Back to question 1')}</div>`;
+  const artSrc = (slug) => `../../../05b_Illustration/svg/looking-for/${slug}${S1.theme === 'dark' ? '-dark' : ''}.svg`;
+  const tile = ([slug, label]) => {
+    const on = picked.includes(label);
+    return `<button type="button" class="s03-tile px-focusable" aria-pressed="${on}" data-look="${label}"><span class="s03-tile__layer"><span class="s03-tile__ink"></span></span>` +
+      `<img class="s03-tile__art" src="${artSrc(slug)}" alt="" decoding="async">` +
+      `<span class="s03-tile__t" dir="auto"><span class="s03-tile__off">${label}</span><span class="s03-tile__on" aria-hidden="true">${label}</span></span><span class="s03-tile__check" aria-hidden="true">${icon('checkCircleFill')}</span></button>`;
+  };
+  const body = `<div class="s1-qhead"><!-- art dropped 2026-11-08 (PM): S02-S04 share one frame, title at the same height -->
+      <h1 class="s1-title">What are you looking for?</h1>
+      <p class="s1-lede">Pick as many as you like.</p></div>
+    <div class="s03-bento" role="group" aria-label="Resource types">${OPTS.map(tile).join('')}</div><div class="s1-end"></div>`;
+  const foot = edit ? btn('Save', 'filled', { disabled: !picked.length })
+    : `${btn('Skip', 'text', { cls: 's1-skip' })}${btn('Continue', 'filled', { disabled: !picked.length })}`;
+  S1.screen({ screen: 'S03', top, body, foot });
+})();
+</script>
+</body>
+</html>

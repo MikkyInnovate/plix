@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>n031 · Welcome to Plix unboxing</title>
+<!-- Plix · feedback n031 (Mikky, 2026-11-09): a first-run unboxing between S04 and Explore. Pull the tape, the box opens, the logo rises out.
+     The idea (a finger-driven unboxing) comes from Pinterest pin 667517976059648025, "Animación caja 3D top view (Diegui)", posted by Angel Villadiego (as displayed; original creator unverified). Art and staging are ours. See HANDOFF.md.
+     Art: 05b_Illustration/svg/welcome/. Logo: untouched from shared/brand/logo/. Tokens only; nothing here is live. -->
+<link rel="stylesheet" href="../../../../03_Brand_Identity/shared/design-system/css/fonts.css">
+<link rel="stylesheet" href="../../../../03_Brand_Identity/shared/design-system/css/tokens.css">
+<link rel="stylesheet" href="../../../../03_Brand_Identity/shared/design-system/css/components.css">
+<link rel="stylesheet" href="index.css">
+</head>
+<body class="wl-page">
+<main class="wl-wrap" id="wrap">
+  <div class="wl-fit" id="fit">
+    <div class="wl-ph" id="ph" aria-label="Welcome to Plix, prototype phone">
+      <!-- the layers stack in this order: box, logo, front wall, shreds, tape, text -->
+      <div class="wl-group" id="top"></div>
+      <img class="wl-logo wl-end" id="logo" alt="Plix" draggable="false" src="../../../../03_Brand_Identity/shared/brand/logo/symbol/plix-symbol.svg">
+      <div class="wl-group" id="frontwrap"></div>
+      <div class="wl-group" id="shreds"></div>
+      <div class="wl-group" id="flapwrap"></div>
+
+      <button class="wl-tab px-focusable" id="tab" type="button" aria-label="Pull the tab to open"></button>
+      <p class="wl-cap wl-play" id="cap">Pull the tab to open</p>
+      <button class="px-btn px-btn--text wl-skip px-focusable wl-play" id="skip" type="button">Skip</button>
+
+      <div class="wl-end wl-hero" id="hero">
+        <h1 class="wl-title">Welcome to Plix</h1>
+        <p class="wl-line">Free to explore. Free to download. No account.</p>
+      </div>
+      <button class="px-btn px-btn--filled wl-cta px-focusable wl-end" id="cta" type="button">Start exploring</button>
+
+      <div class="wl-handoff" id="handoff" aria-hidden="true"><p>Explore opens here in the app</p></div>
+    </div>
+  </div>
+  <div class="wl-ctl">
+    <button class="px-btn px-btn--outlined px-focusable" id="replay" type="button">Replay</button>
+    <button class="px-btn px-btn--text wl-themebtn px-focusable" id="theme" type="button">Dark</button>
+  </div>
+</main>
+<script src="art.js"></script>
+<script src="index.js"></script>
+</body>
+</html>

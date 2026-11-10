@@ -1,0 +1,127 @@
+/* n027: S50 in three versions. Tokens only. Podium colours are primitives from the ramps: the role names (stage, block face, pile) need new tokens.
+   The block heights, pile sheet and big numeral below have no tokens yet either (see HANDOFF.md). */
+
+/* ---------- shell: the stage runs under the status bar ---------- */
+body.app { grid-template-rows: minmax(0, 1fr) auto; } /* the status bar is out of the grid, over the stage */
+.app-status { position: absolute; left: 0; right: 0; top: 0; height: 59px; z-index: 5; padding: 0 var(--plix-space-8) 0 var(--plix-space-9); background: transparent; color: var(--plix-ink); transition: background-color var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing), color var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing); }
+.app-status.is-stuck { background: var(--plix-surface); color: var(--plix-ink); }
+body[data-v="A"] .app-status:not(.is-stuck) { color: var(--plix-on-brand); }
+.app-main { background: var(--plix-surface); }
+
+.ld { --gutter: var(--plix-space-5); min-height: 100%; display: flex; flex-direction: column; }
+.ld-stage { position: relative; overflow: hidden; padding-top: 59px; }
+.ld-floor, .ld-beam { position: absolute; display: block; pointer-events: none; }
+.ld-floor { left: 0; right: 0; bottom: 0; height: 196px; background: var(--plix-surface-container-low); }
+.ld-bar { position: relative; display: flex; align-items: center; justify-content: space-between; gap: var(--plix-space-4); min-height: var(--plix-space-12); padding: 0 var(--plix-space-3) 0 var(--plix-inset-screen); }
+.ld-title { margin: 0; color: var(--plix-ink); font: var(--plix-type-headline-medium-weight) var(--plix-type-headline-medium-size)/var(--plix-type-headline-medium-line) var(--plix-font-sans); letter-spacing: var(--plix-type-headline-medium-tracking); }
+.ld-info { color: var(--plix-ink); background: transparent; }
+.ld-seg .px-seg { background: var(--plix-surface-container-low); }
+.ld-seg { position: relative; padding: var(--plix-space-2) var(--plix-inset-screen) calc(var(--plix-space-6) + var(--nudge, 0px)); }
+
+.ld-podium { position: relative; display: grid; grid-template-columns: 122fr 134fr 122fr; align-items: end; margin: 0; padding: 0 var(--plix-space-4) 0; list-style: none; }
+.ld-col { min-width: 0; grid-row: 1; }
+.ld-col--1 { grid-column: 2; } .ld-col--2 { grid-column: 1; } .ld-col--3 { grid-column: 3; }
+.ld-pod { appearance: none; border: 0; padding: 0; margin: 0; width: 100%; display: flex; flex-direction: column; align-items: center; background: none; color: inherit; font-family: var(--plix-font-sans); cursor: pointer; text-align: center; }
+.ld-pod:focus-visible { outline: var(--plix-state-focus-ring-width) solid var(--plix-focus); outline-offset: calc(var(--plix-state-focus-ring-offset) * -1); border-radius: var(--plix-radius-card); }
+
+/* words on the top 3 */
+.ld-who { display: grid; justify-items: center; gap: var(--plix-space-1); padding: 0 var(--plix-space-2) var(--plix-space-4); }
+.ld-who .px-avatar { margin-bottom: var(--plix-space-3); }
+.ld-who__t { color: var(--plix-ink-muted); font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); }
+.ld-who__h { color: var(--plix-ink); overflow-wrap: anywhere; font: var(--plix-type-title-small-weight) var(--plix-type-title-small-size)/var(--plix-type-title-small-line) var(--plix-font-sans); }
+.ld-col--1 .ld-who__h { font: var(--plix-type-title-medium-weight) var(--plix-type-title-medium-size)/var(--plix-type-title-medium-line) var(--plix-font-sans); }
+.ld-who__p { color: var(--plix-ink); font: var(--plix-type-label-medium-weight) var(--plix-type-label-medium-size)/var(--plix-type-label-medium-line) var(--plix-font-sans); }
+.ld-meta { color: var(--plix-ink-muted); overflow-wrap: anywhere; font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); }
+
+/* blocks (A and B): needs new tokens for heights and faces */
+.ld-block { position: relative; display: block; width: 100%; }
+.ld-block__top { display: block; height: var(--plix-space-5); background: var(--block-top); }
+.ld-block__face { display: flex; flex-direction: column; align-items: center; gap: var(--plix-space-1); padding: var(--plix-space-3) var(--plix-space-2) var(--plix-space-9); height: var(--face); box-sizing: border-box; background: var(--block-face); }
+.ld-col--1 .ld-block__top { clip-path: polygon(0 100%, 100% 100%, 90% 0, 10% 0); }
+.ld-col--2 .ld-block__top { clip-path: polygon(0 100%, 100% 100%, 100% 0, 12% 0); }
+.ld-col--3 .ld-block__top { clip-path: polygon(0 100%, 100% 100%, 88% 0, 0 0); }
+.ld-num { font: var(--plix-type-display-large-weight) var(--plix-type-display-large-size)/var(--plix-type-display-large-line) var(--plix-font-sans); letter-spacing: var(--plix-type-display-large-tracking); }
+.ld-col--1 .ld-num { font-size: calc(var(--plix-type-display-large-size) * 1.5); line-height: 1.05; } /* needs a new token */
+.ld-col--1 { --face: 214px; } .ld-col--2 { --face: 170px; } .ld-col--3 { --face: 134px; } /* needs new tokens */
+
+/* the sheet and rows */
+.ld-sheet { position: relative; z-index: 2; flex: 1; margin-top: calc(var(--plix-space-8) * -1); padding: var(--plix-space-5) var(--plix-inset-screen) 0; background: var(--plix-surface); border-radius: var(--plix-sheet-radius-top) var(--plix-sheet-radius-top) 0 0; }
+.ld-handle { display: block; width: var(--plix-space-11); height: var(--plix-space-2); margin: 0 auto var(--plix-space-4); border-radius: var(--plix-radius-full); background: var(--plix-grey-300); }
+.ld-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--plix-space-3); }
+.ld-row { appearance: none; border: 0; margin: 0; width: 100%; display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; align-items: center; gap: var(--plix-space-4); min-height: 72px; padding: var(--plix-space-4) var(--plix-space-5) var(--plix-space-4) var(--plix-space-4); background: var(--plix-surface-container-low); color: var(--plix-ink); border-radius: var(--plix-radius-card); text-align: left; font-family: var(--plix-font-sans); cursor: pointer; box-shadow: none; transition: scale var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing); }
+.ld-row:active { scale: 0.98; }
+.ld-row .px-avatar { transition: transform var(--plix-motion-sticker-settle-duration) var(--plix-motion-sticker-settle-easing); }
+.ld-row:active .px-avatar { transform: rotate(calc(var(--plix-tag-tilt) * 1.75)) scale(1.08); }
+.ld-row__n { min-width: var(--plix-space-9); text-align: center; color: var(--plix-ink-muted); font: var(--plix-weight-bold) var(--plix-type-title-medium-size)/1 var(--plix-font-sans); }
+.ld-row__who { display: grid; gap: 2px; min-width: 0; }
+.ld-row__t { overflow-wrap: anywhere; font: var(--plix-type-title-medium-weight) var(--plix-type-title-medium-size)/var(--plix-type-title-medium-line) var(--plix-font-sans); letter-spacing: var(--plix-type-title-medium-tracking); }
+.ld-row__ty { color: var(--plix-ink-muted); font-weight: var(--plix-weight-regular); }
+.ld-row__m { overflow-wrap: anywhere; color: var(--plix-ink-muted); font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); }
+.ld-row__end { display: grid; justify-items: end; gap: var(--plix-space-1); }
+.ld-row__p { white-space: nowrap; font: var(--plix-type-title-small-weight) var(--plix-type-title-small-size)/1 var(--plix-font-sans); }
+.ld-row__r { color: var(--plix-ink-muted); font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/1 var(--plix-font-sans); }
+
+/* the dock: the same pale grey card as the rows */
+.app-dock { box-shadow: none; }
+.s3-pinned.ld-pinned { background: var(--plix-surface-container-low); }
+.ld-pinned .px-rank { background: transparent; }
+
+/* ---------- A · the stage ---------- */
+.ld--A .ld-stage { background: var(--plix-orchid-900); }
+.ld--A .ld-floor { background: var(--plix-orchid-950); height: 150px; }
+.ld--A .ld-beam { left: 50%; top: 0; bottom: 0; width: 330px; translate: -50% 0; background: var(--plix-orchid-800); clip-path: polygon(44% 0, 56% 0, 100% 100%, 0 100%); }
+.ld--A .ld-title, .ld--A .ld-info { color: var(--plix-on-brand); }
+.ld--A .ld-who__t, .ld--A .ld-meta { color: var(--plix-orchid-200); }
+.ld--A .ld-who__h, .ld--A .ld-who__p { color: var(--plix-on-brand); }
+.ld--A .ld-col { --block-top: var(--plix-orchid-500); --block-face: var(--plix-orchid-700); }
+.ld--A .ld-col--1 { --block-top: var(--plix-orchid-300); --block-face: var(--plix-orchid-600); }
+.ld--A .ld-num { color: var(--plix-on-brand); text-shadow: 0 var(--plix-border-hairline) 0 var(--plix-orchid-800); }
+.ld--A .ld-meta { color: var(--plix-orchid-100); }
+.ld--A .ld-row__n { min-width: var(--plix-space-11); color: var(--plix-grey-500); font: var(--plix-weight-regular) var(--plix-type-display-medium-size)/1 var(--plix-font-sans); letter-spacing: var(--plix-type-display-medium-tracking); }
+
+/* ---------- B · the plinth: names engraved on the face, the Tag is the only colour ---------- */
+.ld--B .ld-col { --block-top: var(--plix-surface-container-low); --block-face: var(--plix-grey-100); }
+.ld--B .ld-stand, .ld--C .ld-stand { display: flex; justify-content: center; margin-bottom: calc(var(--plix-space-2) * -1); position: relative; z-index: 1; }
+.ld--B .ld-col--1 { --face: 276px; } .ld--B .ld-col--2 { --face: 236px; } .ld--B .ld-col--3 { --face: 200px; }
+.ld--B .ld-block__face { padding-bottom: var(--plix-space-10); }
+.ld--B .ld-num { color: var(--plix-grey-300); text-shadow: 0 var(--plix-border-hairline) 0 var(--plix-surface); }
+.ld--B .ld-col--1 .ld-num { color: var(--plix-grey-300); }
+.ld--B .ld-row { grid-template-columns: auto minmax(0, 1fr) auto; padding-left: var(--plix-space-5); }
+.ld--B .ld-row__n { display: none; }
+
+/* ---------- C · the pile: each person's own notes, real height from their points ---------- */
+.ld--C .ld-floor { height: 150px; }
+.ld--C .ld-podium { padding-inline: var(--plix-space-5); }
+.ld-pile { position: relative; display: block; width: 88%; }
+.ld-pile__top { display: block; height: var(--plix-space-4); margin-inline: 6%; background: color-mix(in srgb, var(--tag-bg) 70%, var(--plix-surface)); clip-path: polygon(0 100%, 100% 100%, 92% 0, 8% 0); }
+.ld-sh { display: block; height: 5px; box-sizing: border-box; margin-inline: var(--plix-space-1); translate: var(--dx) 0; background: var(--tag-bg); box-shadow: inset 0 calc(var(--plix-border-hairline) * -1) 0 color-mix(in srgb, var(--tag-bg) 74%, var(--plix-ink)); }
+.ld-sh:first-of-type { border-radius: var(--plix-radius-2xs) var(--plix-radius-2xs) 0 0; }
+.ld-band { position: absolute; left: 50%; bottom: 26%; translate: -50% 0; min-width: var(--plix-space-13); padding: var(--plix-space-1) var(--plix-space-4); box-sizing: border-box; border-radius: var(--plix-radius-2xs); background: var(--plix-surface); color: var(--plix-ink); text-align: center; font: var(--plix-type-display-small-weight) var(--plix-type-display-small-size)/var(--plix-type-display-small-line) var(--plix-font-sans); letter-spacing: var(--plix-type-display-small-tracking); }
+.ld-col--1 .ld-band { font-size: var(--plix-type-display-medium-size); line-height: var(--plix-type-display-medium-line); }
+.ld-cap { display: grid; justify-items: center; gap: var(--plix-space-1); padding: var(--plix-space-4) var(--plix-space-1) var(--plix-space-11); }
+
+/* ---------- entrance: one, on the podium only ---------- */
+@keyframes ld-rise { from { translate: 0 110%; } to { translate: 0 0; } }
+@keyframes ld-land { from { translate: 0 calc(var(--plix-space-9) * -1); scale: 0.7; opacity: 0; } to { translate: 0 0; scale: 1; opacity: 1; } }
+@keyframes ld-text { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ld-sheet-drop { from { translate: var(--dx) calc(var(--plix-space-12) * -1); opacity: 0; } to { translate: var(--dx) 0; opacity: 1; } }
+
+.ld-play .ld-col { --beat: calc(var(--plix-duration-short) * var(--order)); }
+.ld-play .ld-col--3 { --order: 0; } .ld-play .ld-col--2 { --order: 1; } .ld-play .ld-col--1 { --order: 2; }
+.ld-play .ld-block { animation: ld-rise var(--plix-motion-sheet-enter-duration) var(--plix-motion-sheet-enter-easing) both; animation-delay: var(--beat); }
+.ld-play .ld-who .px-avatar, .ld-play .ld-stand .px-avatar { animation: ld-land var(--plix-motion-sticker-settle-duration) var(--plix-motion-sticker-settle-easing) both; animation-delay: calc(var(--beat) + var(--plix-duration-long)); }
+.ld-play .ld-who__t, .ld-play .ld-who__h, .ld-play .ld-who__p { animation: ld-text var(--plix-motion-state-change-duration) linear both; animation-delay: calc(var(--beat) + var(--plix-duration-longer)); }
+/* C: the sheets fall onto the pile from the bottom up, then the Tag lands on top */
+.ld-play .ld--C .ld-sh { animation: ld-sheet-drop var(--plix-motion-state-change-duration) var(--plix-motion-sheet-enter-easing) both; animation-delay: calc(var(--k) * var(--plix-duration-instant) * 0.22); }
+.ld-play .ld--C .ld-stand .px-avatar { animation-delay: calc(var(--sheets) * var(--plix-duration-instant) * 0.22 + var(--plix-duration-short)); }
+.ld-play .ld--C .ld-pile__top, .ld-play .ld--C .ld-band, .ld-play .ld--C .ld-cap { animation: ld-text var(--plix-motion-state-change-duration) linear both; animation-delay: calc(var(--sheets) * var(--plix-duration-instant) * 0.22); }
+
+@media (prefers-reduced-motion: reduce) {
+  .ld-play .ld-block, .ld-play .ld-who .px-avatar, .ld-play .ld-stand .px-avatar, .ld-play .ld-who__t, .ld-play .ld-who__h, .ld-play .ld-who__p, .ld-play .ld--C .ld-sh, .ld-play .ld--C .ld-pile__top, .ld-play .ld--C .ld-band, .ld-play .ld--C .ld-cap { animation: none; }
+  .ld-row, .ld-row .px-avatar, .app-status { transition: none; }
+  .ld-row:active { scale: 1; }
+}
+
+/* B and C carry no Orchid on the page (Mikky, n027): the You word is ink, the focus ring is ink. The nav's lens is the locked nav and stays. */
+body:not([data-v="A"]) .px-rank.is-you .s3-you { color: var(--plix-ink); }
+body:not([data-v="A"]) { --plix-focus: var(--plix-ink); }

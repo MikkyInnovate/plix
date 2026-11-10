@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Takedown request · Plix</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../../03_Brand_Identity/shared/brand/logo/favicon/favicon.svg" type="image/svg+xml">
+<!-- Phase 06 slice 3 · W02 Takedown form (FR-MOD-05), in the DS web shell (CR-23). Structure only from Selected_References W02: Pinterest (single column, the role as a choice), Tumblr (link, the work, contact, sworn statement), Scribd (a short plain intro on who and what it covers). ?state=error|sending|received. A valid request lands in A02 with a 48 h timer. Demo values are made up. -->
+<link rel="stylesheet" href="../_shared/slice-3/web/web.css">
+</head>
+<body class="px-surface">
+<a class="w-skip" href="#main">Skip to content</a>
+<div class="px-web w-page">
+  <header class="px-web__header"><a class="px-web__logo" href="/"><picture><source data-dark srcset="../../../03_Brand_Identity/shared/brand/logo/lockup/plix-lockup-horizontal-on-dark.svg" media="(prefers-color-scheme: dark)"><img data-logo src="../../../03_Brand_Identity/shared/brand/logo/lockup/plix-lockup-horizontal.svg" alt="Plix" width="71" height="28"></picture></a></header>
+  <main class="px-web__main" id="main" data-main></main>
+  <footer class="px-web__footer"><ul class="px-web__links"><li><a href="/terms">Terms</a></li><li><a href="/privacy">Privacy</a></li><li><a href="../W02-takedown/index.html">Takedown</a></li></ul></footer>
+</div>
+<script src="../_shared/slice-3/web/web.js"></script>
+<script>
+  var th = W.theme, st = W.state, main = document.querySelector('[data-main]');
+  var art = function (id, w) { return '<img src="../../../05b_Illustration/svg/' + id + (th === 'dark' ? '-dark' : '') + '.svg" alt="" width="' + (w || 240) + '">'; };
+  var ic = { tick: '<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg>',
+    warn: '<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm-8-80V80a8,8,0,0,1,16,0v56a8,8,0,0,1-16,0Zm20,36a12,12,0,1,1-12-12A12,12,0,0,1,140,172Z"/></svg>' };
+  var field = function (label, o) { o = o || {}; var cls = o.cls || ''; return '<label class="px-field ' + cls + '"><span class="px-field__label">' + label + '</span><span class="px-field__box">' +
+    (o.area ? '<textarea placeholder="' + (o.ph || '') + '"' + (o.hid ? ' aria-describedby="' + o.hid + '"' : '') + '>' + (o.value || '') + '</textarea>' : '<input type="' + (o.type || 'text') + '" value="' + (o.value || '') + '" placeholder="' + (o.ph || '') + '"' + (cls.indexOf('is-error') > -1 ? ' aria-invalid="true"' : '') + (o.hid ? ' aria-describedby="' + o.hid + '"' : '') + (o.id ? ' id="' + o.id + '"' : '') + ' autocomplete="' + (o.ac || 'off') + '">') +
+    '</span>' + (o.helper ? '<span class="px-field__helper" id="' + o.hid + '">' + (cls.indexOf('is-error') > -1 ? ic.warn : '') + '<span>' + o.helper + '</span></span>' : '') + '</label>'; };
+  var check = function (type, name, label, checked, helper) { return '<label class="px-check' + (helper ? ' px-check--top' : '') + '"><input type="' + type + '" class="px-check__input" name="' + name + '"' + (checked ? ' checked' : '') + '><span class="px-check__box' + (type === 'radio' ? ' px-check__box--radio' : '') + '">' + (type === 'radio' ? '' : ic.tick) + '</span><span class="px-check__text"><span>' + label + '</span>' + (helper ? '<span class="px-check__helper">' + helper + '</span>' : '') + '</span></label>'; };
+  var btn = function (kind, label, o) { o = o || {}; return '<button type="' + (o.submit ? 'submit' : 'button') + '" class="px-btn px-btn--' + kind + ' px-sl px-focusable"' + (o.disabled ? ' disabled' : '') + (o.busy ? ' aria-busy="true"' : '') + '>' + (o.busy ? '<span class="px-spinner" aria-hidden="true"></span>' : (o.icon || '')) + label + '</button>'; };
+  var play = '<a class="w-play" href="https://play.google.com/store/apps/details?id=PLIX_APP_ID"><img src="../../../03_Brand_Identity/brand/assets/_tools/google-play/en_badge_web_generic.png" alt="Get it on Google Play" width="145" height="56"></a>';
+  var back = '<p class="w-back"><a class="w-link" href="/">Back to Plix</a></p>';
+  var err = function (msg) { return '<div class="px-banner px-banner--error" role="alert">' + ic.warn + '<span class="px-banner__msg">' + msg + '</span></div>'; };
+  document.addEventListener('submit', function (e) { e.preventDefault(); });
+  var e = st === 'error', sending = st === 'sending';
+  if (st === 'received') {
+    document.title = 'Request received · Plix';
+    main.innerHTML = '<div class="px-empty w-state w-state--spot" role="status">' + art('w02-received', 64) + '<h1 class="px-empty__head">Request received.</h1><p class="px-empty__body">We’ll review it within 48 hours and reply to the email you gave.</p>' + back + '</div>';
+  } else {
+    var v = (e || sending) ? { name: 'Ama Mensah', email: e ? 'ama.mensah@' : 'ama.mensah@example.com', link: e ? 'https://example.com/notes.pdf' : 'https://plix.example/r/mth101-pq', st: 'My textbook, Calculus for First-Year Students (2021). Pages 12 to 30 are copied in full.' } : {};
+    main.innerHTML = '<div class="w-stack"><h1 class="w-h1">Takedown request</h1><p class="w-lede">For rights holders. If a resource on Plix uses your work without permission, tell us here. We act on valid requests within 48 hours.</p></div>' +
+      (e ? '<div class="px-banner px-banner--error" role="alert" tabindex="-1">' + ic.warn + '<span class="px-banner__msg">2 fields need a fix:<ul class="w-errlist"><li><a class="w-link" href="#f-email">Email</a></li><li><a class="w-link" href="#f-link">Link to the resource</a></li></ul></span></div>' : '') +
+      '<form class="w-form" novalidate>' + field('Your name', { value: v.name, ac: 'name' }) +
+      field('Email', { type: 'email', value: v.email, ac: 'email', cls: e ? 'is-error' : '', helper: e ? 'Enter an email like name@example.com.' : 'We reply here.', hid: 'h-email', id: 'f-email' }) +
+      '<fieldset><legend class="w-legend">Your role</legend>' + check('radio', 'role', 'I own the rights', !!v.name) + check('radio', 'role', 'I act for the rights holder', false) + '</fieldset>' +
+      field('Link to the resource', { type: 'url', value: v.link, ph: 'Paste the Plix link', cls: e ? 'is-error' : '', helper: e ? 'This isn’t a Plix link. Paste the link people share, with /r/ in it.' : 'The link people share, with /r/ in it.', hid: 'h-link', id: 'f-link' }) +
+      field('What’s yours, and what was copied', { area: true, value: v.st, ph: 'Name your work and say which parts appear in the resource.' }) +
+      check('checkbox', 'decl', 'I believe in good faith that this use isn’t allowed, and the information here is accurate.', !!v.name, 'Draft wording, waiting on legal review.') +
+      btn('filled', sending ? 'Sending…' : 'Send request', { submit: true, busy: sending }) + '</form>';
+  }
+
+</script>
+</body>
+</html>

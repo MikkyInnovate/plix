@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plix test: S50 Top contributors</title>
+<!-- Skill test for plix-design-system: built only from tokens.css + components.css. Example data (ex.), not facts. -->
+<link rel="stylesheet" href="../../css/fonts.css">
+<link rel="stylesheet" href="../../css/tokens.css">
+<link rel="stylesheet" href="../../css/components.css">
+<style>
+  body { margin: 0; background: var(--plix-neutral-200); font-family: var(--plix-font-sans); }
+  .wrap { display: flex; flex-wrap: wrap; gap: var(--plix-space-8); justify-content: center; padding: var(--plix-space-8) var(--plix-space-6); }
+  /* v0.2.2: the nav floats (component.nav-capsule), so the screen ends with list-bottom-pad (clear height + 16) and the pinned You row clears it */
+  .screen { position: relative; width: 360px; max-width: 100%; height: 780px; box-sizing: border-box; display: grid; grid-template-rows: auto auto auto 1fr auto; padding-bottom: var(--plix-nav-capsule-list-bottom-pad); border-radius: var(--plix-radius-3xl); overflow: hidden; }
+  .top { display: flex; align-items: center; justify-content: space-between; padding: var(--plix-space-5) var(--plix-space-4) 0 var(--plix-inset-screen); min-height: var(--plix-app-bar); }
+  .top h1 { margin: 0; }
+  .toggle { padding: var(--plix-space-2) var(--plix-inset-screen) var(--plix-space-5); }
+  .podium { display: grid; grid-template-columns: 1fr 1.15fr 1fr; align-items: end; gap: var(--plix-space-4); padding: var(--plix-space-6) var(--plix-inset-screen) var(--plix-space-7); }
+  .podium figure { margin: 0; display: grid; justify-items: center; gap: var(--plix-space-4); text-align: center; }
+  .podium figcaption { display: grid; gap: var(--plix-space-1); }
+  .podium .n { color: var(--plix-primary); }
+  .podium .meta { color: var(--plix-ink-muted); }
+  .list { overflow-y: auto; border-top: var(--plix-border-hairline) solid var(--plix-line); }
+  .how { display: flex; justify-content: center; padding: var(--plix-space-2) 0; }
+  .px-btn--text svg { width: var(--plix-icon-md); height: var(--plix-icon-md); }
+  .gesture { position: absolute; left: 0; right: 0; bottom: 0; height: var(--plix-nav-capsule-gesture-height); display: grid; place-items: center; }
+  .gesture i { width: 108px; height: var(--plix-space-2); border-radius: var(--plix-radius-full); background: var(--plix-ink); opacity: 0.5; }
+</style>
+</head>
+<body>
+<main class="wrap" id="wrap"></main>
+<script>
+  // v0.2.2: every glyph is Phosphor (MIT, Regular at rest, Fill for the active tab), read from the docs' generated data. currentColor only.
+  const rows = [
+    [4, 'apricot', '🦒', '@ifeoma', 'UNN · helped 95 students', 19], [5, 'sand', '🎧', '@zainab', 'BUK · helped 80 students', 16],
+    [6, 'night', '🌙', '@bayo', 'UI · helped 75 students', 15], [7, 'aqua', '🐢', '@chidi', 'UNIBEN · helped 70 students', 14],
+    [8, 'iris', '🎻', '@ngozi', 'UNILORIN · helped 60 students', 12], [9, 'cocoa', '☕', '@ƙasim', 'ABU · helped 55 students', 11], [10, 'sky', '📐', '@musa', 'LASU · helped 50 students', 10]];
+  const podiumRows = [[2, 'teal', '🧪', '@kemi', 'OAU', 32, 56], [1, 'coral', '🍊', '@ade', 'UNILAG', 42, 72], [3, 'butter', '🐝', '@femi', 'UNN', 24, 56]];
+  const rank = (n, t, e, h, meta, pts, you) => `<button class="px-rank px-sl px-focusable ${you ? 'is-you' : ''}" aria-label="${you ? `You, rank ${n}, ${pts} points` : `Rank ${n}, ${h}, ${pts} points`}">
+      <span class="px-rank__n">${you ? '' : '#' + n}</span><span class="px-avatar" data-tag="${t}" style="--size:40px" aria-hidden="true">${e}</span>
+      <span class="px-rank__who"><span class="px-rank__title">${you ? `You · #${n} · ${pts} pts <span aria-hidden="true">🎉</span>` : 'Thank you, ' + h}</span><span class="px-rank__meta">${meta}</span></span>
+      <span class="px-rank__pts">${you ? '' : pts + ' pts'}</span></button>`;
+  // The v0.2.2 capsule: icon-only tabs on the G1 lens; the name is the aria-label and the long-press tip.
+  const tab = (label, on, I, k) => `<button type="button" class="px-nav__tab" role="tab" aria-selected="${on}" tabindex="${on ? 0 : -1}" aria-label="${label}">
+      <span class="px-nav__icon" aria-hidden="true"><span class="px-nav__glyph">${I[k]}</span><span class="px-nav__glyph px-nav__glyph--on">${I[k + 'Fill']}</span></span><span class="px-nav__tip" aria-hidden="true">${label}</span></button>`;
+  const screen = (th, I) => `<section class="screen px-surface" data-theme="${th}" aria-label="Top contributors, ${th}">
+      <div class="top"><h1 class="plix-headline-large">Top contributors</h1><button class="px-btn px-btn--text px-sl px-focusable" aria-label="Search" style="min-width:var(--plix-touch-target);padding:0">${I.search}</button></div>
+      <div class="toggle px-chips" role="radiogroup" aria-label="Period">
+        <button class="px-chip px-sl px-focusable is-selected" role="radio" aria-checked="true">${I.tick}This month</button>
+        <button class="px-chip px-sl px-focusable" role="radio" aria-checked="false">All time</button></div>
+      <div class="podium">${podiumRows.map(([n, t, e, h, u, pts, s]) => `<figure><span class="px-avatar px-avatar--hero" data-tag="${t}" style="--size:${s}px" aria-hidden="true">${e}</span>
+        <figcaption><span class="plix-label-medium plix-num n">#${n}</span><span class="${n === 1 ? 'plix-title-medium' : 'plix-title-small'}">Thank you, ${h}</span><span class="plix-body-small plix-num meta">${u} · ${pts} pts</span></figcaption></figure>`).join('')}</div>
+      <div class="list">${rows.map((r) => rank(...r)).join('')}
+        <div class="how"><button class="px-btn px-btn--text px-sl px-focusable">${I.info}How points work</button></div></div>
+      ${rank(142, 'butter', '🌻', '@tolu', 'UNILAG · helped 35 students', 7, true)}
+      <div class="px-navrow px-navrow--float"><nav class="px-nav" role="tablist" aria-label="Main"><span class="px-nav__lens" aria-hidden="true"></span>
+        ${tab('Library', false, I, 'navLibrary')}${tab('Explore', false, I, 'navExplore')}${tab('Leaderboard', true, I, 'navRank')}
+        <button type="button" class="px-nav__tab" role="tab" aria-selected="false" tabindex="-1" aria-label="Me, @tolu"><span class="px-nav__icon" aria-hidden="true"><span class="px-nav__me" data-tag="butter">🌻</span></span><span class="px-nav__tip" aria-hidden="true">Me</span></button>
+      </nav><button type="button" class="px-fab is-gone" aria-label="Scan" aria-hidden="true" tabindex="-1">${I.scan}</button></div>
+      <div class="gesture" aria-hidden="true"><i></i></div></section>`;
+  // Phosphor glyphs (icons.md §4 keys) from the docs' generated data (docs/build-docs.mjs). Leaderboard is selected, so Scan is hidden (slot kept).
+  const s = document.createElement('script'); s.src = '../../docs/docs-data.js';
+  s.onload = () => {
+    const ph = window.PLIX_DOCS.icons.ph, I = {};
+    for (const k of ['search', 'info', 'tick', 'scan', 'navLibrary', 'navExplore', 'navRank']) for (const v of [k, k + 'Fill']) I[v] = ph[v].replace('<svg ', '<svg aria-hidden="true" ');
+    document.getElementById('wrap').innerHTML = screen('light', I) + screen('dark', I);
+  };
+  document.head.appendChild(s);
+</script>
+</body>
+</html>

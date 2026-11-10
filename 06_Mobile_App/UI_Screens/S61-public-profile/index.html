@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S61 Public profile · Plix</title>
+<!-- Phase 06 slice 3 · S61 Public profile (pushed from S50 or S32). Demo data only.
+     Grounded in (structure only, Selected_References S61): LinkedIn's profile header, and its "Highlights" idea as downloads of their work. The Tag is the hero; no name, no photo. -->
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/fonts.css">
+<link rel="stylesheet" href="../_shared/emoji.css">
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/tokens.css">
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/components.css">
+<link rel="stylesheet" href="../_shared/app.css">
+<link rel="stylesheet" href="../_shared/nav.css">
+<link rel="stylesheet" href="../_shared/pile.css">
+<link rel="stylesheet" href="../_shared/slice-3/s3.css">
+</head>
+<body>
+<script src="../_shared/icons.js"></script>
+<script src="../_shared/data.js"></script>
+<script src="../_shared/slice-3/data-s3.js"></script>
+<script src="../_shared/pages.js"></script>
+<script src="../_shared/nav.js"></script>
+<script src="../_shared/app.js"></script>
+<script src="../_shared/common.js"></script>
+<script src="../_shared/pile.js"></script>
+<script src="../_shared/slice-3/s3.js"></script>
+<script>
+  const { esc, icon, num, pl, params, offline, loading, failed } = P;
+  const { D, setKey } = S3;
+  const emptyRes = params.state === 'empty';
+  // the empty profile is someone who hasn't published yet (never a person who is on the leaderboard)
+  const u = emptyRes ? Object.assign({}, D.profile[setKey], { tag: { h: '@ugo', t: 'coral', e: '🐙' }, uni: 'UNIZIK' }) : D.profile[setKey];
+  const pts = emptyRes ? 0 : u.pts;
+  const res = emptyRes ? [] : u.res;
+
+  const stat = (val, label) => `<div class="px-stat"><dt class="px-stat__l">${esc(label)}</dt><dd class="px-stat__v">${val}</dd></div>`;
+  const header = () => `<section class="px-profile s3-profile" aria-label="${esc(u.tag.h)}'s Tag">
+      ${P.avatar(u.tag, 128, 'px-avatar--hero')}
+      <h1 class="px-profile__handle head__title" dir="auto">${esc(u.tag.h)}</h1>
+      <div class="s3-profile__meta"><p class="px-profile__meta" dir="auto">${esc(u.uni)}</p>${pts > 0 ? `<span class="s3-mark">${P.art('prf-contributor-mark')}Contributor</span>` : ''}</div>
+      <dl class="px-stats">${pts > 0 ? stat(`#${num(u.rank)}`, 'Rank') : ''}${stat(num(pts), pts === 1 ? 'Point' : 'Points')}${stat(num(emptyRes ? 0 : u.helped), (emptyRes ? 0 : u.helped) === 1 ? 'Student helped' : 'Students helped')}${pts > 0 ? stat(num(u.downloads), u.downloads === 1 ? 'Download' : 'Downloads') : ''}</dl></section>`;
+  const resRow = (r) => `<li><button type="button" class="px-row px-row--two px-sl px-focusable" data-note="Resource (S32)" aria-label="${esc(`${r.title}, ${r.type}, ${P.sizePages(r)}, ${P.helped(r.helped)}`)}">
+      <span class="px-row__lead">${S3.thumb(r)}</span>
+      <span class="px-row__body"><span class="px-row__title" dir="auto">${esc(r.title)}</span><span class="px-row__meta">${esc(r.type)} · ${P.sizePages(r)}</span><span class="px-row__meta">${P.helped(r.helped)}</span></span>
+      <span class="px-row__trail">${icon('chev')}</span></button></li>`;
+  const skel = () => `<div class="s3-skel-stack" role="status" aria-label="Loading profile"><span class="px-skel s3-skel-hero"></span><span class="px-skel px-skel--title app-skel-w40"></span><span class="px-skel px-skel--line app-skel-w60"></span></div>
+      <div aria-hidden="true">${'<div class="s3-skel-row"><span class="px-skel app-skel-page"></span><span class="px-skel-stack"><span class="px-skel px-skel--title app-skel-w80"></span><span class="px-skel px-skel--line app-skel-w40"></span></span></div>'.repeat(3)}</div>`;
+
+  // ?tab=explore: the prototype opens S61 from S32 in the Explore stack, so Explore stays lit
+  S3.mount({
+    screen: 'S61', nav: ['explore', 'rank'].includes(S3.q.get('tab')) ? S3.q.get('tab') : 'rank', pushed: true, back: '../S50-top-contributors/index.html',
+    render: () => `
+      ${S3.appbar({ back: 'Back to Top contributors', title: u.tag.h, fade: true })}
+      ${loading ? skel()
+        : failed ? S3.errorState("This profile didn't load.")
+        : offline ? S3.empty('s30-offline', 'Connect to the internet to see this profile.', '')
+        : `${header()}
+      ${S3.sec(res.length === 1 ? 'Shared resource' : 'Shared resources')}
+      ${res.length ? `<ul class="s3-group s3-group--row">${res.map(resRow).join('')}</ul>` : S3.empty(S3.slotArt('s61-empty-slot', u.tag, 'app-art'), 'Nothing published yet.', '')}`}
+      <div class="app-pad"></div>`
+  });
+</script>
+</body>
+</html>

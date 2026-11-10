@@ -1,0 +1,23 @@
+# Plix dev workspace. Secrets never get committed (Technical_Setup.md §4).
+.env
+.env.*
+!.env.example
+**/supabase/.env
+**/supabase/.temp/
+**/supabase/.branches/
+supabase/functions/.env
+*.keystore
+*.jks
+key.properties
+google-services.json
+service-account*.json
+app/android/local.properties
+app/build/
+app/.dart_tool/
+app/.flutter-plugins
+app/.flutter-plugins-dependencies
+app/pubspec.lock.bak
+web/.next/
+web/node_modules/
+web/.vercel/
+.DS_Store

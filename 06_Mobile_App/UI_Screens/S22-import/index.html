@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S22 Import · Slice 1</title>
+<!-- Phase 06 slice 1 · S22. The Android photo picker, file picker and share sheet are system UI and are not drawn. Plix checks the file (file-import row), then opens S21, or refuses kindly with the voice-deck reason. Demo file names. -->
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/fonts.css">
+<link rel="stylesheet" href="../_shared/emoji.css">
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/tokens.css">
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/components.css">
+<link rel="stylesheet" href="../_shared/app.css">
+<link rel="stylesheet" href="../_shared/nav.css">
+<link rel="stylesheet" href="../_shared/pile.css">
+<link rel="stylesheet" href="../_shared/slice-1/s1.css">
+</head>
+<body>
+<script src="../_shared/icons.js"></script>
+<script src="../_shared/data.js"></script>
+<script src="../_shared/pages.js"></script>
+<script src="../_shared/nav.js"></script>
+<script src="../_shared/app.js"></script>
+<script src="../_shared/common.js"></script>
+<script src="../_shared/pile.js"></script>
+<script src="../_shared/slice-1/s1.js"></script>
+<script src="../_shared/slice-1/s41.js"></script>
+<script src="../_shared/slice-1/doc.js"></script>
+<script>
+(() => {
+  // S22 Import · the Android file picker and the share sheet are system UI (not drawn). Plix's part: checking the file, then S21, or a kind refusal.
+  // Variants: checking · images · toobig · password · corrupt · cap
+  const { v, btn, ib, progress, art } = S1;
+  const { esc, icon } = P;
+  const F = {
+    checking: ['filePdf', 'CHM 102 past questions.pdf', '3.4 MB · Checking', null],
+    images: ['image', '4 photos from WhatsApp', '2.6 MB · Checking', null],
+    toobig: ['s22-too-big', 'Anatomy atlas full scan.pdf', 'That file is over 50 MB. Try a smaller one.', 'fail'],
+    password: ['s22-password', 'MTH 101 notes (locked).pdf', 'This PDF has a password. Enter it once and Plix keeps a copy without it.', 'fail'],
+    corrupt: ['s22-corrupt', 'lecture-3 (1).pdf', 'We can’t open that file. Try another.', 'fail'],
+    cap: ['filePdf', 'Engineering maths complete.pdf', 'This PDF has 412 pages. A document holds up to 300.', 'fail']
+  };
+  const [lead, name, meta, fail] = F[v] || F.checking;
+  const leadHtml = lead.startsWith('s22') ? art(lead) : icon(lead);
+  const row = `<div class="px-row px-row--import s1-importrow ${fail && v !== 'password' ? 'is-failed' : ''}" role="group" aria-label="${esc(name)}, ${esc(meta)}">
+      <span class="px-row__lead">${leadHtml}</span><span class="px-row__body"><span class="px-row__title" dir="auto">${esc(name)}</span><span class="px-row__meta" ${fail && v !== 'password' ? 'role="alert"' : ''}>${esc(meta)}</span>
+      ${fail ? '' : progress(0, 'Checking the file', { cls: 'px-progress--indeterminate', indet: true })}</span>
+      ${fail ? '' : `<span class="px-row__trail">${ib('close', 'Cancel import')}</span>`}</div>`;
+  const head = `<h2 class="s1-sheet__title">Import</h2><div class="s1-gap--s"></div>`;
+  const foot = v === 'password' ? `<label class="px-field" data-f><span class="px-field__label">Password</span><span class="px-field__box"><input data-pw type="password" autocomplete="off"></span><span class="px-field__helper" data-e hidden>That password isn’t right. Try again.</span></label><div class="s1-gap--s"></div>${btn('Open', 'filled', { block: true })}${btn('Close', 'text', { block: true })}` : fail ? `${btn('Try another', 'filled', { block: true, icon: 'fileImport' })}${btn('Close', 'text', { block: true })}` : `<p class="px-sheet__small">Then you pick where the pages go.</p>`;
+  S1.sheet({ screen: 'S22', label: 'Import', backdrop: '../S10-library/a-pile.html?state=populated', head, body: row, foot });
+})();
+</script>
+</body>
+</html>

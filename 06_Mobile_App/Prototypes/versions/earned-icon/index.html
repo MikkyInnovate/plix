@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Earned icon</title>
+<!-- Plix · two versions of the earned-icon moment. Review page only. Nothing goes live until Mikky picks. -->
+<link rel="stylesheet" href="../../../../03_Brand_Identity/shared/design-system/css/fonts.css">
+<link rel="stylesheet" href="../../../../03_Brand_Identity/shared/design-system/css/tokens.css">
+<link rel="stylesheet" href="../../../../03_Brand_Identity/shared/design-system/css/components.css">
+<link rel="stylesheet" href="index.css">
+</head>
+<body class="px-surface">
+<main class="page">
+  <section class="info">
+    <h1>Earned icon</h1>
+    <p class="lead">Two moments that belong only to Plix. Each plays over the document page you've just published. Drag in the phone or use the buttons.</p>
+    <div class="row-ctrl">
+      <div class="switch switch--v" role="tablist" aria-label="Versions"></div>
+      <button class="replay" type="button" data-replay>Replay</button>
+    </div>
+    <div class="switch switch--icon" role="group" aria-label="Icon"></div>
+    <div class="ctrls">
+      <div class="switch switch--t" role="group" aria-label="Theme"><button type="button" data-t="light" aria-pressed="true">Light</button><button type="button" data-t="dark" aria-pressed="false">Dark</button></div>
+      <div class="switch switch--w" role="group" aria-label="Width"><button type="button" data-w="360" aria-pressed="false">360</button><button type="button" data-w="402" aria-pressed="true">402</button><button type="button" data-w="440" aria-pressed="false">440</button></div>
+      <div class="switch switch--m" role="group" aria-label="Motion"><button type="button" data-m="full" aria-pressed="true">Motion</button><button type="button" data-m="reduced" aria-pressed="false">Reduced</button></div>
+    </div>
+    <div class="versions"></div>
+  </section>
+  <section class="stage" aria-label="Phone preview">
+    <iframe id="phone" title="Earned icon moment" width="402" height="874"></iframe>
+  </section>
+</main>
+<script src="index.js"></script>
+</body>
+</html>

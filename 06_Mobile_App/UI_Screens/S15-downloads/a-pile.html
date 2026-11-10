@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S15 Library · Downloads · A The pile</title>
+<!-- Phase 06 slice 2 · Direction A "The pile". Demo data only. A tab inside Library: the header and tabs are S10's own.
+     Grounded in: Google Photos storage (one thin meter and a plain "x of y used" line), Files by Google (size on every item),
+     TikTok offline (offline-ready said plainly). Downloads is a storage view, so it's rows with the size up front and Delete on each. -->
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/fonts.css">
+<link rel="stylesheet" href="../_shared/emoji.css">
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/tokens.css">
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/components.css">
+<link rel="stylesheet" href="../_shared/app.css">
+<link rel="stylesheet" href="../_shared/nav.css">
+<link rel="stylesheet" href="../_shared/pile.css">
+<link rel="stylesheet" href="../_shared/slice-2/s2.css">
+<link rel="stylesheet" href="../_shared/shelf.css">
+<style>
+  .store { display: grid; gap: var(--plix-space-3); padding: var(--plix-space-6) var(--plix-inset-screen) var(--plix-space-2); }
+  .store__card { display: grid; gap: var(--plix-space-4); padding: var(--plix-space-5); border-radius: var(--plix-radius-lg); background: var(--plix-surface-container-low); }
+  .store__top { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0 var(--plix-space-4); margin: 0; color: var(--plix-ink); font: var(--plix-type-title-small-weight) var(--plix-type-title-small-size)/var(--plix-type-title-small-line) var(--plix-font-sans); }
+  .store__used { color: var(--plix-ink-muted); font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); }
+  .store__bar { display: flex; gap: var(--plix-border-hairline); height: var(--plix-space-5); border-radius: var(--plix-radius-xs); overflow: hidden; }
+  .store__bar i { flex: 0 0 auto; flex-basis: 0; min-width: var(--plix-space-2); }
+  .store__bar .is-free, .store__key .is-free { background: var(--plix-surface-container-high); }
+  .is-plix { background: var(--plix-inverse-surface); }
+  .is-other { background: var(--plix-ink-muted); }
+  .store__card.is-near .is-other { background: var(--plix-progress-meter-near-full); }
+  .store__key { display: flex; flex-wrap: wrap; gap: var(--plix-space-2) var(--plix-space-5); margin: 0; padding: 0; list-style: none; color: var(--plix-ink-muted); font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); }
+  .store__key li { display: inline-flex; align-items: center; gap: var(--plix-space-2); }
+  .store__key li > i { flex: none; width: var(--plix-space-3); height: var(--plix-space-3); border-radius: var(--plix-radius-full); }
+  .store__key b { color: var(--plix-ink); font-weight: inherit; }
+  .store__warn { display: flex; align-items: center; gap: var(--plix-space-2); margin: 0; color: var(--plix-progress-meter-near-full); font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); }
+  .store__warn svg { flex: none; width: var(--plix-icon-sm); height: var(--plix-icon-sm); }
+  .store__help { margin: 0; color: var(--plix-ink-muted); font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); }
+  .skel-store { display: grid; gap: var(--plix-space-4); padding: var(--plix-space-6) var(--plix-inset-screen) var(--plix-space-2); }
+  .skel-store .px-skel:last-child { height: var(--plix-space-3); border-radius: var(--plix-radius-full); }
+</style>
+</head>
+<body>
+<script src="../_shared/icons.js"></script>
+<script src="../_shared/data.js"></script>
+<script src="../_shared/slice-2/s2-data.js"></script>
+<script src="../_shared/pages.js"></script>
+<script src="../_shared/nav.js"></script>
+<script src="../_shared/app.js"></script>
+<script src="../_shared/common.js"></script>
+<script src="../_shared/pile.js"></script>
+<script src="../_shared/slice-2/s2.js"></script>
+<script src="../_shared/shelf.js"></script>
+<script>
+  const { icon, esc, params, offline, loading } = P;
+  const empty = params.state === 'empty';
+  const deleted = S2.v === 'deleted';
+  const near = S2.v === 'full' || S2.D.phone.used / S2.D.phone.total >= 0.9;
+  const phone = S2.v === 'full' ? { used: 31.4, total: 32 } : S2.D.phone;
+  const list = deleted ? S2.D.downloads.slice(1) : S2.D.downloads;
+  const total = list.reduce((a, r) => a + r.mb, 0);
+  const pct = Math.round((phone.used / phone.total) * 100);
+
+  // iPhone Storage layout, neutral: Downloads near-black, the rest of the phone mid grey, free space light. Android reports total and free, so everything that isn't a Plix download is one "Other" segment.
+  const dlGb = total / 1024, gb = (n) => `${n >= 10 ? Math.round(n) : n.toFixed(1)} GB`;
+  const seg = (k, n) => `<i class="is-${k}" style="flex-grow:${n}"></i>`;
+  const key = (k, label, val) => `<li><i class="is-${k}" aria-hidden="true"></i>${label}<b>${val}</b></li>`;
+  const store = () => {
+    const other = Math.max(0, phone.used - dlGb), free = Math.max(0, phone.total - phone.used);
+    return `<div class="store">
+      <div class="store__card ${near ? 'is-near' : ''}">
+        <p class="store__top"><span>Phone storage</span><span class="store__used">${phone.used.toFixed(1)} GB of ${P.num(phone.total)} GB used</span></p>
+        <div class="store__bar" role="img" aria-label="Phone storage: downloads ${P.mb(total)}, other ${gb(other)}, ${gb(free)} free">${seg('plix', dlGb)}${seg('other', other)}${seg('free', free)}</div>
+        <ul class="store__key">${key('plix', 'Downloads', P.mb(total))}${key('other', 'Other', gb(other))}${key('free', 'Free', gb(free))}</ul>
+        ${near ? `<p class="store__warn">${icon('alert')}Almost full. Delete downloads you don’t need.</p>` : ''}
+      </div></div>`;
+  };
+  const S = P.shelf;
+  const emptyShelf = () => S.empty({ art: 's15-empty-downloads', head: 'Downloads you make show up here, ready offline.' });
+  const row = (r) => S.book(r, { attrs: 'data-open', sub: P.mb(r.mb),
+    aria: `Open ${r.title}, ${P.sizePages(r)}, ready offline`,
+    talk: `<button class="px-iconbtn px-sl px-focusable" aria-label="${esc(`Delete download, ${r.title}`)}" data-del>${icon('del')}</button>`,
+    peek: () => ({ meta: `${P.sizePages(r)}, downloaded ${r.when}`, lines: [S2.readyOffline()],
+      actions: [{ label: 'Open', primary: true, run: (el) => el.click() }, { label: 'Delete', run: (el) => el.closest('li').querySelector('[data-del]').click() }] }) });
+
+  P.mount({
+    screen: 'S15', dir: 'a',
+    render: () => `${S2.libHeader('downloads')}
+      <section id="panel-downloads" role="tabpanel" aria-labelledby="tab-downloads">
+        ${offline ? P.offlineBanner() : ''}
+        ${loading ? `<div class="skel-store" aria-hidden="true"><span class="px-skel px-skel--line app-skel-w60"></span><span class="px-skel"></span></div>${S.skeleton(6, 'Loading Downloads')}`
+          : empty ? emptyShelf()
+          : `${store()}${S.list(list.map(row), 'Downloads').replace('sb-list"', 'sb-list sb-list--del"')}`}
+        <div class="app-pad"></div>
+      </section>`,
+    fab: () => P.fab('Scan', 'scanFilled', 'Scan'),
+    after: () => {
+      P.wireLibrary(); S.wire();
+      document.querySelectorAll('[data-open]').forEach((b) => b.addEventListener('click', () => S2.go('S33', { state: 'offline' })));
+      document.querySelectorAll('[data-del]').forEach((b) => b.addEventListener('click', () => {
+        const ul = b.closest('ul'); b.closest('li').remove();
+        if (!ul.querySelector('[data-book]')) ul.outerHTML = emptyShelf();
+        P.snackbar('Download deleted', [{ label: 'Undo' }]);
+      }));
+      if (deleted) P.snackbar('Download deleted', [{ label: 'Undo' }], { ms: 1e9 });
+    }
+  });
+</script>
+</body>
+</html>

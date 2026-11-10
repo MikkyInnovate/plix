@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plix · Phase 06 review</title>
+<!-- Phase 06 review page (2026-11-06, after the _shared merge pass). One place for Mikky to start: the Slice 1 journey, then a link into every screen on the four boards.
+     The boards are linked, not embedded, so this page stays fast (1,576 frames live on the boards). All data is made up for the demo. -->
+<link rel="stylesheet" href="../../03_Brand_Identity/shared/design-system/css/fonts.css">
+<link rel="stylesheet" href="_shared/emoji.css">
+<link rel="stylesheet" href="../../03_Brand_Identity/shared/design-system/css/tokens.css">
+<link rel="stylesheet" href="../../03_Brand_Identity/shared/design-system/css/components.css">
+<style>
+  html, body { margin: 0; background: var(--plix-background); color: var(--plix-ink); font-family: var(--plix-font-sans); }
+  body { overflow-x: hidden; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  .wrap { max-width: calc(var(--plix-space-14) * 23); margin: 0 auto; padding: 0 var(--plix-inset-screen) var(--plix-space-14); }
+
+  /* the jump nav stays at the top: the one thing on this page that moves with you */
+  .top { position: sticky; top: 0; z-index: 2; background: var(--plix-background); box-shadow: inset 0 calc(var(--plix-border-hairline) * -1) 0 var(--plix-line); }
+  .top__in { display: flex; align-items: center; gap: var(--plix-space-4); max-width: calc(var(--plix-space-14) * 23); margin: 0 auto; padding: var(--plix-space-2) var(--plix-inset-screen); box-sizing: border-box; }
+  .top__name { flex: none; font: var(--plix-type-title-medium-weight) var(--plix-type-title-medium-size)/var(--plix-type-title-medium-line) var(--plix-font-sans); }
+  .jump { display: flex; flex-wrap: wrap; gap: 0; margin-left: auto; }
+  .jump .px-btn[aria-current="true"] { color: var(--plix-ink); }
+
+  .head { padding-top: var(--plix-space-10); }
+  h1 { margin: 0; font: var(--plix-type-display-small-weight) var(--plix-type-display-small-size)/var(--plix-type-display-small-line) var(--plix-font-sans); letter-spacing: var(--plix-type-display-small-tracking); }
+  .head__proto { margin-top: var(--plix-space-6); }
+  .lede { margin: var(--plix-space-4) 0 0; max-width: 64ch; color: var(--plix-ink-muted); font: var(--plix-type-body-large-weight) var(--plix-type-body-large-size)/var(--plix-type-body-large-line) var(--plix-font-sans); }
+
+  .block { margin-top: var(--plix-space-14); scroll-margin-top: calc(var(--plix-space-14) + var(--plix-space-4)); }
+  .block__title { margin: 0; font: var(--plix-type-headline-large-weight) var(--plix-type-headline-large-size)/var(--plix-type-headline-large-line) var(--plix-font-sans); }
+  .block__note { margin: var(--plix-space-2) 0 0; max-width: 72ch; color: var(--plix-ink-muted); font: var(--plix-type-body-medium-weight) var(--plix-type-body-medium-size)/var(--plix-type-body-medium-line) var(--plix-font-sans); }
+  .block__meta { margin: var(--plix-space-1) 0 0; color: var(--plix-ink-muted); font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); font-variant-numeric: tabular-nums; }
+  .block__open { margin-top: var(--plix-space-5); }
+
+  /* journey strip: one key frame per step, wraps, never scrolls sideways */
+  .journey__list { --js: 0.42; display: grid; grid-template-columns: repeat(auto-fill, minmax(calc(360px * var(--js)), 1fr)); gap: var(--plix-space-7) var(--plix-space-5); margin: var(--plix-space-6) 0 0; padding: 0; list-style: none; }
+  .frame { margin: 0; display: grid; gap: var(--plix-space-3); }
+  .frame__box { position: relative; width: calc(360px * var(--js)); height: calc(var(--h) * var(--js)); border-radius: calc(var(--plix-radius-3xl) * var(--js) * 1.4);
+    overflow: hidden; background: var(--plix-background); box-shadow: 0 0 0 var(--plix-border-hairline) var(--plix-line-strong); }
+  .frame iframe { position: absolute; top: 0; left: 0; border: 0; transform: scale(var(--js)); transform-origin: 0 0; pointer-events: none; }
+  .frame figcaption { color: var(--plix-ink-muted); font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); }
+  .step__n { display: block; color: var(--plix-ink); font: var(--plix-type-label-large-weight) var(--plix-type-label-large-size)/var(--plix-type-label-large-line) var(--plix-font-sans); }
+  .step__sys { display: grid; place-items: center; width: calc(360px * var(--js)); height: calc(780px * var(--js)); padding: var(--plix-space-5); box-sizing: border-box; border-radius: calc(var(--plix-radius-3xl) * var(--js) * 1.4);
+    background: var(--plix-surface-container); color: var(--plix-ink-muted); text-align: center; font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); }
+  .journey__list a { color: inherit; text-decoration: none; border-radius: var(--plix-radius-md); }
+  .journey__list a:hover .step__n { color: var(--plix-primary); }
+
+  /* screen index: a plain list in columns, each line opens that screen on its board */
+  .screens { columns: calc(var(--plix-space-14) * 4); column-gap: var(--plix-space-8); margin: var(--plix-space-6) 0 0; padding: 0; list-style: none; }
+  .screens li { break-inside: avoid; }
+  .screens a { display: flex; gap: var(--plix-space-3); align-items: baseline; min-height: var(--plix-hit-area-min); padding: var(--plix-space-3) 0; box-sizing: border-box; color: var(--plix-ink); text-decoration: none;
+    box-shadow: inset 0 calc(var(--plix-border-hairline) * -1) 0 var(--plix-line); font: var(--plix-type-body-large-weight) var(--plix-type-body-large-size)/var(--plix-type-body-large-line) var(--plix-font-sans); }
+  .screens a:hover { color: var(--plix-primary); }
+  .screens b { flex: none; min-width: calc(var(--plix-space-14) * 1.75); font-weight: var(--plix-type-title-medium-weight); font-variant-numeric: tabular-nums; }
+
+  .foot { margin-top: var(--plix-space-14); max-width: 72ch; color: var(--plix-ink-muted); font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); }
+
+  @media (max-width: 599px) { .top__name { display: none; } .jump { flex-wrap: nowrap; min-width: 0; margin-left: calc(var(--plix-space-2) * -1); padding: var(--plix-space-1); overflow-x: auto; scrollbar-width: none; } /* six links: the row scrolls sideways inside itself, the page never does */ .jump .px-btn { padding-inline: var(--plix-space-2); } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top__in">
+    <span class="top__name">Plix · Phase 06</span>
+    <nav class="jump" aria-label="Jump to" data-jump></nav>
+  </div>
+</header>
+<main class="wrap">
+  <div class="head">
+    <h1>App screens for review</h1>
+    <p class="lede">Five boards, 1,576 frames: every screen in every state, light and dark, at 360 and 412 dp. Start with the journey, then open a slice. Each line below opens that screen on its board. All data is made up for the demo.</p>
+    <a class="px-btn px-btn--tonal px-sl px-focusable head__proto" href="../Prototypes/index.html">Prototype</a>
+  </div>
+
+  <section class="block" id="journey" aria-labelledby="h-journey">
+    <h2 class="block__title" id="h-journey">The journey</h2>
+    <p class="block__note">Slice 1, one key frame per step: a first-time student (@tolu 🐝) picks subjects, lands on Explore, scans a first document, then signs in, makes a Tag and publishes. Grey tiles are system UI Plix doesn't draw. Tap a step to see all its states.</p>
+    <ol class="journey__list" data-journey></ol>
+  </section>
+
+  <div data-slices></div>
+
+  <p class="foot">Frames are static designs. The shared code is in _shared/ (merged 2026-11-06: one copy of every fix, in core). Handoffs: HANDOFF.md and HANDOFF-slice-1.md, -2.md, -3.md and -4.md. The prototype (../Prototypes/index.html) taps through the same screens. New copy for the voice deck: ../Copy_Additions.md.</p>
+</main>
+<script>
+  // The journey steps are the Slice 1 board's (index-slice-1.html JOURNEY). [src, name, note, board anchor, fit]
+  const JOURNEY = [
+    ['S01-splash/index.html?v=end', 'S01 Splash', 'First launch, about 1 s', 's01'],
+    ['S02-studying/index.html?v=picking', 'S02 Studying', 'Picks 2 subjects', 's02'],
+    ['S03-looking-for/index.html?v=picked', 'S03 Looking for', 'Picks 2 types', 's03'],
+    ['S04-university/index.html?v=picked', 'S04 University', 'Picks a university', 's04'],
+    ['S30-explore/a-pile.html?state=guest&picks=done', 'S30 Explore', 'Lands on Explore as a guest', null, true],
+    [null, 'Scan', 'ML Kit Document Scanner. System UI, not drawn.'],
+    ['S21-save-sheet/index.html?v=first', 'S21 Save', 'The first document', 's21'],
+    ['T1-pages-added/index.html?v=first', 'S12 + T1', 'MTH 101 notes: 4 pages land, tinted', 't1'],
+    ['S05-sign-in/index.html?v=publish', 'S05 Sign in', 'Taps Publish as a guest', 's05'],
+    [null, 'Google account picker', 'Credential Manager. System UI, not drawn.'],
+    ['S06-create-tag/index.html?v=default', 'S06 Tag', 'Makes @tolu 🐝', 's06'],
+    ['S06-create-tag/index.html?v=moment', 'Tag moment', 'Their own Tag, peeled', 's06'],
+    ['S40-publish/index.html?v=ready', 'S40 Publish', 'The same 4 pages, ticked', 's40'],
+    ['S41-published/index.html?v=peek', 'S41 + Peek', 'First publish: the Peek icon moment', 's41'],
+    ['S41-published/index.html?v=first', 'S41', '“It’s live. Share it.”', 's41'],
+    ['SYS-perm-notifications/index.html?v=live', 'SYS-perm', 'The first notification ask', 'perm'],
+    [null, 'Android permission dialog', 'Android 13 notification permission, after Allow. System UI, not drawn.']
+  ];
+
+  const SLICES = [
+    { id: 'slice-0', name: 'Slice 0', title: 'The pile', board: 'index.html', frames: 96,
+      note: 'Library, Document and Explore: the three approved anchor screens. Every document is a pile of its real pages that gets thicker after each class.',
+      screens: [['s10', 'S10', 'Library · Documents'], ['s12', 'S12', 'Document'], ['s30', 'S30', 'Explore']] },
+    { id: 'slice-1', name: 'Slice 1', title: 'Onboarding and the core loop', board: 'index-slice-1.html', frames: 362,
+      note: 'First launch to a first published document: the 3 questions, sign-in, the Tag, scan and save, publish, and the first notification ask.',
+      screens: [['s01', 'S01', 'Splash'], ['s02', 'S02', 'What are you studying?'], ['s03', 'S03', 'What are you looking for?'], ['s04', 'S04', 'Which university?'], ['s05', 'S05', 'Sign in'], ['s06', 'S06', 'Create your Tag'],
+        ['perm', 'SYS-perm', 'Notifications'], ['s20', 'S20', 'Scan'], ['s21', 'S21', 'Save'], ['s22', 'S22', 'Import'], ['t1', 'T1', 'Pages added'], ['s40', 'S40', 'Publish to community'], ['s41', 'S41', 'Published'], ['t2', 'T2', 'Published toast']] },
+    { id: 'slice-2', name: 'Slice 2', title: 'The pile, in depth', board: 'index-slice-2.html', frames: 504,
+      note: 'The rest of Library (folders, pages, Saved, Downloads, Shared with me, Requests), the Explore path from a search to a page, and sending.',
+      screens: [['s10f', 'S10-folder', 'New folder'], ['s11', 'S11', 'Folder'], ['s11d', 'S11-dialogs', 'Rename or delete folder'], ['s12add', 'S12-add', 'Add pages'], ['s12more', 'S12-more', 'Document menu and dialogs'], ['s12move', 'S12-move', 'Move the new pages to…'],
+        ['s13', 'S13', 'Edit pages'], ['s14', 'S14', 'Library · Saved'], ['s15', 'S15', 'Library · Downloads'], ['s16', 'S16', 'Library · Shared with me'], ['s17', 'S17', 'Requests'], ['s31', 'S31', 'Results'],
+        ['s32', 'S32', 'Resource'], ['s32share', 'S32-share', 'Share: Link or Send'], ['s33', 'S33', 'Viewer'], ['s34', 'S34', 'Report sheet'], ['s42', 'S42', 'Send sheet'], ['s43', 'S43', 'Sent']] },
+    { id: 'slice-3', name: 'Slice 3', title: 'Leaderboard, Me and the web pages', board: 'index-slice-3.html', frames: 292,
+      note: 'The leaderboard that thanks people, the helped and top 10 moments, Me, profiles, settings with the earned app icons, account deletion, and the four web pages at 375, 768 and 1280.',
+      screens: [['s50', 'S50', 'Top contributors'], ['s51', 'S51', 'How points work'], ['t3', 'T3', 'Helped 5 students'], ['t4', 'T4', 'Top 10 this month'], ['s60', 'S60', 'Me'], ['s61', 'S61', 'Public profile'], ['s62', 'S62', 'Settings'],
+        ['s62i', 'S62-icon', 'Launcher note and how to earn'], ['icon', 'ICON', 'Earned an app icon'], ['s63', 'S63', 'Delete account'], ['w01', 'W01', 'Share preview'], ['w02', 'W02', 'Takedown form'], ['w03', 'W03', 'Account deletion'], ['w404', '404', 'Not found']] },
+    { id: 'slice-4', name: 'Slice 4', title: 'Admin and the ways in', board: 'index-slice-4.html', frames: 322,
+      note: 'The four admin screens, reached from one Review row on Me by the Plix team only, and every way into the app that Plix draws something for: push notifications and where each one lands, the launcher shortcut, Share to Plix, and a shared link with and without Plix installed.',
+      screens: [['a00me', 'S60', 'The Review row on Me'], ['a00', 'A00', 'Review'], ['a01', 'A01', 'Review queue'], ['a02', 'A02', 'Reports and takedowns'], ['a03', 'A03', 'Points audit'], ['a04', 'A04', 'Catalogue'],
+        ['epush', 'E-push', 'Push notifications'], ['j-pairs', 'E-push', 'Tap, then where it lands'], ['escan', 'E-scan', 'Launcher shortcuts'], ['eshare', 'E-sharein', 'Share to Plix'], ['j-link', 'E-link', 'A link, with Plix installed'], ['j-referrer', 'E-referrer', 'A link, without Plix']] }
+  ];
+
+  const $ = (s) => document.querySelector(s);
+  $('[data-jump]').innerHTML = [['journey', 'Journey'], ...SLICES.map((s) => [s.id, s.name])].map(([id, l]) => `<a class="px-btn px-btn--text px-sl px-focusable" href="#${id}">${l}</a>`).join('');
+
+  $('[data-journey]').innerHTML = JOURNEY.map(([src, name, note, anchor, fit], i) => {
+    const art = src ? `<div class="frame__box" id="j${i}" style="--h:780px"><iframe src="${src}&theme=light${fit ? `&fit=640-780&fid=j${i}` : ''}" width="360" height="780" title="Step ${i + 1}, ${name}" loading="lazy" tabindex="-1"></iframe></div>`
+      : `<div class="step__sys">${note}</div>`;
+    const cap = `<figcaption><span class="step__n">${i + 1}. ${name}</span>${src ? note : ''}</figcaption>`;
+    const fig = `<figure class="frame">${art}${cap}</figure>`;
+    return `<li>${src ? `<a class="px-focusable" href="${anchor ? `index-slice-1.html#${anchor}` : 'index.html#s30'}">${fig}</a>` : fig}</li>`;
+  }).join('');
+
+  $('[data-slices]').innerHTML = SLICES.map((s) => `<section class="block" id="${s.id}" aria-labelledby="h-${s.id}">
+    <h2 class="block__title" id="h-${s.id}">${s.name} · ${s.title}</h2>
+    <p class="block__note">${s.note}</p>
+    <p class="block__meta">${s.frames.toLocaleString('en')} frames · ${s.screens.length} screens</p>
+    <a class="px-btn px-btn--tonal px-sl px-focusable block__open" href="${s.board}">Open the ${s.name} board</a>
+    <ul class="screens">${s.screens.map(([a, code, t]) => `<li><a class="px-focusable" href="${s.board}#${a}"><b>${code}</b><span>${t}</span></a></li>`).join('')}</ul></section>`).join('');
+
+  // S30 reports the height where nothing sits under the nav, as on the boards
+  addEventListener('message', (e) => {
+    const m = e.data; if (!m || !m.plixFit || !m.id) return;
+    const box = document.getElementById(m.id); if (box) { box.style.setProperty('--h', `${m.plixFit.h}px`); box.querySelector('iframe').height = m.plixFit.h; }
+  });
+
+  // light up the slice in view
+  const links = [...document.querySelectorAll('.jump a')];
+  const io = new IntersectionObserver((es) => es.forEach((en) => { if (!en.isIntersecting) return; links.forEach((l) => l.setAttribute('aria-current', String(l.hash === '#' + en.target.id)));
+    // on a phone the row scrolls inside itself: keep the lit link in view
+    const on = links.find((l) => l.hash === '#' + en.target.id), nav = $('.jump');
+    if (on && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = Math.max(0, on.offsetLeft - nav.offsetLeft - (nav.clientWidth - on.offsetWidth) / 2); }), { rootMargin: '-40% 0px -55% 0px' });
+  document.querySelectorAll('.block').forEach((b) => io.observe(b));
+
+  function scale() { $('.journey__list').style.setProperty('--js', Math.min(0.42, ($('.wrap').clientWidth - 32) / 360).toFixed(3)); }
+  scale(); addEventListener('resize', scale);
+</script>
+</body>
+</html>

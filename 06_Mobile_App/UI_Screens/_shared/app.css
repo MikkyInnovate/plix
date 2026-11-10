@@ -1,0 +1,274 @@
+/* Plix Phase 06 · shared shell + page art for the anchor screens. Tokens only (var(--plix-*)); local --app-* / --pg-* are layout knobs. */
+
+html, body { height: 100%; margin: 0; overscroll-behavior: none; -webkit-text-size-adjust: 100%; }
+/* native feel (mobile-native): controls fire on tap with no double-tap wait, and a long-press never selects a label. Content text stays selectable. */
+.app button, .app [role="tab"] { touch-action: manipulation; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+body.app { display: grid; grid-template-rows: var(--plix-space-8) minmax(0, 1fr) auto; overflow: hidden; position: relative; -webkit-tap-highlight-color: transparent; }
+.app button { -webkit-tap-highlight-color: transparent; font-family: var(--plix-font-sans); }
+.app-status { display: flex; align-items: center; justify-content: space-between; padding: 0 var(--plix-space-7) 0 var(--plix-space-8); background: var(--plix-background); color: var(--plix-ink);
+  font: var(--plix-type-label-medium-weight) var(--plix-type-label-medium-size)/1 var(--plix-font-sans); }
+.app-status__icons { display: flex; gap: var(--plix-space-2); }
+.app-status__icons svg { width: var(--plix-icon-sm); height: var(--plix-icon-sm); }
+.app-main { position: relative; min-height: 0; background: var(--plix-background); }
+.scroll { position: absolute; inset: 0; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; scrollbar-width: none; outline: none; }
+.scroll::-webkit-scrollbar { display: none; }
+.app-pad { height: var(--plix-list-bottom-pad-under-fab); }
+.app-snack { position: absolute; left: var(--plix-snackbar-margin); right: var(--plix-snackbar-margin); bottom: var(--plix-snackbar-margin); z-index: 6;
+  animation: app-snack-in var(--plix-motion-snackbar-enter-duration) var(--plix-motion-snackbar-enter-easing) both; }
+.app-snack.is-leaving { animation: app-snack-out var(--plix-motion-snackbar-exit-duration) var(--plix-motion-snackbar-exit-easing) both; }
+@keyframes app-snack-in { from { opacity: 0; transform: translateY(var(--plix-space-6)); } }
+@keyframes app-snack-out { to { opacity: 0; transform: translateY(var(--plix-space-4)); } }
+.app-menu { position: absolute; z-index: 7; }
+.app-menu--top { top: var(--plix-space-12); right: var(--plix-space-4); }
+.app-menu--fab { bottom: calc(var(--plix-fab-margin) + var(--plix-fab-height) + var(--plix-space-4)); right: var(--plix-fab-margin); }
+.app-top { position: sticky; top: 0; z-index: 3; background: var(--plix-background); }
+.app-top .px-tabs { background: var(--plix-background); }
+.px-appbar .px-iconbtn { position: relative; } /* scoped to the app bar (merge pass): .px-sl already makes a control relative, and a blanket
+   .px-iconbtn.px-sl rule here overrode absolutely placed icon buttons (the request card's ⋯, T4's close) */
+.inset { padding-left: var(--plix-inset-screen); padding-right: var(--plix-inset-screen); }
+.num { font-variant-numeric: tabular-nums; }
+.muted { color: var(--plix-ink-muted); }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.app .px-btn svg { flex: none; }
+.app [hidden] { display: none; }
+
+/* ---------- paper: a scanned page (paper in both themes, like .px-page__paper) ---------- */
+.paper { position: relative; display: block; width: 100%; aspect-ratio: 1 / 1.414; border-radius: var(--plix-radius-thumbnail); overflow: hidden; background: var(--plix-grey-0); flex: none;
+  --pg-ink-w: 0.7; }
+.paper::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 var(--plix-border-hairline) var(--plix-page-grid-tile-border); pointer-events: none; }
+.paper--s { --pg-ink-w: 1.5; }
+.paper--m { --pg-ink-w: 1.05; }
+.pg { display: block; width: 100%; height: 100%; }
+.pg-paper { fill: var(--plix-grey-0); }
+.pg-paper--copy { fill: color-mix(in srgb, var(--plix-tag-sand) 9%, var(--plix-grey-0)); }
+.pg-copyedge { fill: color-mix(in srgb, var(--plix-grey-400) 30%, transparent); }
+.pg-rule { fill: none; stroke: var(--plix-tag-sky); stroke-width: 0.4; }
+.pg-margin { fill: none; stroke: var(--plix-tag-coral); stroke-width: 0.5; opacity: 0.75; }
+.pg-ink { fill: none; stroke-width: var(--pg-ink-w); stroke-linecap: round; stroke-linejoin: round; }
+.pg-ink--blue { stroke: var(--plix-tag-night); }
+.pg-ink--black { stroke: var(--plix-grey-900); }
+.pg-red { fill: none; stroke: var(--plix-tag-coral); stroke-width: calc(var(--pg-ink-w) * 1.2); stroke-linecap: round; }
+.pg-hl { fill: none; stroke: color-mix(in srgb, var(--plix-tag-butter) 70%, transparent); stroke-width: 6.4; }
+.pg-print { fill: var(--plix-grey-900); font-family: var(--plix-font-sans); font-weight: var(--plix-weight-regular); }
+.pg-b { font-weight: var(--plix-weight-bold); }
+.pg-i { font-style: italic; }
+.pg-rule-print { fill: none; stroke: var(--plix-grey-700); stroke-width: 0.45; }
+.pg-staple { stroke: var(--plix-grey-500); stroke-width: 1.4; stroke-linecap: round; }
+
+/* new pages: tinted for 1.5 s (tier 1, motion.highlight), then fade */
+.is-fresh { background: var(--plix-highlight-new); box-shadow: 0 0 0 var(--plix-page-grid-new-padding) var(--plix-highlight-new); border-radius: var(--plix-page-grid-new-radius);
+  transition: background var(--plix-duration-medium) var(--plix-motion-highlight-easing), box-shadow var(--plix-duration-medium) var(--plix-motion-highlight-easing); }
+.is-fresh.is-fading { background: transparent; box-shadow: 0 0 0 var(--plix-page-grid-new-padding) transparent; }
+
+@media (prefers-reduced-motion: reduce) {
+  .app-snack, .app-snack.is-leaving { animation-duration: var(--plix-motion-reduced-duration); animation-timing-function: linear; }
+  @keyframes app-snack-in { from { opacity: 0; } }
+}
+
+/* large-title pattern (CR-01): the small title fades in once the large one has scrolled away */
+.px-appbar .t-fade { opacity: 0; transition: opacity var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing); }
+.px-appbar.is-titled .t-fade { opacity: 1; }
+.app-bar { position: sticky; top: 0; z-index: 3; background: var(--plix-app-bar-bg); }
+/* the stuck header owns the band above it too: a solid upward extension in its own colour, so a scaled or fractional-scroll render
+   (the review board at 0.7×) can never show a hairline of scrolled content between the status bar and the app bar */
+.app-bar, .app-top { box-shadow: 0 calc(var(--plix-space-2) * -1) 0 var(--plix-app-bar-bg); }
+.app-tabs { position: sticky; top: var(--plix-app-bar-height); z-index: 3; }
+.app-largetitle { margin: 0; padding: var(--plix-app-bar-large-title-padding-top) var(--plix-app-bar-large-title-padding-x) var(--plix-app-bar-large-title-padding-bottom);
+  font: var(--plix-type-headline-large-weight) var(--plix-type-headline-large-size)/var(--plix-type-headline-large-line) var(--plix-font-sans); letter-spacing: var(--plix-type-headline-large-tracking); }
+/* tab roots (Library, Explore, Me as a guest), iOS large title (n007): at rest the large title sits on the app bar's own line, straight under the
+   status bar, with the trailing actions on that same line; there's no near-empty row above it. The bar stays a 64 dp sticky layer but takes no room
+   in the flow, and the title is drawn over it; its box stops short of two actions, so search and sort stay tappable. Scrolling, the
+   title leaves through the top; once it has gone, the small centred title fades in and the bar gets its line (app.js setBars). */
+.app-bar:has(+ .app-largetitle) { margin-bottom: calc(var(--plix-app-bar-height) * -1); }
+.app-bar:has(+ .app-largetitle) .px-appbar { position: relative; }
+.app-bar:has(+ .app-largetitle) .px-appbar:not(.is-titled) { box-shadow: none; }
+.app-bar:has(+ .app-largetitle) .px-appbar__title { position: absolute; inset-inline: 0; text-align: center; pointer-events: none;
+  padding-inline: calc(var(--plix-app-bar-padding-x) + var(--plix-app-bar-action-size) * var(--plix-app-bar-max-actions)); }
+.app-bar + .app-largetitle { position: relative; z-index: 3; display: flex; align-items: center; min-height: var(--plix-app-bar-height); padding-block: 0;
+  margin-right: calc(var(--plix-app-bar-padding-x) + var(--plix-app-bar-action-size) * var(--plix-app-bar-max-actions)); }
+.app-prompt { margin: var(--plix-space-6) var(--plix-inset-screen) 0; }
+.app-chiprow { display: flex; gap: var(--plix-space-4); overflow-x: auto; scrollbar-width: none; scroll-padding-inline: var(--plix-inset-screen); padding: var(--plix-space-5) var(--plix-inset-screen) var(--plix-space-4); }
+/* chips draw 32 dp but take a 48 dp tap: the DS v0.2.3 hit area (components.css .px-chip::after). The row's padding holds the extra 8 dp above and below */
+.app-chiprow::-webkit-scrollbar { display: none; }
+.app-chiprow .px-chip { flex: none; }
+.app-chiprow .px-chip .num { color: var(--plix-ink-muted); font-variant-numeric: tabular-nums; }
+
+.px-search { position: relative; }
+
+/* press feedback on cards drawn from real pages (the shelf card's own feedback targets __thumb, which these covers replace): the paper's hairline thickens */
+.px-shelf-card:active .paper::after, .pile-item:active .pile__top::after { box-shadow: inset 0 0 0 var(--plix-border-strong) var(--plix-line-strong); }
+@media (hover: hover) and (pointer: fine) {
+  .px-shelf-card:hover .paper::after, .pile-item:hover .pile__top::after { box-shadow: inset 0 0 0 var(--plix-border-default) var(--plix-line-strong); }
+}
+
+/* The resource row (Mikky picked resource-card A, Byline, 2026-11-09; Prototypes/versions/resource-card): one page, then title, type and pages, who shared it, held together and centred on the page. Explore and Results both draw it with P.resCard. Size, university and helped count live on S32. */
+.res-card { appearance: none; border: 0; width: 100%; display: grid; grid-template-columns: var(--plix-space-13) minmax(0, 1fr); align-items: center; gap: var(--plix-space-5); padding: var(--plix-space-5); border-radius: var(--plix-radius-card); background: var(--plix-surface-container-low); color: var(--plix-ink); text-align: start; cursor: pointer; font-family: var(--plix-font-sans);
+  transition: transform var(--plix-duration-fast) var(--plix-ease-standard); }
+.res-card:active { transform: scale(var(--plix-nav-capsule-press-scale)); }
+.res-card.px-focusable:focus-visible { outline-color: var(--plix-ink); }
+.res-card__page { display: block; }
+.res-card__body { min-width: 0; display: grid; align-content: center; gap: var(--plix-space-2); }
+.res-card__title { align-self: start; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; font: var(--plix-type-title-medium-weight) var(--plix-type-title-medium-size)/var(--plix-type-title-medium-line) var(--plix-font-sans); }
+/* one quiet line of facts: dots sit between facts and a dot that would start a wrapped line falls outside the clip */
+.res-card__facts { --dot: var(--plix-space-4); display: flex; flex-wrap: wrap; min-width: 0; margin-inline-end: calc(var(--dot) * -1); overflow: hidden; color: var(--plix-ink-muted); font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); font-variant-numeric: tabular-nums; }
+.res-card__fact { position: relative; min-width: 0; max-width: calc(100% - var(--dot)); margin-inline: calc(var(--dot) * -1) var(--dot); padding-inline-start: var(--dot); overflow-wrap: anywhere; display: inline-flex; align-items: center; gap: var(--plix-space-2); }
+.res-card__fact::before { content: "·"; position: absolute; inset-inline-start: 0; width: var(--dot); text-align: center; }
+.res-card__fact svg { width: var(--plix-icon-sm); height: var(--plix-icon-sm); flex: none; }
+.res-card__fact--keep { white-space: nowrap; }
+.res-card__fact--name { color: var(--plix-ink); font: var(--plix-type-label-medium-weight) var(--plix-type-label-medium-size)/var(--plix-type-label-medium-line) var(--plix-font-sans); }
+.res-card__by { display: flex; align-items: flex-start; gap: var(--plix-space-3); margin-top: var(--plix-space-2); }
+.res-card__by .res-card__facts { flex: 1; padding-block: var(--plix-space-2); }
+@media (prefers-reduced-motion: reduce) { .res-card { transition: none; } .res-card:active { transform: none; } }
+
+/* Library tabs, fixed: four tabs share the width so every label reads whole at 360 dp (no scrolling, no sliced label) */
+/* Library filter (n050 D Fit capsule; DS 2-3 option limit waived for Library, Mikky 2026-11-09). Thumb, track and options are painted with clip-path and transform, nothing reflows. */
+.app-tabs .lib-cap { position: relative; height: var(--plix-space-11); margin-inline: var(--plix-inset-screen); touch-action: pan-y; }
+.app-tabs { background: var(--plix-background); padding-block: var(--plix-space-2); }
+.lib-cap__track { position: absolute; left: 0; top: var(--plix-space-2); width: 100%; height: var(--plix-segmented-height); background: var(--plix-surface-container); will-change: clip-path; }
+.lib-cap__vp { position: absolute; inset: 0 var(--plix-space-2); overflow: hidden; }
+.lib-cap.is-over .lib-cap__vp { -webkit-mask-image: linear-gradient(to right, transparent 0, var(--plix-ink) var(--fl, 0px), var(--plix-ink) calc(100% - var(--fr, 0px)), transparent 100%); mask-image: linear-gradient(to right, transparent 0, var(--plix-ink) var(--fl, 0px), var(--plix-ink) calc(100% - var(--fr, 0px)), transparent 100%); }
+.lib-cap__strip { position: absolute; inset: 0; will-change: transform; }
+.lib-cap__thumb { position: absolute; left: 0; top: var(--plix-space-4); height: calc(var(--plix-segmented-height) - var(--plix-space-4)); background: var(--plix-segmented-selected-bg); will-change: clip-path; pointer-events: none; }
+:root[data-theme="dark"] .lib-cap__thumb { background: var(--plix-surface-container-high); }
+.app .lib-cap__opt { position: absolute; top: 0; left: 0; height: 100%; appearance: none; border: 0; margin: 0; padding: 0; background: transparent; cursor: pointer; color: var(--plix-segmented-rest-fg); outline: none; touch-action: pan-y; will-change: transform, clip-path;
+  font: var(--plix-type-label-large-weight) var(--plix-type-label-large-size)/var(--plix-type-label-large-line) var(--plix-font-sans); letter-spacing: var(--plix-type-label-large-tracking); white-space: nowrap;
+  transition: color var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing); }
+.app .lib-cap__opt[aria-selected="true"] { color: var(--plix-ink); }
+.lib-cap__ic, .lib-cap__lb, .lib-cap__inl { position: absolute; top: 0; left: 0; height: 100%; display: flex; align-items: center; }
+.lib-cap__g { position: relative; display: block; width: var(--plix-icon-md); height: var(--plix-icon-md); }
+.lib-cap__g > svg { position: absolute; inset: 0; width: 100%; height: 100%; transition: opacity var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing); }
+.lib-cap__g > svg + svg { opacity: 0; }
+[aria-selected="true"] .lib-cap__g > svg { opacity: 0; }
+[aria-selected="true"] .lib-cap__g > svg + svg { opacity: 1; }
+.lib-cap__ct { display: inline-flex; align-items: center; justify-content: center; flex: none; min-width: var(--plix-space-6); padding-inline: var(--plix-space-2); box-sizing: border-box; border-radius: var(--plix-radius-full); background: var(--plix-inverse-surface); color: var(--plix-on-inverse-surface); font: var(--plix-type-label-small-weight) var(--plix-type-label-small-size)/var(--plix-space-6) var(--plix-font-sans); font-variant-numeric: tabular-nums; }
+.lib-cap__ct--dot { position: absolute; top: calc(var(--plix-space-3) * -1); left: var(--plix-space-5); }
+.lib-cap__opt:focus-visible .lib-cap__g { outline: var(--plix-state-focus-ring-width) solid var(--plix-ink); outline-offset: var(--plix-space-2); border-radius: var(--plix-radius-xs); }
+.lib-cap.is-dragging .lib-cap__opt { color: var(--plix-segmented-rest-fg); }
+.lib-cap.is-dragging .lib-cap__opt .lib-cap__g > svg { opacity: 1; }
+.lib-cap.is-dragging .lib-cap__opt .lib-cap__g > svg + svg { opacity: 0; }
+.lib-cap.is-dragging .lib-cap__opt.is-hot { color: var(--plix-ink); }
+.lib-cap.is-dragging .lib-cap__opt.is-hot .lib-cap__g > svg { opacity: 0; }
+.lib-cap.is-dragging .lib-cap__opt.is-hot .lib-cap__g > svg + svg { opacity: 1; }
+
+/* banners sit full-bleed under the app bar (offline) or inset as a card (error) */
+.app-banner-wrap { padding: var(--plix-space-4) var(--plix-inset-screen) 0; }
+.px-banner .px-banner__msg { overflow-wrap: anywhere; }
+
+/* skeletons at the real size of what they stand for */
+.app-skel-page { aspect-ratio: 1 / 1.414; border-radius: var(--plix-radius-thumbnail); }
+.app-skel-w80 { width: 80%; } .app-skel-w60 { width: 60%; } .app-skel-w40 { width: 40%; }
+.app-skel-chip { width: var(--plix-space-14); height: var(--plix-chip-height); border-radius: var(--plix-radius-chip); flex: none; }
+
+/* shelves: two whole cards and a deliberate peek of the third (about a third of a card) at 360 and 412 */
+.px-shelf__list { scroll-padding-inline: var(--plix-shelf-padding-x); }
+.px-shelf__list > li { flex-basis: max(var(--plix-shelf-card-width), calc((100% - var(--plix-shelf-card-gap) * 2) / 2.35)); }
+
+/* a chip group that wraps instead of scrolling: nothing is ever sliced by the frame edge. Row gap keeps each chip's 48 dp hit area (DS v0.2.3) clear */
+.app-chipwrap { display: flex; flex-wrap: wrap; gap: var(--plix-space-4); padding: var(--plix-space-5) var(--plix-inset-screen) var(--plix-space-2); }
+.app-chipwrap .px-chip { max-width: 100%; min-width: 0; }
+.app-chipwrap .px-chip svg { flex: none; }
+.app-chipwrap .chip__name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.app-chipwrap .px-chip .num { flex: none; color: var(--plix-ink-muted); font-variant-numeric: tabular-nums; }
+
+/* ---------- merged from the slices (merge pass 2026-11-06) ---------- */
+
+/* the dock (from Slice 3): a static row between the scroll and the nav, in the body's last grid row, so the list ends at its hairline and nothing
+   scrolls under it (S50's pinned You row). An empty dock ends the content above the nav band on tab screens. P.mount({ dock }) */
+.app-dock { position: relative; z-index: 3; background: var(--plix-background); padding: var(--plix-space-4) var(--pn-margin) calc(var(--pn-clear) + var(--plix-space-4));
+  box-shadow: inset 0 var(--plix-border-hairline) 0 var(--plix-line); }
+.app-dock--empty { padding: 0; height: calc(var(--pn-clear) + var(--plix-space-4)); box-shadow: none; }
+body.app.has-dock .app-pad { height: var(--plix-space-6); } /* beats nav.css body.app .app-pad, which loads later */
+body.app.has-dock .app-snack { bottom: var(--plix-snackbar-margin); }
+
+/* a menu item that can't run now, with the reason under it (from Slice 2): only the label and icon dim; the reason stays ink-muted at full opacity (≥ 4.5:1) */
+.app-menu__text { display: grid; min-width: 0; text-align: left; }
+.app-menu__sub { display: block; color: var(--plix-ink-muted); font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); }
+.px-menu__item[aria-disabled="true"]:has(.app-menu__sub) { opacity: 1; }
+.px-menu__item[aria-disabled="true"]:has(.app-menu__sub) > svg,
+.px-menu__item[aria-disabled="true"] .app-menu__text > :first-child { opacity: var(--plix-state-disabled-content); }
+
+/* the neutral text button (decision 20; DS request button-text-neutral-fg = ink): a secondary text action beside a primary one reads ink, not Orchid.
+   .app-ink on the button, or .app-ink-acts on a row of actions (merge pass 2: Slice 4's admin actions, S17 Decline) */
+.px-btn--text.app-ink:not([disabled]):not(.is-disabled), .app-ink-acts .px-btn--text:not([disabled]):not(.is-disabled) { color: var(--plix-ink); }
+
+/* a disabled checkbox or radio (from Slice 1; components.css has no disabled .px-check yet: DS request) */
+.px-check:has(.px-check__input:disabled) { cursor: default; }
+.px-check:has(.px-check__input:disabled) > * { opacity: var(--plix-state-disabled-content); }
+/* overlays over a screen: moments, sheets, dialogs (from Slice 3, so S41 and the ICON moment share them). The moment card always fits above the nav. */
+.app-overlay { position: absolute; inset: var(--plix-space-8) 0 0 0; z-index: 8; display: grid; }
+.app-overlay--scrim { background: color-mix(in srgb, var(--plix-scrim) calc(var(--plix-opacity-scrim) * 100%), transparent); }
+.app-overlay--center { place-items: center; padding: var(--plix-space-8) var(--plix-inset-screen) calc(var(--pn-clear) + var(--plix-space-6)); container-type: size; }
+/* the moment card always fits in the space above the nav: the art gives way first (the card's other parts need about 330 dp) */
+.app-overlay--center .px-moment { max-height: 100cqh; }
+.app-overlay--center .app-moment-art { width: min(280px, 100%, calc((100cqh - var(--app-moment-rest, 330px)) * 1.114)); }
+.app-overlay--center .app-moment-icon { width: min(160px, calc(100cqh - var(--app-moment-rest, 300px))); height: auto; aspect-ratio: 1; }
+.app-overlay--center .app-moment-icons img { width: min(112px, calc(100cqh - var(--app-moment-rest, 330px))); height: auto; aspect-ratio: 1; }
+.app-overlay--center .px-moment:has(.app-moment-extra) { --app-moment-rest: 400px; }
+.app-overlay--bottom { align-items: end; }
+.app-overlay .px-moment { width: 100%; max-width: calc(var(--plix-space-14) * 5); box-sizing: border-box; }
+.app-moment-art { width: 100%; max-width: 280px; height: auto; }
+.app-moment-icon { width: 160px; height: 160px; border-radius: var(--plix-radius-3xl); }
+.app-moment-icons { display: flex; gap: var(--plix-space-6); justify-content: center; }
+.app-moment-icons img { width: 112px; height: 112px; border-radius: var(--plix-radius-2xl); }
+.app-moment-actions { display: grid; gap: var(--plix-space-2); width: 100%; margin-top: var(--plix-space-2); }
+.app-moment-extra { margin: 0; padding: var(--plix-space-4) 0 0; width: 100%; box-shadow: inset 0 var(--plix-border-hairline) 0 var(--plix-line); color: var(--plix-ink);
+  font: var(--plix-type-title-small-weight) var(--plix-type-title-small-size)/var(--plix-type-title-small-line) var(--plix-font-sans); }
+.app-overlay .px-sheet { width: 100%; box-sizing: border-box; padding-bottom: calc(var(--plix-sheet-padding) + var(--pn-gesture)); }
+.app-overlay .px-dialog-scrim { padding: 0; background: none; }
+.app-overlay .px-dialog { background: var(--plix-dialog-bg); }
+/* a dialog with a field (from Slice 4): the field sits a step below the body; a long unbroken name wraps instead of widening the dialog */
+.px-dialog .px-field { margin-top: var(--plix-space-2); }
+.px-dialog__body { overflow-wrap: anywhere; }
+
+/* -slot art (one rule for every slice, P.slotArt / P.sizeSlots): the live Tag sticker sits on the drawn slot at the DS tilt. A long handle shrinks
+   the sticker to 0.85x at most, then truncates with an ellipsis; the full handle stays in the chip's TalkBack label. */
+.app-slot { position: relative; display: block; }
+.app-slot > img { display: block; width: 100%; height: auto; }
+.app-slot__tag { position: absolute; translate: -50% -50%; white-space: nowrap; line-height: normal; }
+.app-slot__tag .px-tag { white-space: nowrap; }
+.app-slot__tag .px-tag__h { overflow: hidden; text-overflow: ellipsis; }
+
+/* system UI (from Slice 4, merge pass 2): the grey ground and the label say Android draws it; inside sits only what Plix supplies. P.sysLabel, P.notif */
+/* Android draws these. The grey ground and the label say so; inside sits only what Plix supplies. */
+.app-sys { min-height: 100%; box-sizing: border-box; padding: var(--plix-space-5) var(--plix-space-4) var(--plix-space-10); background: var(--plix-surface-container); display: grid; align-content: start; gap: var(--plix-space-3); }
+.app-sys__label { display: flex; gap: var(--plix-space-3); align-items: flex-start; margin: 0 0 var(--plix-space-3); padding: var(--plix-space-4) var(--plix-space-5); border-radius: var(--plix-radius-card);
+  box-shadow: inset 0 0 0 var(--plix-border-hairline) var(--plix-line-strong); color: var(--plix-ink-muted); font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); }
+.app-sys__label svg { flex: none; width: var(--plix-icon-sm); height: var(--plix-icon-sm); margin-top: var(--plix-space-1); }
+.app-sys__label b { color: var(--plix-ink); font-weight: var(--plix-type-title-small-weight); }
+.app-sys__day { margin: var(--plix-space-2) var(--plix-space-2) var(--plix-space-2); color: var(--plix-ink); font: var(--plix-type-title-medium-weight) var(--plix-type-title-medium-size)/var(--plix-type-title-medium-line) var(--plix-font-sans); }
+
+/* a notification, as Plix fills it: small icon, app name, time, title, text, the sender's Tag as the large icon */
+.app-notifs { display: grid; gap: var(--plix-space-1); }
+.app-notif { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--plix-space-1) var(--plix-space-5); padding: var(--plix-space-5) var(--plix-space-6); background: var(--plix-surface);
+  border-radius: var(--plix-space-2); color: var(--plix-ink); position: relative; }
+.app-notifs > .app-notif:first-child { border-top-left-radius: var(--plix-radius-2xl); border-top-right-radius: var(--plix-radius-2xl); }
+.app-notifs > .app-notif:last-child { border-bottom-left-radius: var(--plix-radius-2xl); border-bottom-right-radius: var(--plix-radius-2xl); }
+.app-notif.is-solo { border-radius: var(--plix-radius-2xl); }
+.app-notif.is-pressed::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--plix-ink); opacity: var(--plix-opacity-pressed); }
+.app-notif__head { grid-column: 1 / -1; display: flex; align-items: center; gap: var(--plix-space-3); color: var(--plix-ink-muted); font-variant-numeric: tabular-nums;
+  font: var(--plix-type-label-medium-weight) var(--plix-type-label-medium-size)/var(--plix-type-label-medium-line) var(--plix-font-sans); }
+.app-notif__app { color: var(--plix-primary); }
+.app-notif__ic { flex: none; width: var(--plix-icon-sm); height: var(--plix-icon-sm); background: var(--plix-primary);
+  -webkit-mask: url("../../../03_Brand_Identity/shared/brand/logo/notification/ic_stat_plix.svg") center / contain no-repeat; mask: url("../../../03_Brand_Identity/shared/brand/logo/notification/ic_stat_plix.svg") center / contain no-repeat; }
+.app-notif__chev { margin-left: auto; display: inline-grid; place-items: center; width: var(--plix-space-9); height: var(--plix-space-7); border-radius: var(--plix-radius-full); background: var(--plix-surface-container); color: var(--plix-ink); }
+.app-notif__chev svg { width: var(--plix-icon-sm); height: var(--plix-icon-sm); }
+.app-notif__txt { min-width: 0; }
+.app-notif__t, .app-notif__b { margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.app-notif__t { font: var(--plix-type-title-small-weight) var(--plix-type-title-small-size)/var(--plix-type-title-small-line) var(--plix-font-sans); }
+.app-notif__b { color: var(--plix-ink-muted); font: var(--plix-type-body-medium-weight) var(--plix-type-body-medium-size)/var(--plix-type-body-medium-line) var(--plix-font-sans); }
+.app-notif.is-expanded .app-notif__t, .app-notif.is-expanded .app-notif__b { white-space: normal; overflow-wrap: anywhere; }
+.app-notif__large { align-self: center; }
+.app-notif__large img { display: block; width: var(--plix-space-11); height: var(--plix-space-11); border-radius: var(--plix-radius-full); }
+.app-notif__kids { grid-column: 1 / -1; display: grid; gap: var(--plix-space-4); margin-top: var(--plix-space-2); }
+.app-notif__kid { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--plix-space-5); align-items: center; }
+.app-notif__kid .app-notif__t, .app-notif__kid .app-notif__b { white-space: nowrap; }
+.app-tap { display: flex; align-items: center; gap: var(--plix-space-3); margin: var(--plix-space-4) var(--plix-space-2) 0; color: var(--plix-ink-muted);
+  font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); }
+.app-tap svg { width: var(--plix-icon-md); height: var(--plix-icon-md); flex: none; }
+.app-tap b { color: var(--plix-ink); font-weight: var(--plix-type-title-small-weight); }
+
+/* a heads-up: the notification card at the top of a screen (Slice 3's v=push frames), on the raised container so it lifts off the white app */
+.app-headsup { position: absolute; z-index: 9; top: calc(var(--plix-space-8) + var(--plix-space-2)); left: var(--plix-space-4); right: var(--plix-space-4);
+  border-radius: var(--plix-radius-2xl); box-shadow: 0 var(--plix-space-4) var(--plix-space-8) color-mix(in srgb, var(--plix-scrim) 14%, transparent); }
+.app-headsup .app-notif { background: var(--plix-surface-container-high); }
+.app-headsup .app-notif__t, .app-headsup .app-notif__b { white-space: normal; overflow-wrap: anywhere; } /* a heads-up shows the whole push */

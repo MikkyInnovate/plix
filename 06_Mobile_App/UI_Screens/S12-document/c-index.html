@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S12 Document · C The index</title>
+<!-- Phase 06 slice 0 · Direction C "The index". Demo data only.
+     Grounded in: Files by Google browse (a dense, even grid where every item is the same size), Everand title page (actions as icon-over-label
+     buttons in one row), Internet Archive item page ("Page 10/343": the page number always visible in a long document),
+     Xodo manage (plain-word actions). Structure only. -->
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/fonts.css">
+<link rel="stylesheet" href="../_shared/emoji.css">
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/tokens.css">
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/components.css">
+<link rel="stylesheet" href="../_shared/app.css">
+<link rel="stylesheet" href="../_shared/nav.css">
+<link rel="stylesheet" href="../_shared/index.css">
+<style>
+  .head { display: grid; grid-template-columns: var(--plix-space-12) minmax(0, 1fr); gap: var(--plix-space-5); align-items: start; padding: var(--plix-space-2) var(--plix-inset-screen) 0; }
+  .head__title { margin: 0; overflow-wrap: anywhere; font: var(--plix-type-headline-small-weight) var(--plix-type-headline-small-size)/var(--plix-type-headline-small-line) var(--plix-font-sans); }
+  .head__flags { display: flex; flex-wrap: wrap; gap: var(--plix-space-2) var(--plix-space-4); align-items: center; margin-top: var(--plix-space-3); color: var(--plix-ink-muted);
+    font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); }
+  .px-stats { margin: var(--plix-space-6) var(--plix-inset-screen) 0; width: auto; }
+  /* actions: icon over a plain-word label, one row */
+  .acts { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); padding: var(--plix-space-4) calc(var(--plix-inset-screen) - var(--plix-space-4)) 0; }
+  .act { display: grid; justify-items: center; gap: var(--plix-space-2); min-height: var(--plix-space-12); padding: var(--plix-space-4) var(--plix-space-2); appearance: none; border: 0; margin: 0;
+    background: transparent; color: var(--plix-ink); border-radius: var(--plix-radius-lg); cursor: pointer; text-align: center;
+    font: var(--plix-type-label-medium-weight) var(--plix-type-label-medium-size)/var(--plix-type-label-medium-line) var(--plix-font-sans); }
+  .act svg { width: var(--plix-icon-lg); height: var(--plix-icon-lg); color: var(--plix-ink-muted); }
+  .act:focus-visible { outline: var(--plix-state-focus-ring-width) solid var(--plix-focus); outline-offset: calc(var(--plix-state-focus-ring-width) * -1); }
+  /* contact sheet: four columns at phone width, every page numbered */
+  .grid { grid-template-columns: repeat(var(--plix-page-grid-columns-wide), minmax(0, 1fr)); padding: var(--plix-space-4) var(--plix-inset-screen) 0; }
+  .grid .px-page .paper { width: 100%; }
+  .grid .px-page.is-fresh { background: var(--plix-highlight-new); }
+  .app-prompt { margin-top: var(--plix-space-8); }
+</style>
+</head>
+<body>
+<script src="../_shared/icons.js"></script>
+<script src="../_shared/data.js"></script>
+<script src="../_shared/pages.js"></script>
+<script src="../_shared/nav.js"></script>
+<script src="../_shared/app.js"></script>
+<script src="../_shared/common.js"></script>
+<script src="../_shared/index.js"></script>
+<script>
+  const { guest, params, icon, esc } = P;
+  const doc = P.currentDoc();
+  const first = params.state === 'empty';
+
+  const range = (s) => s.from === s.to ? `page ${P.num(s.from + 1)}` : `pages ${P.num(s.from + 1)}–${P.num(s.to + 1)}`;
+  const pagesGrid = () => {
+    let h = '';
+    doc.sessions.forEach((s) => {
+      h += `<div class="px-session" role="separator">${esc(s.label)} · ${range(s)}</div>`;
+      for (let i = s.from; i <= s.to; i++) h += `<button class="px-page px-focusable" data-page ${s.fresh ? 'data-fresh' : ''} aria-label="Page ${i + 1} of ${doc.pages}">${P.docPaper(doc, i, 'paper--s', '')}<span class="px-page__n">${P.num(i + 1)}</span></button>`;
+    });
+    return `<div class="px-pages grid">${h}</div>`;
+  };
+  const stat = (v, l) => `<div class="px-stat"><dd class="px-stat__v">${v}</dd><dt class="px-stat__l">${l}</dt></div>`;
+  const head = () => `<div class="head">${P.codeLabel(doc)}<div>
+        <h1 class="head__title" dir="auto">${esc(doc.title)}</h1>
+        <div class="head__flags">${P.status(doc)}${doc.status === 'live' && doc.helped ? `<span>${P.helped(doc.helped)}</span>` : ''}${guest ? '' : P.syncState(doc)}<span>Updated ${esc(doc.updated)}</span></div></div></div>
+      <dl class="px-stats">${stat(P.num(doc.pages), doc.pages === 1 ? 'page' : 'pages')}${stat(P.mb(doc.mb), 'size')}${stat(P.num(doc.sessions.length), doc.sessions.length === 1 ? 'class' : 'classes')}</dl>`;
+
+  function render() {
+    return `
+      <div class="app-bar"><div class="px-appbar"><button class="px-iconbtn px-sl px-focusable" aria-label="Back to Library" data-back>${icon('back')}</button>
+        <h2 class="px-appbar__title t-fade" aria-hidden="true" dir="auto">${esc(doc.title)}</h2>
+        <div class="px-appbar__actions"><button class="px-iconbtn px-sl px-focusable" aria-label="More options" aria-haspopup="menu" data-more>${icon('more')}</button></div></div></div>
+      <div data-head>${head()}</div>
+      <div class="acts">
+        ${doc.status === 'live' ? '' : `<button class="act px-sl" aria-label="Publish to community" data-publish>${icon('publish')}Publish</button>`}
+        <button class="act px-sl" aria-label="Send to a handle" data-send>${icon('send')}Send</button>
+        <button class="act px-sl" data-note="Edit pages (S13)">${icon('edit')}Edit pages</button>
+        <button class="act px-sl" data-note="Export (S12-export)">${icon('export')}Export</button></div>
+      ${first ? `<div class="px-prompt app-prompt">${P.art('s12-first-document')}<div class="px-prompt__body"><p class="px-prompt__title">Add pages after every class</p><p class="px-prompt__text">This stays one document all semester. Every page keeps its number, so you can find it before the exam.</p><div class="px-prompt__actions"><button class="px-btn px-btn--text px-sl px-focusable" data-prompt-add>Add pages</button></div></div><button class="px-iconbtn px-sl px-focusable" aria-label="Dismiss" data-dismiss>${icon('close')}</button></div>` : ''}
+      <div data-grid>${pagesGrid()}</div>
+      <div class="app-pad"></div>`;
+  }
+  const wirePages = () => document.querySelectorAll('[data-page]').forEach((b) => b.addEventListener('click', () => P.note('Viewer (S33)')));
+  function rerender() {
+    document.querySelector('[data-head]').innerHTML = head();
+    document.querySelector('[data-grid]').innerHTML = pagesGrid();
+    wirePages(); PlixPages.hydrate();
+  }
+
+  P.mount({
+    screen: 'S12', dir: 'c', render,
+    fab: () => P.fab('Add pages', 'stack', 'Add pages'),
+    after: () => {
+      wirePages();
+      document.querySelector('[data-back]').addEventListener('click', () => P.go('S10'));
+      document.querySelector('[data-more]').addEventListener('click', (e) => P.moreMenu(e.currentTarget, doc));
+      document.querySelector('[data-send]').addEventListener('click', () => P.note(guest ? 'Sign-in to send (S05)' : 'Send to a handle (S42)'));
+      document.querySelector('[data-publish]')?.addEventListener('click', () => P.note(guest ? 'Sign-in to publish (S05)' : 'Publish to community (S40)'));
+      document.querySelectorAll('[data-dismiss]').forEach((b) => b.addEventListener('click', () => b.closest('.px-prompt').remove()));
+      const fab = document.querySelector('[data-fab]');
+      fab.setAttribute('aria-haspopup', 'menu');
+      fab.addEventListener('click', () => P.addMenu(fab, doc, rerender));
+      document.querySelector('[data-prompt-add]')?.addEventListener('click', () => P.addMenu(fab, doc, rerender));
+      if (params.added) setTimeout(() => P.addPages(doc, params.added, rerender), 350);
+    }
+  });
+</script>
+</body>
+</html>

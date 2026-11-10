@@ -1,0 +1,64 @@
+{
+ "source": "npm @tabler/icons 3.50.0 (icons/outline/, icons/filled/)",
+ "files": {
+  "book": {
+   "line": "outline/book.svg",
+   "fill": "filled/book.svg"
+  },
+  "compass": {
+   "line": "outline/compass.svg",
+   "fill": "filled/compass.svg"
+  },
+  "chart-bar": {
+   "line": "outline/chart-bar.svg"
+  },
+  "scan": {
+   "line": "outline/scan.svg"
+  },
+  "user-circle": {
+   "line": "outline/user-circle.svg"
+  },
+  "search": {
+   "line": "outline/search.svg"
+  },
+  "arrows-sort": {
+   "line": "outline/arrows-sort.svg"
+  },
+  "dots-vertical": {
+   "line": "outline/dots-vertical.svg"
+  },
+  "arrow-left": {
+   "line": "outline/arrow-left.svg"
+  },
+  "folder": {
+   "line": "outline/folder.svg"
+  },
+  "download": {
+   "line": "outline/download.svg"
+  },
+  "share": {
+   "line": "outline/share.svg"
+  },
+  "trash": {
+   "line": "outline/trash.svg"
+  },
+  "settings": {
+   "line": "outline/settings.svg"
+  },
+  "bell": {
+   "line": "outline/bell.svg"
+  },
+  "plus": {
+   "line": "outline/plus.svg"
+  },
+  "check": {
+   "line": "outline/check.svg"
+  },
+  "trophy": {
+   "line": "outline/trophy.svg"
+  }
+ },
+ "licence_files": [
+  "LICENSE"
+ ]
+}

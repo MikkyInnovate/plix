@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S01 splash · 3 entrances</title>
+<!-- Feedback n001 ("too basic"): three structurally different splash entrances for Mikky to pick from. Versions page only:
+     S01 and every shared file are unchanged. The logo files are fetched and injected untouched (no redraw); groups are animated
+     with transform and opacity only. Tokens only: colours, easings and durations are read from tokens.css. -->
+<link rel="stylesheet" href="../../../../03_Brand_Identity/shared/design-system/css/fonts.css">
+<link rel="stylesheet" href="../../../../03_Brand_Identity/shared/design-system/css/tokens.css">
+<link rel="stylesheet" href="../../../../03_Brand_Identity/shared/design-system/css/components.css">
+<link rel="stylesheet" href="../../../UI_Screens/_shared/app.css">
+<style>
+  html, body { height: 100%; margin: 0; }
+  body.bench { --dev-w: 402px; --dev-h: 874px; --bezel: 12px; --r: 55px; --scale: 1;
+    background: var(--plix-grey-50); color: var(--plix-ink); font: var(--plix-type-body-medium-weight) var(--plix-type-body-medium-size)/var(--plix-type-body-medium-line) var(--plix-font-sans);
+    -webkit-tap-highlight-color: transparent; }
+  .wrap { min-height: 100%; box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 400px) auto; justify-content: center; align-items: center;
+    gap: var(--plix-space-12); padding: var(--plix-space-9) var(--plix-space-9); }
+
+  /* ---------- left: brief, switcher, notes, controls ---------- */
+  .panel { display: grid; gap: var(--plix-space-6); align-content: start; }
+  .panel h1 { margin: 0; }
+  .panel p { margin: 0; }
+  .muted { color: var(--plix-ink-muted); }
+  .head { display: grid; gap: var(--plix-space-3); }
+  .seg-tick { width: var(--plix-icon-md); height: var(--plix-icon-md); }
+  .px-seg--block { box-sizing: border-box; }
+  .notes { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--plix-space-3); }
+  .notes li { display: grid; grid-template-columns: var(--plix-space-7) minmax(0, 1fr); gap: var(--plix-space-3); padding: var(--plix-space-4) var(--plix-space-5);
+    border-radius: var(--plix-radius-lg); color: var(--plix-ink-muted); transition: background-color var(--plix-duration-short) var(--plix-ease-standard), color var(--plix-duration-short) var(--plix-ease-standard); }
+  .notes li.is-on { background: var(--plix-surface); color: var(--plix-ink); box-shadow: inset 0 0 0 var(--plix-border-hairline) var(--plix-line); }
+  .notes b { font-weight: var(--plix-weight-bold); color: var(--plix-ink); }
+  .notes .k { font: var(--plix-type-title-medium-weight) var(--plix-type-title-medium-size)/var(--plix-type-title-medium-line) var(--plix-font-sans); color: var(--plix-ink); }
+  .rec { padding: var(--plix-space-5) var(--plix-space-6); border-radius: var(--plix-radius-lg); background: var(--plix-surface); box-shadow: inset 0 0 0 var(--plix-border-hairline) var(--plix-line); }
+  .rec b { font-weight: var(--plix-weight-bold); }
+  .controls { display: grid; gap: var(--plix-space-5); }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--plix-space-5); }
+  .replay { min-height: var(--plix-space-12); padding: 0 var(--plix-space-10); }
+  .replay svg { width: var(--plix-icon-md); height: var(--plix-icon-md); }
+  .clock { color: var(--plix-ink-muted); }
+
+  /* ---------- right: the phone (402 × 874, scaled to fit) ---------- */
+  .stage { display: grid; justify-items: center; gap: var(--plix-space-5); }
+  .dev-box { width: calc((var(--dev-w) + var(--bezel) * 2) * var(--scale)); height: calc((var(--dev-h) + var(--bezel) * 2) * var(--scale)); }
+  .dev { width: calc(var(--dev-w) + var(--bezel) * 2); height: calc(var(--dev-h) + var(--bezel) * 2); box-sizing: border-box; padding: var(--bezel);
+    border-radius: calc(var(--r) + var(--bezel)); background: var(--plix-grey-1000); transform: scale(var(--scale)); transform-origin: 0 0; }
+  .screen { position: relative; width: var(--dev-w); height: var(--dev-h); border-radius: var(--r); overflow: hidden; isolation: isolate; background: var(--plix-background); cursor: pointer; }
+  .screen:focus-visible { outline: 3px solid var(--plix-focus); outline-offset: 4px; }
+  .app-frame { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; background: var(--plix-background); }
+  .island { position: absolute; z-index: 30; top: 11px; left: 50%; width: 126px; height: 37px; translate: -50% 0; border-radius: var(--plix-radius-full); background: var(--plix-grey-1000); pointer-events: none; }
+  .sbar { position: absolute; z-index: 20; top: 0; left: 0; right: 0; height: 59px; display: grid; grid-template-columns: minmax(0, 1fr) 126px minmax(0, 1fr); align-items: center; justify-items: center;
+    padding: 0 var(--plix-space-4); box-sizing: border-box; color: var(--plix-ink); pointer-events: none;
+    font: var(--plix-type-title-medium-weight) var(--plix-type-title-medium-size)/1 var(--plix-font-sans); }
+  .sbar > .plix-num { grid-column: 1; padding-left: var(--plix-space-4); }
+  .sbar__ios { grid-column: 3; display: flex; align-items: center; gap: var(--plix-space-3); padding-right: var(--plix-space-2); }
+  .sbar__sig { width: 17px; height: 11px; } .sbar__wifi { width: 16px; height: 12px; } .sbar__bat { width: 26px; height: 12px; }
+  .hbar { position: absolute; z-index: 20; left: 50%; bottom: 8px; width: 134px; height: 5px; translate: -50% 0; border-radius: var(--plix-radius-full); background: var(--plix-ink); pointer-events: none; }
+
+  /* ---------- the splash layer (Android 12+ splash: the ground is the window background) ---------- */
+  .splash { position: absolute; inset: 0; z-index: 10; display: grid; place-items: center; background: var(--plix-background); }
+  .screen[data-theme="dark"] .splash { background: var(--plix-neutral-950); }
+  .splash.is-gone { visibility: hidden; }
+  .splash svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .splash svg path { transform-box: view-box; }
+
+  /* A · Stick: the symbol (S1) at the S01 size */
+  .a-mark { width: calc(var(--plix-space-14) + var(--plix-space-8)); }
+
+  /* B · Pile: two sheets under a real page (paper in both themes, never tilted), the S1 sticker on the paper (S1 on neutral.0 is approved) */
+  .b-pile { position: relative; width: 176px; aspect-ratio: 1 / 1.414; }
+  .b-sheet, .b-top { position: absolute; inset: 0; border-radius: var(--plix-radius-thumbnail); }
+  .b-sheet { background: var(--plix-grey-0); box-shadow: inset 0 0 0 var(--plix-border-hairline) var(--plix-line-strong); }
+  .b-sheet--2 { translate: 8px 8px; } .b-sheet--1 { translate: 4px 4px; }
+  .b-top { overflow: hidden; background: var(--plix-grey-0); --pg-ink-w: 1.05; }
+  .b-top::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 var(--plix-border-hairline) var(--plix-line-strong); pointer-events: none; }
+  .b-mark { position: absolute; left: 50%; top: 50%; width: 96px; margin: -48px 0 0 -48px; }
+
+  /* C · Resolve: the horizontal lockup (L1 light / L2 dark) */
+  .c-lock { width: 220px; }
+
+  /* ---------- small screens: controls above, phone below ---------- */
+  @media (max-width: 900px) {
+    .wrap { grid-template-columns: minmax(0, 1fr); gap: var(--plix-space-8); padding: var(--plix-space-7) var(--plix-space-6) var(--plix-space-10); align-items: start; }
+    .panel { order: 1; }
+    .stage { order: 0; }
+    .px-seg--block { grid-auto-columns: minmax(0, 1fr); }
+    .px-seg--block .px-seg__opt { padding: 0 var(--plix-space-3); gap: var(--plix-space-2); }
+  }
+</style>
+</head>
+<body class="bench">
+<div class="wrap">
+  <section class="panel" aria-labelledby="t">
+    <div class="head">
+      <h1 id="t" class="plix-headline-small">S01 splash, three entrances</h1>
+      <p class="muted">Note n001: “too basic”. Three different ideas, each under 1.2&nbsp;s to a usable app. Tap the phone to skip.</p>
+    </div>
+
+    <div class="px-seg px-seg--block" role="radiogroup" aria-label="Version" data-seg="v"><button type="button" class="px-seg__opt px-sl px-focusable" role="radio" aria-checked="true" data-val="A"><svg class="seg-tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>A · Stick</span></button><button type="button" class="px-seg__opt px-sl px-focusable" role="radio" aria-checked="false" data-val="B"><svg class="seg-tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>B · Pile</span></button><button type="button" class="px-seg__opt px-sl px-focusable" role="radio" aria-checked="false" data-val="C"><svg class="seg-tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>C · Resolve</span></button></div>
+
+    <ul class="notes">
+      <li data-note="A"><span class="k">A</span><span><b>Stick.</b> The sticker presses down and its corner peels up. <b class="plix-num">0.9&nbsp;s</b>. Ships as an AVD in the Android 12+ system splash (the logo’s two paths as groups); Flutter only cross-fades to S02.</span></li>
+      <li data-note="B"><span class="k">B</span><span><b>Pile.</b> Three real pages land, the sticker is stuck on top. <b class="plix-num">1.0&nbsp;s</b>. Ships as Flutter (or Lottie) after the system splash, which shows a transparent icon; cold start adds on top.</span></li>
+      <li data-note="C"><span class="k">C</span><span><b>Resolve.</b> The icon glides left as the wordmark slides out: one move. <b class="plix-num">1.0&nbsp;s</b>. Ships as the static system-splash icon, then Flutter plays one transform from that same frame.</span></li>
+    </ul>
+
+    <p class="rec"><b>Pick A.</b> It tells Plix’s own story (a Tag sticker going down) with the logo alone, and it runs inside the system splash, so it costs the student no time after cold start.</p>
+
+    <div class="controls">
+      <div class="row">
+        <button type="button" class="px-btn px-btn--filled px-sl px-focusable replay" data-replay><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 4.5v4h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Replay</span></button>
+        <div class="px-seg" role="radiogroup" aria-label="Theme" data-seg="theme"><button type="button" class="px-seg__opt px-sl px-focusable" role="radio" aria-checked="true" data-val="light"><svg class="seg-tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Light</span></button><button type="button" class="px-seg__opt px-sl px-focusable" role="radio" aria-checked="false" data-val="dark"><svg class="seg-tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Dark</span></button></div>
+      </div>
+      <div class="row">
+        <div class="px-seg" role="radiogroup" aria-label="Speed" data-seg="speed"><button type="button" class="px-seg__opt px-sl px-focusable" role="radio" aria-checked="true" data-val="1"><svg class="seg-tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Real time</span></button><button type="button" class="px-seg__opt px-sl px-focusable" role="radio" aria-checked="false" data-val="4"><svg class="seg-tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Slow ×4</span></button></div>
+        <div class="px-seg" role="radiogroup" aria-label="Motion" data-seg="motion"><button type="button" class="px-seg__opt px-sl px-focusable" role="radio" aria-checked="true" data-val="full"><svg class="seg-tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Full motion</span></button><button type="button" class="px-seg__opt px-sl px-focusable" role="radio" aria-checked="false" data-val="reduced"><svg class="seg-tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Reduced</span></button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stage" aria-label="iPhone preview, 402 by 874">
+    <div class="dev-box"><div class="dev">
+      <div class="screen" data-screen tabindex="0" role="button" aria-label="Splash preview. Tap to skip.">
+        <iframe class="app-frame" data-app title="S02, the screen after the splash" tabindex="-1"></iframe>
+        <div class="splash" data-splash aria-hidden="true"></div>
+        <div class="sbar" aria-hidden="true"><span class="plix-num">9:30</span>
+          <span class="sbar__ios">
+            <svg viewBox="0 0 18 12" class="sbar__sig"><rect x="0" y="8" width="3" height="4" rx="1" fill="currentColor"/><rect x="5" y="5.5" width="3" height="6.5" rx="1" fill="currentColor"/><rect x="10" y="3" width="3" height="9" rx="1" fill="currentColor"/><rect x="15" y="0" width="3" height="12" rx="1" fill="currentColor"/></svg>
+            <svg viewBox="0 0 16 12" class="sbar__wifi"><path d="M8 11.6 5.7 9.2a3.3 3.3 0 0 1 4.6 0Z" fill="currentColor"/><path d="M3.6 6.9a6.2 6.2 0 0 1 8.8 0M1.2 4.4a9.6 9.6 0 0 1 13.6 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            <svg viewBox="0 0 27 13" class="sbar__bat"><rect x=".5" y=".5" width="23" height="12" rx="3.6" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="16" height="9" rx="2.2" fill="currentColor"/><path d="M25 4.5v4a2 2 0 0 0 0-4Z" fill="currentColor" opacity=".45"/></svg>
+          </span>
+        </div>
+        <div class="island" aria-hidden="true"></div>
+        <div class="hbar" aria-hidden="true"></div>
+      </div>
+    </div></div>
+    <p class="plix-body-small clock" data-clock aria-live="polite">Tap the screen to skip.</p>
+  </section>
+</div>
+
+<script src="../../../UI_Screens/_shared/pages.js"></script>
+<script>
+(() => {
+  'use strict';
+  const $ = (s, r = document) => r.querySelector(s);
+  const ROOT = '../../../../03_Brand_Identity/shared/brand/logo/';
+  const FILES = { symbol: 'symbol/plix-symbol.svg', lockLight: 'lockup/plix-lockup-horizontal.svg', lockDark: 'lockup/plix-lockup-horizontal-on-dark.svg' };
+  const S = { v: 'A', theme: 'light', speed: 1, motion: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'reduced' : 'full' };
+  const screen = $('[data-screen]'), splash = $('[data-splash]'), app = $('[data-app]'), clock = $('[data-clock]');
+  const svgText = {};
+  let anims = [], run = 0, t0 = 0, usableAt = 0;
+
+  // tokens (primitives, so the page's own reduced-motion toggle decides, not the OS media query)
+  const css = getComputedStyle(document.documentElement);
+  const tok = (n) => css.getPropertyValue(n).trim();
+  const ms = (n) => parseFloat(tok(n));
+  const E = { settle: tok('--plix-ease-settle'), decel: tok('--plix-ease-emphasized-decelerate'), std: tok('--plix-ease-standard'), linear: 'linear' };
+  const D = { fast: ms('--plix-duration-fast'), short: ms('--plix-duration-short'), medium: ms('--plix-duration-medium'), long: ms('--plix-duration-long'), longer: ms('--plix-duration-longer'), settle: ms('--plix-duration-settle') };
+
+  // ---------- the untouched logo files, fetched and injected as they are ----------
+  async function loadLogos() {
+    await Promise.all(Object.entries(FILES).map(async ([k, f]) => {
+      try { svgText[k] = await (await fetch(ROOT + f)).text(); }
+      catch (e) { svgText[k] = `<img src="${ROOT + f}" alt="" style="width:100%;display:block">`; }
+    }));
+  }
+
+  // ---------- the screen after the splash (S02), with the bench's status bar and safe area ----------
+  function loadApp() {
+    return new Promise((res) => {
+      app.onload = () => {
+        try {
+          const d = app.contentDocument, st = d.createElement('style');
+          st.textContent = '.app-status>*,.app-gesture i{visibility:hidden}body{box-sizing:border-box;padding-top:calc(59px - var(--plix-space-8));padding-bottom:calc(34px - var(--plix-space-6))}html{background:var(--plix-background)}';
+          d.head.appendChild(st);
+        } catch (e) { /* opened from disk: S02 keeps its own bars */ }
+        res();
+      };
+      app.src = `../../../UI_Screens/S02-studying/index.html?theme=${S.theme}`;
+    });
+  }
+
+  // ---------- animation helper: WAAPI, transform + opacity only, scaled by the speed control ----------
+  function A(el, frames, { dur, delay = 0, ease = E.decel, fill = 'both' }) {
+    const a = el.animate(frames, { duration: dur * S.speed, delay: delay * S.speed, easing: ease, fill });
+    anims.push(a); return a;
+  }
+  const fade = (el, dur, delay = 0, ease = E.std) => A(el, [{ opacity: 0 }, { opacity: 1 }], { dur, delay, ease });
+
+  // hand-off: the splash fades and S02 is usable
+  function handoff(at, dur = D.short, ease = E.std) {
+    const id = run;
+    const a = A(splash, [{ opacity: 1 }, { opacity: 0 }], { dur, delay: at, ease });
+    a.finished.then(() => { if (id !== run) return; splash.classList.add('is-gone'); usableAt = performance.now() - t0; report(); }).catch(() => {});
+  }
+
+  // ---------- A · Stick ----------
+  function buildA() {
+    splash.innerHTML = `<div class="a-mark">${svgText.symbol}</div>`;
+    return () => {
+      const mark = $('.a-mark', splash), svg = $('svg', mark), paths = svg ? svg.querySelectorAll('path') : [];
+      // the sticker comes down onto the glass a little big and a little turned, and settles into its own −8° tilt
+      A(mark, [{ transform: 'translateY(-12px) scale(1.45) rotate(14deg)' }, { transform: 'translateY(0px) scale(1) rotate(0deg)' }], { dur: D.settle, ease: E.settle });
+      fade(mark, D.fast);
+      // the flap (the logo's second path) unfolds from the fold line: rotate to the fold, scale across it, rotate back
+      const flap = paths[1];
+      if (flap) {
+        const [x1, y1, x2, y2] = foldLine(flap);
+        const ang = Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI;
+        flap.style.transformOrigin = `${(x1 + x2) / 2}px ${(y1 + y2) / 2}px`;
+        A(flap, [{ transform: `rotate(${ang}deg) scaleY(0.02) rotate(${-ang}deg)`, opacity: 0 }, { opacity: 1, offset: 0.2 },
+                 { transform: `rotate(${ang}deg) scaleY(1) rotate(${-ang}deg)`, opacity: 1 }], { dur: D.medium, delay: 180, ease: E.settle });
+      }
+      handoff(680);
+    };
+  }
+  // the flap's straight edge is its closing segment (last point back to the first M point)
+  function foldLine(path) {
+    const n = path.getAttribute('d').match(/-?\d*\.?\d+/g).map(Number);
+    return [n[n.length - 2], n[n.length - 1], n[0], n[1]];
+  }
+
+  // ---------- B · Pile ----------
+  function buildB() {
+    let page = '';
+    try { page = window.PlixPages.svg({ kind: 'notes', subj: 'mth' }, 0, 'MTH 101 notes, page 1'); } catch (e) { page = ''; }
+    splash.innerHTML = `<div class="b-pile"><span class="b-sheet b-sheet--2"></span><span class="b-sheet b-sheet--1"></span><div class="b-top">${page}</div><div class="b-mark">${svgText.symbol}</div></div>`;
+    return () => {
+      const [s2, s1] = splash.querySelectorAll('.b-sheet'), top = $('.b-top', splash), mark = $('.b-mark', splash);
+      // three pages are put down, one after another (never tilted: only the Tag tilts)
+      [s2, s1, top].forEach((el, i) => {
+        const base = getComputedStyle(el).translate;
+        el.style.translate = 'none';
+        const end = base && base !== 'none' ? `translate(${base.split(' ').join(',')})` : 'translate(0,0)';
+        A(el, [{ transform: `translate(0px, -18px) scale(1.05)` }, { transform: `${end} scale(1)` }], { dur: D.long, delay: i * 70, ease: E.decel });
+        fade(el, D.fast, i * 70);
+      });
+      // the sticker is stuck on the top page
+      A(mark, [{ transform: 'scale(1.32) rotate(10deg)' }, { transform: 'scale(1) rotate(0deg)' }], { dur: D.settle, delay: 260, ease: E.settle });
+      fade(mark, D.fast, 260);
+      handoff(820);
+    };
+  }
+
+  // ---------- C · Resolve ----------
+  function buildC() {
+    splash.innerHTML = `<div class="c-lock">${S.theme === 'dark' ? svgText.lockDark : svgText.lockLight}</div>`;
+    return () => {
+      const lock = $('.c-lock', splash), svg = $('svg', lock);
+      if (!svg) { fade(lock, D.short); handoff(700); return; }
+      const [stk, flap, word] = svg.querySelectorAll('path');
+      svg.insertBefore(word, stk);   // paint order only: the wordmark slides out from behind the sticker
+      const vb = svg.viewBox.baseVal, u = lock.offsetWidth / vb.width;
+      const b1 = stk.getBBox(), b2 = flap.getBBox();
+      const x0 = Math.min(b1.x, b2.x), y0 = Math.min(b1.y, b2.y), x1 = Math.max(b1.x + b1.width, b2.x + b2.width), y1 = Math.max(b1.y + b1.height, b2.y + b2.height);
+      const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+      const k = 112 / ((x1 - x0) * u);                       // start at the S01 / system-splash size (112 pt)
+      const dx = vb.x + vb.width / 2 - cx, dy = vb.y + vb.height / 2 - cy;   // start at the screen centre
+      [stk, flap].forEach((p) => {
+        p.style.transformOrigin = `${cx}px ${cy}px`;
+        A(p, [{ transform: `translate(${dx}px, ${dy}px) scale(${k})` }, { transform: 'translate(0px, 0px) scale(1)' }], { dur: D.longer, delay: 100, ease: E.decel });
+      });
+      // the wordmark slides out from behind the symbol, in the same move
+      A(word, [{ transform: `translateX(${-0.16 * vb.width}px)` }, { transform: 'translateX(0px)' }], { dur: D.longer, delay: 100, ease: E.decel });
+      A(word, [{ opacity: 0 }, { opacity: 1 }], { dur: D.short, delay: 160, ease: E.std });
+      handoff(780);
+    };
+  }
+
+  // ---------- reduced motion: the last frame, a quick fade in and out ----------
+  function reduced() {
+    const inner = splash.firstElementChild;
+    if (inner) A(inner, [{ opacity: 0 }, { opacity: 1 }], { dur: D.fast, ease: E.linear });
+    handoff(400, D.fast, E.linear);
+  }
+
+  // ---------- play / skip ----------
+  const BUILD = { A: buildA, B: buildB, C: buildC };
+  function stop() { anims.forEach((a) => a.cancel()); anims = []; }
+  function play() {
+    run++; stop(); usableAt = 0;
+    splash.classList.remove('is-gone');
+    splash.querySelectorAll('[style]').forEach((e) => e.removeAttribute('style'));
+    const go = BUILD[S.v]();
+    t0 = performance.now();
+    if (S.motion === 'reduced') reduced(); else go();
+    // the clock starts on the first painted frame of the splash, like a real cold-start trace
+    const id = run; if (anims[0]) anims[0].ready.then(() => { if (id === run) t0 = performance.now(); });
+    clock.textContent = 'Playing… tap the screen to skip.';
+  }
+  function skip() {
+    if (splash.classList.contains('is-gone')) { play(); return; }
+    const id = ++run; stop();
+    const a = splash.animate([{ opacity: 1 }, { opacity: 0 }], { duration: D.fast, easing: E.std, fill: 'both' }); anims.push(a);
+    a.finished.then(() => { if (id !== run) return; splash.classList.add('is-gone'); usableAt = performance.now() - t0; report(true); }).catch(() => {});
+  }
+  function report(skipped) {
+    const s = (usableAt / 1000).toFixed(2);
+    clock.textContent = `${skipped ? 'Skipped. ' : ''}App usable at ${s} s${S.speed > 1 ? ' (slowed ×4)' : ''}. Tap the screen to replay.`;
+  }
+
+  // ---------- controls ----------
+  function setSeg(name, val) {
+    document.querySelectorAll(`[data-seg="${name}"] .px-seg__opt`).forEach((b) => b.setAttribute('aria-checked', String(b.dataset.val === String(val))));
+  }
+  function syncNotes() { document.querySelectorAll('[data-note]').forEach((li) => li.classList.toggle('is-on', li.dataset.note === S.v)); }
+  async function applyTheme() {
+    screen.dataset.theme = S.theme;
+    screen.closest('.dev').dataset.theme = S.theme;
+    await loadApp();
+  }
+  document.addEventListener('click', async (e) => {
+    const opt = e.target.closest('.px-seg__opt');
+    if (opt) {
+      const seg = opt.closest('[data-seg]').dataset.seg, val = opt.dataset.val;
+      setSeg(seg, val);
+      if (seg === 'v') { S.v = val; syncNotes(); play(); }
+      if (seg === 'theme') { S.theme = val; run++; stop(); splash.innerHTML = ''; splash.classList.remove('is-gone'); await applyTheme(); play(); }
+      if (seg === 'speed') { S.speed = Number(val); play(); }
+      if (seg === 'motion') { S.motion = val; play(); }
+      return;
+    }
+    if (e.target.closest('[data-replay]')) { resetApp(); play(); return; }
+  });
+  screen.addEventListener('pointerdown', () => skip());
+  screen.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); skip(); } });
+  document.addEventListener('keydown', (e) => {
+    if (e.target.closest('input, textarea, [data-screen]')) return;
+    const k = e.key.toUpperCase();
+    if (['A', 'B', 'C'].includes(k)) { S.v = k; setSeg('v', k); syncNotes(); play(); }
+    if (k === 'R') play();
+  });
+  // S02 can be tapped after the hand-off; Replay brings it back to S02
+  function resetApp() { try { if (!/S02-studying/.test(app.contentWindow.location.pathname)) loadApp(); } catch (e) { /* ignore */ } }
+
+  // the phone fits the window (scaled, never cropped)
+  function fit() {
+    const narrow = innerWidth <= 900;
+    const w = 402 + 24, h = 874 + 24;
+    const availW = narrow ? innerWidth - 32 : innerWidth - 400 - 48 * 2 - 40 * 2;
+    const availH = narrow ? Infinity : innerHeight - 40 * 2 - 40;
+    const s = Math.min(1, availW / w, availH / h);
+    document.body.style.setProperty('--scale', String(Math.max(0.3, s)));
+  }
+  addEventListener('resize', fit);
+
+  (async () => {
+    fit(); setSeg('motion', S.motion); syncNotes();
+    screen.dataset.theme = S.theme;
+    await Promise.all([loadLogos(), loadApp()]);
+    play();
+  })();
+})();
+</script>
+</body>
+</html>

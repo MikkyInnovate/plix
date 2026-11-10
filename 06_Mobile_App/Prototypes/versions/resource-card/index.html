@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resource card</title>
+<!-- Plix · three arrangements of the resource card. Nothing goes live until Mikky picks. -->
+<link rel="stylesheet" href="../../../../03_Brand_Identity/shared/design-system/css/fonts.css">
+<link rel="stylesheet" href="../../../../03_Brand_Identity/shared/design-system/css/tokens.css">
+<link rel="stylesheet" href="../../../../03_Brand_Identity/shared/design-system/css/components.css">
+<link rel="stylesheet" href="index.css">
+</head>
+<body class="px-surface">
+<main class="page">
+  <section class="info">
+    <h1>Resource card</h1>
+    <p class="lead">The same information in three arrangements. Scroll the phone to judge the rhythm down the list.</p>
+    <div class="switch switch--v" role="tablist" aria-label="Versions"></div>
+    <div class="switch switch--m" role="group" aria-label="Data"><button type="button" data-mode="normal" aria-pressed="true">Normal</button><button type="button" data-mode="worst" aria-pressed="false">Worst case</button></div>
+    <div class="versions"></div>
+  </section>
+  <section class="stage" aria-label="Phone preview">
+    <iframe id="phone" title="Explore screen" width="402" height="874"></iframe>
+  </section>
+</main>
+<script src="index.js"></script>
+</body>
+</html>

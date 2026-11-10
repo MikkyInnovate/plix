@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S02 What are you studying? · Slice 1</title>
+<!-- Phase 06 slice 1 · S02 Q1. Layout: n002-s02 version B+ "Grid with art" (Mikky approved 2026-11-08), from Prototypes/versions/n002-s02/?v=BP. Refs: Duolingo (big one-tap targets), Babbel (one question, no account). The "n of 3" count and the reason at 3 are our own. Subject art: 05b svg/subjects/. Demo data. -->
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/fonts.css">
+<link rel="stylesheet" href="../_shared/emoji.css">
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/tokens.css">
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/components.css">
+<link rel="stylesheet" href="../_shared/app.css">
+<link rel="stylesheet" href="../_shared/nav.css">
+<link rel="stylesheet" href="../_shared/pile.css">
+<link rel="stylesheet" href="../_shared/slice-1/s1.css">
+</head>
+<body>
+<script src="../_shared/icons.js"></script>
+<script src="../_shared/data.js"></script>
+<script src="../_shared/pages.js"></script>
+<script src="../_shared/nav.js"></script>
+<script src="../_shared/app.js"></script>
+<script src="../_shared/common.js"></script>
+<script src="../_shared/pile.js"></script>
+<script src="../_shared/slice-1/s1.js"></script>
+<script src="../_shared/slice-1/s41.js"></script>
+<script src="../_shared/slice-1/doc.js"></script>
+<script src="courses.js"></script>
+<script>
+(() => {
+  // S02 Q1 · What are you studying? B+ "Grid with art" (n002-s02, Mikky approved 2026-11-08). Variants: default · picking · full · search · nomatch · edit · worst
+  // window.S02.update(state) draws the list from { picks, query }; the prototype (Prototypes/wire.js SETUP.S02) calls it on every tap and keystroke.
+  const { v, btn, ib } = S1;
+  const { esc, icon } = P;
+  const W = S1.worst || v === 'worst';
+  const MAX = 3;
+  const REASON = 'That’s 3. Remove one to pick another.';
+  // every undergraduate programme we could source (courses.js, sources and gaps in SOURCES.md): title, sticker file, weight (how many NUC accreditation rows name it), aliases. Popular stays the 10 tiles below; search covers the whole list.
+  const COURSES = window.PLIX_COURSES || [];
+  const ALL = COURSES.map((c) => c.title);
+  const POP = W
+    ? ['Agricultural and Bioresources Engineering', 'Medicine and Surgery', 'Agricultural Economics and Extension Services', 'Law', 'Electrical and Electronics Engineering', 'Science Laboratory Technology', 'History and International Studies', 'Nursing', 'Theatre Arts', 'Computer Science']
+    : ['Computer Science', 'Medicine and Surgery', 'Law', 'Economics', 'Accounting', 'Nursing', 'Pharmacy', 'Biochemistry', 'Mass Communication', 'Mechanical Engineering'];
+  const STATES = {
+    default: [[], ''], picking: [['Computer Science', 'Economics'], ''], full: [['Computer Science', 'Economics', 'Accounting'], ''],
+    search: [['Computer Science'], 'eco'], nomatch: [['Computer Science'], 'astrobotany'], edit: [['Computer Science', 'Economics'], ''],
+    worst: [['Agricultural and Bioresources Engineering', 'Agricultural Economics and Extension Services', 'Electrical and Electronics Engineering'], ''],
+  };
+  const [picks0, query0] = STATES[v] || STATES.default;
+  const edit = v === 'edit';
+
+  // the 48 subject stickers are reused by family (the "art" field in courses.js), so a programme never fetches a file of its own. A course the student added uses the plain book.
+  const PLAIN_ART = 'philosophy';
+  const artOf = new Map(COURSES.map((c) => [c.title, c.art]));
+  const artFile = (name) => `../../../05b_Illustration/svg/subjects/${name}${S1.theme === 'dark' ? '-dark' : ''}.svg`;
+  const artSrc = (s) => artFile(artOf.get(s) || PLAIN_ART);
+  const artSrcs = [...new Set([...COURSES.map((c) => c.art), PLAIN_ART])].map(artFile);
+
+  // search: case, accents and punctuation ignored. Tiers: exact title or short form, then every word starts with what's typed, then a short form's words, then mid-word. Inside a tier, the programmes most universities offer come first.
+  const fold = (s) => String(s).normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, ' ').trim();
+  const STOP = new Set(['and', 'of', 'in', 'with', 'the', 'for', 'or']);
+  const INDEX = COURSES.map((c) => { const n = fold(c.title); return { t: c.title, n, words: n.split(' '), alts: c.aliases, altWords: c.aliases.map((a) => a.split(' ')), weight: c.weight }; });
+  const words = (f) => f.split(' ').filter((t) => !STOP.has(t));
+  const starts = (toks, list) => toks.length > 0 && toks.every((t) => list.some((w) => w.startsWith(t)));
+  const tier = (c, f, toks) => {
+    if (c.n === f || c.alts.includes(f)) return 0;
+    if (starts(toks, c.words)) return 1;
+    if (c.altWords.some((w) => starts(toks, w))) return 2;
+    return c.n.includes(f) ? 3 : -1;
+  };
+  const results = (q, picks = []) => {
+    const f = fold(q); if (!f) return [];
+    const toks = words(f), hits = [];
+    INDEX.forEach((c) => { const s = tier(c, f, toks); if (s >= 0) hits.push([s, c]); });
+    hits.sort((a, b) => (a[0] - b[0]) || (b[1].weight - a[1].weight) || (a[1].t.length - b[1].t.length) || a[1].t.localeCompare(b[1].t));
+    // a course the student added is searchable too, and comes first
+    const own = picks.filter((p) => !artOf.has(p) && fold(p).includes(f));
+    return [...own, ...hits.map((h) => h[1].t)];
+  };
+  // bold the part that matched: the whole query at a word start, else its first word, else anywhere
+  const hl = (s, q) => {
+    const f = fold(q), low = s.toLowerCase(); if (!f) return esc(s);
+    const t = words(f)[0] || f, wordAt = (x) => { const i = low.search(new RegExp(`(^|[^a-z0-9])${x}`)); return i < 0 ? -1 : (low[i] === x[0] && i === 0 ? 0 : i + 1); };
+    let at = wordAt(f), len = f.length;
+    if (at < 0) { at = wordAt(t); len = t.length; }
+    if (at < 0) { at = low.indexOf(f); len = f.length; }
+    return at < 0 ? esc(s) : `${esc(s.slice(0, at))}<b>${esc(s.slice(at, at + len))}</b>${esc(s.slice(at + len))}`;
+  };
+  const tileHtml = (s) => `<li><button type="button" class="s02-tile px-focusable" aria-pressed="false" data-pick="${esc(s)}"><span class="s02-tile__layer"><span class="s02-tile__ink"></span></span><img class="s02-tile__art" src="${artSrc(s)}" alt="" width="48" height="48" decoding="async">` +
+    `<span class="s02-tile__t" dir="auto"><span class="s02-tile__off">${esc(s)}</span><span class="s02-tile__on" aria-hidden="true">${esc(s)}</span></span><span class="s02-tile__check" aria-hidden="true">${icon('checkCircleFill')}</span></button></li>`;
+
+  // one <li> per subject, made once and moved, so a sticker that has painted never repaints while you search or pick
+  const pool = new Map();
+  const tileFor = (s) => {
+    if (!pool.has(s)) { const t = document.createElement('template'); t.innerHTML = tileHtml(s); pool.set(s, t.content.firstElementChild); }
+    return pool.get(s);
+  };
+  // the list can be long, so draw a screenful and add more as the student scrolls
+  const PAGE = 24;
+  let shown = PAGE, shownFor = '', lastSt = null, lastLen = 0;
+  function update(st) {
+    lastSt = st;
+    const root = document.querySelector('.s02-list'); if (!root) return;
+    const q = (st.query || '').trim(), picks = st.picks.slice(0, 1), n = picks.length, full = false; // one course only (Mikky 2026-11-09): tapping another tile swaps the pick, so nothing is ever disabled
+    const list = q ? results(q, picks) : [...picks.filter((p) => !POP.includes(p)), ...POP];
+    if (q !== shownFor) { shownFor = q; shown = PAGE; }
+    lastLen = list.length;
+    const head = root.querySelector('.s02-head'), lab = head.querySelector('.s1-label'), count = head.querySelector('.s02-count'), why = root.querySelector('.s02-why'), grid = root.querySelector('.s02-grid'), none = root.querySelector('.s02-none');
+    // the head: "Popular" / "Results for …" with "n of 3" on the right; at 3 the reason is the line that explains the disabled tiles
+    lab.textContent = q ? `Results for “${q}”` : full ? REASON : 'Popular';
+    lab.id = !q && full ? 's02-why' : '';
+    count.innerHTML = '';
+    why.hidden = !(q && full && list.length); why.id = why.hidden ? '' : 's02-why';
+    head.hidden = !!q && !list.length; grid.hidden = !list.length;
+    none.hidden = !(q && !list.length);
+    // redraw only when the text changes: the field's blur redraws too, and swapping the button between press and release would lose the tap
+    const noneHtml = none.hidden ? '' : `${icon('search')}<span>No course matches “${esc(q)}”.<span>${full ? REASON : 'Add it as your own.'}</span><button type="button" class="px-btn px-btn--tonal px-sl px-focusable s02-add${full ? ' is-disabled' : ''}"${full ? ' aria-disabled="true"' : ''} data-add="${esc(q)}">Add “${esc(q)}”</button></span>`;
+    if (none.dataset.was !== noneHtml) { none.innerHTML = noneHtml; none.dataset.was = noneHtml; }
+    const focused = document.activeElement;
+    const items = (q ? list.slice(0, shown) : list).map((s) => {
+      const li = tileFor(s), b = li.firstElementChild, on = picks.includes(s);
+      b.setAttribute('aria-pressed', on);
+      if (full && !on) { b.setAttribute('aria-disabled', 'true'); b.setAttribute('aria-describedby', 's02-why'); } else { b.removeAttribute('aria-disabled'); b.removeAttribute('aria-describedby'); }
+      b.querySelectorAll('.s02-tile__off, .s02-tile__on').forEach((x) => { x.innerHTML = q ? hl(s, q) : esc(s); });
+      return li;
+    });
+    const had = grid.children.length;
+    if (items.length > had && items.slice(0, had).every((li, i) => grid.children[i] === li)) grid.append(...items.slice(had));
+    else if (items.length !== had || items.some((li, i) => grid.children[i] !== li)) grid.replaceChildren(...items);
+    if (focused && focused !== document.activeElement && focused.isConnected) focused.focus({ preventScroll: true });
+    const go = document.querySelector('.s1-foot .px-btn--filled'); if (go) go.disabled = !n;
+  }
+
+  const top = edit
+    ? `<div class="app-bar"><div class="px-appbar">${ib('back', 'Back to Me')}<h1 class="px-appbar__title">Interests</h1></div></div>`
+    : '<div class="s02-top" aria-hidden="true"></div>';
+  const searching = !!query0;
+  const body = `<div class="s02-hero"><${edit ? 'h2' : 'h1'} class="s1-title">What are you studying?</${edit ? 'h2' : 'h1'}><p class="s1-lede">Pick your course. We'll show matching notes first.</p></div>` +
+    `<div class="s02-search"><label class="px-search ${searching ? 'is-focus' : ''}"><span class="vh">Search courses</span>${icon('search')}<input type="search" data-q placeholder="Search courses" value="${esc(query0)}" maxlength="70" autocomplete="off" enterkeyhint="search">` +
+    `<button class="px-search__clear px-sl px-focusable" type="button" aria-label="Clear search">${icon('xCircleFill')}</button></label></div>` +
+    '<div class="s02-list"><div class="s02-head"><h2 class="s1-label">Popular</h2><p class="s02-count" aria-live="polite"></p></div><p class="s02-why" hidden>' + REASON + '</p>' +
+    '<ul class="s02-grid" role="group" aria-label="Courses"></ul><p class="s02-none" role="status" hidden></p></div><div class="s1-end"></div>';
+  const foot = edit ? btn('Save', 'filled', { disabled: !picks0.length })
+    : `${btn('Skip', 'text', { cls: 's02-skip' })}${btn('Continue', 'filled', { disabled: !picks0.length })}`;
+
+  window.S02 = { ALL, POP, MAX, REASON, artSrc, artSrcs, results, update, picks: picks0.slice(0, 1), query: query0 };
+  S1.screen({
+    screen: 'S02', top, body, foot,
+    after: () => {
+      update({ picks: picks0, query: query0 });
+      document.querySelector('[data-fold]')?.addEventListener('scroll', (ev) => {
+        const sc = ev.currentTarget;
+        if (lastSt && (lastSt.query || '').trim() && shown < lastLen && sc.scrollTop + sc.clientHeight >= sc.scrollHeight - 480) { shown += PAGE; update(lastSt); }
+      }, { passive: true });
+    },
+    // every sticker on screen is decoded before the frame counts as ready, so the page never shows with art popping in
+    done: async () => {
+      await Promise.race([Promise.all([...document.querySelectorAll('.s02-tile__art')].map((i) => i.decode().catch(() => {}))), new Promise((r) => setTimeout(r, 1500))]);
+      // static frames only (the fold rule): a tile row the footer would slice moves whole below the fold, so no tile shows as a sliver
+      if (P.proto) return;
+      const sc = document.querySelector('[data-fold]'), edge = sc.getBoundingClientRect().bottom;
+      const lis = [...document.querySelectorAll('.s02-grid > li')];
+      const cut = lis.find((li) => { const r = li.getBoundingClientRect(); return r.top < edge - 0.5 && r.bottom > edge + 0.5; });
+      if (!cut) return;
+      const top = cut.getBoundingClientRect().top;
+      lis.filter((li) => Math.abs(li.getBoundingClientRect().top - top) < 2).forEach((li) => {
+        li.querySelectorAll('[style]').forEach((x) => { x.style.marginTop = ''; });
+        li.style.marginTop = `${edge - top + 2}px`;
+      });
+    },
+  });
+})();
+</script>
+</body>
+</html>

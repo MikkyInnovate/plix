@@ -1,0 +1,79 @@
+/* n012 · S04 letter index · three versions (A section index, B magnifier, C letter thumb).
+   Injected into the live S04 page by the bench (index.html); S04, s1.css and wire.js are untouched. Tokens only (lint clean).
+   Geometry: A and B keep a 32 dp gutter right of the rows; the rail's hit area is 44 dp (32 + 12), so it ends exactly where the row's
+   check ends (the row's 12 dp end padding is the only overlap). C keeps today's full-width rows: its thumb only shows while you scroll.
+   The glass is the nav's Liquid Glass recipe (--plix-nav-glass-*, 04_UI_Research/liquid-glass-spec.md), with the nav's three fallbacks.
+   Motion: springs in rail.js (transform and opacity only); --n12-slow stretches the CSS fades for the slow-mo check. */
+
+body.n12 { --n12-slow: 1; --n12-gutter: var(--plix-space-9); --n12-hit: calc(var(--plix-space-9) + var(--plix-space-5)); --n12-pitch: var(--plix-space-6);
+  --n12-ease-out: cubic-bezier(0.23, 1, 0.32, 1); }
+body.n12--a .s04-list, body.n12--b .s04-list { padding-right: var(--n12-gutter); }
+
+/* ---------- A · sticky section headers (each section is its own group, so the next header pushes the last one off, as iOS) ---------- */
+.n12-sec { display: grid; gap: var(--plix-space-1); }
+.n12-sec + .n12-sec { margin-top: var(--plix-space-4); }
+.n12-sec__h { position: sticky; top: var(--n12-stick-h, var(--plix-space-13)); z-index: 2; margin: 0 calc(var(--n12-gutter) * -1) 0 calc(var(--plix-inset-screen) * -1);
+  padding: var(--plix-space-2) var(--n12-gutter) var(--plix-space-2) calc(var(--plix-inset-screen) + var(--plix-space-5)); background: var(--plix-background); color: var(--plix-ink-muted);
+  font: var(--plix-type-title-small-weight) var(--plix-type-title-small-size)/var(--plix-type-title-small-line) var(--plix-font-sans); }
+
+/* ---------- the rail (all versions): a fixed column on the right edge; JS sets top / height to the list area ---------- */
+.n12-rail { position: fixed; right: 0; top: 0; z-index: 4; width: var(--n12-hit); height: 0; touch-action: none; cursor: default; outline: none;
+  -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; transition: opacity calc(150ms * var(--n12-slow)) linear; }
+.n12-rail.is-off { opacity: 0; pointer-events: none; }
+.n12-col { position: absolute; right: 0; top: 0; width: var(--n12-gutter); }
+.n12-l { position: absolute; left: 0; right: 0; top: 0; height: var(--n12-pitch); display: grid; place-items: center; color: var(--plix-ink-muted); transform-origin: 50% 50%;
+  font: var(--plix-type-label-medium-weight) var(--plix-type-label-medium-size)/1 var(--plix-font-sans); font-variant-numeric: tabular-nums; }
+.n12-l.is-cur { color: var(--plix-ink); }
+.n12-l.is-on { color: var(--plix-primary); }
+.n12-rail:is(.is-held, .is-kbd) .n12-l.is-cur:not(.is-on) { color: var(--plix-ink-muted); } /* while scrubbing or keying, only the chosen letter is marked */
+/* focus: a ring around the letter column (keyboard only; pointer presses never focus the rail) */
+.n12-col::after { content: ""; position: absolute; inset: calc(var(--plix-space-3) * -1) var(--plix-space-2); border-radius: var(--plix-radius-full); pointer-events: none;
+  box-shadow: 0 0 0 var(--plix-state-focus-ring-width) var(--plix-focus); opacity: 0; }
+.n12-rail:focus-visible .n12-col::after { opacity: 1; }
+@media (hover: hover) and (pointer: fine) { body.n12--a .n12-rail, body.n12--b .n12-rail { cursor: pointer; } }
+
+/* ---------- glass (bubble, lens, thumb): the nav's recipe ---------- */
+.n12-glass { position: relative; isolation: isolate; background: var(--plix-nav-glass-bg); box-shadow: var(--plix-nav-glass-edge);
+  -webkit-backdrop-filter: blur(10px) saturate(180%) brightness(1.05); backdrop-filter: var(--plix-nav-glass-filter); } /* -webkit- literal: Safari ignores var() there */
+[data-theme="dark"] .n12-glass { -webkit-backdrop-filter: blur(10px) saturate(180%) brightness(0.9); }
+.n12-glass::before { content: ""; position: absolute; inset: 0; z-index: 3; padding: var(--plix-nav-capsule-glass-rim-width); border-radius: inherit; pointer-events: none;
+  background: var(--plix-nav-glass-rim);
+  -webkit-mask: linear-gradient(var(--plix-scrim) 0 0) content-box, linear-gradient(var(--plix-scrim) 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(var(--plix-scrim) 0 0) content-box, linear-gradient(var(--plix-scrim) 0 0); mask-composite: exclude; }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .n12-glass { background: var(--plix-nav-glass-fallback); } }
+@media (prefers-reduced-transparency: reduce) { .n12-glass { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--plix-nav-surface); } }
+@media (prefers-contrast: more) {
+  .n12-glass { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--plix-nav-surface);
+    box-shadow: 0 0 0 var(--plix-nav-capsule-glass-hc-ring-width) var(--plix-ink), var(--plix-nav-capsule-shadow); }
+  .n12-glass::before { display: none; } }
+
+/* ---------- A (and B, C under Reduce motion) · the letter bubble beside the thumb ---------- */
+.n12-bub { position: fixed; left: 0; top: 0; z-index: 6; width: var(--plix-space-13); height: var(--plix-space-13); pointer-events: none; }
+.n12-bub__in { width: 100%; height: 100%; border-radius: var(--plix-radius-full); display: grid; place-items: center; overflow: hidden; opacity: 0; transform-origin: 100% 50%; }
+.n12-bub__l { grid-area: 1 / 1; color: var(--plix-ink); font: var(--plix-type-headline-large-weight) var(--plix-type-headline-large-size)/var(--plix-type-headline-large-line) var(--plix-font-sans);
+  letter-spacing: var(--plix-type-headline-large-tracking); }
+
+/* ---------- B · magnifier: letters swell and arc out; a glass lens sits behind the one under the finger ---------- */
+body.n12--b .n12-l { will-change: transform; }
+body.n12--b .n12-rail.is-held .n12-l,
+body.n12--c .n12-l { text-shadow: 0 0 var(--plix-space-2) var(--plix-background), 0 0 var(--plix-space-1) var(--plix-background); } /* a knockout in the page colour, so moved letters read over rows */
+.n12-lens { position: absolute; left: 0; top: 0; width: var(--plix-space-11); height: var(--plix-space-11); margin: calc(var(--plix-space-11) / -2) 0 0 calc(var(--plix-space-11) / -2); pointer-events: none; }
+.n12-lens__in { width: 100%; height: 100%; border-radius: var(--plix-radius-full); opacity: 0; }
+
+/* ---------- C · the letter thumb: hidden at rest, rides the right edge while the list scrolls; grab it and it lifts beside the thumb ---------- */
+body.n12--c .n12-rail { pointer-events: none; }
+body.n12--c .n12-col { transition: opacity calc(150ms * var(--n12-slow)) linear; opacity: 0; }
+body.n12--c .n12-rail.is-held .n12-col, body.n12--c .n12-rail:focus-visible .n12-col { opacity: 1; }
+.n12-thumb { position: absolute; right: var(--plix-space-2); top: 0; width: var(--plix-space-8); height: var(--plix-space-10); }
+.n12-thumb__mid { width: 100%; height: 100%; opacity: 0; transform: translateX(var(--plix-space-4));
+  transition: opacity calc(150ms * var(--n12-slow)) linear, transform calc(200ms * var(--n12-slow)) var(--n12-ease-out); }
+.n12-thumb.is-on .n12-thumb__mid { opacity: 1; transform: none; }
+.n12-thumb.is-on { pointer-events: auto; cursor: grab; }
+.n12-thumb.is-on:active { cursor: grabbing; }
+.n12-thumb::after { content: ""; position: absolute; inset: calc(var(--plix-space-4) * -1) calc(var(--plix-space-2) * -1) calc(var(--plix-space-4) * -1) calc(var(--plix-space-5) * -1); } /* 44 x 56 hit area */
+.n12-thumb__in { width: 100%; height: 100%; border-radius: var(--plix-radius-full); display: grid; place-items: center; transform-origin: 100% 50%; will-change: transform; }
+.n12-thumb__l { color: var(--plix-ink); font: var(--plix-type-label-large-weight) var(--plix-type-label-large-size)/1 var(--plix-font-sans); }
+.n12-thumb.is-held .n12-thumb__l { color: var(--plix-primary); }
+
+/* Reduce motion: the JS snaps every spring and fades with 150 ms linear opacity; nothing slides here either */
+body.n12-rm .n12-thumb__mid { transform: none; transition: opacity var(--plix-motion-reduced-duration) linear; }

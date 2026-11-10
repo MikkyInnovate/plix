@@ -1,0 +1,19 @@
+/* S12 "pages added" confirmation, version B "Counted in" (picked by Mikky 2026-11-09). Ported from Prototypes/versions/pages-added/screen.css. Tokens only.
+   The bar sits on Scan's line, to its left, so Scan and the nav are never covered. JS writes transform and opacity on the moving parts. */
+.added-tile, .added-sheet { transform-origin: 50% 50%; }
+.added-act { appearance: none; border: 0; margin: 0; background: none; color: var(--plix-ink); cursor: pointer; min-height: var(--plix-touch-target); padding: 0 var(--plix-space-4); border-radius: var(--plix-radius-full); white-space: nowrap;
+  font: var(--plix-type-label-large-weight) var(--plix-type-label-large-size)/var(--plix-type-label-large-line) var(--plix-font-sans);
+  transition: background-color var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing); }
+.added-act:active { background: var(--plix-surface-container); }
+.added-bar { --bar-bg: var(--plix-surface); position: fixed; z-index: 4; left: var(--pn-margin); right: calc(var(--pn-margin) + var(--pn-scan) + var(--plix-space-5)); bottom: calc(var(--pn-clear) + var(--pn-lift)); box-sizing: border-box; min-height: var(--pn-scan);
+  display: flex; align-items: center; gap: var(--plix-space-4); padding: var(--plix-space-1) var(--plix-space-2) var(--plix-space-1) var(--plix-space-5); border-radius: var(--plix-radius-full); background: var(--bar-bg); color: var(--plix-ink); box-shadow: var(--plix-nav-capsule-shadow);
+  touch-action: none; cursor: grab; }
+.added-bar:active { cursor: grabbing; }
+[data-theme="dark"] .added-bar { --bar-bg: var(--plix-surface-container-low); }
+.added-bar__msg { flex: 1 1 auto; min-width: 0; font: var(--plix-type-title-small-weight) var(--plix-type-title-small-size)/var(--plix-type-title-small-line) var(--plix-font-sans); font-variant-numeric: tabular-nums; }
+.added-bar__acts { display: flex; flex: none; }
+.added-bar .added-act { padding: 0 var(--plix-space-4); }
+.added-stack { position: relative; flex: none; width: calc(var(--plix-space-8) + var(--plix-space-1) * 4); height: calc(var(--plix-space-8) * var(--plix-page-grid-tile-ratio) + var(--plix-space-1) * 4); }
+.added-sheet { position: absolute; left: calc(var(--plix-space-1) * var(--i)); bottom: calc(var(--plix-space-1) * var(--i)); width: var(--plix-space-8); }
+.added-sheet .paper { display: block; width: 100%; border-radius: var(--plix-radius-xs); }
+@media (prefers-reduced-motion: reduce) { .added-act { transition: none; } .added-bar { touch-action: auto; } }

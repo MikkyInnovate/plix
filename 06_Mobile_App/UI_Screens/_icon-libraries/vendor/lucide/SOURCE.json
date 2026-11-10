@@ -1,0 +1,59 @@
+{
+ "source": "npm lucide-static 1.69.0 (icons/)",
+ "files": {
+  "book-open": {
+   "line": "icons/book-open.svg"
+  },
+  "compass": {
+   "line": "icons/compass.svg"
+  },
+  "podium": {
+   "line": "icons/podium.svg"
+  },
+  "scan-text": {
+   "line": "icons/scan-text.svg"
+  },
+  "circle-user": {
+   "line": "icons/circle-user.svg"
+  },
+  "search": {
+   "line": "icons/search.svg"
+  },
+  "arrow-up-down": {
+   "line": "icons/arrow-up-down.svg"
+  },
+  "ellipsis-vertical": {
+   "line": "icons/ellipsis-vertical.svg"
+  },
+  "arrow-left": {
+   "line": "icons/arrow-left.svg"
+  },
+  "folder": {
+   "line": "icons/folder.svg"
+  },
+  "download": {
+   "line": "icons/download.svg"
+  },
+  "share-2": {
+   "line": "icons/share-2.svg"
+  },
+  "trash-2": {
+   "line": "icons/trash-2.svg"
+  },
+  "settings": {
+   "line": "icons/settings.svg"
+  },
+  "bell": {
+   "line": "icons/bell.svg"
+  },
+  "plus": {
+   "line": "icons/plus.svg"
+  },
+  "check": {
+   "line": "icons/check.svg"
+  }
+ },
+ "licence_files": [
+  "LICENSE"
+ ]
+}

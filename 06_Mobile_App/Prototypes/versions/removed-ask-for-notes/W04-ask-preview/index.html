@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who has Tuesday's MTH 101 notes? · Plix</title>
+<meta name="description" content="3 students need the notes from Tue 10 Nov. Got them? Add them on Plix.">
+<!-- Open Graph for the WhatsApp preview (FR-ASK-04). Example values. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Plix">
+<meta property="og:title" content="Who has Tuesday's MTH 101 notes?">
+<meta property="og:description" content="3 students need the notes from Tue 10 Nov. Got them? Add them on Plix.">
+<meta property="og:image" content="../../../03_Brand_Identity/brand/assets/09-web-store/09-01-og-image/final/09-01-og-image-og@1x.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../03_Brand_Identity/shared/brand/logo/favicon/favicon.svg" type="image/svg+xml">
+<!-- W04 Ask preview /a/<slug> (PRD v0.8, Mikky 2026-11-10), in the same web shell as W01. Under 100 KB. ?state=filled shows the notes once added; ?state=closed is an ask nobody answered; ?data=worst; ?theme=light|dark. -->
+<link rel="preload" href="../_shared/slice-3/web/fonts/Inter-Regular-core.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../_shared/slice-3/web/web-w01.css">
+<style>
+  .w-gap { fill: none; stroke: var(--plix-line-strong); stroke-width: 1; stroke-dasharray: 4 3; }
+</style>
+</head>
+<body class="px-surface">
+<a class="w-skip" href="#main">Skip to content</a>
+<div class="px-web w-page">
+  <header class="px-web__header">
+    <a class="px-web__logo" href="/"><picture><source data-dark srcset="../../../03_Brand_Identity/shared/brand/logo/lockup/plix-lockup-horizontal-on-dark.svg" media="(prefers-color-scheme: dark)"><img data-logo src="../../../03_Brand_Identity/shared/brand/logo/lockup/plix-lockup-horizontal.svg" alt="Plix" width="71" height="28"></picture></a>
+    <a class="w-get" href="#play">Get the app</a>
+  </header>
+  <main class="px-web__main" id="main" data-main></main>
+  <footer class="px-web__footer"><ul class="px-web__links"><li><a href="/terms">Terms</a></li><li><a href="/privacy">Privacy</a></li><li><a href="../W02-takedown/index.html">Takedown</a></li></ul></footer>
+</div>
+<script>
+  // Demo only: the real page is a server render with the same markup.
+  (function () {
+    var q = new URLSearchParams(location.search), th = q.get('theme'), state = q.get('state'), worst = q.get('data') === 'worst';
+    if (th) { document.documentElement.setAttribute('data-theme', th); var s = document.querySelector('[data-dark]'); if (s) s.remove(); if (th === 'dark') document.querySelector('[data-logo]').src = '../../../03_Brand_Identity/shared/brand/logo/lockup/plix-lockup-horizontal-on-dark.svg'; }
+    var a = worst ? { code: 'BCH 202 / BCH 212 (combined)', uni: 'Obafemi Awolowo University, Ile-Ife, Osun State, Nigeria', date: 'Tue 10 Nov', day: 'Tuesday', need: '99,999 students need this', h: '@oluwaseun_adebayo_okonkwo_ifeanyichukwu', t: 'teal', e: '🦉' }
+      : { code: 'MTH 101', uni: 'University of Lagos', date: 'Tue 10 Nov', day: 'Tuesday', need: '3 students need this', h: '@tolu', t: 'butter', e: '🐝' };
+    var esc = function (s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
+    var main = document.querySelector('[data-main]');
+    var play = '<a class="w-play" id="play" href="https://play.google.com/store/apps/details?id=PLIX_APP_ID&amp;referrer=utm_source%3Dask%26slug%3DEXAMPLE"><img src="../../../03_Brand_Identity/brand/assets/_tools/google-play/en_badge_web_generic.png" alt="Get it on Google Play" width="145" height="56"></a>';
+    if (state === 'closed') {
+      document.title = 'This ask has closed · Plix';
+      main.innerHTML = '<div class="px-empty w-state w-semibold"><h1 class="px-empty__head">This ask has closed.</h1><p class="px-empty__body">Nobody added the ' + esc(a.code) + ' notes from ' + esc(a.date) + '. You can look through the rest of the course on Plix.</p><div class="px-empty__actions">' + play + '</div></div>';
+      return;
+    }
+    var filled = state === 'filled', lines = '';
+    if (filled) for (var i = 0; i < 9; i++) { lines += '<rect class="w-pg-line" x="14" y="' + (32 + i * 14) + '" width="' + (62 + (i * 13) % 30) + '" height="3" rx="1.5"/>'; }
+    var page = '<svg viewBox="0 0 120 170" aria-hidden="true" focusable="false">' + (filled ? '<rect class="w-pg-ink" x="14" y="16" width="52" height="5" rx="2"/>' + lines : '<rect class="w-gap" x="1" y="1" width="118" height="168" rx="4"/><text class="w-pg-ink" x="60" y="82" text-anchor="middle" font-size="11" font-weight="700">' + esc(a.date) + '</text><text class="w-pg-line" x="60" y="96" text-anchor="middle" font-size="7">No notes yet</text>') + '</svg>';
+    var title = filled ? a.day + '’s ' + a.code + ' notes are here.' : 'Who has ' + a.day + '’s ' + a.code + ' notes?';
+    if (filled) document.title = title + ' · Plix';
+    var by = filled ? '<p class="w-by">Added by <span class="px-tag" data-tag="' + a.t + '" role="img" aria-label="' + esc(a.h) + '"><span class="px-tag__emoji" aria-hidden="true">' + a.e + '</span><span class="px-tag__h" aria-hidden="true">' + esc(a.h) + '</span></span></p>' : '<p class="w-facts">' + a.need + '</p>';
+    main.innerHTML = '<article class="w-res" aria-labelledby="r-t"><div class="w-res__page" role="img" aria-label="' + (filled ? 'First page of the notes' : 'An empty page, waiting for the notes') + '">' + page + '</div>' +
+      '<div class="w-res__info"><h1 class="w-title" id="r-t" dir="auto">' + esc(title) + '</h1><p class="w-facts" dir="auto">' + esc(a.date) + ' · ' + esc(a.uni) + '</p>' + by +
+      '<div class="w-act"><a class="px-btn px-btn--filled px-sl px-focusable" href="intent://a/EXAMPLE#Intent;scheme=https;package=PLIX_APP_ID;end">' + (filled ? 'Open in Plix' : 'I have these') + '</a>' + play +
+      '<p class="w-small">Free. No account needed to read.</p></div></div></article>';
+  })();
+</script>
+</body>
+</html>

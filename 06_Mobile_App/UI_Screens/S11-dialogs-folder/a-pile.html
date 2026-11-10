@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S11-dialogs Rename or delete folder · A The pile</title>
+<!-- Phase 06 slice 2 · Direction A "The pile". Demo data only. From the S11 folder menu, over the real S11.
+     Rename is a one-field dialog. Delete removes the folder only: its documents go back to Library (PM default, logged in HANDOFF-slice-2),
+     so nothing is lost and the dialog can say so plainly. -->
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/fonts.css">
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/tokens.css">
+<link rel="stylesheet" href="../_shared/slice-2/s2.css">
+</head>
+<body>
+<script src="../_shared/icons.js"></script>
+<script src="../_shared/data.js"></script>
+<script src="../_shared/slice-2/s2-data.js"></script>
+<script src="../_shared/slice-2/s2.js"></script>
+<script>
+  const { v, dialog, field, layer, esc, D } = S2;
+  const name = D.folder.name;
+  const n = (D.folder.docs || []).length || 6;
+  S2.host({ screen: v === 'deleted' ? 'S10' : 'S11', extra: v === 'delete-empty' ? { state: 'empty' } : {}, fit: v === 'deleted', title: 'S11 Folder',
+    ready: (win, doc) => {
+      const P = win.P;
+      if (v === 'deleted') { doc.querySelectorAll('[data-folder]').forEach((c) => { if (c.getAttribute('aria-label').startsWith(name + ',')) c.remove(); });
+        // the folder's documents are back in Library: the first one leads the grid
+        const back = (D.folder.docs || [])[0], grid = doc.querySelector('.piles');
+        if (back && grid) { win.PlixPages.register(back.id, Object.assign({ code: back.code }, back.spec)); grid.insertAdjacentHTML('afterbegin', S2.docTile(back, P)); win.PlixPages.hydrate(); } return S2.snack(win, `Folder deleted. Its ${P.pl(n, 'document is', 'documents are')} in Library.`, ['Undo']); }
+      if (v === 'rename' || v === 'taken') return layer(doc, dialog({ title: 'Rename folder',
+        field: field(v === 'taken' ? { label: 'Folder name', value: 'Practicals', state: 'error', helper: 'You already have a Practicals folder. Try another name.' } : { label: 'Folder name', value: name, state: 'focus' }),
+        actions: [{ label: 'Cancel' }, { label: 'Save', kind: 'filled', disabled: true /* off until the name changes; taken = changed but not allowed */ }] }));
+      layer(doc, dialog({ title: `Delete ${esc(name)}?`, body: v === 'delete-empty' ? 'This folder is empty.' : `The ${P.pl(n, 'document', 'documents')} inside go back to Library. None of them are deleted.`,
+        actions: [{ label: 'Cancel' }, { label: 'Delete folder', kind: 'danger' }] }));
+    } });
+</script>
+</body>
+</html>

@@ -1,0 +1,104 @@
+/* n016 bench: the page around the three S02 grids. Tokens only. */
+html, body { margin: 0; }
+html { -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; }
+body.bench { background: var(--plix-background); color: var(--plix-ink);
+  font: var(--plix-type-body-medium-weight) var(--plix-type-body-medium-size)/var(--plix-type-body-medium-line) var(--plix-font-sans); }
+button { font: inherit; color: inherit; touch-action: manipulation; -webkit-user-select: none; user-select: none; }
+
+.wrap { box-sizing: border-box; max-width: 1280px; margin: 0 auto; padding: var(--plix-space-10) 0 var(--plix-space-13); }
+.intro { padding: 0 var(--plix-inset-screen); max-width: 1128px; margin: 0 auto; }
+.b-h1 { margin: 0; font: var(--plix-type-headline-medium-weight) var(--plix-type-headline-medium-size)/var(--plix-type-headline-medium-line) var(--plix-font-sans); letter-spacing: var(--plix-type-headline-medium-tracking); }
+.b-sub { margin: var(--plix-space-3) 0 0; color: var(--plix-ink-muted); }
+
+/* three phone-width columns; the rows are shared so the grids line up whatever the text above them does */
+.cols { display: grid; grid-template-columns: repeat(3, 360px); grid-template-rows: auto auto auto; justify-content: center; column-gap: var(--plix-space-8); margin-top: var(--plix-space-9); }
+.col { display: grid; grid-row: span 3; grid-template-rows: subgrid; align-content: start; }
+.col__text { padding: 0 var(--plix-inset-screen); }
+.col__t { margin: 0; font: var(--plix-type-title-large-weight) var(--plix-type-title-large-size)/var(--plix-type-title-large-line) var(--plix-font-sans); }
+.col__d { margin: var(--plix-space-2) 0 0; color: var(--plix-ink-muted); text-wrap: pretty; }
+.col__mine { margin: var(--plix-space-4) 0 0; color: var(--plix-ink); text-wrap: pretty; }
+.col__mine b { font-weight: var(--plix-weight-semibold); }
+.col__pick { display: flex; align-items: center; gap: var(--plix-space-5); padding: var(--plix-space-6) var(--plix-inset-screen) 0; }
+.col__tap { margin: var(--plix-space-3) 0 0; color: var(--plix-ink); text-wrap: pretty; }
+.col__tap b { font-weight: var(--plix-weight-semibold); }
+.col__tokens { margin: var(--plix-space-3) 0 0; color: var(--plix-ink-muted); font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); }
+.col__tokens code { font: inherit; color: var(--plix-ink); }
+.phone { margin-top: var(--plix-space-6); padding-bottom: var(--plix-space-8); }
+.col__status { color: var(--plix-ink-muted); font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); }
+
+@media (max-width: 1179px) {
+  .wrap { padding-top: var(--plix-space-9); }
+  .intro { max-width: 402px; box-sizing: border-box; }
+  .cols { grid-template-columns: minmax(0, 402px); grid-template-rows: none; row-gap: var(--plix-space-12); }
+  .col { grid-row: auto; grid-template-rows: none; }
+}
+
+/* ---------- the S02 grid, as in UI_Screens/_shared/slice-1/s1.css; the resting fill is set per concept below ---------- */
+.s02-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--plix-space-6); padding: var(--plix-space-8) var(--plix-inset-screen) var(--plix-space-5); }
+.s02-label { margin: 0; color: var(--plix-ink-muted); font: var(--plix-type-title-small-weight) var(--plix-type-title-small-size)/var(--plix-type-title-small-line) var(--plix-font-sans); }
+.s02-count { flex: none; margin: 0; color: var(--plix-ink-muted); font-variant-numeric: tabular-nums; }
+.s02-count b { color: var(--plix-ink); font-weight: var(--plix-weight-semibold); }
+.s02-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--plix-space-4); margin: 0; padding: 0 var(--plix-inset-screen); list-style: none; }
+.s02-grid li { display: grid; }
+
+.s02-tile { appearance: none; border: 0; margin: 0; position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; justify-items: start; gap: var(--plix-space-4);
+  padding: var(--plix-space-5); border-radius: var(--plix-radius-card); text-align: left; cursor: pointer;
+  background: var(--plix-surface); color: var(--plix-ink);
+  font: var(--plix-type-title-small-weight) var(--plix-type-title-small-size)/var(--plix-type-title-small-line) var(--plix-font-sans); touch-action: manipulation; }
+.s02-tile__t { overflow-wrap: anywhere; }
+.s02-tile__art { display: block; width: var(--plix-space-11); height: var(--plix-space-11); margin: calc(var(--plix-space-2) * -1) 0 calc(var(--plix-space-2) * -1) calc(var(--plix-space-2) * -1); }
+
+/* the check sits top right in every concept; how it arrives is per concept */
+.s02-tile__check { position: absolute; top: var(--plix-space-4); right: var(--plix-space-4); width: var(--plix-icon-md); height: var(--plix-icon-md); }
+.s02-tile__check svg { display: block; width: 100%; height: 100%; }
+
+/* the chosen layer sits between the card and its content. Everything that moves is transform or opacity; the springs in bench.js write transform and clear it when they settle, so these rules are also the end states. */
+.s02-tile__layer { position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; }
+
+/* A · Pale grey cards, white page. Chosen: pure white + Orchid outline. Tap: soft press, then the tick draws itself in. */
+.v-a .s02-tile { background: var(--plix-surface-container-low); }
+.v-a .s02-tile__layer { background: var(--plix-surface); box-shadow: inset 0 0 0 var(--plix-card-selected-border-width) var(--plix-selected-border); opacity: 0;
+  transition: opacity var(--plix-duration-fast) var(--plix-motion-state-change-easing); }
+.v-a .s02-tile[aria-pressed="true"] .s02-tile__layer { opacity: 1; transition: opacity var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing); }
+.a-disc { position: absolute; inset: 0; border-radius: var(--plix-radius-full); background: var(--plix-selected-border); opacity: 0; transform: scale(var(--plix-nav-capsule-scan-gone-scale));
+  transition: opacity var(--plix-duration-fast) var(--plix-motion-state-change-easing) var(--plix-duration-instant), transform var(--plix-duration-fast) var(--plix-motion-state-change-easing) var(--plix-duration-instant); }
+.v-a .s02-tile[aria-pressed="true"] .a-disc { opacity: 1; transform: none; transition: opacity var(--plix-duration-fast) var(--plix-motion-state-change-easing), transform var(--plix-duration-medium) var(--plix-ease-settle); }
+/* the tick draws from left to right with transform alone: the window slides in while the glyph slides the other way, so it stays put and is uncovered */
+.a-wipe { position: absolute; inset: var(--plix-space-1); overflow: hidden; color: var(--plix-on-brand); transform: translateX(-100%); transition: transform var(--plix-duration-fast) var(--plix-motion-state-change-easing); }
+.a-wipe__in { display: block; width: 100%; height: 100%; transform: translateX(100%); transition: transform var(--plix-duration-fast) var(--plix-motion-state-change-easing); }
+.v-a .s02-tile[aria-pressed="true"] .a-wipe, .v-a .s02-tile[aria-pressed="true"] .a-wipe__in { transform: none; transition: transform var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing) var(--plix-duration-instant); }
+
+/* B · White cards, pale grey page. Chosen: ink outline + ink check. Tap: quick press, the sticker tips, the ring closes onto the card. */
+.v-b .phone { background: var(--plix-surface-container-low); }
+.v-b .s02-tile__layer { box-shadow: inset 0 0 0 var(--plix-card-selected-border-width) var(--plix-ink); opacity: 0; transform: scale(var(--plix-page-grid-drag-scale));
+  transition: opacity var(--plix-duration-fast) var(--plix-motion-state-change-easing); }
+.v-b .s02-tile[aria-pressed="true"] .s02-tile__layer { opacity: 1; transform: none; transition: opacity var(--plix-duration-fast) var(--plix-motion-state-change-easing); }
+.v-b .s02-tile__check { color: var(--plix-ink); opacity: 0; transform: scale(var(--plix-nav-capsule-scan-gone-scale));
+  transition: opacity var(--plix-duration-fast) var(--plix-motion-state-change-easing), transform var(--plix-duration-fast) var(--plix-motion-state-change-easing); }
+.v-b .s02-tile[aria-pressed="true"] .s02-tile__check { opacity: 1; transform: none; transition: opacity var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing) var(--plix-duration-instant), transform var(--plix-duration-medium) var(--plix-ease-settle) var(--plix-duration-instant); }
+
+/* C · Warm off-white cards, white page. Chosen: near-black card, light label. Tap: the ink spreads out from the sticker, the sticker gives a small pop. */
+.v-c .s02-tile { background: var(--plix-neutral-50); }
+.v-c .s02-tile__layer { overflow: hidden; }
+.c-ink { position: absolute; top: calc(var(--plix-space-5) + var(--plix-space-8) - var(--plix-space-2)); left: calc(var(--plix-space-5) + var(--plix-space-8) - var(--plix-space-2)); width: 240%; aspect-ratio: 1; translate: -50% -50%; border-radius: var(--plix-radius-full); background: var(--plix-inverse-surface); transform: scale(0); }
+.v-c .s02-tile[aria-pressed="true"] .c-ink { transform: none; }
+.c-t { display: grid; }
+.c-t > span { grid-area: 1 / 1; transition: opacity var(--plix-duration-fast) var(--plix-motion-state-change-easing); }
+.c-t__on { color: var(--plix-on-inverse-surface); opacity: 0; }
+.v-c .s02-tile[aria-pressed="true"] .c-t__on { opacity: 1; transition: opacity var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing) var(--plix-duration-instant); }
+.v-c .s02-tile[aria-pressed="true"] .c-t__off { opacity: 0; }
+.v-c .s02-tile__check { color: var(--plix-on-inverse-surface); opacity: 0; transform: scale(var(--plix-nav-capsule-scan-gone-scale));
+  transition: opacity var(--plix-duration-fast) var(--plix-motion-state-change-easing), transform var(--plix-duration-fast) var(--plix-motion-state-change-easing); }
+.v-c .s02-tile[aria-pressed="true"] .s02-tile__check { opacity: 1; transform: none; transition: opacity var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing) var(--plix-duration-short), transform var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing) var(--plix-duration-short); }
+
+/* Remove animations: nothing moves, the state cross-fades in 150 ms (bench.js also skips the springs) */
+@media (prefers-reduced-motion: reduce) {
+  .s02-tile *, .v-a .s02-tile[aria-pressed="true"] *, .v-b .s02-tile[aria-pressed="true"] *, .v-c .s02-tile[aria-pressed="true"] * {
+    transition: opacity var(--plix-motion-reduced-duration) var(--plix-motion-reduced-easing) !important; }
+  .a-disc, .a-wipe, .a-wipe__in, .v-b .s02-tile__layer, .s02-tile__check, .v-b .s02-tile__check, .v-c .s02-tile__check { transform: none; }
+  .a-wipe { opacity: 0; }
+  .v-a .s02-tile[aria-pressed="true"] .a-wipe { opacity: 1; }
+  .c-ink, .v-c .s02-tile[aria-pressed="true"] .c-ink { transform: none; }
+  .v-c .s02-tile__layer { opacity: 0; }
+  .v-c .s02-tile[aria-pressed="true"] .s02-tile__layer { opacity: 1; }
+}

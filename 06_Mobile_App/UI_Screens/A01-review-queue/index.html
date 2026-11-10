@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A01 Review queue · Plix</title>
+<!-- Phase 06 slice 4 · A01 Review queue. Demo data only (made up). FR-MOD-01, FR-PUB-04. Oldest first; a new member's first 3 publications and every textbook. Approve is one tap with Undo; Reject opens a sheet that asks for the reason the publisher will read; Edit opens the details. Grounded in (structure only, Selected_References A01): Google Classroom to-do (inline accept / decline on the item) and Classroom stream (counts up top). No art on admin screens (05b inventory). -->
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/fonts.css">
+<link rel="stylesheet" href="../_shared/emoji.css">
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/tokens.css">
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/components.css">
+<link rel="stylesheet" href="../_shared/app.css">
+<link rel="stylesheet" href="../_shared/nav.css">
+<link rel="stylesheet" href="../_shared/pile.css">
+<link rel="stylesheet" href="../_shared/slice-3/s3.css">
+<link rel="stylesheet" href="../_shared/slice-4/s4.css">
+</head>
+<body>
+<script src="../_shared/icons.js"></script>
+<script src="../_shared/data.js"></script>
+<script src="../_shared/slice-3/data-s3.js"></script>
+<script src="../_shared/slice-4/data-s4.js"></script>
+<script src="../_shared/pages.js"></script>
+<script src="../_shared/nav.js"></script>
+<script src="../_shared/app.js"></script>
+<script src="../_shared/common.js"></script>
+<script src="../_shared/pile.js"></script>
+<script src="../_shared/slice-3/s3.js"></script>
+<script src="../_shared/slice-4/s4.js"></script>
+<script>
+const { esc, icon, num, pl } = P;
+const { D, set, v, offline, loading, failed, empty } = S4;
+let list = D.queue[set].slice();
+const total = D.queueTotal[set];
+if (v === 'approved' || v === 'rejected') list = list.slice(1);
+if (empty) list = [];
+const left = total - (v === 'approved' || v === 'rejected' ? 1 : 0);
+
+const row = (r) => {
+  const isBook = r.why === 'textbook';
+  const chips = `${S4.waited(r.waited)}${isBook ? S4.chip('', 'book', 'Textbook') : ''}`;
+  const meta = [`${esc(r.type)}${r.code ? ` · ${esc(r.code)}` : ''} · ${esc(r.uni)}`, P.sizePages(r)];
+  const who = S4.by(r.by, isBook ? '' : `New member · publication ${r.n} of 3`);
+  const extra = isBook ? `<div class="s4-box">${S4.kv([['Licence', esc(r.licence)], ['Source', `<a class="s4-link px-focusable" href="#" data-note="Opens the source link">${esc(r.source)}</a>`]])}</div>` : '';
+  const acts = `${S4.btn('tonal', 'Approve', { icon: 'tick', note: 'Approved' })}${S4.btn('text', 'Reject', { note: 'Reject sheet' })}${S4.btn('text', 'Edit', { note: 'Edit details sheet' })}`;
+  return S4.item({ lead: S3.thumb(r), chips, title: r.title, meta, by: who, extra, acts, label: `${r.title}, by ${r.by.h}` });
+};
+
+const head = () => `<p class="s4-count">${empty ? 'Nothing waiting' : `${num(left)} waiting · oldest first`}</p>`;
+const body = () => loading ? skelBlock() : failed ? S3.errorState('The review queue didn’t load.')
+  : list.length ? `<ul class="s4-list">${list.map(row).join('')}</ul>`
+  : S3.empty('', 'Nothing to review.', 'New members’ first 3 publications and every textbook land here, oldest first.');
+const skelBlock = () => S4.skel(3);
+
+// ---------- overlays ----------
+const r0 = D.queue[set][0];
+const reasons = (pick) => `<p class="s4-sheet__group">Send back for a fix</p>
+    ${S3.radio('why', 'Details are missing or wrong', pick === 'details')}${S3.radio('why', 'Pages are hard to read', false)}
+    <p class="s4-sheet__group">Don’t publish</p>
+    ${S3.radio('why', 'Copyright, or it’s being sold', false)}${S3.radio('why', 'Personal information', false)}${S3.radio('why', 'Unsafe or offensive', false)}${S3.radio('why', 'Duplicate or spam', pick === 'dup')}${pick === 'dup' ? `<p class="s4-sheet__line">Looks like a copy of <a class="s4-link px-focusable" href="#" data-note="Opens the original (S32)">MTH 101 notes, weeks 1–6</a> · @ade, live since 12 Oct</p>` : ''}`;
+let overlay = '', snack = null;
+if (v === 'reject') overlay = S4.sheet({
+  title: 'Reject with a reason', text: `${esc(r0.title)} · ${esc(r0.by.h)}`,
+  body: `${reasons('details')}${S4.sees('Needs a fix: add the course code, then publish again.')}`,
+  acts: `${S3.btn('filled', 'Send back', { block: true, note: 'Sent back' })}`
+});
+if (v === 'reject-remove') overlay = S4.sheet({
+  title: 'Reject with a reason', text: `${esc(r0.title)} · ${esc(r0.by.h)}`,
+  body: `${reasons('dup')}${S4.sees('Not approved: this looks like a duplicate of MTH 101 notes, weeks 1–6.')}`,
+  acts: `${S3.btn('danger', 'Reject', { block: true, note: 'Rejected' })}`
+});
+if (v === 'edit') overlay = S4.sheet({
+  title: 'Edit details', text: `Fix small things yourself, then approve. ${esc(r0.by.h)} sees the new details.`,
+  body: `<div class="s4-fields">${S3.field('Title', { value: r0.title })}${S4.dropdown('Type', r0.type)}${S3.field('Course code', { value: r0.code || '' })}${S4.dropdown('University', r0.uni)}</div>`,
+  acts: `${S3.btn('filled', 'Save', { block: true, note: 'Saved' })}`
+});
+if (v === 'approved') snack = ['Approved. It’s live in Explore.', ['Undo']];
+if (v === 'rejected') snack = [`Sent back to ${r0.by.h} with the fix`.length <= 60 ? `Sent back to ${r0.by.h} with the fix` : 'Sent back with the fix', ['Undo']];
+
+S4.admin({
+  screen: 'A01', overlay, snack,
+  render: () => `
+    ${S4.bar('Review queue')}
+    ${offline ? S4.banner('Offline · the queue from 9:15. Reviewing needs a connection.') : ''}
+    ${loading || failed ? '' : head()}
+    ${body()}
+    <div class="app-pad"></div>`
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S30 Explore · B Class by class</title>
+<!-- Phase 06 slice 0 · Direction B "Class by class". Demo data only.
+     Grounded in: Airbnb home (search, then named shelves that end), Quizlet "Study together" (the people behind the material are visible),
+     Goodreads reviews (each item led by the person who wrote it). Structure only. -->
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/fonts.css">
+<link rel="stylesheet" href="../_shared/emoji.css">
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/tokens.css">
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/components.css">
+<link rel="stylesheet" href="../_shared/app.css">
+<link rel="stylesheet" href="../_shared/nav.css">
+<style>
+  .search { padding: 0 var(--plix-inset-screen) var(--plix-space-2); }
+  .shelves { display: grid; gap: var(--plix-section); padding-top: var(--plix-space-8); }
+  /* the uploader's Tag is stuck on the cover's corner, like a sticker on a photocopy */
+  .cover { position: relative; display: block; margin-bottom: var(--plix-space-6); }
+  .cover .px-avatar { position: absolute; left: calc(var(--plix-space-4) * -1 + var(--plix-space-6)); bottom: calc(var(--plix-space-5) * -1); z-index: 2; }
+  .px-shelf__list { padding-left: var(--plix-shelf-padding-x); padding-bottom: var(--plix-space-4); }
+  .who { overflow-wrap: anywhere; font: var(--plix-type-label-medium-weight) var(--plix-type-label-medium-size)/var(--plix-type-label-medium-line) var(--plix-font-sans); color: var(--plix-ink); }
+  .ranked { display: grid; padding: 0 var(--plix-inset-screen); }
+  .rk { display: grid; grid-template-columns: var(--plix-space-9) var(--plix-list-row-thumb-width) minmax(0, 1fr); gap: var(--plix-space-5); align-items: start; padding: var(--plix-space-5) 0;
+    appearance: none; border: 0; margin: 0; width: 100%; text-align: left; background: transparent; color: inherit; cursor: pointer; border-radius: var(--plix-radius-lg); }
+  .rk + .rk { box-shadow: inset 0 var(--plix-border-hairline) 0 var(--plix-line); }
+  .rk__n { font: var(--plix-type-headline-medium-weight) var(--plix-type-headline-medium-size)/var(--plix-type-headline-medium-line) var(--plix-font-sans); font-variant-numeric: tabular-nums; color: var(--plix-primary); }
+  .rk__body { display: grid; gap: var(--plix-space-1); min-width: 0; }
+  .rk__body .px-tag { justify-self: start; margin-top: var(--plix-space-2); }
+  .t { margin: 0; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font: var(--plix-type-title-small-weight) var(--plix-type-title-small-size)/var(--plix-type-title-small-line) var(--plix-font-sans); }
+  .m { margin: 0; color: var(--plix-ink-muted); font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); font-variant-numeric: tabular-nums; }
+  .rk:focus-visible, .nw:focus-visible { outline: var(--plix-state-focus-ring-width) solid var(--plix-focus); outline-offset: var(--plix-state-focus-ring-offset); }
+  /* New: who shared it leads, then what */
+  .news { display: grid; gap: var(--plix-space-2); padding: 0 var(--plix-inset-screen); }
+  .nw { display: grid; grid-template-columns: auto minmax(0, 1fr) var(--plix-list-row-thumb-width); gap: var(--plix-space-5); align-items: start; padding: var(--plix-space-4) 0;
+    appearance: none; border: 0; margin: 0; width: 100%; text-align: left; background: transparent; color: inherit; cursor: pointer; border-radius: var(--plix-radius-lg); }
+  .nw__who { display: flex; flex-wrap: wrap; gap: 0 var(--plix-space-3); align-items: baseline; }
+  /* the Fresher shelf says who it is for, as in A and C */
+  .shelf-t { min-width: 0; }
+  .shelf-sub { margin: 0; color: var(--plix-ink-muted); font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); }
+  .sec-head { display: flex; align-items: center; justify-content: space-between; gap: var(--plix-space-4); padding: 0 var(--plix-space-2) var(--plix-space-2) var(--plix-inset-screen); }
+</style>
+</head>
+<body>
+<script src="../_shared/icons.js"></script>
+<script src="../_shared/data.js"></script>
+<script src="../_shared/pages.js"></script>
+<script src="../_shared/nav.js"></script>
+<script src="../_shared/app.js"></script>
+<script src="../_shared/common.js"></script>
+<script>
+  const { data, icon, esc } = P;
+  const X = data.explore;
+  const lab = (r) => esc(`${r.title}, ${r.type}, ${P.sizePages(r)}, shared by ${r.by.h}`);
+  const see = (title) => `<button class="px-btn px-btn--text px-sl px-focusable" data-all aria-label="See all: ${esc(title)}">See all</button>`;
+
+  const card = (r) => `<li><button class="px-shelf-card px-focusable" data-res aria-label="${lab(r)}">
+      <span class="cover">${P.paper(r.id, 0, 'paper--m', '')}${P.avatar(r.by, 48, 'px-avatar--cut')}</span>
+      <span class="who">${esc(r.by.h)}</span>
+      <span class="px-shelf-card__title" dir="auto">${esc(r.title)}</span>
+      <span class="px-shelf-card__meta">${P.sizePages(r)} · ${esc(r.uni)}</span></button></li>`;
+  const shelf = (title, list, sub = '') => list.length ? `<section class="px-shelf" aria-label="${esc(title)}"><div class="px-shelf__head"><div class="shelf-t"><h2 class="px-shelf__title">${esc(title)}</h2>${sub ? `<p class="shelf-sub">${esc(sub)}</p>` : ''}</div>${see(title)}</div>
+      <ul class="px-shelf__list">${list.map(card).join('')}</ul></section>` : '';
+  // Popular this week is a real order, so it is numbered; each line thanks a person with a real count
+  const ranked = (title, list) => list.length ? `<section aria-label="${esc(title)}"><div class="sec-head"><h2 class="px-shelf__title">${esc(title)}</h2>${see(title)}</div>
+      <div class="ranked">${list.map((r, i) => `<button class="rk px-sl" data-res aria-label="Number ${i + 1}, ${lab(r)}">
+        <span class="rk__n" aria-hidden="true">${i + 1}</span>${P.paper(r.id, 0, 'paper--s', '')}
+        <span class="rk__body"><span class="t" dir="auto">${esc(r.title)}</span><span class="m">${P.sizePages(r)}${r.helped ? ` · ${P.helped(r.helped)}` : ''}</span>${P.tag(r.by)}</span></button>`).join('')}</div></section>` : '';
+  const news = (title, list) => list.length ? `<section aria-label="${esc(title)}"><div class="sec-head"><h2 class="px-shelf__title">${esc(title)}</h2>${see(title)}</div>
+      <div class="news">${list.map((r) => `<button class="nw px-sl" data-res aria-label="${lab(r)}, ${esc(r.ago || '')}">${P.avatar(r.by, 40)}
+        <span class="rk__body"><span class="nw__who"><span class="who">${esc(r.by.h)}</span><span class="m">${esc(r.ago || '')}</span></span><span class="t" dir="auto">${esc(r.title)}</span><span class="m">${P.sizePages(r)} · ${esc(r.uni)}</span></span>
+        ${P.paper(r.id, 0, 'paper--s', '')}</button>`).join('')}</div></section>` : '';
+
+  P.mount({
+    screen: 'S30', dir: 'b',
+    render: () => `
+      <div class="app-bar"><div class="px-appbar"><h2 class="px-appbar__title t-fade" aria-hidden="true">Explore</h2></div></div>
+      <h1 class="app-largetitle">Explore</h1>
+      <div class="search">${P.exploreSearch()}</div>
+      ${P.finishCard()}
+      <div class="shelves">
+        ${shelf('Fresher shelf', X.fresher, '100-level courses, shared by students')}
+        ${shelf('For you', X.foryou)}
+        ${ranked('Popular this week', X.popular)}
+        ${news('New', X.newest)}
+      </div>
+      <div class="app-pad"></div>`,
+    fab: () => P.fab('Scan', 'scanFilled', 'Scan'),
+    after: P.wireExplore
+  });
+</script>
+</body>
+</html>

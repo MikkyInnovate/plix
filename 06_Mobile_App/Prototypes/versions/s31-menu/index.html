@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Filter menu</title>
+<!-- Plix · three versions of the Results filter menu. Review page only. Nothing goes live until Mikky picks. -->
+<link rel="stylesheet" href="../../../../03_Brand_Identity/shared/design-system/css/fonts.css">
+<link rel="stylesheet" href="../../../../03_Brand_Identity/shared/design-system/css/tokens.css">
+<link rel="stylesheet" href="../../../../03_Brand_Identity/shared/design-system/css/components.css">
+<link rel="stylesheet" href="index.css">
+</head>
+<body class="px-surface">
+<main class="page">
+  <section class="info">
+    <h1>Filter menu</h1>
+    <p class="lead">Tap a chip in the phone. Pick an option and the chip takes its name. Tap outside or press Esc to close.</p>
+    <div class="switch switch--v" role="tablist" aria-label="Versions"></div>
+    <div class="switch switch--m" role="group" aria-label="Names"><button type="button" data-mode="normal" aria-pressed="true">Normal</button><button type="button" data-mode="long" aria-pressed="false">Long names</button></div>
+    <div class="switch switch--t" role="group" aria-label="Theme"><button type="button" data-theme-to="light" aria-pressed="true">Light</button><button type="button" data-theme-to="dark" aria-pressed="false">Dark</button></div>
+    <div class="versions"></div>
+  </section>
+  <section class="stage" aria-label="Phone preview">
+    <iframe id="phone" title="Results screen" width="402" height="874"></iframe>
+  </section>
+</main>
+<script src="index.js"></script>
+</body>
+</html>

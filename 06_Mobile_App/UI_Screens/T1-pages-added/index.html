@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T1 Pages added (tier 1) · Slice 1</title>
+<!-- Phase 06 slice 1 · T1 tier 1 micro over S12: new pages tinted highlight-new for 1.5 s plus the snackbar. Composition copied from S12-document/a-pile.html (not edited). Demo data. -->
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/fonts.css">
+<link rel="stylesheet" href="../_shared/emoji.css">
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/tokens.css">
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/components.css">
+<link rel="stylesheet" href="../_shared/app.css">
+<link rel="stylesheet" href="../_shared/nav.css">
+<link rel="stylesheet" href="../_shared/pile.css">
+<link rel="stylesheet" href="../_shared/doc-head.css">
+<link rel="stylesheet" href="../_shared/slice-1/s1.css">
+</head>
+<body>
+<script src="../_shared/icons.js"></script>
+<script src="../_shared/data.js"></script>
+<script src="../_shared/pages.js"></script>
+<script src="../_shared/nav.js"></script>
+<script src="../_shared/app.js"></script>
+<script src="../_shared/common.js"></script>
+<script src="../_shared/pile.js"></script>
+<script src="../_shared/slice-1/s1.js"></script>
+<script src="../_shared/slice-1/s41.js"></script>
+<script src="../_shared/slice-1/doc.js"></script>
+<script>
+(() => {
+  // T1 · tier 1 (micro): pages added. S12 with the new pages tinted highlight-new for 1.5 s, and the snackbar (t1-pages-added art, 32 dp).
+  // Static frame = the moment inside the 1.5 s hold. Light haptic when the pages land. No emoji, no confetti.
+  // One fresher, one document (PM 2026-11-06): MTH 101 notes is 4 pages after the first class, 5 after one more page, 8 after the next class.
+  // Variants: first (the first document: nowhere to move pages, so only Undo) · one (4 → 5, still a guest) · existing (member, 4 more pages: Undo · Move…) · worst
+  const { v, art } = S1;
+  const { esc } = P;
+  let doc, n, guest;
+  if (v === 'worst') {
+    const W = PlixData.sets.worst.docs; W.forEach((d) => { if (!d.sessions[0].key) P.regDoc(d); });
+    doc = W[1]; n = 4; guest = false;
+    doc.sessions = doc.sessions.concat([{ date: new Date(2026, 10, 6, 9, 0), n, fresh: true }]); doc.pages += n; doc.mb = Math.round((doc.mb + n * 0.18) * 10) / 10; P.regDoc(doc);
+  } else if (v === 'one') { doc = S1.firstDoc([[1, true]]); n = 1; guest = true; }
+  else if (v === 'existing') { doc = S1.firstDoc([[4, true]]); n = 4; guest = false; }
+  else { doc = S1.firstDoc([], true); n = 4; guest = true; }
+  const acts = guest ? ['Undo'] : ['Undo', 'Move…'];
+  // The message clamps to 2 lines; a long title ellipsises inside it (DS: a snackbar is 2 lines at most).
+  const snack = `<div class="app-snack px-snackbar s1-snack2" role="status">${art('t1-pages-added')}<span class="px-snackbar__msg" dir="auto">Added ${P.pages(n)} to ${esc(doc.title)}</span><span class="px-snackbar__acts">${acts.map((a) => `<button type="button" class="px-snackbar__act px-sl px-focusable">${a}</button>`).join('')}</span></div>`;
+  // The frame opens at the newest class so every new page shows above the snackbar (inspector #18); the app bar carries the title.
+  S1.docScreen({ screen: 'T1', doc, guest, tint: true, snack, scrollTo: n > 3 ? '.px-session' : '' });
+})();
+</script>
+</body>
+</html>

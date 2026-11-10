@@ -1,0 +1,67 @@
+{
+ "source": "npm @mingcute/svg 3.1.0 (core-regular/, core-filled/)",
+ "files": {
+  "book-6": {
+   "line": "core-regular/book-6.svg",
+   "fill": "core-filled/book-6.svg"
+  },
+  "compass": {
+   "line": "core-regular/compass.svg",
+   "fill": "core-filled/compass.svg"
+  },
+  "chart-bar": {
+   "line": "core-regular/chart-bar.svg",
+   "fill": "core-filled/chart-bar.svg"
+  },
+  "scan": {
+   "line": "core-regular/scan.svg",
+   "fill": "core-filled/scan.svg"
+  },
+  "circle-user": {
+   "line": "core-regular/circle-user.svg",
+   "fill": "core-filled/circle-user.svg"
+  },
+  "search": {
+   "line": "core-regular/search.svg"
+  },
+  "sort-descending": {
+   "line": "core-regular/sort-descending.svg"
+  },
+  "more-2": {
+   "line": "core-regular/more-2.svg"
+  },
+  "arrow-left": {
+   "line": "core-regular/arrow-left.svg"
+  },
+  "folder": {
+   "line": "core-regular/folder.svg"
+  },
+  "download": {
+   "line": "core-regular/download.svg"
+  },
+  "share-2": {
+   "line": "core-regular/share-2.svg"
+  },
+  "delete-2": {
+   "line": "core-regular/delete-2.svg"
+  },
+  "settings-3": {
+   "line": "core-regular/settings-3.svg"
+  },
+  "notification": {
+   "line": "core-regular/notification.svg"
+  },
+  "add": {
+   "line": "core-regular/add.svg"
+  },
+  "check": {
+   "line": "core-regular/check.svg"
+  },
+  "trophy": {
+   "line": "core-regular/trophy.svg"
+  }
+ },
+ "licence_files": [
+  "LICENSE"
+ ]
+}

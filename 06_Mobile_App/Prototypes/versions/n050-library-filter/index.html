@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Library filter, three ways</title>
+<!-- Plix · n050 Library filter, three versions. Nothing goes live until Mikky picks. -->
+<link rel="stylesheet" href="../../../../03_Brand_Identity/shared/design-system/css/fonts.css">
+<link rel="stylesheet" href="../../../../03_Brand_Identity/shared/design-system/css/tokens.css">
+<link rel="stylesheet" href="index.css">
+</head>
+<body>
+<main class="page">
+  <section class="info">
+    <h1>Library filter, three ways</h1>
+    <p class="lead">Four options, one row. Tap through each in the phone, then pick the one you want.</p>
+    <div class="tabs" role="tablist" aria-label="Version"></div>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="Phone width" data-widths>
+        <span>Width</span><button type="button" data-w="360" aria-pressed="false">360</button><button type="button" data-w="402" aria-pressed="true">402</button><button type="button" data-w="440" aria-pressed="false">440</button>
+      </div>
+      <div class="seg" role="group" aria-label="Text size" data-text>
+        <span>Text</span><button type="button" data-big="0" aria-pressed="true">Standard</button><button type="button" data-big="1" aria-pressed="false">Larger</button>
+      </div>
+    </div>
+    <div class="versions"></div>
+  </section>
+  <section class="stage" aria-label="Phone preview">
+    <iframe id="phone" title="Library screen" width="402" height="874"></iframe>
+  </section>
+</main>
+<script src="index.js"></script>
+</body>
+</html>

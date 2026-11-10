@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ICON Earned an app icon · Plix</title>
+<!-- Phase 06 slice 3 · ICON, the earned-icon moment (tier 3), over the current screen (here: Me). celebration.md "The earned-icon moment":
+     the earned icon at 160 dp in the moment card, "You earned the {icon} icon 🎉", "{reason}. It's in Settings › App icon.", Use it / Not now. The icon stays earned either way.
+     v=two: two icons at once are named together. v=push: the push (no emoji). Demo data only. -->
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/fonts.css">
+<link rel="stylesheet" href="../_shared/emoji.css">
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/tokens.css">
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/components.css">
+<link rel="stylesheet" href="../_shared/app.css">
+<link rel="stylesheet" href="../_shared/nav.css">
+<link rel="stylesheet" href="../_shared/pile.css">
+<link rel="stylesheet" href="../_shared/slice-3/s3.css">
+</head>
+<body>
+<script src="../_shared/icons.js"></script>
+<script src="../_shared/data.js"></script>
+<script src="../_shared/slice-3/data-s3.js"></script>
+<script src="../_shared/pages.js"></script>
+<script src="../_shared/nav.js"></script>
+<script src="../_shared/app.js"></script>
+<script src="../_shared/common.js"></script>
+<script src="../_shared/pile.js"></script>
+<script src="../_shared/slice-3/s3.js"></script>
+<script src="../_shared/slice-3/s60.js"></script>
+<script>
+  const { v, ICONS } = S3;
+  // ?icon=<key>: the moment for any earned icon (its name and reason from S3.ICONS); Blep by default. v=two: two at once.
+  const one = ICONS.find((i) => i.k === S3.q.get('icon')) || ICONS.find((i) => i.k === 'blep');
+  const peek = ICONS.find((i) => i.k === 'peek'), dog = ICONS.find((i) => i.k === 'dogear');
+  const two = v === 'two';
+  const moment = `<div class="app-overlay app-overlay--scrim app-overlay--center" data-dismiss-overlay>
+    <div class="px-moment" role="dialog" aria-modal="true" aria-labelledby="m-t" aria-describedby="m-b">
+      ${two ? `<div class="app-moment-icons"><img src="${peek.src}" alt=""><img src="${dog.src}" alt=""></div>` : `<img class="app-moment-icon" src="${one.src}" alt="">`}
+      <p class="px-moment__head" id="m-t">${two ? 'You earned the Peek and Dog-ear icons' : `You earned the ${one.name} icon`} <span aria-hidden="true">🎉</span></p>
+      <p class="px-moment__body" id="m-b">${two ? "Your first resource is live, and you've published 10 resources. They're in Settings › App icon." : `${one.reason}. It's in Settings › App icon.`}</p>
+      <div class="app-moment-actions">${S3.btn('filled', two ? 'See icons' : 'Use it', { block: true, go: two ? '../S62-settings/index.html' : `../S62-icon-launcher-earn/index.html?v=launcher&icon=${one.k}` })}${S3.btn('text', 'Not now', { block: true, attrs: ' data-dismiss-overlay' })}</div>
+    </div></div>`;
+  S60({ screen: 'ICON', overlay: v === 'push' ? '' : moment, push: v === 'push' ? { title: `You earned the ${one.name} icon`, body: `${one.reason}. It's in Settings › App icon.`, large: one.src } : null });
+</script>
+</body>
+</html>

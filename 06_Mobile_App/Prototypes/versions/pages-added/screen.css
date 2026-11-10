@@ -1,0 +1,53 @@
+/* Pages added, three versions over the real S12 page grid. Tokens only. Page shell copied from S12-document/a-pile.html. */
+.hero { display: grid; grid-template-columns: minmax(0, 46%) minmax(0, 1fr); gap: var(--plix-space-6); align-items: end; padding: var(--plix-space-2) var(--plix-inset-screen) 0; }
+.hero__info { display: grid; gap: var(--plix-space-3); align-content: end; min-width: 0; padding-bottom: var(--plix-space-4); }
+.hero__title { margin: 0; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; font: var(--plix-type-headline-medium-weight) var(--plix-type-headline-medium-size)/var(--plix-type-headline-medium-line) var(--plix-font-sans); letter-spacing: var(--plix-type-headline-medium-tracking); }
+.hero__count { margin: var(--plix-space-2) 0 0; font: var(--plix-type-display-small-weight) var(--plix-type-display-small-size)/var(--plix-type-display-small-line) var(--plix-font-sans); letter-spacing: var(--plix-type-display-small-tracking); font-variant-numeric: tabular-nums; }
+.hero__count small { display: block; font: var(--plix-type-body-medium-weight) var(--plix-type-body-medium-size)/var(--plix-type-body-medium-line) var(--plix-font-sans); color: var(--plix-ink-muted); letter-spacing: 0; }
+.hero__meta { margin: 0; color: var(--plix-ink-muted); font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); font-variant-numeric: tabular-nums; }
+.hero__flags { display: flex; flex-wrap: wrap; gap: var(--plix-space-2) var(--plix-space-4); align-items: center; font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); color: var(--plix-ink-muted); }
+.actions { display: flex; flex-wrap: wrap; gap: var(--plix-space-4); padding: var(--plix-space-7) var(--plix-inset-screen) var(--plix-space-4); }
+.actions .px-btn { flex: 1 1 auto; }
+.nw { white-space: nowrap; }
+.px-appbar__title { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.grid { padding: 0 var(--plix-inset-screen); }
+.grid .px-page .paper { width: 100%; }
+
+/* this review's neutral ground (Mikky: white and near-black, no outlines). Role swaps only; the live screen is unchanged. */
+body.app { --plix-focus: var(--plix-ink); }
+.actions .px-btn { background: var(--plix-surface-container-low); color: var(--plix-ink); box-shadow: none; }
+
+/* the moving parts: JS writes transform and opacity, nothing else */
+.added-tile, .added-head, .added-sheet { transform-origin: 50% 50%; }
+
+/* shared action buttons */
+.added-act { appearance: none; border: 0; margin: 0; background: none; color: var(--plix-ink); cursor: pointer; min-height: var(--plix-touch-target); padding: 0 var(--plix-space-4); border-radius: var(--plix-radius-full); white-space: nowrap;
+  font: var(--plix-type-label-large-weight) var(--plix-type-label-large-size)/var(--plix-type-label-large-line) var(--plix-font-sans);
+  transition: background-color var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing); }
+.added-act:active { background: var(--plix-surface-container); }
+
+/* A and B: the bar sits on Scan's line, to its left, so it never covers Scan or the nav */
+.added-bar { --bar-bg: var(--plix-surface); position: fixed; z-index: 4; left: var(--pn-margin); right: calc(var(--pn-margin) + var(--pn-scan) + var(--plix-space-5)); bottom: calc(var(--pn-clear) + var(--pn-lift)); box-sizing: border-box; min-height: var(--pn-scan);
+  display: flex; align-items: center; gap: var(--plix-space-2); padding: var(--plix-space-1) var(--plix-space-2) var(--plix-space-1) var(--plix-space-7); border-radius: var(--plix-radius-full); background: var(--bar-bg); color: var(--plix-ink); box-shadow: var(--plix-nav-capsule-shadow); }
+[data-theme="dark"] .added-bar { --bar-bg: var(--plix-surface-container-low); }
+.added-bar__msg { flex: 1 1 auto; min-width: 0; font: var(--plix-type-title-small-weight) var(--plix-type-title-small-size)/var(--plix-type-title-small-line) var(--plix-font-sans); font-variant-numeric: tabular-nums; }
+.added-bar__acts { display: flex; flex: none; }
+.added-bar .added-act { padding: 0 var(--plix-space-4); }
+
+/* B: the stack. A sheet is a real page, sized from the page-grid ratio, each one stepped up and right */
+.v-b .added-bar { padding-inline-start: var(--plix-space-5); gap: var(--plix-space-4); touch-action: none; cursor: grab; }
+.v-b .added-bar:active { cursor: grabbing; }
+.added-stack { position: relative; flex: none; width: calc(var(--plix-space-8) + var(--plix-space-1) * 4); height: calc(var(--plix-space-8) * var(--plix-page-grid-tile-ratio) + var(--plix-space-1) * 4); }
+.added-sheet { position: absolute; left: calc(var(--plix-space-1) * var(--i)); bottom: calc(var(--plix-space-1) * var(--i)); width: var(--plix-space-8); }
+.added-sheet .paper { display: block; width: 100%; border-radius: var(--plix-radius-xs); }
+
+/* C: the session row carries the confirmation; the new pages' numbers are marked */
+.added-head { grid-column: 1 / -1; display: flex; align-items: center; gap: var(--plix-space-4); min-height: var(--plix-touch-target); color: var(--plix-session-divider-fg); }
+.added-head__label { flex: none; white-space: nowrap; font: var(--plix-type-label-medium-weight) var(--plix-type-label-medium-size)/var(--plix-type-label-medium-line) var(--plix-font-sans); font-variant-numeric: tabular-nums; }
+.added-head__label b { color: var(--plix-ink); font-weight: inherit; }
+.added-head__rule { flex: 1; min-width: var(--plix-space-4); height: var(--plix-session-divider-line-width); background: var(--plix-session-divider-line); }
+.added-pill { flex: none; display: flex; align-items: center; border-radius: var(--plix-radius-full); background: var(--plix-surface-container-low); padding: 0 var(--plix-space-2); }
+.added-pill .added-act { min-height: var(--plix-space-10); padding: 0 var(--plix-space-4); }
+.v-c .added-tile .px-page__n { padding: 0 var(--plix-space-3); border-radius: var(--plix-radius-full); background: var(--plix-surface-container-high); color: var(--plix-ink); }
+
+@media (prefers-reduced-motion: reduce) { .added-act { transition: none; } .v-b .added-bar { touch-action: auto; } }

@@ -1,0 +1,123 @@
+/* Plix · nav round (2026-11-05) · the floating capsule + detached round Scan, three versions.
+   Structure from Mikky's two pins (refs-mikky/); the glass is not taken. Flat: a solid surface token, a hairline and a flat offset shadow.
+   Tokens only (var(--plix-*)). Local --cap-* knobs are named sizes from the spacing scale; each one is logged in TOKEN-REQUESTS.md as component.nav-capsule.
+   Load after tokens.css + components.css. */
+
+.cap-row {
+  --cap-h: var(--plix-space-13);          /* 64: capsule height (V1, V3) */
+  --cap-scan: var(--plix-space-13);       /* 64: round Scan, same height as the capsule (pin 1) */
+  --cap-pad: var(--plix-space-2);         /* 4: capsule inner padding */
+  --cap-gap: var(--plix-space-4);         /* 8: capsule to Scan */
+  --cap-margin: var(--plix-space-6);      /* 16: = fab-margin and inset-screen */
+  --cap-above-gesture: var(--plix-space-5); /* 12: clear of the gesture handle */
+  display: flex; align-items: center; justify-content: space-between; gap: var(--cap-gap);
+  padding: 0 var(--cap-margin); pointer-events: none; }
+.cap-row > * { pointer-events: auto; }
+.cap-row--v2 { --cap-h: var(--plix-space-12); --cap-scan: var(--plix-space-12); } /* 56: icon-only capsule + compact Scan */
+
+/* ---------- the capsule ---------- */
+.cap { position: relative; display: flex; align-items: stretch; height: var(--cap-h); padding: var(--cap-pad); border-radius: var(--plix-radius-full);
+  background: var(--plix-nav-bar-bg); box-shadow: inset 0 0 0 var(--plix-border-hairline) var(--plix-line), var(--plix-elevation-2); flex: none; }
+/* V1 + V3: fixed width, so a tab never moves under the thumb (also when Scan leaves) */
+.cap-row--v1 .cap, .cap-row--v3 .cap { width: calc(100% - var(--cap-scan) - var(--cap-gap)); }
+.cap-row.no-scan.cap-row--v1, .cap-row.no-scan.cap-row--v3 { justify-content: flex-start; }
+/* V2: hugs its content and re-centres when Scan leaves */
+.cap-row--v2.no-scan { justify-content: center; }
+
+/* RULE EXCEPTION, shown once on the board so Mikky can judge it (V1 only): glass. A semi-opaque surface over a 24 px backdrop blur.
+   Plix bans blur everywhere except the Lift; this is not a shipping value. */
+.cap.is-glass { background: color-mix(in srgb, var(--plix-nav-bar-bg) 68%, transparent); -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px); }
+
+/* ---------- tabs ---------- */
+.cap-tab { appearance: none; border: 0; margin: 0; background: none; cursor: pointer; position: relative; isolation: isolate; min-width: var(--plix-touch-target);
+  display: grid; justify-items: center; align-content: center; gap: var(--plix-space-1); padding: 0 var(--plix-space-3); border-radius: var(--plix-radius-full);
+  color: var(--plix-nav-bar-rest-label-color); font: var(--plix-nav-bar-rest-label-weight) var(--plix-type-label-medium-size)/var(--plix-type-label-medium-line) var(--plix-font-sans);
+  letter-spacing: var(--plix-type-label-medium-tracking); white-space: nowrap; -webkit-tap-highlight-color: transparent; }
+.cap-row--v1 .cap-tab, .cap-row--v3 .cap-tab { flex: 1 1 auto; }
+.cap-tab:focus-visible { outline: var(--plix-state-focus-ring-width) solid var(--plix-focus); outline-offset: calc(var(--plix-space-1) * -1); }
+/* lens = ::before, state layer = ::after (press is the state layer only: the Lift squish stays Scan's alone) */
+.cap-tab::before, .cap-tab::after { content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: -1; pointer-events: none; }
+.cap-tab::before { opacity: 0; transform: scale(0.92);
+  transition: opacity var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing), transform var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing); }
+.cap-tab::after { background: currentColor; opacity: 0; transition: opacity var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing); }
+.cap-tab:active::after, .cap-tab.is-pressed::after { opacity: var(--plix-state-pressed); }
+@media (hover: hover) and (pointer: fine) { .cap-tab:hover::after { opacity: var(--plix-state-hover); } }
+.cap-tab[aria-selected="true"]::before { opacity: 1; transform: none; }
+.cap-tab[aria-selected="true"] { font-weight: var(--plix-nav-bar-selected-label-weight); }
+
+.cap-ico { position: relative; display: grid; width: var(--plix-nav-bar-icon-size); height: var(--plix-nav-bar-icon-size); color: var(--plix-nav-bar-rest-icon-color); }
+.cap-ico > .off, .cap-ico > .on { grid-area: 1 / 1; display: grid; place-items: center; width: 100%; height: 100%; }
+.cap-ico svg { width: 100%; height: 100%; }
+.cap-ico > .on { display: none; }
+.cap-ico > .tag { grid-area: 1 / 1; display: grid; place-items: center; }
+.cap-tab[aria-selected="true"] .cap-ico > .on { display: grid; }
+.cap-tab[aria-selected="true"] .cap-ico > .off { display: none; }
+.cap-ico .px-nav__me { place-self: center; }
+.cap-tab[aria-selected="true"] .cap-ico { color: var(--plix-nav-bar-selected-icon-color); }
+
+/* ---------- V1 · Labelled capsule: neutral lens (lighter in dark), Orchid icon + label ---------- */
+.cap-row--v1 .cap-tab::before { background: var(--plix-surface-container); }
+[data-theme="dark"] .cap-row--v1 .cap-tab::before { background: var(--plix-surface-container-high); }
+.cap-row--v1 .cap-tab[aria-selected="true"] { color: var(--plix-primary); }
+.cap-row--v1 .cap-tab[aria-selected="true"] .px-nav__me, .cap-row--v3 .cap-tab[aria-selected="true"] .px-nav__me {
+  box-shadow: 0 0 0 var(--plix-border-strong) var(--plix-surface), 0 0 0 calc(var(--plix-border-strong) * 2) var(--plix-primary); }
+
+/* ---------- V2 · Expandable capsule: icon-only tabs, the active one opens to icon + label in a tonal lens ---------- */
+.cap-row--v2 .cap-tab { grid-auto-flow: column; gap: var(--plix-space-3); padding: 0 var(--plix-space-6) 0 var(--plix-space-5); }
+.cap-row--v2 .cap-tab[aria-selected="false"] { width: var(--plix-touch-target); padding: 0; }
+.cap-row--v2 .cap-tab[aria-selected="false"] .cap-lbl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.cap-row--v2 .cap-tab::before { background: var(--plix-primary-container); }
+.cap-row--v2 .cap-tab[aria-selected="true"], .cap-row--v2 .cap-tab[aria-selected="true"] .cap-ico { color: var(--plix-on-primary-container); }
+.cap-row--v2 .cap-tab[aria-selected="true"] .px-nav__me { box-shadow: 0 0 0 var(--plix-border-strong) var(--plix-primary-container), 0 0 0 calc(var(--plix-border-strong) * 2) var(--plix-on-primary-container); }
+/* the open lens carries the count after its label, so the badge never sits between icon and label; closed tabs keep it on the icon */
+.cap-inline-badge { display: none; }
+.cap-row--v2 .cap-tab[aria-selected="true"] .cap-inline-badge { display: inline-grid; }
+.cap-row--v2 .cap-tab[aria-selected="true"] .cap-ico .px-badge { display: none; }
+/* a two- or three-digit count widens its closed tab, so "99+" never spills into the next one */
+.cap-row--v2 .cap-tab--wide[aria-selected="false"] { width: auto; padding: 0 var(--plix-space-7) 0 var(--plix-space-5); }
+/* scrolled down: the capsule condenses to the active tab only; Scan stays */
+.cap-row--v2.is-condensed .cap-tab[aria-selected="false"] { display: none; }
+
+/* ---------- V3 · Sticker lens: the active tab becomes a die-cut Tag sticker (Tag corner, white cut, flat Orchid offset) and turns -8 deg, icon and label with it,
+   the way the Tag sticker turns its handle. The capsule takes surface-container so the white cut edge reads at arm's length.
+   Size: 42 dp tall (icon 24 + 2 + label 16); with the -8 deg turn, the 3 dp cut and the 2, 3 offset it stays inside the 64 dp capsule. ---------- */
+.cap-row--v3 .cap { background: var(--plix-surface-container); }
+.cap-row--v3 .cap-tab { --lens-h: calc(var(--plix-space-11) - var(--plix-space-3)); transition: transform var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing); }
+.cap-row--v3 .cap-tab::before { inset: calc((100% - var(--lens-h)) / 2) var(--plix-space-1); border-radius: calc(var(--lens-h) * var(--plix-tag-radius-ratio)); background: var(--plix-sticker-backing);
+  box-shadow: 0 0 0 var(--plix-border-cut-large) var(--plix-sticker-cut), 2px 3px 0 var(--plix-border-cut-large) var(--plix-sticker-shadow); } /* 2px 3px = elevation.level2 offset; spread = the cut */
+.cap-row--v3 .cap-tab[aria-selected="true"] { color: var(--plix-ink); transform: translateY(calc(var(--plix-space-1) / -2)) rotate(var(--plix-tag-tilt)); }
+.cap-row--v3 .cap-tab[aria-selected="true"]::after { inset: calc((100% - var(--lens-h)) / 2) var(--plix-space-1); border-radius: calc(var(--lens-h) * var(--plix-tag-radius-ratio)); }
+/* Me, signed in: the sticker takes the person's own Tag colour, so the active Me tab is literally a bigger Tag */
+.cap-row--v3 .cap-tab--tag[aria-selected="true"]::before { background: var(--tag-bg); }
+.cap-row--v3 .cap-tab--tag[aria-selected="true"] { color: var(--tag-on); }
+.cap-row--v3 .cap-tab--tag[aria-selected="true"] .px-nav__me { box-shadow: none; }
+
+/* ---------- badges inside the capsule (CR-13: primary, never red, surface ring) ---------- */
+.cap-ico .px-badge { z-index: 1; }
+
+/* ---------- Scan: round, detached, the only Orchid 500 control ---------- */
+.cap-scan.px-fab { width: var(--cap-scan); height: var(--cap-scan); max-width: none; padding: 0; justify-content: center; flex: none; }
+.cap-scan.px-fab svg { width: var(--plix-fab-icon-size); height: var(--plix-fab-icon-size); }
+/* V3: a round sticker. The flat sticker finish replaces the Lift here (rule exception, logged) */
+.cap-row--v3 .cap-scan.px-fab { width: calc(var(--cap-scan) - var(--plix-border-cut-large) * 2); height: calc(var(--cap-scan) - var(--plix-border-cut-large) * 2);
+  margin: 0 var(--plix-border-cut-large); border: 0; background: var(--plix-brand);
+  box-shadow: 0 0 0 var(--plix-border-cut-large) var(--plix-sticker-cut), 3px 4px 0 var(--plix-border-cut-large) var(--plix-sticker-shadow); }
+.cap-row--v3 .cap-scan.px-fab:active, .cap-row--v3 .cap-scan.px-fab.is-pressed { transform: translate(2px, 3px);
+  box-shadow: 0 0 0 var(--plix-border-cut-large) var(--plix-sticker-cut), 1px 1px 0 var(--plix-border-cut-large) var(--plix-sticker-shadow); }
+@media (hover: hover) and (pointer: fine) { .cap-row--v3 .cap-scan.px-fab:hover:not(:active) { transform: none; box-shadow: 0 0 0 var(--plix-border-cut-large) var(--plix-sticker-cut), 3px 4px 0 var(--plix-border-cut-large) var(--plix-sticker-shadow); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .cap-tab::before { transform: none; transition: opacity var(--plix-motion-reduced-duration) linear; }
+  .cap-row--v3 .cap-tab { transition: none; }
+}
+
+/* ---------- inside the live S10 shell (screen.html) ---------- */
+body.app.cap-app { grid-template-rows: var(--plix-space-8) minmax(0, 1fr); }
+.cap-app .app-bottom { position: absolute; left: 0; right: 0; bottom: 0; background: transparent; pointer-events: none; z-index: 5; }
+.cap-app .app-bottom .cap-row { margin-bottom: var(--cap-above-gesture); }
+.cap-app .app-gesture { pointer-events: none; }
+.cap-app .app-pad { height: calc(var(--plix-list-bottom-pad-under-fab) + var(--plix-space-7)); } /* 108 = gesture 16 + 12 + capsule 64 + 16 */
+.cap-app .app-snack { bottom: calc(var(--plix-space-6) + var(--plix-space-5) + var(--plix-space-13) + var(--plix-snackbar-margin)); }
+/* gesture handle (from _shared/nav.css): Android gesture nav sits over edge-to-edge content */
+.app-gesture { height: var(--plix-space-6); display: grid; place-items: center; }
+.app-gesture i { display: block; width: 108px; height: var(--plix-space-2); border-radius: var(--plix-radius-full); background: var(--plix-ink); opacity: 0.5; }

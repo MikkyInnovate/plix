@@ -1,0 +1,613 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plix design system</title>
+<!-- LOCKED document template (same as foundations/icons and 05b routes): Bricolage Grotesque 800 + Plus Jakarta Sans for the document.
+     Everything inside the phone frames is the real system: Plix Sans + css/tokens.css + css/components.css, icons from the icon set. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/components.css">
+<style>
+  :root { --d-brand:#1A151A; --d-accent:#B04FA8; --d-paper:#F6F3F5; --d-rule:#E4DEE2; --d-desk:#0b0b0d; --d-mut:#5d5860; color-scheme: light; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--d-desk); font: 400 15px/1.5 "Plus Jakarta Sans", system-ui, sans-serif; color: var(--d-brand); -webkit-font-smoothing: antialiased; }
+  body { overflow-x: hidden; }
+  .bar { position: sticky; top: 0; z-index: 50; display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; justify-content: center; padding: 12px 16px; background: rgba(11,11,13,.84); backdrop-filter: blur(14px); }
+  .bar a { color: #d4d4d8; text-decoration: none; font-size: 13px; font-weight: 500; padding: 8px 12px; border-radius: 999px; }
+  .bar a:hover, .bar a:focus-visible { background: rgba(255,255,255,.1); color: #fff; outline: none; }
+  .bar .sep { width: 1px; height: 18px; background: rgba(255,255,255,.15); margin: 0 4px; }
+
+  .sheet { width: min(1440px, calc(100vw - 48px)); margin: 28px auto; background: #fff; border-radius: 28px; padding: 40px 4.4% 56px; box-shadow: 0 40px 90px -40px rgba(0,0,0,.8); }
+  .run { display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; padding-bottom: 14px; border-bottom: 1px solid var(--d-rule);
+    font: 500 clamp(12px, 1.1vw, 16px)/1 "Plus Jakarta Sans", sans-serif; text-transform: uppercase; letter-spacing: -.01em; }
+  .run span:nth-child(2) { text-align: center; } .run span:nth-child(3) { text-align: right; }
+  .whead { display: grid; grid-template-columns: 1fr 1fr; gap: 4%; align-items: end; padding: 44px 0 32px; }
+  h1 { margin: 0; font: 800 clamp(40px, 5vw, 76px)/.92 "Bricolage Grotesque", sans-serif; text-transform: uppercase; letter-spacing: -.045em; }
+  .cover h1 { font-size: clamp(48px, 7vw, 108px); }
+  .lede { margin: 0; max-width: 62ch; font-size: clamp(13px, 1.05vw, 15px); color: var(--d-mut); }
+  .note { font-size: 12.5px; color: var(--d-mut); margin: 10px 0 0; max-width: 70ch; }
+  code { font: 500 .9em ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--d-paper); padding: 1px 5px; border-radius: 4px; color: var(--d-brand); }
+  h3 { margin: 0 0 12px; font: 600 12px/1.2 "Plus Jakarta Sans", sans-serif; text-transform: uppercase; letter-spacing: .01em; }
+  .cap { font: 500 11px/1.25 "Plus Jakarta Sans", sans-serif; text-transform: uppercase; letter-spacing: .01em; color: var(--d-mut); margin: 0 0 8px; }
+  .exp { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 22px; }
+  .exp a { display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 999px; font: 600 13px/1 "Plus Jakarta Sans", sans-serif; text-decoration: none; color: var(--d-brand); box-shadow: inset 0 0 0 1px var(--d-rule); }
+  .exp a.primary { background: var(--d-brand); color: #fff; box-shadow: none; }
+  .exp a:hover { box-shadow: inset 0 0 0 1px var(--d-brand); } .exp a.primary:hover { background: #000; }
+  .exp a:focus-visible, .bar a:focus-visible, .dbtn:focus-visible { outline: 2px solid var(--d-accent); outline-offset: 2px; }
+  .panel { background: var(--d-paper); border-radius: 6px; padding: 20px; min-width: 0; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .dbtn { appearance: none; border: 0; cursor: pointer; padding: 9px 14px; border-radius: 999px; background: #fff; color: var(--d-brand); box-shadow: inset 0 0 0 1px var(--d-rule); font: 600 12.5px/1 "Plus Jakarta Sans", sans-serif; }
+  .dbtn:hover { box-shadow: inset 0 0 0 1px var(--d-brand); } .dbtn.on { background: var(--d-brand); color: #fff; box-shadow: none; }
+
+  /* phone frames: 360 dp wide, the real system inside */
+  .frames { display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start; }
+  .fwrap { width: 360px; max-width: 100%; }
+  .phone { width: 100%; border-radius: 20px; overflow: hidden; box-shadow: 0 0 0 1px var(--d-rule); position: relative; }
+  .phone[data-theme="dark"] { box-shadow: 0 0 0 1px #2b252a; }
+  .pad { padding: 16px; display: grid; gap: 14px; }
+  .lab { font: 500 10.5px/1.2 "Plus Jakarta Sans", sans-serif; text-transform: uppercase; letter-spacing: .02em; color: var(--plix-ink-muted); margin: 6px 0 -6px; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .stack { display: grid; gap: 10px; }
+  .side { flex: 1 1 280px; min-width: 0; }
+
+  /* cover */
+  .cover-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 4%; padding-top: 44px; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 6%; font: 500 clamp(11px, .95vw, 13.5px)/1.3 "Plus Jakarta Sans", sans-serif; text-transform: uppercase; margin-bottom: 24px; }
+  .cols ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+  .cols li { position: relative; padding-left: 12px; }
+  .cols li::before { content: ""; position: absolute; left: 0; top: .45em; width: 4px; height: 4px; background: var(--d-accent); }
+  .hero { background: var(--plix-orchid-500); border-radius: 6px; padding: 36px 28px; margin-top: 36px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 360px)); justify-content: center; gap: 28px; }
+  .hero .phone { box-shadow: none; }
+  .tiers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 18px; }
+  .tiers div { background: var(--d-paper); border-radius: 6px; padding: 14px; font-size: 12.5px; color: var(--d-mut); }
+  .tiers b { display: block; color: var(--d-brand); font: 600 12px/1.2 "Plus Jakarta Sans", sans-serif; text-transform: uppercase; margin-bottom: 6px; }
+  .tiers code { font-size: 11px; }
+
+  /* colour */
+  .roles { display: grid; gap: 4px; }
+  .role { display: grid; grid-template-columns: 34px 1fr auto; gap: 10px; align-items: center; font: 400 12.5px/1.2 "Plus Jakarta Sans", sans-serif; }
+  .role i { width: 34px; height: 24px; border-radius: 4px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.08); }
+  .role span:last-child { font: 500 11px/1 ui-monospace, Menlo, monospace; color: var(--d-mut); }
+  .role b { font-weight: 600; }
+  table.ct { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  .ct th { text-align: left; font: 600 10.5px/1.2 "Plus Jakarta Sans", sans-serif; text-transform: uppercase; color: var(--d-mut); padding: 6px 8px; border-bottom: 1px solid var(--d-rule); }
+  .ct td { padding: 6px 8px; border-bottom: 1px solid var(--d-rule); vertical-align: middle; }
+  .ct .pair { display: inline-flex; align-items: center; justify-content: center; min-width: 54px; height: 24px; padding: 0 8px; border-radius: 4px; font: 700 12px/1 "Plix Sans", sans-serif; }
+  .ct .r { font: 600 12.5px/1 ui-monospace, Menlo, monospace; text-align: right; }
+  .ok { color: #1E7F55; font-weight: 600; } .bad { color: #C42B3A; font-weight: 700; }
+  .tagrow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+  .tagcell { display: grid; gap: 6px; justify-items: start; font: 500 11px/1.2 ui-monospace, Menlo, monospace; color: var(--d-mut); }
+  .scroll-x { overflow-x: auto; }
+
+  /* type */
+  .tspec { display: grid; grid-template-columns: 190px 1fr; gap: 6px 24px; align-items: baseline; }
+  .tspec .meta { font: 500 11.5px/1.3 ui-monospace, Menlo, monospace; color: var(--d-mut); }
+  .tspec .meta b { display: block; font: 600 12px/1.3 "Plus Jakarta Sans", sans-serif; color: var(--d-brand); }
+  .tspec .s { color: #1A151A; padding: 10px 0; border-bottom: 1px solid var(--d-rule); overflow-wrap: anywhere; }
+
+  /* shape */
+  .spc { display: grid; gap: 6px; }
+  .spc div { display: grid; grid-template-columns: 70px 1fr; align-items: center; gap: 10px; font: 500 11.5px/1 ui-monospace, Menlo, monospace; color: var(--d-mut); }
+  .spc i { display: block; height: 14px; background: var(--plix-orchid-300); border-radius: 2px; }
+  .rad { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .rad div { display: grid; gap: 8px; justify-items: center; font: 500 11px/1.25 "Plus Jakarta Sans", sans-serif; color: var(--d-mut); text-align: center; }
+  .rad i { width: 72px; height: 72px; background: #fff; box-shadow: inset 0 0 0 1.5px #1A151A; }
+  .rhyme { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: center; }
+  .rhyme img { width: 100%; max-width: 240px; height: auto; display: block; margin: 0 auto; }
+  .elev { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .elev .box { height: 74px; border-radius: var(--plix-radius-card); background: var(--plix-surface); display: grid; place-items: center; font: 600 12px/1.2 "Plix Sans", sans-serif; color: var(--plix-ink); text-align: center; padding: 0 8px; }
+
+  /* motion */
+  .curves { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+  .curve { background: #fff; border-radius: 6px; padding: 12px; display: grid; gap: 8px; cursor: pointer; border: 0; text-align: left; font: inherit; color: inherit; }
+  .curve:focus-visible { outline: 2px solid var(--d-accent); outline-offset: 2px; }
+  .curve svg { width: 100%; height: auto; overflow: visible; }
+  .curve b { font: 600 12px/1.2 "Plus Jakarta Sans", sans-serif; } .curve span { font: 500 11px/1.3 ui-monospace, Menlo, monospace; color: var(--d-mut); }
+  .track { height: 28px; position: relative; border-radius: 4px; background: var(--d-paper); }
+  .track i { position: absolute; left: 4px; top: 4px; width: 20px; height: 20px; border-radius: 6px; background: var(--plix-orchid-500); transform: rotate(-8deg); }
+  table.plain { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .plain th, .plain td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--d-rule); vertical-align: top; }
+  .plain th { font: 600 10.5px/1.2 "Plus Jakarta Sans", sans-serif; text-transform: uppercase; color: var(--d-mut); }
+  .plain td code { font-size: 11.5px; overflow-wrap: anywhere; }
+  .grid2 > *, .grid3 > * { min-width: 0; }
+
+  /* nav demo */
+  .demo-phone { height: 600px; display: grid; grid-template-rows: auto 1fr; position: relative; }
+  .appbar { height: 64px; display: flex; align-items: center; justify-content: space-between; padding: 0 8px 0 16px; }
+  .appbar h4 { margin: 0; font: var(--plix-type-headline-large-weight) var(--plix-type-headline-large-size)/var(--plix-type-headline-large-line) var(--plix-font-sans); letter-spacing: var(--plix-type-headline-large-tracking); }
+  .iconbtn { width: 48px; height: 48px; display: grid; place-items: center; border: 0; background: none; color: var(--plix-ink); border-radius: 50%; cursor: pointer; }
+  .iconbtn svg { width: 24px; height: 24px; }
+  .list { overflow-y: auto; padding: 4px 16px var(--plix-nav-capsule-list-bottom-pad); display: grid; gap: 10px; align-content: start; overscroll-behavior: contain; scrollbar-width: thin; }
+  .fabslot { position: absolute; right: 16px; bottom: 16px; z-index: 2; }
+  .fabslot[hidden] { display: none; }
+  .tabpane { display: grid; gap: 10px; }
+  .navstatic { display: grid; gap: 10px; }
+  .navstatic .px-navrow { padding-bottom: 4px; }
+  .gesture { position: absolute; left: 0; right: 0; bottom: 0; height: var(--plix-nav-capsule-gesture-height); display: grid; place-items: center; pointer-events: none; }
+  .gesture i { width: 108px; height: var(--plix-space-2); border-radius: var(--plix-radius-full); background: var(--plix-ink); opacity: 0.5; }
+
+  /* celebration player */
+  .cel-phone { height: 600px; position: relative; display: grid; grid-template-rows: auto 1fr; }
+  .pages { overflow-y: auto; padding: 4px 16px 120px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; align-content: start; }
+  .pages .div { grid-column: 1 / -1; font: var(--plix-type-label-medium-weight) var(--plix-type-label-medium-size)/1 var(--plix-font-sans); color: var(--plix-ink-muted); padding: 8px 0 0; }
+  .pg { aspect-ratio: 1/1.414; border-radius: var(--plix-radius-xs); background: var(--plix-neutral-0); box-shadow: inset 0 0 0 1px var(--plix-line); padding: 10px 8px; display: grid; align-content: start; gap: 5px; position: relative;
+    transition: background var(--plix-duration-medium) var(--plix-ease-standard); }
+  .pg i { display: block; height: 2px; border-radius: 1px; background: var(--plix-neutral-300); }
+  .pg i:first-child { width: 55%; height: 3px; background: var(--plix-neutral-600); }
+  .pg b { color: var(--plix-neutral-600) !important; }
+  .pg b { position: absolute; bottom: 6px; right: 8px; font: 600 10px/1 var(--plix-font-sans); color: var(--plix-ink-muted); font-variant-numeric: tabular-nums; }
+  .pg.px-highlight { background: var(--plix-highlight-new); box-shadow: inset 0 0 0 2px var(--plix-primary); }
+  .overlay-snack { position: absolute; left: 8px; right: 8px; bottom: 8px; z-index: 5; transform: translateY(120%); opacity: 0;
+    transition: transform var(--plix-motion-snackbar-exit-duration) var(--plix-motion-snackbar-exit-easing), opacity var(--plix-motion-snackbar-exit-duration) linear; }
+  .overlay-snack.in { transform: none; opacity: 1; transition: transform var(--plix-motion-snackbar-enter-duration) var(--plix-motion-snackbar-enter-easing), opacity var(--plix-motion-snackbar-enter-duration) linear; }
+  .scrim { position: absolute; inset: 0; z-index: 6; opacity: 0; pointer-events: none; transition: opacity var(--plix-motion-sheet-exit-duration) linear; }
+  .scrim.in { opacity: 1; pointer-events: auto; transition-duration: var(--plix-motion-sheet-enter-duration); }
+  .moment-wrap { position: absolute; left: 8px; right: 8px; bottom: 8px; z-index: 7; transform: translateY(110%);
+    transition: transform var(--plix-motion-sheet-exit-duration) var(--plix-motion-sheet-exit-easing); }
+  .moment-wrap.in { transform: none; transition: transform var(--plix-motion-sheet-enter-duration) var(--plix-motion-sheet-enter-easing); }
+  .huge-wrap { position: absolute; inset: 0; z-index: 8; background: var(--plix-background); display: grid; align-content: center; justify-items: center; gap: 16px; padding: 24px; text-align: center;
+    opacity: 0; pointer-events: none; transition: opacity var(--plix-motion-sheet-exit-duration) linear; }
+  .huge-wrap.in { opacity: 1; pointer-events: auto; transition-duration: var(--plix-motion-sheet-enter-duration); }
+  .huge-wrap img { width: 100%; max-width: 312px; height: auto; }
+  .settle { animation: settle var(--plix-motion-sticker-settle-duration) var(--plix-motion-sticker-settle-easing) both; }
+  @keyframes settle { from { transform: scale(.86) rotate(4deg); opacity: 0; } to { transform: none; opacity: 1; } }
+  .wobble { animation: wobble 900ms var(--plix-ease-standard) 300ms both; }
+  @keyframes wobble { 0% { transform: rotate(0); } 35% { transform: rotate(-3deg); } 70% { transform: rotate(1deg); } 100% { transform: rotate(0); } }
+  [data-cel] .fabslot { transition: transform var(--plix-motion-snackbar-enter-duration) var(--plix-motion-snackbar-enter-easing); }
+  [data-cel]:has(.overlay-snack.in) .fabslot { transform: translateY(-64px); }
+  .s41 { position: absolute; left: 8px; right: 8px; bottom: 8px; z-index: 7; }
+  .hap { display: inline-flex; align-items: center; gap: 8px; font: 600 12px/1 "Plus Jakarta Sans", sans-serif; color: var(--d-mut); min-height: 20px; }
+  .hap i { width: 10px; height: 10px; border-radius: 50%; background: var(--d-rule); }
+  .hap.go i { background: var(--d-accent); animation: hap 120ms 2; }
+  @keyframes hap { 50% { transform: scale(1.6); } }
+  @media (prefers-reduced-motion: reduce) { .settle, .wobble, .hap.go i { animation: none; } }
+
+  .spec { flex: 1 1 300px; min-width: 0; align-self: stretch; order: 3; }
+  .spec .panel { height: 100%; }
+  .spec dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; font: 500 11.5px/1.35 ui-monospace, Menlo, monospace; }
+  .spec dt { color: var(--d-mut); } .spec dd { margin: 0; color: var(--d-brand); overflow-wrap: anywhere; }
+  .spec h3 { margin: 18px 0 8px; } .spec h3:first-child { margin-top: 0; }
+  .rules { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .rule { background: var(--d-paper); border-radius: 6px; padding: 16px; font-size: 13px; color: var(--d-mut); }
+  .rule b { display: block; color: var(--d-brand); font: 600 11.5px/1.2 "Plus Jakarta Sans", sans-serif; text-transform: uppercase; margin-bottom: 6px; }
+  pre.code { margin: 0; background: #1A151A; color: #F8F4F7; border-radius: 6px; padding: 14px 16px; font: 400 11.5px/1.55 ui-monospace, SFMono-Regular, Menlo, monospace; overflow-x: auto; white-space: pre; }
+
+  @media (max-width: 900px) {
+    .sheet { width: calc(100vw - 16px); margin: 10px auto; border-radius: 18px; padding: 18px 12px 28px; }
+    .whead, .cover-grid, .grid2, .grid3, .rhyme, .rules { grid-template-columns: 1fr; gap: 16px; }
+    .whead { padding: 24px 0 18px; }
+    .bar { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; padding: 8px 10px; scrollbar-width: none; }
+    .bar a { white-space: nowrap; flex: none; padding: 8px 10px; }
+    .cols { grid-template-columns: 1fr; gap: 16px; }
+    .hero { grid-template-columns: 1fr; padding: 12px; }
+    .tiers { grid-template-columns: 1fr; }
+    .tagrow { grid-template-columns: repeat(2, 1fr); }
+    .tspec { grid-template-columns: 1fr; gap: 0; } .tspec .meta { padding-top: 10px; }
+    .curves { grid-template-columns: repeat(2, 1fr); }
+    .rad { grid-template-columns: repeat(2, 1fr); }
+    .panel { padding: 12px; }
+    .frames { gap: 14px; }
+  }
+</style>
+</head>
+<body>
+<nav class="bar" aria-label="Sections and exports">
+  <a href="#cover">Overview</a><a href="#colour">Colour</a><a href="#type">Type</a><a href="#shape">Space · radius · depth</a><a href="#motion">Motion · haptics</a>
+  <a href="#buttons">Buttons · inputs</a><a href="#chips">Chips · cards · sheets</a><a href="#nav">Nav bar</a><a href="#people">Tag · rank</a><a href="#celebrate">Celebration</a><a href="#rules">Use</a>
+  <span class="sep" aria-hidden="true"></span><a href="tokens.json" download>tokens.json</a>
+</nav>
+
+<!-- 01 COVER -->
+<section class="sheet cover" id="cover">
+  <div class="run"><span>Brand system document</span><span>01</span><span>Plix · v0.1.2</span></div>
+  <div class="cover-grid">
+    <div>
+      <h1>Design<br>system</h1>
+      <p class="lede" style="margin-top:26px">Everything Plix's screens are built from, in one file: <code>tokens.json</code>. Three tiers (primitive → semantic → component), light and dark, generated into Flutter <code>ThemeData</code> + a <code>ThemeExtension</code> and CSS variables. Quiet everyday UI; the boldness is saved for the four celebration tiers and the person's Tag.</p>
+      <div class="exp">
+        <a class="primary" href="tokens.json" download><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v8m-3.5-3.5L8 10l3.5-3.5M3 13h10"/></svg>tokens.json</a>
+        <a href="css/tokens.css">tokens.css</a><a href="css/components.css">components.css</a><a href="flutter/">Flutter package</a><a href="celebration.md">celebration.md</a><a href="CHANGELOG.md">Changelog</a>
+      </div>
+      <div class="tiers">
+        <div><b>Primitive</b>Raw values: the Orchid ramp, plum neutrals, 10 Tag colours, Plix Sans, the 4 dp space scale, radii, durations, easings, haptics. <code>{primitive.color.orchid.600}</code></div>
+        <div><b>Semantic</b>Roles that flip between light and dark: <code>primary</code>, <code>ink-muted</code>, <code>highlight-new</code>, <code>sticker-shadow</code>, type roles, motion, elevation.</div>
+        <div><b>Component</b>Parts of a component, pointing at roles: <code>component.fab.bg = brand</code>, <code>rank-row.you-pinned.bg = primary-container</code>.</div>
+      </div>
+    </div>
+    <div>
+      <div class="cols">
+        <div><h3>Locked inputs</h3><ul><li>Orchid #B04FA8 · dynamic colour off</li><li>Plix Sans · 15 roles</li><li>Hugeicons 1.75 + custom + nav</li><li>Sticker book radii + flat shadow</li></ul></div>
+        <div><h3>Mikky's calls (2026-11-04)</h3><ul><li>No indicator pill</li><li>Me tab shows your own Tag</li><li>Icons approved · no Pro</li><li>Every pair passes · computed</li></ul></div>
+      </div>
+      <p class="lede" style="max-width:none">The hero shows the system's whole range on one screen: a quiet card and meta line, the person's Tag as the brightest thing, Orchid only on Scan and the toast, and the pinned "You" row thanking rather than ranking.</p>
+    </div>
+  </div>
+  <div class="hero" id="hero"></div>
+</section>
+
+<!-- 02 COLOUR -->
+<section class="sheet" id="colour">
+  <div class="run"><span>Brand system document</span><span>02</span><span>Plix</span></div>
+  <div class="whead"><h1>Colour<br>roles</h1>
+    <div><p class="lede">Every hex comes from <code>colour.tokens.json</code> (P4a). Components never name a hex; they name a role, and the role flips for dark. Orchid 500 is the brand surface (Scan, toast, icon); Orchid 600 / 300 is <code>primary</code> for text and buttons. The person's Tag colour is the brightest thing on any card about them.</p>
+      <p class="note">Contrast is computed in code by <code>build.mjs</code> from these tokens on every build, and the build fails under 4.5:1 (text) or 3:1 (large text and UI). Table below is the live report.</p></div></div>
+  <div class="grid2">
+    <div class="panel"><p class="cap">Light · semantic.color.light</p><div class="roles" id="roles-light"></div></div>
+    <div class="panel" style="background:#1A151A;color:#F8F4F7"><p class="cap" style="color:#9D969C">Dark · semantic.color.dark</p><div class="roles" id="roles-dark"></div></div>
+  </div>
+  <div class="panel" style="margin-top:16px"><p class="cap">Tag colours · same in light and dark · text pair contrast</p><div class="tagrow" id="tagrow"></div></div>
+  <div style="margin-top:16px" class="scroll-x"><table class="ct" id="contrast"></table></div>
+</section>
+
+<!-- 03 TYPE -->
+<section class="sheet" id="type">
+  <div class="run"><span>Brand system document</span><span>03</span><span>Plix</span></div>
+  <div class="whead"><h1>Type<br>scale</h1>
+    <div><p class="lede">Plix Sans (Onest + Noto Sans Ƙ ƙ, OFL) in 15 Material 3 roles. Body never under 14 sp; 11 sp is badges only. Ranks, points, page counts and file sizes always use tabular figures (<code>.plix-num</code> / <code>PlixType.tabular</code>).</p>
+      <p class="note">Rows grow with the system font scale (tested at 1.3× in P4b). Names never truncate. Sample lines come from the voice-and-tone copy deck; numbers are examples.</p></div></div>
+  <div class="tspec" id="tspec"></div>
+</section>
+
+<!-- 04 SHAPE -->
+<section class="sheet" id="shape">
+  <div class="run"><span>Brand system document</span><span>04</span><span>Plix</span></div>
+  <div class="whead"><h1>Space,<br>radius, depth</h1>
+    <div><p class="lede">A 4 dp scale with 2 and 6 for fine work. Radii rhyme with the Sticker book art: small controls take the Tag's corner (0.32 × height), containers the page radius, sheets and celebration moments the 22 dp backing sheet. Depth is tone first, then one flat offset shadow lifted from the stickers. Buttons are the exception: pills, and the filled and Scan buttons carry the one soft lift shadow. No glow.</p></div></div>
+  <div class="grid3">
+    <div class="panel"><p class="cap">primitive.space (dp)</p><div class="spc" id="spc"></div></div>
+    <div class="panel"><p class="cap">Radius · semantic.radius</p><div class="rad" id="rad"></div></div>
+    <div class="panel"><p class="cap">The rhyme · 05b s41-live at 200 dp vs a sheet</p>
+      <div class="rhyme"><img src="../../../05b_Illustration/svg/s41-live.svg" alt="Sticker book art: notes page signed with a Tag on its orchid backing sheet"><div class="fwrap" style="width:100%"><div class="phone px-surface" data-theme="light" style="box-shadow:none;background:transparent"><div class="px-sheet" style="padding-bottom:22px"><div class="px-sheet__handle"></div><p class="px-sheet__title" style="font-size:16px;line-height:20px">Backing 22 = sheet 22</p><p class="px-sheet__text" style="margin:0;font-size:12px">Tag ratio .32 = buttons, chips, the Tag</p></div></div></div></div></div>
+  </div>
+  <div class="grid2" style="margin-top:16px" id="elev"></div>
+</section>
+
+<!-- 05 MOTION -->
+<section class="sheet" id="motion">
+  <div class="run"><span>Brand system document</span><span>05</span><span>Plix</span></div>
+  <div class="whead"><h1>Motion,<br>haptics</h1>
+    <div><p class="lede">Material 3's published curves, so Flutter gets them for free. Only state changes move; content doesn't fade in. The one overshoot in Plix is <code>sticker-settle</code>, and only the Tag and stickers use it. Tap a curve to play it.</p>
+      <p class="note">With Android "Remove animations" on (or <code>prefers-reduced-motion</code> on the web), every token becomes a 150 ms linear cross-fade and celebrations show their final frame. Haptics are light only and follow the system setting.</p></div></div>
+  <div class="curves" id="curves"></div>
+  <div class="grid2" style="margin-top:16px">
+    <div class="panel" style="background:#fff;box-shadow:inset 0 0 0 1px var(--d-rule)"><p class="cap">semantic.motion</p><div class="scroll-x"><table class="plain" id="motiontable"></table></div></div>
+    <div class="panel" style="background:#fff;box-shadow:inset 0 0 0 1px var(--d-rule)"><p class="cap">semantic.haptic → Flutter / Android</p><div class="scroll-x"><table class="plain" id="haptictable"></table></div></div>
+  </div>
+</section>
+
+<!-- 06 BUTTONS + INPUTS -->
+<section class="sheet" id="buttons">
+  <div class="run"><span>Brand system document</span><span>06</span><span>Plix</span></div>
+  <div class="whead"><h1>Buttons,<br>inputs</h1>
+    <div><p class="lede">48 dp tall pills, labels are verbs of two words at most. Filled is the one main action per screen and the only one that lifts (rim, lift shadow, press squish); tonal for a second; outlined and text for the rest; danger only for destructive acts. States are a state layer in the label colour (hover 8%, focus 10% + ring, pressed 10%) and 38% for disabled.</p>
+      <p class="note">Text fields: 56 dp, 12 radius, a neutral 500 boundary (passes 3:1, WCAG 1.4.11), 2 dp primary when focused, error and success always pair colour with an icon and words. The handle field keeps "@" as a fixed prefix.</p></div></div>
+  <div class="frames" id="f-buttons"></div>
+</section>
+
+<!-- 07 CHIPS CARDS SHEETS -->
+<section class="sheet" id="chips">
+  <div class="run"><span>Brand system document</span><span>07</span><span>Plix</span></div>
+  <div class="whead"><h1>Chips, cards,<br>sheets</h1>
+    <div><p class="lede">Selected is always fill + border + tick, never colour alone. Dropdown chips show their value once set ("Type ▾" → "Past questions ×"). Resource cards lead with the real first page and always say size and pages. Every short task is a bottom sheet with a handle; the sheet takes the 22 dp backing radius.</p></div></div>
+  <div class="frames" id="f-chips"></div>
+</section>
+
+<!-- 08 NAV -->
+<section class="sheet" id="nav">
+  <div class="run"><span>Brand system document</span><span>08</span><span>Plix</span></div>
+  <div class="whead"><h1>Nav bar +<br>Scan</h1>
+    <div><p class="lede">Updated to DS v0.2.2 (Mikky's final nav pick, 2026-11-06). A floating, icon-only white capsule with four tabs, and a 56 dp white Scan circle beside it. The active tab's Phosphor glyph fills in Orchid on a light lens that slides between tabs. Each tab's name is in TalkBack and a long-press tooltip. No border, only a soft shadow. Scan reads "Add pages" on a document and is hidden on Leaderboard and Me (its slot is kept).</p>
+      <p class="note"><b>Me tab:</b> guests see Phosphor <code>user-circle</code>. Signed in, it shows the person's own Tag as a 24 dp avatar, with a 2 dp Orchid ring when selected. The live phone on the right switches tabs. The labelled bar and the shrinking Orchid pill shown here in v0.1 are retired (see the docs, Navigation bar).</p></div></div>
+  <div class="frames" id="f-nav"></div>
+</section>
+
+<!-- 09 TAG + RANK -->
+<section class="sheet" id="people">
+  <div class="run"><span>Brand system document</span><span>09</span><span>Plix</span></div>
+  <div class="whead"><h1>Tag chip,<br>rank row</h1>
+    <div><p class="lede">The Tag is how people see you: emoji + @handle + colour, never a real name. In rows the chip stays level; the avatar leans −8° like logo B. From 48 dp the avatar gets the white cut edge, from 64 dp the flat sticker shadow. Rank rows thank someone every time, top 3 get a bigger sticker, and the pinned "You" row never shows a delta.</p></div></div>
+  <div class="frames" id="f-people"></div>
+</section>
+
+<!-- 10 CELEBRATION -->
+<section class="sheet" id="celebrate">
+  <div class="run"><span>Brand system document</span><span>10</span><span>Plix</span></div>
+  <div class="whead"><h1>Celebration<br>tiers</h1>
+    <div><p class="lede">Volume scales with the achievement. Micro is a snackbar and a 1.5 s tint; small is a confident card; big is a moment with one 🎉; huge is the loudest the brand gets, and the Tag is the hero. Art is the real 05b Sticker book set. Nothing blocks the next action; one tap dismisses.</p>
+      <p class="note">Play each tier on the phone. The dot shows when the haptic fires. Full spec, copy and the six earned app icons (Ship Six): <a href="celebration.md">celebration.md</a>.</p></div></div>
+  <div class="frames" id="f-cel"></div>
+</section>
+
+<!-- 11 RULES -->
+<section class="sheet" id="rules">
+  <div class="run"><span>Brand system document</span><span>11</span><span>Plix</span></div>
+  <div class="whead"><h1>Use it</h1>
+    <div><p class="lede">Edit <code>tokens.json</code>, run <code>node shared/design-system/build.mjs</code>, never edit a generated file. Later agents load the <code>plix-design-system</code> skill and use only these tokens and components; a missing token is a request in <code>shared/TOKEN-REQUESTS.md</code>, not a new hex.</p></div></div>
+  <div class="grid2">
+    <pre class="code">// Flutter (pubspec: plix_design_system: path: ../shared/design-system/flutter)
+import 'package:plix_design_system/plix_design_system.dart';
+
+MaterialApp(
+  theme: plixTheme(Brightness.light),
+  darkTheme: plixTheme(Brightness.dark),   // dynamic colour stays off
+);
+
+final px = PlixTheme.of(context);          // brand, inkMuted, highlightNew…
+Text('2.1 MB · 18 pages',
+  style: PlixType.bodySmall.copyWith(
+    color: px.inkMuted, fontFeatures: PlixType.tabular));
+PlixScanButton(extended: !scrollingDown, onPressed: scan);
+plixHaptic(PlixCelebrations.big.haptic);</pre>
+    <pre class="code">&lt;!-- Web (W01–W03) --&gt;
+&lt;link rel="stylesheet" href="css/fonts.css"&gt;
+&lt;link rel="stylesheet" href="css/tokens.css"&gt;
+&lt;link rel="stylesheet" href="css/components.css"&gt;
+
+&lt;body class="px-surface"&gt;          &lt;!-- data-theme="dark" to force --&gt;
+  &lt;button class="px-btn px-btn--filled px-sl px-focusable"&gt;Download&lt;/button&gt;
+  &lt;p class="plix-body-small plix-num"
+     style="color: var(--plix-ink-muted)"&gt;2.1 MB · 18 pages&lt;/p&gt;
+  &lt;span class="px-tag" data-tag="butter"&gt;
+    &lt;span class="px-tag__emoji"&gt;🌻&lt;/span&gt;@tolu&lt;/span&gt;
+&lt;/body&gt;</pre>
+  </div>
+  <div class="rules" style="margin-top:16px">
+    <div class="rule"><b>Do</b>Name roles, never hexes. Use 600 (light) / 300 (dark) for text and buttons and 500 only for brand surfaces with text ≥ 14 sp.</div>
+    <div class="rule"><b>Do</b>Pair every state with a non-colour cue: tick, ring, weight, icon or words. Give icon buttons TalkBack labels and 48 dp targets.</div>
+    <div class="rule"><b>Do</b>Use tabular figures for every number. Use real data only in celebrations.</div>
+    <div class="rule"><b>Don't</b>Add glow, gradients, pills outside buttons, sparkles, or a second accent. Don't use the squirrel orange (M3 tertiary) in any component.</div>
+    <div class="rule"><b>Don't</b>Bounce UI chrome. Only the Tag and stickers overshoot. Don't animate content in on scroll.</div>
+    <div class="rule"><b>Don't</b>Use emoji outside celebration tiers 3–4 and Tag moments, or exclamation marks anywhere in the product.</div>
+  </div>
+</section>
+
+<script src="sheet-data.js"></script>
+<script src="docs/docs-data.js"></script>
+<script>
+(() => {
+  const D = window.PLIX_DS, R = D.resolved, $ = (id) => document.getElementById(id);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const clean = (s) => s.replace(/<\?xml[^>]*>/, '');
+  const hz = (n, label) => clean(D.icons.huge[n]).replace('<svg ', `<svg aria-hidden="true" `);
+  const nv = (n) => clean(D.icons.nav[n]).replace('<svg ', '<svg aria-hidden="true" ');
+  const cu = (n) => clean(D.icons.custom[n]).replace('<svg ', '<svg aria-hidden="true" ');
+  // v0.2.2 nav glyphs: Phosphor (MIT), the same set the app screens draw, via the docs' generated data
+  const PH = (window.PLIX_DOCS && window.PLIX_DOCS.icons.ph) || {};
+  const phi = (k) => (PH[k] || '').replace('<svg ', '<svg aria-hidden="true" ');
+  const ART = '../../../05b_Illustration/svg/';
+  const art = (id, th) => `${ART}${id}${th === 'dark' ? '-dark' : ''}.svg`;
+  const pair = (render, opts = {}) => ['light', 'dark'].map((th) =>
+    `<div class="fwrap"${opts.w ? ` style="width:${opts.w}px"` : ''}><p class="cap">${opts.cap ? opts.cap + ' · ' : ''}${th} · 360 dp</p><div class="phone px-surface" data-theme="${th}">${render(th)}</div></div>`).join('');
+  const lab = (t) => `<p class="lab">${t}</p>`;
+  const flat = (o, pre = '') => Object.entries(o).flatMap(([k, v]) => k.startsWith('$') ? [] : (v && typeof v === 'object' && !Array.isArray(v)) ? flat(v, pre + k + '.') : [[pre + k, Array.isArray(v) ? v.join(' · ') : String(v).replace(/[{}]/g, '').replace(/^primitive\.|^semantic\./, '')]]);
+  const spec = (names) => `<div class="spec"><p class="cap">Component tokens · tokens.json</p><div class="panel">${names.map((n) =>
+    `<h3>component.${n}</h3><dl>${flat(D.tokens.component[n]).map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>`).join('')}</div></div>`;
+
+  // ---------- shared component markup ----------
+  const btn = (v, label, cls = '', icon = '') => `<button class="px-btn px-btn--${v} px-sl px-focusable ${cls}"${cls.includes('is-disabled') ? ' disabled' : ''}>${icon}${label}</button>`;
+  const tag = (t, e, h, cls = '') => `<span class="px-tag ${cls}" data-tag="${t}"><span class="px-tag__emoji" aria-hidden="true">${e}</span>${h}</span>`;
+  const avatar = (t, e, size, cls = '') => `<span class="px-avatar ${cls}" data-tag="${t}" style="--size:${size}px" aria-hidden="true">${e}</span>`;
+  const page = () => `<i></i><i></i><i></i><i></i><i></i><i style="width:70%"></i>`;
+  const card = (title, meta, cls = '', tagHtml = '') => `<div class="px-card ${cls}"><div class="px-card__thumb">${page()}</div><div class="px-card__body"><p class="px-card__title">${title}</p><p class="px-card__meta">${meta}</p>${tagHtml}</div><span class="px-card__tick">${hz('Tick02')}</span></div>`;
+  // v0.2.2 nav (component.nav-capsule + nav-lens): icon-only capsule, G1 lens, white Scan circle
+  const NAVT = [['library', 'Library', 'navLibrary'], ['explore', 'Explore', 'navExplore'], ['leaderboard', 'Leaderboard', 'navRank'], ['me', 'Me', 'navMe']];
+  const navbar = (sel, me = null) => `<nav class="px-nav" role="tablist" aria-label="Main"><span class="px-nav__lens" aria-hidden="true"></span>` + NAVT.map(([k, l, g]) => {
+    const on = k === sel, name = (k === 'me' && me) ? `Me, @${me.h}` : l;
+    const icon = (k === 'me' && me) ? `<span class="px-nav__me" data-tag="${me.t}">${me.e}</span>` : `<span class="px-nav__glyph">${phi(g)}</span><span class="px-nav__glyph px-nav__glyph--on">${phi(g + 'Fill')}</span>`;
+    return `<button type="button" class="px-nav__tab" role="tab" aria-selected="${on}" tabindex="${on ? 0 : -1}" data-tab="${k}" aria-label="${name}"><span class="px-nav__icon" aria-hidden="true">${icon}</span><span class="px-nav__tip" aria-hidden="true">${l}</span></button>`; }).join('') + `</nav>`;
+  const fab = (gone = false, addPages = false) => `<button type="button" class="px-fab${gone ? ' is-gone' : ''}" aria-label="${addPages ? 'Add pages' : 'Scan'}"${gone ? ' aria-hidden="true" tabindex="-1"' : ''}>${phi(addPages ? 'stack' : 'scan')}</button>`;
+  const navrow = (sel, me = null, float = false) => `<div class="px-navrow${float ? ' px-navrow--float' : ''}">${navbar(sel, me)}${fab(!(sel === 'library' || sel === 'explore'))}</div>`;
+  const rank = (n, t, e, h, meta, pts, cls = '') => `<button class="px-rank ${cls}">
+      <span class="px-rank__n">${cls.includes('is-you') ? '' : '#' + n}</span>${avatar(t, e, cls.includes('is-top3') ? 48 : 40, cls.includes('is-top3') ? 'px-avatar--cut' : '')}
+      <span class="px-rank__who"><span class="px-rank__title">${cls.includes('is-you') ? `You · #${n} · ${pts} pts <span aria-hidden="true">🎉</span>` : 'Thank you, ' + h}</span><span class="px-rank__meta">${meta}</span></span>
+      <span class="px-rank__pts">${cls.includes('is-you') ? '' : pts + ' pts'}</span></button>`;
+
+  // ---------- 01 hero ----------
+  $('hero').innerHTML = ['light', 'dark'].map((th) => `<div class="phone px-surface" data-theme="${th}"><div class="pad">
+      <div class="px-toast" style="box-shadow:none"><img src="${art('toast-sent', th)}" alt=""><span class="px-toast__msg">Sent to @tolu and 2 others</span></div>
+      <div class="row">${tag('butter', '🌻', '@tolu')}${tag('teal', '🧪', '@ade')}</div>
+      ${card('MTH 101 past questions', '<span class="plix-num">2.1 MB · 18 pages</span>')}
+      <div style="display:flex;justify-content:flex-end">${fab()}</div></div>
+      ${rank(142, 'butter', '🌻', '@tolu', 'UNILAG · helped 35 students', 7, 'is-you')}</div>`).join('');
+
+  // ---------- 02 colour ----------
+  const T = D.tokens.semantic.color;
+  const roleRows = (th) => Object.entries(R.semantic.color[th]).filter(([k]) => !k.startsWith('$')).map(([k, v]) =>
+    `<div class="role"><i style="background:${v}"></i><span><b>${k}</b> <span style="opacity:.7">${String(T[th][k]).replace(/[{}]/g, '').replace('primitive.color.', '')}</span></span><span>${v}</span></div>`).join('');
+  $('roles-light').innerHTML = roleRows('light'); $('roles-dark').innerHTML = roleRows('dark');
+  $('tagrow').innerHTML = D.contrast.tags.map((t) => `<div class="tagcell"><span class="px-surface" data-theme="light" style="background:transparent">${tag(t.id, '•', '@' + t.id)}</span>${t.bg} · ${t.ratio}:1 <span class="${t.pass ? 'ok' : 'bad'}">${t.pass ? 'pass' : 'FAIL'}</span></div>`).join('');
+  const L = D.contrast.themes.light, K = D.contrast.themes.dark;
+  $('contrast').innerHTML = `<thead><tr><th>Pair</th><th>Use</th><th>Min</th><th>Light</th><th style="text-align:right">Ratio</th><th>Dark</th><th style="text-align:right">Ratio</th></tr></thead><tbody>` +
+    L.map((r, i) => { const d = K[i]; return `<tr><td><code>${r.fg}</code> on <code>${r.bg}</code></td><td>${r.use}</td><td>${r.min}:1</td>
+      <td><span class="pair" style="background:${r.bgHex};color:${r.fgHex};box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)">Aa</span></td><td class="r ${r.pass ? 'ok' : 'bad'}">${r.ratio.toFixed(2)}</td>
+      <td><span class="pair" style="background:${d.bgHex};color:${d.fgHex}">Aa</span></td><td class="r ${d.pass ? 'ok' : 'bad'}">${d.ratio.toFixed(2)}</td></tr>`; }).join('') + '</tbody>';
+
+  // ---------- 03 type ----------
+  const SAMPLES = { displayLarge: '#142', displayMedium: 'Thank you, @ade', displaySmall: 'Scan your first class', headlineLarge: 'Library', headlineMedium: 'Top contributors', headlineSmall: 'Send to a handle',
+    titleLarge: 'MTH 101 past questions', titleMedium: 'Thank you, @tolu', titleSmall: 'This month', bodyLarge: 'Free to explore. Free to download. No account.', bodyMedium: 'Your phone is full. Free up space and try again. Nothing was lost.',
+    bodySmall: '2.1 MB · 18 pages · Ẹ̀kọ́ Ọ̀ṣun Ƙasim Ɗanjuma', labelLarge: 'Add pages', labelMedium: 'Past questions', labelSmall: 'In review' };
+  const kb = (s) => s.replace(/([a-z])([A-Z])/g, '$1-$2').toLowerCase();
+  $('tspec').innerHTML = Object.entries(R.semantic.type).filter(([k]) => !k.startsWith('$') && k !== 'numeric').map(([k, t]) =>
+    `<div class="meta"><b>${k}</b>${t.size}/${t.line} · ${t.weight} · ${t.tracking}em<br>${t.use}</div><div class="s plix-${kb(k)} ${/display|bodySmall/.test(k) ? 'plix-num' : ''}">${SAMPLES[k]}</div>`).join('');
+
+  // ---------- 04 shape ----------
+  $('spc').innerHTML = Object.entries(R.primitive.space).map(([k, v]) => `<div><span>${k} · ${v}</span><i style="width:${Math.max(v * 2.4, 1)}px"></i></div>`).join('');
+  const RAD = [['control', 'Buttons 48 → 16'], ['fab', 'Scan 56 → 18'], ['chip', 'Chips 32 → 10'], ['field', 'Fields, cards 12'], ['thumbnail', 'Page thumb 6'], ['snackbar', 'Snackbar 12'], ['sheet', 'Sheet top 22'], ['moment', 'Celebration 22']];
+  $('rad').innerHTML = RAD.map(([k, l]) => `<div><i style="border-radius:${R.semantic.radius[k]}px${k === 'sheet' ? ` ${R.semantic.radius[k]}px 0 0` : ''}"></i>${l}</div>`).join('');
+  const elevBox = (th) => `<div class="panel px-surface" data-theme="${th}" style="background:var(--plix-background)"><p class="lab" style="margin:0 0 12px">Elevation · ${th}</p><div class="elev">
+      <div class="box">level 0<br>tone only</div>
+      <div class="box" style="box-shadow:inset 0 0 0 1px var(--plix-line)">level 1<br>1 dp line</div>
+      <div class="box" style="background:var(--plix-brand);color:var(--plix-on-brand);box-shadow:var(--plix-elevation-2)">level 2 · floats<br>flat (2, 3) offset</div>
+      <div class="box" style="background:var(--plix-surface-container-low);border-radius:22px 22px 0 0">level 3 · sheet<br>tone + 32% scrim</div></div></div>`;
+  $('elev').innerHTML = elevBox('light') + elevBox('dark');
+
+  // ---------- 05 motion ----------
+  const curveSvg = (c) => `<svg viewBox="-4 -24 108 128" aria-hidden="true"><path d="M0 100H100M0 0V100" stroke="#E4DEE2" stroke-width="1"/><path d="M0 100 C ${c[0] * 100} ${100 - c[1] * 100}, ${c[2] * 100} ${100 - c[3] * 100}, 100 0" fill="none" stroke="#B04FA8" stroke-width="3" stroke-linecap="round"/></svg>`;
+  const CUR = [['standard', 'state-change 200 · tabs 300'], ['emphasized-decelerate', 'sheets in 400 · moments'], ['emphasized-accelerate', 'sheets out 200'], ['settle', 'sticker-settle 600 · Tag only'], ['linear', 'reduced motion 150']];
+  const DUR = { standard: 300, 'emphasized-decelerate': 400, 'emphasized-accelerate': 200, settle: 600, linear: 150 };
+  $('curves').innerHTML = CUR.map(([k, u]) => `<button class="curve" data-curve="${k}" aria-label="Play the ${k} curve"><b>${k}</b>${curveSvg(R.primitive.easing[k])}<div class="track"><i></i></div><span>${R.primitive.easing[k].join(', ')}<br>${u}</span></button>`).join('');
+  document.querySelectorAll('.curve').forEach((el) => el.addEventListener('click', () => {
+    const i = el.querySelector('.track i'), k = el.dataset.curve, w = el.querySelector('.track').clientWidth - 28;
+    i.style.transition = 'none'; i.style.transform = 'translateX(0) rotate(-8deg)';
+    requestAnimationFrame(() => requestAnimationFrame(() => { i.style.transition = `transform ${reduce ? 150 : DUR[k] * 2}ms cubic-bezier(${R.primitive.easing[k].join(',')})`; i.style.transform = `translateX(${w}px) rotate(-8deg)`; }));
+  }));
+  $('motiontable').innerHTML = '<tr><th>Token</th><th>ms</th><th>Easing</th><th>Use</th></tr>' + Object.entries(R.semantic.motion).filter(([k]) => !k.startsWith('$')).map(([k, m]) =>
+    `<tr><td><code>${k}</code></td><td class="plix-num">${m.duration}</td><td><code>${Object.entries(R.primitive.easing).find(([, v]) => v.join() === m.easing.join())?.[0] || ''}</code></td><td>${m.use}</td></tr>`).join('');
+  const HP = D.tokens.semantic.haptic;
+  $('haptictable').innerHTML = '<tr><th>Moment</th><th>Token</th><th>Flutter</th><th>Android</th></tr>' + Object.entries(R.semantic.haptic).filter(([k]) => !k.startsWith('$')).map(([k, v]) =>
+    `<tr><td>${k}</td><td><code>${HP[k].replace(/[{}]/g, '').replace('primitive.haptic.', '')}</code></td><td>${v.flutter ? '<code>HapticFeedback.' + v.flutter + '</code>' : 'none'}</td><td>${v.android ? '<code>' + v.android + '</code>' : 'none'}</td></tr>`).join('');
+
+  // ---------- 06 buttons + inputs ----------
+  const STATES = [['', 'Rest'], ['is-hover', 'Hover'], ['is-focus', 'Focus'], ['is-pressed', 'Pressed'], ['is-disabled', 'Disabled']];
+  const field = (label, value, cls, helper, icon = '', prefix = '', ph = '') => `<div class="px-field ${cls}"><span class="px-field__label">${label}</span>
+      <div class="px-field__box">${icon}${prefix ? `<span class="px-field__prefix">${prefix}</span>` : ''}<input aria-label="${label}" value="${value}" placeholder="${ph}"${cls.includes('disabled') ? ' disabled' : ''}></div>${helper ? `<span class="px-field__helper">${helper}</span>` : ''}</div>`;
+  $('f-buttons').innerHTML = spec(['button', 'input']) + pair((th) => `<div class="pad">
+      ${[['filled', 'Download'], ['tonal', 'Save'], ['outlined', 'Import PDF'], ['text', 'Not now'], ['danger', 'Delete account']].map(([v, l]) =>
+        lab(v) + `<div class="row">${STATES.map(([c, s]) => btn(v, v === 'danger' ? (s === 'Rest' ? l : s) : (s === 'Rest' ? l : s), c)).join('')}</div>`).join('')}
+      ${lab('with icon · loading')}<div class="row">${btn('filled', 'Download', '', hz('Download04'))}${btn('filled', 'Download', '', '<span class="px-spin" aria-hidden="true"></span>').replace('Download</button>', '<span style="opacity:.0;width:0;overflow:hidden">Download</span></button>')}${btn('outlined', 'Share', '', hz('Share08'))}</div>
+      ${lab('text fields')}
+      ${field('Search', '', '', '', hz('Search01'), '', 'Search for a handle')}
+      ${field('Course code', 'MTH 101', 'is-focus', '', '', '', '')}
+      ${field('Course code', '', 'is-error', hz('AlertCircle') + 'Add a course code so people can find this.', '', '', 'e.g. MTH 101')}
+      ${field('Handle', 'tolu', 'is-success', hz('Tick02') + '@tolu is yours.', '', '@')}
+      ${field('Handle', 'tolu', 'is-error', hz('Alert02') + '@tolu is taken. Try @tolu_b or @tolu2.', '', '@')}
+      ${field('Note', '', 'is-disabled', 'Sending needs a connection.', '', '', 'Add a note · 140 characters')}
+    </div>`);
+
+  // ---------- 07 chips, cards, sheets ----------
+  $('f-chips').innerHTML = spec(['chip', 'card', 'sheet']) + pair((th) => `<div class="pad">
+      ${lab('filter chips · rest · selected · disabled')}<div class="px-chips">
+        <button class="px-chip px-sl" aria-pressed="false">Lecture notes</button>
+        <button class="px-chip px-sl is-selected" aria-pressed="true">${hz('Tick02')}Past questions</button>
+        <button class="px-chip px-sl is-focus px-focusable" aria-pressed="false">Textbooks</button>
+        <button class="px-chip is-disabled" disabled>Study materials</button></div>
+      ${lab('dropdown → set · input chips')}<div class="px-chips">
+        <button class="px-chip px-sl">Type${hz('ArrowDown01')}</button>
+        <button class="px-chip px-sl is-selected">Past questions${hz('Cancel01')}</button>
+        <span class="px-chip px-chip--input">@tolu${hz('Cancel01')}</span><span class="px-chip px-chip--input">@ade${hz('Cancel01')}</span></div>
+      ${lab('status')}<div class="row"><span class="px-status px-status--live">${hz('Globe02')}Live</span><span class="px-status px-status--review">${hz('Clock01')}In review</span><span class="px-status">${hz('CloudUpload')}Waiting to publish</span></div>
+      ${lab('resource card · rest · selected · removed · loading')}
+      ${card('MTH 101 past questions', '<span>2.1 MB · 18 pages</span>', '', `<div style="margin-top:4px">${tag('butter', '🌻', '@tolu')}</div>`)}
+      ${card('CHM 102 lecture notes', '3.4 MB · 26 pages', 'is-selected')}
+      ${card('PHY 101 lab manual', 'No longer available', 'is-removed')}
+      <div class="px-card is-loading"><div class="px-card__thumb"></div><div class="px-card__body"><span class="px-skel" style="height:14px;width:80%"></span><span class="px-skel" style="height:10px;width:45%"></span></div></div>
+    </div>
+    <div class="px-scrim" style="padding-top:24px">
+      <div class="px-sheet" role="dialog" aria-label="Sign in to publish"><div class="px-sheet__handle"></div>
+        <p class="px-sheet__title">Sign in to publish</p>
+        <p class="px-sheet__text">Your notes go live under your Tag.</p>
+        ${btn('filled', 'Continue with Google', 'px-btn--block')}
+        <div style="display:flex;justify-content:center;margin-top:8px">${btn('text', 'Not now')}</div>
+        <p class="px-sheet__small">You never need an account to explore or download.</p></div></div>`);
+
+  // ---------- 08 nav ----------
+  const ME = { t: 'butter', e: '🌻', h: 'tolu' };
+  const navStatic = (th) => `<div class="navstatic" style="padding-top:12px">
+      ${lab('&nbsp;Library · Scan beside the capsule')}${navrow('library')}
+      ${lab('&nbsp;Explore')}${navrow('explore')}
+      ${lab('&nbsp;S12 document · Add pages')}<div style="display:flex;justify-content:flex-end;padding:0 16px">${fab(false, true)}</div>
+      ${lab('&nbsp;Leaderboard · Scan hidden, slot kept')}${navrow('leaderboard')}
+      ${lab('&nbsp;Me · guest (user-circle)')}${navrow('me')}
+      ${lab('&nbsp;Me · signed in, selected (own Tag)')}${navrow('me', ME)}
+      ${lab('&nbsp;Me · signed in, at rest')}${navrow('library', ME)}
+    </div>`;
+  const docs = [['MTH 101 notes', '4.8 MB · 42 pages'], ['CHM 102 lecture notes', '3.4 MB · 26 pages'], ['GST 111 past questions', '1.2 MB · 9 pages'], ['PHY 101 lab manual', '6.0 MB · 51 pages'],
+    ['BIO 101 practicals', '2.6 MB · 19 pages'], ['ECO 101 handout', '0.9 MB · 6 pages'], ['CSC 101 notes', '3.1 MB · 24 pages'], ['MTH 102 past questions', '1.8 MB · 14 pages']];
+  const live = (th) => `<div class="demo-phone" data-live>
+      <div class="appbar"><h4 data-title>Library</h4><button class="iconbtn" aria-label="Search">${hz('Search01')}</button></div>
+      <div class="list" data-list>${docs.map(([t, m]) => card(t, m)).join('')}</div>
+      ${navrow('library', ME, true)}<div class="gesture" aria-hidden="true"><i></i></div></div>`;
+  $('f-nav').innerHTML = pair(navStatic, { cap: 'States' }) + ['light', 'dark'].map((th) => `<div class="fwrap"><p class="cap">Live · ${th} · tap the tabs</p><div class="phone px-surface" data-theme="${th}">${live(th)}</div></div>`).join('');
+  document.querySelectorAll('[data-live]').forEach((ph) => {
+    const list = ph.querySelector('[data-list]'), f = ph.querySelector('.px-navrow .px-fab'), title = ph.querySelector('[data-title]');
+    ph.querySelectorAll('.px-nav__tab').forEach((tb) => tb.addEventListener('click', () => {
+      ph.querySelectorAll('.px-nav__tab').forEach((x) => { x.setAttribute('aria-selected', String(x === tb)); x.tabIndex = x === tb ? 0 : -1; });
+      const k = tb.dataset.tab; title.textContent = { library: 'Library', explore: 'Explore', leaderboard: 'Top contributors', me: 'Me' }[k];
+      const show = k === 'library' || k === 'explore'; f.classList.toggle('is-gone', !show); f.tabIndex = show ? 0 : -1; if (show) f.removeAttribute('aria-hidden'); else f.setAttribute('aria-hidden', 'true'); list.scrollTop = 0;
+      list.innerHTML = k === 'leaderboard'
+        ? [[1, 'coral', '🍊', '@ade', 'UNILAG · helped 210 students', 42, 'is-top3'], [2, 'teal', '🧪', '@kemi', 'OAU · helped 160 students', 32, 'is-top3'], [3, 'sky', '📐', '@musa', 'ABU · helped 120 students', 24, 'is-top3'],
+           [4, 'apricot', '🦒', '@ifeoma', 'UNN · helped 95 students', 19], [5, 'sand', '🎧', '@zainab', 'BUK · helped 80 students', 16]].map((r) => rank(...r)).join('') + rank(142, 'butter', '🌻', '@tolu', 'UNILAG · helped 35 students', 7, 'is-you')
+        : k === 'me' ? `<div style="display:grid;justify-items:center;gap:12px;padding:20px 0">${avatar('butter', '🌻', 96, 'px-avatar--hero')}<p class="plix-headline-medium" style="margin:8px 0 0">@tolu</p><p class="plix-body-small" style="margin:0;color:var(--plix-ink-muted)">UNILAG · helped 35 students</p>${btn('tonal', 'Edit Tag')}</div>`
+        : docs.map(([t, m]) => card(t, m)).join('');
+      list.style.padding = k === 'leaderboard' ? '0 0 var(--plix-nav-capsule-list-bottom-pad)' : '';
+    }));
+  });
+
+  // ---------- 09 Tag + rank ----------
+  const TAGS = [['butter', '🌻', '@tolu'], ['apricot', '🦒', '@ifeoma'], ['coral', '🍊', '@ade'], ['aqua', '🐢', '@chidi'], ['sky', '📐', '@musa'], ['iris', '🎻', '@ngozi'], ['sand', '🎧', '@zainab'], ['teal', '🧪', '@kemi'], ['night', '🌙', '@bayo'], ['cocoa', '☕', '@ƙasim']];
+  $('f-people').innerHTML = spec(['tag-chip', 'tag-avatar', 'rank-row']) + pair((th) => `<div class="pad">
+      ${lab('Tag chip · 10 colours')}<div class="row">${TAGS.map(([t, e, h]) => tag(t, e, h)).join('')}</div>
+      ${lab('Tag chip · rest · pressed · focus')}<div class="row">${tag('butter', '🌻', '@tolu')}${tag('butter', '🌻', '@tolu', 'px-sl is-pressed')}${tag('butter', '🌻', '@tolu', 'is-focus')}</div>
+      ${lab('Tag avatar · 24 · 32 · 40 · 48 cut · 64 sticker · 96 hero')}<div class="row" style="gap:18px;align-items:flex-end;padding:6px 0 8px">
+        ${avatar('butter', '🌻', 24)}${avatar('butter', '🌻', 32)}${avatar('butter', '🌻', 40)}${avatar('butter', '🌻', 48, 'px-avatar--cut')}${avatar('butter', '🌻', 64, 'px-avatar--hero')}${avatar('butter', '🌻', 96, 'px-avatar--hero')}</div>
+      ${lab('rank rows · top 3 · regular · pressed · focus')}</div>
+      <div style="display:grid">
+        ${rank(1, 'coral', '🍊', '@ade', 'UNILAG · helped 210 students', 42, 'is-top3')}
+        ${rank(2, 'teal', '🧪', '@kemi', 'OAU · helped 160 students', 32, 'is-top3')}
+        ${rank(4, 'apricot', '🦒', '@ifeoma', 'UNN · helped 95 students', 19)}
+        ${rank(5, 'sand', '🎧', '@zainab', 'BUK · helped 80 students', 16, 'px-sl is-pressed')}
+        ${rank(6, 'night', '🌙', '@bayo', 'UI · helped 75 students', 15, 'px-focusable is-focus')}
+        <p class="lab" style="padding:12px 16px 10px;margin:0">pinned You row · encouraging, never a delta</p>
+        ${rank(142, 'butter', '🌻', '@tolu', 'UNILAG · helped 35 students', 7, 'is-you')}
+      </div>`);
+
+  // ---------- 10 celebration ----------
+  const pagesHtml = (n0, n) => Array.from({ length: n }, (_, i) => `<div class="pg" data-pg="${n0 + i}">${page()}<b class="plix-num">${n0 + i}</b></div>`).join('');
+  const celSpecimens = (th) => `<div class="pad">
+      ${lab('1 · micro · snackbar (inverse surface)')}<div class="px-snackbar"><img src="${art('t1-pages-added', th)}" alt=""><span class="px-snackbar__msg">Added 4 pages to MTH 101 notes</span><button class="px-snackbar__act">Undo</button><button class="px-snackbar__act">Move…</button></div>
+      ${lab('2 · small + quiet wins · celebration toast (Orchid 500)')}
+      <div class="px-toast"><img src="${art('s41-live', th)}" alt=""><span class="px-toast__msg">It's live. Share it.</span><button class="px-toast__act">Share</button></div>
+      <div class="px-toast"><img src="${art('toast-sent', th)}" alt=""><span class="px-toast__msg">Sent to @tolu and 2 others</span><button class="px-toast__act">Unsend</button></div>
+      <div class="px-toast"><img src="${art('toast-ready-offline', th)}" alt=""><span class="px-toast__msg">Saved. It's ready offline.</span></div>
+      ${lab('3 · big · moment')}<div class="px-moment"><img src="${art('t3-helped', th)}" alt="Five tabbed pages fanning out of the @tolu Tag"><p class="px-moment__head">Your MTH 101 notes just helped 5 students <span aria-hidden="true">🎉</span></p><p class="px-moment__body">5 people opened them. That's a point.</p><div class="row" style="justify-content:center">${btn('filled', 'Share', '', hz('Share08'))}${btn('text', 'Done')}</div></div>
+      ${lab('4 · huge · full screen, the Tag is the hero')}<div class="px-moment px-moment--huge" style="background:var(--plix-background);box-shadow:inset 0 0 0 1px var(--plix-line)"><img src="${art('t4-top10', th)}" alt="The @tolu Tag on top of ten tabbed pages" style="max-width:300px"><p class="px-moment__head">You're in this month's top 10. Thank you, @tolu.</p><p class="px-moment__body">Your notes helped people when it mattered.</p>${btn('filled', 'Share', 'px-btn--block', hz('Share08'))}</div>
+    </div>`;
+  const player = (th) => `<div class="cel-phone" data-cel>
+      <div class="appbar"><h4 style="font-size:20px;line-height:24px">MTH 101 notes</h4><button class="iconbtn" aria-label="More">${hz('MoreVertical')}</button></div>
+      <div class="pages" data-pages><div class="div">Tue 9:00</div>${pagesHtml(1, 9)}<div class="div" data-newdiv hidden>Tue 10:00</div></div>
+      <div class="fabslot" style="bottom:16px">${fab(false, true)}</div>
+      <div class="overlay-snack" data-snack><div class="px-snackbar"><img src="${art('t1-pages-added', th)}" alt=""><span class="px-snackbar__msg">Added 4 pages to MTH 101 notes</span><button class="px-snackbar__act" data-close>Undo</button><button class="px-snackbar__act" data-close>Move…</button></div></div>
+      <div class="scrim px-scrim" data-scrim></div>
+      <div class="s41 moment-wrap" data-s41><div class="px-moment" style="padding-top:20px"><img src="${art('s41-live', th)}" alt="Your notes page signed with your Tag" style="max-width:200px"><p class="px-moment__head" style="font-size:20px;line-height:24px">It's live. Share it.</p><p class="px-moment__body">You earn a point when 5 people open it.</p><div class="row" style="justify-content:center">${btn('filled', 'Share', '', hz('Share08'))}${btn('text', 'Done', '', '').replace('<button', '<button data-close')}</div></div></div>
+      <div class="moment-wrap" data-big><div class="px-moment"><img src="${art('t3-helped', th)}" alt="Five tabbed pages fanning out of the @tolu Tag" data-art><p class="px-moment__head">Your MTH 101 notes just helped 5 students <span aria-hidden="true">🎉</span></p><p class="px-moment__body">5 people opened them. That's a point.</p><div class="row" style="justify-content:center">${btn('filled', 'Share', '', hz('Share08'))}${btn('text', 'Done').replace('<button', '<button data-close')}</div></div></div>
+      <div class="huge-wrap" data-huge><img src="${art('t4-top10', th)}" alt="The @tolu Tag on top of ten tabbed pages" data-art><p class="px-moment__head plix-display-small" style="margin:0">You're in this month's top 10. Thank you, @tolu.</p><p class="plix-body-medium" style="margin:0;color:var(--plix-ink-muted)">Your notes helped people when it mattered.</p>${btn('filled', 'Share', 'px-btn--block', hz('Share08'))}${btn('text', 'Done').replace('<button', '<button data-close')}</div>
+    </div>`;
+  $('f-cel').innerHTML = `<div class="fwrap"><p class="cap">Play a tier · light · 360 dp</p>
+      <div class="row" style="margin-bottom:12px" role="group" aria-label="Play a celebration tier"><button class="dbtn" data-play="1">1 · Micro</button><button class="dbtn" data-play="2">2 · Small</button><button class="dbtn" data-play="3">3 · Big</button><button class="dbtn" data-play="4">4 · Huge</button></div>
+      <div class="phone px-surface" data-theme="light" id="celphone">${player('light')}</div>
+      <p class="hap" id="hap" aria-live="polite"><i></i><span>Haptic: none yet</span></p></div>` + pair(celSpecimens, { cap: 'Specimens' });
+
+  const ph = document.querySelector('[data-cel]'), q = (s) => ph.querySelector(s), hap = $('hap');
+  const timers = [];
+  const later = (fn, ms) => timers.push(setTimeout(fn, reduce ? Math.min(ms, 150) : ms));
+  const fire = (name) => { hap.classList.remove('go'); void hap.offsetWidth; hap.classList.add('go'); hap.querySelector('span').textContent = 'Haptic: ' + name; };
+  const reset = () => { timers.splice(0).forEach(clearTimeout); ['[data-snack]', '[data-scrim]', '[data-s41]', '[data-big]', '[data-huge]'].forEach((s) => q(s).classList.remove('in'));
+    ph.querySelectorAll('[data-art]').forEach((a) => a.classList.remove('settle', 'wobble')); };
+  const art2 = (sel, cls) => { const a = q(sel + ' [data-art]'); if (!a || reduce) return; a.classList.remove(cls); void a.offsetWidth; a.classList.add(cls); };
+  ph.addEventListener('click', (e) => { if (e.target.closest('[data-close]') || e.target.closest('[data-scrim]')) reset(); });
+  document.querySelectorAll('[data-play]').forEach((b) => b.addEventListener('click', () => {
+    reset(); document.querySelectorAll('[data-play]').forEach((x) => x.classList.toggle('on', x === b));
+    const t = b.dataset.play;
+    if (t === '1') {
+      const pages = q('[data-pages]'); q('[data-newdiv]').hidden = false;
+      pages.querySelectorAll('.pg.new').forEach((p) => p.classList.remove('new'));
+      const n = pages.querySelectorAll('.pg').length + 1;
+      pages.insertAdjacentHTML('beforeend', pagesHtml(n, 4)); const fresh = [...pages.querySelectorAll('.pg')].slice(-4);
+      fresh.forEach((p) => p.classList.add('px-highlight', 'new')); pages.scrollTo({ top: pages.scrollHeight, behavior: reduce ? 'auto' : 'smooth' });
+      later(() => { q('[data-snack]').classList.add('in'); fire('light (page-added)'); }, 250);
+      later(() => fresh.forEach((p) => p.classList.remove('px-highlight')), 1500);
+      later(() => q('[data-snack]').classList.remove('in'), 6000);
+    }
+    if (t === '2') { q('[data-scrim]').classList.add('in'); q('[data-s41]').classList.add('in'); later(() => fire('light (published)'), 500); }
+    if (t === '3') { q('[data-scrim]').classList.add('in'); q('[data-big]').classList.add('in'); art2('[data-big]', 'settle'); later(() => fire('light (celebration-land)'), 600); }
+    if (t === '4') { q('[data-huge]').classList.add('in'); art2('[data-huge]', 'settle'); later(() => art2('[data-huge]', 'wobble'), 600); later(() => fire('light × 2 (celebration-huge)'), 700); }
+  }));
+})();
+</script>
+</body>
+</html>

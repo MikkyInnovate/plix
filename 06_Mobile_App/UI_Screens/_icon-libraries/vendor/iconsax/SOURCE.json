@@ -1,0 +1,68 @@
+{
+ "source": "npm iconsax 0.1.1 (dist/data/<category>.json: SVG strings keyed [name][style], saved here verbatim as .svg)",
+ "files": {
+  "book-open": {
+   "line": "linear/book-open.svg",
+   "fill": "bold/book-open.svg"
+  },
+  "discover": {
+   "line": "linear/discover.svg",
+   "fill": "bold/discover.svg"
+  },
+  "chart-3": {
+   "line": "linear/chart-3.svg",
+   "fill": "bold/chart-3.svg"
+  },
+  "scanner": {
+   "line": "linear/scanner.svg",
+   "fill": "bold/scanner.svg"
+  },
+  "profile-circle": {
+   "line": "linear/profile-circle.svg",
+   "fill": "bold/profile-circle.svg"
+  },
+  "search-normal": {
+   "line": "linear/search-normal.svg"
+  },
+  "sort": {
+   "line": "linear/sort.svg"
+  },
+  "more": {
+   "line": "linear/more.svg"
+  },
+  "arrow-left-01": {
+   "line": "linear/arrow-left-01.svg"
+  },
+  "folder": {
+   "line": "linear/folder.svg"
+  },
+  "import-arrow-01": {
+   "line": "linear/import-arrow-01.svg"
+  },
+  "share": {
+   "line": "linear/share.svg"
+  },
+  "trash": {
+   "line": "linear/trash.svg"
+  },
+  "setting-2": {
+   "line": "linear/setting-2.svg"
+  },
+  "notification": {
+   "line": "linear/notification.svg"
+  },
+  "add": {
+   "line": "linear/add.svg"
+  },
+  "tick-circle": {
+   "line": "linear/tick-circle.svg"
+  },
+  "ranking": {
+   "line": "linear/ranking.svg"
+  }
+ },
+ "licence_files": [
+  "npm-package.json",
+  "npm-README.md"
+ ]
+}

@@ -1,0 +1,61 @@
+/* S07 Welcome to Plix (n031's unboxing). Tokens only for UI. Art placement numbers are dp on the 402 x 874 stage (index.js PLACE); index.js fits the stage to the screen. */
+html, body { margin: 0; height: 100%; }
+html { -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; }
+html, body.wl-page { background: var(--plix-background); }
+body.wl-page { color: var(--plix-ink);
+  font: var(--plix-type-body-medium-weight) var(--plix-type-body-medium-size)/var(--plix-type-body-medium-line) var(--plix-font-sans);
+  overflow: hidden; }
+button { font: inherit; touch-action: manipulation; -webkit-user-select: none; user-select: none; }
+
+.wl-ph { position: absolute; top: 0; left: 0; width: 402px; height: 874px; overflow: hidden; background: var(--plix-background); transform-origin: 0 0; touch-action: none; -webkit-user-select: none; user-select: none; }
+
+/* layers: flat siblings; z order is the box, the logo, the front wall, the shreds, the tape, the text */
+.wl-group { position: absolute; inset: 0; pointer-events: none; }
+#top { z-index: 1; transform-origin: 50% 556px; }
+#logo { z-index: 2; }
+#frontwrap { z-index: 3; }
+#shreds { z-index: 4; }
+#flapwrap { z-index: 5; }
+.wl-art { position: absolute; left: 0; top: 0; display: block; max-width: none; pointer-events: none; -webkit-user-drag: none; }
+
+.wl-logo { position: absolute; left: 0; top: 0; width: 200px; height: auto; transform-origin: 50% 50%; cursor: grab; touch-action: none; }
+.wl-logo:active { cursor: grabbing; }
+
+/* the play layer (box, tape, caption, tab) and the end layer (logo, words, shreds, button) swap at is-end */
+.wl-end { opacity: 0; pointer-events: none; }
+.wl-ph.is-run #logo { opacity: 1; }
+.wl-ph.is-end .wl-end { opacity: 1; pointer-events: auto; }
+.wl-ph.is-end .wl-group#top, .wl-ph.is-end .wl-group#frontwrap, .wl-ph.is-end .wl-group#flapwrap, .wl-ph.is-end .wl-play, .wl-ph.is-end .wl-tab { opacity: 0; pointer-events: none; }
+.wl-ph.is-run .wl-play { pointer-events: none; }
+.wl-ph.is-end .wl-shred { opacity: 1; }
+.wl-shred { opacity: 0; }
+
+/* the pull tab: an invisible 96 dp target over the drawn tab (index.js positions it) */
+.wl-tab { position: absolute; left: 0; top: 0; z-index: 6; width: 96px; height: 96px; padding: 0; border: 0; border-radius: var(--plix-radius-xl); background: transparent; cursor: grab; touch-action: none; }
+.wl-tab:active { cursor: grabbing; }
+
+.wl-cap { position: absolute; z-index: 6; left: var(--plix-inset-screen); right: var(--plix-inset-screen); top: 770px; margin: 0; text-align: center; color: var(--plix-ink-muted);
+  font: var(--plix-type-body-medium-weight) var(--plix-type-body-medium-size)/var(--plix-type-body-medium-line) var(--plix-font-sans); }
+.wl-skip { position: absolute; z-index: 6; top: var(--plix-space-10); right: var(--plix-space-3); color: var(--plix-ink-muted); }
+html.proto-dev .wl-skip { top: calc(59px + var(--plix-space-2)); } /* the bench's iPhone: clear of the island and the status bar (proto.js proto-dev) */
+
+.wl-hero { position: absolute; z-index: 6; left: var(--plix-inset-screen); right: var(--plix-inset-screen); top: 124px; text-align: center; }
+.wl-title { margin: 0; color: var(--plix-ink); text-wrap: balance;
+  font: var(--plix-type-headline-large-weight) var(--plix-type-headline-large-size)/var(--plix-type-headline-large-line) var(--plix-font-sans); letter-spacing: var(--plix-type-headline-large-tracking); }
+.wl-line { margin: var(--plix-space-4) 0 0; color: var(--plix-ink-muted);
+  font: var(--plix-type-body-large-weight) var(--plix-type-body-large-size)/var(--plix-type-body-large-line) var(--plix-font-sans); }
+
+/* the near-black button (the S02 chosen colour), flat, no Orchid rim; keeps the DS press squish */
+.wl-cta { position: absolute; z-index: 7; left: var(--plix-inset-screen); right: var(--plix-inset-screen); top: 788px; width: auto; height: var(--plix-space-12); min-height: var(--plix-space-12); font: var(--plix-type-title-large-weight) var(--plix-type-title-large-size)/var(--plix-type-title-large-line) var(--plix-font-sans);
+  background: var(--plix-inverse-surface); color: var(--plix-on-inverse-surface); border: 0; box-shadow: none; }
+.wl-cta:hover:not([disabled]), .wl-cta:active:not([disabled]) { box-shadow: none; }
+
+
+/* gentle float on the logo once the moment is over: position only, the logo rules forbid tilt or squash */
+.wl-ph.is-end.is-float #logo { animation: wl-float 4s var(--plix-ease-standard) infinite alternate; }
+.wl-ph.is-dragging #logo { animation-play-state: paused; }
+@keyframes wl-float { from { translate: 0 0; } to { translate: 0 calc(var(--plix-space-2) * -1); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .wl-ph.is-end.is-float #logo { animation: none; }
+}

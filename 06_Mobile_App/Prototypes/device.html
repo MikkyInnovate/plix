@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="" data-theme-color><!-- set from the grey tokens at runtime (device.js) -->
+<title>Plix · iPhone test bench</title>
+<!-- The iPhone test bench: the clickable prototype (index.html) inside an iPhone 18 Pro / Pro Max mock-up, plus Point mode.
+     Point at anything that looks off, write a note, send it to the fixer ("Fix it") or ask for "3 versions". Notes go to /api/feedback
+     (hub/server.mjs) and their status comes back here every 3 s. Not part of Plix. README.md → Test bench. -->
+<link rel="stylesheet" href="../../03_Brand_Identity/shared/design-system/css/fonts.css">
+<link rel="stylesheet" href="../../03_Brand_Identity/shared/design-system/css/tokens.css">
+<link rel="stylesheet" href="device.css">
+</head>
+<body class="bench">
+
+<main class="stage" data-stage>
+  <nav class="rail" aria-label="Test bench">
+    <button class="rail__btn" type="button" data-act="point" aria-pressed="false" data-tip="Point · P"><span data-ic="handTap"></span><span class="vh">Point at something (P)</span></button>
+    <button class="rail__btn" type="button" data-act="notes" aria-pressed="false" data-tip="Notes"><span data-ic="note"></span><span class="rail__count" data-count hidden></span><span class="vh">Notes</span></button>
+    <hr class="rail__sep">
+    <div class="rail__seg" role="radiogroup" aria-label="Device">
+      <button type="button" role="radio" aria-checked="true" data-device="pro" data-tip="iPhone 18 Pro · 6.3″">Pro</button>
+      <button type="button" role="radio" aria-checked="false" data-device="promax" data-tip="iPhone 18 Pro Max · 6.9″">Max</button>
+    </div>
+    <button class="rail__btn rail__btn--text" type="button" data-act="scale" data-tip="Fit to window / actual size">Fit</button>
+    <hr class="rail__sep">
+    <button class="rail__btn" type="button" data-act="reload" data-tip="Start over from onboarding"><span data-ic="refresh"></span><span class="vh">Start over from onboarding</span></button>
+    <button class="rail__btn" type="button" data-act="settings" data-tip="Prototype settings"><span data-ic="gear"></span><span class="vh">Prototype settings</span></button>
+  </nav>
+
+  <div class="dev" data-dev>
+    <div class="dev__phone" data-phone>
+      <i class="dev__key dev__key--action" aria-hidden="true"></i>
+      <i class="dev__key dev__key--volup" aria-hidden="true"></i>
+      <i class="dev__key dev__key--voldown" aria-hidden="true"></i>
+      <i class="dev__key dev__key--side" aria-hidden="true"></i>
+      <i class="dev__key dev__key--cam" aria-hidden="true"></i>
+      <div class="dev__frame">
+        <div class="dev__glass" data-glass>
+          <iframe class="dev__app" data-app title="Plix prototype" allow="clipboard-write"></iframe>
+          <div class="dev__layer" data-layer>
+            <div class="hl" data-hl hidden><span class="hl__tag" data-hl-tag></span></div>
+            <div class="pins" data-pins></div>
+            <div class="catch" data-catch hidden></div>
+          </div>
+          <div class="dev__island" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="cap" data-cap aria-live="polite"></p>
+</main>
+
+<aside class="notes" data-notes aria-label="Notes" hidden>
+  <header class="notes__head">
+    <h2 class="notes__title">Notes <span class="notes__n" data-notes-n></span></h2>
+    <button class="ibtn" type="button" data-act="notes-close" aria-label="Close notes"><span data-ic="close"></span></button>
+  </header>
+  <ol class="notes__list" data-notes-list></ol>
+  <div class="notes__empty" data-notes-empty>
+    <p class="notes__emptyT">Nothing pointed at yet</p>
+    <p class="notes__emptyB">Press <kbd>P</kbd>, then click anything in the app that looks off. Each note goes to the fixer, or comes back as 3 versions.</p>
+  </div>
+</aside>
+<div class="notes-scrim" data-notes-scrim hidden></div>
+
+<!-- the note popover (desktop) / bottom sheet (phone) -->
+<div class="pop" data-pop role="dialog" aria-modal="false" aria-labelledby="pop-t" hidden>
+  <div class="pop__head">
+    <p class="pop__what" id="pop-t" data-pop-what></p>
+    <button class="ibtn ibtn--sm" type="button" data-act="parent" aria-label="Select the element around it" title="Select the element around it"><span data-ic="up"></span></button>
+  </div>
+  <label class="vh" for="pop-note">What's off?</label>
+  <textarea class="pop__note" id="pop-note" data-pop-note rows="3" placeholder="What's off?" enterkeyhint="send"></textarea>
+  <div class="pop__acts">
+    <span class="pop__hint">⌘↩ Fix it</span>
+    <button class="btn btn--plain" type="button" data-send="versions">3 versions</button>
+    <button class="btn btn--fill" type="button" data-send="fix">Fix it</button>
+  </div>
+</div>
+<div class="sheet-scrim" data-sheet-scrim hidden></div>
+
+<!-- phone only: a small floating Point button (drag it anywhere) -->
+<div class="fab" data-fab hidden>
+  <button class="fab__btn" type="button" data-act="point" aria-pressed="false"><span data-ic="handTap"></span><span class="vh">Point at something</span></button>
+  <button class="fab__btn" type="button" data-act="notes" aria-pressed="false"><span data-ic="note"></span><span class="fab__count" data-count hidden></span><span class="vh">Notes</span></button>
+</div>
+
+<div class="toasts" data-toasts aria-live="polite"></div>
+
+<script src="../UI_Screens/_shared/icons.js"></script>
+<script src="device.js"></script>
+</body>
+</html>

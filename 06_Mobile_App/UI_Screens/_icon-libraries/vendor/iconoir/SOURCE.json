@@ -1,0 +1,60 @@
+{
+ "source": "npm iconoir 7.12.2 (icons/regular/, icons/solid/)",
+ "files": {
+  "open-book": {
+   "line": "regular/open-book.svg"
+  },
+  "compass": {
+   "line": "regular/compass.svg",
+   "fill": "solid/compass.svg"
+  },
+  "leaderboard": {
+   "line": "regular/leaderboard.svg"
+  },
+  "scanning": {
+   "line": "regular/scanning.svg"
+  },
+  "user-circle": {
+   "line": "regular/user-circle.svg"
+  },
+  "search": {
+   "line": "regular/search.svg"
+  },
+  "sort": {
+   "line": "regular/sort.svg"
+  },
+  "more-vert": {
+   "line": "regular/more-vert.svg"
+  },
+  "arrow-left": {
+   "line": "regular/arrow-left.svg"
+  },
+  "folder": {
+   "line": "regular/folder.svg"
+  },
+  "download": {
+   "line": "regular/download.svg"
+  },
+  "share-android": {
+   "line": "regular/share-android.svg"
+  },
+  "trash": {
+   "line": "regular/trash.svg"
+  },
+  "settings": {
+   "line": "regular/settings.svg"
+  },
+  "bell": {
+   "line": "regular/bell.svg"
+  },
+  "plus": {
+   "line": "regular/plus.svg"
+  },
+  "check": {
+   "line": "regular/check.svg"
+  }
+ },
+ "licence_files": [
+  "LICENSE"
+ ]
+}

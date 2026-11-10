@@ -1,0 +1,1135 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-shape="pill" data-motion="full">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plix button lab</title>
+<!-- Plix button lab (2026-11-04). Four button versions from one liquid-pill reference, in Orchid.
+     Every version is ONLY a set of --btn-* custom properties (see <style id="btn-tokens">), mapped to tokens.css names.
+     The shared .b component below reads nothing else, so adopting a version = copying its --btn-* block. -->
+<link rel="stylesheet" href="../css/fonts.css">
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/components.css">
+
+<!-- ===================== THE VERSIONS: --btn-* sets only ===================== -->
+<style id="btn-tokens">
+/* shared defaults (every version starts here) */
+[data-v] {
+  --btn-h: var(--plix-button-height);
+  --btn-px: var(--plix-button-padding-x);
+  --btn-gap: var(--plix-button-gap);
+  --btn-icon: var(--plix-button-icon-size);
+  --btn-fab-h: var(--plix-fab-height);
+  --btn-focus: var(--plix-focus);
+  --btn-none: 0 0 0 0 transparent;
+  --btn-hold: 0%;
+  --btn-rim-w: 0px;
+  --btn-cut-w: 0px;
+  --btn-cut: transparent;
+  --btn-glow-a: 0;
+  --btn-glow-blur: 0px;
+  --btn-glow-spread: 0px;
+  --btn-glow-spread-down: 0px;
+  --btn-hover-x: 0px;
+  --btn-hover-y: 0px;
+  --btn-press-x: 0px;
+  --btn-press-y: 0px;
+  --btn-press-sx: 0.97;
+  --btn-press-sy: 0.97;
+  --btn-ghost-press-s: 0.97;
+  --btn-layer-hover: var(--plix-state-hover);
+  --btn-layer-press: var(--plix-state-pressed);
+  --btn-hover-dur: var(--plix-duration-short);
+  --btn-press-dur: var(--plix-duration-instant);
+  --btn-press-ease: var(--plix-ease-emphasized-decelerate);
+  --btn-release-dur: var(--plix-duration-short);
+  --btn-release-ease: var(--plix-ease-standard);
+  --btn-pop: 1;
+  --btn-primary-body: var(--plix-primary);
+  --btn-primary-edge: var(--plix-primary);
+  --btn-primary-fg: var(--plix-on-primary);
+  --btn-primary-rim: linear-gradient(transparent, transparent);
+  --btn-primary-glow: transparent;
+  --btn-primary-shadow: var(--btn-none), var(--btn-none);
+  --btn-primary-shadow-hover: var(--btn-none), var(--btn-none);
+  --btn-primary-shadow-down: var(--btn-none), var(--btn-none);
+  --btn-primary-layer: var(--plix-on-primary);
+  --btn-primary-icon-glow: none;
+  --btn-tonal-body: var(--plix-primary-container);
+  --btn-tonal-edge: var(--plix-primary-container);
+  --btn-tonal-fg: var(--plix-on-primary-container);
+  --btn-tonal-rim: linear-gradient(transparent, transparent);
+  --btn-tonal-glow: transparent;
+  --btn-tonal-shadow: var(--btn-none), var(--btn-none);
+  --btn-tonal-shadow-hover: var(--btn-none), var(--btn-none);
+  --btn-tonal-shadow-down: var(--btn-none), var(--btn-none);
+  --btn-tonal-layer: var(--plix-on-primary-container);
+  --btn-ghost-fg: var(--plix-primary);
+  --btn-ghost-layer: var(--plix-primary);
+  --btn-fab-body: var(--plix-brand);
+  --btn-fab-edge: var(--plix-brand);
+  --btn-fab-fg: var(--plix-on-brand);
+  --btn-fab-rim: linear-gradient(transparent, transparent);
+  --btn-fab-glow: transparent;
+  --btn-fab-shadow: var(--btn-none), var(--btn-none);
+  --btn-fab-shadow-hover: var(--btn-none), var(--btn-none);
+  --btn-fab-shadow-down: var(--btn-none), var(--btn-none);
+  --btn-fab-layer: var(--plix-orchid-950);
+  --btn-fab-icon-glow: none;
+}
+
+/* ---------- A · Liquid: faithful to the pin (also the base for A1-A3) ---------- */
+[data-v^="a"] {
+  --btn-hold: 14%;
+  --btn-rim-w: var(--plix-border-cut-large);
+  --btn-glow-a: 0.9;
+  --btn-glow-blur: var(--plix-space-5);
+  --btn-glow-spread: 0px;
+  --btn-glow-spread-down: var(--plix-border-cut-large);
+  --btn-hover-y: -1px;
+  --btn-press-y: 1px;
+  --btn-press-sx: 1.04;
+  --btn-press-sy: 0.92;
+  --btn-release-dur: var(--plix-duration-settle);
+  --btn-release-ease: var(--plix-ease-settle);
+  --btn-pop: 1.05;
+  --btn-a-bevel: conic-gradient(from 0deg, var(--plix-orchid-200) 0deg, var(--plix-sticker-cut) 55deg, var(--plix-sticker-cut) 100deg, var(--plix-orchid-300) 170deg, var(--plix-orchid-200) 200deg, var(--plix-sticker-cut) 240deg, var(--plix-sticker-cut) 285deg, var(--plix-orchid-300) 345deg, var(--plix-orchid-200) 360deg);
+  --btn-primary-body: var(--plix-brand);
+  --btn-primary-edge: var(--plix-orchid-600);
+  --btn-primary-fg: var(--plix-on-brand);
+  --btn-primary-rim: var(--btn-a-bevel);
+  --btn-primary-glow: var(--plix-orchid-200);
+  --btn-primary-shadow: 0 0 14px 1px color-mix(in srgb, var(--plix-orchid-300) 60%, transparent), 0 8px 18px -8px color-mix(in srgb, var(--plix-orchid-600) 70%, transparent), 0 2px 4px 0 color-mix(in srgb, var(--plix-orchid-900) 16%, transparent);
+  --btn-primary-shadow-hover: 0 0 20px 3px color-mix(in srgb, var(--plix-orchid-300) 75%, transparent), 0 12px 26px -8px color-mix(in srgb, var(--plix-brand) 80%, transparent), 0 2px 4px 0 color-mix(in srgb, var(--plix-orchid-900) 16%, transparent);
+  --btn-primary-shadow-down: 0 0 8px 0 color-mix(in srgb, var(--plix-orchid-300) 70%, transparent), 0 3px 8px -4px color-mix(in srgb, var(--plix-orchid-600) 70%, transparent), 0 1px 1px 0 color-mix(in srgb, var(--plix-orchid-900) 20%, transparent);
+  --btn-primary-layer: var(--plix-orchid-950);
+  --btn-primary-icon-glow: drop-shadow(0 0 3px color-mix(in srgb, var(--plix-sticker-cut) 80%, transparent));
+  --btn-tonal-body: var(--plix-orchid-50);
+  --btn-tonal-edge: var(--plix-orchid-100);
+  --btn-tonal-rim: conic-gradient(from 0deg, var(--plix-orchid-100) 0deg, var(--plix-sticker-cut) 55deg, var(--plix-sticker-cut) 100deg, var(--plix-orchid-200) 170deg, var(--plix-orchid-100) 200deg, var(--plix-sticker-cut) 240deg, var(--plix-sticker-cut) 285deg, var(--plix-orchid-200) 345deg, var(--plix-orchid-100) 360deg);
+  --btn-tonal-glow: color-mix(in srgb, var(--plix-orchid-300) 60%, transparent);
+  --btn-tonal-shadow: 0 6px 16px -8px color-mix(in srgb, var(--plix-orchid-400) 70%, transparent), 0 1px 2px 0 color-mix(in srgb, var(--plix-orchid-900) 10%, transparent);
+  --btn-tonal-shadow-hover: 0 10px 22px -8px color-mix(in srgb, var(--plix-orchid-400) 80%, transparent), 0 1px 2px 0 color-mix(in srgb, var(--plix-orchid-900) 10%, transparent);
+  --btn-tonal-shadow-down: 0 2px 6px -3px color-mix(in srgb, var(--plix-orchid-400) 70%, transparent), 0 1px 1px 0 color-mix(in srgb, var(--plix-orchid-900) 14%, transparent);
+  --btn-tonal-layer: var(--plix-orchid-950);
+  --btn-fab-body: var(--plix-brand);
+  --btn-fab-edge: var(--plix-orchid-600);
+  --btn-fab-rim: var(--btn-a-bevel);
+  --btn-fab-glow: var(--plix-orchid-200);
+  --btn-fab-shadow: var(--btn-primary-shadow);
+  --btn-fab-shadow-hover: var(--btn-primary-shadow-hover);
+  --btn-fab-shadow-down: var(--btn-primary-shadow-down);
+  --btn-fab-icon-glow: var(--btn-primary-icon-glow);
+}
+[data-theme="dark"] [data-v^="a"] {
+  --btn-a-bevel: conic-gradient(from 0deg, var(--plix-orchid-100) 0deg, var(--plix-sticker-cut) 55deg, var(--plix-sticker-cut) 100deg, var(--plix-orchid-300) 170deg, var(--plix-orchid-100) 200deg, var(--plix-sticker-cut) 240deg, var(--plix-sticker-cut) 285deg, var(--plix-orchid-300) 345deg, var(--plix-orchid-100) 360deg);
+  --btn-primary-body: var(--plix-orchid-200);
+  --btn-primary-edge: var(--plix-primary);
+  --btn-primary-fg: var(--plix-on-primary);
+  --btn-primary-glow: var(--plix-orchid-50);
+  --btn-primary-shadow: 0 0 22px -2px color-mix(in srgb, var(--plix-brand) 65%, transparent), 0 8px 16px -8px color-mix(in srgb, var(--plix-scrim) 70%, transparent);
+  --btn-primary-shadow-hover: 0 0 30px 0 color-mix(in srgb, var(--plix-brand) 80%, transparent), 0 8px 16px -8px color-mix(in srgb, var(--plix-scrim) 70%, transparent);
+  --btn-primary-shadow-down: 0 0 12px -4px color-mix(in srgb, var(--plix-brand) 60%, transparent), 0 2px 4px -2px color-mix(in srgb, var(--plix-scrim) 70%, transparent);
+  --btn-primary-icon-glow: none;
+  --btn-tonal-body: var(--plix-orchid-700);
+  --btn-tonal-edge: var(--plix-orchid-800);
+  --btn-tonal-rim: conic-gradient(from 0deg, var(--plix-orchid-600) 0deg, var(--plix-orchid-300) 55deg, var(--plix-orchid-300) 100deg, var(--plix-orchid-500) 170deg, var(--plix-orchid-600) 200deg, var(--plix-orchid-300) 240deg, var(--plix-orchid-300) 285deg, var(--plix-orchid-500) 345deg, var(--plix-orchid-600) 360deg);
+  --btn-tonal-glow: color-mix(in srgb, var(--plix-orchid-500) 70%, transparent);
+  --btn-tonal-shadow: 0 0 18px -6px color-mix(in srgb, var(--plix-orchid-600) 70%, transparent), 0 6px 12px -6px color-mix(in srgb, var(--plix-scrim) 70%, transparent);
+  --btn-tonal-shadow-hover: 0 0 24px -4px color-mix(in srgb, var(--plix-orchid-600) 80%, transparent), 0 6px 12px -6px color-mix(in srgb, var(--plix-scrim) 70%, transparent);
+  --btn-tonal-shadow-down: 0 0 10px -4px color-mix(in srgb, var(--plix-orchid-600) 70%, transparent), 0 2px 4px -2px color-mix(in srgb, var(--plix-scrim) 70%, transparent);
+  --btn-fab-shadow: 0 0 22px -2px color-mix(in srgb, var(--plix-brand) 65%, transparent), 0 8px 16px -8px color-mix(in srgb, var(--plix-scrim) 70%, transparent);
+  --btn-fab-shadow-hover: 0 0 30px 0 color-mix(in srgb, var(--plix-brand) 80%, transparent), 0 8px 16px -8px color-mix(in srgb, var(--plix-scrim) 70%, transparent);
+  --btn-fab-shadow-down: 0 0 12px -4px color-mix(in srgb, var(--plix-brand) 60%, transparent), 0 2px 4px -2px color-mix(in srgb, var(--plix-scrim) 70%, transparent);
+  --btn-fab-icon-glow: drop-shadow(0 0 3px color-mix(in srgb, var(--plix-sticker-cut) 80%, transparent));
+}
+
+/* ---------- B · Liquid, tamed ---------- */
+[data-v="b"] {
+  --btn-rim-w: var(--plix-border-cut-small);
+  --btn-glow-a: 1;
+  --btn-glow-blur: var(--plix-space-4);
+  --btn-glow-spread: 0px;
+  --btn-glow-spread-down: 1px;
+  --btn-press-sx: 0.97;
+  --btn-press-sy: 0.97;
+  --btn-release-dur: var(--plix-duration-medium);
+  --btn-release-ease: var(--plix-ease-settle);
+  --btn-pop: 1.02;
+  --btn-primary-body: color-mix(in srgb, var(--plix-brand) 40%, var(--plix-orchid-600));
+  --btn-primary-edge: var(--plix-orchid-600);
+  --btn-primary-fg: var(--plix-on-primary);
+  --btn-primary-rim: linear-gradient(var(--plix-sticker-cut), var(--plix-sticker-cut));
+  --btn-primary-glow: color-mix(in srgb, var(--plix-orchid-300) 30%, transparent);
+  --btn-primary-shadow: 0 1px 2px 0 color-mix(in srgb, var(--plix-orchid-900) 20%, transparent), 0 6px 14px -8px color-mix(in srgb, var(--plix-orchid-600) 55%, transparent);
+  --btn-primary-shadow-hover: 0 1px 2px 0 color-mix(in srgb, var(--plix-orchid-900) 20%, transparent), 0 8px 18px -8px color-mix(in srgb, var(--plix-orchid-600) 65%, transparent);
+  --btn-primary-shadow-down: 0 0 1px 0 color-mix(in srgb, var(--plix-orchid-900) 24%, transparent), 0 2px 6px -4px color-mix(in srgb, var(--plix-orchid-600) 55%, transparent);
+  --btn-primary-layer: var(--plix-orchid-950);
+  --btn-tonal-body: color-mix(in srgb, var(--plix-orchid-50) 50%, var(--plix-orchid-100));
+  --btn-tonal-edge: var(--plix-orchid-100);
+  --btn-tonal-rim: linear-gradient(var(--plix-sticker-cut), var(--plix-sticker-cut));
+  --btn-tonal-glow: color-mix(in srgb, var(--plix-orchid-300) 35%, transparent);
+  --btn-tonal-shadow: 0 1px 2px 0 color-mix(in srgb, var(--plix-orchid-900) 12%, transparent), 0 6px 14px -8px color-mix(in srgb, var(--plix-orchid-400) 45%, transparent);
+  --btn-tonal-shadow-hover: 0 1px 2px 0 color-mix(in srgb, var(--plix-orchid-900) 12%, transparent), 0 8px 18px -8px color-mix(in srgb, var(--plix-orchid-400) 55%, transparent);
+  --btn-tonal-shadow-down: 0 0 1px 0 color-mix(in srgb, var(--plix-orchid-900) 16%, transparent), 0 2px 6px -4px color-mix(in srgb, var(--plix-orchid-400) 45%, transparent);
+  --btn-tonal-layer: var(--plix-orchid-950);
+  --btn-fab-body: var(--plix-brand);
+  --btn-fab-edge: color-mix(in srgb, var(--plix-brand) 50%, var(--plix-orchid-600));
+  --btn-fab-rim: linear-gradient(var(--plix-sticker-cut), var(--plix-sticker-cut));
+  --btn-fab-glow: color-mix(in srgb, var(--plix-orchid-300) 30%, transparent);
+  --btn-fab-shadow: var(--btn-primary-shadow);
+  --btn-fab-shadow-hover: var(--btn-primary-shadow-hover);
+  --btn-fab-shadow-down: var(--btn-primary-shadow-down);
+}
+[data-theme="dark"] [data-v="b"] {
+  --btn-primary-body: color-mix(in srgb, var(--plix-orchid-300) 50%, var(--plix-orchid-200));
+  --btn-primary-edge: var(--plix-primary);
+  --btn-primary-glow: color-mix(in srgb, var(--plix-orchid-50) 35%, transparent);
+  --btn-primary-shadow: 0 0 16px -6px color-mix(in srgb, var(--plix-brand) 55%, transparent), 0 2px 4px -2px color-mix(in srgb, var(--plix-scrim) 60%, transparent);
+  --btn-primary-shadow-hover: 0 0 20px -4px color-mix(in srgb, var(--plix-brand) 65%, transparent), 0 2px 4px -2px color-mix(in srgb, var(--plix-scrim) 60%, transparent);
+  --btn-primary-shadow-down: 0 0 8px -4px color-mix(in srgb, var(--plix-brand) 55%, transparent), 0 1px 2px -1px color-mix(in srgb, var(--plix-scrim) 60%, transparent);
+  --btn-tonal-body: color-mix(in srgb, var(--plix-orchid-800) 60%, var(--plix-orchid-700));
+  --btn-tonal-edge: var(--plix-orchid-800);
+  --btn-tonal-glow: color-mix(in srgb, var(--plix-orchid-500) 35%, transparent);
+  --btn-tonal-shadow: 0 0 14px -6px color-mix(in srgb, var(--plix-orchid-600) 55%, transparent), 0 2px 4px -2px color-mix(in srgb, var(--plix-scrim) 60%, transparent);
+  --btn-tonal-shadow-hover: 0 0 18px -4px color-mix(in srgb, var(--plix-orchid-600) 65%, transparent), 0 2px 4px -2px color-mix(in srgb, var(--plix-scrim) 60%, transparent);
+  --btn-tonal-shadow-down: 0 0 6px -3px color-mix(in srgb, var(--plix-orchid-600) 55%, transparent), 0 1px 2px -1px color-mix(in srgb, var(--plix-scrim) 60%, transparent);
+  --btn-fab-shadow: 0 0 16px -6px color-mix(in srgb, var(--plix-brand) 60%, transparent), 0 2px 4px -2px color-mix(in srgb, var(--plix-scrim) 60%, transparent);
+  --btn-fab-shadow-hover: 0 0 20px -4px color-mix(in srgb, var(--plix-brand) 70%, transparent), 0 2px 4px -2px color-mix(in srgb, var(--plix-scrim) 60%, transparent);
+  --btn-fab-shadow-down: 0 0 8px -4px color-mix(in srgb, var(--plix-brand) 60%, transparent), 0 1px 2px -1px color-mix(in srgb, var(--plix-scrim) 60%, transparent);
+}
+
+/* ---------- C · Flat rim: the sticker cut edge ---------- */
+[data-v="c"] {
+  --btn-rim-w: var(--plix-border-cut-large);
+  --btn-cut-w: var(--plix-border-default);
+  --btn-cut: var(--plix-orchid-300);
+  --btn-press-sx: 0.96;
+  --btn-press-sy: 0.96;
+  --btn-release-dur: var(--plix-duration-medium);
+  --btn-release-ease: var(--plix-ease-settle);
+  --btn-pop: 1.03;
+  --btn-primary-rim: linear-gradient(var(--plix-sticker-cut), var(--plix-sticker-cut));
+  --btn-tonal-rim: linear-gradient(var(--plix-sticker-cut), var(--plix-sticker-cut));
+  --btn-fab-rim: linear-gradient(var(--plix-sticker-cut), var(--plix-sticker-cut));
+}
+[data-theme="dark"] [data-v="c"] {
+  --btn-cut: var(--plix-orchid-700);
+}
+
+/* ---------- D · Sticker press: the illustrations' hard offset shadow ---------- */
+[data-v="d"] {
+  --btn-d-shadow: var(--plix-sticker-shadow);
+  --btn-d-tonal-shadow: var(--plix-sticker-shadow);
+  --btn-hover-x: -1px;
+  --btn-hover-y: -1px;
+  --btn-press-x: 2px;
+  --btn-press-y: 3px;
+  --btn-press-sx: 1;
+  --btn-press-sy: 1;
+  --btn-layer-press: 0;
+  --btn-release-dur: var(--plix-duration-long);
+  --btn-release-ease: var(--plix-ease-settle);
+  --btn-pop: 1.04;
+  --btn-primary-shadow: 2px 3px 0 0 var(--btn-d-shadow), var(--btn-none);
+  --btn-primary-shadow-hover: 3px 4px 0 0 var(--btn-d-shadow), var(--btn-none);
+  --btn-primary-shadow-down: 0 0 0 0 var(--btn-d-shadow), var(--btn-none);
+  --btn-tonal-shadow: 2px 3px 0 0 var(--btn-d-tonal-shadow), var(--btn-none);
+  --btn-tonal-shadow-hover: 3px 4px 0 0 var(--btn-d-tonal-shadow), var(--btn-none);
+  --btn-tonal-shadow-down: 0 0 0 0 var(--btn-d-tonal-shadow), var(--btn-none);
+  --btn-fab-shadow: 2px 3px 0 0 var(--btn-d-shadow), var(--btn-none);
+  --btn-fab-shadow-hover: 3px 4px 0 0 var(--btn-d-shadow), var(--btn-none);
+  --btn-fab-shadow-down: 0 0 0 0 var(--btn-d-shadow), var(--btn-none);
+}
+[data-theme="dark"] [data-v="d"] {
+  --btn-d-shadow: var(--plix-orchid-700);
+  --btn-d-tonal-shadow: var(--plix-orchid-700);
+}
+
+/* ---------- A refined (Mikky picked A + pill, 2026-11-04): glow on primary and Scan only ---------- */
+/* tonal goes back to the flat system button in A1-A3 */
+[data-v="a1"], [data-v^="a2"], [data-v="a3"],
+[data-theme="dark"] :is([data-v="a1"], [data-v^="a2"], [data-v="a3"]) {
+  --btn-tonal-body: var(--plix-primary-container);
+  --btn-tonal-edge: var(--plix-primary-container);
+  --btn-tonal-rim: linear-gradient(transparent, transparent);
+  --btn-tonal-glow: transparent;
+  --btn-tonal-shadow: var(--btn-none), var(--btn-none);
+  --btn-tonal-shadow-hover: var(--btn-none), var(--btn-none);
+  --btn-tonal-shadow-down: var(--btn-none), var(--btn-none);
+  --btn-tonal-layer: var(--plix-on-primary-container);
+}
+/* A1 · hairline: 1px rim, white at 60% */
+[data-v="a1"] {
+  --btn-rim-w: 1px;
+  --btn-a1-rim: linear-gradient(color-mix(in srgb, var(--plix-sticker-cut) 60%, transparent), color-mix(in srgb, var(--plix-sticker-cut) 60%, transparent));
+  --btn-primary-rim: var(--btn-a1-rim);
+  --btn-fab-rim: var(--btn-a1-rim);
+}
+/* A2 · tinted edge: 1.5px rim in Orchid 200 with Orchid 100 highlights, so the edge reads as light, not an outline.
+   ^="a2" so the shadow versions (a2-s1..s3) keep A2's rim. */
+[data-v^="a2"] {
+  --btn-rim-w: var(--plix-border-default);
+  --btn-a2-rim: conic-gradient(from 0deg, var(--plix-orchid-200) 0deg, var(--plix-orchid-100) 55deg, var(--plix-orchid-100) 100deg, var(--plix-orchid-200) 170deg, var(--plix-orchid-200) 200deg, var(--plix-orchid-100) 240deg, var(--plix-orchid-100) 285deg, var(--plix-orchid-200) 345deg, var(--plix-orchid-200) 360deg);
+  --btn-primary-rim: var(--btn-a2-rim);
+  --btn-fab-rim: var(--btn-a2-rim);
+}
+[data-theme="dark"] [data-v^="a2"] {
+  --btn-a2-rim: conic-gradient(from 0deg, var(--plix-orchid-200) 0deg, var(--plix-orchid-50) 55deg, var(--plix-orchid-50) 100deg, var(--plix-orchid-200) 170deg, var(--plix-orchid-200) 200deg, var(--plix-orchid-50) 240deg, var(--plix-orchid-50) 285deg, var(--plix-orchid-200) 345deg, var(--plix-orchid-200) 360deg);
+}
+/* A3 · no stroke: the edge is an inset top light (hairline + soft sheen) plus a softer outer glow */
+[data-v="a3"] {
+  --btn-rim-w: 0px;
+  --btn-primary-rim: linear-gradient(transparent, transparent);
+  --btn-fab-rim: linear-gradient(transparent, transparent);
+  --btn-primary-shadow: inset 0 1px 1px 0 color-mix(in srgb, var(--plix-sticker-cut) 55%, transparent), inset 0 4px 6px -4px color-mix(in srgb, var(--plix-sticker-cut) 30%, transparent), 0 0 18px 2px color-mix(in srgb, var(--plix-orchid-300) 45%, transparent), 0 8px 18px -8px color-mix(in srgb, var(--plix-orchid-600) 60%, transparent), 0 2px 4px 0 color-mix(in srgb, var(--plix-orchid-900) 14%, transparent);
+  --btn-primary-shadow-hover: inset 0 1px 1px 0 color-mix(in srgb, var(--plix-sticker-cut) 65%, transparent), inset 0 4px 6px -4px color-mix(in srgb, var(--plix-sticker-cut) 38%, transparent), 0 0 24px 4px color-mix(in srgb, var(--plix-orchid-300) 60%, transparent), 0 12px 26px -8px color-mix(in srgb, var(--plix-brand) 70%, transparent), 0 2px 4px 0 color-mix(in srgb, var(--plix-orchid-900) 14%, transparent);
+  --btn-primary-shadow-down: inset 0 1px 1px 0 color-mix(in srgb, var(--plix-sticker-cut) 35%, transparent), inset 0 4px 6px -4px color-mix(in srgb, var(--plix-sticker-cut) 18%, transparent), 0 0 10px 0 color-mix(in srgb, var(--plix-orchid-300) 55%, transparent), 0 3px 8px -4px color-mix(in srgb, var(--plix-orchid-600) 60%, transparent), 0 1px 1px 0 color-mix(in srgb, var(--plix-orchid-900) 18%, transparent);
+  --btn-fab-shadow: var(--btn-primary-shadow);
+  --btn-fab-shadow-hover: var(--btn-primary-shadow-hover);
+  --btn-fab-shadow-down: var(--btn-primary-shadow-down);
+}
+[data-theme="dark"] [data-v="a3"] {
+  --btn-primary-shadow: inset 0 1px 1px 0 color-mix(in srgb, var(--plix-sticker-cut) 70%, transparent), inset 0 4px 6px -4px color-mix(in srgb, var(--plix-sticker-cut) 26%, transparent), 0 0 24px -2px color-mix(in srgb, var(--plix-brand) 55%, transparent), 0 8px 16px -8px color-mix(in srgb, var(--plix-scrim) 70%, transparent), var(--btn-none);
+  --btn-primary-shadow-hover: inset 0 1px 1px 0 color-mix(in srgb, var(--plix-sticker-cut) 80%, transparent), inset 0 4px 6px -4px color-mix(in srgb, var(--plix-sticker-cut) 32%, transparent), 0 0 32px 0 color-mix(in srgb, var(--plix-brand) 70%, transparent), 0 8px 16px -8px color-mix(in srgb, var(--plix-scrim) 70%, transparent), var(--btn-none);
+  --btn-primary-shadow-down: inset 0 1px 1px 0 color-mix(in srgb, var(--plix-sticker-cut) 45%, transparent), inset 0 4px 6px -4px color-mix(in srgb, var(--plix-sticker-cut) 16%, transparent), 0 0 12px -4px color-mix(in srgb, var(--plix-brand) 55%, transparent), 0 2px 4px -2px color-mix(in srgb, var(--plix-scrim) 70%, transparent), var(--btn-none);
+  --btn-fab-shadow: inset 0 1px 1px 0 color-mix(in srgb, var(--plix-sticker-cut) 45%, transparent), inset 0 4px 6px -4px color-mix(in srgb, var(--plix-sticker-cut) 16%, transparent), 0 0 24px -2px color-mix(in srgb, var(--plix-brand) 60%, transparent), 0 8px 16px -8px color-mix(in srgb, var(--plix-scrim) 70%, transparent), var(--btn-none);
+  --btn-fab-shadow-hover: inset 0 1px 1px 0 color-mix(in srgb, var(--plix-sticker-cut) 55%, transparent), inset 0 4px 6px -4px color-mix(in srgb, var(--plix-sticker-cut) 30%, transparent), 0 0 32px 0 color-mix(in srgb, var(--plix-brand) 75%, transparent), 0 8px 16px -8px color-mix(in srgb, var(--plix-scrim) 70%, transparent), var(--btn-none);
+  --btn-fab-shadow-down: inset 0 1px 1px 0 color-mix(in srgb, var(--plix-sticker-cut) 30%, transparent), inset 0 4px 6px -4px color-mix(in srgb, var(--plix-sticker-cut) 10%, transparent), 0 0 12px -4px color-mix(in srgb, var(--plix-brand) 60%, transparent), 0 2px 4px -2px color-mix(in srgb, var(--plix-scrim) 70%, transparent), var(--btn-none);
+}
+
+/* ---------- A2 shadow round (Mikky picked A2, 2026-11-04): only the shadow changes ---------- */
+/* S1 · Grounded: no halo. One soft Orchid 700 shadow below plus a tight contact shadow. */
+[data-v="a2-s1"] {
+  --btn-primary-shadow: 0 7px 16px -4px color-mix(in srgb, var(--plix-orchid-700) 25%, transparent), 0 1px 2px 0 color-mix(in srgb, var(--plix-orchid-900) 22%, transparent), var(--btn-none);
+  --btn-primary-shadow-hover: 0 10px 20px -4px color-mix(in srgb, var(--plix-orchid-700) 28%, transparent), 0 1px 2px 0 color-mix(in srgb, var(--plix-orchid-900) 22%, transparent), var(--btn-none);
+  --btn-primary-shadow-down: 0 2px 6px -2px color-mix(in srgb, var(--plix-orchid-700) 25%, transparent), 0 0 1px 0 color-mix(in srgb, var(--plix-orchid-900) 30%, transparent), var(--btn-none);
+  --btn-fab-shadow: var(--btn-primary-shadow);
+  --btn-fab-shadow-hover: var(--btn-primary-shadow-hover);
+  --btn-fab-shadow-down: var(--btn-primary-shadow-down);
+}
+[data-theme="dark"] [data-v="a2-s1"] {
+  --btn-primary-shadow: 0 8px 18px -4px color-mix(in srgb, var(--plix-scrim) 65%, transparent), 0 1px 2px 0 color-mix(in srgb, var(--plix-scrim) 55%, transparent), var(--btn-none);
+  --btn-primary-shadow-hover: 0 12px 22px -4px color-mix(in srgb, var(--plix-scrim) 70%, transparent), 0 1px 2px 0 color-mix(in srgb, var(--plix-scrim) 55%, transparent), var(--btn-none);
+  --btn-primary-shadow-down: 0 2px 6px -2px color-mix(in srgb, var(--plix-scrim) 65%, transparent), 0 0 1px 0 color-mix(in srgb, var(--plix-scrim) 60%, transparent), var(--btn-none);
+  --btn-fab-shadow: var(--btn-primary-shadow);
+  --btn-fab-shadow-hover: var(--btn-primary-shadow-hover);
+  --btn-fab-shadow-down: var(--btn-primary-shadow-down);
+}
+/* S2 · Tight glow: a close, quiet glow biased downward; the inner vignette at half strength. */
+[data-v="a2-s2"] {
+  --btn-primary-edge: color-mix(in srgb, var(--plix-brand) 50%, var(--plix-orchid-600));
+  --btn-fab-edge: color-mix(in srgb, var(--plix-brand) 50%, var(--plix-orchid-600));
+  --btn-primary-shadow: 0 3px 8px 0 color-mix(in srgb, var(--plix-orchid-300) 35%, transparent), 0 1px 2px 0 color-mix(in srgb, var(--plix-orchid-900) 14%, transparent), var(--btn-none);
+  --btn-primary-shadow-hover: 0 4px 12px 0 color-mix(in srgb, var(--plix-orchid-300) 45%, transparent), 0 1px 2px 0 color-mix(in srgb, var(--plix-orchid-900) 14%, transparent), var(--btn-none);
+  --btn-primary-shadow-down: 0 1px 4px 0 color-mix(in srgb, var(--plix-orchid-300) 35%, transparent), 0 0 1px 0 color-mix(in srgb, var(--plix-orchid-900) 18%, transparent), var(--btn-none);
+  --btn-fab-shadow: var(--btn-primary-shadow);
+  --btn-fab-shadow-hover: var(--btn-primary-shadow-hover);
+  --btn-fab-shadow-down: var(--btn-primary-shadow-down);
+}
+[data-theme="dark"] [data-v="a2-s2"] {
+  --btn-primary-edge: color-mix(in srgb, var(--plix-orchid-200) 50%, var(--plix-orchid-300));
+  --btn-primary-shadow: 0 3px 10px 0 color-mix(in srgb, var(--plix-orchid-500) 30%, transparent), 0 1px 2px 0 color-mix(in srgb, var(--plix-scrim) 50%, transparent), var(--btn-none);
+  --btn-primary-shadow-hover: 0 4px 14px 0 color-mix(in srgb, var(--plix-orchid-500) 38%, transparent), 0 1px 2px 0 color-mix(in srgb, var(--plix-scrim) 50%, transparent), var(--btn-none);
+  --btn-primary-shadow-down: 0 1px 4px 0 color-mix(in srgb, var(--plix-orchid-500) 30%, transparent), 0 0 1px 0 color-mix(in srgb, var(--plix-scrim) 55%, transparent), var(--btn-none);
+  --btn-fab-shadow: var(--btn-primary-shadow);
+  --btn-fab-shadow-hover: var(--btn-primary-shadow-hover);
+  --btn-fab-shadow-down: var(--btn-primary-shadow-down);
+}
+/* S3 · Lift: no outer glow, no inner vignette or inner glow. Clean Orchid, a top inner light,
+   a crisp short shadow plus a long soft one. */
+[data-v="a2-s3"] {
+  --btn-glow-a: 0;
+  --btn-primary-edge: var(--btn-primary-body);
+  --btn-fab-edge: var(--btn-fab-body);
+  --btn-primary-icon-glow: none;
+  --btn-fab-icon-glow: none;
+  --btn-primary-shadow: 0 2px 4px 0 color-mix(in srgb, var(--plix-orchid-900) 18%, transparent), 0 10px 24px -6px color-mix(in srgb, var(--plix-orchid-700) 16%, transparent), inset 0 1px 0 0 color-mix(in srgb, var(--plix-sticker-cut) 45%, transparent);
+  --btn-primary-shadow-hover: 0 3px 6px 0 color-mix(in srgb, var(--plix-orchid-900) 18%, transparent), 0 14px 28px -6px color-mix(in srgb, var(--plix-orchid-700) 20%, transparent), inset 0 1px 0 0 color-mix(in srgb, var(--plix-sticker-cut) 50%, transparent);
+  --btn-primary-shadow-down: 0 1px 2px 0 color-mix(in srgb, var(--plix-orchid-900) 22%, transparent), 0 4px 10px -6px color-mix(in srgb, var(--plix-orchid-700) 14%, transparent), inset 0 1px 0 0 color-mix(in srgb, var(--plix-sticker-cut) 30%, transparent);
+  --btn-fab-shadow: var(--btn-primary-shadow);
+  --btn-fab-shadow-hover: var(--btn-primary-shadow-hover);
+  --btn-fab-shadow-down: var(--btn-primary-shadow-down);
+}
+[data-theme="dark"] [data-v="a2-s3"] {
+  --btn-primary-body: var(--plix-primary);
+  --btn-primary-edge: var(--btn-primary-body);
+  --btn-fab-icon-glow: none;
+  --btn-primary-shadow: 0 2px 4px 0 color-mix(in srgb, var(--plix-scrim) 55%, transparent), 0 10px 24px -6px color-mix(in srgb, var(--plix-scrim) 50%, transparent), inset 0 1px 0 0 color-mix(in srgb, var(--plix-sticker-cut) 55%, transparent);
+  --btn-primary-shadow-hover: 0 3px 6px 0 color-mix(in srgb, var(--plix-scrim) 55%, transparent), 0 14px 28px -6px color-mix(in srgb, var(--plix-scrim) 55%, transparent), inset 0 1px 0 0 color-mix(in srgb, var(--plix-sticker-cut) 60%, transparent);
+  --btn-primary-shadow-down: 0 1px 2px 0 color-mix(in srgb, var(--plix-scrim) 60%, transparent), 0 4px 10px -6px color-mix(in srgb, var(--plix-scrim) 45%, transparent), inset 0 1px 0 0 color-mix(in srgb, var(--plix-sticker-cut) 40%, transparent);
+  --btn-fab-shadow: var(--btn-primary-shadow);
+  --btn-fab-shadow-hover: var(--btn-primary-shadow-hover);
+  --btn-fab-shadow-down: var(--btn-primary-shadow-down);
+}
+</style>
+
+<!-- ===================== THE COMPONENT: reads only --btn-* ===================== -->
+<style>
+html { --m: 1; }
+html[data-motion="reduce"] { --m: 0; }
+html[data-shape="pill"] { --btn-radius: var(--plix-radius-full); --btn-fab-radius: var(--plix-radius-full); }
+html[data-shape="tag"] { --btn-radius: var(--plix-button-radius); --btn-fab-radius: var(--plix-fab-radius); }
+html[data-motion="reduce"] [data-v] {
+  --btn-press-dur: var(--plix-motion-reduced-duration); --btn-press-ease: var(--plix-motion-reduced-easing);
+  --btn-release-dur: var(--plix-motion-reduced-duration); --btn-release-ease: var(--plix-motion-reduced-easing);
+  --btn-hover-dur: var(--plix-motion-reduced-duration);
+}
+
+.b {
+  --_tx: 0px; --_ty: 0px; --_sx: 1; --_sy: 1; --_lo: 0;
+  --_outer: var(--k-shadow); --_spread: var(--k-glow-spread);
+  --_dur: var(--btn-release-dur); --_ease: var(--btn-release-ease);
+  --_glow: color-mix(in srgb, var(--k-glow) calc(var(--k-glow-a) * 100%), transparent);
+  appearance: none; margin: 0; position: relative; isolation: isolate;
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  min-height: var(--btn-h); min-width: var(--plix-button-min-width); padding: 0 var(--btn-px);
+  border: var(--k-rim-w) solid transparent; border-radius: var(--btn-radius);
+  background: radial-gradient(closest-side, var(--k-body) 0%, var(--k-body) var(--btn-hold), var(--k-edge) 100%) padding-box, var(--k-rim) border-box, linear-gradient(var(--k-edge), var(--k-edge)) border-box; /* a translucent rim sits on the glass, not the ground */
+  color: var(--k-fg);
+  font: var(--plix-type-label-large-weight) var(--plix-type-label-large-size)/var(--plix-type-label-large-line) var(--plix-font-sans);
+  letter-spacing: var(--plix-type-label-large-tracking); white-space: nowrap;
+  cursor: pointer; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+  box-shadow: inset 0 0 var(--k-glow-blur) var(--_spread) var(--_glow), 0 0 0 var(--k-cut-w) var(--k-cut), var(--_outer);
+  transform: translate(calc(var(--_tx) * var(--m)), calc(var(--_ty) * var(--m))) scale(calc(1 + (var(--_sx) - 1) * var(--m)), calc(1 + (var(--_sy) - 1) * var(--m)));
+  transition: transform var(--_dur) var(--_ease), box-shadow var(--_dur) var(--_ease);
+}
+.b::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  border-radius: max(0px, calc(var(--btn-radius) - var(--k-rim-w)));
+  background: var(--k-layer); opacity: var(--_lo); transition: opacity var(--btn-hover-dur) var(--plix-ease-standard); }
+.b__in { display: inline-flex; align-items: center; gap: var(--btn-gap); }
+.b svg { width: var(--btn-icon); height: var(--btn-icon); flex: none; display: block; }
+.b__in svg { filter: var(--k-icon-glow); }
+.b__spin, .b__ok { position: absolute; inset: 0; display: none; place-items: center; }
+.b__spin::after { content: ""; width: var(--plix-icon-md); height: var(--plix-icon-md); border-radius: var(--plix-radius-full);
+  border: var(--plix-border-strong) solid currentColor; border-right-color: transparent; animation: b-spin 800ms linear infinite; }
+.b__ok svg { width: var(--plix-icon-lg); height: var(--plix-icon-lg); filter: var(--k-icon-glow); }
+.b__ok path { stroke-dasharray: 22; stroke-dashoffset: 22; }
+.b.is-loading, .b.is-success { cursor: progress; }
+.b.is-loading .b__in, .b.is-success .b__in { visibility: hidden; }
+.b.is-loading .b__spin { display: grid; }
+.b.is-success .b__ok { display: grid; }
+.b.is-success .b__ok path { animation: b-draw var(--plix-duration-medium) var(--plix-ease-standard) forwards; }
+.b.is-success { animation: b-pop var(--btn-release-dur) var(--btn-release-ease); }
+@keyframes b-spin { to { transform: rotate(360deg); } }
+@keyframes b-draw { to { stroke-dashoffset: 0; } }
+@keyframes b-pop { 35% { transform: scale(calc(1 + (var(--btn-pop) - 1) * var(--m))); } }
+html[data-motion="reduce"] .b__spin::after { animation-duration: 2s; }
+html[data-motion="reduce"] .b.is-success .b__ok path { animation: none; stroke-dashoffset: 0; }
+
+/* kinds: map --btn-<kind>-* onto the component slots */
+.b--primary, .b--tonal, .b--fab { --k-rim-w: var(--btn-rim-w); --k-cut: var(--btn-cut); --k-cut-w: var(--btn-cut-w);
+  --k-glow-a: var(--btn-glow-a); --k-glow-blur: var(--btn-glow-blur); --k-glow-spread: var(--btn-glow-spread); --k-glow-spread-down: var(--btn-glow-spread-down);
+  --k-hover-x: var(--btn-hover-x); --k-hover-y: var(--btn-hover-y); --k-press-x: var(--btn-press-x); --k-press-y: var(--btn-press-y);
+  --k-press-sx: var(--btn-press-sx); --k-press-sy: var(--btn-press-sy); --k-icon-glow: none; }
+.b--primary { --k-body: var(--btn-primary-body); --k-edge: var(--btn-primary-edge); --k-fg: var(--btn-primary-fg); --k-rim: var(--btn-primary-rim);
+  --k-glow: var(--btn-primary-glow); --k-shadow: var(--btn-primary-shadow); --k-shadow-hover: var(--btn-primary-shadow-hover);
+  --k-shadow-down: var(--btn-primary-shadow-down); --k-layer: var(--btn-primary-layer); --k-icon-glow: var(--btn-primary-icon-glow); }
+.b--tonal { --k-body: var(--btn-tonal-body); --k-edge: var(--btn-tonal-edge); --k-fg: var(--btn-tonal-fg); --k-rim: var(--btn-tonal-rim);
+  --k-glow: var(--btn-tonal-glow); --k-shadow: var(--btn-tonal-shadow); --k-shadow-hover: var(--btn-tonal-shadow-hover);
+  --k-shadow-down: var(--btn-tonal-shadow-down); --k-layer: var(--btn-tonal-layer); }
+.b--fab { --k-body: var(--btn-fab-body); --k-edge: var(--btn-fab-edge); --k-fg: var(--btn-fab-fg); --k-rim: var(--btn-fab-rim);
+  --k-glow: var(--btn-fab-glow); --k-shadow: var(--btn-fab-shadow); --k-shadow-hover: var(--btn-fab-shadow-hover);
+  --k-shadow-down: var(--btn-fab-shadow-down); --k-layer: var(--btn-fab-layer); --k-icon-glow: var(--btn-fab-icon-glow); }
+.b--ghost { --k-body: transparent; --k-edge: transparent; --k-fg: var(--btn-ghost-fg); --k-rim: linear-gradient(transparent, transparent);
+  --k-rim-w: 0px; --k-cut: transparent; --k-cut-w: 0px; --k-glow: transparent; --k-glow-a: 0; --k-glow-blur: 0px; --k-glow-spread: 0px; --k-glow-spread-down: 0px;
+  --k-shadow: var(--btn-none), var(--btn-none); --k-shadow-hover: var(--btn-none), var(--btn-none); --k-shadow-down: var(--btn-none), var(--btn-none);
+  --k-layer: var(--btn-ghost-layer); --k-hover-x: 0px; --k-hover-y: 0px; --k-press-x: 0px; --k-press-y: 0px;
+  --k-press-sx: var(--btn-ghost-press-s); --k-press-sy: var(--btn-ghost-press-s); --k-icon-glow: none;
+  padding: 0 var(--plix-button-text-padding-x); }
+
+/* states: hover (pointer only), pressed, focus, disabled */
+.b.is-hover { --_tx: var(--k-hover-x); --_ty: var(--k-hover-y); --_outer: var(--k-shadow-hover); --_lo: var(--btn-layer-hover); --_dur: var(--btn-hover-dur); --_ease: var(--plix-ease-standard); }
+@media (hover: hover) {
+  .b:where([data-live]:hover:not(:disabled)) { --_tx: var(--k-hover-x); --_ty: var(--k-hover-y); --_outer: var(--k-shadow-hover); --_lo: var(--btn-layer-hover); --_dur: var(--btn-hover-dur); --_ease: var(--plix-ease-standard); }
+}
+.b.is-down:not(:disabled), .b.is-pressed {
+  --_tx: var(--k-press-x); --_ty: var(--k-press-y); --_sx: var(--k-press-sx); --_sy: var(--k-press-sy);
+  --_outer: var(--k-shadow-down); --_spread: var(--k-glow-spread-down); --_lo: var(--btn-layer-press);
+  --_dur: var(--btn-press-dur); --_ease: var(--btn-press-ease); }
+.b:focus { outline: none; }
+.b:focus-visible, .b.is-focus { outline: var(--plix-state-focus-ring-width) solid var(--btn-focus); outline-offset: calc(var(--plix-state-focus-ring-offset) + var(--k-cut-w)); }
+.b:disabled, .b.is-disabled { cursor: default; --_dis: color-mix(in srgb, var(--plix-ink) 12%, var(--plix-background));
+  color: color-mix(in srgb, var(--plix-ink) 38%, var(--plix-background));
+  background: linear-gradient(var(--_dis), var(--_dis)) padding-box, linear-gradient(var(--plix-surface), var(--plix-surface)) border-box;
+  box-shadow: 0 0 0 var(--k-cut-w) var(--plix-line); transform: none; }
+.b--ghost:disabled, .b--ghost.is-disabled { background: transparent; box-shadow: none; }
+.b:disabled svg, .b.is-disabled svg { filter: none; }
+.b:disabled::before, .b.is-disabled::before { display: none; }
+
+/* sizes */
+.b--block { display: flex; width: 100%; }
+.b--icon { width: var(--btn-h); min-width: var(--btn-h); padding: 0; }
+.b--icon svg { width: var(--plix-icon-lg); height: var(--plix-icon-lg); }
+.b--hero { min-height: var(--plix-space-13); min-width: calc(var(--plix-space-13) + var(--plix-space-10)); padding: 0; }
+.b--hero svg { width: calc(var(--plix-icon-lg) + var(--plix-space-2)); height: calc(var(--plix-icon-lg) + var(--plix-space-2)); }
+.b--fab { height: var(--btn-fab-h); min-height: var(--btn-fab-h); min-width: var(--btn-fab-h); max-width: 200px; overflow: hidden; justify-content: flex-start;
+  padding: 0 var(--plix-fab-padding-end) 0 var(--plix-fab-padding-start); border-radius: var(--btn-fab-radius);
+  font-size: var(--plix-fab-label-size); font-weight: var(--plix-fab-label-weight);
+  transition: transform var(--_dur) var(--_ease), box-shadow var(--_dur) var(--_ease),
+    max-width var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing), padding var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing); }
+.b--fab .b__in { gap: var(--plix-fab-gap); }
+.b--fab svg { width: var(--plix-fab-icon-size); height: var(--plix-fab-icon-size); }
+.b--fab .b__lab { transition: opacity var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing); }
+.b--fab.is-collapsed { max-width: var(--btn-fab-h); padding: 0 calc((var(--btn-fab-h) - var(--plix-fab-icon-size) - 2 * var(--k-rim-w)) / 2); }
+.b--fab.is-collapsed .b__lab { opacity: 0; }
+html[data-motion="reduce"] .b--fab, html[data-motion="reduce"] .b--fab .b__lab { transition-duration: var(--plix-motion-reduced-duration); }
+</style>
+
+<!-- ===================== THE DOCUMENT (neutral, tokens only) ===================== -->
+<style>
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--plix-background); color: var(--plix-ink); font-family: var(--plix-font-sans);
+  font-size: var(--plix-type-body-medium-size); line-height: var(--plix-type-body-medium-line); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+a { color: var(--plix-link); text-underline-offset: 3px; }
+a:focus-visible, .seg button:focus-visible, summary:focus-visible { outline: var(--plix-state-focus-ring-width) solid var(--plix-focus); outline-offset: var(--plix-state-focus-ring-offset); border-radius: var(--plix-radius-2xs); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.muted { color: var(--plix-ink-muted); }
+code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; } /* lint-ok: code samples use the system mono */
+
+.top { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--plix-background) 92%, transparent);
+  border-bottom: var(--plix-border-hairline) solid var(--plix-line); }
+.top__in { max-width: 1240px; margin: 0 auto; padding: var(--plix-space-4) clamp(16px, 4vw, 40px); display: flex; flex-wrap: wrap; gap: var(--plix-space-4) var(--plix-space-8); align-items: center; justify-content: space-between; }
+.top__name { font-weight: var(--plix-weight-bold); letter-spacing: -0.01em; }
+.top__name span { color: var(--plix-ink-muted); font-weight: var(--plix-weight-medium); }
+.ctrls { display: flex; flex-wrap: wrap; gap: var(--plix-space-4) var(--plix-space-6); }
+.seg { display: inline-flex; align-items: center; gap: var(--plix-space-3); }
+.seg__lab { font-size: var(--plix-type-label-medium-size); color: var(--plix-ink-muted); }
+.seg__grp { display: inline-flex; padding: 2px; border-radius: var(--plix-radius-md); background: var(--plix-surface-container); }
+.seg button { appearance: none; border: 0; background: transparent; color: var(--plix-ink-muted); cursor: pointer; min-height: 36px; padding: 0 var(--plix-space-5);
+  border-radius: var(--plix-radius-sm); font: var(--plix-weight-semibold) var(--plix-type-label-medium-size)/1 var(--plix-font-sans); }
+.seg button[aria-pressed="true"] { background: var(--plix-surface); color: var(--plix-ink); box-shadow: 0 0 0 var(--plix-border-hairline) var(--plix-line); }
+
+main { max-width: 1240px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 40px) var(--plix-space-14); }
+.intro { padding: var(--plix-space-12) 0 var(--plix-space-10); display: grid; gap: var(--plix-space-6); max-width: 760px; }
+.intro h1 { margin: 0; font-size: var(--plix-type-display-medium-size); line-height: var(--plix-type-display-medium-line); font-weight: var(--plix-type-display-medium-weight); letter-spacing: var(--plix-type-display-medium-tracking); }
+.intro p { margin: 0; font-size: var(--plix-type-body-large-size); line-height: var(--plix-type-body-large-line); }
+.intro .meta { font-size: var(--plix-type-body-small-size); line-height: var(--plix-type-body-small-line); color: var(--plix-ink-muted); }
+h2 { margin: 0; font-size: var(--plix-type-headline-medium-size); line-height: var(--plix-type-headline-medium-line); font-weight: var(--plix-type-headline-medium-weight); letter-spacing: var(--plix-type-headline-medium-tracking); }
+h3 { margin: 0 0 var(--plix-space-6); font-size: var(--plix-type-title-small-size); line-height: var(--plix-type-title-small-line); font-weight: var(--plix-type-title-small-weight); }
+h3 .muted { font-weight: var(--plix-weight-regular); }
+
+/* compare strip */
+.cmp { display: grid; grid-template-columns: 1.05fr repeat(4, 1fr); gap: var(--plix-space-5); margin-top: var(--plix-space-6); }
+.cmp__tile { display: grid; grid-template-rows: auto auto 1fr; gap: var(--plix-space-5); min-width: 0; }
+.cmp__card { aspect-ratio: 1; border-radius: var(--plix-radius-3xl); background: var(--plix-surface-container-low); border: var(--plix-border-cut-large) solid var(--plix-surface);
+  box-shadow: 0 0 0 var(--plix-border-hairline) var(--plix-line); display: grid; place-items: center; gap: var(--plix-space-6); align-content: center; padding: var(--plix-space-6); }
+.cmp__card .row { display: flex; gap: var(--plix-space-5); align-items: center; flex-wrap: wrap; justify-content: center; }
+.cmp__ref img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: var(--plix-radius-3xl); display: block; box-shadow: 0 0 0 var(--plix-border-hairline) var(--plix-line); }
+.cmp__cap { margin: 0; font-size: var(--plix-type-body-small-size); line-height: var(--plix-type-body-small-line); color: var(--plix-ink-muted); }
+.cmp__cap b { display: block; color: var(--plix-ink); font-size: var(--plix-type-title-small-size); line-height: var(--plix-type-title-small-line); font-weight: var(--plix-weight-semibold); margin-bottom: 2px; }
+.cmp__cap a { white-space: nowrap; }
+
+/* version section */
+.ver { border-top: var(--plix-border-hairline) solid var(--plix-line); padding-top: var(--plix-space-12); margin-top: var(--plix-space-12); scroll-margin-top: 64px; }
+.ver__head { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--plix-space-8) var(--plix-space-10); align-items: start; margin-bottom: var(--plix-space-10); }
+.ver__id { display: flex; gap: var(--plix-space-6); align-items: flex-start; }
+.ver__letter { flex: none; width: 56px; height: 56px; border-radius: calc(56px * var(--plix-tag-radius-ratio)); display: grid; place-items: center;
+  background: var(--plix-surface-container); font-size: var(--plix-type-headline-large-size); font-weight: var(--plix-weight-extrabold); }
+.ver__rule { margin: var(--plix-space-3) 0 0; display: flex; gap: var(--plix-space-3); align-items: flex-start; font-size: var(--plix-type-body-small-size); line-height: var(--plix-type-body-small-line); color: var(--plix-ink-muted); }
+.ver__rule svg { flex: none; width: 16px; height: 16px; margin-top: 0; }
+.ver__rule[data-ok="no"] { color: var(--plix-ink); }
+.ver__rule[data-ok="no"] svg { color: var(--plix-error); }
+.ver__rule[data-ok="yes"] svg { color: var(--plix-success); }
+.notes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--plix-space-6); margin: 0; }
+.notes dt { font-size: var(--plix-type-label-medium-size); font-weight: var(--plix-weight-semibold); color: var(--plix-ink-muted); margin-bottom: var(--plix-space-2); }
+.notes dd { margin: 0; }
+
+.block { margin-bottom: var(--plix-space-10); }
+.types { display: flex; flex-wrap: wrap; gap: var(--plix-space-8) var(--plix-space-9); align-items: flex-end; padding: var(--plix-space-9) var(--plix-space-8);
+  background: var(--plix-surface-container-low); border-radius: var(--plix-radius-3xl); }
+.types figure { margin: 0; display: grid; gap: var(--plix-space-5); justify-items: start; }
+.types figcaption, .cap { font-size: var(--plix-type-body-small-size); line-height: var(--plix-type-body-small-line); color: var(--plix-ink-muted); }
+.types .fabs { display: flex; gap: var(--plix-space-6); align-items: center; }
+.minibtn { appearance: none; border: 0; background: none; padding: 0; cursor: pointer; color: var(--plix-link); text-decoration: underline; text-underline-offset: 3px;
+  font: inherit; min-height: 24px; }
+.minibtn:focus-visible { outline: var(--plix-state-focus-ring-width) solid var(--plix-focus); outline-offset: 2px; border-radius: var(--plix-radius-2xs); }
+.hint { margin: var(--plix-space-5) 0 0; font-size: var(--plix-type-body-small-size); line-height: var(--plix-type-body-small-line); color: var(--plix-ink-muted); }
+
+.mwrap { overflow-x: auto; border-radius: var(--plix-radius-3xl); background: var(--plix-surface-container-low); -webkit-overflow-scrolling: touch; }
+.matrix { border-collapse: collapse; min-width: 900px; width: 100%; }
+.matrix th { font-size: var(--plix-type-body-small-size); font-weight: var(--plix-weight-medium); color: var(--plix-ink-muted); text-align: left; padding: var(--plix-space-6) var(--plix-space-5) 0; }
+.matrix th[scope="row"] { padding: 0 var(--plix-space-5) 0 var(--plix-space-8); white-space: nowrap; }
+.matrix td { padding: var(--plix-space-6) var(--plix-space-5); vertical-align: middle; }
+.matrix tr:last-child td { padding-bottom: var(--plix-space-8); }
+.matrix .b { pointer-events: none; }
+
+.ctx { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--plix-space-10); align-items: start; }
+.phones { display: flex; gap: var(--plix-space-8); flex-wrap: wrap; }
+.side { display: grid; gap: var(--plix-space-8); min-width: 0; }
+
+/* contrast table */
+.ct { width: 100%; border-collapse: collapse; font-size: var(--plix-type-body-small-size); line-height: var(--plix-type-body-small-line); }
+.ct th, .ct td { text-align: left; padding: var(--plix-space-4) var(--plix-space-4) var(--plix-space-4) 0; border-bottom: var(--plix-border-hairline) solid var(--plix-line); vertical-align: top; }
+.ct th { font-weight: var(--plix-weight-medium); color: var(--plix-ink-muted); }
+.ct td:nth-child(n+3) { white-space: nowrap; }
+.ct .num { font-variant-numeric: tabular-nums; font-weight: var(--plix-weight-semibold); }
+.ct .pf { display: inline-flex; align-items: center; gap: 3px; margin-left: var(--plix-space-2); font-weight: var(--plix-weight-medium); }
+.ct .pf svg { width: 14px; height: 14px; }
+.ct .pf[data-pass="1"] { color: var(--plix-success); }
+.ct .pf[data-pass="0"] { color: var(--plix-error); }
+.ct small { display: block; color: var(--plix-ink-muted); }
+details.tok summary { cursor: pointer; font-weight: var(--plix-weight-semibold); min-height: 32px; }
+details.tok pre { margin: var(--plix-space-4) 0 0; padding: var(--plix-space-6); background: var(--plix-surface-container-low); border-radius: var(--plix-radius-lg);
+  font-size: 11.5px; line-height: 1.55; overflow: auto; max-height: 420px; color: var(--plix-ink); }
+
+/* phone mock, 360 dp */
+.phone { width: min(360px, 100%); height: 680px; position: relative; overflow: hidden; border-radius: 28px; background: var(--plix-background); color: var(--plix-ink);
+  box-shadow: 0 0 0 var(--plix-border-hairline) var(--plix-line-strong); display: grid; grid-template-rows: 28px 64px 1fr var(--plix-nav-bar-height); }
+.phone__status { display: flex; justify-content: space-between; align-items: center; padding: 0 var(--plix-space-8); font-size: var(--plix-type-label-medium-size); font-weight: var(--plix-weight-semibold); font-variant-numeric: tabular-nums; }
+.phone__status i { width: 34px; height: 10px; border-radius: 3px; background: var(--plix-ink); opacity: .75; display: block; }
+.phone__bar { display: flex; align-items: center; justify-content: space-between; padding: 0 var(--plix-space-6); }
+.phone__bar h4 { margin: 0; font-size: var(--plix-type-headline-large-size); line-height: var(--plix-type-headline-large-line); font-weight: var(--plix-type-headline-large-weight); letter-spacing: var(--plix-type-headline-large-tracking); }
+.phone__bar svg { width: 24px; height: 24px; color: var(--plix-ink-muted); }
+.empty { display: grid; justify-items: center; align-content: center; text-align: center; padding: 0 var(--plix-space-8) var(--plix-space-14); gap: var(--plix-space-3); }
+.empty img { width: 240px; height: auto; margin-bottom: var(--plix-space-6); }
+.empty__t { margin: 0; font-size: var(--plix-type-title-large-size); line-height: var(--plix-type-title-large-line); font-weight: var(--plix-type-title-large-weight); }
+.empty__b { margin: 0 0 var(--plix-space-6); color: var(--plix-ink-muted); }
+.empty__acts { display: flex; gap: var(--plix-space-5); justify-content: center; flex-wrap: wrap; }
+.phone .fab-slot { position: absolute; right: var(--plix-fab-margin); bottom: calc(var(--plix-nav-bar-height) + var(--plix-fab-margin)); }
+.phone .px-nav { position: relative; z-index: 1; }
+.rows { padding: var(--plix-space-2) var(--plix-space-6); display: grid; gap: var(--plix-space-2); align-content: start; }
+.rowi { display: flex; gap: var(--plix-space-5); align-items: center; min-height: var(--plix-list-row-two-line-min); }
+.rowi i { width: 40px; height: 56px; border-radius: var(--plix-radius-thumbnail); background: var(--plix-surface-container); box-shadow: inset 0 0 0 1px var(--plix-line); flex: none; }
+.rowi b { display: block; font-size: var(--plix-type-title-medium-size); line-height: var(--plix-type-title-medium-line); font-weight: var(--plix-type-title-medium-weight); }
+.rowi span { font-size: var(--plix-type-body-small-size); color: var(--plix-ink-muted); font-variant-numeric: tabular-nums; }
+.phone .px-scrim { position: absolute; inset: 0; z-index: 2; }
+.phone .px-sheet { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; }
+.sheet__acts { display: grid; gap: var(--plix-space-4); }
+
+.rec { border-top: var(--plix-border-hairline) solid var(--plix-line); padding-top: var(--plix-space-12); margin-top: var(--plix-space-12); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--plix-space-10); }
+.rec ol { margin: 0; padding-left: 1.2em; display: grid; gap: var(--plix-space-5); }
+.rec p { margin: 0 0 var(--plix-space-6); }
+.rec .lead { font-size: var(--plix-type-title-large-size); line-height: var(--plix-type-title-large-line); font-weight: var(--plix-weight-semibold); }
+.credit { margin-top: var(--plix-space-12); padding-top: var(--plix-space-8); border-top: var(--plix-border-hairline) solid var(--plix-line); font-size: var(--plix-type-body-small-size); line-height: var(--plix-type-body-small-line); color: var(--plix-ink-muted); display: grid; gap: var(--plix-space-3); }
+.credit p { margin: 0; max-width: 90ch; }
+
+
+/* A2 shadow */
+.sh { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--plix-space-6); margin-top: var(--plix-space-8); }
+.sh__tile { display: grid; gap: var(--plix-space-5); align-content: start; min-width: 0; }
+.sh__tile > .cmp__cap { min-height: 64px; }
+.sh__ground, .sh__sheet { display: grid; gap: var(--plix-space-5); padding: var(--plix-space-6) var(--plix-space-5) var(--plix-space-9); border-radius: var(--plix-radius-3xl); }
+.sh__ground { background: var(--plix-background); box-shadow: inset 0 0 0 var(--plix-border-hairline) var(--plix-line); }
+.sh__sheet { background: var(--plix-surface); box-shadow: 0 0 0 var(--plix-border-hairline) var(--plix-line); }
+.sh__row { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--plix-space-7) var(--plix-space-6); }
+@media (max-width: 1100px) { .sh { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .sh { grid-template-columns: 1fr; } .sh__tile > .cmp__cap { min-height: 0; } }
+
+/* A refined */
+.refined { padding-top: var(--plix-space-4); }
+.rf__head { display: grid; gap: var(--plix-space-4); max-width: 760px; }
+.rf__head p { margin: 0; }
+.rf { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--plix-space-6); margin-top: var(--plix-space-8); }
+.rf__tile { display: grid; gap: var(--plix-space-5); align-content: start; min-width: 0; }
+.rf__card { min-height: 220px; border-radius: var(--plix-radius-3xl); background: var(--plix-surface-container-low); border: var(--plix-border-cut-large) solid var(--plix-surface);
+  box-shadow: 0 0 0 var(--plix-border-hairline) var(--plix-line); display: flex; flex-wrap: wrap; align-items: center; align-content: center; justify-content: center; gap: var(--plix-space-7) var(--plix-space-6); padding: var(--plix-space-9) var(--plix-space-6); }
+.rf-phones { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--plix-space-10) var(--plix-space-8); justify-items: start; }
+.ctwrap { overflow-x: auto; }
+.ctwrap .ct { min-width: 640px; }
+#rf-ct td:first-child { white-space: nowrap; font-weight: var(--plix-weight-semibold); }
+details.old { margin-top: var(--plix-space-12); border-top: var(--plix-border-hairline) solid var(--plix-line); padding-top: var(--plix-space-8); }
+details.old > summary { cursor: pointer; min-height: 48px; display: flex; flex-wrap: wrap; gap: var(--plix-space-3); align-items: center;
+  font-size: var(--plix-type-title-medium-size); font-weight: var(--plix-weight-semibold); }
+details.old > summary:focus-visible { outline: var(--plix-state-focus-ring-width) solid var(--plix-focus); outline-offset: 2px; border-radius: var(--plix-radius-2xs); }
+@media (min-width: 1560px) { .rf-phones { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 1100px) { .rf { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 780px) { .rf-phones { grid-template-columns: 1fr; } }
+@media (max-width: 520px) { .rf { grid-template-columns: 1fr; } }
+@media (max-width: 1100px) {
+  .cmp { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ctx { grid-template-columns: 1fr; }
+}
+@media (max-width: 860px) {
+  .ver__head, .rec { grid-template-columns: 1fr; }
+  .notes { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .cmp { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cmp__ref { grid-column: 1 / -1; }
+  .cmp__ref img { aspect-ratio: 2 / 1; object-position: 50% 62%; }
+  .cmp__card { padding: var(--plix-space-4); gap: var(--plix-space-5); }
+  .cmp__card .b--primary:not(.b--hero) { display: none; }
+  .types { padding: var(--plix-space-8) var(--plix-space-6); gap: var(--plix-space-8) var(--plix-space-8); }
+  .intro { padding-top: var(--plix-space-9); }
+  .intro h1 { font-size: var(--plix-type-display-small-size); line-height: var(--plix-type-display-small-line); }
+  .phones { gap: var(--plix-space-8); }
+}
+
+/* ---------- Final (shipped v0.1.2): real .px-btn / .px-fab, not lab tokens ---------- */
+.final { border-bottom: var(--plix-border-hairline) solid var(--plix-line); padding-bottom: var(--plix-space-12); margin-bottom: var(--plix-space-12); }
+.final__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--plix-space-6); margin-top: var(--plix-space-8); }
+.final__isl { display: grid; gap: var(--plix-space-6); padding: var(--plix-space-8) var(--plix-space-6); border-radius: var(--plix-radius-3xl); box-shadow: inset 0 0 0 var(--plix-border-hairline) var(--plix-line); align-content: start; }
+.final__isl .cap { margin: 0; color: var(--plix-ink-muted); font-size: var(--plix-type-body-small-size); line-height: var(--plix-type-body-small-line); }
+.final__row { display: flex; flex-wrap: wrap; gap: var(--plix-space-5); align-items: center; }
+.final__sheet { display: grid; gap: var(--plix-space-5); padding: var(--plix-space-6); border-radius: var(--plix-radius-3xl); background: var(--plix-surface); box-shadow: 0 0 0 var(--plix-border-hairline) var(--plix-line); }
+.final__ic { width: var(--plix-fab-icon-size); height: var(--plix-fab-icon-size); flex: none; background: currentColor;
+  -webkit-mask: url("../flutter/assets/icons/nav/scan-filled.svg") center / contain no-repeat; mask: url("../flutter/assets/icons/nav/scan-filled.svg") center / contain no-repeat; }
+.final__spec { margin: var(--plix-space-8) 0 0; padding-left: 1.2em; display: grid; gap: var(--plix-space-3); max-width: 760px; }
+html[data-motion="reduce"] #final :is(.px-btn--filled, .px-fab) { transform: none; }
+@media (max-width: 760px) { .final__grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top__in">
+    <div class="top__name">Plix <span>· Button lab</span></div>
+    <div class="ctrls" role="group" aria-label="Preview settings">
+      <div class="seg"><span class="seg__lab" id="l-theme">Theme</span><div class="seg__grp" role="group" aria-labelledby="l-theme" data-set="theme">
+        <button type="button" data-val="light">Light</button><button type="button" data-val="dark">Dark</button></div></div>
+      <div class="seg"><span class="seg__lab" id="l-motion">Motion</span><div class="seg__grp" role="group" aria-labelledby="l-motion" data-set="motion">
+        <button type="button" data-val="full">Full</button><button type="button" data-val="reduce">Reduced</button></div></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="intro">
+    <h1>Button lab</h1>
+    <p>Final: Mikky picked A2 with S3 Lift, and it ships in tokens v0.1.2 (below). The rounds under it are kept as history. Every button here is live: hover it, press it, Tab to it, click it to run loading then success. The switches flip light and dark, and full or reduced motion.</p>
+    <p class="meta">Brief from Mikky, 2026-11-04 · Orchid from tokens v0.1.2 · Plix Sans labels · each version is only a <code>--btn-*</code> set, so the winner drops into the design system by swapping tokens.</p>
+  </section>
+
+  <section class="final" id="final" aria-labelledby="h-final">
+    <div class="rf__head">
+      <h2 id="h-final">Final <span class="muted">· shipped in tokens v0.1.2</span></h2>
+      <p>Mikky's pick: the pill, A2's tinted rim and S3 Lift. Only the filled button and Scan lift; tonal, outlined and text are the same pill, flat. These are the real <code>.px-btn</code> and <code>.px-fab</code> classes from <code>css/components.css</code>, so this is exactly what the docs and the screens get. Hover, press and Tab to them.</p>
+    </div>
+    <div class="final__grid">
+      <div class="final__isl px-surface" data-theme="light">
+        <p class="cap">Light · page</p>
+        <div class="final__row"><button type="button" class="px-btn px-btn--filled px-sl px-focusable">Publish</button><button type="button" class="px-fab px-sl px-focusable" aria-label="Scan"><i class="final__ic" aria-hidden="true"></i><span>Scan</span></button></div>
+        <div class="final__row"><button type="button" class="px-btn px-btn--tonal px-sl px-focusable">Save</button><button type="button" class="px-btn px-btn--outlined px-sl px-focusable">Import PDF</button><button type="button" class="px-btn px-btn--text px-sl px-focusable">Not now</button></div>
+        <div class="final__sheet"><p class="cap">Light · on a sheet</p><div class="final__row"><button type="button" class="px-btn px-btn--filled px-sl px-focusable">Send</button><button type="button" class="px-btn px-btn--filled px-sl px-focusable" disabled>Publish</button><button type="button" class="px-fab px-sl px-focusable is-collapsed" aria-label="Scan"><i class="final__ic" aria-hidden="true"></i><span>Scan</span></button></div></div>
+      </div>
+      <div class="final__isl px-surface" data-theme="dark">
+        <p class="cap">Dark · page</p>
+        <div class="final__row"><button type="button" class="px-btn px-btn--filled px-sl px-focusable">Publish</button><button type="button" class="px-fab px-sl px-focusable" aria-label="Scan"><i class="final__ic" aria-hidden="true"></i><span>Scan</span></button></div>
+        <div class="final__row"><button type="button" class="px-btn px-btn--tonal px-sl px-focusable">Save</button><button type="button" class="px-btn px-btn--outlined px-sl px-focusable">Import PDF</button><button type="button" class="px-btn px-btn--text px-sl px-focusable">Not now</button></div>
+        <div class="final__sheet"><p class="cap">Dark · on a sheet</p><div class="final__row"><button type="button" class="px-btn px-btn--filled px-sl px-focusable">Send</button><button type="button" class="px-btn px-btn--filled px-sl px-focusable" disabled>Publish</button><button type="button" class="px-fab px-sl px-focusable is-collapsed" aria-label="Scan"><i class="final__ic" aria-hidden="true"></i><span>Scan</span></button></div></div>
+      </div>
+    </div>
+    <ol class="final__spec">
+      <li><b>Shape:</b> pill (<code>radius.button</code> = 999). Chips, cards and sheets keep the Tag corner.</li>
+      <li><b>Rim:</b> 1.5 dp conic, <code>rim</code> (Orchid 200) with <code>rim-highlight</code> catches (Orchid 100 light, 50 dark). No white.</li>
+      <li><b>Lift:</b> a crisp short key shadow, a long soft ambient shadow and a 1 dp top light. The fill stays clean: no inner glow. On dark the shadows are near-black.</li>
+      <li><b>Press:</b> drops 1 dp and squishes to 104% × 92% in 100 ms while the shadow shrinks, then springs back over 600 ms. Reduced motion keeps only the shadow change.</li>
+      <li><b>One change from the lab:</b> the filled button uses <code>primary</code> (Orchid 600 light, 300 dark), not Orchid 500, so Scan stays the only Orchid 500 control. That lifts the light label from 4.64:1 to 6.55:1.</li>
+      <li id="final-ct"><b>Contrast:</b> loading from <code>contrast-report.json</code>…</li>
+    </ol>
+  </section>
+
+  <section class="refined" id="shadow" aria-labelledby="h-sh">
+    <div class="rf__head">
+      <h2 id="h-sh">A2 shadow</h2>
+      <p>Mikky's note: "now let's fix the shadow." Today the pink halo spreads evenly on every side like a neon blur, so the button floats with no light direction, and the dark inner vignette muddies the fill. Rim, fill, squish and pill stay A2. Only the shadow changes, and on press it shrinks so the button lands.</p>
+    </div>
+    <div class="sh" id="sh"></div>
+    <div class="block" style="margin-top:var(--plix-space-10)"><h3>In context <span class="muted">· S10 Library, empty · 360 dp · live</span></h3><div class="rf-phones" id="sh-phones"></div></div>
+    <div class="block"><h3>Contrast <span class="muted">· worst point under the label, rest, hover and pressed</span></h3><div class="ctwrap"><table class="ct" id="sh-ct"></table></div></div>
+    <details class="tok"><summary>The <code>--btn-*</code> sets for S1, S2 and S3</summary><pre id="sh-tok"></pre></details>
+  </section>
+
+  <section class="rec" aria-labelledby="h-rec">
+    <div>
+      <h2 id="h-rec">Recommendation</h2>
+      <p class="muted" style="margin-top:var(--plix-space-4)">Round 3 (history). Mikky picked S3 Lift instead; see Final at the top.</p>
+    </div>
+    <div>
+      <p class="lead">S1, Grounded, with S2's half-strength vignette.</p>
+      <ol>
+        <li><b>It gives the light a direction.</b> One soft Orchid 700 shadow below and a tight contact shadow make the button sit on the page, lit from above, instead of floating in a neon halo. On press both shrink, so it lands.</li>
+        <li><b>It keeps the liquid you picked.</b> S1 doesn't touch the fill, the tinted rim or the inner glow. S3 is the cleanest, but its flat fill loses the glass that made you pick A. S2 still glows, just closer in.</li>
+        <li><b>Dark mode stops looking cheap.</b> S1 uses near-black shadows on dark, not a pink glow on near-black. The button reads as an object, not a sign.</li>
+        <li><b>Take one token from S2.</b> The dark inner vignette is the other muddy part. S2's half-strength edge (<code>--btn-primary-edge</code> and <code>--btn-fab-edge</code> at Orchid 500/600 50%) cleans the fill and keeps the glass. It's a one-token swap on top of S1.</li>
+        <li><b>Labels pass everywhere.</b> Publish and Scan stay at 4.64:1 or better in light and dark for all three versions. Outer shadows never touch the label.</li>
+      </ol>
+      <p style="margin-top:var(--plix-space-8)"><b>Open questions for you</b></p>
+      <ol>
+        <li><b>Flutter:</b> the inner glow needs a custom painter (Flutter's <code>BoxShadow</code> has no inset), and A2's conic rim needs a gradient border. S1's outer shadows are plain <code>BoxShadow</code>s. Spike the painter before the docs import the tokens.</li>
+        <li><b>Rule change:</b> pills, the inner glow and blurred shadows reverse lines in <code>colour.md</code> and the design-system skill. Update them with the final pick.</li>
+        <li><b>Scan on the empty Library:</b> hide the floating Scan button while Library is empty? It repeats the empty state's Scan button.</li>
+      </ol>
+    </div>
+  </section>
+
+  <details class="old" id="older">
+    <summary><span>Earlier rounds: A refined (A1–A3), A in full, B, C and D</span> <span class="muted">· collapsed</span></summary>
+  <section class="refined" id="refined" aria-labelledby="h-ref">
+    <div class="rf__head">
+      <h2 id="h-ref">A refined</h2>
+      <p>Mikky's notes on A: "a thinner outline, and that white is too obvious now." The glow now sits on Publish and Scan only; tonal and ghost buttons go back to flat. Same glow, same squish on press. Only the edge changes.</p>
+    </div>
+    <div class="rf" id="rf"></div>
+    <div class="block" style="margin-top:var(--plix-space-10)"><h3>In context <span class="muted">· S10 Library, empty · 360 dp · live</span></h3><div class="rf-phones" id="rf-phones"></div></div>
+    <div class="block"><h3>Contrast <span class="muted">· worst point under the label, rest, hover and pressed</span></h3><div class="ctwrap"><table class="ct" id="rf-ct"></table></div></div>
+    <details class="tok"><summary>The <code>--btn-*</code> sets for A1, A2 and A3</summary><pre id="rf-tok"></pre></details>
+  </section>
+
+  <div id="versions"></div>
+
+  <details class="old" id="old" style="margin-top:var(--plix-space-10)">
+    <summary><span>Earlier round: the side-by-side strip and versions B, C and D</span> <span class="muted">· not picked</span></summary>
+    <section aria-labelledby="h-cmp" style="margin-top:var(--plix-space-10)">
+      <h2 id="h-cmp">Side by side</h2>
+      <div class="cmp" id="cmp"></div>
+    </section>
+    <div id="versions-old"></div>
+  </details>
+  </details>
+
+  <footer class="credit">
+    <p><b>Reference:</b> Pinterest pin <a href="https://www.pinterest.com/pin/858709853990355810/" rel="noopener">858709853990355810</a>, found on the Are.na board "The Life of A Liquidboy". The original creator isn't verified. The pin was used as a reference for shape, rim and glow only; nothing here copies it.</p>
+    <p><b>Contrast</b> is computed in this page's code from the live tokens: WCAG 2 relative luminance, worst point under the label. For the glowing versions it models the radial body and the inset glow (Gaussian, σ = blur ÷ 2) at every corner of the label box, in rest, hover and pressed. Disabled buttons are exempt (WCAG 1.4.3).</p>
+    <p><b>Icons:</b> Plix custom Scan and Add pages; Hugeicons Send and Tick (MIT, Halal Labs). <b>Art:</b> 05b <code>s10-empty-library</code>. <b>Copy:</b> voice-and-tone §4.2 and §4.4.</p>
+  </footer>
+  <div class="sr" aria-live="polite" id="live"></div>
+</main>
+
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const html = document.documentElement;
+
+  /* ---------- icons (paths from brand/foundations/icons) ---------- */
+  const sv = (d, extra = '') => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"${extra}>${d}</svg>`;
+  const I = {
+    scan: sv('<path d="M3 7.8L3 7.2C3 5.22 3 4.23 3.61 3.61C4.23 3 5.22 3 7.2 3L7.8 3M16.2 3L16.8 3C18.78 3 19.77 3 20.39 3.61C21 4.230 21 5.22 21 7.2L21 7.8M21 16.2L21 16.8C21 18.78 21 19.77 20.39 20.39C19.77 21 18.78 21 16.8 21L16.2 21M7.8 21L7.2 21C5.22 21 4.23 21 3.61 20.39C3 19.77 3 18.78 3 16.8L3 16.2M7.5 8.7C7.5 7.57 7.5 7 7.85 6.65C8.2 6.3 8.77 6.3 9.9 6.3L14.1 6.3C15.23 6.3 15.8 6.3 16.15 6.65C16.5 7 16.5 7.570 16.5 8.7L16.5 13.1C16.5 13.43 16.31 13.89 16.08 14.12L12.92 17.28C12.69 17.51 12.23 17.7 11.9 17.7L9.9 17.7C8.77 17.7 8.2 17.7 7.85 17.35C7.5 17 7.5 16.43 7.5 15.3L7.5 8.7ZM16.5 13.7L14.3 13.7C13.45 13.7 13.03 13.7 12.76 13.96C12.5 14.23 12.5 14.65 12.5 15.5L12.5 17.7"/>'),
+    send: sv('<path d="M8.87 6.13L14.73 4.2C18.03 3.1 19.68 2.56 20.56 3.43C21.43 4.31 20.89 5.96 19.8 9.26L17.86 15.12C16.62 18.86 16.01 20.73 14.88 20.96C14.64 21.01 14.4 21.01 14.15 20.97C13.02 20.78 12.31 18.94 10.9 15.24C10.63 14.54 10.5 14.19 10.26 13.91C10.2 13.85 10.14 13.79 10.08 13.73C9.81 13.49 9.45 13.36 8.75 13.09C5.06 11.68 3.21 10.97 3.02 9.84C2.98 9.6 2.98 9.35 3.03 9.11C3.26 7.99 5.13 7.37 8.87 6.13Z"/><path d="M12.8 11.19L15.5 8.49"/>'),
+    stack: sv('<path d="M6.4 15C5.03 15 4.35 15 3.92 14.58C3.5 14.15 3.5 13.47 3.5 12.1L3.5 6.6C3.5 4.9 3.5 4.05 4.03 3.53C4.55 3 5.4 3 7.1 3L11.9 3C13.6 3 14.45 3 14.97 3.53C15.5 4.05 15.5 4.9 15.5 6.6L15.5 6.9M8.5 13C8.5 11.11 8.5 10.17 9.09 9.59C9.67 9 10.61 9 12.5 9L16.5 9C18.39 9 19.33 9 19.91 9.59C20.5 10.17 20.5 11.11 20.5 13L20.5 17C20.5 18.89 20.5 19.83 19.91 20.41C19.33 21 18.39 21 16.5 21L12.5 21C10.61 21 9.67 21 9.09 20.41C8.5 19.83 8.5 18.89 8.5 17L8.5 13ZM14.5 12.4L14.5 17.6M11.9 15L17.1 15"/>'),
+    tick: sv('<path d="M5 14L8.5 17.5L19 6.5"/>'),
+    search: sv('<circle cx="11" cy="11" r="7"/><path d="M20 20L16.2 16.2"/>'),
+    ok: sv('<path d="M5 14L8.5 17.5L19 6.5"/>'),
+    no: sv('<path d="M6 6L18 18M18 6L6 18"/>'),
+    libF: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M1.12 7Q1.12 4.69 1.49 3.97Q1.99 2.99 2.97 2.49Q3.690 2.12 6 2.12Q8.31 2.12 9.03 2.49Q10.01 2.99 10.51 3.97Q10.59 4.13 10.65 4.37Q10.88 4.02 11.21 3.73Q11.8 3.19 13.99 2.61L13.99 2.61Q16.18 2.02 16.96 2.18Q18.02 2.41 18.74 3.21Q19.28 3.81 19.86 6.01L22.4 15.51Q22.98 17.7 22.82 18.49Q22.59 19.54 21.79 20.27Q21.2 20.81 19.01 21.39L19.01 21.39Q16.82 21.98 16.04 21.82Q14.98 21.59 14.26 20.79Q13.72 20.19 13.14 17.99L10.88 9.51L10.88 17Q10.88 19.31 10.51 20.03Q10.01 21.01 9.03 21.51Q8.31 21.88 6 21.88Q3.69 21.88 2.97 21.51Q1.99 21.01 1.49 20.03Q1.13 19.31 1.12 17ZM3.9 6.32Q3.23 6.32 3.23 7Q3.23 7.68 3.9 7.68L8.1 7.68Q8.78 7.68 8.78 7Q8.78 6.32 8.1 6.32ZM13.1 6.75Q12.78 6.85 12.67 7.07Q12.56 7.28 12.65 7.6Q12.85 8.24 13.5 8.05L17.4 6.85Q18.04 6.65 17.85 6Q17.75 5.68 17.53 5.57Q17.32 5.46 17 5.55ZM18.83 16.69C18.83 16.11 18.36 15.64 17.78 15.64C17.2 15.64 16.73 16.11 16.73 16.69C16.73 17.27 17.2 17.74 17.78 17.74C18.36 17.74 18.83 17.27 18.83 16.69ZM7.05 17C7.05 16.42 6.58 15.95 6 15.95C5.42 15.95 4.95 16.42 4.95 17C4.95 17.58 5.42 18.05 6 18.05C6.58 18.05 7.05 17.58 7.05 17Z"/></svg>',
+    explore: sv('<path d="M22 12C22 6.48 17.52 2 12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12ZM12.4 8.3L15.32 7.32C16.21 7.03 16.65 6.88 16.88 7.12C17.12 7.35 16.97 7.79 16.68 8.68L15.7 11.6C15.2 13.11 14.95 13.86 14.41 14.41C13.86 14.95 13.11 15.2 11.6 15.7L8.68 16.68C7.79 16.97 7.35 17.12 7.12 16.88C6.88 16.65 7.03 16.21 7.32 15.32L8.3 12.4C8.8 10.89 9.05 10.14 9.59 9.59C10.14 9.05 10.89 8.8 12.4 8.3Z"/>'),
+    board: sv('<path d="M3 21L3 17.9C3 16.77 3 16.2 3.35 15.85C3.7 15.5 4.27 15.5 5.4 15.5L9 15.5L9 21M9 21L9 14.9C9 13.77 9 13.2 9.35 12.85C9.7 12.5 10.27 12.5 11.4 12.5L12.6 12.5C13.73 12.5 14.3 12.5 14.65 12.85C15 13.2 15 13.77 15 14.9L15 21M15 21L15 17L18.6 17C19.73 17 20.3 17 20.65 17.35C21 17.7 21 18.27 21 19.4L21 21M2.5 21L21.5 21M8.62 5.87C8.46 4.7 8.37 4.12 8.69 3.7C9 3.29 9.58 3.21 10.75 3.04L12.33 2.82C13.5 2.66 14.08 2.57 14.5 2.89C14.91 3.2 14.99 3.78 15.16 4.95L15.38 6.53C15.54 7.7 15.63 8.28 15.31 8.7C15 9.11 14.42 9.19 13.25 9.36L11.67 9.58C10.5 9.74 9.92 9.83 9.5 9.51C9.09 9.2 9.01 8.62 8.84 7.45L8.62 5.87Z"/>'),
+    me: sv('<path d="M3.8 11.84C3.35 8.67 3.13 7.08 3.98 5.95C4.83 4.83 6.41 4.61 9.59 4.16L13.76 3.57C16.18 3.23 17.39 3.06 18.25 3.71C19.11 4.36 19.28 5.57 19.62 7.99L20.21 12.23C20.28 12.72 20.09 13.44 19.8 13.84L15.91 18.99C15.62 19.38 14.97 19.76 14.48 19.83L10.24 20.43C7.82 20.77 6.61 20.94 5.75 20.29C4.89 19.64 4.72 18.43 4.38 16.01L3.8 11.84ZM20.34 13.12C16.26 13.49 14.61 15.68 15.37 19.71M10.83 9.44C10.99 10.59 10.19 11.65 9.04 11.81C7.9 11.97 6.83 11.17 6.67 10.02C6.51 8.87 7.31 7.81 8.46 7.65C9.61 7.49 10.67 8.29 10.83 9.44Z"/>'),
+  };
+
+  /* ---------- the button template ---------- */
+  // kind: primary | tonal | ghost | fab ; opts: label, icon, iconOnly, state, block, hero, collapsed, spec, aria
+  const B = (kind, o = {}) => {
+    const cls = ['b', `b--${kind}`];
+    if (o.iconOnly) cls.push('b--icon');
+    if (o.hero) cls.push('b--hero');
+    if (o.block) cls.push('b--block');
+    if (o.collapsed) cls.push('is-collapsed');
+    if (o.state && o.state !== 'disabled') cls.push(`is-${o.state}`);
+    const dis = o.state === 'disabled' ? ' disabled' : '';
+    const spec = o.spec ? ' tabindex="-1" aria-hidden="true"' : ' data-live';
+    const aria = (o.iconOnly || o.hero || o.collapsed) && o.aria ? ` aria-label="${o.aria}"` : '';
+    const lab = o.label && !o.iconOnly && !o.hero ? (kind === 'fab' ? `<span class="b__lab">${o.label}</span>` : `<span>${o.label}</span>`) : '';
+    return `<button type="button" class="${cls.join(' ')}"${dis}${spec}${aria}><span class="b__in">${o.icon ? I[o.icon] : ''}${lab}</span><span class="b__spin" aria-hidden="true"></span><span class="b__ok" aria-hidden="true">${I.tick}</span></button>`;
+  };
+
+  /* ---------- version copy ---------- */
+  const V = [
+    { id: 'a', name: 'Liquid', ok: 'no', short: 'Faithful to the pin',
+      rule: 'Breaks the flat rule: colour.md bans gradients and glows, and this uses both, plus a blurred shadow.',
+      signals: 'Light, glassy, a little toy-like. It is the 2025 "liquid" look, so it reads current and will date the same way.',
+      trade: 'To keep labels at 4.5:1 the glow can’t sit under the text, so the bright core is Orchid 500, darker than the pin. Gradients and blurred shadows aren’t in the token set or the Flutter theme.',
+      press: 'Squishes wide (1.04 × 0.92), the light pushes into the rim, then it springs back on the settle curve.' },
+    { id: 'b', name: 'Liquid, tamed', ok: 'no', short: 'Same rim, quieter light',
+      rule: 'Bends the flat rule: a faint radial and a soft shadow, both still outside the token set.',
+      signals: 'Polished and calm. The white rim does the work; the light is only a hint.',
+      trade: 'At 48 dp the inner light is close to invisible, so you pay the rule cost for little you can see. On white grounds the rim vanishes without the soft shadow.',
+      press: 'Shrinks to 0.97 and settles back with a small overshoot.' },
+    { id: 'c', name: 'Flat rim', ok: 'yes', short: 'The sticker cut edge',
+      rule: 'Within the rules: flat fill, the illustrations’ white cut edge (border-cut-large) and an Orchid cut line.',
+      signals: 'Every button is a die-cut sticker. It says Plix at a glance and rhymes with the illustrations and logo B.',
+      trade: 'The rim needs the cut line to show on white. It takes 3 dp off every side, so small buttons feel busier, and without depth the press is the weakest here.',
+      press: 'Shrinks to 0.96 inside its cut line, then settles.' },
+    { id: 'd', name: 'Sticker press', ok: 'yes', short: 'Lands on its shadow',
+      rule: 'Within the rules: the illustrations’ flat offset shadow, no blur. It’s the shadow the Scan button already wears (elevation-2).',
+      signals: 'Physical and pressable. The only version where pressing visibly does something: the button lands on its shadow.',
+      trade: 'A shadow on every button adds noise in dense screens, so keep it to filled, tonal and Scan. In dark mode the sticker-shadow token is near-invisible, so D maps it to Orchid 700.',
+      press: 'Lifts 1 dp on hover, drops 2 × 3 dp onto its shadow on press, springs back on sticker-settle.' },
+  ];
+
+  /* ---------- compare strip ---------- */
+  $('#cmp').innerHTML = `<figure class="cmp__tile cmp__ref" style="margin:0"><img src="refs/pin-858709853990355810.jpg" alt="The reference pin: a blue liquid pill with a bright white rim and a white arrow, on a light grey card" width="1200" height="1200"><figcaption class="cmp__cap"><b>Reference pin</b>Its white arrow on the bright centre measures 1.95:1.</figcaption></figure>` +
+    V.map((v) => `<div class="cmp__tile" data-v="${v.id}">
+      <div class="cmp__card">${B('primary', { hero: true, icon: 'send', aria: `Send, version ${v.id.toUpperCase()}` })}
+        <div class="row">${B('primary', { label: 'Publish' })}${B('fab', { label: 'Scan', icon: 'scan', collapsed: true, aria: 'Scan' })}</div></div>
+      <p class="cmp__cap"><b>${v.id.toUpperCase()} · ${v.name}</b>${v.short} · lowest label <span class="plix-num" data-min>…</span> · <a href="#v-${v.id}">details</a></p>
+    </div>`).join('');
+
+  /* ---------- version sections ---------- */
+  const STATES = [['rest', 'Rest'], ['hover', 'Hover'], ['pressed', 'Pressed'], ['focus', 'Focus'], ['disabled', 'Disabled'], ['loading', 'Loading'], ['success', 'Success']];
+  const ROWS = [
+    ['Primary', (s) => B('primary', { label: 'Publish', state: s, spec: true })],
+    ['Secondary · tonal', (s) => B('tonal', { label: 'Import PDF', state: s, spec: true })],
+    ['Ghost', (s) => B('ghost', { label: 'Not now', state: s, spec: true })],
+    ['Icon only', (s) => B('primary', { iconOnly: true, icon: 'send', state: s, spec: true })],
+    ['Scan', (s) => B('fab', { label: 'Scan', icon: 'scan', state: s, spec: true })],
+  ];
+  const art = () => (html.dataset.theme === 'dark' ? '../../../../05b_Illustration/svg/s10-empty-library-dark.svg' : '../../../../05b_Illustration/svg/s10-empty-library.svg');
+  const nav = `<nav class="px-nav" aria-label="Main (mock)">
+      <button type="button" class="px-nav__tab" aria-selected="true" tabindex="-1"><span class="px-nav__icon">${I.libF}</span>Library</button>
+      <button type="button" class="px-nav__tab" tabindex="-1"><span class="px-nav__icon">${I.explore}</span>Explore</button>
+      <button type="button" class="px-nav__tab" tabindex="-1"><span class="px-nav__icon">${I.board}</span>Leaderboard</button>
+      <button type="button" class="px-nav__tab" tabindex="-1"><span class="px-nav__icon">${I.me}</span>Me</button></nav>`;
+  const status = `<div class="phone__status"><span>9:41</span><i></i></div>`;
+  const phoneLibrary = (cap = 'S10 Library, empty · 360 dp') => `<figure style="margin:0"><figcaption class="cap" style="margin-bottom:var(--plix-space-4)">${cap}</figcaption>
+    <div class="phone">${status}<div class="phone__bar"><h4>Library</h4>${I.search}</div>
+      <div class="empty"><img data-art src="${art()}" alt="" width="312" height="220">
+        <p class="empty__t">Scan your first class.</p><p class="empty__b">Each subject stays one document.</p>
+        <div class="empty__acts">${B('primary', { label: 'Scan', icon: 'scan' })}${B('tonal', { label: 'Import PDF' })}</div></div>
+      <div class="fab-slot">${B('fab', { label: 'Scan', icon: 'scan', aria: 'Scan' })}</div>${nav}</div></figure>`;
+  const phoneSheet = () => `<figure style="margin:0"><figcaption class="cap" style="margin-bottom:var(--plix-space-4)">S05 sign-in sheet · Primary + Ghost</figcaption>
+    <div class="phone">${status}<div class="phone__bar"><h4>Library</h4>${I.search}</div>
+      <div class="rows" aria-hidden="true">
+        <div class="rowi"><i></i><div><b>MTH 101 notes</b><span>2.1 MB · 18 pages</span></div></div>
+        <div class="rowi"><i></i><div><b>CHM 102 practicals</b><span>1.4 MB · 9 pages</span></div></div>
+        <div class="rowi"><i></i><div><b>GST 111 past questions</b><span>3.8 MB · 24 pages</span></div></div></div>
+      ${nav}<div class="px-scrim"></div>
+      <div class="px-sheet" role="dialog" aria-label="Sign in to publish (mock)"><div class="px-sheet__handle"></div>
+        <p class="px-sheet__title">Sign in to publish</p><p class="px-sheet__text">Your notes go live under your Tag.</p>
+        <div class="sheet__acts">${B('primary', { label: 'Continue with Google', block: true })}${B('ghost', { label: 'Not now', block: true })}</div>
+        <p class="px-sheet__small">You never need an account to explore or download.</p></div></div></figure>`;
+
+  const sectionHTML = (v) => {
+    const L = v.id.toUpperCase();
+    return `<section class="ver" id="v-${v.id}" data-v="${v.id}" aria-labelledby="h-${v.id}">
+    <div class="ver__head">
+      <div class="ver__id"><span class="ver__letter" aria-hidden="true">${L}</span><div><h2 id="h-${v.id}">${L} · ${v.name}</h2>
+        <p class="ver__rule" data-ok="${v.ok}">${v.ok === 'yes' ? I.ok : I.no}<span>${v.rule}</span></p></div></div>
+      <dl class="notes"><div><dt>What it signals</dt><dd>${v.signals}</dd></div><div><dt>Trade-off</dt><dd>${v.trade}</dd></div><div><dt>Press</dt><dd>${v.press}</dd></div></dl>
+    </div>
+    <div class="block"><h3>Types <span class="muted">· live</span></h3>
+      <div class="types">
+        <figure>${B('primary', { label: 'Publish', icon: 'send' })}<figcaption>Primary</figcaption></figure>
+        <figure>${B('tonal', { label: 'Import PDF' })}<figcaption>Secondary · tonal</figcaption></figure>
+        <figure>${B('ghost', { label: 'Not now' })}<figcaption>Ghost</figcaption></figure>
+        <figure>${B('primary', { iconOnly: true, icon: 'send', aria: 'Send' })}<figcaption>Icon only</figcaption></figure>
+        <figure><div class="fabs">${B('fab', { label: 'Scan', icon: 'scan', aria: 'Scan' })}${B('fab', { label: 'Scan', icon: 'scan', collapsed: true, aria: 'Scan' })}</div>
+          <figcaption>Scan · extended and shrunk · <button type="button" class="minibtn" data-shrink>Shrink</button></figcaption></figure>
+        <figure>${B('primary', { label: 'Add pages', icon: 'stack', state: 'disabled' })}<figcaption>Disabled</figcaption></figure>
+      </div>
+      <p class="hint">Hover, press and hold, or Tab to see the focus ring. Click or press Enter to run loading, then success.</p></div>
+    <div class="block"><h3>Every state <span class="muted">· forced for comparison</span></h3>
+      <div class="mwrap" tabindex="0" role="region" aria-label="${L} states table, scrolls sideways"><table class="matrix"><thead><tr><th scope="col"><span class="sr">Type</span></th>${STATES.map(([, n]) => `<th scope="col">${n}</th>`).join('')}</tr></thead>
+        <tbody>${ROWS.map(([n, f]) => `<tr><th scope="row">${n}</th>${STATES.map(([s]) => `<td>${f(s)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>
+    <div class="block ctx">
+      <div><h3>In context <span class="muted">· live, follows the theme switch</span></h3><div class="phones">${phoneLibrary()}${phoneSheet()}</div></div>
+      <div class="side">
+        <div><h3>Contrast <span class="muted">· computed from the tokens</span></h3><table class="ct" data-ct></table></div>
+        <details class="tok"><summary>The <code>--btn-*</code> set for ${L}</summary><pre data-tok></pre></details>
+      </div>
+    </div>
+  </section>`;
+  };
+  $('#versions').innerHTML = sectionHTML(V[0]);
+  $('#versions-old').innerHTML = V.slice(1).map(sectionHTML).join('');
+
+  /* ---------- A refined ---------- */
+  const RV = [
+    { id: 'a', name: 'A · as picked', edge: '3px white bevel rim, glow on every kind' },
+    { id: 'a1', name: 'A1 · Hairline', edge: '1px rim, white at 60%' },
+    { id: 'a2', name: 'A2 · Tinted edge', edge: '1.5px rim in Orchid 200 with Orchid 100 light, no white' },
+    { id: 'a3', name: 'A3 · No stroke', edge: 'Inset top light and a softer outer glow' },
+  ];
+  $('#rf').innerHTML = RV.map((v) => `<div class="rf__tile" data-v="${v.id}">
+      <div class="rf__card">${B('primary', { label: 'Publish', icon: 'send' })}${B('primary', { iconOnly: true, icon: 'send', aria: `Send, ${v.name}` })}${B('fab', { label: 'Scan', icon: 'scan', aria: 'Scan' })}</div>
+      <p class="cmp__cap"><b>${v.name}</b>${v.edge} · lowest label <span class="plix-num" data-min>…</span></p></div>`).join('');
+  $('#rf-phones').innerHTML = RV.map((v) => `<div data-v="${v.id}">${phoneLibrary(`${v.name} · S10 Library, empty`)}</div>`).join('');
+
+  /* ---------- A2 shadow ---------- */
+  const SV = [
+    { id: 'a2', name: 'A2 · as picked', note: 'Even pink halo on every side, dark inner vignette' },
+    { id: 'a2-s1', name: 'S1 · Grounded', note: 'Soft Orchid 700 shadow below and a contact shadow; no halo' },
+    { id: 'a2-s2', name: 'S2 · Tight glow', note: 'Close glow biased down; vignette at half strength' },
+    { id: 'a2-s3', name: 'S3 · Lift', note: 'Crisp short shadow plus a long soft one; clean fill, top light only' },
+  ];
+  const trio = (v) => `${B('primary', { label: 'Publish', icon: 'send' })}${B('primary', { iconOnly: true, icon: 'send', aria: `Send, ${v.name}` })}${B('fab', { label: 'Scan', icon: 'scan', aria: 'Scan' })}`;
+  $('#sh').innerHTML = SV.map((v) => `<div class="sh__tile" data-v="${v.id}">
+      <p class="cmp__cap"><b>${v.name}</b>${v.note} · lowest label <span class="plix-num" data-min>…</span></p>
+      <div class="sh__ground"><span class="cap">On the page (background)</span><div class="sh__row">${trio(v)}</div></div>
+      <div class="sh__sheet"><span class="cap">On a sheet (surface: white in light mode)</span><div class="sh__row">${trio(v)}</div></div></div>`).join('');
+  $('#sh-phones').innerHTML = SV.map((v) => `<div data-v="${v.id}">${phoneLibrary(`${v.name} · S10 Library, empty`)}</div>`).join('');
+
+  /* ---------- token print-out (straight from the stylesheet) ---------- */
+  const tokSheet = document.getElementById('btn-tokens').sheet;
+  const fmt = (r) => r.selectorText + ' {\n' + [...r.style].map((p) => `  ${p}: ${r.style.getPropertyValue(p).trim()};`).join('\n') + '\n}';
+  const rulesFor = (test) => [...tokSheet.cssRules].filter((r) => r.selectorText && test(r.selectorText));
+  V.forEach((v) => {
+    const rules = rulesFor((t) => t.includes(`[data-v="${v.id}"]`) || (v.id === 'a' && t.includes('[data-v^="a"]')));
+    $(`#v-${v.id} [data-tok]`).textContent = '/* on top of the shared [data-v] defaults */\n' + rules.map(fmt).join('\n\n');
+  });
+  $('#rf-tok').textContent = '/* on top of the shared [data-v] defaults and A\'s set ([data-v^="a"], printed in section A below) */\n' +
+    rulesFor((t) => /data-v="a[123]"|data-v\^="a2"/.test(t)).map(fmt).join('\n\n');
+  $('#sh-tok').textContent = '/* on top of the shared [data-v] defaults, A ([data-v^="a"]) and A2 ([data-v^="a2"]) */\n' +
+    rulesFor((t) => t.includes('a2-s')).map(fmt).join('\n\n');
+
+  /* ---------- live interaction: press feel, loading, success ---------- */
+  const live = $('#live');
+  const say = (t) => { live.textContent = ''; requestAnimationFrame(() => { live.textContent = t; }); };
+  const down = (b) => { if (!b.disabled) b.classList.add('is-down'); };
+  const up = (b) => b.classList.remove('is-down');
+  document.addEventListener('pointerdown', (e) => { const b = e.target.closest('.b[data-live]'); if (b) down(b); });
+  ['pointerup', 'pointercancel'].forEach((t) => document.addEventListener(t, () => $$('.b.is-down').forEach(up)));
+  document.addEventListener('pointerout', (e) => { const b = e.target.closest && e.target.closest('.b.is-down'); if (b && !b.contains(e.relatedTarget)) up(b); });
+  document.addEventListener('keydown', (e) => { const b = e.target.closest && e.target.closest('.b[data-live]'); if (b && (e.key === ' ' || e.key === 'Enter') && !e.repeat) down(b); });
+  document.addEventListener('keyup', (e) => { const b = e.target.closest && e.target.closest('.b[data-live]'); if (b) up(b); });
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('.b[data-live]');
+    if (!b || b.disabled || b.classList.contains('is-loading') || b.classList.contains('is-success')) return;
+    b.classList.add('is-loading'); b.setAttribute('aria-busy', 'true'); say('Working');
+    setTimeout(() => {
+      b.classList.replace('is-loading', 'is-success'); say('Done');
+      setTimeout(() => { b.classList.remove('is-success'); b.removeAttribute('aria-busy'); }, 1300);
+    }, 1100);
+  });
+  $$('[data-shrink]').forEach((t) => t.addEventListener('click', () => {
+    const fab = t.closest('figure').querySelector('.b--fab:not(.is-collapsed), .b--fab[data-was]');
+    const c = fab.classList.toggle('is-collapsed'); fab.toggleAttribute('data-was', c);
+    t.textContent = c ? 'Grow' : 'Shrink';
+  }));
+
+  /* ---------- contrast, computed ---------- */
+  const probeHost = document.createElement('div');
+  probeHost.setAttribute('aria-hidden', 'true');
+  probeHost.style.cssText = 'position:absolute;left:-9999px;top:0;visibility:hidden;pointer-events:none';
+  document.body.appendChild(probeHost);
+  probeHost.innerHTML = ['light', 'dark'].map((t) => `<div data-theme="${t}">${[...V.map((v) => v.id), 'a1', 'a2', 'a3', 'a2-s1', 'a2-s2', 'a2-s3'].map((id) => `<div data-v="${id}" data-probe="${t}-${id}"><span class="b b--primary"><i></i></span><span class="b b--tonal"><i></i></span><span class="b b--fab"><i></i></span><span class="b b--ghost"><i></i></span><i data-g></i></div>`).join('')}</div>`).join('');
+
+  const parse = (s) => {
+    let m = s.match(/rgba?\(([^)]+)\)/);
+    if (m) { const p = m[1].split(/[\s,/]+/).filter(Boolean).map(Number); return [p[0] / 255, p[1] / 255, p[2] / 255, p.length > 3 ? p[3] : 1]; }
+    m = s.match(/color\(srgb\s+([^)]+)\)/);
+    if (m) { const p = m[1].split(/[\s/]+/).filter(Boolean).map(Number); return [p[0], p[1], p[2], p.length > 3 ? p[3] : 1]; }
+    return [0, 0, 0, 0];
+  };
+  const col = (el, expr) => { const i = el.querySelector('i'); i.style.color = expr; return parse(getComputedStyle(i).color); };
+  const num = (el, name) => parseFloat(getComputedStyle(el).getPropertyValue(name)) || 0;
+  const mix = (a, b, t) => [0, 1, 2].map((k) => a[k] * (1 - t) + b[k] * t);
+  const over = (c, g) => mix(g, c, c[3]); // composite c (with alpha) over ground g
+  const lum = (c) => { const f = (v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4); return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]); };
+  const cr = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+  const erf = (x) => { const s = Math.sign(x); x = Math.abs(x); const t = 1 / (1 + 0.3275911 * x); const y = 1 - ((((1.061405429 * t - 1.453152027) * t + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x); return s * y; };
+  const Phi = (x) => 0.5 * (1 + erf(x / Math.SQRT2));
+
+  // geometry of every live button of a kind in a section: label box corners relative to the padding box
+  const geo = (sec, sel) => $$(sel, sec).filter((b) => b.offsetParent && !b.classList.contains('is-collapsed')).map((b) => {
+    const r = b.getBoundingClientRect(), cs = getComputedStyle(b), bw = parseFloat(cs.borderLeftWidth) || 0;
+    const W = b.clientWidth, H = b.clientHeight, cx = r.left + bw + W / 2, cy = r.top + bw + H / 2;
+    const lab = b.querySelector('.b__in').getBoundingClientRect();
+    const xs = [lab.left, (lab.left + lab.right) / 2, lab.right].map((x) => x - cx), ys = [lab.top, (lab.top + lab.bottom) / 2, lab.bottom].map((y) => y - cy);
+    const R = Math.max(0, Math.min(parseFloat(cs.borderTopLeftRadius) - bw, W / 2, H / 2));
+    const pts = []; xs.forEach((x) => ys.forEach((y) => pts.push([x, y])));
+    return { W, H, R, pts };
+  });
+
+  // worst contrast of fg over the modelled face, across rest / hover / pressed
+  const worst = (g, c) => {
+    let min = Infinity, at = '';
+    const states = [['rest', 0, c.spread], ['hover', c.hoverO, c.spread], ['pressed', c.pressO, c.spreadDown]];
+    g.forEach(({ W, H, R, pts }) => pts.forEach(([x, y]) => {
+      const r = Math.min(1, Math.hypot(x / (W / 2), y / (H / 2)));
+      const body = r <= c.hold ? c.body : mix(c.body, c.edge, (r - c.hold) / (1 - c.hold || 1));
+      const qx = Math.abs(x) - (W / 2 - R), qy = Math.abs(y) - (H / 2 - R);
+      const inside = -(Math.hypot(Math.max(qx, 0), Math.max(qy, 0)) + Math.min(Math.max(qx, qy), 0) - R);
+      states.forEach(([n, lo, sp]) => {
+        const sig = c.blur / 2;
+        const a = c.glow[3] * c.glowA * (sig > 0 ? Phi((sp - inside) / sig) : (inside < sp ? 1 : 0));
+        let face = mix(body, c.glow, a);
+        face = mix(face, c.layer, lo);
+        const v = cr(c.fg, face);
+        if (v < min) { min = v; at = n; }
+      });
+    }));
+    return { v: min, at };
+  };
+
+  const compute = () => {
+    const out = {};
+    [...V.map((v) => v.id), 'a1', 'a2', 'a3', 'a2-s1', 'a2-s2', 'a2-s3'].forEach((id) => {
+      const roots = [$(`#v-${id}`), ...$$(`#refined [data-v="${id}"], #shadow [data-v="${id}"]`)].filter(Boolean);
+      const gm = (sel) => roots.flatMap((r) => geo(r, sel));
+      const G = { primary: gm('.b--primary[data-live]:not(.b--icon)'), icon: gm('.b--primary.b--icon[data-live]'), tonal: gm('.b--tonal[data-live]'), fab: gm('.b--fab[data-live]') };
+      const v = { id };
+      out[v.id] = {};
+      ['light', 'dark'].forEach((t) => {
+        // version rules are written as [data-theme="dark"] [data-v], so match the root to the probe's theme while reading (sync, never painted)
+        const prevTheme = html.dataset.theme; html.dataset.theme = t;
+        const p = probeHost.querySelector(`[data-probe="${t}-${v.id}"]`);
+        const ground = ['--plix-background', '--plix-surface', '--plix-surface-container-low'].map((n) => col(p, `var(${n})`));
+        const kind = (k) => {
+          const el = p.querySelector(`.b--${k}`);
+          return { body: col(el, 'var(--k-body)'), edge: col(el, 'var(--k-edge)'), fg: col(el, 'var(--k-fg)'), glow: col(el, 'var(--k-glow)'), layer: col(el, 'var(--k-layer)'),
+            glowA: num(el, '--k-glow-a'), blur: num(el, '--k-glow-blur'), spread: num(el, '--k-glow-spread'), spreadDown: num(el, '--k-glow-spread-down'),
+            hold: num(el, '--btn-hold') / 100, hoverO: num(el, '--btn-layer-hover'), pressO: num(el, '--btn-layer-press') };
+        };
+        const K = { primary: kind('primary'), tonal: kind('tonal'), fab: kind('fab') };
+        const gh = p.querySelector('.b--ghost');
+        const ghFg = col(gh, 'var(--k-fg)'), ghLayer = col(gh, 'var(--k-layer)'), ghHover = num(gh, '--btn-layer-hover'), ghPress = num(gh, '--btn-layer-press');
+        let ghostMin = Infinity; ground.forEach((g) => [0, ghHover, ghPress].forEach((o) => { ghostMin = Math.min(ghostMin, cr(ghFg, mix(g, ghLayer, o))); }));
+        const focus = col(p, 'var(--btn-focus)');
+        const fillVsGround = Math.min(...ground.map((g) => Math.max(cr(K.primary.edge, g), cr(K.primary.body, g))));
+        out[v.id][t] = {
+          primary: worst(G.primary, K.primary), tonal: worst(G.tonal, K.tonal), fab: worst(G.fab, K.fab), icon: worst(G.icon, K.primary),
+          ghost: { v: ghostMin, at: 'all' }, focus: { v: Math.min(...ground.map((g) => cr(focus, g))), at: '' }, fill: { v: fillVsGround, at: '' },
+        };
+        html.dataset.theme = prevTheme;
+      });
+    });
+    return out;
+  };
+
+  const ROWS_CT = [
+    ['primary', 'Primary label', 'Worst point under the label', 4.5],
+    ['tonal', 'Tonal label', 'Worst point under the label', 4.5],
+    ['ghost', 'Ghost label', 'On background, surface and sheet', 4.5],
+    ['fab', 'Scan label', 'Worst point under the label', 4.5],
+    ['icon', 'Icon-only glyph', 'Non-text, worst point', 3],
+    ['fill', 'Primary face vs ground', 'Non-text boundary', 3],
+    ['focus', 'Focus ring vs ground', 'Non-text', 3],
+  ];
+  const cell = (r, need) => { if (!isFinite(r.v)) return '<span class="muted">open to compute</span>'; const pass = r.v >= need ? 1 : 0; return `<span class="num">${r.v.toFixed(2)}</span><span class="pf" data-pass="${pass}">${pass ? I.ok : I.no}${pass ? 'Pass' : 'Fails'}</span>${r.at && r.at !== 'all' && r.at !== 'rest' ? `<small>lowest when ${r.at}</small>` : ''}`; };
+  const render = () => {
+    const res = compute(), th = html.dataset.theme;
+    V.forEach((v) => {
+      const R = res[v.id];
+      $(`#v-${v.id} [data-ct]`).innerHTML = `<thead><tr><th scope="col">Pair</th><th scope="col">Needs</th><th scope="col">Light</th><th scope="col">Dark</th></tr></thead><tbody>` +
+        ROWS_CT.map(([k, n, d, need]) => `<tr><td>${n}<small>${d}</small></td><td class="num">${need}:1</td><td>${cell(R.light[k], need)}</td><td>${cell(R.dark[k], need)}</td></tr>`).join('') + '</tbody>';
+      const lo = Math.min(R[th].primary.v, R[th].tonal.v, R[th].fab.v, R[th].ghost.v);
+      $(`.cmp__tile[data-v="${v.id}"] [data-min]`).textContent = isFinite(lo) ? `${lo.toFixed(2)}:1` : 'open to compute';
+    });
+    const tbl = (list) => `<thead><tr><th scope="col" rowspan="2">Version</th><th scope="colgroup" colspan="2">Publish label · 4.5:1</th><th scope="colgroup" colspan="2">Scan label · 4.5:1</th><th scope="colgroup" colspan="2">Icon glyph · 3:1</th></tr>
+      <tr><th scope="col">Light</th><th scope="col">Dark</th><th scope="col">Light</th><th scope="col">Dark</th><th scope="col">Light</th><th scope="col">Dark</th></tr></thead><tbody>` +
+      list.map((v) => { const R = res[v.id]; return `<tr><td>${v.name}</td><td>${cell(R.light.primary, 4.5)}</td><td>${cell(R.dark.primary, 4.5)}</td><td>${cell(R.light.fab, 4.5)}</td><td>${cell(R.dark.fab, 4.5)}</td><td>${cell(R.light.icon, 3)}</td><td>${cell(R.dark.icon, 3)}</td></tr>`; }).join('') + '</tbody>';
+    $('#rf-ct').innerHTML = tbl(RV);
+    $('#sh-ct').innerHTML = tbl(SV);
+    const lowest = (R) => { const m = Math.min(R.primary.v, R.fab.v); return isFinite(m) ? `${m.toFixed(2)}:1` : 'open to compute'; };
+    RV.forEach((v) => { $(`.rf__tile[data-v="${v.id}"] [data-min]`).textContent = lowest(res[v.id][th]); });
+    SV.forEach((v) => { $(`.sh__tile[data-v="${v.id}"] [data-min]`).textContent = lowest(res[v.id][th]); });
+    window.__contrast = res;
+  };
+
+  /* ---------- switches ---------- */
+  const setAll = () => {
+    $$('.seg__grp').forEach((g) => $$('button', g).forEach((b) => b.setAttribute('aria-pressed', String(html.dataset[g.dataset.set] === b.dataset.val))));
+    $$('img[data-art]').forEach((i) => { i.src = art(); });
+  };
+  if (window.matchMedia('(prefers-color-scheme: dark)').matches) html.dataset.theme = 'dark';
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) html.dataset.motion = 'reduce';
+  $$('.seg__grp').forEach((g) => g.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    html.dataset[g.dataset.set] = b.dataset.val; setAll(); requestAnimationFrame(render);
+  }));
+  setAll();
+  $$('details.old').forEach((d) => d.addEventListener('toggle', () => requestAnimationFrame(render)));
+  document.fonts.ready.then(() => requestAnimationFrame(render));
+})();
+// Final: the label pairs straight from the build's contrast report
+fetch('../contrast-report.json').then((r) => r.json()).then((rep) => {
+  const get = (th, fg, bg) => (rep.themes[th].find((x) => x.fg === fg && x.bg === bg) || {}).ratio;
+  const f = (n) => (n ? n.toFixed(2) + ':1' : 'n/a');
+  document.getElementById('final-ct').innerHTML = `<b>Contrast</b> (from <code>contrast-report.json</code>, v${rep.version}): filled label ${f(get('light', 'on-primary', 'primary'))} light, ${f(get('dark', 'on-primary', 'primary'))} dark · Scan label ${f(get('light', 'on-brand', 'brand'))} light, ${f(get('dark', 'on-brand', 'brand'))} dark. All at or above 4.5:1. Scan's state layer darkens, so pressing never lowers it.`;
+}).catch(() => { document.getElementById('final-ct').innerHTML = '<b>Contrast:</b> open this page from the localhost server to read <code>contrast-report.json</code>.'; });
+</script>
+</body>
+</html>

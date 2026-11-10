@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MTH 101 past questions 2015–2023 · Plix</title>
+<meta name="description" content="Past questions · 2.1 MB · 18 pages. Shared by @tolu on Plix.">
+<!-- Open Graph for a rich WhatsApp preview (FR-SHR-02). og:image = the approved 09.01 V3 image, rendered per resource at publish time. Example values. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Plix">
+<meta property="og:title" content="MTH 101 past questions 2015–2023">
+<meta property="og:description" content="Past questions · 2.1 MB · 18 pages. Shared by @tolu on Plix.">
+<meta property="og:image" content="../../../03_Brand_Identity/brand/assets/09-web-store/09-01-og-image/final/09-01-og-image-og@1x.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../03_Brand_Identity/shared/brand/logo/favicon/favicon.svg" type="image/svg+xml">
+<!-- Phase 06 slice 3 · W01 Share preview /r/<slug>, in the DS web shell (CR-23). Budget: under 100 KB for the whole page (see HANDOFF-slice-3.md).
+     Structure only from Selected_References W01: Figma Community (thumbnail, title, one fact line, publisher, one "Open in" button),
+     Goodreads (small "Get the app" in the header, the page's own action big), Spotify (art first, meta under the title; its sign-up wall is left out:
+     guests can open and download without an account). ?state=unavailable shows the removed state; ?state=locked asks for the password on a private resource. Unknown slugs go to the 404 (W-404). -->
+<link rel="preload" href="../_shared/slice-3/web/fonts/Inter-Regular-core.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../_shared/slice-3/web/web-w01.css">
+</head>
+<body class="px-surface">
+<a class="w-skip" href="#main">Skip to content</a>
+<div class="px-web w-page">
+  <header class="px-web__header">
+    <a class="px-web__logo" href="/"><picture><source data-dark srcset="../../../03_Brand_Identity/shared/brand/logo/lockup/plix-lockup-horizontal-on-dark.svg" media="(prefers-color-scheme: dark)"><img data-logo src="../../../03_Brand_Identity/shared/brand/logo/lockup/plix-lockup-horizontal.svg" alt="Plix" width="71" height="28"></picture></a>
+    <a class="w-get" href="#play">Get the app</a>
+  </header>
+  <main class="px-web__main" id="main" data-main></main>
+  <footer class="px-web__footer"><ul class="px-web__links"><li><a href="/terms">Terms</a></li><li><a href="/privacy">Privacy</a></li><li><a href="../W02-takedown/index.html">Takedown</a></li></ul></footer>
+</div>
+<script>
+  // Demo only: the real page is a Next.js server render with the same markup. ?theme=light|dark forces a theme (the review board); ?data=worst is the worst case.
+  (function () {
+    var q = new URLSearchParams(location.search), th = q.get('theme');
+    if (th) { document.documentElement.setAttribute('data-theme', th); var s = document.querySelector('[data-dark]'); if (s) s.remove(); if (th === 'dark') document.querySelector('[data-logo]').src = '../../../03_Brand_Identity/shared/brand/logo/lockup/plix-lockup-horizontal-on-dark.svg'; }
+    var worst = q.get('data') === 'worst';
+    var r = worst ? { title: 'Ẹ̀kọ́ nípa Ìṣirò 101: àwọn ìbéèrè ìdánwò àtijọ́ láti 2009 sí 2024 pẹ̀lú ìdáhùn', type: 'Past questions', size: '49.9 MB', pages: '300 pages', h: '@oluwaseun_adebayo_okonkwo_ifeanyichukwu', t: 'teal', e: '🦉', helped: '99,999 students' }
+      : { title: 'MTH 101 past questions 2015–2023', type: 'Past questions', size: '2.1 MB', pages: '18 pages', h: '@tolu', t: 'butter', e: '🐝', helped: '312 students' };
+    var esc = function (s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
+    var play = '<a class="w-play" id="play" href="https://play.google.com/store/apps/details?id=PLIX_APP_ID&amp;referrer=utm_source%3Dshare%26slug%3DEXAMPLE"><img src="../../../03_Brand_Identity/brand/assets/_tools/google-play/en_badge_web_generic.png" alt="Get it on Google Play" width="145" height="56"></a>';
+    // page 1 of the resource: in production a ~15 KB JPEG of the real first page. Here a drawn past-questions page (no text, tokens only).
+    var lines = ''; for (var i = 0; i < 8; i++) { var y = 46 + i * 14; lines += '<rect class="w-pg-ink" x="12" y="' + y + '" width="5" height="4" rx="1"/><rect class="w-pg-line" x="21" y="' + y + '" width="' + (70 + (i * 13) % 26) + '" height="3" rx="1.5"/><rect class="w-pg-line" x="21" y="' + (y + 6) + '" width="' + (40 + (i * 17) % 40) + '" height="3" rx="1.5"/>'; }
+    var page = '<svg viewBox="0 0 120 170" aria-hidden="true" focusable="false"><rect class="w-pg-ink" x="38" y="12" width="44" height="5" rx="2"/><rect class="w-pg-line" x="30" y="21" width="60" height="3" rx="1.5"/><rect class="w-pg-rule" x="12" y="32" width="96" height="1"/>' + lines + '<text class="w-pg-line" x="60" y="165" text-anchor="middle" font-size="' + Math.min(5, 200 / (31 + r.h.length)).toFixed(2) + '">Shared on Plix by ' + esc(r.h) + ' · useplix.app</text></svg>';
+    var main = document.querySelector('[data-main]');
+    if (q.get('state') === 'unavailable') {
+      document.title = 'No longer available · Plix';
+      main.innerHTML = '<div class="px-empty w-state w-semibold"><img src="../../../05b_Illustration/svg/w01-unavailable' + (th === 'dark' ? '-dark' : '') + '.svg" alt="" width="240" height="169"><h1 class="px-empty__head">This resource is no longer available.</h1>' +
+        '<p class="px-empty__body">Plenty of other notes are free on Plix. No account needed.</p><div class="px-empty__actions">' + play + '</div></div>';
+      return;
+    }
+    // private with a password (Mikky 2026-11-09, option B). Demo: the prototype's password, or plix101. The real check is server-side and rate-limited; the file never reaches the page before it passes.
+    function locked() {
+      var want = 'plix101'; try { want = JSON.parse(localStorage.getItem('plix-proto-v1') || '{}').privatePass || want; } catch (e) { /* no storage: the demo password */ }
+      document.title = 'Private · Plix';
+      ['tokens', 'components'].forEach(function (n) { var css = document.createElement('link'); css.rel = 'stylesheet'; css.href = '../../../03_Brand_Identity/shared/design-system/css/' + n + '.css'; document.head.appendChild(css); }); // the field styles, only on this state
+      main.innerHTML = '<form class="px-empty w-state w-semibold" data-gate novalidate><h1 class="px-empty__head">This resource is private.</h1><p class="px-empty__body">Enter the password to open it.</p>' +
+        '<label class="px-field" data-f style="text-align: left; width: min(100%, calc(var(--plix-space-14) * 4));"><span class="px-field__label">Password</span><span class="px-field__box"><input data-pw type="password" autocomplete="off"></span><span class="px-field__helper" data-e hidden>That password isn’t right. Try again.</span></label>' +
+        '<div class="px-empty__actions"><button class="px-btn px-btn--filled px-sl px-focusable" type="submit">Open</button></div></form>';
+      main.querySelector('[data-gate]').addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        if (main.querySelector('[data-pw]').value === want) { document.title = r.title + ' · Plix'; show(); return; }
+        main.querySelector('[data-f]').classList.add('is-error'); main.querySelector('[data-e]').hidden = false;
+      });
+    }
+    if (q.get('state') === 'locked') { locked(); return; }
+    show();
+    function show() { main.innerHTML = '<article class="w-res" aria-labelledby="r-t"><div class="w-res__page" role="img" aria-label="First page of ' + esc(r.title) + '">' + page + '</div>' +
+      '<div class="w-res__info"><h1 class="w-title" id="r-t" dir="auto">' + esc(r.title) + '</h1><p class="w-facts">' + r.type + ' · ' + r.size + ' · ' + r.pages + '</p>' +
+      '<p class="w-by">Shared by <span class="px-tag" data-tag="' + r.t + '" role="img" aria-label="' + esc(r.h) + '"><span class="px-tag__emoji" aria-hidden="true">' + r.e + '</span><span class="px-tag__h" aria-hidden="true">' + esc(r.h) + '</span></span></p>' +
+      '<p class="w-facts">Helped ' + r.helped + '</p>' +
+      '<div class="w-act"><a class="px-btn px-btn--filled px-sl px-focusable" href="intent://r/EXAMPLE#Intent;scheme=https;package=PLIX_APP_ID;end">Open in Plix</a>' + play +
+      '<p class="w-small">Free. No account needed to download.</p></div></div></article>'; }
+  })();
+  // review board: report the page height
+  addEventListener('load', function () { var id = new URLSearchParams(location.search).get('fid'); if (id) parent.postMessage({ plixWeb: { id: id, h: document.documentElement.scrollHeight } }, '*'); });
+</script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S70 Course timeline</title>
+<!-- FR-ASK-01 (PRD v0.8, Mikky 2026-11-10). One course, newest lecture first. A lecture with notes shows its first page; a lecture without notes shows an empty dashed page, so the gaps in the term are the first thing you see.
+     URL params: code · theme=light|dark · state=offline|empty · data=worst · asked=[{key,state}] and answered=[key] come from the prototype. Demo data only; wired in Prototypes/wire.js SETUP.S70. -->
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/fonts.css">
+<link rel="stylesheet" href="../_shared/emoji.css">
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/tokens.css">
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/components.css">
+<link rel="stylesheet" href="../_shared/app.css">
+<link rel="stylesheet" href="../_shared/nav.css">
+<link rel="stylesheet" href="../_shared/pile.css">
+<link rel="stylesheet" href="../_shared/slice-1/s1.css">
+<style>
+  .tl-head { padding: 0 var(--plix-inset-screen) var(--plix-space-6); }
+  .tl-head h1 { margin: 0; font: var(--plix-type-headline-large-weight) var(--plix-type-headline-large-size)/var(--plix-type-headline-large-line) var(--plix-font-sans); overflow-wrap: anywhere; }
+  .tl-head p { margin: var(--plix-space-1) 0 0; color: var(--plix-ink-muted); font: var(--plix-type-body-medium-weight) var(--plix-type-body-medium-size)/var(--plix-type-body-medium-line) var(--plix-font-sans); overflow-wrap: anywhere; }
+  .tl { list-style: none; margin: 0; padding: 0 var(--plix-inset-screen) var(--plix-space-6); }
+  .tl-row { display: grid; grid-template-columns: var(--plix-space-10) var(--plix-space-12) minmax(0, 1fr); gap: var(--plix-space-4); align-items: start; padding: var(--plix-space-5) 0; border-top: var(--plix-border-hairline) solid var(--plix-line); }
+  .tl-row:first-child { border-top: 0; }
+  .tl-date { text-align: center; font-variant-numeric: tabular-nums; }
+  .tl-date span { display: block; color: var(--plix-ink-muted); font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); }
+  .tl-date b { display: block; font: var(--plix-type-title-large-weight) var(--plix-type-title-large-size)/var(--plix-type-title-large-line) var(--plix-font-sans); }
+  .tl-page { display: block; width: var(--plix-space-12); height: var(--plix-space-13); padding: 0; border: 0; background: none; cursor: pointer; }
+  .tl-page .paper { width: 100%; }
+  .tl-gap { display: block; width: var(--plix-space-12); height: var(--plix-space-13); border: var(--plix-border-hairline) dashed var(--plix-line-strong); border-radius: var(--plix-radius-sm); }
+  .tl-body { min-width: 0; }
+  .tl-title { margin: 0; font: var(--plix-type-title-medium-weight) var(--plix-type-title-medium-size)/var(--plix-type-title-medium-line) var(--plix-font-sans); overflow-wrap: anywhere; }
+  .tl-open { display: block; width: 100%; padding: 0; border: 0; background: none; color: inherit; text-align: left; cursor: pointer; }
+  .tl-meta { margin: var(--plix-space-1) 0 0; color: var(--plix-ink-muted); font: var(--plix-type-body-medium-weight) var(--plix-type-body-medium-size)/var(--plix-type-body-medium-line) var(--plix-font-sans); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  .tl-by { display: flex; flex-wrap: wrap; align-items: center; gap: var(--plix-space-3); margin-top: var(--plix-space-3); }
+  .tl-act { margin-top: var(--plix-space-3); }
+  .tl-act.px-btn--tonal, .tl-ask.px-btn--tonal { background: var(--plix-inverse-surface); color: var(--plix-on-inverse-surface); }
+  .tl-act--quiet.px-btn--tonal { background: var(--plix-surface-container); color: var(--plix-ink); }
+  .tl-thanked { display: inline-flex; align-items: center; gap: var(--plix-space-2); color: var(--plix-ink-muted); font: var(--plix-type-body-medium-weight) var(--plix-type-body-medium-size)/var(--plix-type-body-medium-line) var(--plix-font-sans); }
+  .tl-thanked svg { width: var(--plix-icon-sm); height: var(--plix-icon-sm); }
+  :is(.tl-act, .tl-ask):disabled { background: var(--plix-surface-container); color: var(--plix-ink-muted); box-shadow: none; }
+  .s1-foot:has(.tl-why) { flex-direction: column; align-items: stretch; }
+  .tl-why { margin: 0 0 var(--plix-space-3); color: var(--plix-ink-muted); text-align: center; font: var(--plix-type-body-medium-weight) var(--plix-type-body-medium-size)/var(--plix-type-body-medium-line) var(--plix-font-sans); }
+</style>
+</head>
+<body>
+<script src="../_shared/icons.js"></script>
+<script src="../_shared/data.js"></script>
+<script src="../_shared/pages.js"></script>
+<script src="../_shared/nav.js"></script>
+<script src="../_shared/app.js"></script>
+<script src="../_shared/common.js"></script>
+<script src="../_shared/pile.js"></script>
+<script src="../_shared/slice-1/s1.js"></script>
+<script src="data.js"></script>
+<script>
+(() => {
+  const { ib } = S1, { esc, icon, mb, pages } = P, A = PlixAsk;
+  const q = new URLSearchParams(location.search);
+  const json = (k, d) => { try { return JSON.parse(q.get(k)) || d; } catch (e) { return d; } };
+  const worst = q.get('data') === 'worst', offline = q.get('state') === 'offline', empty = q.get('state') === 'empty';
+  const code = worst ? 'BCH 202 / BCH 212 (combined)' : q.get('code') || 'MTH 101';
+  const uni = worst ? 'Obafemi Awolowo University, Ile-Ife, Osun State, Nigeria' : (q.get('myuni') || '').split('|')[0] || 'University of Lagos';
+  const asked = json('asked', []), answered = json('answered', []);
+  const ME = S1.ME;
+
+  // the demo course, plus whatever this student has asked for or answered
+  let rows = empty ? [] : A.LECTURES.map((l) => Object.assign({}, l));
+  asked.forEach((a) => {
+    let r = rows.find((x) => x.key === a.key);
+    if (r && r.notes) return;
+    if (!r) { r = { key: a.key, need: 0 }; rows.push(r); }
+    r.need += 1; r.mine = a.state;
+    if (a.state !== 'open') { r.from = { title: a.topic || 'Lecture notes', res: 'r14', mb: 1.2, pages: 8, by: { h: '@tolu', t: 'butter', e: '🐝' } }; r.notes = r.from; }
+  });
+  answered.forEach((k) => { const r = rows.find((x) => x.key === k); if (r) { r.notes = { title: 'Your notes', res: 'r14', mb: 0.7, pages: 4, by: ME }; r.yours = true; } });
+  rows.sort((a, b) => A.days.indexOf(a.key) - A.days.indexOf(b.key));
+  if (worst) rows = rows.map((r) => (r.need ? Object.assign({}, r, { need: 99999 }) : r));
+
+  const tag = (t) => `<span class="px-tag" data-tag="${t.t}" role="img" aria-label="${esc(t.h)}"><span class="px-tag__emoji" aria-hidden="true">${t.e}</span><span class="px-tag__h" aria-hidden="true">${esc(t.h)}</span></span>`;
+  const date = (k) => { const [d, n] = k.split(' '); return `<div class="tl-date"><span>${d}</span><b>${n}</b></div>`; };
+  const off = offline ? ' disabled' : '';
+
+  const noted = (r) => {
+    const n = r.notes;
+    const after = r.mine === 'filled' ? `<button type="button" class="px-btn px-btn--tonal tl-act px-sl px-focusable" data-thank="${esc(r.key)}">Thank ${esc(n.by.h)}</button>`
+      : r.mine === 'thanked' ? `<p class="tl-thanked tl-act">${icon('tick')}<span>You thanked ${esc(n.by.h)}</span></p>` : '';
+    return `<li class="tl-row">${date(r.key)}<button type="button" class="tl-page px-focusable" data-res="${n.res}" aria-label="Open ${esc(n.title)}">${P.paper(n.res, 0, 'paper--s', '')}</button>
+      <div class="tl-body"><button type="button" class="tl-open px-focusable" data-res="${n.res}"><p class="tl-title" dir="auto">${esc(n.title)}</p><p class="tl-meta">${mb(n.mb)} · ${pages(n.pages)}</p></button><div class="tl-by">${tag(n.by)}</div>${after}</div></li>`;
+  };
+  const needed = (r) => `<li class="tl-row">${date(r.key)}<span class="tl-gap" aria-hidden="true"></span><div class="tl-body">
+      <p class="tl-title">${r.mine ? 'You asked' : 'Notes needed'}</p><p class="tl-meta">${esc(A.need(r.need))}</p>
+      ${r.mine ? `<button type="button" class="px-btn px-btn--tonal tl-act tl-act--quiet px-sl px-focusable" data-send="${esc(r.key)}"${off}>Send to class</button>`
+        : `<button type="button" class="px-btn px-btn--tonal tl-act px-sl px-focusable" data-have="${esc(r.key)}" data-need="${r.need}"${off}>I have these</button>`}
+    </div></li>`;
+
+  const missing = rows.filter((r) => !r.notes).length;
+  const sub = missing ? `${uni} · ${P.pl(missing, 'lecture', 'lectures')} still ${missing === 1 ? 'needs' : 'need'} notes` : uni;
+  const list = rows.length ? `<ol class="tl">${rows.map((r) => (r.notes ? noted(r) : needed(r))).join('')}</ol>`
+    : '<div class="px-empty px-empty--compact"><h2 class="px-empty__head">No one has asked about this course yet.</h2><p class="px-empty__body">Missed a class? Ask, and send the link to your group.</p></div>';
+
+  S1.screen({
+    screen: 'S70',
+    top: `<div class="app-bar"><div class="px-appbar">${ib('back', 'Back')}</div></div>`,
+    body: `<header class="tl-head"><h1 dir="auto">${esc(code)}</h1><p dir="auto">${esc(sub)}</p></header>${list}`,
+    foot: `${offline ? '<p class="tl-why">You can ask when you’re back online.</p>' : ''}<button type="button" class="px-btn px-btn--tonal px-btn--block tl-ask px-sl px-focusable" data-ask${off}>Ask for notes</button>`
+  });
+})();
+</script>
+</body>
+</html>

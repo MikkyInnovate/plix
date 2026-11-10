@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plix · The pile · slice 2 board</title>
+<!-- Phase 06 slice 2 · Library and Explore in depth, in direction A "The pile". Every state, light and dark, 360 and 412 dp.
+     Screens that sit on the page (lists, detail, viewer) ask fitFrame for a height where nothing readable is under Scan or the nav (as on index.html).
+     Sheets, dialogs, menus and snackbars are drawn over the real screen they open from; that screen is composed the same way. -->
+<link rel="stylesheet" href="../../03_Brand_Identity/shared/design-system/css/fonts.css">
+<link rel="stylesheet" href="_shared/emoji.css">
+<link rel="stylesheet" href="../../03_Brand_Identity/shared/design-system/css/tokens.css">
+<link rel="stylesheet" href="../../03_Brand_Identity/shared/design-system/css/components.css">
+<style>
+  html, body { margin: 0; background: var(--plix-surface-container-low); color: var(--plix-ink); font-family: var(--plix-font-sans); }
+  body { overflow-x: hidden; }
+  .wrap { max-width: calc(var(--plix-space-14) * 23); margin: 0 auto; padding: var(--plix-space-10) var(--plix-inset-screen) var(--plix-space-14); }
+  h1 { margin: 0; font: var(--plix-type-display-small-weight) var(--plix-type-display-small-size)/var(--plix-type-display-small-line) var(--plix-font-sans); letter-spacing: var(--plix-type-display-small-tracking); }
+  .lede { margin: var(--plix-space-4) 0 0; max-width: 64ch; color: var(--plix-ink-muted); font: var(--plix-type-body-large-weight) var(--plix-type-body-large-size)/var(--plix-type-body-large-line) var(--plix-font-sans); }
+  .jump { display: flex; flex-wrap: wrap; gap: 0 var(--plix-space-2); margin: var(--plix-space-6) 0 0 calc(var(--plix-button-text-padding-x) * -1); }
+  .screen { margin-top: var(--plix-space-14); scroll-margin-top: var(--plix-space-8); }
+  .screen__title { margin: 0; font: var(--plix-type-headline-large-weight) var(--plix-type-headline-large-size)/var(--plix-type-headline-large-line) var(--plix-font-sans); }
+  .screen__note { margin: var(--plix-space-2) 0 0; max-width: 72ch; color: var(--plix-ink-muted); font: var(--plix-type-body-medium-weight) var(--plix-type-body-medium-size)/var(--plix-type-body-medium-line) var(--plix-font-sans); }
+  .state { margin-top: var(--plix-space-10); padding-top: var(--plix-space-6); box-shadow: inset 0 var(--plix-border-hairline) 0 var(--plix-line); }
+  .state__name { margin: 0; font: var(--plix-type-title-large-weight) var(--plix-type-title-large-size)/var(--plix-type-title-large-line) var(--plix-font-sans); }
+  .state__note { margin: var(--plix-space-1) 0 0; max-width: 72ch; color: var(--plix-ink-muted); font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); }
+  .frames { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--plix-space-8) var(--plix-space-7); margin-top: var(--plix-space-6); }
+  .frame { margin: 0; display: grid; gap: var(--plix-space-3); }
+  .frame__box { --s: 0.7; position: relative; width: calc(var(--w) * var(--s)); height: calc(var(--h) * var(--s)); border-radius: calc(var(--plix-radius-3xl) * var(--s) * 1.4);
+    overflow: hidden; background: var(--plix-background); box-shadow: 0 0 0 var(--plix-border-hairline) var(--plix-line-strong); }
+  .frame iframe { position: absolute; top: 0; left: 0; border: 0; transform: scale(var(--s)); transform-origin: 0 0; pointer-events: none; }
+  .frame figcaption { color: var(--plix-ink-muted); font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); font-variant-numeric: tabular-nums; }
+  .foot { margin-top: var(--plix-space-14); max-width: 72ch; color: var(--plix-ink-muted); font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); }
+  .foot a, .lede a { color: var(--plix-primary); }
+  .group { margin: var(--plix-space-14) 0 0; padding-top: var(--plix-space-6); box-shadow: inset 0 var(--plix-border-strong) 0 var(--plix-ink); font: var(--plix-type-headline-medium-weight) var(--plix-type-headline-medium-size)/var(--plix-type-headline-medium-line) var(--plix-font-sans); }
+  .jump b { align-self: center; padding: 0 var(--plix-space-2) 0 var(--plix-space-4); color: var(--plix-ink-muted); font: var(--plix-type-label-medium-weight) var(--plix-type-label-medium-size)/var(--plix-type-label-medium-line) var(--plix-font-sans); }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1>The pile, in depth</h1>
+  <p class="lede">Slice 2: the rest of Library, the Explore path from a search to a page, and sending. Every screen in every state, light and dark, at 360 and 412 dp. Same piles, page grid, session dividers and tabs as the approved S10, S12 and S30. All data is made up for the demo.</p>
+  <nav class="jump" aria-label="Jump to screen" data-jump></nav>
+  <div data-board></div>
+  <p class="foot">Frames are static designs. Menus, dialogs, sheets and snackbars are drawn over the real screen they open from (that screen runs inside the frame). Nav bar and Scan are the shared component in _shared/nav.js. Slice notes, new copy and merge requests: HANDOFF-slice-2.md. The approved anchor screens are on <a href="index.html">index.html</a>.</p>
+</main>
+<script>
+  // every frame asks its screen for a clean height (fitFrame); the 'fixed' tags below only mark the overlay screens
+  const S = (id, path, title, note, mode, states) => ({ id, path, title, note, mode, states });
+  const st = (q, name, note, mode) => ({ q, name, note, mode });
+  const GROUPS = [
+    ['Library', [
+      S('s10f', 'S10-folder-new-folder', 'S10-folder New folder', 'From the S10 sort menu. One text field; Create stays off until there is a name. One level of folders.', 'fixed', [
+        st('', 'Empty name', 'The field has focus. Create is off.'), st('v=named', 'Named', 'A name typed, Create on.'),
+        st('v=taken', 'Name taken', 'Says what to do: try another name.'), st('v=long', 'Worst case', 'Yoruba name with stacked diacritics, at the 40-character cap.')]),
+      S('s11', 'S11-folder', 'S11 Folder', 'The same pile grid as Documents, one folder deep. Its own ⋯ holds Rename and Delete. Scan stays.', 'fit', [
+        st('', 'Populated', 'Past questions: four documents, one waiting to back up.'), st('state=empty', 'Empty', '“Move documents here.” plus how (05b s11-empty-folder).'),
+        st('v=menu', 'Folder menu', 'Rename folder, Delete folder.'), st('state=loading', 'Loading', 'Skeletons at the real size.'),
+        st('state=offline', 'Offline', 'Neutral banner; the newest document waits to back up.'), st('data=worst', 'Worst-case data', 'A 71-character folder name, every worst-case document.'),
+        st('scroll=end', 'End of the list', 'The last row clears Scan and the nav.')]),
+      S('s11d', 'S11-dialogs-folder', 'S11-dialogs Rename or delete folder', 'Delete removes only the folder: its documents go back to Library, so nothing is lost (PM default).', 'fixed', [
+        st('v=rename', 'Rename', 'One field, prefilled. Save waits for a change.'), st('v=taken', 'Rename: name taken', 'Inline error that says what to do.'),
+        st('v=delete', 'Delete', 'Says where the documents go.'), st('v=delete-empty', 'Delete an empty folder', 'Nothing inside, so the body is one line.'),
+        st('v=delete&data=worst', 'Worst case', 'The long folder name in the title.'), st('v=deleted', 'Deleted', 'Back on Library with Undo; the folder’s documents lead the grid.', 'fit')]),
+      S('s12add', 'S12-add-pages', 'S12-add Add pages', 'S12’s own Add pages menu: Scan or Import. New pages always go at the end.', 'fit', [
+        st('', 'Open', 'Over MTH 101 notes.'), st('v=first', 'Open on a first document', 'Over the one-page first document.'), st('data=worst', 'Worst case', 'Over the 300-page document.')]),
+      S('s12more', 'S12-more-menu', 'S12-more Document menu and dialogs', 'S12’s own ⋯ menu, then one small dialog per edit. Make private is one tap with Undo.', 'fixed', [
+        st('v=menu', 'Menu', 'A private document.', 'fit'), st('v=menu-live', 'Menu, published', 'Adds Make private.', 'fit'),
+        st('v=rename', 'Rename', 'One field.'), st('v=move', 'Move to folder', 'Pick one folder, or make a new one.'), st('v=subject', 'Subject', 'Optional, helps Library search.'),
+        st('v=delete', 'Delete', 'Can’t be undone, so it’s a dialog. Says how many pages.'), st('v=delete-live', 'Delete, published', 'Adds “A published version stays public until you make it private.”'),
+        st('v=private', 'Made private', 'Snackbar with Undo; the Live status is gone and Publish is back.', 'fit'), st('v=rename&data=worst', 'Worst case', 'The 300-page Yoruba title in the field.')]),
+      S('s12move', 'S12-move-pages', 'S12-move Move the new pages to…', 'From Move… on the tier 1 snackbar. Each document shows as its pile. Only the just-added pages move.', 'fixed', [
+        st('', 'Pick a document', 'Move stays off until one is picked.'), st('v=picked', 'Picked', 'CHM 102 notes picked.'),
+        st('data=worst', 'Worst case', 'Long and non-Latin titles, 300 and 1 pages.'), st('v=moved', 'Moved', '“Moved 4 pages to CHM 102 notes” with Undo. MTH 101 drops to 42 pages; the Tue 9:00 class is gone.', 'fit')]),
+      S('s13', 'S13-edit-pages', 'S13 Edit pages', 'Full screen, no nav. Pages in reading order with the session dividers. Tap to select, hold to move, Rotate and Delete in one bar.', 'fit', [
+        st('', 'Grid', 'Nothing selected; the tools wait.'), st('v=selected', 'Selected', 'Two pages selected: tick, Orchid edge, count.'),
+        st('v=drag', 'Dragging', 'Page 6 lifted (flat sticker shadow, never tilted) over the slot before page 2.'), st('v=deleted', 'Deleted', 'Pages close up and renumber; Undo snackbar.'),
+        st('state=loading', 'Loading', 'A large document loads in pages.'), st('data=worst&scroll=end', 'Worst-case data', 'The 300-page document, at its last pages (295–300).')]),
+      S('s14', 'S14-saved', 'S14 Library · Saved', 'A tab inside Library: S10’s header and tabs. Saved resources sit on the same pile grid, with the S30 card’s lines.', 'fit', [
+        st('', 'Populated', 'Six saved; two ready offline; the last one was taken down: “No longer available”.'), st('state=empty', 'Empty', '“Save resources from Explore.” (05b s14-empty-saved).'),
+        st('state=guest', 'Guest', 'Saved on this phone. No account needed.'), st('state=loading', 'Loading', 'Skeleton piles.'),
+        st('state=offline', 'Offline', 'Banner; “Ready offline” marks what still opens.'), st('data=worst', 'Worst-case data', '300 pages, a 40-character handle, Arabic and Chinese titles.'),
+        st('scroll=end', 'End of the list', 'The removed item clears Scan and the nav.')]),
+      S('s15', 'S15-downloads', 'S15 Library · Downloads', 'A storage view: phone storage meter, what downloads use, size first on every row, Delete on each.', 'fit', [
+        st('', 'Populated', 'Five downloads, 24.1 of 32 GB used.'), st('state=empty', 'Empty', '“Downloads you make show up here, ready offline.”'),
+        st('v=full', 'Phone almost full', 'Warning colour plus icon and words, and what to do.'), st('v=deleted', 'Deleted', 'Undo snackbar.'),
+        st('state=loading', 'Loading', 'Skeleton meter and rows.'), st('state=offline', 'Offline', 'Everything here still works.'),
+        st('data=worst', 'Worst-case data', '49.9 MB and 300 pages, almost full.'), st('scroll=end', 'End of the list', 'Last row clears the bar.')]),
+      S('s16', 'S16-shared-with-me', 'S16 Library · Shared with me', 'The sender’s note is the main line, then the file as its pile, then Save to my Library. Requests sit on top.', 'fit', [
+        st('', 'Populated', 'Requests (2), three new items, one already in your Library, one no longer available.'), st('v=norequests', 'No requests', 'The Requests row is hidden.'),
+        st('v=ask', 'First open', 'Second-chance notification ask (05b not-permission-again). Dismiss = Not now.'), st('v=saved', 'Saved to Library', 'The item says “In your Library”; snackbar with Open.'),
+        st('state=empty', 'Empty', '“Files your friends send you land here.” plus your handle.'), st('state=guest', 'Guest', 'Explains files go to a Tag. No sign-in wall, no Requests row (FR-SND-04).'),
+        st('state=loading', 'Loading', 'Skeleton items.'), st('state=offline', 'Offline', 'Save is off with the reason beside it.'),
+        st('data=worst', 'Worst-case data', 'A 40-character handle, a 120-character Yoruba note, “Q”, Chinese.'), st('scroll=end', 'End of the list', 'The last item clears the bar.')]),
+      S('s17', 'S17-requests', 'S17 Requests', 'First-time senders wait here. DS request card with the file as its pile. Accept is tonal, Decline is text, Block and Report in ⋯.', 'fit', [
+        st('', 'Incoming', 'Two requests, with the 05b s17-request note on top.'), st('v=menu', 'Card menu', 'Block and Report the sender.'),
+        st('v=accepted', 'Accepted', '“Accepted. It’s in Shared with me.” with View.'), st('v=declined', 'Declined', 'Silent for the sender; Undo for you.'),
+        st('v=blocked', 'Blocked', 'Undo, no dialog: it’s reversible.'), st('state=empty', 'Empty', 'All answered.'),
+        st('state=loading', 'Loading', 'Skeleton cards.'), st('state=offline', 'Offline', 'Accept and Decline off, with the reason.'),
+        st('data=worst', 'Worst-case data', 'A 40-character handle and a 300-page Yoruba title.')])]],
+    ['Explore', [
+      S('s31', 'S31-results', 'S31 Results', 'Search stays in the bar; filters are dropdown chips that show their value once set; each result is a row with its pile.', 'fit', [
+        st('', 'Results', 'Six results for MTH 101.'), st('v=filtered', 'Filtered', 'Type: Past questions (fill, border, tick).'),
+        st('v=menu', 'Filter menu', 'Type, one choice.'), st('state=empty', 'No results', '“Nobody has shared this yet. Be the first.” Scan and Import.'),
+        st('state=loading', 'Loading', 'Skeleton rows.'), st('state=offline', 'Offline', 'Search off with the reason (05b s30-offline).'),
+        st('state=error', 'Error', 'Search didn’t load, Retry.'), st('data=worst', 'Worst-case data', 'A long Yoruba query, 300 pages, 99,999 helped.'),
+        st('scroll=end', 'End of the list', 'Last result clears the nav.')]),
+      S('s32', 'S32-resource', 'S32 Resource', 'S12’s hero for a resource: pile, type, title, code and university, uploader Tag. Download carries its size. Three-page preview, then the facts.', 'fit', [
+        st('', 'Default', 'Download · 2.1 MB and Save.'), st('v=downloading', 'Downloading', 'Progress with the percentage, Cancel.'),
+        st('v=failed', 'Download failed', '“Download stopped at 40%. Retry?” (05b s32-download-failed); progress kept.'), st('v=downloaded', 'Downloaded', '“Downloaded. It’s ready offline.” Download becomes Open.'),
+        st('v=saved', 'Saved', 'Save is pressed (Fill icon, Saved); snackbar with View.'), st('v=menu', 'More menu', 'Report.'),
+        st('v=textbook', 'Textbook', 'Licence and source lead the facts.'), st('v=unavailable', 'No longer available', '05b s32-unavailable.'),
+        st('state=loading', 'Loading', 'Skeleton hero and action.'), st('state=offline', 'Offline', 'Download off with the reason under it. Save still works.'),
+        st('data=worst', 'Worst-case data', 'Yoruba title, 300 pages, 49.9 MB, 40-character handle, long university.'), st('scroll=end', 'End of the page', 'The facts clear the nav.')]),
+      S('s32share', 'S32-share-menu', 'S32-share Share: Link or Send', 'Share link hands over to the Android share sheet; Send to a handle opens S42.', 'fit', [
+        st('', 'Open', 'Both ways out.'), st('state=offline', 'Offline', 'Send is off and says why.')]),
+      S('s33', 'S33-viewer', 'S33 Viewer', 'Full screen, no nav. Pages on a quiet grey ground; the counter is the tap-to-jump control.', 'fit', [
+        st('', 'Reading', 'Page 1 of 18.'), st('v=zoom', 'Zoomed', 'Pinch to 200%.'), st('v=jump', 'Go to page', 'One-field dialog.', 'fixed'),
+        st('v=shared', 'From Shared with me', 'Save to my Library at the bottom, and what it means.'), st('v=shared-saved', 'Saved to Library', 'The bar says it’s yours; Open.'),
+        st('state=offline', 'Offline (downloaded)', 'Works offline once downloaded.'), st('state=loading', 'Opening', 'Page skeleton.'), st('data=worst', 'Worst-case data', 'The 300-page Yoruba title.')]),
+      S('s34', 'S34-report-sheet', 'S34 Report sheet', 'A sheet over S32: the voice deck reasons as radio rows, an optional note, one action. Thanks never promises an outcome.', 'fixed', [
+        st('', 'Reasons', 'Send report stays off until a reason is picked.'), st('v=picked', 'Picked, with a note', 'Copyright, or it’s being sold.'),
+        st('v=sent', 'Sent', '“Thanks. We’ll take a look.” (05b s34-report-sent).'), st('state=offline', 'Offline', 'Send report off, with the reason.'),
+        st('state=guest', 'Guest', 'The one sign-in sheet first (S05, reason: report); the report resumes after.'), st('v=sender', 'Report a sender', 'From S17 ⋯: three reasons for people.'),
+        st('v=large', 'Text at 1.3×', 'The sheet scrolls; nothing clips.')])]],
+    ['Sending', [
+      S('s42', 'S42-send-sheet', 'S42 Send sheet', 'Says what is sent (a private copy, or a public resource). Recent people first, then handle search, chips for who’s picked, a note, one Send.', 'fixed', [
+        st('', 'Start', 'Recent handles, nothing picked; Send off.'), st('v=typing', 'Typing “@to”', 'Matches with university; @tomiwa isn’t accepting files.'),
+        st('v=picked', 'Three picked, with a note', 'Chips, counter, Send on.'), st('v=nomatch', 'No match', '05b s42-no-match.'),
+        st('v=limit', 'Daily limit', '05b s42-limit.'), st('state=offline', 'Offline', '05b s42-offline; search and Send off.'),
+        st('v=public', 'Public resource', 'From S32: a link, not a copy.'), st('v=max&data=worst', 'Worst case: 10 people', 'The cap, a 40-character handle, a long Yoruba note. Picked people take two rows at most, then “+N more”.'),
+        st('v=large', 'Text at 1.3×', 'Send stays pinned; the sheet scrolls.')]),
+      S('s43', 'S43-sent', 'S43 Sent', 'The screen’s own snackbar over where you sent from. Unsend works until they save it.', 'fit', [
+        st('', 'Sent', '“Sent to @tolu and 2 others” · Unsend.'), st('v=one', 'Sent to one', ''), st('v=unsent', 'Unsent', ''),
+        st('v=cant', 'Can’t unsend', '“@tolu already saved this, so it can’t be unsent.” (PRD FR-SND-08) No action.'), st('v=public', 'Sent from a resource', 'Over S32.'),
+        st('data=worst', 'Worst case', 'A 40-character handle and 9 others.')])]]
+  ];
+  const SIZES = [{ w: 360, min: 640, max: 780, fixed: 740 }, { w: 412, min: 732, max: 915, fixed: 892 }];
+  const THEMES = [['light', 'Light'], ['dark', 'Dark']];
+  let n = 0;
+  document.querySelector('[data-jump]').innerHTML = GROUPS.map(([g, list]) => `<b>${g}</b>${list.map((sc) => `<a class="px-btn px-btn--text px-sl px-focusable" href="#${sc.id}">${sc.title.split(' ')[0]}</a>`).join('')}`).join('');
+  document.querySelector('[data-board]').innerHTML = GROUPS.map(([g, list]) => `<h2 class="group">${g}</h2>` + list.map((sc) => `<section class="screen" id="${sc.id}" aria-labelledby="h-${sc.id}">
+    <h3 class="screen__title" id="h-${sc.id}">${sc.title}</h3><p class="screen__note">${sc.note}</p>
+    ${sc.states.map((s) => { const mode = 'fit'; /* every frame is composed by fitFrame, sheets and dialogs too */ return `<div class="state"><h4 class="state__name">${s.name}</h4>${s.note ? `<p class="state__note">${s.note}</p>` : ''}<div class="frames">
+      ${SIZES.map((z) => THEMES.map(([t, tl]) => {
+        const id = `f${n++}`, h = mode === 'fit' ? z.max : z.fixed;
+        const src = `${sc.path}/a-pile.html?theme=${t}${s.q ? `&${s.q}` : ''}${mode === 'fit' ? `&fit=${z.min}-${z.max}` : ''}&fid=${id}`;
+        return `<figure class="frame"><div class="frame__box" id="${id}" style="--w:${z.w}px;--h:${h}px"><iframe src="${src}" width="${z.w}" height="${h}" title="${sc.title}, ${s.name}, ${z.w} dp, ${tl}" loading="lazy" tabindex="-1"></iframe></div>
+          <figcaption data-cap="${id}">${z.w} × ${h} dp · ${tl}</figcaption></figure>`;
+      }).join('')).join('')}</div></div>`; }).join('')}</section>`).join('')).join('');
+
+  addEventListener('message', (e) => {
+    const m = e.data; if (!m || !m.plixFit || !m.id) return;
+    const box = document.getElementById(m.id); if (!box) return;
+    box.style.setProperty('--h', `${m.plixFit.h}px`);
+    box.querySelector('iframe').height = m.plixFit.h;
+    const cap = document.querySelector(`[data-cap="${m.id}"]`);
+    cap.textContent = cap.textContent.replace(/× \d+/, `× ${m.plixFit.h}`);
+  });
+  function scale() {
+    const W = document.querySelector('.wrap').clientWidth - 32;
+    const gap = 28, row = 360 * 2 + 412 * 2;
+    let s = Math.min(0.7, (W - gap * 3) / row);
+    if (s < 0.45) s = Math.min(0.7, (W - gap) / (412 * 2));
+    if (s < 0.45) s = Math.min(1, W / 412);
+    document.querySelectorAll('.frame__box').forEach((b) => b.style.setProperty('--s', s.toFixed(3)));
+  }
+  scale(); addEventListener('resize', scale);
+</script>
+</body>
+</html>

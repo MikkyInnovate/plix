@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S62-icon Launcher note and how to earn · Plix</title>
+<!-- Phase 06 slice 3 · S62-icon, over S62 Settings. v=launcher: the dialog before switching (some launchers move the icon).
+     v=earn&icon=<k>: the how-to-earn sheet for an icon not earned yet (never a lock, never "unlock"). v=changed: S62 with the new icon current + snackbar.
+     Copy: voice deck §4.12. Dialog (CR-07) and bottom sheet from the DS. Demo data only. -->
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/fonts.css">
+<link rel="stylesheet" href="../_shared/emoji.css">
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/tokens.css">
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/components.css">
+<link rel="stylesheet" href="../_shared/app.css">
+<link rel="stylesheet" href="../_shared/nav.css">
+<link rel="stylesheet" href="../_shared/pile.css">
+<link rel="stylesheet" href="../_shared/slice-3/s3.css">
+<style>/* near-black action, as S21 Save (Mikky 2026-11-09) */ .s62i-act.px-btn--tonal { background: var(--plix-inverse-surface); color: var(--plix-on-inverse-surface); }</style>
+</head>
+<body>
+<script src="../_shared/icons.js"></script>
+<script src="../_shared/data.js"></script>
+<script src="../_shared/slice-3/data-s3.js"></script>
+<script src="../_shared/pages.js"></script>
+<script src="../_shared/nav.js"></script>
+<script src="../_shared/app.js"></script>
+<script src="../_shared/common.js"></script>
+<script src="../_shared/pile.js"></script>
+<script src="../_shared/slice-3/s3.js"></script>
+<script src="../_shared/slice-3/s62.js"></script>
+<script>
+  const { esc, icon, pl, guest } = P;
+  const { v, q, ICONS, totals } = S3;
+  let overlay = '';
+  if (v === 'launcher') {
+    const ic = ICONS.find((i) => i.k === (q.get('icon') || 'blep'));
+    overlay = `<div class="app-overlay app-overlay--scrim app-overlay--center"><div class="px-dialog-scrim"><div class="px-dialog" role="dialog" aria-modal="true" aria-labelledby="dlg-t" aria-describedby="dlg-b">
+      <p class="px-dialog__title" id="dlg-t">Use the ${esc(ic.name)} icon?</p>
+      <p class="px-dialog__body" id="dlg-b">Your launcher may take a moment to show the new icon. Some launchers move it, or remove a home-screen shortcut.</p>
+      <div class="px-dialog__actions">${S3.btn('text', 'Not now', { attrs: ' data-dismiss-overlay' })}${S3.btn('filled', 'Use it', { go: '../S62-icon-launcher-earn/index.html?v=changed' })}</div></div></div></div>`;
+  } else if (v === 'earn') {
+    const ic = ICONS.find((i) => i.k === (q.get('icon') || 'aww'));
+    const have = Math.min(totals[ic.total], ic.need);
+    const act = guest ? S3.btn('tonal', 'Sign in', { cls: 's62i-act', block: true, note: 'Sign-in sheet (S05)' })
+      : ic.total === 'pages' ? S3.btn('tonal', 'Scan', { icon: 'scan', cls: 's62i-act', block: true, note: 'Scanner (S20)' })
+      : ic.total === 'sent' ? S3.btn('tonal', 'Send a file', { icon: 'send', cls: 's62i-act', block: true, note: 'Send (S42)' })
+      : S3.btn('tonal', 'Share notes', { icon: 'publish', cls: 's62i-act', block: true, go: '../S10-library/a-pile.html' });
+    const why = { helped: 'Students helped counts everyone who opened something you shared. It never goes down.', published: 'Resources count once they go live. Making one private later still counts.', pages: 'Every page you save from the scanner counts.', sent: 'Every file you send to a handle counts.' }[ic.total];
+    overlay = `<div class="app-overlay app-overlay--scrim app-overlay--bottom" data-dismiss-overlay><div class="px-sheet" role="dialog" aria-modal="true" aria-labelledby="sh-t">
+      <div class="px-sheet__handle" aria-hidden="true"></div>
+      <div class="s3-sheet-art">${P.art('s62-icon-slot')}</div>
+      <p class="px-sheet__title" id="sh-t">Earn the ${esc(ic.name)} icon</p>
+      <p class="px-sheet__text">${esc(ic.earn(ic.need))} ${guest ? (ic.total === 'pages' ? 'Members earn icons. Pages you scan now count once you sign in.' : 'Members earn icons. Sign in to start counting.') : esc(why)}</p>
+      ${guest ? '' : S3.progress(have / ic.need * 100, ic.of(have, ic.need), '', 'px-progress--earn')}
+      <div class="s3-sheet-actions">${act}</div></div></div>`;
+  }
+  S62({ screen: 'S62-icon', overlay });
+</script>
+</body>
+</html>

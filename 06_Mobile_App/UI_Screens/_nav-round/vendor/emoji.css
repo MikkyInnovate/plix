@@ -1,0 +1,8 @@
+/* Noto Color Emoji (Google, SIL OFL 1.1, fonts/OFL-NotoColorEmoji.txt), subset to the emoji these screens use.
+   Joined to the Plix Sans family by unicode-range, so text keeps var(--plix-font-sans) and emoji never fall back to Apple's.
+   Same method as brand/assets/_tools/fonts/emoji.css. One face per Plix Sans weight so each pair composes. Load after fonts.css. */
+@font-face { font-family: "Plix Sans"; src: url("fonts/plix-ui-emoji.woff2") format("woff2"); font-weight: 400; font-display: block; unicode-range: U+200D, U+2600-27BF, U+FE0F, U+1F000-1FAFF; } /* lint-ok: emoji-only face (Noto Color Emoji, OFL) */
+@font-face { font-family: "Plix Sans"; src: url("fonts/plix-ui-emoji.woff2") format("woff2"); font-weight: 500; font-display: block; unicode-range: U+200D, U+2600-27BF, U+FE0F, U+1F000-1FAFF; } /* lint-ok: emoji-only face (Noto Color Emoji, OFL) */
+@font-face { font-family: "Plix Sans"; src: url("fonts/plix-ui-emoji.woff2") format("woff2"); font-weight: 600; font-display: block; unicode-range: U+200D, U+2600-27BF, U+FE0F, U+1F000-1FAFF; } /* lint-ok: emoji-only face (Noto Color Emoji, OFL) */
+@font-face { font-family: "Plix Sans"; src: url("fonts/plix-ui-emoji.woff2") format("woff2"); font-weight: 700; font-display: block; unicode-range: U+200D, U+2600-27BF, U+FE0F, U+1F000-1FAFF; } /* lint-ok: emoji-only face (Noto Color Emoji, OFL) */
+@font-face { font-family: "Plix Sans"; src: url("fonts/plix-ui-emoji.woff2") format("woff2"); font-weight: 800; font-display: block; unicode-range: U+200D, U+2600-27BF, U+FE0F, U+1F000-1FAFF; } /* lint-ok: emoji-only face (Noto Color Emoji, OFL) */

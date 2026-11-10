@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S05 Sign-in sheet · Slice 1</title>
+<!-- Phase 06 slice 1 · S05. Refs: Android Credential Manager account sheet (matching shape, bottom anchor, one button), WhatsApp inline promise (one quiet reason line). The Google mark here is Phosphor google-logo standing in for Google's official button asset in the build. Demo data. -->
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/fonts.css">
+<link rel="stylesheet" href="../_shared/emoji.css">
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/tokens.css">
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/components.css">
+<link rel="stylesheet" href="../_shared/app.css">
+<link rel="stylesheet" href="../_shared/nav.css">
+<link rel="stylesheet" href="../_shared/pile.css">
+<link rel="stylesheet" href="../_shared/slice-1/s1.css">
+</head>
+<body>
+<script src="../_shared/icons.js"></script>
+<script src="../_shared/data.js"></script>
+<script src="../_shared/pages.js"></script>
+<script src="../_shared/nav.js"></script>
+<script src="../_shared/app.js"></script>
+<script src="../_shared/common.js"></script>
+<script src="../_shared/pile.js"></script>
+<script src="../_shared/slice-1/s1.js"></script>
+<script src="../_shared/slice-1/s41.js"></script>
+<script src="../_shared/slice-1/doc.js"></script>
+<script>
+(() => {
+  // S05 Sign-in sheet. Variants: publish · backup · report · send · busy · failed
+  // The sheet hands off to the system Credential Manager picker (SYS-google), which Plix doesn't draw.
+  const { v, btn, art } = S1;
+  const { icon } = P;
+  const R = {
+    publish: ['s05-reason-publish', 'Sign in to publish', 'Your notes go live under your Tag.', '../S12-first-document/index.html?v=guest'],
+    backup: ['s05-reason-backup', 'Sign in to back up', 'Your documents stay private.', '../S10-library/a-pile.html?state=guest'],
+    report: ['s05-reason-report', 'Sign in to report', 'It helps keep Plix fair.', '../S30-explore/a-pile.html?state=guest&picks=done'],
+    send: ['s05-reason-send', 'Sign in to send', 'People see your Tag, not your name.', '../S12-first-document/index.html?v=guest']
+  };
+  const key = R[v] ? v : 'publish';
+  const [a, title, text, backdrop] = R[key];
+  const busy = v === 'busy', failed = v === 'failed';
+  const head = `${art(a, 's1-sheet__art--micro')}<h2 class="s1-sheet__title">${title}</h2><p class="s1-sheet__text">${text}</p>`;
+  const err = failed ? `<div class="px-inline-error" role="alert">${icon('alert')}<span class="px-inline-error__msg">Sign-in didn't finish. Try again.</span></div>` : '';
+  // Apple and envelope marks: Phosphor fill and regular (MIT), inline so they take the button's colour. The shipped iOS build swaps Apple's for its own ASAuthorization button.
+  const APPLE = '<svg aria-hidden="true" focusable="false" viewBox="0 0 256 256" fill="currentColor"><path d="M128.23,30A40,40,0,0,1,167,0h1a8,8,0,0,1,0,16h-1a24,24,0,0,0-23.24,18,8,8,0,1,1-15.5-4ZM223.3,169.59a8.07,8.07,0,0,0-2.8-3.4C203.53,154.53,200,134.64,200,120c0-17.67,13.47-33.06,21.5-40.67a8,8,0,0,0,0-11.62C208.82,55.74,187.82,48,168,48a72.23,72.23,0,0,0-40,12.13,71.56,71.56,0,0,0-90.71,9.09A74.63,74.63,0,0,0,16,123.4a127,127,0,0,0,40.14,89.73A39.8,39.8,0,0,0,83.59,224h87.68a39.84,39.84,0,0,0,29.12-12.57,125,125,0,0,0,17.82-24.6C225.23,174,224.33,172,223.3,169.59Z"/></svg>';
+  const MAIL = '<svg aria-hidden="true" focusable="false" viewBox="0 0 256 256" fill="currentColor"><path d="M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48ZM203.43,64,128,133.15,52.57,64ZM216,192H40V74.19l82.59,75.71a8,8,0,0,0,10.82,0L216,74.19V192Z"/></svg>';
+  const way = (label, mark, cls) => `<button type="button" class="px-btn px-btn--tonal px-btn--block px-sl px-focusable ${cls}"${busy ? ' disabled' : ''}>${mark}${label}</button>`;
+  const emailHead = `<div class="s05-eh" hidden>${S1.ib('back', 'Back to all sign-in options', 's05-back')}<h2 class="s1-sheet__title" data-email-title tabindex="-1">Sign in with email</h2></div>`;
+  const emailForm = `<form class="s05-email" novalidate hidden>
+      <label class="px-field"><span class="px-field__label">Email</span><span class="px-field__box"><input data-mail type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="you@example.com"></span></label>
+      <label class="px-field"><span class="px-field__label">Password</span><span class="px-field__box"><input data-pass type="password" autocomplete="current-password" placeholder="Your password"><button type="button" class="s05-show px-focusable" data-show aria-pressed="false">Show</button></span><span class="px-field__helper" data-pass-help hidden><span>At least 8 characters.</span></span></label>
+      <button type="submit" class="px-btn px-btn--tonal px-btn--block px-sl px-focusable s05-go" data-go disabled>Sign in</button>
+      <div class="s05-links"><button type="button" class="px-btn px-btn--text px-sl px-focusable" data-forgot>Forgot password?</button><button type="button" class="px-btn px-btn--text px-sl px-focusable" data-mode>Create account</button></div>
+      <p class="px-sheet__small" data-note role="status" hidden></p>
+    </form>`;
+  const foot = `<div class="s05-ways">${err}${way('Continue with Apple', APPLE, 's05-apple')}
+    ${btn('Continue with Google', 'tonal', { block: true, cls: 's05-way', img: busy ? '' : '../_shared/slice-1/google/google-g.svg', spin: busy, disabled: busy })}
+    ${way('Continue with email', MAIL, 's05-way s05-mailbtn')}
+    ${btn('Not now', 'text', { block: true, disabled: busy })}
+    <p class="px-sheet__small">You never need an account to explore or download.</p></div>${emailForm}`;
+  S1.sheet({ screen: 'S05', label: title, backdrop, head: head + emailHead, body: '', foot });
+})();
+</script>
+</body>
+</html>

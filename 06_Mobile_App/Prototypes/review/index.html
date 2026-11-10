@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plix · Your picks</title>
+<!-- One page for everything that needs Mikky: up to 3 picks (from picks.json, kept by the PM), notes that need him
+     (from the bench feedback API), what's being worked on and what's decided. A pick posts a "pick" note to /api/feedback,
+     which reaches the PM the same way bench notes do. -->
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/fonts.css">
+<style>
+  :root { --ink: #111; --ink-2: #555; --ink-3: #8a8a8a; --line: #e6e6e6; --line-2: #d4d4d4; --bg: #fff; --soft: #fafafa; --accent: #8e3a8e; --ok: #1f7a4d; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --ink: #f2f2f2; --ink-2: #b4b4b4; --ink-3: #8a8a8a; --line: #2a2a2a; --line-2: #3a3a3a; --bg: #0e0e0e; --soft: #151515; --accent: #d79bd7; --ok: #6fcf97; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 "Plix Sans", system-ui, -apple-system, sans-serif; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 40px 24px 80px; }
+  h1 { font-size: 30px; line-height: 1.15; margin: 0 0 6px; letter-spacing: -0.01em; }
+  .lede { color: var(--ink-2); margin: 0 0 32px; }
+  h2 { font-size: 13px; color: var(--ink-3); font-weight: 600; margin: 40px 0 12px; }
+  .card { border: 1px solid var(--line); border-radius: 16px; margin: 0 0 24px; overflow: hidden; background: var(--bg); }
+  .card__head { display: grid; grid-template-columns: 1fr auto; gap: 16px; padding: 20px 20px 16px; align-items: start; }
+  .num { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid var(--accent); color: var(--accent); font-weight: 700; font-size: 13px; margin-right: 10px; vertical-align: 2px; }
+  .card h3 { margin: 0 0 4px; font-size: 18px; line-height: 1.3; }
+  .ask { margin: 0; color: var(--ink-2); }
+  .rec { margin: 8px 0 0; color: var(--ink-2); font-size: 14px; }
+  .rec b { color: var(--ink); }
+  .open { color: var(--accent); text-decoration: none; font-weight: 600; white-space: nowrap; }
+  .open:hover { text-decoration: underline; }
+  .opts { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 20px 16px; }
+  .opt { font: inherit; font-weight: 600; font-size: 14px; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--bg); color: var(--ink); cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: transform 120ms ease-out, box-shadow 160ms ease-out; }
+  .opt:hover { box-shadow: inset 0 0 0 1px var(--ink-3); }
+  .opt:active { transform: scale(0.97); }
+  .opt:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .opt .star { color: var(--ink-3); font-weight: 500; font-size: 12px; }
+  .opt[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--accent); }
+  .opt[disabled] { cursor: default; opacity: 0.5; }
+  .opt[aria-pressed="true"][disabled] { opacity: 1; }
+  .sent { padding: 0 20px 16px; color: var(--ok); font-weight: 600; font-size: 14px; }
+  .frame { border-top: 1px solid var(--line); background: var(--soft); height: 860px; }
+  .frame iframe { width: 100%; height: 100%; border: 0; display: block; }
+  ul.list { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: 16px; }
+  ul.list li { padding: 14px 20px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 16px; }
+  ul.list li:first-child { border-top: 0; }
+  ul.list .muted { color: var(--ink-3); }
+  .empty { color: var(--ink-2); padding: 20px; border: 1px dashed var(--line-2); border-radius: 16px; }
+  @media (max-width: 700px) { .card__head { grid-template-columns: 1fr; } .frame { height: 720px; } h1 { font-size: 26px; } }
+  @media (prefers-reduced-motion: reduce) { .opt { transition: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Your picks</h1>
+  <p class="lede">Everything that needs you, in one place. Tap an option to pick; it goes straight to the PM. Updated <span data-updated></span>.</p>
+
+  <div data-picks></div>
+  <div data-needs></div>
+
+  <h2>Being worked on</h2>
+  <ul class="list" data-working></ul>
+
+  <h2>Decided</h2>
+  <ul class="list" data-decided></ul>
+</div>
+<script>
+(async () => {
+  const $ = (s) => document.querySelector(s);
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  let data, notes = [];
+  try { data = await (await fetch('picks.json', { cache: 'no-store' })).json(); } catch (e) { $('[data-picks]').innerHTML = '<p class="empty">Couldn’t load the picks. Is the hub running?</p>'; return; }
+  try { notes = await (await fetch('/api/feedback', { cache: 'no-store' })).json(); } catch (e) { /* hub without the API */ }
+  $('[data-updated]').textContent = data.updated;
+  const picked = new Map(notes.filter((n) => n.mode === 'pick').map((n) => { const [id, ...rest] = n.note.split(': '); return [id, rest.join(': ')]; }));
+
+  const box = $('[data-picks]');
+  if (!data.picks.length) box.innerHTML = '<p class="empty">Nothing to pick right now.</p>';
+  data.picks.forEach((p, i) => {
+    const card = document.createElement('section');
+    card.className = 'card';
+    card.innerHTML = `
+      <div class="card__head">
+        <div><h3><span class="num">${i + 1}</span>${esc(p.title)}</h3>
+          <p class="ask">${esc(p.ask)}</p>
+          <p class="rec">PM recommends <b>${esc(p.recommend)}</b>. ${esc(p.why)}</p></div>
+        <a class="open" href="${esc(p.link)}" target="_blank" rel="noopener">Open full page ↗</a>
+      </div>
+      <div class="opts" role="group" aria-label="Options">${p.options.map((o) => `<button class="opt" type="button" aria-pressed="false" data-o="${esc(o)}">${esc(o)}${o === p.recommend ? ' <span class="star">recommended</span>' : ''}</button>`).join('')}</div>
+      <div class="sent" hidden></div>
+      <div class="frame"><iframe loading="lazy" title="${esc(p.title)}" src="${esc(p.link)}"></iframe></div>`;
+    const sent = card.querySelector('.sent'), btns = [...card.querySelectorAll('.opt')];
+    const lock = (o, msg) => { btns.forEach((b) => { b.disabled = true; b.setAttribute('aria-pressed', String(b.dataset.o === o)); }); sent.hidden = false; sent.textContent = msg; };
+    if (picked.has(p.id)) lock(picked.get(p.id), `You picked ${picked.get(p.id)}. Sent to the PM.`);
+    btns.forEach((b) => b.addEventListener('click', async () => {
+      const o = b.dataset.o;
+      try {
+        const r = await fetch('/api/feedback', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ mode: 'pick', note: `${p.id}: ${o}`, screen: p.link, text: p.title }) });
+        if (!r.ok) throw new Error(r.status);
+        lock(o, `You picked ${o}. Sent to the PM.`);
+      } catch (e) { sent.hidden = false; sent.textContent = 'Couldn’t send. Is the hub running?'; }
+    }));
+    box.append(card);
+  });
+
+  const needs = notes.filter((n) => n.status === 'needs-mikky');
+  if (needs.length) $('[data-needs]').innerHTML = '<h2>Notes that need you</h2><ul class="list">' + needs.map((n) => `<li><span><b>Note ${esc(n.id.replace(/\D/g, '').replace(/^0+/, ''))}</b> ${esc(n.reply || n.note)}</span>${n.link ? `<a class="open" href="${esc(n.link)}" target="_blank" rel="noopener">Open ↗</a>` : ''}</li>`).join('') + '</ul>';
+  $('[data-working]').innerHTML = data.working.map((w) => `<li><span>${esc(w.title)}</span>${w.link ? `<a class="open" href="${esc(w.link)}" target="_blank" rel="noopener">Open ↗</a>` : ''}</li>`).join('') || '<li class="muted">Nothing running.</li>';
+  $('[data-decided]').innerHTML = data.decided.map((d) => `<li><span>${esc(d)}</span></li>`).join('');
+})();
+</script>
+</body>
+</html>

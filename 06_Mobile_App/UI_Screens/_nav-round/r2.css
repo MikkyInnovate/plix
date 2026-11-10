@@ -1,0 +1,89 @@
+/* Plix · nav round 2 (2026-11-05) · "the normal iOS standard nav, nothing gamey" (Mikky).
+   Three plain tab bars: R1 floating capsule (solid), R2 floating capsule (glass), R3 classic docked bar. Scan is a plain round button.
+   NAV-ONLY EXCEPTION (Mikky asked for standard): no sticker cut, no flat Orchid offset, no Lift on Scan; a soft neutral ambient shadow
+   and, on R2 only, a backdrop blur. Logged in TOKEN-REQUESTS.md. Colours, type, spacing and motion are still tokens only.
+   Icons: the approved Plix nav set (icons.md §4), untouched: outline at rest, filled when selected (nav-icons.js). */
+
+.r2 {
+  --r2-h: var(--plix-space-13);              /* 64: capsule height */
+  --r2-scan: var(--plix-space-13);           /* 64: Scan = capsule height (pin 1) */
+  --r2-pad: var(--plix-space-2);             /* 4 */
+  --r2-gap: var(--plix-space-4);             /* 8 */
+  --r2-margin: var(--plix-space-6);          /* 16 */
+  --r2-above-gesture: var(--plix-space-5);   /* 12 */
+  --r2-bg: var(--plix-surface);
+  --r2-lens: var(--plix-surface-container-low);
+  --r2-line: var(--plix-line);
+  --r2-glass: 66%;                           /* R2 surface opacity over the blur */
+  /* soft neutral ambient shadow: no colour, no offset slab (token request: elevation.float-neutral) */
+  --r2-shadow: 0 1px 2px color-mix(in srgb, var(--plix-scrim) 6%, transparent), 0 6px 20px color-mix(in srgb, var(--plix-scrim) 9%, transparent);
+  position: relative; }
+[data-theme="dark"] .r2, .r2[data-theme="dark"] {
+  --r2-bg: var(--plix-surface-container); --r2-lens: var(--plix-surface-container-high); --r2-glass: 88%;
+  --r2-shadow: 0 1px 2px color-mix(in srgb, var(--plix-scrim) 40%, transparent), 0 8px 24px color-mix(in srgb, var(--plix-scrim) 45%, transparent); }
+
+/* ---------- R1 / R2: the floating capsule ---------- */
+.r2-row { display: flex; align-items: center; justify-content: space-between; gap: var(--r2-gap); padding: 0 var(--r2-margin); margin-bottom: var(--r2-above-gesture); pointer-events: none; }
+.r2-row.no-scan { justify-content: flex-start; } /* the capsule keeps its place: no tab moves under the thumb */
+.r2-row > * { pointer-events: auto; }
+.r2-cap { display: flex; align-items: stretch; flex: none; height: var(--r2-h); width: calc(100% - var(--r2-scan) - var(--r2-gap)); padding: var(--r2-pad); border-radius: var(--plix-radius-full);
+  background: var(--r2-bg); box-shadow: inset 0 0 0 var(--plix-border-hairline) var(--r2-line), var(--r2-shadow); }
+/* R2: frosted glass, the pins' look (rule exception) */
+.r2--glass .r2-cap, .r2--glass .r2-scan { background: color-mix(in srgb, var(--r2-bg) var(--r2-glass), transparent); -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px); }
+.r2--glass { --r2-lens: color-mix(in srgb, var(--plix-ink) 7%, transparent); }
+
+/* ---------- tabs (all three) ---------- */
+.r2-tab { appearance: none; border: 0; margin: 0; background: none; cursor: pointer; position: relative; isolation: isolate; flex: 1 1 auto; min-width: var(--plix-touch-target);
+  display: grid; justify-items: center; align-content: center; gap: var(--plix-space-1); padding: 0 var(--plix-space-3); border-radius: var(--plix-radius-full); white-space: nowrap;
+  color: var(--plix-ink-muted); font: var(--plix-weight-medium) var(--plix-type-label-medium-size)/var(--plix-type-label-medium-line) var(--plix-font-sans); letter-spacing: var(--plix-type-label-medium-tracking);
+  -webkit-tap-highlight-color: transparent; }
+.r2-tab:focus-visible { outline: var(--plix-state-focus-ring-width) solid var(--plix-focus); outline-offset: calc(var(--plix-space-1) * -1); }
+.r2-tab::before, .r2-tab::after { content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: -1; pointer-events: none; }
+.r2-tab::before { background: var(--r2-lens); opacity: 0; transition: opacity var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing); }
+.r2-tab::after { background: currentColor; opacity: 0; transition: opacity var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing); }
+.r2-tab:active::after, .r2-tab.is-pressed::after { opacity: var(--plix-state-pressed); }
+@media (hover: hover) and (pointer: fine) { .r2-tab:hover::after { opacity: var(--plix-state-hover); } }
+.r2-tab[aria-selected="true"] { color: var(--plix-primary); font-weight: var(--plix-weight-semibold); }
+.r2-tab[aria-selected="true"]::before { opacity: 1; }
+
+.r2-ico { position: relative; display: grid; width: var(--plix-nav-bar-icon-size); height: var(--plix-nav-bar-icon-size); }
+.r2-ico > span { grid-area: 1 / 1; display: grid; place-items: center; }
+.r2-ico svg { width: 100%; height: 100%; }
+.r2-ico > .on { display: none; }
+.r2-tab[aria-selected="true"] .r2-ico > .on { display: grid; }
+.r2-tab[aria-selected="true"] .r2-ico > .off { display: none; }
+/* Me, signed in: the Tag, small, round and plain */
+.r2-me { width: var(--plix-nav-bar-icon-size); height: var(--plix-nav-bar-icon-size); border-radius: var(--plix-radius-full); background: var(--tag-bg); display: grid; place-items: center;
+  font-size: var(--plix-type-label-medium-size); line-height: 1; }
+.r2-tab[aria-selected="true"] .r2-me { box-shadow: 0 0 0 var(--plix-border-default) var(--r2-bg), 0 0 0 calc(var(--plix-border-default) * 2) var(--plix-primary); }
+.r2-ico .px-badge { z-index: 1; box-shadow: 0 0 0 var(--plix-badge-ring-width) var(--r2-bg); }
+.r2-ico .px-badge--dot { box-shadow: 0 0 0 var(--plix-border-default) var(--r2-bg); }
+
+/* ---------- Scan: a plain round button ---------- */
+.r2-scan { appearance: none; border: 0; margin: 0; cursor: pointer; position: relative; isolation: isolate; flex: none; display: grid; place-items: center; width: var(--r2-scan); height: var(--r2-scan);
+  border-radius: var(--plix-radius-full); background: var(--r2-bg); color: var(--plix-brand); box-shadow: inset 0 0 0 var(--plix-border-hairline) var(--r2-line), var(--r2-shadow);
+  -webkit-tap-highlight-color: transparent; }
+[data-theme="dark"] .r2-scan { color: var(--plix-primary); } /* Orchid 300 in dark: Orchid 500 on the dark capsule is too dim for an icon */
+.r2-scan svg { width: var(--plix-icon-lg); height: var(--plix-icon-lg); }
+.r2-scan::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: currentColor; opacity: 0; z-index: -1; transition: opacity var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing); }
+.r2-scan:active::after, .r2-scan.is-pressed::after { opacity: var(--plix-state-pressed); }
+.r2-scan:focus-visible { outline: var(--plix-state-focus-ring-width) solid var(--plix-focus); outline-offset: var(--plix-state-focus-ring-offset); }
+/* the other Scan style shown on the board: a solid Orchid circle, white icon, the same soft neutral shadow (no rim, no Lift) */
+.r2-scan--solid, [data-theme="dark"] .r2-scan--solid { background: var(--plix-brand); color: var(--plix-on-brand); box-shadow: var(--r2-shadow); }
+.r2-scan--solid::after { background: var(--plix-scrim); }
+
+/* ---------- R3: the classic docked tab bar ---------- */
+.r3-bar { background: var(--plix-nav-bar-bg); box-shadow: inset 0 var(--plix-border-hairline) 0 var(--plix-nav-bar-border-top); }
+.r3-tabs { display: grid; grid-template-columns: repeat(4, 1fr); height: var(--plix-space-13); padding: var(--plix-space-2) var(--plix-space-4) 0; }
+.r3-bar .r2-tab::before { display: none; } /* docked: no lens, the tint alone marks the tab (iOS) */
+.r3-bar .r2-tab { border-radius: var(--plix-radius-lg); }
+.r3-bar .r2-me, .r3-bar .r2-ico .px-badge, .r3-bar .r2-ico .px-badge--dot { --r2-bg: var(--plix-nav-bar-bg); }
+.r3-scanrow { display: flex; justify-content: flex-end; padding: 0 var(--r2-margin) var(--plix-space-6); pointer-events: none; }
+.r3-scanrow > * { pointer-events: auto; }
+.r2--docked { --r2-scan: var(--plix-fab-collapsed-size); --r2-bg: var(--plix-surface); }
+[data-theme="dark"] .r2--docked { --r2-bg: var(--plix-surface-container); }
+
+@media (prefers-reduced-motion: reduce) { .r2-tab::before, .r2-tab::after, .r2-scan::after { transition-duration: var(--plix-motion-reduced-duration); transition-timing-function: linear; } }
+
+/* ---------- in the live S10 shell (screen.html?round=2) ---------- */
+.cap-app.is-docked .app-pad { height: calc(var(--plix-nav-bar-height) + var(--plix-list-bottom-pad-under-fab)); }

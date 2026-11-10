@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:,">
+<title>n043 · S02 entrance · 3 versions</title>
+<!-- Plix · n043 (Mikky, 2026-11-09): "the entrance animation, I don't need the text, just like the folder, like the page shows, show me three versions of entrance".
+     Three entrances for the S02 subject cards on the real page. The code in reveal.js is what HANDOFF.md says to paste into REVEAL.S02. Nothing here changes the app. Tokens only. -->
+<link rel="stylesheet" href="../../../../03_Brand_Identity/shared/design-system/css/fonts.css">
+<link rel="stylesheet" href="../../../../03_Brand_Identity/shared/design-system/css/tokens.css">
+<link rel="stylesheet" href="../../../../03_Brand_Identity/shared/design-system/css/components.css">
+<link rel="stylesheet" href="bench.css">
+</head>
+<body class="px-surface n43">
+<main class="n43-wrap">
+  <section class="n43-side">
+    <h1 class="n43-title">S02 entrance</h1>
+    <p class="n43-sub">The page arrives from the white end of the splash. Only the cards move.</p>
+    <div class="n43-controls">
+      <div class="px-seg" role="radiogroup" aria-label="Version" id="vs"></div>
+      <div class="n43-row">
+        <button type="button" class="px-btn px-btn--tonal px-focusable" id="replay">Replay</button>
+        <div class="px-seg" role="radiogroup" aria-label="Speed" id="speed"></div>
+      </div>
+    </div>
+    <p class="n43-reduced" id="reduced" hidden>Reduced motion is on, so the cards don't animate here, the same as in the app.</p>
+    <ul class="n43-vers" id="vers"></ul>
+  </section>
+  <div class="n43-fit" id="fit">
+    <div class="n43-phone" id="phone">
+      <div class="n43-glass">
+        <iframe class="n43-page" id="page" title="S02, What are you studying?" src="../../../UI_Screens/S02-studying/index.html?proto=1&amp;theme=light"></iframe>
+        <div class="n43-sbar" aria-hidden="true">
+          <span class="n43-sbar__time plix-num">9:30</span><span class="n43-island"></span>
+          <span class="n43-sbar__icons">
+            <svg viewBox="0 0 17 11"><rect x="0" y="7" width="3" height="4" rx="1" fill="currentColor"/><rect x="4.5" y="5" width="3" height="6" rx="1" fill="currentColor"/><rect x="9" y="2.5" width="3" height="8.5" rx="1" fill="currentColor"/><rect x="13.5" y="0" width="3" height="11" rx="1" fill="currentColor"/></svg>
+            <svg viewBox="0 0 16 12"><path d="M8 11.5 5.4 8.6a3.7 3.7 0 0 1 5.2 0Zm-4.2-4.6L2.1 5a8.4 8.4 0 0 1 11.8 0l-1.7 1.9a6 6 0 0 0-8.4 0Z" fill="currentColor"/></svg>
+            <svg viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="18" height="9" rx="2" fill="currentColor"/><rect x="24.5" y="4.5" width="1.6" height="4" rx=".8" fill="currentColor" opacity=".4"/></svg>
+          </span>
+        </div>
+        <div class="n43-home" aria-hidden="true"><i></i></div>
+      </div>
+    </div>
+  </div>
+</main>
+<script src="reveal.js"></script>
+<script src="bench.js"></script>
+</body>
+</html>

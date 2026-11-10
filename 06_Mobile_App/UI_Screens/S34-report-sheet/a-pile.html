@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S34 Report sheet · A The pile</title>
+<!-- Phase 06 slice 2 · Direction A "The pile". Demo data only. A bottom sheet over the real S32 (or S17 for a sender).
+     Grounded in: Todoist layout settings (one group of single-choice rows under a plain label), M3 modal sheet (handle, title that names the action,
+     one full-width action). Reasons and thanks are the voice deck §4.8 strings. The thanks never promises an outcome. -->
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/fonts.css">
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/tokens.css">
+<link rel="stylesheet" href="../_shared/slice-2/s2.css">
+<style>
+  .rs-for { margin: 0 0 var(--plix-space-4); color: var(--plix-ink-muted); overflow-wrap: anywhere; font: var(--plix-type-body-medium-weight) var(--plix-type-body-medium-size)/var(--plix-type-body-medium-line) var(--plix-font-sans); }
+  .rs-group { border: 0; margin: 0 0 var(--plix-space-4); padding: 0; min-width: 0; display: grid; }
+  .rs-note .px-field__box { align-items: flex-start; min-height: calc(var(--plix-input-height) + var(--plix-space-8)); padding-top: var(--plix-space-5); }
+  .rs-why { margin: var(--plix-space-3) 0 0; color: var(--plix-ink-muted); text-align: center; font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); }
+  .rs-done { display: grid; justify-items: center; text-align: center; gap: var(--plix-space-5); padding: var(--plix-space-4) 0 var(--plix-space-2); }
+  .rs-done img { width: var(--plix-empty-state-art-size-compact); height: auto; }
+  .rs-done p { margin: 0; }
+  .rs-done .px-btn { margin-top: var(--plix-space-4); }
+  .px-btn--block { margin-top: var(--plix-space-5); }
+</style>
+</head>
+<body>
+<script src="../_shared/icons.js"></script>
+<script src="../_shared/data.js"></script>
+<script src="../_shared/slice-2/s2-data.js"></script>
+<script src="../_shared/slice-2/s2.js"></script>
+<script>
+  const { v, sheet, field, layer, esc, D } = S2;
+  const st = S2.params.state;
+  const sender = v === 'sender';
+  const REASONS = sender ? [['Spam or scam'], ['Unsafe or offensive'], ['Something else']]
+    : [['Wrong or misleading'], ['Copyright, or it’s being sold', 'If it’s sold, it can’t be shared here.'], ['Unsafe or offensive'], ['Duplicate or spam'], ['Something else']];
+  const picked = v === 'picked' || v === 'large' ? 1 : -1;
+  S2.host({ screen: sender ? 'S17' : 'S32', extra: st === 'guest' || st === 'offline' ? { state: st } : {}, title: sender ? 'S17 Requests' : 'S32 Resource',
+    ready: (win, doc) => {
+      const P = win.P;
+      let inner;
+      if (st === 'guest') {
+        // guests meet the one sign-in sheet (S05, reason: report) first; the report resumes after (voice deck §4.2)
+        inner = `<h2 class="px-sheet__title">Sign in to report</h2><p class="px-sheet__text">It helps keep Plix fair.</p>
+          <div class="s2-sheet__stack"><button class="px-btn px-btn--filled px-btn--block px-sl px-focusable">Continue with Google</button></div>
+          <button class="px-btn px-btn--text px-btn--block px-sl px-focusable">Not now</button><p class="px-sheet__small">You never need an account to explore or download.</p>`;
+      } else if (v === 'sent') {
+        inner = `<div class="rs-done" role="status">${P.art('s34-report-sent')}<h2 class="px-sheet__title">Thanks. We’ll take a look.</h2>
+          <button class="px-btn px-btn--tonal px-sl px-focusable">Done</button></div>`;
+      } else {
+        const who = sender ? D.requests[0].by.h : D.resource.title;
+        inner = `<h2 class="px-sheet__title">${sender ? `Report ${esc(who)}` : 'Report this resource'}</h2><p class="rs-for" dir="auto">${sender ? 'They won’t know who reported them.' : esc(who)}</p>
+          <fieldset class="rs-group" role="radiogroup" aria-label="Reason">${REASONS.map(([l, h], i) => `<label class="px-check ${h ? 'px-check--top' : ''}"><input type="radio" class="px-check__input" name="r" ${i === picked ? 'checked' : ''}>
+            <span class="px-check__box px-check__box--radio"></span><span class="px-check__text"><span>${l}</span>${h ? `<span class="px-check__helper">${h}</span>` : ''}</span></label>`).join('')}</fieldset>
+          <div class="rs-note">${field({ label: 'Add a note (optional)', value: picked >= 0 ? 'It’s the 2019 paper with a price on the cover.' : '' })}</div>
+          <button class="px-btn px-btn--filled px-btn--block px-sl px-focusable" ${picked < 0 || st === 'offline' ? 'disabled' : ''} ${st === 'offline' ? 'aria-describedby="rs-why"' : ''}>Send report</button>
+          ${st === 'offline' ? '<p class="rs-why" id="rs-why">Reporting needs a connection.</p>' : ''}`;
+      }
+      const l = layer(doc, sheet(inner, { label: sender ? 'Report a sender' : 'Report this resource' }));
+      if (v === 'large') l.querySelector('.px-sheet').classList.add('plix-font-scale-130');
+    } });
+</script>
+</body>
+</html>

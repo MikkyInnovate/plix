@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S32 Resource · A Viewer</title>
+<!-- Phase 06 slice 2 · S32 Resource, version A "Viewer" (Mikky picked it from Prototypes/versions/resource-page, 2026-11-09). Demo data only.
+     Pages first in a pale card (swipe, snap, neighbours recede, 3-page preview cap per PRD FR-EXP-04), then title, Tag, helped count and the details.
+     Bookmark and Download sit in a pinned row of their own; the nav and Scan are hidden on this page so that row owns the bottom edge. -->
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/fonts.css">
+<link rel="stylesheet" href="../_shared/emoji.css">
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/tokens.css">
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/components.css">
+<link rel="stylesheet" href="../_shared/app.css">
+<link rel="stylesheet" href="../_shared/nav.css">
+<link rel="stylesheet" href="../_shared/pile.css">
+<link rel="stylesheet" href="../_shared/slice-2/s2.css">
+<style>
+  /* Resource page, version A "Viewer" (picked by Mikky, 2026-11-09; source Prototypes/versions/resource-page). Tokens only. */
+  body.app[data-screen="S32"] { background: var(--plix-background); grid-template-columns: minmax(0, 1fr); }
+  body.app[data-screen="S32"] .scroll { background: var(--plix-background); }
+  body.app[data-screen="S32"] .scroll .app-pad { height: var(--plix-space-6); }
+  body.app[data-screen="S32"] .app-snack { bottom: var(--plix-snackbar-margin); } /* main ends at the pinned row, so the snackbar rises from its top edge */
+  .px-appbar__title { -webkit-line-clamp: 1; }
+  .px-iconbtn:hover, .px-iconbtn:active { background: none; }
+  .paper::after { box-shadow: none; }
+  /* shared text */
+  .type { display: flex; align-items: center; gap: var(--plix-space-2); margin: 0; color: var(--plix-ink-muted);
+    font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); }
+  .type svg { width: var(--plix-icon-sm); height: var(--plix-icon-sm); flex: none; }
+  .hero__title { margin: 0; overflow-wrap: anywhere; font: var(--plix-type-headline-small-weight) var(--plix-type-headline-small-size)/var(--plix-type-headline-small-line) var(--plix-font-sans); letter-spacing: var(--plix-type-headline-small-tracking); }
+  .meta { margin: 0; color: var(--plix-ink-muted); overflow-wrap: anywhere; font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); font-variant-numeric: tabular-nums; }
+  .by { display: flex; flex-wrap: wrap; align-items: center; gap: var(--plix-space-3) var(--plix-space-5); min-width: 0; }
+  .by .px-tag { max-width: 100%; }
+  .by .px-tag__h { overflow-wrap: anywhere; white-space: normal; }
+  .by__helped { color: var(--plix-ink-muted); font: var(--plix-type-body-medium-weight) var(--plix-type-body-medium-size)/var(--plix-type-body-medium-line) var(--plix-font-sans); font-variant-numeric: tabular-nums; }
+
+  /* the pale ground the white pages sit on */
+  .ground { background: var(--plix-surface-container-low); }
+
+  /* details: the value leads, the name of it sits quietly under */
+  .specs { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--plix-space-6) var(--plix-space-5); }
+  .specs > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: var(--plix-space-1); min-width: 0; }
+  .specs dt { color: var(--plix-ink-muted); font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); }
+  .specs dd { margin: 0; overflow-wrap: anywhere; font: var(--plix-type-title-small-weight) var(--plix-type-title-small-size)/var(--plix-type-title-small-line) var(--plix-font-sans); font-variant-numeric: tabular-nums; }
+  .va-facts { display: grid; gap: var(--plix-space-2); margin: 0 var(--plix-inset-screen); }
+  .facts { margin: 0; color: var(--plix-ink-muted); overflow-wrap: anywhere; font: var(--plix-type-body-medium-weight) var(--plix-type-body-medium-size)/var(--plix-type-body-medium-line) var(--plix-font-sans); font-variant-numeric: tabular-nums; }
+  .facts a { color: inherit; text-decoration: underline; text-underline-offset: var(--plix-space-1); }
+  .facts a svg { display: inline-block; vertical-align: -2px; margin-left: var(--plix-space-1); width: var(--plix-icon-sm); height: var(--plix-icon-sm); }
+  .specs a, .sent a { color: inherit; text-decoration: underline; text-underline-offset: var(--plix-space-1); }
+  .specs a svg, .sent a svg { display: inline-block; vertical-align: -2px; margin-left: var(--plix-space-1); width: var(--plix-icon-sm); height: var(--plix-icon-sm); }
+  .card { margin: 0 var(--plix-inset-screen); padding: var(--plix-space-6); border-radius: var(--plix-radius-card); background: var(--plix-surface-container-low); }
+
+  /* ---------- A Viewer ---------- */
+  .va-stage { margin: var(--plix-space-2) var(--plix-inset-screen) 0; border-radius: var(--plix-radius-card); overflow: hidden; }
+  .va-rail { --pw: calc(var(--plix-space-14) * 3); display: flex; gap: var(--plix-space-4); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; padding: var(--plix-space-6) calc(50% - var(--pw) / 2) var(--plix-space-5); cursor: grab; }
+  .va-rail::-webkit-scrollbar { display: none; }
+  .va-rail.is-drag { scroll-snap-type: none; cursor: grabbing; user-select: none; }
+  .va-slide { appearance: none; border: 0; padding: 0; background: none; flex: 0 0 var(--pw); scroll-snap-align: center; cursor: pointer; display: block; }
+  .va-slide .paper { will-change: transform; transform-origin: center; }
+  .va-foot { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 0 var(--plix-space-6) var(--plix-space-5); }
+  .va-count { grid-column: 3; justify-self: end; color: var(--plix-ink-muted); font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); font-variant-numeric: tabular-nums; }
+  .dots { --d: var(--plix-space-3); grid-column: 2; display: flex; gap: var(--d); overflow: hidden; width: calc(var(--d) * 13); justify-content: flex-start; }
+  .dots--few { width: auto; }
+  .dots__track { display: flex; gap: var(--d); transition: transform var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing); }
+  .dots i { flex: none; width: var(--d); height: var(--d); border-radius: var(--plix-radius-full); background: var(--plix-surface-container-high); transition: background-color var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing), transform var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing); }
+  .dots i.is-on { background: var(--plix-ink); }
+  .dots i.is-edge { transform: scale(0.6); }
+  .va-info { padding: var(--plix-space-7) var(--plix-inset-screen) 0; display: grid; gap: var(--plix-space-3); }
+  .va-info .by { margin-top: var(--plix-space-2); }
+  .va .card { margin-top: var(--plix-space-7); }
+
+  /* ---------- the pinned actions: a row of their own under the list, so they can never cover it ---------- */
+  .dock { position: relative; z-index: 3; background: var(--plix-background); padding: var(--plix-space-4) var(--plix-inset-screen) calc(var(--pn-gesture) + var(--plix-space-1)); display: grid; gap: var(--plix-space-3); }
+  .dock__note { margin: 0; display: flex; align-items: center; gap: var(--plix-space-3); color: var(--plix-ink-muted); font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); font-variant-numeric: tabular-nums; }
+  .dock__note svg { width: var(--plix-icon-sm); height: var(--plix-icon-sm); flex: none; }
+  .dock__note .app-art { width: var(--plix-space-10); height: auto; flex: none; }
+  .dock__row { display: flex; gap: var(--plix-space-4); }
+  .btn { appearance: none; border: 0; cursor: pointer; flex: none; display: inline-flex; align-items: center; justify-content: center; gap: var(--plix-space-3); min-height: var(--plix-touch-target); padding: 0 var(--plix-space-7); border-radius: var(--plix-radius-button); white-space: nowrap; font: var(--plix-type-label-large-weight) var(--plix-type-label-large-size)/var(--plix-type-label-large-line) var(--plix-font-sans); font-variant-numeric: tabular-nums; transition: transform var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing); }
+  .btn:active { transform: scale(var(--plix-nav-capsule-press-scale)); }
+  .btn svg { width: var(--plix-icon-md); height: var(--plix-icon-md); flex: none; }
+  .btn--pale { background: var(--plix-surface-container-low); color: var(--plix-ink); }
+  .btn--ink { background: var(--plix-inverse-surface); color: var(--plix-on-inverse-surface); }
+  .btn--main { flex: 1 1 auto; min-width: 0; padding: 0 var(--plix-space-5); }
+  .btn--main[disabled] { background: var(--plix-surface-container-low); color: var(--plix-ink-muted); cursor: default; transform: none; }
+  .btn--icon { padding: 0; width: var(--plix-touch-target); justify-content: center; }
+  .prog { position: relative; flex: 1 1 auto; min-width: 0; min-height: var(--plix-touch-target); border-radius: var(--plix-radius-button); background: var(--plix-surface-container-low); overflow: hidden; --p: 0%; }
+  .prog__label { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: var(--plix-space-2); white-space: nowrap; font: var(--plix-type-label-large-weight) var(--plix-type-label-large-size)/var(--plix-type-label-large-line) var(--plix-font-sans); font-variant-numeric: tabular-nums; color: var(--plix-ink); }
+  .prog__label--fill { background: var(--plix-inverse-surface); color: var(--plix-on-inverse-surface); clip-path: inset(0 calc(100% - var(--p)) 0 0); transition: clip-path var(--plix-duration-fast) linear; }
+
+  /* ---------- state screens ---------- */
+  .state-gone { padding: var(--plix-space-10) var(--plix-inset-screen) 0; }
+  .state-gone .px-btn { background: var(--plix-surface-container-low); color: var(--plix-ink); box-shadow: none; }
+  .skel-page { display: block; width: calc(var(--plix-space-14) * 3); height: calc(var(--plix-space-14) * 3 * 1.414); margin: var(--plix-space-6) auto; border-radius: var(--plix-radius-thumbnail); }
+  .skel-lines { padding: var(--plix-space-7) var(--plix-inset-screen) 0; display: grid; gap: var(--plix-space-4); }
+  .skel-btn { flex: 1; height: var(--plix-touch-target); border-radius: var(--plix-radius-full); }
+  .px-banner--offline { margin: 0 var(--plix-inset-screen) var(--plix-space-4); }
+
+
+  /* the preview ends on a quiet slide that says how many pages the download holds */
+  .va-end { flex: 0 0 var(--pw); scroll-snap-align: center; display: grid; place-items: center; align-content: center; aspect-ratio: 1 / 1.414; text-align: center; padding: 0 var(--plix-space-5); color: var(--plix-ink-muted); font: var(--plix-type-body-medium-weight) var(--plix-type-body-medium-size)/var(--plix-type-body-medium-line) var(--plix-font-sans); font-variant-numeric: tabular-nums; }
+  .va-end__in { will-change: transform; }
+  .va-end b { display: block; color: var(--plix-ink); font: var(--plix-type-title-large-weight) var(--plix-type-title-large-size)/var(--plix-type-title-large-line) var(--plix-font-sans); }
+  @media (prefers-reduced-motion: reduce) {
+    .dots__track, .dots i, .btn, .prog__label--fill { transition-duration: var(--plix-motion-reduced-duration); transition-timing-function: linear; }
+    .btn:active { transform: none; }
+  }
+</style>
+</head>
+<body>
+<script src="../_shared/icons.js"></script>
+<script src="../_shared/data.js"></script>
+<script src="../_shared/slice-2/s2-data.js"></script>
+<script src="../_shared/pages.js"></script>
+<script src="../_shared/nav.js"></script>
+<script src="../_shared/app.js"></script>
+<script src="../_shared/common.js"></script>
+<script src="../_shared/pile.js"></script>
+<script src="../_shared/slice-2/s2.js"></script>
+<script>
+  const { icon, esc, params, offline, loading } = P;
+  const v = S2.v;
+  const r = v === 'textbook' && S2.D.textbook ? S2.D.textbook : S2.D.resource;
+  const gone = v === 'unavailable';
+  const PG = window.PlixPages;
+  const CAP = 3; // the preview shows the first 3 pages (PRD FR-EXP-04); the rest come with the download
+  const shown = Math.min(CAP, r.pages), more = r.pages - shown;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const noBreak = (s) => esc(s).replace(/(\d)–(\d)/g, '$1\u2060–\u2060$2');
+  const page = (i) => P.paper(r.id, i, 'paper--m', `${r.title}, page ${i + 1}`);
+  let bookmarked = v === 'saved';
+
+  const typeLine = () => `<p class="type">${icon(P.typeIcon(r.type))}${esc(r.type)}</p>`;
+  const tagBtn = () => `<button class="px-tag px-focusable" data-tag="${r.by.t}" aria-label="${esc(`Shared by ${r.by.h}. Open profile`)}" data-profile><span class="px-tag__emoji" aria-hidden="true">${r.by.e}</span><span class="px-tag__h" aria-hidden="true">${esc(r.by.h)}</span></button>`;
+  const by = () => `<div class="by">${tagBtn()}${r.helped ? `<span class="by__helped">${esc(P.helped(r.helped))}</span>` : ''}</div>`;
+  const srcLink = () => (r.source ? `<a href="#" data-note="Opens ${esc(r.source)} in the browser">${esc(r.source).replace(/\./g, '.<wbr>')}${icon('external')}</a>` : '');
+  const spec = (k, val) => (val ? `<div><dt>${k}</dt><dd dir="auto">${val}</dd></div>` : '');
+  // Mikky 2026-11-09: minimal. One quiet line of what helps you decide; the title carries the subject, the Download button the size, the pill the helped count. A textbook still names its licence and source.
+  const facts = () => [r.code && !r.title.toLowerCase().includes(r.code.toLowerCase()) ? esc(r.code) : '', esc(r.uni), esc(r.level || ''), noBreak(r.year || ''), esc(P.pl(r.pages, 'page', 'pages'))].filter(Boolean).join(' · ');
+  const specs = () => `<p class="facts" dir="auto">${facts()}</p>${r.licence ? `<p class="facts">${esc(r.licence)}${r.source ? ` · ${srcLink()}` : ''}</p>` : ''}`;
+
+  const viewer = () => `<div class="va">
+    <div class="va-stage ground" data-viewer><div class="va-rail" tabindex="0" role="group" aria-label="${esc(`Preview of ${r.title}`)}">${Array.from({ length: shown }, (_, i) => `<button class="va-slide px-focusable" data-slide="${i}" aria-label="${esc(`Page ${i + 1} of ${shown} in the preview. Open`)}">${page(i)}</button>`).join('')}${more > 0 ? `<div class="va-end" data-slide="${shown}" role="group" aria-label="${esc(`${P.pl(more, 'more page', 'more pages')} in the download`)}"><div class="va-end__in" aria-hidden="true"><b>+${P.num(more)} ${more === 1 ? 'page' : 'pages'}</b>in the download</div></div>` : ''}</div>
+      <div class="va-foot"><div class="dots dots--few" aria-hidden="true"><div class="dots__track">${Array.from({ length: shown }, () => '<i></i>').join('')}</div></div><span class="va-count" data-count>1 / ${P.num(shown)}</span></div></div>
+    <div class="va-info">${typeLine()}<h1 class="hero__title" dir="auto">${noBreak(r.title)}</h1>${by()}</div>
+    <div class="va-facts">${specs()}</div></div>`;
+
+  const skeleton = () => `<div class="va-stage ground"><span class="px-skel skel-page" aria-hidden="true"></span></div>
+    <div class="skel-lines" aria-hidden="true"><span class="px-skel px-skel--title"></span><span class="px-skel px-skel--title app-skel-w80"></span><span class="px-skel px-skel--line app-skel-w60"></span></div>`;
+
+  // ---------- the pinned row ----------
+  const mark = (busy) => `<button class="btn btn--pale px-focusable${busy ? ' btn--icon' : ''}" aria-pressed="${bookmarked}" data-save aria-label="${bookmarked ? 'Bookmarked' : 'Bookmark'}">${icon(bookmarked ? 'bookmarkFill' : 'bookmark')}${busy ? '' : `<span>${bookmarked ? 'Bookmarked' : 'Bookmark'}</span>`}</button>`;
+  function dockHTML() {
+    const dl = `Download · ${P.mb(r.mb)}`;
+    if (loading) return `<div class="dock__row" role="status" aria-label="Loading"><span class="px-skel skel-btn"></span></div>`;
+    if (v === 'downloading') return `<div class="dock__row">${mark(true)}<div class="prog" role="progressbar" aria-label="Downloading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40" style="--p:40%"><span class="prog__label"><span>Downloading</span><span data-pct>40%</span></span><span class="prog__label prog__label--fill" aria-hidden="true"><span>Downloading</span><span data-pct>40%</span></span></div><button class="btn btn--pale btn--icon px-focusable" data-cancel aria-label="Cancel download">${icon('close')}</button></div>`;
+    if (v === 'failed') return `<p class="dock__note" role="alert">${P.art('s32-download-failed')}<span>Download stopped at 40%.</span></p><div class="dock__row">${mark(false)}<button class="btn btn--ink btn--main px-focusable" data-retry>${icon('download')}Retry</button></div>`;
+    if (v === 'downloaded') return `<p class="dock__note">${icon('download')}<span>Ready offline, ${P.mb(r.mb)}</span></p><div class="dock__row">${mark(false)}<button class="btn btn--ink btn--main px-focusable" data-open>${icon('navLibrary')}Open</button></div>`;
+    if (offline) return `<p class="dock__note" id="dl-why">Downloads need a connection.</p><div class="dock__row">${mark(false)}<button class="btn btn--main px-focusable" disabled aria-describedby="dl-why">${icon('download')}${dl}</button></div>`;
+    return `<div class="dock__row">${mark(false)}<button class="btn btn--ink btn--main px-focusable" data-download>${icon('download')}${dl}</button></div>`;
+  }
+  function drawDock() {
+    const dock = document.querySelector('.dock'); if (!dock) return;
+    dock.hidden = gone;
+    if (!gone) dock.innerHTML = dockHTML();
+  }
+
+  // ---------- the viewer: swipe, snap, neighbours recede ----------
+  const smooth = () => (reduce.matches ? 'auto' : 'smooth');
+  // Mikky n089: no dead space above the pinned row. The pages grow into whatever is left on a tall phone; a neighbour always peeks, so any remainder goes around the pages.
+  function fitStage(rail) {
+    const sc = rail.closest('.scroll'), va = rail.closest('.va'), slide = rail.querySelector('.va-slide'); if (!sc || !va || !slide || !sc.clientHeight) return;
+    rail.style.removeProperty('--pw'); rail.style.removeProperty('padding-block');
+    const free = () => sc.clientHeight - (va.getBoundingClientRect().bottom - sc.getBoundingClientRect().top + sc.scrollTop) - parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--plix-space-6'));
+    const room = free(); if (room <= 0) return;
+    const base = slide.offsetWidth, tall = slide.offsetHeight / base;
+    rail.style.setProperty('--pw', `${Math.min(base + room / tall, rail.clientWidth * 0.78)}px`);
+    const left = free(); if (left < 2) return;
+    const cs = getComputedStyle(rail);
+    rail.style.paddingBlock = `${parseFloat(cs.paddingTop) + left / 2}px ${parseFloat(cs.paddingBottom) + left / 2}px`;
+  }
+  function initViewer() {
+    const rail = document.querySelector('.va-rail'); if (!rail) return;
+    fitStage(rail); document.fonts?.ready.then(() => fitStage(rail));
+    if (!window.__s32Fit) { window.__s32Fit = true; addEventListener('resize', () => { const r = document.querySelector('.va-rail'); if (r) fitStage(r); }); }
+    const slides = [...rail.children], dots = [...document.querySelectorAll('.dots__track i')], count = document.querySelector('[data-count]');
+    const last = slides.length - 1; let cur = -1, raf = 0, drag = null, moved = 0;
+    const pitch = () => Math.max(1, slides[1] ? slides[1].offsetLeft - slides[0].offsetLeft : 1);
+    const inner = (s) => s.querySelector('.paper, .va-end__in');
+    const fillNear = (i) => { for (let k = Math.max(0, i - 2); k <= Math.min(shown - 1, i + 2); k++) PG.fill(slides[k].querySelector('[data-pg]')); };
+    function setCur(i) {
+      if (i === cur) return; cur = i;
+      const p = Math.min(i, shown - 1);
+      count.textContent = `${P.num(p + 1)} / ${P.num(shown)}`;
+      dots.forEach((el, k) => el.classList.toggle('is-on', k === p));
+      fillNear(i);
+    }
+    let applied = [];
+    function update() {
+      raf = 0;
+      const p = pitch(), idx = Math.max(0, Math.min(last, Math.round(rail.scrollLeft / p)));
+      setCur(idx);
+      if (reduce.matches) return;
+      const mid = rail.scrollLeft + rail.clientWidth / 2, lo = Math.max(0, idx - 2), hi = Math.min(last, idx + 2);
+      applied.filter((k) => k < lo || k > hi).forEach((k) => { const pg = inner(slides[k]); pg.style.transform = ''; pg.style.opacity = ''; });
+      applied = [];
+      for (let k = lo; k <= hi; k++) {
+        const s = slides[k], t = Math.min(1, Math.abs(s.offsetLeft + s.offsetWidth / 2 - mid) / p), pg = inner(s);
+        pg.style.transform = `scale(${1 - 0.1 * t})`; pg.style.opacity = String(1 - 0.35 * t); applied.push(k);
+      }
+    }
+    const schedule = () => { if (!raf) raf = requestAnimationFrame(update); };
+    rail.addEventListener('scroll', schedule, { passive: true });
+    const go = (i) => rail.scrollTo({ left: slides[i].offsetLeft - (rail.clientWidth - slides[i].offsetWidth) / 2, behavior: smooth() });
+    rail.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') { e.preventDefault(); go(Math.min(last, cur + 1)); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(Math.max(0, cur - 1)); } });
+    rail.addEventListener('click', (e) => {
+      if (moved > 6) return;
+      const s = e.target.closest('[data-slide]'); if (!s) return;
+      const i = Number(s.dataset.slide);
+      if (i === cur && i < shown) S2.go('S33'); else go(i);
+    });
+    // a mouse can drag the rail too; touch uses the native scroll
+    rail.addEventListener('pointerdown', (e) => { moved = 0; if (e.pointerType !== 'mouse') return; drag = { x: e.clientX, left: rail.scrollLeft, id: e.pointerId }; });
+    rail.addEventListener('pointermove', (e) => { if (!drag) return; moved = Math.max(moved, Math.abs(e.clientX - drag.x)); if (moved > 6) { if (!rail.classList.contains('is-drag')) { rail.classList.add('is-drag'); rail.setPointerCapture(drag.id); } rail.scrollLeft = drag.left - (e.clientX - drag.x); } });
+    const end = () => { if (!drag) return; drag = null; rail.classList.remove('is-drag'); if (moved > 6) go(Math.max(0, Math.min(last, Math.round(rail.scrollLeft / pitch())))); };
+    rail.addEventListener('pointerup', end); rail.addEventListener('pointercancel', end);
+    new ResizeObserver(schedule).observe(rail);
+    update();
+  }
+
+  P.mount({
+    screen: 'S32', dir: 'a', nav: null, // no nav and no Scan here: the pinned row owns the bottom edge
+    render: () => gone ? `
+      <div class="app-bar"><div class="px-appbar"><button class="px-iconbtn px-focusable" aria-label="Back" data-back>${icon('back')}</button></div></div>
+      <div class="px-empty px-empty--compact state-gone">${P.art('s32-unavailable')}<p class="px-empty__head">This resource is no longer available.</p>
+        <div class="px-empty__actions"><button class="px-btn px-btn--outlined px-sl px-focusable" data-back2>${icon('navExplore')}Explore</button></div></div><div class="app-pad"></div>` : `
+      <div class="app-bar"><div class="px-appbar"><button class="px-iconbtn px-focusable" aria-label="Back" data-back>${icon('back')}</button>
+        <h2 class="px-appbar__title t-fade" aria-hidden="true" dir="auto">${loading ? '' : noBreak(r.title)}</h2>
+        <div class="px-appbar__actions"><button class="px-iconbtn px-focusable" aria-label="Share" aria-haspopup="menu" data-share>${icon('share')}</button>
+        <button class="px-iconbtn px-focusable" aria-label="More options" aria-haspopup="menu" data-more>${icon('more')}</button></div></div></div>
+      ${offline ? P.offlineBanner() : ''}
+      ${loading ? skeleton() : viewer()}
+      <div class="app-pad"></div>`,
+    after: () => {
+      const dock = document.createElement('div'); dock.className = 'dock'; document.body.appendChild(dock);
+      drawDock();
+      document.querySelector('[data-back]').addEventListener('click', () => history.length > 1 ? history.back() : P.go('S30'));
+      document.querySelector('[data-back2]')?.addEventListener('click', () => P.go('S30'));
+      document.querySelector('[data-share]')?.addEventListener('click', () => S2.go('S32-share'));
+      document.querySelector('[data-profile]')?.addEventListener('click', () => P.note('Public profile (S61)'));
+      dock.addEventListener('click', (e) => {
+        const b = e.target.closest('button'); if (!b || b.disabled) return;
+        if (b.hasAttribute('data-open')) S2.go('S33');
+        else if (b.hasAttribute('data-download')) S2.go('S32', { v: 'downloading' });
+        else if (b.hasAttribute('data-save')) {
+          bookmarked = !bookmarked; drawDock();
+          dock.querySelector('[data-save]')?.focus({ preventScroll: true });
+          if (bookmarked) P.snackbar('Bookmarked. Find it in Library.', [{ label: 'View', run: () => S2.go('S14') }]);
+        }
+      });
+      const more = document.querySelector('[data-more]');
+      const open = () => P.menu(more, [{ label: 'Report', icon: 'flag', run: () => S2.go('S34') }], 'app-menu--top');
+      more?.addEventListener('click', open);
+      if (v === 'menu') { open(); document.activeElement.blur(); }
+      if (v === 'downloaded') P.snackbar('Downloaded. It’s ready offline.', [], { ms: 1e9 });
+      if (v === 'saved') P.snackbar('Bookmarked. Find it in Library.', [{ label: 'View' }], { ms: 1e9 });
+      if (!gone && !loading) initViewer();
+    }
+  });
+</script>
+</body>
+</html>

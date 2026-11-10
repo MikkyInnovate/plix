@@ -1,0 +1,67 @@
+{
+ "source": "npm heroicons 2.2.0 (24/outline/, 24/solid/)",
+ "files": {
+  "book-open": {
+   "line": "24-outline/book-open.svg",
+   "fill": "24-solid/book-open.svg"
+  },
+  "globe-alt": {
+   "line": "24-outline/globe-alt.svg",
+   "fill": "24-solid/globe-alt.svg"
+  },
+  "chart-bar": {
+   "line": "24-outline/chart-bar.svg",
+   "fill": "24-solid/chart-bar.svg"
+  },
+  "viewfinder-circle": {
+   "line": "24-outline/viewfinder-circle.svg",
+   "fill": "24-solid/viewfinder-circle.svg"
+  },
+  "user-circle": {
+   "line": "24-outline/user-circle.svg",
+   "fill": "24-solid/user-circle.svg"
+  },
+  "magnifying-glass": {
+   "line": "24-outline/magnifying-glass.svg"
+  },
+  "arrows-up-down": {
+   "line": "24-outline/arrows-up-down.svg"
+  },
+  "ellipsis-vertical": {
+   "line": "24-outline/ellipsis-vertical.svg"
+  },
+  "arrow-left": {
+   "line": "24-outline/arrow-left.svg"
+  },
+  "folder": {
+   "line": "24-outline/folder.svg"
+  },
+  "arrow-down-tray": {
+   "line": "24-outline/arrow-down-tray.svg"
+  },
+  "share": {
+   "line": "24-outline/share.svg"
+  },
+  "trash": {
+   "line": "24-outline/trash.svg"
+  },
+  "cog-6-tooth": {
+   "line": "24-outline/cog-6-tooth.svg"
+  },
+  "bell": {
+   "line": "24-outline/bell.svg"
+  },
+  "plus": {
+   "line": "24-outline/plus.svg"
+  },
+  "check": {
+   "line": "24-outline/check.svg"
+  },
+  "trophy": {
+   "line": "24-outline/trophy.svg"
+  }
+ },
+ "licence_files": [
+  "LICENSE"
+ ]
+}

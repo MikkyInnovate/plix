@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T3 Helped 5 students · Plix</title>
+<!-- Phase 06 slice 3 · T3 tier 3 (big): a resource earns its point. A moment card over the current screen (here: Me), per celebration.md and voice deck §4.10.
+     One 🎉, light haptic as the Tag lands, one tap anywhere dismisses, sharing is an offer. v=blep: the Blep icon folds in as one added line + Use it.
+     v=push: the push. v=share: the share-card sheet (9:16 and 4:5). Demo data only. -->
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/fonts.css">
+<link rel="stylesheet" href="../_shared/emoji.css">
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/tokens.css">
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/components.css">
+<link rel="stylesheet" href="../_shared/app.css">
+<link rel="stylesheet" href="../_shared/nav.css">
+<link rel="stylesheet" href="../_shared/pile.css">
+<link rel="stylesheet" href="../_shared/slice-3/s3.css">
+</head>
+<body>
+<script src="../_shared/icons.js"></script>
+<script src="../_shared/data.js"></script>
+<script src="../_shared/slice-3/data-s3.js"></script>
+<script src="../_shared/pages.js"></script>
+<script src="../_shared/nav.js"></script>
+<script src="../_shared/app.js"></script>
+<script src="../_shared/common.js"></script>
+<script src="../_shared/pile.js"></script>
+<script src="../_shared/slice-3/s3.js"></script>
+<script src="../_shared/slice-3/s60.js"></script>
+<script>
+  const { esc, icon } = P;
+  const { v, setKey, meTag, slotArt } = S3;
+  // a long title is cut at a word boundary so the line stays a moment, not a paragraph (the full title is one tap away in Me)
+  const short = (t, n = 36) => t.length > n ? `${t.slice(0, t.lastIndexOf(' ', n))}…` : t;
+  const course = short(setKey === 'worst' ? 'Introduction to Organic Chemistry and Biochemistry for Pre-Medical Students revision pack' : 'GST 111');
+  const head = `Your ${course} notes just helped 5 students <span aria-hidden="true">🎉</span>`;
+  const moment = `<div class="app-overlay app-overlay--scrim app-overlay--center" data-dismiss-overlay>
+    <div class="px-moment" role="dialog" aria-modal="true" aria-labelledby="m-t" aria-describedby="m-b">
+      ${slotArt('t3-helped-slot', meTag, 'app-moment-art')}
+      <p class="px-moment__head" id="m-t" dir="auto">${head}</p>
+      <p class="px-moment__body" id="m-b">5 people opened them. That's a point.</p>
+      ${v === 'blep' ? `<p class="app-moment-extra">You earned the Blep icon.</p>` : ''}
+      <div class="app-moment-actions">${S3.btn('filled', 'Share', { icon: 'share', block: true, go: '../T3-helped/index.html?v=share' })}${v === 'blep' ? S3.btn('tonal', 'Use it', { block: true, go: '../S62-icon-launcher-earn/index.html?v=launcher&icon=blep' }) : ''}${S3.btn('text', 'Not now', { block: true, attrs: ' data-dismiss-overlay' })}</div>
+    </div></div>`;
+  const opt = (k, label, src, on) => `<li><button type="button" class="s3-card-opt px-sl px-focusable" role="radio" aria-checked="${on}" aria-label="${label}">${slotArt(src, meTag)}<span class="s3-card-opt__l">${icon('tick')}${label}</span></button></li>`;
+  const share = `<div class="app-overlay app-overlay--scrim app-overlay--bottom"><div class="px-sheet" role="dialog" aria-modal="true" aria-labelledby="sh-t">
+      <div class="px-sheet__handle" aria-hidden="true"></div>
+      <p class="px-sheet__title" id="sh-t">Share a card</p>
+      <p class="px-sheet__text">Your Tag and the number, nothing else.</p>
+      <ul class="s3-cards" role="radiogroup" aria-label="Card shape">${opt('story', 'Story 9:16', 't3-card-story-slot', true)}${opt('feed', 'Post 4:5', 't3-card-feed-slot', false)}</ul>
+      <div class="s3-sheet-actions">${S3.btn('filled', 'Share', { icon: 'share', block: true, note: 'Android share sheet (SYS-share)' })}</div></div></div>`;
+  const push = v === 'push' ? { title: `Your ${course} notes helped 5 students 🎉`, body: "5 people opened them. That's a point." } : null;
+  S60({ screen: 'T3', overlay: v === 'push' ? '' : v === 'share' ? share : moment, push });
+</script>
+</body>
+</html>

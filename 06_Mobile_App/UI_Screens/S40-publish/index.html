@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S40 Publish to community · Slice 1</title>
+<!-- Phase 06 slice 1 · S40 full-height sheet. Refs: Genius Scan (form sheet, side-by-side dropdowns), Dropbox (current value shown), Slack (notice above the action). Conditional required fields and the single tick are our own. Demo data; the source link is an example. -->
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/fonts.css">
+<link rel="stylesheet" href="../_shared/emoji.css">
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/tokens.css">
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/components.css">
+<link rel="stylesheet" href="../_shared/app.css">
+<link rel="stylesheet" href="../_shared/nav.css">
+<link rel="stylesheet" href="../_shared/pile.css">
+<link rel="stylesheet" href="../_shared/slice-1/s1.css">
+<style>
+  /* Mikky 2026-11-10: three PDF tools that fit students. Pages (share part of a document), Cover up (permanently remove a name or matric number), and the Plix footer stamp. */
+  .s40-tools { margin-top: var(--plix-space-4); }
+  .s40-ov { position: fixed; inset: 0; z-index: 5; display: flex; flex-direction: column; background: var(--plix-background); }
+  .s40-ov__head { flex: none; padding: var(--plix-space-9) var(--plix-inset-screen) var(--plix-space-5); }
+  .s40-ov__head p { margin: var(--plix-space-2) 0 0; color: var(--plix-ink-muted); font: var(--plix-type-body-medium-weight) var(--plix-type-body-medium-size)/var(--plix-type-body-medium-line) var(--plix-font-sans); }
+  .s40-ov__body { flex: 1 1 0; min-height: 0; overflow: auto; padding: var(--plix-space-1) var(--plix-inset-screen) var(--plix-space-5); }
+  .s40-ov__foot { flex: none; padding: var(--plix-space-5) var(--plix-inset-screen) var(--plix-space-7); }
+  .s40-bar { display: flex; align-items: center; justify-content: space-between; gap: var(--plix-space-4); margin-bottom: var(--plix-space-3); color: var(--plix-ink-muted); font: var(--plix-type-body-medium-weight) var(--plix-type-body-medium-size)/var(--plix-type-body-medium-line) var(--plix-font-sans); }
+  .s40-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--plix-space-5) var(--plix-space-4); }
+  .s40-pg { appearance: none; border: 0; margin: 0; padding: 0; background: none; color: var(--plix-ink-muted); cursor: pointer; position: relative; display: grid; gap: var(--plix-space-2); text-align: center; font: var(--plix-type-label-medium-weight) var(--plix-type-label-medium-size)/var(--plix-type-label-medium-line) var(--plix-font-sans); }
+  .s40-pg .paper { box-shadow: 0 0 0 var(--plix-border-hairline) var(--plix-line-strong); opacity: var(--plix-state-disabled-content); }
+  .s40-pg[aria-pressed="true"] .paper { box-shadow: 0 0 0 var(--plix-space-1) var(--plix-selected-border); opacity: 1; }
+  .s40-pg__tick { position: absolute; top: var(--plix-space-2); right: var(--plix-space-2); display: none; color: var(--plix-selected-border); line-height: 0; }
+  .s40-pg__tick svg { width: var(--plix-icon-md); height: var(--plix-icon-md); }
+  .s40-pg[aria-pressed="true"] .s40-pg__tick { display: block; }
+  .s40-sheet { position: relative; width: min(100%, calc((100dvh - var(--plix-space-14) * 4) / 1.414)); margin: 0 auto; border-radius: var(--plix-radius-thumbnail); box-shadow: 0 0 0 var(--plix-border-hairline) var(--plix-line-strong); overflow: hidden; }
+  .s40-draw { position: absolute; inset: 0; touch-action: none; cursor: crosshair; }
+  .s40-box { position: absolute; background: var(--plix-grey-900); border-radius: var(--plix-space-1); }
+  .s40-stamp { position: absolute; left: 0; right: 0; bottom: var(--plix-space-2); margin: 0; text-align: center; pointer-events: none; color: var(--plix-grey-600); font: var(--plix-type-label-small-weight) var(--plix-type-label-small-size)/var(--plix-type-label-small-line) var(--plix-font-sans); }
+  .s40-nav { display: flex; align-items: center; justify-content: center; gap: var(--plix-space-5); margin-top: var(--plix-space-3); }
+</style>
+</head>
+<body>
+<script src="../_shared/icons.js"></script>
+<script src="../_shared/data.js"></script>
+<script src="../_shared/pages.js"></script>
+<script src="../_shared/nav.js"></script>
+<script src="../_shared/app.js"></script>
+<script src="../_shared/common.js"></script>
+<script src="../_shared/pile.js"></script>
+<script src="../_shared/slice-1/s1.js"></script>
+<script src="../_shared/slice-1/s41.js"></script>
+<script src="../_shared/slice-1/doc.js"></script>
+<script>
+(() => {
+  // S40 Publish to community · full-height sheet (up to 9 fields, so not a short sheet; App_Architecture G6).
+  // Variants: default (not ticked yet) · ready · pq · textbook · missing · duplicate · near · limit · offline · suspended · busy · worst
+  // Refs: Genius Scan (outlined fields, side-by-side dropdowns in a sheet), Dropbox (value on the right), Slack (a notice box above the action).
+  // Conditional required fields and the single tick are our own (no reference shows them).
+  const { v, btn, ib, chip, field, dropdown, check, card, note, art } = S1;
+  const { esc, icon } = P;
+  const worst = v === 'worst';
+  const doc = worst ? { title: 'Introduction to Organic Chemistry and Biochemistry for Pre-Medical Students, Second Semester 2025/2026 revision pack', pages: 216, mb: 32.4, id: 'long' } : { title: 'MTH 101 notes', pages: 4, mb: 0.7, id: 'mth101' };
+  if (worst) { const W = PlixData.sets.worst.docs; W.forEach((d) => { if (!d.sessions[0].key) P.regDoc(d); }); }
+  const src = worst ? PlixData.sets.worst.docs[1] : P.data.docs[0];
+  if (!worst && new URLSearchParams(location.search).has('proto') && P.data.docs[0]) Object.assign(doc, { title: src.title, pages: src.pages, mb: src.mb }); // prototype: the student's own document
+  const type = { pq: 'Past questions', missing: 'Past questions', duplicate: 'Past questions', textbook: 'Textbook' }[v] || 'Lecture notes';
+  const pq = type === 'Past questions', tb = type === 'Textbook';
+  const ticked = !['default', 'duplicate', 'limit', 'suspended'].includes(v);
+  // Blocked (AC-PUB-07, AC-PUB-09, suspension): the tick and Publish are off and the reason sits by the action. Only a real next step stays live (PM 2026-11-06).
+  const blocked = ['duplicate', 'limit', 'suspended'].includes(v);
+  const busy = v === 'busy';
+  const off = busy ? 'is-disabled' : '';
+
+  const fullhead = `<div class="s1-fullhead">${ib('close', 'Close')}<h1>Publish to community</h1></div>`;
+  let top = '';
+  if (v === 'offline') top = `<div class="px-banner px-banner--offline" role="status">${icon('offline')}<span class="px-banner__msg">Offline: your documents and downloads still work.</span></div><div class="s1-gap--s"></div>`;
+  if (v === 'duplicate') top = card({ art: 's40-duplicate', title: 'Someone already shared this.', text: 'The same file is already in Explore.', role: 'alert' }) + '<div class="s1-gap--s"></div>';
+  if (v === 'limit') top = card({ art: 's40-limit', title: 'You’ve reached today’s publishing limit.', text: 'Try again tomorrow. Your document is safe here.', role: 'alert' }) + '<div class="s1-gap--s"></div>';
+  if (v === 'suspended') top = card({ icon: 'pause', title: 'Publishing is paused until Thu 12 Nov.', text: 'You can still scan, save and download.', action: 'See why', role: 'alert' }) + '<div class="s1-gap--s"></div>';
+  if (v === 'near') top = card({ icon: 'alert', cls: 's1-card--warn', title: 'A similar title is already in Explore', text: '“MTH 101 lecture notes” by @kemi. If it’s the same notes, view it instead. If not, publish.', action: 'View it' }) + '<div class="s1-gap--s"></div>';
+
+  const preview = `<div class="s1-pubdoc">${P.docPaper(src, 0, 'paper--s', `${doc.title}, first page`)}<div><p class="s1-target__title" dir="auto">${esc(doc.title)}</p><p class="s1-target__meta">${P.mb(doc.mb)} · ${P.pages(doc.pages)}</p></div></div>
+    ${note('info', 'Publishing shares a snapshot. Later changes stay private.')}
+    ${note('share', 'Each page gets a small line at the bottom: Shared on Plix by your Tag, with a link back.')}`;
+  const tools = blocked || busy ? '' : `<div class="s40-tools">
+      <button type="button" class="px-set px-sl px-focusable" data-tool="pages"><span class="px-set__text"><span class="px-set__label">Pages</span><span class="px-set__helper">Share only part of this document</span></span><span class="px-set__end"><span data-val="pages">All ${doc.pages}</span>${icon('chev')}</span></button>
+      <button type="button" class="px-set px-sl px-focusable" data-tool="cover"><span class="px-set__text"><span class="px-set__label">Cover up</span><span class="px-set__helper">Remove a name or matric number for good</span></span><span class="px-set__end"><span data-val="cover">None</span>${icon('chev')}</span></button>
+    </div>`;
+  const types = `<div class="s1-radio" data-at="type"><p class="px-tagmaker__label">Type</p><div class="s1-chips" role="radiogroup" aria-label="Type">${['Past questions', 'Lecture notes', 'Study materials', 'Textbook', 'Other'].map((t) => chip(t, t === type, { cls: off })).join('')}</div></div>`;
+  const uni = worst ? 'Obafemi Awolowo University, Ile-Ife' : 'University of Lagos';
+  const form = `<div class="s1-form">
+    ${field('Title', { value: doc.title, req: true, cls: off, disabled: busy })}
+    ${field('Subject', { value: worst ? 'Biochemistry' : 'Mathematics', ph: 'For example, Mathematics', req: true, cls: off, disabled: busy })}
+    <div data-at="code">${field('Course code', { value: v === 'missing' ? '' : worst ? 'BCH 202' : 'MTH 101', ph: 'For example, MTH 101', req: pq, cls: v === 'missing' ? 'is-error' : off, disabled: busy, helper: v === 'missing' ? 'Add a course code so people can find this.' : '', helperIcon: 'alert', id: 'code' })}</div>
+    ${dropdown('University', uni, { req: pq, cls: off })}
+    <div class="s1-two">${dropdown('Level', '100 level', { cls: off })}${dropdown('Year', '2026', { cls: off })}</div>
+    ${tb ? `<div class="s1-radio" data-at="lic" role="radiogroup" aria-label="Licence"><p class="px-tagmaker__label">Licence · Required</p>${check('Open licence, like CC BY', { radio: true, name: 'lic', checked: true })}${check('Public domain', { radio: true, name: 'lic' })}${check('I wrote it', { radio: true, name: 'lic' })}</div>
+      ${field('Source link', { value: 'https://openstax.org/details/books/calculus-volume-1', req: true, helper: 'Where the open version lives.' })}
+      ${note('clock', 'Textbooks always go to review first.')}` : ''}
+    ${note('info', 'Check for phone numbers, matric numbers and grades before you publish.')}
+    ${note('globe', 'You can make it private again any time.')}
+  </div>`;
+  const body = `${top}${preview}${tools}<div class="s1-gap"></div>${types}<div class="s1-gap"></div>${form}<div class="s1-gap"></div>`;
+  const reason = { duplicate: 'You can’t publish the same file twice.', limit: 'You can publish again tomorrow.', suspended: 'Publishing is paused until Thu 12 Nov.' }[v];
+  const action = v === 'duplicate' ? btn('View it', 'filled', { block: true }) : blocked ? btn('Done', 'filled', { block: true })
+    : btn(busy ? 'Publishing…' : 'Publish', 'filled', { block: true, disabled: !ticked || busy, spin: busy });
+  const foot = `${check('I made this, or I have the right to share it.', { checked: ticked && !blocked, disabled: blocked || busy })}
+    ${blocked ? `<p class="s1-reason" role="status">${reason}</p>` : ''}${action}
+    ${v === 'offline' ? '<p class="px-sheet__small">Publishes when you’re back online.</p>' : ''}`;
+  S1.sheet({ screen: 'S40', label: 'Publish to community', backdrop: '../S12-first-document/index.html?v=member', full: true, fullhead, body, foot, scrollTo: { pq: '[data-at=type]', textbook: '[data-at=lic]', missing: '[data-at=code]' }[v], noFold: true });
+
+  // ---------- Pages and Cover up: two full-screen steps inside this sheet ----------
+  if (blocked || busy) return;
+  const LAST = Math.min(doc.pages, 60), picked = new Set(Array.from({ length: LAST }, (_, i) => i)), boxes = {};
+  const stepBtn = (t, attrs) => `<button type="button" class="px-btn px-btn--text px-sl px-focusable" ${attrs}>${t}</button>`;
+  const open = (title, help, inner, finish) => {
+    const o = document.createElement('div');
+    o.className = 's40-ov'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-label', title);
+    o.innerHTML = `<div class="s40-ov__head"><h2 class="s1-sheet__title">${title}</h2><p>${help}</p></div><div class="s40-ov__body">${inner}</div><div class="s40-ov__foot"><button type="button" class="px-btn px-btn--filled px-btn--block px-sl px-focusable" data-done>Done</button></div>`;
+    document.body.appendChild(o); window.PlixPages.hydrate(o);
+    o.querySelector('[data-done]').addEventListener('click', (ev) => { ev.stopPropagation(); finish(); o.remove(); });
+    return o;
+  };
+  const val = (k, t) => { document.querySelector(`[data-val="${k}"]`).textContent = t; };
+
+  function pagesStep() {
+    const tile = (i) => `<button type="button" class="s40-pg px-focusable" data-p="${i}" aria-pressed="${picked.has(i)}" aria-label="Page ${i + 1}">${P.docPaper(src, i, 'paper--s', `Page ${i + 1}`)}<span class="s40-pg__tick">${icon('checkCircleFill')}</span><span class="plix-num">${i + 1}</span></button>`;
+    const o = open('Choose pages', 'Only these go public. The rest stay private.', `<div class="s40-bar"><span class="plix-num" data-n></span>${stepBtn('', 'data-all')}</div><div class="s40-grid">${Array.from({ length: LAST }, (_, i) => tile(i)).join('')}</div>`, () => {
+      const n = picked.size;
+      val('pages', n === LAST ? `All ${doc.pages}` : `${n} of ${doc.pages}`);
+      document.querySelector('.s1-pubdoc .s1-target__meta').textContent = `${P.mb(doc.mb * n / doc.pages)} · ${P.pages(n)}`;
+    });
+    const sync = () => {
+      o.querySelector('[data-n]').textContent = `${picked.size} of ${LAST} selected`;
+      o.querySelector('[data-all]').textContent = picked.size === LAST ? 'Clear all' : 'Select all';
+      o.querySelector('[data-done]').disabled = !picked.size;
+      o.querySelectorAll('[data-p]').forEach((b) => b.setAttribute('aria-pressed', picked.has(+b.dataset.p)));
+    };
+    o.addEventListener('click', (ev) => {
+      const b = ev.target.closest('[data-p]');
+      if (b) { const i = +b.dataset.p; if (!picked.delete(i)) picked.add(i); sync(); return; }
+      if (ev.target.closest('[data-all]')) { if (picked.size === LAST) picked.clear(); else for (let i = 0; i < LAST; i++) picked.add(i); sync(); }
+    });
+    sync();
+  }
+
+  function coverStep() {
+    const list = [...picked].sort((a, b) => a - b); let at = 0;
+    const o = open('Cover up', 'Drag over anything you want gone. It’s removed for good from the public copy.', '<div data-stage></div>', () => {
+      const n = Object.values(boxes).reduce((a, l) => a + l.length, 0);
+      val('cover', n ? `${n} ${n === 1 ? 'area' : 'areas'}` : 'None');
+    });
+    const stage = o.querySelector('[data-stage]');
+    const place = (el, b) => Object.assign(el.style, { left: `${b.x}%`, top: `${b.y}%`, width: `${b.w}%`, height: `${b.h}%` });
+    function draw() {
+      const pg = list[at], mine = boxes[pg] || (boxes[pg] = []);
+      stage.innerHTML = `<div class="s40-sheet">${P.docPaper(src, pg, 'paper--m', `Page ${pg + 1}`)}<p class="s40-stamp">Shared on Plix by your Tag · useplix.app</p><div class="s40-draw"></div></div>
+        <div class="s40-nav">${stepBtn('Previous', `data-go="-1"${at ? '' : ' disabled'}`)}<span class="px-counter plix-num">${at + 1} / ${list.length}</span>${stepBtn('Next', `data-go="1"${at < list.length - 1 ? '' : ' disabled'}`)}</div>
+        <div class="s40-nav">${stepBtn('Undo last', `data-undo${mine.length ? '' : ' disabled'}`)}</div>`;
+      window.PlixPages.hydrate(stage);
+      const area = stage.querySelector('.s40-draw');
+      mine.forEach((b) => { const el = document.createElement('i'); el.className = 's40-box'; place(el, b); area.appendChild(el); });
+      area.addEventListener('pointerdown', (ev) => {
+        const r = area.getBoundingClientRect(), x0 = (ev.clientX - r.left) / r.width * 100, y0 = (ev.clientY - r.top) / r.height * 100;
+        const el = document.createElement('i'), b = { x: x0, y: y0, w: 0, h: 0 }; el.className = 's40-box'; area.appendChild(el); try { area.setPointerCapture(ev.pointerId); } catch (err) { /* fine */ }
+        const move = (m) => { const x = Math.min(100, Math.max(0, (m.clientX - r.left) / r.width * 100)), y = Math.min(100, Math.max(0, (m.clientY - r.top) / r.height * 100)); Object.assign(b, { x: Math.min(x0, x), y: Math.min(y0, y), w: Math.abs(x - x0), h: Math.abs(y - y0) }); place(el, b); };
+        const up = () => { area.removeEventListener('pointermove', move); area.removeEventListener('pointerup', up); area.removeEventListener('pointercancel', up); if (b.w < 3 || b.h < 1.5) el.remove(); else { mine.push(b); stage.querySelector('[data-undo]').disabled = false; } };
+        area.addEventListener('pointermove', move); area.addEventListener('pointerup', up); area.addEventListener('pointercancel', up);
+      });
+    }
+    stage.addEventListener('click', (ev) => {
+      const g = ev.target.closest('[data-go]'); if (g && !g.disabled) { at += +g.dataset.go; draw(); return; }
+      if (ev.target.closest('[data-undo]')) { boxes[list[at]].pop(); draw(); }
+    });
+    draw();
+  }
+  document.addEventListener('click', (ev) => {
+    const t = ev.target.closest('[data-tool]'); if (!t) return;
+    if (t.dataset.tool === 'pages') pagesStep(); else coverStep();
+  });
+})();
+</script>
+</body>
+</html>

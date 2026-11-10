@@ -1,0 +1,47 @@
+{
+  "preset": "og",
+  "spec": {
+    "w": 1200,
+    "h": 630,
+    "formats": [
+      "jpg",
+      "png-opaque"
+    ],
+    "budgetKB": 300,
+    "safe": [
+      0,
+      15,
+      1200,
+      600
+    ],
+    "key": [
+      285,
+      0,
+      630,
+      630
+    ],
+    "rel": "O",
+    "note": "X crops to 2:1 (centre 1200 x 600); key mark in the centre 630 x 630. W01 thumbnail aims under 100 KB"
+  },
+  "template": "template.html",
+  "exported": "2026-11-05T04:47:08.416Z",
+  "files": [
+    {
+      "file": "09-01-og-image-og@1x.jpg",
+      "format": "jpg",
+      "scale": 1,
+      "verify": "1200x630 RGB 48 KB OK",
+      "ok": true
+    },
+    {
+      "file": "09-01-og-image-og@2x.jpg",
+      "format": "jpg",
+      "scale": 2,
+      "verify": "2400x1260 RGB 113 KB OK",
+      "ok": true
+    }
+  ],
+  "pick": "V3 (Mikky, 2026-11-05)",
+  "squareCrop": "x 285–915, y 0–630 (presets.json og.key): 09-01-og-image-square-crop-preview.png",
+  "slots": "{title} {size} {pages} {handle} {emoji} {tagColour}: live in template.html; example values from voice-and-tone §4.15"
+}

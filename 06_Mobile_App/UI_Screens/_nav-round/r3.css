@@ -1,0 +1,259 @@
+/* Plix · nav round 3 (2026-11-05) · Mikky picked T3 ("love this"): outline black glyphs at rest, the active tab's filled white glyph in a
+   solid Orchid 600 disc on a grey lens, an Orchid label, a white Scan circle with a black glyph. T1/T2 (ref 4) stay as the archive.
+   SPACING (360 dp, all spacing tokens): capsule = 360 - 16 - 16 (margins, space-6) - 64 (Scan, space-13) - 8 (gap, space-4) = 256 x 64.
+   Inner padding 4 (space-2) on every side = the lens inset, so the lens never touches the capsule edge. Content 248 x 56 -> 4 equal
+   slots of 62 x 56; the lens is exactly one slot (radius 28 = capsule radius 32 - inset 4, concentric). In a slot: disc 36 + gap 2
+   (space-1) + label line 12 (space-5) = 50, centred: 3 above, 3 below. Glyph 24 (nav-bar-icon-size) centred in the 36 disc.
+   NAV-ONLY EXCEPTIONS (logged in TOKEN-REQUESTS.md): no sticker cut, no Orchid offset, no Lift; a soft neutral ambient shadow;
+   Orchid 600 (not the themed primary) for the disc, the light label and the badge; the 36 dp disc; the 260 ms M2 travel.
+   Icons: the approved Plix nav set (icons.md §4, nav-icons.js), untouched, 24 dp. */
+
+.r3 {
+  --r3-h: var(--plix-space-13);              /* 64 capsule height */
+  --r3-scan: var(--plix-space-13);           /* 64 Scan = capsule height */
+  --r3-inset: var(--plix-space-2);           /* 4 capsule padding = lens inset, all sides */
+  --r3-gap: var(--plix-space-4);             /* 8 capsule to Scan */
+  --r3-margin: var(--plix-space-6);          /* 16 screen edge */
+  --r3-above-gesture: var(--plix-space-5);   /* 12 */
+  --r3-slot: calc(var(--plix-space-9) + var(--plix-space-2)); /* 36 the disc (token request: nav-capsule.active-disc) */
+  --r3-glyph: var(--plix-nav-bar-icon-size); /* 24 */
+  --r3-label-gap: var(--plix-space-1);       /* 2 glyph to label */
+  --r3-label-line: var(--plix-space-5);      /* 12 */
+  --r3-bg: var(--plix-surface);              /* #FFFFFF (DS v0.2.1 neutral) */
+  --r3-lens: var(--plix-surface-container);  /* #EBEBEB */
+  --r3-fg: var(--plix-ink);                  /* #1A1A1A */
+  --r3-line: var(--plix-line);
+  --r3-tint: var(--plix-orchid-600);         /* disc, badge, Scan (T1/T2): white on it 6.55:1 */
+  --r3-on-tint: var(--plix-on-brand);
+  --r3-accent: var(--plix-orchid-600);       /* T1/T2 active glyph + label */
+  --r3-label-on: var(--plix-orchid-600);     /* T3 active label: 5.4:1 on the lens */
+  --r3-shadow: 0 1px 2px color-mix(in srgb, var(--plix-scrim) 6%, transparent), 0 6px 20px color-mix(in srgb, var(--plix-scrim) 9%, transparent);
+  --r3-k: 1;                                 /* slow-motion factor (4 = 0.25x) */
+  --r3-dur: calc(var(--plix-motion-state-change-duration) * var(--r3-k));      /* 200 ms */
+  --r3-out: calc(var(--plix-motion-snackbar-exit-duration) * var(--r3-k));     /* 150 ms: leaving is quicker than arriving */
+  --r3-press: calc(var(--plix-motion-state-change-duration) * var(--r3-k) / 2); /* 100 ms */
+  --r3-ease: var(--plix-motion-state-change-easing);
+  position: relative; }
+[data-theme="dark"] .r3, .r3[data-theme="dark"] {
+  --r3-bg: var(--plix-surface-container);    /* #2D2D2D neutral elevated */
+  --r3-lens: var(--plix-surface-container-high); /* #444444 */
+  --r3-fg: var(--plix-grey-0);
+  --r3-accent: var(--plix-orchid-400);       /* T1/T2: Orchid 600 is 2.2:1 here; 400 is the lightest step that holds an 11 sp label */
+  --r3-label-on: var(--plix-grey-0);         /* T3: the disc carries the colour; Orchid 600 text on #444 fails */
+  --r3-shadow: 0 1px 2px color-mix(in srgb, var(--plix-scrim) 40%, transparent), 0 8px 24px color-mix(in srgb, var(--plix-scrim) 45%, transparent); }
+.r3--t1, .r3--t2 { --r3-slot: var(--plix-space-9); }
+[data-theme="dark"] .r3--t2, .r3--t2[data-theme="dark"] { --r3-lens: color-mix(in srgb, var(--plix-grey-0) 5%, var(--r3-bg)); }
+
+/* ---------- the floating capsule + Scan ---------- */
+.r3-row { display: flex; align-items: center; justify-content: space-between; gap: var(--r3-gap); padding: 0 var(--r3-margin); margin-bottom: var(--r3-above-gesture); pointer-events: none; }
+.r3-row.no-scan { justify-content: flex-start; } /* the capsule keeps its place: no tab moves under the thumb */
+.r3-row > * { pointer-events: auto; }
+.r3-cap { position: relative; isolation: isolate; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); flex: none; box-sizing: border-box; height: var(--r3-h);
+  width: calc(100% - var(--r3-scan) - var(--r3-gap)); padding: var(--r3-inset); border-radius: var(--plix-radius-full);
+  background: var(--r3-bg); box-shadow: inset 0 0 0 var(--plix-border-hairline) var(--r3-line), var(--r3-shadow); }
+
+/* the track = the capsule's content box; the lens and the travelling disc are one slot wide and move by whole slots */
+.r3-track { position: absolute; inset: var(--r3-inset); z-index: 0; pointer-events: none; }
+.r3-lens, .r3-rail { position: absolute; top: 0; left: 0; width: 25%; height: 100%; transform: translateX(calc(var(--i, 0) * 100%)); transform-origin: left center; will-change: transform; }
+.r3-lens { border-radius: var(--plix-radius-full); background: var(--r3-lens); }
+.r3-rail { display: grid; justify-items: center; align-content: center; gap: var(--r3-label-gap); }
+.r3-rail__disc { width: var(--r3-slot); height: var(--r3-slot); border-radius: var(--plix-radius-full); background: var(--r3-tint); transition: opacity var(--r3-out) linear; }
+.r3-rail__sp { height: var(--r3-label-line); }
+.r3-track.on-tag .r3-rail__disc { opacity: 0; }
+.r3-rail { visibility: hidden; }            /* only M2 uses the travelling disc */
+.r3--t1 .r3-lens { visibility: hidden; }    /* T1 (ref 4): no lens */
+
+/* ---------- tabs: 4 equal slots ---------- */
+.r3-tab { appearance: none; border: 0; margin: 0; padding: 0; min-width: 0; background: none; cursor: pointer; position: relative; z-index: 1; isolation: isolate;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--r3-label-gap); border-radius: var(--plix-radius-full); white-space: nowrap;
+  color: var(--r3-fg); /* flex, so a label wider than its slot overflows evenly and stays centred */ -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+  transition: transform var(--r3-press) var(--r3-ease), color var(--r3-dur) var(--r3-ease); }
+.r3-tab.is-pressed { transform: scale(0.96); }  /* press: the tapped slot only */
+.r3-label { font: var(--plix-weight-semibold) var(--plix-type-label-small-size)/var(--r3-label-line) var(--plix-font-sans); letter-spacing: 0; transition: color var(--r3-dur) var(--r3-ease); }
+.r3-tab:focus-visible { outline: var(--plix-state-focus-ring-width) solid var(--plix-focus); outline-offset: calc(var(--plix-space-1) * -1); }
+.r3-tab[aria-selected="true"] .r3-label { font-weight: var(--plix-weight-bold); }
+/* M3's lens: one per slot, so it can fade in place (hidden on M1/M2/static, which use the shared lens) */
+.r3-tab::before { content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: -1; pointer-events: none; background: var(--r3-lens); opacity: 0; transform: scale(0.92); }
+
+.r3-ico { position: relative; flex: none; display: grid; place-items: center; width: var(--r3-slot); height: var(--r3-slot); }
+.r3-ico > * { grid-area: 1 / 1; }
+.r3-g { display: grid; place-items: center; transition: opacity var(--r3-out) linear; }
+.r3-g svg { width: var(--r3-glyph); height: var(--r3-glyph); }
+.r3-g--on { opacity: 0; }
+.r3-tab[aria-selected="true"] .r3-g--off { opacity: 0; }
+.r3-tab[aria-selected="true"] .r3-g--on { opacity: 1; transition-duration: var(--r3-dur); }
+.r3-disc { width: 100%; height: 100%; border-radius: var(--plix-radius-full); background: var(--r3-tint); opacity: 0; transform: scale(0.8); transform-origin: center;
+  transition: opacity var(--r3-out) linear, transform var(--r3-out) var(--r3-ease); }
+.r3--t1 .r3-disc, .r3--t2 .r3-disc { display: none; }
+
+/* T3: the white filled glyph in the solid Orchid disc, Orchid label */
+.r3--t3 .r3-tab[aria-selected="true"] .r3-disc { opacity: 1; transform: none; transition-duration: var(--r3-dur); }
+.r3--t3 .r3-g--on { color: var(--r3-on-tint); }
+.r3--t3 .r3-tab[aria-selected="true"] .r3-label { color: var(--r3-label-on); }
+/* T1 / T2: the same filled glyph and label, tinted */
+.r3--t1 .r3-tab[aria-selected="true"], .r3--t2 .r3-tab[aria-selected="true"] { color: var(--r3-accent); }
+
+/* Me, signed in: the Tag, small, round and plain; active adds an Orchid ring */
+.r3-me { width: var(--r3-glyph); height: var(--r3-glyph); border-radius: var(--plix-radius-full); background: var(--tag-bg); display: grid; place-items: center; font-size: var(--plix-type-label-medium-size); line-height: 1;
+  box-shadow: 0 0 0 var(--plix-border-default) transparent, 0 0 0 calc(var(--plix-border-default) * 2) transparent; transition: box-shadow var(--r3-dur) var(--r3-ease); }
+.r3-tab[aria-selected="true"] .r3-me { box-shadow: 0 0 0 var(--plix-border-default) var(--r3-lens), 0 0 0 calc(var(--plix-border-default) * 2) var(--r3-tint); }
+.r3--t1 .r3-tab[aria-selected="true"] .r3-me { box-shadow: 0 0 0 var(--plix-border-default) var(--r3-bg), 0 0 0 calc(var(--plix-border-default) * 2) var(--r3-accent); }
+
+/* badge: a small Orchid 600 count, white numerals, both themes */
+.r3-ico .r3-badge { z-index: 1; background: var(--r3-tint); color: var(--r3-on-tint); top: 0; left: calc(100% - var(--plix-space-6)); box-shadow: 0 0 0 var(--plix-badge-ring-width) var(--r3-bg); font-weight: var(--plix-weight-semibold); }
+.r3-ico .px-badge--dot.r3-badge { top: var(--plix-space-2); left: calc(100% - var(--plix-space-5)); box-shadow: 0 0 0 var(--plix-border-default) var(--r3-bg); }
+.r3--t1 .r3-ico .r3-badge { top: calc(var(--plix-space-1) * -1); }
+.r3--t1 .r3-ico .px-badge--dot.r3-badge { top: var(--plix-space-1); }
+.r3--t2 .r3-tab[aria-selected="true"] .r3-badge, .r3--t3 .r3-tab[aria-selected="true"] .r3-badge { box-shadow: 0 0 0 var(--plix-badge-ring-width) var(--r3-lens); }
+.r3--t2 .r3-tab[aria-selected="true"] .px-badge--dot.r3-badge, .r3--t3 .r3-tab[aria-selected="true"] .px-badge--dot.r3-badge { box-shadow: 0 0 0 var(--plix-border-default) var(--r3-lens); }
+
+/* ---------- Scan ---------- */
+.r3-scan { appearance: none; border: 0; margin: 0; cursor: pointer; position: relative; isolation: isolate; flex: none; display: grid; place-items: center; width: var(--r3-scan); height: var(--r3-scan);
+  border-radius: var(--plix-radius-full); background: var(--r3-tint); color: var(--r3-on-tint); box-shadow: var(--r3-shadow); -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+  transition: transform var(--r3-dur) var(--r3-ease), opacity var(--r3-dur) linear, visibility 0s; }
+.r3--t3 .r3-scan { background: var(--r3-bg); color: var(--r3-fg); box-shadow: inset 0 0 0 var(--plix-border-hairline) var(--r3-line), var(--r3-shadow); }
+.r3-scan svg { width: var(--plix-icon-lg); height: var(--plix-icon-lg); }
+.r3-scan.is-pressed { transform: scale(0.96); transition-duration: var(--r3-press); }
+.r3-scan:focus-visible { outline: var(--plix-state-focus-ring-width) solid var(--plix-focus); outline-offset: var(--plix-state-focus-ring-offset); }
+/* Scan leaves on Leaderboard and Me: fade + 0.9, quicker out than in; the capsule never moves */
+.r3-scan.is-gone { opacity: 0; transform: scale(0.9); visibility: hidden; pointer-events: none;
+  transition: transform var(--r3-out) var(--r3-ease), opacity var(--r3-out) linear, visibility 0s linear var(--r3-out); }
+
+/* ---------- the three tab-switch motions (live demo) ---------- */
+/* M1 Slide: the shared lens slides (CSS transition = interruptible, retargets from where it is); the disc scales 0.8 -> 1 in place */
+.r3--m1 .r3-lens { transition: transform var(--r3-dur) var(--r3-ease); }
+/* M2 Liquid stretch: the lens and the travelling disc are driven by WAAPI (r3.js); the per-slot disc is off */
+.r3--m2 .r3-rail { visibility: visible; }
+.r3--m2 .r3-disc { display: none; }
+/* M3 Quiet: no travel; the shared lens is off, each slot's lens and disc fade-scale in place */
+.r3--m3 .r3-lens { visibility: hidden; }
+.r3--m3 .r3-tab::before { transition: opacity var(--r3-out) linear, transform var(--r3-out) var(--r3-ease); }
+.r3--m3 .r3-tab[aria-selected="true"]::before { opacity: 1; transform: none; transition-duration: var(--r3-dur); }
+
+/* reduced motion: instant, colour only (the OS setting, or the demo's toggle) */
+.r3.is-rm .r3-lens, .r3.is-rm .r3-rail, .r3.is-rm .r3-disc, .r3.is-rm .r3-g, .r3.is-rm .r3-tab::before, .r3.is-rm .r3-rail__disc, .r3.is-rm .r3-scan, .r3.is-rm .r3-me { transition: none; }
+.r3.is-rm .r3-tab { transition: color var(--plix-motion-reduced-duration) linear; }
+.r3.is-rm .r3-tab.is-pressed, .r3.is-rm .r3-scan.is-pressed { transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .r3 .r3-lens, .r3 .r3-rail, .r3 .r3-disc, .r3 .r3-g, .r3 .r3-tab::before, .r3 .r3-rail__disc, .r3 .r3-scan, .r3 .r3-me { transition: none; }
+  .r3 .r3-tab { transition: color var(--plix-motion-reduced-duration) linear; }
+  .r3 .r3-tab.is-pressed, .r3 .r3-scan.is-pressed { transform: none; } }
+
+/* ---------- icon-only (Mikky: "remove the labels in the nav") ----------
+   360 dp: capsule = 360 - 16 - 16 (space-6) - 56 (Scan, space-12) - 8 (gap, space-4) = 264 x 56 (space-12).
+   Inset 4 (space-2) on every side = lens inset -> content 256 x 48 -> four 64 x 48 slots (every target >= 48). The lens is one slot,
+   radius 24 = capsule radius 28 - inset 4 (concentric). The 36 dp disc is centred in its slot: 6 above and below, 14 either side.
+   Scan = capsule height, 56. Names: aria-label on every tab, plus a long-press tooltip (Android's standard). */
+.r3--io { --r3-h: var(--plix-space-12); --r3-scan: var(--plix-space-12); }
+.r3--io .r3-rail__sp { display: none; }
+.r3-tip { position: absolute; left: 50%; bottom: calc(100% + var(--r3-inset) + var(--plix-space-4)); z-index: 2; pointer-events: none;
+  padding: var(--plix-space-2) var(--plix-space-4); border-radius: var(--plix-radius-xs); background: var(--plix-inverse-surface); color: var(--plix-on-inverse-surface);
+  font: var(--plix-weight-medium) var(--plix-type-label-medium-size)/var(--plix-type-label-medium-line) var(--plix-font-sans); white-space: nowrap;
+  opacity: 0; transform: translateX(-50%) scale(0.96); transform-origin: center bottom;
+  transition: opacity var(--r3-out) linear, transform var(--r3-out) var(--r3-ease); }
+.r3-tab.is-tip .r3-tip { opacity: 1; transform: translateX(-50%); transition-duration: var(--r3-dur); }
+.r3.is-rm .r3-tip { transition: none; }
+@media (prefers-reduced-motion: reduce) { .r3 .r3-tip { transition: none; } }
+
+/* ---------- icon pass (Mikky: "I need neat icons"): stock Hugeicons stroke glyphs, hg-icons.js ----------
+   I1 Disc: 1.5 stroke, 22 dp, ink; active = the same stroke glyph in white inside a 32 dp Orchid disc on the lens.
+   I2 Tint: 1.5 stroke, 22 dp; active = the stroke glyph in Orchid on the lens, no disc.
+   I3 iOS weight: 2.0 stroke, 22 dp, the I1 disc.
+   Icon-only slot 64 x 48: the 32 dp disc sits centred (8 above and below, 16 either side). The count pins to the slot's top-right
+   (top 2, left = centre + 12), so its rounded corner clears the disc (centre distance 24.4 > 16 + 8). Me: the Tag at 24 dp; active, its
+   2 dp gap + 2 dp ring make 32 dp = the disc. Optical scale per glyph in hg-icons.js (PlixHG_SCALE). */
+.r3--hg { --r3-glyph: calc(var(--plix-space-8) - var(--plix-space-1)); --r3-slot: var(--plix-space-9); --r3-stroke: 1.5; } /* 22 dp glyph, 32 dp disc */
+.r3--i3 { --r3-stroke: 2; }
+.r3--hg svg [stroke] { stroke-width: var(--r3-stroke); }
+.r3--hg .r3-g svg { width: var(--r3-glyph); height: var(--r3-glyph); transform: scale(var(--s, 1)); }
+.r3--hg .r3-scan svg { width: var(--r3-glyph); height: var(--r3-glyph); }
+.r3--hg .r3-me { width: var(--plix-nav-bar-icon-size); height: var(--plix-nav-bar-icon-size); }
+.r3--hg .r3-ico .px-badge--dot.r3-badge { top: var(--plix-space-2); left: calc(100% - var(--plix-space-5)); }
+.r3-badge--slot { position: absolute; z-index: 2; top: var(--plix-space-1); left: calc(50% + var(--plix-space-5)); background: var(--r3-tint); color: var(--r3-on-tint);
+  font-weight: var(--plix-weight-semibold); box-shadow: 0 0 0 var(--plix-badge-ring-width) var(--r3-bg); }
+.r3-tab[aria-selected="true"] .r3-badge--slot { box-shadow: 0 0 0 var(--plix-badge-ring-width) var(--r3-lens); }
+/* I2: no disc; the glyph turns Orchid (600 light, 400 dark) */
+.r3--i2 .r3-disc, .r3--i2 .r3-rail__disc { display: none; }
+.r3--i2 .r3-g--on { color: var(--r3-accent); }
+
+/* ---------- Phosphor pass (2026-11-06): Mikky picked Phosphor; "the glass doesn't show the purple when it's clicked" ----------
+   At rest: Phosphor Regular in ink on the pure white capsule, 24 dp (nav-bar-icon-size = Phosphor's design size, so its 16/256 stroke
+   lands at 1.5 dp). Active: the same icon in Fill, in Orchid 600 (dark: Orchid 400, the only step that holds 3:1 on every dark lens,
+   3.2-3.5:1; 500 is 2.0:1), on the lens. NO disc. Grid unchanged: capsule 264 x 56, inset 4, four 64 x 48 slots, lens = one slot.
+   G1 Clear glass / G2 Orchid glass / G3 flat grey lens.
+   NAV-ONLY EXCEPTION (logged in TOKEN-REQUESTS.md): backdrop blur on the lens (G1/G2). PERFORMANCE: the blur is limited to the
+   64 x 48 lens, the lens only ever animates transform (and opacity on M3), and there's a solid fallback when backdrop-filter isn't
+   supported. On an opaque white capsule the blur samples white, so what reads as glass is the fill, the top highlight and the rim. It
+   only does real work if the capsule ever turns translucent over content. Blur radius 20 px (token request: nav-glass.blur). */
+.r3--ph { --r3-glyph: var(--plix-nav-bar-icon-size); --r3-slot: var(--plix-space-9); --r3-accent: var(--plix-orchid-600); --r3-glass-blur: 20px;
+  --r3-glass-fill: linear-gradient(180deg, color-mix(in srgb, var(--plix-scrim) 8%, transparent), color-mix(in srgb, var(--plix-scrim) 4%, transparent));
+  --r3-glass-edge: inset 0 var(--plix-border-hairline) 0 color-mix(in srgb, var(--plix-grey-0) 90%, transparent),
+    inset 0 0 0 var(--plix-border-hairline) color-mix(in srgb, var(--plix-scrim) 6%, transparent),
+    0 var(--plix-border-hairline) var(--plix-space-2) color-mix(in srgb, var(--plix-scrim) 8%, transparent); }
+[data-theme="dark"] .r3--ph, .r3--ph[data-theme="dark"] { --r3-accent: var(--plix-orchid-400);
+  --r3-glass-fill: linear-gradient(180deg, color-mix(in srgb, var(--plix-grey-0) 15%, transparent), color-mix(in srgb, var(--plix-grey-0) 9%, transparent));
+  --r3-glass-edge: inset 0 var(--plix-border-hairline) 0 color-mix(in srgb, var(--plix-grey-0) 24%, transparent),
+    inset 0 0 0 var(--plix-border-hairline) color-mix(in srgb, var(--plix-grey-0) 10%, transparent),
+    0 var(--plix-border-hairline) var(--plix-space-2) color-mix(in srgb, var(--plix-scrim) 30%, transparent); }
+/* G2: the same glass, carrying a faint Orchid (10%) */
+.r3--g2 { --r3-glass-fill: linear-gradient(180deg, color-mix(in srgb, var(--plix-orchid-600) 12%, transparent), color-mix(in srgb, var(--plix-orchid-600) 8%, transparent));
+  --r3-glass-edge: inset 0 var(--plix-border-hairline) 0 color-mix(in srgb, var(--plix-grey-0) 90%, transparent),
+    inset 0 0 0 var(--plix-border-hairline) color-mix(in srgb, var(--plix-orchid-600) 14%, transparent),
+    0 var(--plix-border-hairline) var(--plix-space-2) color-mix(in srgb, var(--plix-orchid-600) 12%, transparent); }
+[data-theme="dark"] .r3--g2, .r3--g2[data-theme="dark"] {
+  --r3-glass-fill: linear-gradient(180deg, color-mix(in srgb, var(--plix-orchid-400) 12%, transparent), color-mix(in srgb, var(--plix-orchid-400) 8%, transparent)), linear-gradient(180deg, color-mix(in srgb, var(--plix-grey-0) 8%, transparent), color-mix(in srgb, var(--plix-grey-0) 5%, transparent));
+  --r3-glass-edge: inset 0 var(--plix-border-hairline) 0 color-mix(in srgb, var(--plix-grey-0) 22%, transparent),
+    inset 0 0 0 var(--plix-border-hairline) color-mix(in srgb, var(--plix-orchid-400) 18%, transparent),
+    0 var(--plix-border-hairline) var(--plix-space-2) color-mix(in srgb, var(--plix-scrim) 30%, transparent); }
+.r3--ph .r3-lens, .r3--ph .r3-tab::before { background: var(--r3-glass-fill); box-shadow: var(--r3-glass-edge);
+  -webkit-backdrop-filter: blur(var(--r3-glass-blur)) saturate(1.8); backdrop-filter: blur(var(--r3-glass-blur)) saturate(1.8); }
+/* G3: the flat grey lens, no blur, no rim */
+.r3--g3 .r3-lens, .r3--g3 .r3-tab::before { background: var(--r3-lens); box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .r3--ph .r3-lens, .r3--ph .r3-tab::before { background: var(--r3-lens); } }
+.r3--ph .r3-disc, .r3--ph .r3-rail__disc { display: none; }
+.r3--ph .r3-g svg, .r3--ph .r3-scan svg { width: var(--r3-glyph); height: var(--r3-glyph); }
+.r3--ph .r3-g--on { color: var(--r3-accent); }
+/* Me, signed in: the 24 dp Tag; active = a 2 dp Orchid ring with a 2 dp clear gap (outline, so the glass shows through the gap) */
+.r3--ph .r3-me { width: var(--plix-nav-bar-icon-size); height: var(--plix-nav-bar-icon-size); box-shadow: none; outline: var(--plix-border-default) solid transparent; outline-offset: var(--plix-border-default);
+  transition: outline-color var(--r3-dur) var(--r3-ease); }
+.r3--ph .r3-tab[aria-selected="true"] .r3-me { box-shadow: none; outline-color: var(--r3-accent); }
+/* badge and Me dot as before; their ring is the capsule colour in both states, so they stay crisp over the glass */
+.r3--ph .r3-tab[aria-selected="true"] .r3-badge--slot { box-shadow: 0 0 0 var(--plix-badge-ring-width) var(--r3-bg); }
+.r3--ph .r3-tab[aria-selected="true"] .px-badge--dot.r3-badge { box-shadow: 0 0 0 var(--plix-border-default) var(--r3-bg); }
+.r3.is-rm.r3--ph .r3-me { transition: none; }
+
+/* ---------- capsule edge (2026-11-06): Mikky: "the outside outline ... is not totally white. It should be neat and glassy." ----------
+   The grey hairline (--r3-line) around the capsule and the Scan circle is gone in all three. Applied to both, identically.
+   E1 Clean white: opaque surface; the edge is only a soft, wide, low-opacity neutral shadow.
+   E2 Glass: white 72% + backdrop blur 22 px; a WHITE inset rim (strongest on top) + the E1 shadow. Never a grey line.
+   E3 Liquid glass: E2 + a specular top-edge gradient + a faint bright bottom rim (iOS 26).
+   Dark: the rim is white at low opacity, never grey. Blur = the logged nav-only exception (performance: one capsule + one circle,
+   both static; the lens animates inside, transform only; solid fallback without backdrop-filter). */
+.r3[class*="r3--e"] { --r3-edge-shadow: 0 var(--plix-space-4) var(--plix-space-8) color-mix(in srgb, var(--plix-scrim) 8%, transparent), 0 var(--plix-border-hairline) var(--plix-space-2) color-mix(in srgb, var(--plix-scrim) 6%, transparent);
+  --r3-edge-blur: 22px; --r3-glass-bg: color-mix(in srgb, var(--plix-grey-0) 72%, transparent);
+  --r3-rim-top: color-mix(in srgb, var(--plix-grey-0) 80%, transparent); --r3-rim: color-mix(in srgb, var(--plix-grey-0) 60%, transparent);
+  --r3-rim-bottom: color-mix(in srgb, var(--plix-grey-0) 70%, transparent); --r3-spec: color-mix(in srgb, var(--plix-grey-0) 70%, transparent); }
+[data-theme="dark"] .r3[class*="r3--e"], .r3[class*="r3--e"][data-theme="dark"] {
+  --r3-edge-shadow: 0 var(--plix-space-4) var(--plix-space-8) color-mix(in srgb, var(--plix-scrim) 45%, transparent), 0 var(--plix-border-hairline) var(--plix-space-2) color-mix(in srgb, var(--plix-scrim) 35%, transparent);
+  --r3-glass-bg: color-mix(in srgb, var(--plix-surface-container) 86%, transparent); /* 86%: at 72% white pages under the bar turn it mid-grey */
+  --r3-rim-top: color-mix(in srgb, var(--plix-grey-0) 22%, transparent); --r3-rim: color-mix(in srgb, var(--plix-grey-0) 9%, transparent);
+  --r3-rim-bottom: color-mix(in srgb, var(--plix-grey-0) 12%, transparent); --r3-spec: color-mix(in srgb, var(--plix-grey-0) 10%, transparent); }
+.r3--e1 .r3-cap, .r3--e1 .r3-scan { background: var(--r3-bg); box-shadow: var(--r3-edge-shadow); }
+.r3--e2 .r3-cap, .r3--e2 .r3-scan, .r3--e3 .r3-cap, .r3--e3 .r3-scan { background: var(--r3-glass-bg);
+  -webkit-backdrop-filter: blur(var(--r3-edge-blur)) saturate(1.8); backdrop-filter: blur(var(--r3-edge-blur)) saturate(1.8);
+  box-shadow: inset 0 var(--plix-border-hairline) 0 var(--r3-rim-top), inset 0 0 0 var(--plix-border-hairline) var(--r3-rim), var(--r3-edge-shadow); }
+.r3--e3 .r3-cap, .r3--e3 .r3-scan { background: linear-gradient(180deg, var(--r3-spec), transparent 45%), var(--r3-glass-bg);
+  box-shadow: inset 0 var(--plix-border-hairline) 0 var(--r3-rim-top), inset 0 calc(var(--plix-border-hairline) * -1) 0 var(--r3-rim-bottom), inset 0 0 0 var(--plix-border-hairline) var(--r3-rim), var(--r3-edge-shadow); }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .r3--e2 .r3-cap, .r3--e2 .r3-scan, .r3--e3 .r3-cap, .r3--e3 .r3-scan { background: var(--r3-bg); } }
+
+/* G1 lens on the E bars (2026-11-06, PM at 3x: "the lens still reads as a grey pill with a grey ring"): no black rim, no outer shadow.
+   A very light neutral glass well: grey-100 at 40->65% over the capsule (about #F5F5F5 to #F0F0F0; Orchid 600 Fill on it is 5.6:1+), with the
+   same WHITE inset rim as the E2 capsule (80% top, 60% around). Dark: white 10->7% fill, white 22% / 9% rim (never grey or black; Orchid 400 >= 3.4:1). */
+.r3.r3--g1[class*="r3--e"] { --r3-glass-fill: linear-gradient(180deg, color-mix(in srgb, var(--plix-grey-100) 40%, transparent), color-mix(in srgb, var(--plix-grey-100) 65%, transparent));
+  --r3-glass-edge: inset 0 var(--plix-border-hairline) 0 color-mix(in srgb, var(--plix-grey-0) 80%, transparent), inset 0 0 0 var(--plix-border-hairline) color-mix(in srgb, var(--plix-grey-0) 60%, transparent); }
+[data-theme="dark"] .r3.r3--g1[class*="r3--e"], .r3.r3--g1[class*="r3--e"][data-theme="dark"] {
+  --r3-glass-fill: linear-gradient(180deg, color-mix(in srgb, var(--plix-grey-0) 10%, transparent), color-mix(in srgb, var(--plix-grey-0) 7%, transparent));
+  --r3-glass-edge: inset 0 var(--plix-border-hairline) 0 color-mix(in srgb, var(--plix-grey-0) 22%, transparent), inset 0 0 0 var(--plix-border-hairline) color-mix(in srgb, var(--plix-grey-0) 9%, transparent); }
+/* no blur on the lens itself on the E bars: its 20 px blur reached past the capsule edge (4 dp away) and pulled the page outside into a dark/pale
+   ring. The capsule (E2/E3) is the glass; the lens is a light well inside it. One blur instead of two (performance). */
+.r3.r3--g1[class*="r3--e"] .r3-lens, .r3.r3--g1[class*="r3--e"] .r3-tab::before { -webkit-backdrop-filter: none; backdrop-filter: none; }

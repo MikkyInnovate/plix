@@ -1,0 +1,48 @@
+name: plix
+description: Plix, the free student notebook and community library (Android first).
+publish_to: none
+version: 0.1.0+1
+
+# NOT COMPILED. Written by hand on 2026-11-06; there is no Flutter SDK on this
+# machine. First run after the tooling is approved:
+#   flutter create --project-name plix --org app.useplix --platforms android .
+#   (adds android/ without touching lib/; then set applicationId "app.useplix",
+#   PRD §6 Distribution, Tech B8)
+#   flutter pub get && flutter analyze
+#
+# pdfrx needs Flutter 3.47 / Dart 3.13 or later (Technical_Feasibility §1, seen
+# on pub.dev 2026-11-03), so the floor is set there even though pdfrx joins later.
+environment:
+  sdk: ">=3.13.0 <4.0.0"
+  flutter: ">=3.47.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  # Tokens, ThemeData, Plix widgets. By path, never copied, so tokens stay one source.
+  plix_design_system:
+    path: ../../03_Brand_Identity/shared/design-system/flutter
+  # Icons: Phosphor, Regular at rest, Fill when active (Decision_Log 2026-11-06).
+  # Versions are the last ones known to the writer, NOT checked on pub.dev today:
+  # run `flutter pub outdated` and bump before the first commit.
+  phosphor_flutter: ^2.1.0
+  go_router: ^14.6.0
+
+  # Added feature by feature (Technical_Setup.md §6), not now, so the skeleton
+  # compiles with the fewest moving parts:
+  #   supabase_flutter (auth, db, storage), google_sign_in, drift + sqlite3_flutter_libs,
+  #   pdfrx (+ pdfrx_engine), google_mlkit_document_scanner, cunning_document_scanner,
+  #   file_picker / receive_sharing_intent, quick_actions, play_install_referrer,
+  #   firebase_core + firebase_messaging, flutter_svg (via the DS), app_links.
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
+  # 05b illustration art is copied here untouched as illustration/<id>.svg and
+  # illustration/<id>-dark.svg (DS README "Illustration assets"). Not copied yet.
+  # assets:
+  #   - illustration/

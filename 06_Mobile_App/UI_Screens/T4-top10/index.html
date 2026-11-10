@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T4 Top 10 this month · Plix</title>
+<!-- Phase 06 slice 3 · T4 tier 4 (huge): top 10 this month. Full screen, no nav, the person's Tag is the hero (celebration.md, voice deck §4.10).
+     Art: 05b #98 t4-rank-hero (the podium with a burst where the app lays the live Tag chip: at 150,134 of 312 x 300, 70 tall, -8 deg), so any handle works. Share cards: the -slot cards with the live Tag (slots.json).
+     Real numbers only; never a rank below 10 shown as loss. One tap or Back dismisses; sharing is an offer, 9:16 first.
+     v=push: the push. v=share: the share-card sheet. Demo data only. -->
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/fonts.css">
+<link rel="stylesheet" href="../_shared/emoji.css">
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/tokens.css">
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/components.css">
+<link rel="stylesheet" href="../_shared/app.css">
+<link rel="stylesheet" href="../_shared/nav.css">
+<link rel="stylesheet" href="../_shared/pile.css">
+<link rel="stylesheet" href="../_shared/slice-3/s3.css">
+</head>
+<body>
+<script src="../_shared/icons.js"></script>
+<script src="../_shared/data.js"></script>
+<script src="../_shared/slice-3/data-s3.js"></script>
+<script src="../_shared/pages.js"></script>
+<script src="../_shared/nav.js"></script>
+<script src="../_shared/app.js"></script>
+<script src="../_shared/common.js"></script>
+<script src="../_shared/pile.js"></script>
+<script src="../_shared/slice-3/s3.js"></script>
+<script src="../_shared/slice-3/s60.js"></script>
+<script>
+  const { esc, icon, num } = P;
+  const { v, meTag, slotArt } = S3;
+  const dark = P.params.theme === 'dark';
+  const opt = (label, src, on) => `<li><button type="button" class="s3-card-opt px-sl px-focusable" role="radio" aria-checked="${on}" aria-label="${label}">${slotArt(src, meTag)}<span class="s3-card-opt__l">${icon('tick')}${label}</span></button></li>`;
+  const share = `<div class="app-overlay app-overlay--scrim app-overlay--bottom"><div class="px-sheet" role="dialog" aria-modal="true" aria-labelledby="sh-t">
+      <div class="px-sheet__handle" aria-hidden="true"></div>
+      <p class="px-sheet__title" id="sh-t">Share a card</p>
+      <p class="px-sheet__text">Your Tag and the number, nothing else.</p>
+      <ul class="s3-cards" role="radiogroup" aria-label="Card shape">${opt('Story 9:16', 't4-card-story-slot', true)}${opt('Post 4:5', 't4-card-feed-slot', false)}</ul>
+      <div class="s3-sheet-actions">${S3.btn('filled', 'Share', { icon: 'share', block: true, note: 'Android share sheet (SYS-share)' })}</div></div></div>`;
+  if (v === 'push') {
+    S60({ screen: 'T4', push: { title: "You're in this month's top 10", body: `Thank you, ${meTag.h}.` } });
+  } else {
+    S3.mount({
+      screen: 'T4', nav: null, overlay: v === 'share' ? share : '',
+      render: () => `
+        <button class="px-iconbtn px-sl px-focusable s3-close" aria-label="Close" data-back>${icon('close')}</button>
+        <section class="s3-huge${meTag.h.length > 14 ? ' s3-huge--long' : ''}" role="dialog" aria-modal="true" aria-labelledby="m-t" aria-describedby="m-b">
+          ${slotArt('t4-rank-hero', meTag, 's3-t4art')}
+          <h1 class="px-moment__head" id="m-t" dir="auto">You're in this month's top 10. Thank&nbsp;you, ${esc(meTag.h)}.</h1>
+          <p class="px-moment__body" id="m-b">Your notes helped people when it mattered.</p>
+          <p class="s3-huge__facts"><span>${P.helped(70)}</span><span>14 pts</span><span>#7 this month</span></p>
+          <div class="app-moment-actions">${S3.btn('filled', 'Share', { icon: 'share', block: true, go: '../T4-top10/index.html?v=share' })}${S3.btn('text', 'Not now', { block: true, attrs: ' data-back' })}</div>
+        </section>`,
+      back: '../S50-top-contributors/index.html'
+    });
+  }
+</script>
+</body>
+</html>

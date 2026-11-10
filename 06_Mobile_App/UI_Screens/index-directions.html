@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plix anchor screens · three directions (archive)</title>
+<!-- Phase 06 slice 0 review page. Three directions for S10, S12 and S30 side by side in phone frames. Demo data only. -->
+<link rel="stylesheet" href="../../03_Brand_Identity/shared/design-system/css/fonts.css">
+<link rel="stylesheet" href="_shared/emoji.css">
+<link rel="stylesheet" href="../../03_Brand_Identity/shared/design-system/css/tokens.css">
+<link rel="stylesheet" href="../../03_Brand_Identity/shared/design-system/css/components.css">
+<style>
+  html, body { margin: 0; background: var(--plix-background); color: var(--plix-ink); font-family: var(--plix-font-sans); }
+  body { overflow-x: hidden; }
+  .wrap { max-width: calc(var(--plix-space-14) * 17); margin: 0 auto; padding: var(--plix-space-9) var(--plix-inset-screen) var(--plix-space-14); }
+  h1 { margin: 0; max-width: 22ch; font: var(--plix-type-display-small-weight) var(--plix-type-display-small-size)/var(--plix-type-display-small-line) var(--plix-font-sans); letter-spacing: var(--plix-type-display-small-tracking); }
+  .lede { margin: var(--plix-space-4) 0 0; max-width: 62ch; color: var(--plix-ink-muted); font: var(--plix-type-body-large-weight) var(--plix-type-body-large-size)/var(--plix-type-body-large-line) var(--plix-font-sans); }
+  /* controls */
+  .controls { display: flex; flex-wrap: wrap; gap: var(--plix-space-5) var(--plix-space-8); align-items: end; margin: var(--plix-space-8) calc(var(--plix-inset-screen) * -1) 0;
+    padding: var(--plix-space-5) var(--plix-inset-screen); background: var(--plix-background); box-shadow: inset 0 calc(var(--plix-border-hairline) * -1) 0 var(--plix-line); }
+  .ctl { display: grid; gap: var(--plix-space-2); }
+  .ctl__l { color: var(--plix-ink-muted); font: var(--plix-type-label-medium-weight) var(--plix-type-label-medium-size)/var(--plix-type-label-medium-line) var(--plix-font-sans); }
+  .jump { display: flex; flex-wrap: wrap; gap: 0 var(--plix-space-2); margin-left: auto; }
+  /* the three ideas */
+  .dirs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--plix-space-8); margin-top: var(--plix-space-9); }
+  .dir { display: grid; align-content: start; gap: var(--plix-space-3); }
+  .dir__name { margin: 0; display: flex; flex-wrap: wrap; gap: var(--plix-space-3) var(--plix-space-4); align-items: baseline;
+    font: var(--plix-type-headline-small-weight) var(--plix-type-headline-small-size)/var(--plix-type-headline-small-line) var(--plix-font-sans); }
+  .dir__name small { color: var(--plix-ink-muted); font: var(--plix-type-title-medium-weight) var(--plix-type-title-medium-size)/var(--plix-type-title-medium-line) var(--plix-font-sans); }
+  .dir__idea { margin: 0; font: var(--plix-type-body-large-weight) var(--plix-type-body-large-size)/var(--plix-type-body-large-line) var(--plix-font-sans); }
+  .dir__why { margin: 0; color: var(--plix-ink-muted); font: var(--plix-type-body-medium-weight) var(--plix-type-body-medium-size)/var(--plix-type-body-medium-line) var(--plix-font-sans); }
+  .pick { justify-self: start; padding: var(--plix-space-1) var(--plix-space-4); border-radius: var(--plix-radius-chip); background: var(--plix-primary-container); color: var(--plix-on-primary-container);
+    font: var(--plix-type-label-medium-weight) var(--plix-type-label-medium-size)/var(--plix-type-label-medium-line) var(--plix-font-sans); }
+  /* one screen = one row of three phones */
+  .screen { margin-top: var(--plix-space-14); scroll-margin-top: var(--plix-space-14); }
+  .screen__head { display: flex; flex-wrap: wrap; gap: var(--plix-space-2) var(--plix-space-5); align-items: baseline; padding-bottom: var(--plix-space-6); box-shadow: inset 0 calc(var(--plix-border-hairline) * -1) 0 var(--plix-line); }
+  .screen__title { margin: 0; font: var(--plix-type-headline-medium-weight) var(--plix-type-headline-medium-size)/var(--plix-type-headline-medium-line) var(--plix-font-sans); }
+  .screen__note { margin: 0; color: var(--plix-ink-muted); font: var(--plix-type-body-medium-weight) var(--plix-type-body-medium-size)/var(--plix-type-body-medium-line) var(--plix-font-sans); }
+  .row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--plix-space-8); margin-top: var(--plix-space-7); }
+  .cell { min-width: 0; display: grid; align-content: start; gap: var(--plix-space-5); }
+  .cell__name { display: none; margin: 0; font: var(--plix-type-title-large-weight) var(--plix-type-title-large-size)/var(--plix-type-title-large-line) var(--plix-font-sans); }
+  .cell__open { justify-self: start; }
+  /* phone frame: real dp size, scaled down only when the column is narrower */
+  .phone { --s: 1; position: relative; width: calc(var(--fw) * var(--s)); height: calc(var(--fh) * var(--s)); }
+  .phone__body { position: absolute; top: 0; left: 0; transform: scale(var(--s)); transform-origin: 0 0; padding: var(--plix-space-4); border-radius: calc(var(--plix-radius-3xl) * 2);
+    background: var(--plix-neutral-900); box-shadow: 0 0 0 var(--plix-border-hairline) var(--plix-line-strong); }
+  .phone iframe { display: block; border: 0; border-radius: calc(var(--plix-radius-3xl) * 2 - var(--plix-space-4)); background: var(--plix-background); }
+  /* what each direction is built on */
+  .refs { display: grid; gap: var(--plix-space-4); margin: 0; padding: 0; list-style: none; }
+  .refs__h { margin: 0; color: var(--plix-ink-muted); font: var(--plix-type-label-medium-weight) var(--plix-type-label-medium-size)/var(--plix-type-label-medium-line) var(--plix-font-sans); }
+  .ref { display: grid; grid-template-columns: var(--plix-space-12) minmax(0, 1fr); gap: var(--plix-space-4); align-items: start; }
+  .ref a { display: block; border-radius: var(--plix-radius-thumbnail); }
+  .ref a:focus-visible { outline: var(--plix-state-focus-ring-width) solid var(--plix-focus); outline-offset: var(--plix-state-focus-ring-offset); }
+  .ref img { display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover; object-position: top; border-radius: var(--plix-radius-thumbnail); box-shadow: 0 0 0 var(--plix-border-hairline) var(--plix-line); background: var(--plix-surface-container); }
+  .ref__app { display: block; font: var(--plix-type-title-small-weight) var(--plix-type-title-small-size)/var(--plix-type-title-small-line) var(--plix-font-sans); }
+  .ref__took { display: block; margin-top: var(--plix-space-1); color: var(--plix-ink-muted); font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); }
+  .foot { margin-top: var(--plix-space-14); color: var(--plix-ink-muted); max-width: 70ch; font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); }
+  @media (min-width: 1100px) { .controls { position: sticky; top: 0; z-index: 5; } }
+  @media (max-width: 1099px) {
+    .dirs, .row { grid-template-columns: minmax(0, 1fr); }
+    .row { gap: var(--plix-space-10); }
+    .cell__name { display: block; }
+    .jump { margin-left: 0; }
+  }
+</style>
+</head>
+<body class="px-surface">
+<main class="wrap">
+  <h1>Library, Document and Explore, three ways</h1>
+  <p class="lede">Archive: the comparison Mikky picked from (he chose A, The pile, on 2026-11-05). The live board for A is <a href="index.html">index.html</a>.</p>
+  <p class="lede">Each direction is a full set of S10, S12 and S30. They differ in what leads: the pages themselves, the last class, or the course code. Every phone is live: scroll inside it, switch tabs, tap Scan or Add pages. All data is made up for the demo.</p>
+
+  <div class="controls" role="toolbar" aria-label="Preview settings">
+    <div class="ctl"><span class="ctl__l" id="l-theme">Theme</span><div class="px-seg" role="radiogroup" aria-labelledby="l-theme" data-ctl="theme"></div></div>
+    <div class="ctl"><span class="ctl__l" id="l-w">Width</span><div class="px-seg" role="radiogroup" aria-labelledby="l-w" data-ctl="w"></div></div>
+    <div class="ctl"><span class="ctl__l" id="l-state">State</span><div class="px-seg" role="radiogroup" aria-labelledby="l-state" data-ctl="state"></div></div>
+    <div class="ctl"><span class="ctl__l" id="l-data">Data</span><div class="px-seg" role="radiogroup" aria-labelledby="l-data" data-ctl="data"></div></div>
+    <nav class="jump" aria-label="Jump to screen">
+      <a class="px-btn px-btn--text px-sl px-focusable" href="#s10">S10</a><a class="px-btn px-btn--text px-sl px-focusable" href="#s12">S12</a><a class="px-btn px-btn--text px-sl px-focusable" href="#s30">S30</a></nav>
+  </div>
+
+  <section class="dirs" aria-label="The three directions" data-dirs></section>
+  <div data-screens></div>
+
+  <p class="foot">Reference screenshots come from the Phase 04 research set (04_UI_Research/Categorized_References) and are credited to the app they show. We took structure and patterns from them, never visuals. Phone frames show the screens at real dp size and scale down only when the window is too narrow. Scanned pages are drawn in code; the handwriting, course content, handles and universities are demo data.</p>
+</main>
+
+<script src="_shared/icons.js"></script>
+<script>
+  const R = '../../04_UI_Research/Categorized_References/';
+  const DIRS = [
+    { id: 'a', file: 'a-pile.html', name: 'The pile', idea: 'A document is a pile of its real pages that gets thicker after every class.',
+      why: 'A student sees at a glance which subject they have kept up with, and the pile growing is the reward for scanning.', pick: true },
+    { id: 'b', file: 'b-term.html', name: 'Class by class', idea: 'Time leads: the class you just had comes first, shown by its newest pages.',
+      why: 'Right after a lecture, the notes a student needs are already on top, with Add pages one tap away.' },
+    { id: 'c', file: 'c-index.html', name: 'The index', idea: 'Course code first and the page count in its own column, like a library catalogue.',
+      why: 'With eight or more courses, a student finds the one they want fastest, especially in exam week.' }
+  ];
+  const SCREENS = [
+    { id: 's10', dir: 'S10-library', title: 'S10 Library · Documents', note: 'Tab root. Folders, backup, sync state and the Scan button.' },
+    { id: 's12', dir: 'S12-document', title: 'S12 Document', note: 'The signature screen. Tap Add pages, then Scan, to watch 4 new pages land in the document.' },
+    { id: 's30', dir: 'S30-explore', title: 'S30 Explore', note: 'Search, Fresher shelf, For you, Popular this week, New. Works without an account.' }
+  ];
+  // [image, app, what we took] per direction and screen. Structure and patterns only.
+  const REFS = {
+    a: {
+      s10: [['library/06-library__genius-scan-genius-organise-backup.jpg', 'Genius Scan', 'A grid where each document shows its real first page.'],
+            ['library/06-library__goodreads-shelves.jpg', 'Goodreads', 'Shelves that show how much is on them. Here the height of the pile is the count.'],
+            ['library/06-library__onedrive-backup.jpg', 'OneDrive', 'Backup asked for once, as a card above the files.']],
+      s12: [['upload-scan/08-upload-scan__genius-scan-genius-multipage-pdf.jpg', 'Genius Scan', 'The document large, with its page count beside it.'],
+            ['content/06-library__play-books-family.jpg', 'Google Play Books', 'A row of facts between the title and the buttons.'],
+            ['upload-scan/06-library__onedrive-create.jpg', 'OneDrive', 'Add pages offers Scan or Import as a short choice.'],
+            ['content/07-content__google-docs-docs-edit-share.jpg', 'Google Docs', 'Document actions as one full list behind the more button.']],
+      s30: [['home/03-home__airbnb-book-homes-home.jpg', 'Airbnb', 'Search first, then named shelves that end.'],
+            ['home/05-search__goodreads-discover.jpg', 'Goodreads', 'A shelf of covers straight under the search.'],
+            ['home/03-home__quizlet-study-sets-home.jpg', 'Quizlet', 'Each set carries its type and size.']]
+    },
+    b: {
+      s10: [['home/04-navigation__classroom-todo.jpg', 'Google Classroom', 'What happened this week sits above everything else.'],
+            ['home/01-onboarding__coursera-start-today-intro.jpg', 'Coursera', 'The thing you were on, with one button to carry on.'],
+            ['library/04-navigation__files-by-google-files-browse-list.jpg', 'Files by Google', 'Items grouped under date headers.']],
+      s12: [['library/04-navigation__files-by-google-files-browse-list.jpg', 'Files by Google', 'Pages grouped under a header for each class.'],
+            ['upload-scan/08-upload-scan__genius-scan-genius-multipage-pdf.jpg', 'Genius Scan', 'The newest pages shown large.'],
+            ['content/07-content__internet-archive-item-page.png', 'Internet Archive', 'Where you are in a long document, as a page range.'],
+            ['upload-scan/06-library__onedrive-create.jpg', 'OneDrive', 'Add pages offers Scan or Import.']],
+      s30: [['home/03-home__airbnb-book-homes-home.jpg', 'Airbnb', 'Search first, then named shelves that end.'],
+            ['community/10-community__quizlet-study-together.jpg', 'Quizlet', 'The people behind the material stay visible.'],
+            ['community/07-content__goodreads-reviews.jpg', 'Goodreads', 'Each item led by the person who wrote it.']]
+    },
+    c: {
+      s10: [['library/03-home__google-drive-drive-home-suggested.jpg', 'Google Drive', 'Search pinned at the top, dense rows with an updated time.'],
+            ['library/06-library__genius-scan-genius-organise-backup.jpg', 'Genius Scan', 'Filter chips under the search.'],
+            ['library/05-search__play-books-search.jpg', 'Google Play Books', 'A count on the right of each row.'],
+            ['library/04-navigation__files-by-google-files-browse-categories.jpg', 'Files by Google', 'Size on every item.']],
+      s12: [['library/04-navigation__files-by-google-files-browse-list.jpg', 'Files by Google', 'A dense, even grid where every item is the same size.'],
+            ['library/06-library__scribd-everand-audiobooks.jpg', 'Everand', 'Actions as icon-over-label buttons in one row.'],
+            ['content/07-content__internet-archive-item-page.png', 'Internet Archive', 'The page number always visible in a long document.'],
+            ['library/06-library__pdf-reader-xodo-xodo-manage.jpg', 'Xodo', 'Plain-word actions.']],
+      s30: [['search/05-search__files-by-google-files-search.jpg', 'Files by Google', 'Chips under the field, then a short list with size in the meta.'],
+            ['search/05-search__google-drive-drive-search-chips.jpg', 'Google Drive', 'A chip shows the value it filters by.'],
+            ['search/05-search__khan-academy-khan-browse.jpg', 'Khan Academy', 'Subjects as a plain list you scan.']]
+    }
+  };
+  const CTL = {
+    theme: [['light', 'Light'], ['dark', 'Dark']],
+    w: [['360', '360 dp'], ['412', '412 dp']],
+    state: [['populated', 'Populated'], ['empty', 'Empty'], ['guest', 'Guest']],
+    data: [['demo', 'Demo'], ['worst', 'Worst case'], ['one', 'One']]
+  };
+  const HEIGHT = { 360: 800, 412: 915 };
+  const TICK = PlixIcons.tick;
+  const q = new URLSearchParams(location.search);
+  const S = { theme: q.get('theme') || 'light', w: q.get('w') || '360', state: q.get('state') || 'populated', data: q.get('data') || 'demo' };
+  Object.keys(S).forEach((k) => { if (!CTL[k].some(([v]) => v === S[k])) S[k] = CTL[k][0][0]; });
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+  const src = (sc, d) => `${sc.dir}/${d.file}?theme=${S.theme}&state=${S.state}&data=${S.data}`;
+
+  function controls() {
+    document.querySelectorAll('[data-ctl]').forEach((g) => {
+      const k = g.dataset.ctl;
+      g.innerHTML = CTL[k].map(([v, l]) => `<button class="px-seg__opt px-sl px-focusable" role="radio" aria-checked="${S[k] === v}" tabindex="${S[k] === v ? 0 : -1}" data-v="${v}">${TICK}${l}</button>`).join('');
+      g.querySelectorAll('[data-v]').forEach((b, i, all) => {
+        b.addEventListener('click', () => set(k, b.dataset.v));
+        b.addEventListener('keydown', (e) => {
+          const n = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+          if (!n) return;
+          e.preventDefault();
+          const t = all[(i + n + all.length) % all.length];
+          set(k, t.dataset.v);
+          g.querySelector(`[data-v="${t.dataset.v}"]`).focus();
+        });
+      });
+    });
+  }
+  function set(k, v) {
+    S[k] = v;
+    history.replaceState(null, '', `?${new URLSearchParams(S)}${location.hash}`);
+    document.documentElement.dataset.theme = S.theme;
+    controls();
+    if (k === 'w') sizeFrames();
+    document.querySelectorAll('[data-frame]').forEach((f) => {
+      const sc = SCREENS.find((x) => x.id === f.dataset.s), d = DIRS.find((x) => x.id === f.dataset.d);
+      f.src = src(sc, d);
+    });
+  }
+  function dirs() {
+    document.querySelector('[data-dirs]').innerHTML = DIRS.map((d) => `<div class="dir">
+      <h2 class="dir__name">${d.name} <small>Direction ${d.id.toUpperCase()}</small></h2>
+      ${d.pick ? '<span class="pick">Recommended</span>' : ''}
+      <p class="dir__idea">${d.idea}</p><p class="dir__why">${d.why}</p></div>`).join('');
+  }
+  function screens() {
+    document.querySelector('[data-screens]').innerHTML = SCREENS.map((sc) => `<section class="screen" id="${sc.id}" aria-labelledby="h-${sc.id}">
+      <div class="screen__head"><h2 class="screen__title" id="h-${sc.id}">${sc.title}</h2><p class="screen__note">${sc.note}</p></div>
+      <div class="row">${DIRS.map((d) => `<div class="cell">
+        <h3 class="cell__name">${d.name}</h3>
+        <div class="phone"><div class="phone__body"><iframe data-frame data-s="${sc.id}" data-d="${d.id}" title="${esc(`${sc.title}, ${d.name}`)}" loading="lazy" src="${src(sc, d)}"></iframe></div></div>
+        <a class="px-btn px-btn--text px-sl px-focusable cell__open" href="${src(sc, d)}" target="_blank" rel="noopener">Open full size</a>
+        <h4 class="refs__h">Built on</h4>
+        <ul class="refs">${REFS[d.id][sc.id].map(([img, app, took]) => `<li class="ref"><a href="${R}${img}" target="_blank" rel="noopener" aria-label="${esc(app)} reference screenshot"><img src="${R}${img}" alt="" loading="lazy"></a>
+          <span><span class="ref__app">${esc(app)}</span><span class="ref__took">${esc(took)}</span></span></li>`).join('')}</ul></div>`).join('')}</div></section>`).join('');
+  }
+  // real dp size; scale down only when the column is narrower than the phone
+  function sizeFrames() {
+    const fw = +S.w, fh = HEIGHT[S.w];
+    const pad = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--plix-space-4')) || 12;
+    document.querySelectorAll('.phone').forEach((p) => {
+      const W = fw + pad * 2, H = fh + pad * 2;
+      const s = Math.min(1, p.parentElement.clientWidth / W);
+      p.style.setProperty('--fw', `${W}px`); p.style.setProperty('--fh', `${H}px`); p.style.setProperty('--s', s);
+      const f = p.querySelector('iframe'); f.width = fw; f.height = fh;
+    });
+  }
+  document.documentElement.dataset.theme = S.theme;
+  controls(); dirs(); screens(); sizeFrames();
+  addEventListener('resize', sizeFrames);
+</script>
+</body>
+</html>

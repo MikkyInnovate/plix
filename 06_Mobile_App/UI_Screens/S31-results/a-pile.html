@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S31 Results · A The pile</title>
+<!-- Phase 06 slice 2 · Direction A "The pile". Demo data only.
+     Grounded in: Files by Google search (Category / Date dropdown chips under the field, size in every result's meta line),
+     Google Drive search chips (a chip shows its value once set: "Type ▾" becomes "Past questions"), Reddit (results stay plain rows). Structure only. -->
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/fonts.css">
+<link rel="stylesheet" href="../_shared/emoji.css">
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/tokens.css">
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/components.css">
+<link rel="stylesheet" href="../_shared/app.css">
+<link rel="stylesheet" href="../_shared/nav.css">
+<link rel="stylesheet" href="../_shared/pile.css">
+<link rel="stylesheet" href="../_shared/slice-2/s2.css">
+<style>
+  .px-appbar .px-search { flex: 1; min-width: 0; margin-right: var(--plix-space-2); }
+  .px-search.is-disabled { opacity: var(--plix-state-disabled-content); }
+  /* S31 filter, version C "In place" (review s31-menu): chips are tone with no outline; a near-black chip means a value is set. Choosing a chip turns the row into the filter's name plus its options; the results move down by transform. */
+  .app-chipwrap { padding-top: var(--plix-space-3); flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; align-items: center; }
+  .app-chipwrap::-webkit-scrollbar { display: none; }
+  .app-chipwrap .px-chip { flex: none; max-width: 100%; }
+  .app-chipwrap .chip__name { white-space: normal; text-wrap: balance; overflow-wrap: anywhere; text-align: left; }
+  .fchip { height: auto; min-height: var(--plix-chip-height); padding-block: var(--plix-space-2); background: var(--plix-surface-container-low); box-shadow: none; transition: transform var(--plix-nav-capsule-press-duration) var(--plix-ease-standard), background-color var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing), color var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing); }
+  .fchip > svg:last-child { margin-left: calc(var(--plix-space-1) * -1); transition: transform var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing); }
+  .fchip[aria-expanded="true"] > svg:last-child { transform: rotate(180deg); }
+  .fchip.is-set { background: var(--plix-inverse-surface); color: var(--plix-on-inverse-surface); }
+  .fchip:active { transform: scale(var(--plix-nav-capsule-press-scale)); }
+  .fchip.is-disabled, .fchip:disabled { opacity: var(--plix-state-disabled-content); pointer-events: none; }
+  .px-focusable.fchip:focus-visible, .px-focusable.fo-chip:focus-visible, .px-focusable.fo-head:focus-visible { outline-color: var(--plix-ink); }
+  .fr-wrap { position: relative; }
+  .fr-chips-host { transition: opacity var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing); }
+  .fr-wrap.is-open .fr-chips-host { opacity: 0; pointer-events: none; }
+  .fr-opts { position: absolute; inset: 0 0 auto 0; display: flex; flex-wrap: wrap; align-items: center; gap: var(--plix-space-5) var(--plix-space-4); padding: var(--plix-space-3) var(--plix-inset-screen) var(--plix-space-2); clip-path: inset(0 0 100% 0); transition: clip-path var(--sm-fall-dur) var(--sm-fall); }
+  .fr-opts.is-in { clip-path: inset(0 0 calc(var(--plix-space-5) * -1) 0); transition: clip-path var(--sm-trail-dur) var(--sm-trail); }
+  .fo-list { display: contents; }
+  .fo-head { appearance: none; border: 0; margin: 0; background: none; color: var(--plix-ink); cursor: pointer; display: inline-flex; align-items: center; gap: var(--plix-chip-gap); height: var(--plix-chip-height); padding: 0 var(--plix-space-1); flex: none; opacity: 0; border-radius: var(--plix-chip-radius); font: var(--plix-type-title-small-weight) var(--plix-type-title-small-size)/var(--plix-type-title-small-line) var(--plix-font-sans); transition: opacity var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing); }
+  .fo-head svg { width: var(--plix-chip-icon-size); height: var(--plix-chip-icon-size); transform: rotate(180deg); }
+  .fr-opts.is-in .fo-head { opacity: 1; }
+  .fo-chip[hidden] { display: none; }
+  .fo-chip { appearance: none; border: 0; margin: 0; cursor: pointer; flex: 0 1 auto; max-width: 100%; box-sizing: border-box; display: inline-flex; align-items: center; gap: var(--plix-chip-gap); min-height: var(--plix-chip-height); padding: var(--plix-space-2) var(--plix-chip-padding-x); border-radius: var(--plix-chip-radius); background: var(--plix-surface-container-low); color: var(--plix-ink); text-align: left; opacity: 0; transform: translateX(calc(var(--plix-space-4) * -1)); font: var(--plix-type-label-medium-weight) var(--plix-type-label-medium-size)/var(--plix-type-label-medium-line) var(--plix-font-sans); transition: opacity var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing), transform var(--sm-trail-dur) var(--sm-trail), background-color var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing), color var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing); }
+  .fr-opts.is-in .fo-chip { opacity: 1; transform: none; }
+  .fo-chip__l { min-width: 0; overflow-wrap: anywhere; }
+  .fo-chip svg { flex: none; width: var(--plix-chip-icon-size); height: var(--plix-chip-icon-size); }
+  .fo-chip[aria-checked="true"] { background: var(--plix-inverse-surface); color: var(--plix-on-inverse-surface); }
+  .fr-opts.is-in .fo-chip:active { transform: scale(var(--plix-nav-capsule-press-scale)); }
+  .fr-after { transition: transform var(--sm-trail-dur) var(--sm-trail); }
+  /* a long list (more than 8 options): one sideways row, a compact search first, so the panel stays two lines tall */
+  .fo-scroll { position: relative; flex: 0 0 100%; min-width: 0; display: flex; align-items: center; gap: var(--plix-space-4); overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; margin-inline: calc(var(--plix-inset-screen) * -1); padding: var(--plix-space-2) var(--plix-inset-screen); margin-block: calc(var(--plix-space-2) * -1); }
+  .fo-scroll::-webkit-scrollbar { display: none; }
+  .fo-scroll .fo-list { display: flex; align-items: center; gap: var(--plix-space-4); flex: none; }
+  .fo-scroll .fo-chip { flex: none; max-width: none; }
+  .fo-scroll .fo-chip__l { overflow-wrap: normal; white-space: nowrap; }
+  .fo-none { flex: none; color: var(--plix-ink-muted); padding: 0 var(--plix-space-4); font: var(--plix-type-body-medium-weight) var(--plix-type-body-medium-size)/var(--plix-type-body-medium-line) var(--plix-font-sans); }
+  @media (prefers-reduced-motion: reduce) {
+    .fr-opts, .fr-opts.is-in { clip-path: none; opacity: 0; transition: opacity var(--plix-motion-reduced-duration) var(--plix-motion-reduced-easing); }
+    .fr-opts.is-in { opacity: 1; }
+    .fo-chip, .fr-after, .fr-opts.is-in .fo-chip { transform: none; transition: none; }
+    .fo-head { transition: none; }
+    .fr-opts .fo-chip { opacity: 1; }
+    .fchip, .fchip > svg:last-child { transition: none; }
+    .fchip:active, .fr-opts.is-in .fo-chip:active { transform: none; }
+  }
+  .state { padding: var(--plix-space-8) var(--plix-inset-screen) 0; }
+  .s2-count { padding-top: var(--plix-space-4); }
+  .s2-list { padding-top: 0; }
+  .s2-list > .s31-others { padding-bottom: var(--plix-space-4); }
+  .px-banner--offline { margin-bottom: var(--plix-space-2); }
+</style>
+</head>
+<body>
+<script src="../_shared/icons.js"></script>
+<script src="../_shared/data.js"></script>
+<script src="../_shared/slice-2/s2-data.js"></script>
+<script src="../_shared/pages.js"></script>
+<script src="../_shared/nav.js"></script>
+<script src="../_shared/app.js"></script>
+<script src="../_shared/common.js"></script>
+<script src="../_shared/pile.js"></script>
+<script src="../_shared/universities.js"></script>
+<script src="../S02-studying/courses.js"></script>
+<script src="../_shared/slice-2/s2.js"></script>
+<script>
+  const { icon, esc, params, offline, loading, failed } = P;
+  const D = S2.D;
+  const empty = params.state === 'empty';
+  const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // What the student told us in onboarding (S04, S08). A question they answered loses its chip, and their own notes come first; nothing is ever hidden. A skipped question keeps its chip.
+  const asked = new URLSearchParams(location.search);
+  const [myUni, myUniShort] = (asked.get('myuni') || '').split('|');
+  const myLevel = asked.get('mylevel') || '';
+  const inMyUni = (r) => !!myUni && (r.uni === myUni || (!!myUniShort && r.uni === myUniShort));
+  // 300 level and Part 3 are the same year; anything typed only matches itself
+  const year = (s) => { const m = /^(\d)00 level$|^Part (\d)$/.exec(s || ''); return m ? m[1] || m[2] : s; };
+  const inMyLevel = (r) => !!myLevel && !!r.level && year(r.level) === year(myLevel);
+  const score = (r) => (inMyUni(r) ? 2 : 0) + (inMyLevel(r) ? 1 : 0);
+  const isMine = myUni ? inMyUni : inMyLevel;
+  const others = myUni ? 'From other schools' : 'From other levels';
+
+  // ---- the filters: what each result carries is what it is matched on ----
+  // Option lists are the app's own (Prototypes/wire.js OPTIONS for Subject, University, Level, Year; Type from S31). A result matches on its own fields:
+  // type, subject (or the subject of its spec), uni (full or short name), level (or the hundreds digit of its course code), year (a year, or a range that contains it, in `year` or the title).
+  const SUBJECT = { mth: 'Mathematics', sma: 'Mathematics', chm: 'Chemistry', phy: 'Physics', bio: 'Biology', csc: 'Computer Science', eco: 'Economics', gst: 'Use of English' };
+  // every degree programme from onboarding (S02), most common first, searchable by alias; the demo's subjects lead so their resources can be found
+  const REST_MAX = 12, COURSE_WORDS = new Map((window.PLIX_COURSES || []).map((c) => [c.title, [c.title, ...(c.aliases || [])].join(' ')]));
+  const courseOpts = () => [...new Set(['Mathematics', 'Chemistry', 'Physics', 'Biology', 'Computer Science', 'Economics', 'Use of English', ...(window.PLIX_COURSES || []).slice().sort((a, b) => (b.weight || 0) - (a.weight || 0)).map((c) => c.title)])];
+  const subjectOf = (r) => r.subject || SUBJECT[(r.spec || {}).subj] || '';
+  const levelOf = (r) => r.level || ((/\b([1-9])\d\d\b/.exec(r.code || '') || [])[1] ? `${/\b([1-9])\d\d\b/.exec(r.code)[1]}00 level` : '');
+  const inYears = (r, y) => { const t = (r.year || r.title || '').replace(/\u2060/g, ''), // titles carry invisible word joiners round the dash
+       m = /\b((?:19|20)\d\d)\s*[–-]\s*((?:19|20)\d\d)\b/.exec(t); return m ? +m[1] <= +y && +y <= +m[2] : new RegExp(`\\b${y}\\b`).test(t); };
+  const uniOpts = () => window.PLIX_UNIS.map((u) => u[0]);
+  const ALL = [
+    { id: 'type', name: 'Type', any: 'Any type', opts: () => ['Past questions', 'Lecture notes', 'Study materials', 'Textbook'], hit: (r, v) => r.type === v },
+    { id: 'subject', name: 'Course', any: 'Any course', opts: courseOpts, hit: (r, v) => subjectOf(r) === v },
+    { id: 'university', name: 'University', any: 'Any university', opts: uniOpts, hit: (r, v) => { const u = window.PLIX_UNIS.find((x) => x[0] === v); return r.uni === v || (!!u && !!u[1] && r.uni === u[1]); } },
+    { id: 'level', name: 'Level', any: 'Any level', opts: () => ['100 level', '200 level', '300 level', '400 level', '500 level'], hit: (r, v) => year(levelOf(r)) === year(v) },
+    { id: 'year', name: 'Year', any: 'Any year', opts: () => ['2026', '2025', '2024', '2023', '2022'], hit: (r, v) => inYears(r, v) }
+  ];
+  const FILTERS = ALL.filter((f) => !(f.id === 'university' && myUni) && !(f.id === 'level' && myLevel));
+  const value = {};
+  if (S2.v === 'filtered') value.type = 'Past questions';
+  const byId = (id) => FILTERS.find((f) => f.id === id);
+  const optionsOf = (f) => [f.any].concat(f.opts());
+  const isChosen = (f, label) => (value[f.id] || f.any) === label;
+  const fold = (t) => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  const wordsOf = (f, o) => { const u = f.id === 'university' && window.PLIX_UNIS.find((x) => x[0] === o); if (u) return fold([u[0], u[1], u[2], u[3], ...(u[4] || [])].join(' ')); const c = f.id === 'subject' && COURSE_WORDS.get(o); return fold(c || o); };
+
+  const view = () => {
+    const found = D.results.filter((r) => FILTERS.every((f) => !value[f.id] || f.hit(r, value[f.id])));
+    const list = myUni || myLevel ? found.slice().sort((a, b) => score(b) - score(a)) : found;
+    return { list, boundary: myUni || myLevel ? list.findIndex((r) => !isMine(r)) : -1 };
+  };
+  const rowsHtml = (v) => v.list.map((r, i) => (i === v.boundary ? `<p class="s2-count s31-others">${others}</p>` : '') + S2.resRow(r)).join('');
+
+  const chipHtml = (f) => {
+    const v = value[f.id], long = f.opts().length > 8, dis = offline || failed;
+    return `<button class="px-chip fchip px-focusable ${v ? 'is-set' : ''} ${dis ? 'is-disabled' : ''}" aria-haspopup="${long ? 'true' : 'menu'}" aria-expanded="false" aria-label="${esc(f.name)}${v ? `: ${esc(v)}` : ''}" ${offline ? 'disabled aria-describedby="off-why"' : failed ? 'disabled' : ''} data-filter="${f.id}"><span class="chip__name">${esc(v || f.name)}</span>${icon('down')}</button>`;
+  };
+  const chips = () => `<div class="fr-wrap"><div class="fr-chips-host"><div class="app-chipwrap" role="group" aria-label="Filters" data-s2-top data-chips>${FILTERS.map(chipHtml).join('')}</div></div><div class="fr-opts" hidden></div></div>`;
+  const offlineState = () => `<div class="px-empty px-empty--compact state">${P.art('s30-offline')}<p class="px-empty__head" id="off-why">Connect to the internet to search Explore.</p></div>`;
+  const errorState = () => `<div class="px-empty px-empty--compact state"><p class="px-empty__head">Search didn’t load.</p><p class="px-empty__body">Check your connection, then try again.</p>
+      <div class="px-empty__actions"><button class="px-btn px-btn--outlined px-sl px-focusable" data-note="Retry">${icon('refresh')}Retry</button></div></div>`;
+  const noResults = () => `<div class="px-empty px-empty--compact state">${P.art('s31-no-results')}<p class="px-empty__head">Nobody has shared this yet. Be the first.</p>
+      <div class="px-empty__actions"><button class="px-btn px-btn--outlined px-sl px-focusable" data-note="Scanner (S20)">${icon('scan')}Scan</button><button class="px-btn px-btn--outlined px-sl px-focusable" data-note="Import (S22)">${icon('fileImport')}Import</button></div></div>`;
+  const resHtml = () => {
+    if (loading) return `<div class="s2-list" role="status" aria-label="Loading results">${S2.skelRow().repeat(4)}</div>`;
+    if (offline) return offlineState();
+    if (failed) return errorState();
+    if (empty) return noResults();
+    const v = view();
+    return v.list.length ? `<p class="s2-count">${P.pl(v.list.length, 'result', 'results')}</p><div class="s2-list">${rowsHtml(v)}</div>` : noResults();
+  };
+
+  // ---- motion: a CSS easing and duration from a spring token (the nav's springs, borrowed; see shared/TOKEN-REQUESTS.md) ----
+  function spring(response, damping) {
+    const w0 = 2 * Math.PI / (response / 1000), z = damping, wd = z < 1 ? w0 * Math.sqrt(1 - z * z) : 0;
+    const x = (t) => z < 1 ? 1 - Math.exp(-z * w0 * t) * (Math.cos(wd * t) + (z * w0 / wd) * Math.sin(wd * t)) : 1 - (1 + w0 * t) * Math.exp(-w0 * t);
+    let T = 0.05; for (let t = 0.05; t < 2; t += 0.005) { if (Math.abs(1 - x(t)) > 0.001) T = t + 0.005; }
+    const pts = []; const N = 48;
+    for (let i = 0; i <= N; i++) { const q = i / N; pts.push(`${x(q * T).toFixed(4)} ${(q * 100).toFixed(1)}%`); }
+    return { ease: `linear(${pts.join(', ')})`, dur: Math.round(T * 1000) };
+  }
+  const cs = getComputedStyle(document.documentElement);
+  const tok = (name) => parseFloat(cs.getPropertyValue(name).trim());
+  const SPR = {
+    trail: spring(tok('--plix-spring-nav-lens-trail-response'), tok('--plix-spring-nav-lens-trail-damping')), // opening and travelling: almost no overshoot
+    fall: spring(tok('--plix-spring-nav-scan-fall-response'), tok('--plix-spring-nav-scan-fall-damping'))     // closing: critically damped
+  };
+  const rootStyle = document.documentElement.style;
+  Object.keys(SPR).forEach((k) => { rootStyle.setProperty(`--sm-${k}`, SPR[k].ease); rootStyle.setProperty(`--sm-${k}-dur`, `${SPR[k].dur}ms`); });
+  const nextFrame = (fn) => requestAnimationFrame(() => requestAnimationFrame(fn));
+  const px = (name) => { const probe = document.createElement('div'); probe.style.cssText = `position:absolute;width:var(${name});visibility:hidden`; document.body.appendChild(probe); const w = probe.getBoundingClientRect().width; probe.remove(); return w; };
+
+  const chipOf = (f) => document.querySelector(`[data-filter="${f.id}"]`);
+  const refreshChip = (f) => { const el = chipOf(f); if (el) el.outerHTML = chipHtml(f); };
+  // keep the tapped chip whole inside the sideways row
+  function revealChip(chip) {
+    const row = chip.closest('.app-chipwrap'); if (!row) return;
+    const r = row.getBoundingClientRect(), c = chip.getBoundingClientRect(), pad = px('--plix-inset-screen');
+    if (c.left < r.left + pad) row.scrollLeft -= r.left + pad - c.left;
+    else if (c.right > r.right - pad) row.scrollLeft += c.right - (r.right - pad);
+  }
+
+  let open = null;
+  function wireMenu(el, f) {
+    const items = () => [...el.querySelectorAll('[role="menuitemradio"]')].filter((b) => !b.hidden);
+    // one search on this page (Mikky n090): while a long filter is open, the top bar searches it, then gets its query back
+    const find = f.opts().length > 8 ? document.querySelector('.px-appbar .px-search input') : null;
+    const ac = new AbortController(), on = { signal: ac.signal }, q0 = find ? find.value : '', ph0 = find ? find.placeholder : '';
+    if (find) { find.value = ''; find.placeholder = f.id === 'university' ? 'Search universities' : 'Search courses'; }
+    el.__borrowed = !!find;
+    el.__giveBack = () => { ac.abort(); if (find) { find.value = q0; find.placeholder = ph0; } };
+    el.addEventListener('keydown', (e) => {
+      const list = items(); const i = list.indexOf(document.activeElement);
+      const go = (n) => { e.preventDefault(); e.stopPropagation(); list[(n + list.length) % list.length]?.focus(); };
+      if (e.key === 'ArrowDown' || e.key === 'ArrowRight') go(i + 1);
+      else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') go(i - 1);
+      else if (e.key === 'Home') go(0);
+      else if (e.key === 'End') go(list.length - 1);
+      else if (e.key === 'Tab') { e.preventDefault(); close({ focus: true }); }
+    });
+    if (find) find.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown') { e.preventDefault(); e.stopPropagation(); items()[0]?.focus(); }
+      else if (e.key === 'Enter') { e.preventDefault(); const hit = items().find((b) => b.dataset.opt !== f.any); if (hit && find.value.trim()) choose(f, hit.dataset.opt); }
+    }, on);
+    el.addEventListener('click', (e) => { const b = e.target.closest('[data-opt]'); if (!b || !el.contains(b)) return; e.stopPropagation(); choose(f, b.dataset.opt); });
+    if (find) {
+      const opts = [...el.querySelectorAll('[data-opt]')], none = el.querySelector('.fo-none'), scroller = el.querySelector('.fo-scroll');
+      const keys = opts.map((b) => wordsOf(f, b.dataset.opt));
+      find.addEventListener('input', () => {
+        const q = fold(find.value.trim()); let any = false;
+        opts.forEach((b, i) => { const isAny = b.dataset.opt === f.any, hit = isAny ? !q : q ? keys[i].includes(q) : i <= REST_MAX || b.getAttribute('aria-checked') === 'true'; b.hidden = !hit; any = any || (hit && !isAny); }); // while searching, the matches come first and Any waits. At rest a very long list shows only its first few
+        none.hidden = any || !q; scroller.scrollLeft = 0;
+      }, on);
+      if (opts.length > REST_MAX + 1) find.dispatchEvent(new Event('input'));
+    }
+  }
+  function focusChosen(el) {
+    const c = el.querySelector('[aria-checked="true"]') || el.querySelector('[role^="menuitem"]');
+    const sc = el.querySelector('.fo-scroll');
+    if (c && sc) sc.scrollLeft = c.dataset.opt === optionsOf(open.f)[0] ? 0 : Math.max(0, c.offsetLeft - (sc.clientWidth - c.offsetWidth) / 2); // a set value comes into view; Any leaves the search where it is
+    c?.focus({ preventScroll: true });
+  }
+  function choose(f, label) {
+    value[f.id] = label === f.any ? undefined : label;
+    close({ focus: true, chose: true });
+  }
+  function close(o = {}) {
+    if (!open) return;
+    const cur = open; open = null;
+    const chip = chipOf(cur.f);
+    if (chip) chip.setAttribute('aria-expanded', 'false');
+    cur.teardown();
+    if (o.chose) { refreshChip(cur.f); const c = chipOf(cur.f); if (c) revealChip(c); applyFilter(); } // a longer value must stay whole on screen
+    if (o.focus) { const c = chipOf(cur.f); c?.focus({ preventScroll: true }); }
+  }
+
+  // the results sit below the panel and move by transform, so layout changes once
+  function moveResults(apply) {
+    const a = document.querySelector('.fr-after');
+    const before = a.getBoundingClientRect().top;
+    apply();
+    a.style.transition = 'none'; a.style.transform = 'none';
+    const d = before - a.getBoundingClientRect().top;
+    if (REDUCE || !d) { a.style.transition = ''; a.style.transform = ''; return; }
+    a.style.transform = `translateY(${d}px)`; a.getBoundingClientRect();
+    a.style.transition = ''; a.style.transform = '';
+  }
+  function openInline(f, chip) {
+    const wrap = document.querySelector('.fr-wrap'), old = wrap.querySelector('.fr-opts'), hostRow = wrap.querySelector('.app-chipwrap');
+    const panel = old.cloneNode(false); old.replaceWith(panel); // a fresh node each open, so its menu wiring never doubles up
+    panel.hidden = false; panel.className = 'fr-opts';
+    const c0 = chip.getBoundingClientRect();
+    const all = optionsOf(f), long = f.opts().length > 8;
+    const chipsHtml = all.map((label) => {
+      const on = isChosen(f, label);
+      return `<button class="fo-chip px-focusable" role="menuitemradio" aria-checked="${on}" data-opt="${esc(label)}">${on ? icon('tick') : ''}<span class="fo-chip__l" dir="auto">${esc(label)}</span></button>`;
+    }).join('');
+    const list = `<div class="fo-list" role="menu" aria-label="${esc(f.name)}">${chipsHtml}</div>`;
+    panel.innerHTML = `<button class="fo-head px-focusable" type="button" data-head aria-label="Close ${esc(f.name)}">${esc(f.name)}${icon('down')}</button>` +
+      (long ? `<div class="fo-scroll">${list}<span class="fo-none" hidden>No match</span></div>` : list);
+    panel.style.setProperty('--n', all.length);
+    hostRow.inert = true;
+    moveResults(() => { wrap.classList.add('is-open'); wrap.style.minHeight = `${panel.offsetHeight}px`; });
+    const head = panel.querySelector('[data-head]');
+    if (!REDUCE) {
+      const h = head.getBoundingClientRect();
+      head.animate([{ transform: `translate(${c0.left - h.left}px, ${c0.top - h.top}px)` }, { transform: 'none' }], { duration: SPR.trail.dur, easing: SPR.trail.ease });
+    }
+    wireMenu(panel, f);
+    head.addEventListener('click', (e) => { e.stopPropagation(); close({ focus: true }); });
+    nextFrame(() => panel.classList.add('is-in'));
+    const teardown = () => {
+      panel.__giveBack();
+      const rect = head.getBoundingClientRect();
+      panel.classList.remove('is-in');
+      hostRow.inert = false;
+      moveResults(() => { wrap.classList.remove('is-open'); wrap.style.minHeight = ''; });
+      const live = chipOf(f);
+      if (!REDUCE && live) { const c = live.getBoundingClientRect(); head.animate([{ transform: 'none' }, { transform: `translate(${c.left - rect.left}px, ${c.top - rect.top}px)` }], { duration: SPR.fall.dur, easing: SPR.fall.ease }); }
+      setTimeout(() => { if (!open) { panel.hidden = true; panel.innerHTML = ''; } }, REDUCE ? 170 : SPR.fall.dur + 40);
+    };
+    return { el: panel, teardown };
+  }
+  function openMenu(f, chip) {
+    if (open) { const same = open.f === f; close({ focus: same }); if (same) return; }
+    chip.setAttribute('aria-expanded', 'true');
+    open = Object.assign({ f }, openInline(f, chip));
+    focusChosen(open.el);
+  }
+
+  // tap outside closes and swallows the tap, so a card under it doesn't open
+  document.addEventListener('click', (e) => {
+    if (!open) return;
+    const t = e.target;
+    if (open.el.contains(t)) return;
+    const box = open.el.__borrowed && t.closest?.('.px-appbar .px-search');
+    if (box) { // the top bar is this filter's search right now, so using it doesn't close the panel
+      if (t.closest('.px-search__clear')) { e.preventDefault(); e.stopPropagation(); const i = box.querySelector('input'); i.value = ''; i.dispatchEvent(new Event('input', { bubbles: true })); i.focus(); }
+      return;
+    }
+    e.stopPropagation(); e.preventDefault();
+    close({ focus: true });
+  }, true);
+  document.addEventListener('keydown', (e) => {
+    if (open && e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close({ focus: true }); }
+  }, true);
+
+  // ---- real filtering: the list is swapped in place and eases in, so the chip row, the page and the nav stay put ----
+  const bindRes = (root, notes) => {
+    root.querySelectorAll('[data-res]').forEach((b) => b.addEventListener('click', () => S2.go('S32')));
+    if (notes) root.querySelectorAll('[data-note]').forEach((b) => b.addEventListener('click', () => P.note(b.dataset.note)));
+  };
+  function applyFilter() {
+    const host = document.querySelector('.fr-res'), live = document.querySelector('[data-live]');
+    host.innerHTML = resHtml(); bindRes(host, true); window.PlixPages && PlixPages.hydrate(host); // pages draw as they come near
+    const n = view().list.length;
+    live.textContent = n ? P.pl(n, 'result', 'results') : 'No results';
+    host.getAnimations().forEach((a) => a.cancel());
+    host.animate([{ opacity: 0.4 }, { opacity: 1 }], { duration: tok(REDUCE ? '--plix-motion-reduced-duration' : '--plix-motion-state-change-duration'), easing: REDUCE ? 'linear' : cs.getPropertyValue('--plix-motion-state-change-easing').trim() || 'ease' });
+  }
+
+  P.mount({
+    screen: 'S31', dir: 'a',
+    render: () => `
+      <div class="app-bar"><div class="px-appbar"><button class="px-iconbtn px-sl px-focusable" aria-label="Back to Explore" data-back>${icon('back')}</button>
+        <label class="px-search ${offline ? 'is-disabled' : ''}"><span class="vh">Search Explore</span>${icon('search')}<input type="search" value="${esc(empty ? 'MTH 299 field trip report' : D.query)}" dir="auto" ${offline ? 'disabled aria-describedby="off-why"' : ''}><button class="px-iconbtn px-search__clear px-sl px-focusable" type="button" aria-label="Clear search">${icon('close')}</button></label></div></div>
+      ${offline ? P.offlineBanner() : ''}
+      ${chips()}
+      <div class="fr-after"><p class="vh" role="status" aria-live="polite" data-live></p><div class="fr-res">${resHtml()}</div><div class="app-pad"></div></div>`,
+    after: () => {
+      S2.noFab(); // core mount lights Explore for S31–S34
+      document.querySelector('[data-back]').addEventListener('click', () => P.go('S30'));
+      bindRes(document, false);
+      FILTERS.forEach((f) => { if (value[f.id]) { const c = chipOf(f); if (c) revealChip(c); } }); // a value already set shows whole on load
+      document.querySelector('[data-chips]').addEventListener('click', (e) => {
+        const b = e.target.closest('[data-filter]'); if (!b || b.disabled) return;
+        openMenu(byId(b.dataset.filter), b);
+      });
+      if (S2.v === 'menu') { const b = chipOf(byId('type')); openMenu(byId('type'), b); document.activeElement.blur(); }
+    }
+  });
+</script>
+</body>
+</html>

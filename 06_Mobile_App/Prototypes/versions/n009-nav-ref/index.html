@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>n009 · Scan above the nav · Plix</title>
+<link rel="icon" href="data:,">
+<!-- n009 (2026-11-08), round 3: today's locked nav (E1 capsule, G1 lens, M1 slide, white Scan) with only its layout changed: the capsule centred and
+     Scan floating above it (S1 right, S2 centre, S3 on the edge). Preview only: _shared, nav.js/nav.css, the screens, proto.js and the DS are untouched.
+     The phone runs the real S10, S30, S50 and S60 pages (?proto=1) in frames, as n007-look does; n9.js hides their own nav and draws these over them.
+     Rounds 1 and 2 (R1-R3, the grey pill and Orchid Scan) were dropped by Mikky; their code paths stay in n9.js but aren't in the switcher. -->
+<link rel="stylesheet" href="../../../../03_Brand_Identity/shared/design-system/css/fonts.css">
+<link rel="stylesheet" href="../../../UI_Screens/_shared/emoji.css">
+<link rel="stylesheet" href="../../../../03_Brand_Identity/shared/design-system/css/tokens.css">
+<link rel="stylesheet" href="../../../../03_Brand_Identity/shared/design-system/css/components.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&display=swap"> <!-- lint-ok: Inter for this preview only (OFL, Google Fonts), as n007-look loads it; the DS font switch is another agent's job -->
+<link rel="stylesheet" href="n9.css">
+</head>
+<body class="px-surface n9">
+<main class="n9-grid">
+  <section class="n9-stage" aria-label="Preview">
+    <div class="n9-fit" id="fit">
+      <div class="n9-phone" id="phone">
+        <div class="n9-screen" id="screen">
+          <div class="r-nav" id="nav"></div>
+          <div class="n9-toast" id="toast" role="status"></div>
+          <div class="n9-home" aria-hidden="true"><i></i></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <aside class="n9-panel" aria-label="Controls">
+    <header class="n9-head">
+      <h1>Scan above the nav</h1>
+      <p>Today's nav as glass across the whole bottom: a Liquid Glass capsule (iOS 26 recipe), labelled tabs, an Orchid glass droplet behind the active one, and Scan in the same glass floating above it. Tap the tabs and scroll the phone.</p>
+    </header>
+
+    <div class="n9-ctl">
+      <p class="n9-label" id="l-v">Version</p>
+      <div class="px-seg px-seg--block" role="radiogroup" aria-labelledby="l-v" data-ctl="v"></div>
+      <p class="n9-why" id="why-v"></p>
+    </div>
+
+    <div class="n9-ctl">
+      <div class="n9-two">
+        <div>
+          <p class="n9-label" id="l-theme">Theme</p>
+          <div class="px-seg px-seg--block" role="radiogroup" aria-labelledby="l-theme" data-ctl="theme"></div>
+        </div>
+        <div>
+          <p class="n9-label" id="l-w">Width</p>
+          <div class="px-seg px-seg--block" role="radiogroup" aria-labelledby="l-w" data-ctl="w"></div>
+        </div>
+      </div>
+      <div class="n9-row">
+        <p class="n9-label" id="l-slow">Slow motion ×4</p>
+        <span class="px-switch"><input type="checkbox" role="switch" class="px-switch__input" id="slow" aria-labelledby="l-slow"><span class="px-switch__track"></span><span class="px-switch__thumb" data-icon="tick"></span></span>
+      </div>
+      <div class="n9-row">
+        <p class="n9-label" id="l-rm">Reduced motion</p>
+        <span class="px-switch"><input type="checkbox" role="switch" class="px-switch__input" id="rm" aria-labelledby="l-rm"><span class="px-switch__track"></span><span class="px-switch__thumb" data-icon="tick"></span></span>
+      </div>
+      <div class="n9-acts">
+        <button type="button" class="px-btn px-btn--outlined px-sl px-focusable" id="to-end">Scroll to the end</button>
+        <button type="button" class="px-btn px-btn--text px-sl px-focusable" id="to-top">Back to the top</button>
+      </div>
+      <p class="n9-why">Scroll to the end shows the last row clearing the bar. Reduced motion here previews the setting: no movement, a 150 ms fade.</p>
+    </div>
+
+    <section class="n9-pick" aria-labelledby="pick-h">
+      <h2 id="pick-h">My pick: S1</h2>
+      <p>The capsule takes the whole bottom with four even tabs, so it no longer looks cramped in the middle, and it never reflows when Scan hides on Leaderboard and Me. Scan sits under the right thumb, its right edge on the capsule's, in the same glass, so the two read as one family. S2 floats over the middle of the reading column and leaves a gap when it hides. S3 still shares the capsule's row and makes the tabs slide on every switch to Leaderboard or Me.</p>
+      <p class="n9-why"><b>Glass:</b> the Liquid Glass recipe (04_UI_Research/liquid-glass-spec.md). The capsule is white 84 → 76 % (dark: grey-900 66 → 74 %) over blur(10px) saturate(180%) brightness(1.05 / 0.9). It has a bright top-left angular rim, 1 dp specular lines, a bevel glow with a bottom shade for thickness, a faint hairline and today's soft shadow. The tint is 4 points over the recipe so page text never reads through the labels. Scan is the same <code>.lg-button</code> and glows from under the finger on press. Reduced transparency and Increase Contrast make it solid.</p>
+      <p class="n9-why"><b>Active:</b> the icon doesn't change colour; the lens does. Orchid 600 stained glass at 88 %, with a sheen in the top 40 % only, and no backdrop blur of its own (no glass on glass). The white Fill glyph and label on it hold 5.09:1 at worst. Rest icons are ink and labels are grey-700 (dark: grey-200). The badge flips to white on the droplet, and the focus ring sits just outside it.</p>
+      <p class="n9-why"><b>Size:</b> 68 dp tall, the full width minus 16 dp gutters; at 402 that's four 89.5 × 56 pill lenses holding a 24 dp glyph over a 12 px medium label (Library, Explore, Leaderboard, Me), inset 6 so the corners stay concentric. Scan doesn't shrink on scroll. Lists end 24 dp above Scan.</p>
+      <p class="n9-why"><b>Needs logging:</b> glass, the Orchid droplet and labels reverse three logged nav exceptions ("opaque white", "no blur", "Fill glyph on a grey lens, icon-only"). They need token requests before they ship.</p>
+    </section>
+  </aside>
+</main>
+
+<section class="n9-strip" aria-labelledby="strip-h">
+  <h2 id="strip-h">At rest, side by side</h2>
+  <p class="n9-why">Same width, same theme, on Library. Today first, for comparison.</p>
+  <div id="cells"></div>
+</section>
+
+<script src="../../../UI_Screens/_shared/icons.js"></script>
+<script src="n9.js"></script>
+</body>
+</html>

@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S04 Which university? · Slice 1</title>
+<!-- Phase 06 slice 1 · S04 Q3. Layout: n006-s04 version C "Search first" (Mikky picked 2026-11-08), from Prototypes/versions/n006-s04/?v=c, in the S02 B+ frame (PM 2026-11-08):
+     a plain back arrow, title and subtitle, a compact search with the whole list under it, Skip bottom-left, Continue bottom-right.
+     Refs: Wise "Choose a currency" (search on top, long list with a short-name mark), Files by Google (field stays pinned). The confirm row and Not listed row are our own.
+     Real institution names, used as examples. Crests: crests/ (copied from n006-s04; sources and licence status in crests/SOURCES.md). PROTOTYPE ONLY: see HANDOFF-slice-1.md. -->
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/fonts.css">
+<link rel="stylesheet" href="../_shared/emoji.css">
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/tokens.css">
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/components.css">
+<link rel="stylesheet" href="../_shared/app.css">
+<link rel="stylesheet" href="../_shared/nav.css">
+<link rel="stylesheet" href="../_shared/pile.css">
+<link rel="stylesheet" href="../_shared/slice-1/s1.css">
+</head>
+<body>
+<script src="../_shared/icons.js"></script>
+<script src="../_shared/data.js"></script>
+<script src="../_shared/pages.js"></script>
+<script src="../_shared/nav.js"></script>
+<script src="../_shared/app.js"></script>
+<script src="../_shared/common.js"></script>
+<script src="../_shared/pile.js"></script>
+<script src="../_shared/slice-1/s1.js"></script>
+<script src="../_shared/slice-1/s41.js"></script>
+<script src="../_shared/slice-1/doc.js"></script>
+<script src="../_shared/universities.js"></script>
+<script>
+(() => {
+  // S04 Q3 · Which university? C "Search first" (n006-s04). Variants: default · results · short · picked · nomatch · notlisted · offline · edit · worst
+  // window.S04.update(state) draws the list, hint and confirm row from { q, picked, offline }; S04.rise / S04.unpick animate a pick into and out of the confirm row.
+  // The A–Z rail (B "Magnifier", n012, Mikky 2026-11-08) is makeRail() below; update() re-syncs it, and window.S04.rail exposes it to the prototype.
+  // The prototype (Prototypes/wire.js SETUP.S04) keeps the state and calls these on every tap and keystroke.
+  const { v, btn, ib } = S1;
+  const { esc, icon } = P;
+  const edit = v === 'edit';
+  const EASE_OUT = 'cubic-bezier(0.23, 1, 0.32, 1)';
+  const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ---------- data: real institutions (name, short name, city, country, extra search words). The list ships with the app, so search works offline. ----------
+  const RAW = window.PLIX_UNIS;
+  // real crests (crests/SOURCES.md, prototype only): Wikipedia infobox, Wikimedia Commons or the university's own site, trimmed + resized only. The rest keep the monogram.
+  const CREST = { 'Addis Ababa University': 'aau', 'Ahmadu Bello University, Zaria': 'abu', 'Ain Shams University': 'asu', 'Babcock University': 'babcock', 'Cairo University': 'cairo',
+    'Kenyatta University': 'ku', 'Kwame Nkrumah University of Science and Technology': 'knust', 'Lagos State University': 'lasu', 'Nnamdi Azikiwe University': 'unizik', 'Peking University': 'pku',
+    'Stellenbosch University': 'su', 'Université Cheikh Anta Diop de Dakar': 'ucad', 'University College London': 'ucl', 'University of Cape Town': 'uct', 'University of Dar es Salaam': 'udsm',
+    'University of Delhi': 'du', 'University of Ghana': 'ug', 'University of Lagos': 'unilag', 'University of Nairobi': 'uon', 'University of Pretoria': 'up',
+    'University of the Witwatersrand, Johannesburg': 'wits', 'University of Toronto': 'uoft', 'University of Zambia': 'unza',
+    'Ashesi University': 'ashesi', 'Lagos Business School': 'lbs', 'Makerere University': 'mak', 'Obafemi Awolowo University, Ile-Ife': 'oau', 'Strathmore University': 'strathmore',
+    'University of Cape Coast': 'ucc', 'University of Ibadan': 'ui', 'University of Ilorin': 'unilorin', 'University of Nigeria, Nsukka': 'unn', 'University of Port Harcourt': 'uniport', 'University of Rwanda': 'ur' };
+  const STOP = new Set(['of', 'the', 'de', 'and', 'university', 'université', 'school', 'college']);
+  const norm = (s) => String(s).normalize('NFD').replace(/[̀-ͯ⁠]/g, '').toLowerCase();
+  const compact = (s) => norm(s).replace(/[^a-z0-9]/g, '');
+  // the normalised string + a map back to the original indices, so a highlight lands on the real letters (accents included)
+  const normMap = (str) => { let n = ''; const map = []; for (let i = 0; i < str.length; i++) { for (const ch of norm(str[i])) { n += ch; map.push(i); } } return { n, map }; };
+  // a word joiner after each hyphen so "Ile-Ife" never breaks at the hyphen (norm() drops it, so search is unaffected)
+  const UNIS = RAW.map(([n0, s, c0, k, a = []], i) => {
+    const n = n0.replace(/-/g, '-⁠'), c = c0.replace(/-/g, '-⁠');
+    const key = n.replace(/^University of (the )?/, '').replace(/^Université /, '');
+    const words = key.split(/[\s,]+/).filter((w) => w && !STOP.has(w.toLowerCase()));
+    const sc = s.replace(/\s/g, '');
+    const mono = sc && sc.length <= 4 ? sc : words.length > 1 ? words[0][0] + words[1][0] : words[0].slice(0, 2);
+    return { id: 'u' + i, name: n0, n, s, c, k, a, key, L: norm(key).charAt(0).toUpperCase(), mono, crest: CREST[n0] ? `crests/${CREST[n0]}.png` : '' };
+  }).sort((x, y) => x.key.localeCompare(y.key));
+  const uById = (id) => UNIS.find((u) => u.id === id);
+  const byShort = (s) => UNIS.find((u) => u.s === s);
+
+  // ranks: exact short name, then a name or short name that starts with it, then inside a name, then the city or country, then every word somewhere
+  function search(q) {
+    const qn = norm(q).trim().replace(/\s+/g, ' '), qc = qn.replace(/[^a-z0-9]/g, '');
+    if (!qc) return null;
+    const out = [];
+    for (const u of UNIS) {
+      const r = { u, score: 99, n: null, s: false, m: null };
+      const nm = normMap(u.n), ni = nm.n.indexOf(qn);
+      if (ni >= 0) { r.n = [nm.map[ni], nm.map[ni + qn.length - 1] + 1]; r.score = Math.min(r.score, ni === 0 || /[\s,(-]/.test(nm.n[ni - 1]) ? 1 : 2); }
+      const sc = compact(u.s);
+      if (sc && sc.startsWith(qc) && (qc.length >= 2 || sc.length === 1)) { r.s = true; r.score = Math.min(r.score, sc === qc ? 0 : 1); }
+      if (qc.length >= 2 && u.a.some((a) => compact(a).startsWith(qc))) r.score = Math.min(r.score, 1);
+      const meta = `${u.c}, ${u.k}`, mm = normMap(meta), mi = mm.n.indexOf(qn);
+      if (mi >= 0 && qn.length >= 2) { r.m = [mm.map[mi], mm.map[mi + qn.length - 1] + 1]; r.score = Math.min(r.score, 3); }
+      if (r.score === 99) { const toks = qn.split(' '), hay = norm(`${u.n} ${u.s} ${meta} ${u.a.join(' ')}`); if (toks.length > 1 && toks.every((t) => hay.includes(t))) r.score = 4; }
+      if (r.score < 99) out.push(r);
+    }
+    return out.sort((a, b) => a.score - b.score || a.u.key.localeCompare(b.u.key));
+  }
+  const hl = (text, rg) => rg ? `${esc(text.slice(0, rg[0]))}<b class="s04-hit">${esc(text.slice(rg[0], rg[1]))}</b>${esc(text.slice(rg[1]))}` : esc(text);
+
+  // ---------- markup ----------
+  const same = (a, b) => !!a && !!b && (a.id ? a.id === b.id : !!a.custom && !!b.custom && norm(a.custom) === norm(b.custom));
+  const tile = (u) => u.crest ? `<span class="s04-mono has-crest" aria-hidden="true"><img class="s04-crest" src="${esc(u.crest)}" alt="" width="32" height="32" decoding="async" draggable="false"><span class="s04-mono__t">${esc(u.mono)}</span></span>`
+    : `<span class="s04-mono" aria-hidden="true">${esc(u.mono)}</span>`;
+  const metaOf = (u, r) => `${u.s ? (r?.s ? `<b class="s04-hit">${esc(u.s)}</b>` : esc(u.s)) + ' · ' : ''}${hl(`${u.c}, ${u.k}`, r?.m)}`;
+  const check = `<span class="s04-check" aria-hidden="true">${icon('checkCircleFill')}</span>`;
+  const layer = '<span class="s04-layer" aria-hidden="true"><i class="s04-ink"></i></span>';
+  const inner = (u, r) => `${layer}${tile(u)}<span class="s04-body"><span class="s04-title" dir="auto">${hl(u.n, r?.n)}</span><span class="s04-meta">${metaOf(u, r)}</span></span>${check}`;
+  const customInner = (t, asPick) => `${layer}<span class="s04-mono" aria-hidden="true">${icon('plus')}</span><span class="s04-body"><span class="s04-title" dir="auto">${asPick ? esc(t) : `Not listed? Use “${esc(t)}”`}</span>` +
+    `<span class="s04-meta">${asPick ? 'Not listed yet · kept as you typed it' : 'Kept as you typed it. We add it to the list.'}</span></span>${check}`;
+  // first: the first row of its letter in the full list carries data-l, the A–Z rail's jump target (the rail reads the sections from this markup)
+  const row = (u, r, pk, first) => { const on = same(pk, { id: u.id }); return `<button type="button" class="s04-row px-focusable ${r ? 'is-search' : ''} ${on ? 'is-selected' : ''}" role="radio" aria-checked="${on}" data-id="${u.id}"${first ? ` data-l="${u.L}"` : ''}>${inner(u, r)}</button>`; };
+  const customRow = (t, pk) => { const on = same(pk, { custom: t }); return `<button type="button" class="s04-row s04-row--add px-focusable ${on ? 'is-selected' : ''}" role="radio" aria-checked="${on}" data-custom="${esc(t)}">${customInner(t, false)}</button>`; };
+  function listHtml(st) {
+    const res = search(st.q || ''), pk = st.picked;
+    if (!res) return `<div class="s04-list">${UNIS.map((u, i) => row(u, null, pk, i === 0 || UNIS[i - 1].L !== u.L)).join('')}</div>`;
+    const t = st.q.trim();
+    // Not listed only when nothing matches, so a fragment never goes to the A04 queue (inspector #13)
+    if (!res.length) return `<p class="s04-none" role="status">${icon('search')}<span>No university matches “${esc(t)}” yet.</span></p><div class="s04-list">${customRow(t, pk)}</div>`;
+    return `<p class="s04-count" role="status">${res.length === 1 ? '1 result' : `${res.length} results`}</p><div class="s04-list">${res.map((r) => row(r.u, r, pk)).join('')}</div>`;
+  }
+  const cardInner = (pk) => pk?.custom ? customInner(pk.custom, true) : pk ? inner(uById(pk.id)) : '';
+
+  // ---------- states ----------
+  const UNILAG = { id: byShort('UNILAG').id }, KNUST = { id: byShort('KNUST').id };
+  const STATES = {
+    default: { q: '' }, results: { q: 'lag', focus: true }, short: { q: 'knust', focus: true }, picked: { q: '', picked: UNILAG },
+    nomatch: { q: 'Kwara Poly', focus: true }, notlisted: { q: 'Kwara Poly', picked: { custom: 'Kwara Poly' } }, offline: { q: 'ife', offline: true, focus: true },
+    edit: { q: '', picked: UNILAG }, worst: { q: 'technology', picked: KNUST }
+  };
+  const st0 = { picked: null, offline: false, focus: false, ...(STATES[v] || STATES.default) };
+
+  const $ = (s) => document.querySelector(s);
+  const main = () => $('.s1-main');
+  // the list re-draws in place; rows that stay glide to their new place, new rows fade in (FLIP, 220 ms ease-out, measured from what's on screen, so it can be interrupted)
+  function update(st, o = {}) {
+    const list = $('#s04-list'); if (!list) return;
+    if (window.S04) Object.assign(window.S04, { q: st.q || '', picked: st.picked || null });
+    const sc = $('.s1-scroll'), flip = o.flip && !reduced();
+    const before = new Map();
+    if (flip) list.querySelectorAll('[data-id]').forEach((el) => before.set(el.dataset.id, el.getBoundingClientRect().top));
+    const html = listHtml(st);
+    if (html !== list._html) { list.innerHTML = html; list._html = html; }
+    $('#s04-hint').hidden = !!(st.q || '').trim();
+    dock(st);
+    const go = $('.s1-foot .px-btn--filled'); if (go) go.disabled = !st.picked;
+    if (flip) {
+      const box = sc.getBoundingClientRect();
+      list.querySelectorAll('[data-id]').forEach((el) => {
+        const t1 = el.getBoundingClientRect().top; if (t1 > box.bottom) return;
+        const t0 = before.get(el.dataset.id);
+        if (t0 == null) el.animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 180, easing: EASE_OUT });
+        else if (Math.abs(t0 - t1) > 0.5 && t0 < box.bottom) el.animate([{ transform: `translateY(${t0 - t1}px)` }, { transform: 'none' }], { duration: 220, easing: EASE_OUT });
+      });
+    }
+    // results start right under the pinned search, never half-way down a scrolled list
+    if (o.flip) { const h = $('.s04-head').offsetHeight; if (sc.scrollTop > h) sc.scrollTop = h; }
+    stuck();
+    rail?.sync(); // the A–Z rail re-reads its sections, and hides while search results show
+  }
+  function dock(st) {
+    const d = $('#s04-dock'); if (!d) return;
+    d.hidden = true; return; // Mikky 2026-11-08: the pick stays selected in place in the list, no confirm row above Continue
+    if (st.picked) { const c = $('#s04-card'), h = cardInner(st.picked); if (c._html !== h) { c.innerHTML = h; c._html = h; } }
+  }
+  function stuck() { const sc = $('.s1-scroll'), s = $('.s04-stick'); if (sc && s) s.classList.toggle('is-stuck', sc.scrollTop >= $('.s04-head').offsetHeight - 1); }
+
+  // a small spring (Apple's response + damping), interruptible: a new target keeps the current velocity
+  function springTo(el, to, { from, response = 0.4, damping = 1, onDone } = {}) {
+    let s = el._sp;
+    if (!s) { const f = from || to; s = el._sp = { x: f.x, y: f.y, vx: 0, vy: 0, raf: 0 }; }
+    Object.assign(s, { to, onDone, k: (2 * Math.PI / response) ** 2, c: (4 * Math.PI * damping) / response });
+    if (s.raf) return;
+    let last = performance.now();
+    const tick = (now) => {
+      const dt = Math.min(0.05, (now - last) / 1000); last = now;
+      const n = Math.max(1, Math.ceil(dt * 240)), h = dt / n;
+      for (let i = 0; i < n; i++) for (const a of ['x', 'y']) { const vv = 'v' + a; s[vv] += (-s.k * (s[a] - s.to[a]) - s.c * s[vv]) * h; s[a] += s[vv] * h; }
+      const done = Math.abs(s.x - s.to.x) < 0.25 && Math.abs(s.y - s.to.y) < 0.25 && Math.abs(s.vx) < 4 && Math.abs(s.vy) < 4;
+      if (done) { s.x = s.to.x; s.y = s.to.y; }
+      el.style.transform = `translate3d(${s.x}px, ${s.y}px, 0)`;
+      if (done) { s.raf = 0; el._sp = null; const cb = s.onDone; if (cb) cb(); return; }
+      s.raf = requestAnimationFrame(tick);
+    };
+    s.raf = requestAnimationFrame(tick);
+  }
+  const rel = (r) => { const m = main().getBoundingClientRect(); return { x: r.left - m.left, y: r.top - m.top, w: r.width }; };
+  // the picked row rises into the confirm row above Continue on a spring (a fresh pick mid-flight takes over). Reduced motion: a 150 ms cross-fade.
+  function rise(st, el) {
+    // the pick stays in place: the row turns selected and its check pops in (spring-ish 200 ms; reduced motion: no motion)
+    update(st);
+    const ck = document.querySelector('#s04-list .is-selected .s04-check');
+    if (ck && !reduced()) ck.animate([{ opacity: 0, transform: 'scale(0.6)' }, { opacity: 1, transform: 'scale(1.08)', offset: 0.7 }, { opacity: 1, transform: 'none' }], { duration: 220, easing: EASE_OUT });
+    return;
+  }
+  function riseToDock(st, el) { // old confirm-row motion, kept unused for reference
+    const d = $('#s04-dock'), wasOpen = !d.hidden;
+    d.getAnimations().forEach((a) => a.cancel());
+    document.querySelectorAll('.s04-fly').forEach((c) => { c.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 120, fill: 'forwards' }).onfinish = () => c.remove(); });
+    const rr = el && el.isConnected ? rel(el.getBoundingClientRect()) : null; // measured before the list re-draws the tapped row
+    update(st);
+    const card = $('#s04-card');
+    if (reduced() || !rr) {
+      card.style.visibility = '';
+      (wasOpen ? card : d).animate([{ opacity: 0 }, { opacity: 1 }], { duration: 150, easing: 'linear' });
+      return;
+    }
+    // fly from where the tapped row was
+    const cr = rel(card.getBoundingClientRect());
+    card.style.visibility = 'hidden';
+    const fly = card.cloneNode(true); fly.removeAttribute('id'); fly.classList.add('s04-fly'); fly.style.visibility = ''; fly.setAttribute('aria-hidden', 'true');
+    Object.assign(fly.style, { left: `${cr.x}px`, top: `${cr.y}px`, width: `${cr.w}px` });
+    const from = { x: rr.x - cr.x, y: rr.y - cr.y };
+    fly.style.transform = `translate3d(${from.x}px, ${from.y}px, 0)`;
+    main().appendChild(fly);
+    if (!wasOpen) d.animate([{ transform: 'translateY(100%)' }, { transform: 'none' }], { duration: 300, easing: EASE_OUT });
+    const pk = st.picked;
+    springTo(fly, { x: 0, y: 0 }, { from, response: 0.48, damping: 0.82, onDone: () => { if (same(S04.picked, pk)) card.style.visibility = ''; fly.remove(); } });
+  }
+  function unpick(st) {
+    const d = $('#s04-dock');
+    document.querySelectorAll('.s04-fly').forEach((c) => c.remove());
+    $('#s04-card').style.visibility = '';
+    update({ ...st, picked: null }); d.hidden = false; // the list loses its selection now; the confirm row slides away behind the footer
+    const a = reduced() ? d.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 150, easing: 'linear', fill: 'forwards' })
+      : d.animate([{ transform: 'none' }, { transform: 'translateY(100%)' }], { duration: 200, easing: EASE_OUT, fill: 'forwards' });
+    a.onfinish = () => { if (!S04.picked) { d.hidden = true; $('.s1-foot')?.classList.remove('s04-foot--dock'); } a.cancel(); };
+  }
+
+  // ---------- the A–Z rail: B "Magnifier" (n012-s04-index, Mikky picked 2026-11-08) ----------
+  // Only the letters that exist (from key, the name without "University of"), read from the list markup (each letter's first row carries data-l).
+  // A 32 dp gutter right of the rows; the rail's hit area is 44 dp, so it ends where a row's check ends. Touch or drag: letters near the finger swell and
+  // arc out like a dock (a Gaussian of the distance, σ 1.1 letters, 0.86–2.2× the pitch, the stack anchored under the finger), a 48 dp glass lens sits
+  // behind the letter under it, and the list glides with the finger (a spring on the scroll offset over a column↔scroll map with letter i's centre at its
+  // first row; the last letters, which can't reach the top, share the final stretch). Release settles on 0.36 s / 0.86. A tick per new letter while dragging.
+  // A vertical role="slider", one tab stop after the search: arrows, Page Up/Down (±5), Home/End or a letter key; keyboard jumps snap and never buzz.
+  // Hidden while search results show. Reduce motion: no swell, instant jumps, a static glass bubble beside the thumb (150 ms linear fades).
+  // Springs are Apple's response + damping, integrated per frame and re-targeted from the live value (interruptible), transform and opacity only.
+  // The rAF loop runs only while a spring moves and sleeps when they settle. Flutter notes: Prototypes/versions/n012-s04-index/HANDOFF.md (B).
+  let rail = null;
+  function makeRail() {
+    const D = document, sc = $('.s1-scroll'), stick = $('.s04-stick'), host = $('#s04-list');
+    const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+    const tok = (name) => parseFloat(getComputedStyle(D.documentElement).getPropertyValue(name)) || 0;
+    const Z = {}; // token sizes in px, read once (custom properties come back unresolved, so the composed ones are summed here, as in s1.css)
+    const sizes = () => { if (Z.hit) return; const s9 = tok('--plix-space-9'), s5 = tok('--plix-space-5'); Object.assign(Z, { gut: s9, hit: s9 + s5, s5, s4: tok('--plix-space-4'), pitch: tok('--plix-space-6') || 16, bub: tok('--plix-space-13') }); };
+    const COUNT = {}; UNIS.forEach((u) => { COUNT[u.L] = (COUNT[u.L] || 0) + 1; });
+    const stat = { ticks: 0, letters: [], cur: 0, active: -1, held: false };
+
+    // springs: one rAF loop drives all of them and stops when the last one settles
+    const live = new Set(); let raf = 0, last = 0;
+    const sp = (x) => ({ x, v: 0, to: x, k: 0, c: 0 });
+    function go(s, to, response, damping) {
+      if (reduced()) return snap(s, to);
+      s.to = to; s.k = (2 * Math.PI / response) ** 2; s.c = (4 * Math.PI * damping) / response; live.add(s); kick();
+    }
+    function snap(s, to) { s.x = s.to = to; s.v = 0; live.delete(s); kick(); }
+    function kick() { if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } }
+    function frame(now) {
+      const dt = Math.min(0.05, (now - last) / 1000); last = now;
+      const n = Math.max(1, Math.ceil(dt * 240)), h = dt / n;
+      for (const s of live) {
+        for (let i = 0; i < n; i++) { s.v += (-s.k * (s.x - s.to) - s.c * s.v) * h; s.x += s.v * h; }
+        if (Math.abs(s.x - s.to) < 0.002 * Math.max(1, Math.abs(s.to)) + 0.01 && Math.abs(s.v) < 0.05 * Math.max(1, Math.abs(s.to))) { s.x = s.to; s.v = 0; live.delete(s); }
+      }
+      render();
+      raf = live.size ? requestAnimationFrame(frame) : 0;
+    }
+    // a fade that starts from what's on screen (cancelled after reading), so a quick re-touch never jumps
+    function fade(el, on, { from = 0.86, out = 0.94 } = {}) {
+      const cs = getComputedStyle(el), o0 = +cs.opacity, t0 = cs.transform, rm = reduced();
+      el.getAnimations().forEach((a) => a.cancel());
+      const to = on ? { opacity: 1, transform: 'none' } : { opacity: 0, transform: rm ? 'none' : `scale(${out})` };
+      const start = { opacity: o0, transform: rm ? 'none' : (o0 < 0.01 && on ? `scale(${from})` : t0) };
+      el.animate([start, to], { duration: rm ? 150 : on ? 180 : 150, easing: rm ? 'linear' : EASE_OUT, fill: 'forwards' });
+    }
+    const tick = () => { stat.ticks++; try { navigator.vibrate?.(5); } catch (x) { /* not allowed yet */ } };
+
+    // the rail (fixed on the screen edge; it lives in the pinned search so the DOM order is search, rail, rows) and the Reduce motion bubble
+    const el = D.createElement('div');
+    el.className = 's04-rail';
+    el.setAttribute('role', 'slider'); el.setAttribute('aria-orientation', 'vertical'); el.setAttribute('aria-label', 'Jump to letter');
+    el.tabIndex = 0;
+    el.innerHTML = '<div class="s04-lens" aria-hidden="true"><div class="s04-lens__in s04-glass"></div></div><div class="s04-rail__col" aria-hidden="true"></div>';
+    stick.appendChild(el);
+    const col = el.querySelector('.s04-rail__col'), lens = el.querySelector('.s04-lens'), lensIn = lens.firstElementChild;
+    const bub = D.createElement('div');
+    bub.className = 's04-bub'; bub.setAttribute('aria-hidden', 'true');
+    bub.innerHTML = '<div class="s04-bub__in s04-glass"><span class="s04-bub__l"></span></div>';
+    stick.appendChild(bub);
+    const bubIn = bub.firstElementChild, bubL = bubIn.firstElementChild;
+
+    let secs = [], searching = false, els = [], letters = '';
+    const valText = (i) => `${secs[i].L}, ${secs[i].n} ${secs[i].n === 1 ? 'university' : 'universities'}`;
+    function build() {
+      const ls = secs.map((s) => s.L).join('');
+      if (ls === letters) return;
+      letters = ls; stat.letters = secs.map((s) => s.L);
+      col.innerHTML = secs.map((s) => `<span class="s04-rail__l">${s.L}</span>`).join('');
+      els = [...col.children].map((e) => ({ el: e, dx: sp(0), dy: sp(0), s: sp(1) }));
+      el.setAttribute('aria-valuemin', '0'); el.setAttribute('aria-valuemax', String(secs.length - 1));
+    }
+
+    // geometry in screen px: the column is centred in the list area under the pinned search, and always below where the search sits at rest
+    const G = { top: 0, h: 0, p: 16, colTop: 0, colH: 0, right: 0 };
+    function measure() {
+      if (!secs.length) return;
+      sizes();
+      const s = sc.getBoundingClientRect(), stickH = stick.offsetHeight, head = $('.s04-head');
+      const r0 = s.top + head.offsetTop + head.offsetHeight + stickH + Z.s4, r1 = s.bottom - Z.s4, n = secs.length;
+      G.p = Math.min(Z.pitch, Math.floor((r1 - r0) / n));
+      G.colH = G.p * n; G.top = r0; G.h = r1 - r0;
+      G.colTop = Math.round(r0 + (r1 - r0 - G.colH) / 2);
+      G.right = D.documentElement.clientWidth;
+      Object.assign(el.style, { top: `${G.top}px`, height: `${G.h}px` });
+      Object.assign(col.style, { top: `${G.colTop - G.top}px`, height: `${G.colH}px` });
+      els.forEach((o, i) => { o.el.style.top = `${i * G.p}px`; o.el.style.height = `${G.p}px`; });
+      knots(); render();
+    }
+    // a letter's jump target: its first row flush under the pinned search (layout offsets, so the page's own FLIP transforms don't count)
+    function targetOf(i) {
+      let e = secs[i].el, y = 0;
+      while (e && e !== sc) { y += e.offsetTop; e = e.offsetParent; }
+      return clamp(Math.round(y - stick.offsetHeight), 0, sc.scrollHeight - sc.clientHeight);
+    }
+    // the column (t, 0..1, letter i's centre at i / (n − 1)) ↔ the scroll offset, piecewise linear
+    let K = [];
+    function knots() {
+      const n = secs.length, max = sc.scrollHeight - sc.clientHeight;
+      K = [];
+      for (let i = 0; i < n; i++) { const y = targetOf(i); if (y >= max - 0.5) break; K.push([n > 1 ? i / (n - 1) : 0, y]); }
+      K.push([1, max]);
+      if (K[0][0] > 0) K.unshift([0, 0]);
+    }
+    function tToScroll(t) {
+      for (let i = 1; i < K.length; i++) if (t <= K[i][0]) { const [t0, y0] = K[i - 1], [t1, y1] = K[i]; return y0 + (t1 > t0 ? (t - t0) / (t1 - t0) : 0) * (y1 - y0); }
+      return K[K.length - 1][1];
+    }
+    function scrollToT(y) {
+      for (let i = 1; i < K.length; i++) if (y <= K[i][1]) { const [t0, y0] = K[i - 1], [t1, y1] = K[i]; return t0 + (y1 > y0 ? (y - y0) / (y1 - y0) : 0) * (t1 - t0); }
+      return 1;
+    }
+    const n1 = () => Math.max(1, secs.length - 1);
+
+    let drag = null, active = -1, kbd = false;
+    const bubY = sp(0); let bubOn = false;
+    const lensX = sp(0), lensY = sp(0); let lensOn = false;
+    const scrollS = sp(0); let scrollOn = false;
+    const stopGlide = () => { scrollOn = false; live.delete(scrollS); };
+
+    function setActive(i, haptic) {
+      if (i === active) return;
+      const had = active >= 0;
+      if (had && els[active]) els[active].el.classList.remove('is-on');
+      active = i; stat.active = i;
+      if (i < 0) return;
+      els[i]?.el.classList.add('is-on');
+      el.setAttribute('aria-valuenow', String(i)); el.setAttribute('aria-valuetext', valText(i));
+      bubL.textContent = secs[i].L;
+      if (had && haptic) tick();
+    }
+    const letterY = (i) => G.colTop + (i + 0.5) * G.p;
+    function render() {
+      if (!secs.length) return;
+      bub.style.transform = `translate3d(${G.right - Z.hit - Z.s5 - Z.bub}px, ${bubY.x - Z.bub / 2}px, 0)`; // 64 dp, 12 dp left of the hit area
+      for (const o of els) o.el.style.transform = (o.dx.x || o.dy.x || o.s.x !== 1) ? `translate3d(${o.dx.x}px, ${o.dy.x}px, 0) scale(${o.s.x})` : '';
+      lens.style.transform = `translate3d(${lensX.x}px, ${lensY.x}px, 0)`;
+      if (scrollOn) { sc.scrollTop = scrollS.x; if (!live.has(scrollS)) scrollOn = false; }
+    }
+
+    // the magnifier
+    const B = { S: 2.2, sigma: 1.1, squeeze: 0.86, bulge: 44 };
+    // dock layout: each letter takes p × (squeeze .. S) by its closeness to the finger, stacked in order, then shifted so the point under the finger stays put
+    function dock(yc) {
+      const n = secs.length, p = G.p, g = [], y = [];
+      let acc = 0;
+      for (let j = 0; j < n; j++) {
+        const d = ((j + 0.5) * p - yc) / p; g[j] = Math.exp(-(d * d) / (2 * B.sigma * B.sigma));
+        const h = p * (B.squeeze + (B.S - B.squeeze) * g[j]); y[j] = acc + h / 2; acc += h;
+      }
+      const f = clamp((yc - p / 2) / p, 0, n - 1), j0 = Math.floor(f), j1 = Math.min(n - 1, j0 + 1), fr = f - j0;
+      const shift = yc - (y[j0] + (y[j1] - y[j0]) * fr);
+      return { g, y: y.map((v) => v + shift) };
+    }
+    function at(y, first) {
+      if (reduced()) { // no swell: step letter by letter, jump instantly, a static bubble beside the thumb
+        const i = clamp(Math.floor((y - G.colTop) / G.p), 0, secs.length - 1);
+        if (i === active && !first) return;
+        setActive(i, !first); sc.scrollTop = targetOf(i);
+        if (!bubOn) { bubOn = true; fade(bubIn, true); }
+        snap(bubY, letterY(i));
+        return;
+      }
+      const n = secs.length, H = G.colH, p = G.p, yc = clamp(y - G.colTop, p / 2, H - p / 2);
+      const t = clamp((yc - p / 2) / ((H - p) || 1), 0, 1), i = Math.round(t * n1());
+      setActive(i, !first);
+      const L = dock(yc);
+      for (let j = 0; j < n; j++) {
+        const o = els[j], base = (j + 0.5) * p;
+        go(o.dx, -B.bulge * L.g[j], 0.24, 0.9); go(o.dy, L.y[j] - base, 0.24, 0.9); go(o.s, 1 + (B.S - 1) * L.g[j], 0.24, 0.9);
+      }
+      const lx = Z.hit - Z.gut / 2 - B.bulge * L.g[i], ly = G.colTop - G.top + L.y[i]; // rail coordinates (the lens's centre)
+      if (!lensOn) { snap(lensX, lx); snap(lensY, ly); lensOn = true; fade(lensIn, true, { from: 0.6 }); }
+      else { go(lensX, lx, 0.2, 1); go(lensY, ly, 0.2, 1); }
+      if (!scrollOn) { snap(scrollS, sc.scrollTop); scrollOn = true; }
+      go(scrollS, tToScroll(t), 0.22, 1);
+    }
+    function end() {
+      for (const o of els) { go(o.dx, 0, 0.36, 0.86); go(o.dy, 0, 0.36, 0.86); go(o.s, 1, 0.36, 0.86); }
+      if (lensOn) { lensOn = false; fade(lensIn, false, { out: 0.7 }); }
+      if (bubOn) { bubOn = false; fade(bubIn, false); }
+    }
+
+    // pointer: touch, pen and mouse; capture keeps the drag when the finger leaves the rail
+    el.addEventListener('pointerdown', (e) => {
+      if (drag || searching || (e.pointerType === 'mouse' && e.button !== 0)) return;
+      e.preventDefault(); // no focus ring, no text selection, no scroll
+      try { el.setPointerCapture(e.pointerId); } catch (x) { /* synthetic */ }
+      if (kbd) endKbd();
+      measure();
+      drag = { id: e.pointerId }; stat.held = true;
+      el.classList.add('is-held');
+      at(e.clientY, true);
+    });
+    el.addEventListener('pointermove', (e) => { if (drag && e.pointerId === drag.id) at(e.clientY, false); });
+    const up = (e) => {
+      if (!drag || (e && e.pointerId !== drag.id)) return;
+      drag = null; stat.held = false;
+      el.classList.remove('is-held');
+      end();
+      if (active >= 0 && els[active]) els[active].el.classList.remove('is-on');
+      active = -1; stat.active = -1; spy();
+    };
+    el.addEventListener('pointerup', up);
+    el.addEventListener('pointercancel', up);
+    el.addEventListener('lostpointercapture', up);
+    // a touch or wheel on the list itself takes over from a glide still settling
+    sc.addEventListener('touchstart', (e) => { if (!el.contains(e.target)) stopGlide(); }, { passive: true });
+    sc.addEventListener('wheel', stopGlide, { passive: true });
+
+    // keyboard: a vertical slider; changes snap (no motion) and never buzz
+    function kbdGo(i) {
+      i = clamp(i, 0, secs.length - 1);
+      if (!kbd) { kbd = true; el.classList.add('is-kbd'); }
+      if (reduced()) {
+        setActive(i, false);
+        if (!bubOn) { bubOn = true; bubIn.getAnimations().forEach((a) => a.cancel()); bubIn.style.opacity = 1; }
+        snap(bubY, letterY(i));
+      } else {
+        at(letterY(i), true);
+        for (const o of els) { snap(o.dx, o.dx.to); snap(o.dy, o.dy.to); snap(o.s, o.s.to); }
+        snap(lensX, lensX.to); snap(lensY, lensY.to); lensIn.getAnimations().forEach((a) => a.cancel()); lensIn.style.opacity = 1;
+        stopGlide();
+      }
+      sc.scrollTop = targetOf(i);
+      kick();
+    }
+    function endKbd() {
+      if (!kbd) return;
+      kbd = false; el.classList.remove('is-kbd');
+      if (bubOn) { bubOn = false; bubIn.getAnimations().forEach((a) => a.cancel()); bubIn.style.opacity = ''; }
+      for (const o of els) { snap(o.dx, 0); snap(o.dy, 0); snap(o.s, 1); }
+      lensOn = false; lensIn.getAnimations().forEach((a) => a.cancel()); lensIn.style.opacity = '';
+      if (active >= 0 && els[active]) els[active].el.classList.remove('is-on');
+      active = -1; stat.active = -1; spy();
+    }
+    el.addEventListener('keydown', (e) => {
+      if (searching || !secs.length) return;
+      const cur = kbd && active >= 0 ? active : stat.cur;
+      const map = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1, PageDown: 5, PageUp: -5 };
+      let i = null;
+      if (e.key in map) i = cur + map[e.key];
+      else if (e.key === 'Home') i = 0;
+      else if (e.key === 'End') i = secs.length - 1;
+      else if (/^[a-z]$/i.test(e.key) && !e.metaKey && !e.ctrlKey && !e.altKey) { const k = secs.findIndex((s) => s.L === e.key.toUpperCase()); if (k < 0) return; i = k; }
+      else if (e.key === 'Escape' && kbd) { endKbd(); return; }
+      else return;
+      e.preventDefault();
+      kbdGo(i);
+    });
+    el.addEventListener('blur', endKbd);
+
+    // scroll: the current letter (ink) follows the list
+    function spy() {
+      if (!secs.length || searching) return;
+      const k = clamp(Math.round(scrollToT(sc.scrollTop) * n1()) || 0, 0, secs.length - 1);
+      if (k !== stat.cur || !els[k]?.el.classList.contains('is-cur')) { els.forEach((o, i) => o.el.classList.toggle('is-cur', i === k)); stat.cur = k; }
+      if (!kbd && active < 0) { el.setAttribute('aria-valuenow', String(k)); el.setAttribute('aria-valuetext', valText(k)); }
+    }
+    sc.addEventListener('scroll', () => { if (!searching && !drag && !kbd) spy(); }, { passive: true });
+
+    // search first: the rail steps aside (150 ms fade, out of the tab order and the accessibility tree) while results show
+    function setSearching(on) {
+      el.classList.toggle('is-off', on);
+      el.setAttribute('aria-hidden', String(on));
+      el.tabIndex = on ? -1 : 0;
+      if (on) { if (drag) up(null); if (kbd) endKbd(); stopGlide(); }
+    }
+    // called by update() after every re-draw of the list
+    function sync() {
+      const first = [...host.querySelectorAll('.s04-row[data-l]')];
+      searching = !first.length;
+      if (!searching) secs = first.map((r) => ({ L: r.dataset.l, el: r, n: COUNT[r.dataset.l] || 1 }));
+      setSearching(searching);
+      if (!searching) { build(); measure(); spy(); }
+    }
+    const remeasure = () => { if (!searching) { measure(); spy(); } };
+    addEventListener('resize', remeasure);
+    D.fonts?.ready.then(remeasure); // fonts and crests can shift rows after first paint
+    setTimeout(remeasure, 300);
+    return { el, sync, measure, stat, api: { targetOf, tToScroll, scrollToT, G, get secs() { return secs; } } };
+  }
+
+  // ---------- the screen ----------
+  const top = edit
+    ? `<div class="app-bar"><div class="px-appbar">${ib('back', 'Back to Me')}<h1 class="px-appbar__title">Interests</h1></div></div>`
+    : `<div class="s1-backrow">${ib('back', 'Back to question 2')}</div>`;
+  const H = edit ? 'h2' : 'h1';
+  const body = `<header class="s04-head"><${H} class="s1-title">Which university?</${H}><p class="s1-lede">Used to rank results, never to hide any.${edit ? '' : ' You can change this any time in Me.'}</p>` +
+    `${st0.offline ? `<p class="s04-off" role="status">${icon('offline')}<span>You’re offline. The saved list still works, and a new name is sent when you’re back.</span></p>` : ''}</header>` +
+    `<div class="s04-stick"><label class="px-search ${st0.focus ? 'is-focus' : ''}"><span class="vh">Search universities</span>${icon('search')}` +
+    `<input type="search" data-q placeholder="Search universities" value="${esc(st0.q)}" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-controls="s04-list">` +
+    `<button class="px-search__clear px-sl px-focusable" type="button" aria-label="Clear search">${icon('xCircleFill')}</button></label></div>` +
+    `<p class="s04-hint" id="s04-hint">Try UNILAG or a city</p><div id="s04-list" role="radiogroup" aria-label="Universities"></div><div class="s1-end"></div>`;
+  const foot = edit ? btn('Save', 'filled', { disabled: !st0.picked })
+    : `${btn('Skip', 'text', { cls: 's1-skip' })}${btn('Continue', 'filled', { disabled: !st0.picked })}`;
+  const dockHtml = `<div class="s04-dock" id="s04-dock" hidden><div class="s04-dock__head"><span>Your university</span>${btn('Clear', 'text', { cls: 's04-clear' })}</div>` +
+    `<div class="s04-row is-selected s04-card" id="s04-card" aria-live="polite"></div></div>`;
+
+  // a crest that fails to load falls back to its monogram (capture: error events don't bubble), so there's never a broken image
+  document.addEventListener('error', (e) => { const im = e.target; if (!(im instanceof HTMLImageElement) || !im.classList.contains('s04-crest')) return; im.parentElement?.classList.remove('has-crest'); im.remove(); }, true);
+
+  window.S04 = { UNIS, search, uById, byShort, update, rise, unpick, stuck, same, q: st0.q, picked: st0.picked, offline: st0.offline };
+  S1.screen({
+    screen: 'S04', top, body, foot,
+    after: () => {
+      main().querySelector('.s1-foot').insertAdjacentHTML('beforebegin', dockHtml);
+      $('.s1-scroll').addEventListener('scroll', stuck, { passive: true });
+      rail = window.S04.rail = makeRail();
+      update(st0);
+    },
+    // the crests on screen are decoded before the frame counts as ready, so rows never show with a crest popping in
+    done: async () => {
+      const box = $('.s1-scroll').getBoundingClientRect();
+      const vis = [...document.querySelectorAll('.s04-crest')].filter((i) => i.getBoundingClientRect().top < box.bottom);
+      await Promise.race([Promise.all(vis.map((i) => i.decode().catch(() => {}))), new Promise((r) => setTimeout(r, 1500))]);
+      // static frames only (the fold rule): a row the footer or the confirm row would slice moves whole below the fold, so no row shows as a sliver
+      if (P.proto) return;
+      const edge = $('.s1-scroll').getBoundingClientRect().bottom;
+      const cut = [...document.querySelectorAll('#s04-list .s04-row')].find((r) => { const b = r.getBoundingClientRect(); return b.top < edge - 0.5 && b.bottom > edge + 0.5; });
+      if (cut) cut.style.marginTop = `${edge - cut.getBoundingClientRect().top + 2}px`;
+    },
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+/* Plix Phase 06 · Slice 3 · page layout for W01 share preview, W02 takedown, W03 account deletion and the 404, inside the DS web shell (CR-23).
+   Tokens only. Built into web.css by build-web-css.mjs (never load this file on its own). Phone first: 375, then 768 and 1280. */
+html, body { margin: 0; min-height: 100%; }
+body { background: var(--plix-background); }
+.w-page { min-height: 100vh; }
+.w-page h1, .w-page p { margin: 0; }
+.w-skip { position: absolute; left: var(--plix-space-4); top: calc(var(--plix-space-14) * -1); z-index: 2; padding: var(--plix-space-4) var(--plix-space-6); border-radius: var(--plix-radius-sm);
+  background: var(--plix-inverse-surface); color: var(--plix-on-inverse-surface); }
+.w-skip:focus { top: var(--plix-space-4); }
+.w-skip:focus-visible { outline: var(--plix-state-focus-ring-width) solid var(--plix-focus); outline-offset: var(--plix-state-focus-ring-offset); }
+.w-get { color: var(--plix-ink); font: var(--plix-type-label-large-weight) var(--plix-type-label-large-size)/var(--plix-type-label-large-line) var(--plix-font-sans);
+  display: inline-flex; align-items: center; min-height: var(--plix-touch-target); padding: 0 var(--plix-space-2); border-radius: var(--plix-radius-sm); text-decoration: none; }
+.w-get:hover { text-decoration: underline; text-underline-offset: 3px; }
+.w-get:focus-visible, .w-play:focus-visible, .w-link:focus-visible { outline: var(--plix-state-focus-ring-width) solid var(--plix-focus); outline-offset: var(--plix-state-focus-ring-offset); }
+.w-h1 { overflow-wrap: anywhere; text-wrap: balance; font: var(--plix-type-headline-medium-weight) var(--plix-type-headline-medium-size)/var(--plix-type-headline-medium-line) var(--plix-font-sans); letter-spacing: var(--plix-type-headline-medium-tracking); }
+.w-lede { color: var(--plix-ink-muted); text-wrap: pretty; font: var(--plix-type-body-large-weight) var(--plix-type-body-large-size)/var(--plix-type-body-large-line) var(--plix-font-sans); }
+.w-small { color: var(--plix-ink-muted); font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); }
+.w-link { color: var(--plix-primary); border-radius: var(--plix-radius-2xs); text-underline-offset: 3px; }
+/* an inline link that still takes a 48 dp tap */
+.w-hit { position: relative; }
+.w-hit::after { content: ""; position: absolute; left: calc(var(--plix-space-4) * -1); right: calc(var(--plix-space-4) * -1); top: 50%; height: var(--plix-touch-target); translate: 0 -50%; }
+.w-back { margin: var(--plix-space-4) 0 0; }
+.w-errlist { margin: var(--plix-space-2) 0 0; padding-left: var(--plix-space-8); }
+.w-errlist li + li { margin-top: var(--plix-space-2); }
+.w-stack { display: grid; gap: var(--plix-space-6); }
+.w-tight { display: grid; gap: var(--plix-space-3); }
+
+/* W01: the resource. Page 1 on paper, then the facts, then one primary action and the official Play badge */
+.w-res { display: grid; gap: var(--plix-space-9); }
+.w-res__page { justify-self: center; width: min(240px, 72%); aspect-ratio: 1 / 1.414; border-radius: var(--plix-radius-thumbnail); overflow: hidden; background: var(--plix-grey-0);
+  box-shadow: inset 0 0 0 var(--plix-border-hairline) var(--plix-page-grid-tile-border); }
+.w-res__page svg { display: block; width: 100%; height: 100%; }
+.w-pg-ink { fill: var(--plix-grey-900); }
+.w-pg-line { fill: var(--plix-grey-400); }
+.w-pg-rule { fill: var(--plix-grey-200); }
+.w-res__info { display: grid; gap: var(--plix-space-4); align-content: start; }
+.w-title { overflow-wrap: anywhere; text-wrap: balance; font: var(--plix-weight-semibold) var(--plix-type-headline-small-size)/var(--plix-type-headline-small-line) var(--plix-font-sans); letter-spacing: var(--plix-type-headline-small-tracking); }
+.w-facts { color: var(--plix-ink-muted); font: var(--plix-type-body-medium-weight) var(--plix-type-body-medium-size)/var(--plix-type-body-medium-line) var(--plix-font-sans); font-variant-numeric: tabular-nums; }
+.w-by { display: flex; flex-wrap: wrap; align-items: center; gap: var(--plix-space-3); color: var(--plix-ink-muted); font: var(--plix-type-body-medium-weight) var(--plix-type-body-medium-size)/var(--plix-type-body-medium-line) var(--plix-font-sans); }
+.w-act { display: grid; gap: var(--plix-space-5); justify-items: center; padding-top: var(--plix-space-4); }
+.w-act .px-btn { width: 100%; }
+.w-play { display: inline-flex; border-radius: var(--plix-radius-sm); }
+.w-play img { display: block; height: var(--plix-web-shell-play-badge-height); width: auto; }
+.w-act .w-small { text-align: center; }
+@media (min-width: 768px) {
+  .w-res { grid-template-columns: 200px minmax(0, 1fr); align-items: start; gap: var(--plix-space-10); }
+  .w-res__page { width: 100%; }
+  .w-title { font: var(--plix-weight-semibold) var(--plix-type-headline-medium-size)/var(--plix-type-headline-medium-line) var(--plix-font-sans); letter-spacing: var(--plix-type-headline-medium-tracking); }
+  .w-act { justify-items: start; }
+  .w-act .px-btn { width: auto; min-width: 240px; }
+  .w-act .w-small { text-align: left; }
+}
+
+/* states: unavailable, 404, received, deleted */
+.w-state { padding: var(--plix-space-8) 0; }
+.w-state.px-empty > img { width: min(var(--plix-empty-state-art-size), 100%); }
+.w-state--spot.px-empty > img { width: var(--plix-space-14); }
+
+/* forms (W02, W03) */
+.w-form { display: grid; gap: var(--plix-space-7); }
+.w-form .px-field { width: 100%; }
+.w-form fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.w-legend { padding: 0; margin-bottom: var(--plix-space-2); color: var(--plix-ink); font: var(--plix-type-title-small-weight) var(--plix-type-title-small-size)/var(--plix-type-title-small-line) var(--plix-font-sans); }
+.w-form textarea { all: unset; flex: 1; min-width: 0; min-height: calc(var(--plix-space-14) * 1.5); padding: var(--plix-space-5) 0; white-space: pre-wrap; overflow-wrap: anywhere;
+  font: var(--plix-type-body-large-weight) var(--plix-type-body-large-size)/var(--plix-type-body-large-line) var(--plix-font-sans); color: inherit; }
+.w-form textarea::placeholder { color: var(--plix-input-placeholder); }
+.w-form .px-field__box:has(textarea) { align-items: flex-start; }
+.w-form .px-btn { width: 100%; }
+@media (min-width: 768px) { .w-form .px-btn { width: auto; min-width: 240px; justify-self: start; } }
+.w-signed { display: flex; flex-wrap: wrap; align-items: center; gap: var(--plix-space-3); color: var(--plix-ink-muted); font: var(--plix-type-body-medium-weight) var(--plix-type-body-medium-size)/var(--plix-type-body-medium-line) var(--plix-font-sans); }
+.w-g { width: var(--plix-icon-md); height: var(--plix-icon-md); }
+.px-btn .px-spinner { width: var(--plix-icon-md); height: var(--plix-icon-md); }
+.px-btn--danger .px-spinner, .px-btn--filled .px-spinner { border-color: currentColor; border-right-color: transparent; }
+/* a focused field shows the DS ring outside its border, error or not */
+.w-form .px-field__box:focus-within { outline: var(--plix-state-focus-ring-width) solid var(--plix-focus); outline-offset: var(--plix-state-focus-ring-offset); }
+.w-semibold .px-empty__head { font-weight: var(--plix-weight-semibold); }

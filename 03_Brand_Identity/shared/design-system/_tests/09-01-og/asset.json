@@ -1,0 +1,12 @@
+{
+  "id": "09.01",
+  "name": "Share-link OG image (W01)",
+  "presets": [
+    "og"
+  ],
+  "theme": "light",
+  "status": "Skill test",
+  "picked": null,
+  "created": "2026-11-04",
+  "note": "Skill test for plix-brand-asset-builder. Not a user pick: the real 09.01 runs the full B5 loop (refs, A + B, Mikky picks)."
+}

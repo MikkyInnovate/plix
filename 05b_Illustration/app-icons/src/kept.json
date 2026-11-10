@@ -1,0 +1,111 @@
+{
+ "cut": [
+  [
+   "v2-gloss",
+   "aww"
+  ],
+  [
+   "v2-gloss",
+   "blep"
+  ],
+  [
+   "v2-gloss",
+   "chill"
+  ],
+  [
+   "v2-gloss",
+   "dogear"
+  ],
+  [
+   "v2-gloss",
+   "peek"
+  ],
+  [
+   "v2-gloss",
+   "wink"
+  ],
+  [
+   "v3-tag",
+   "wink"
+  ]
+ ],
+ "ladder": [
+  {
+   "ver": "v3-tag",
+   "id": "peek",
+   "metric": "published",
+   "n": 1,
+   "ships": "v1"
+  },
+  {
+   "ver": "v1-flat",
+   "id": "peek",
+   "metric": "published",
+   "n": 3,
+   "ships": "later"
+  },
+  {
+   "ver": "v3-tag",
+   "id": "dogear",
+   "metric": "published",
+   "n": 10,
+   "ships": "v1"
+  },
+  {
+   "ver": "v1-flat",
+   "id": "dogear",
+   "metric": "published",
+   "n": 25,
+   "ships": "later"
+  },
+  {
+   "ver": "v3-tag",
+   "id": "blep",
+   "metric": "helped",
+   "n": 5,
+   "ships": "v1"
+  },
+  {
+   "ver": "v1-flat",
+   "id": "blep",
+   "metric": "helped",
+   "n": 25,
+   "ships": "later"
+  },
+  {
+   "ver": "v3-tag",
+   "id": "aww",
+   "metric": "helped",
+   "n": 100,
+   "ships": "v1"
+  },
+  {
+   "ver": "v1-flat",
+   "id": "aww",
+   "metric": "helped",
+   "n": 250,
+   "ships": "later"
+  },
+  {
+   "ver": "v1-flat",
+   "id": "wink",
+   "metric": "sent",
+   "n": 5,
+   "ships": "v1"
+  },
+  {
+   "ver": "v3-tag",
+   "id": "chill",
+   "metric": "pages",
+   "n": 100,
+   "ships": "v1"
+  },
+  {
+   "ver": "v1-flat",
+   "id": "chill",
+   "metric": "pages",
+   "n": 500,
+   "ships": "later"
+  }
+ ]
+}

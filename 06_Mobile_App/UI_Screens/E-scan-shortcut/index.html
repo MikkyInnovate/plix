@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E-scan Launcher shortcuts · Plix</title>
+<!-- Phase 06 slice 4 · E-scan Launcher shortcuts. Demo data only (made up). PRD §7 (app shortcuts), Feature_Specifications nav, UI_Interaction_Guidelines (App shortcuts on long-press). The launcher's long-press menu is system UI and is not drawn: a labelled grey ground holds only what Plix supplies (each shortcut's icon, short label, long label and where it lands). Static Scan works before first run; the dynamic Add pages shortcut follows the last document. Icons are Phosphor scan and file-plus (core icons.js keys scan and stack). -->
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/fonts.css">
+<link rel="stylesheet" href="../_shared/emoji.css">
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/tokens.css">
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/components.css">
+<link rel="stylesheet" href="../_shared/app.css">
+<link rel="stylesheet" href="../_shared/nav.css">
+<link rel="stylesheet" href="../_shared/pile.css">
+<link rel="stylesheet" href="../_shared/slice-3/s3.css">
+<link rel="stylesheet" href="../_shared/slice-4/s4.css">
+</head>
+<body>
+<script src="../_shared/icons.js"></script>
+<script src="../_shared/data.js"></script>
+<script src="../_shared/slice-3/data-s3.js"></script>
+<script src="../_shared/slice-4/data-s4.js"></script>
+<script src="../_shared/pages.js"></script>
+<script src="../_shared/nav.js"></script>
+<script src="../_shared/app.js"></script>
+<script src="../_shared/common.js"></script>
+<script src="../_shared/pile.js"></script>
+<script src="../_shared/slice-3/s3.js"></script>
+<script src="../_shared/slice-4/s4.js"></script>
+<script>
+const { esc, icon, num } = P;
+const { v } = S4;
+const worst = P.params.data === 'worst';
+const first = v === 'first';
+const doc = worst ? window.PlixS4Data.LONG_YOR : 'MTH 101 notes';
+const longLabel = `Add to ${doc}`; // PRD names it "Add pages to <last document>"; "Add to" keeps a normal title inside the 25-character long label
+// Android: short label up to 10 characters, long label up to 25. Plix cuts the long label at 25 and adds an ellipsis.
+const gr = (s) => [...new Intl.Segmenter('en', { granularity: 'grapheme' }).segment(s)].map((x) => x.segment); // whole letters, tone marks kept
+const cut = (s, n) => (gr(s).length > n ? `${gr(s).slice(0, n - 1).join('').trimEnd()}…` : s);
+const count = (s) => `${num(gr(s).length)} characters`;
+const sup = (ic, title, rows, note, off) => `<div class="s4-sup ${off ? 's4-sup__off' : ''}"><span class="s4-scut" data-theme="light" aria-hidden="true">${icon(ic)}</span>
+  <div><p class="s4-sup__t" dir="auto">${esc(title)}</p>${S4.kv(rows)}${note ? `<p class="s4-sup__note">${esc(note)}</p>` : ''}</div></div>`;
+const content = `${S4.sysLabel('System UI, not drawn.', 'Long-press the Plix icon on the home screen. The launcher shows its own menu. Plix supplies the shortcuts below.')}
+  <p class="app-sys__day">Plix supplies</p>
+  <div class="s4-supply">
+    ${sup('scan', 'Scan', [['Short', 'Scan'], ['Long', 'Scan notes'], ['Opens', 'The scanner (S20), then Save (S21)']], 'Static. Works before the first run: the questions wait until later.')}
+    ${first ? sup('stack', 'Add pages', [['Shows', 'After the first document']], 'Dynamic. Hidden until there is a document to add to.', true)
+      : sup('stack', 'Add pages', [['Short', 'Add pages'], ['Long', esc(cut(longLabel, 25))], ['Opens', 'The scanner, with the document fixed on Save (S21)']], worst ? `The long label is cut at 25 of ${count(longLabel)}.` : 'Dynamic. Follows the last document you opened.')}
+  </div>`;
+S3.mount({ screen: 'E-scan', nav: null, render: () => `<div class="app-sys">${content}</div>` });
+</script>
+</body>
+</html>

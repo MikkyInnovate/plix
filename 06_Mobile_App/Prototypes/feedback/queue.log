@@ -1,0 +1,95 @@
+{"id":"n001","mode":"versions","note":"too basic","screen":"/f/06_Mobile_App/UI_Screens/S01-splash/index.html?proto=1&theme=light&state=guest"}
+{"id":"n002","mode":"versions","note":"3 verions we nee dosmething neat and well spaceddd","screen":"/f/06_Mobile_App/UI_Screens/S02-studying/index.html?proto=1&theme=light&state=guest"}
+{"id":"n003","mode":"versions","note":"i don tlike this concoet here","screen":"/f/06_Mobile_App/UI_Screens/S02-studying/index.html?proto=1&theme=light&state=guest"}
+{"id":"n004","mode":"versions","note":"teh naimtion liek sas it goes to teh next screen i dnt liek it too basid come up with tree varions ss","screen":"/f/06_Mobile_App/UI_Screens/S03-looking-for/index.html?proto=1&theme=light&state=guest"}
+{"id":"n005","mode":"fix","note":"when i click on aneyhting evrything desoent have to the purple i just need neat whte maybe a pink our brand color outline","screen":"/f/06_Mobile_App/UI_Screens/S03-looking-for/index.html?proto=1&theme=light&state=guest"}
+{"id":"n006","mode":"versions","note":"i wnat to be able liek we list uni with a sleek interaction they can serach too","screen":"/f/06_Mobile_App/UI_Screens/S04-university/index.html?proto=1&theme=light&state=guest"}
+{"id":"n007","mode":"fix","note":"its noken not at teh top as it should be","screen":"/f/06_Mobile_App/UI_Screens/S10-library/a-pile.html?proto=1&theme=light&data=one&fresh=1&state=empty"}
+{"id":"n008","mode":"versions","note":"(from chat) Nav: full width, Scan on top, folds back to the capsule on scroll + Me page all white + Pocket-style font","screen":"/f/06_Mobile_App/UI_Screens/S60-me/"}
+{"id":"n009","mode":"pick","note":"nav-fold: A · Raised Scan","screen":"/f/06_Mobile_App/Prototypes/versions/n007-look/index.html"}
+{"id":"n010","mode":"pick","note":"font-cash: Buy ARS Maquette (closest, paid)","screen":""}
+{"id":"n011","mode":"pick","note":"nav-liquid-motion: L1 · Droplet stretch","screen":"/f/06_Mobile_App/Prototypes/versions/n010-liquid-nav/index.html"}
+{"id":"n012","mode":"pick","note":"uni-index: B · Magnifier","screen":"/f/06_Mobile_App/Prototypes/versions/n012-s04-index/index.html"}
+{"id":"n013","mode":"pick","note":"font-free: A · SN Pro","screen":"/f/06_Mobile_App/Prototypes/versions/font-cash/index.html"}
+{"id":"n014","mode":"fix","note":"(from chat) No sign out page. Sign out signs you out instantly with no question; add the Keep documents on this phone / Remove them step (default keep)","screen":"/f/06_Mobile_App/UI_Screens/S62-settings/index.html"}
+{"id":"n015","mode":"fix","note":"(from chat) Make these subject cards whiter, I do not like the outline","screen":"/f/06_Mobile_App/UI_Screens/S02-studying/index.html?proto=1&theme=light&state=guest"}
+{"id":"n016","mode":"versions","note":"(from chat) When I click a subject card I do not like this colour. Come up with versions of what I see when I click","screen":"/f/06_Mobile_App/UI_Screens/S02-studying/index.html?proto=1&theme=light&state=guest"}
+{"id":"n017","mode":"fix","note":"(from chat) Remove the shadows on the subject cards","screen":"/f/06_Mobile_App/UI_Screens/S02-studying/index.html?proto=1&theme=light&state=guest"}
+{"id":"n018","mode":"versions","note":"(from chat) Without outline or shadow the cards are not visible. Maybe tune an off-white background, come up with concepts","screen":"/f/06_Mobile_App/UI_Screens/S02-studying/index.html?proto=1&theme=light&state=guest"}
+{"id":"n019","mode":"pick","note":"s02-card: C · Warm cards","screen":"/f/06_Mobile_App/Prototypes/versions/n016-s02-selected/index.html"}
+{"id":"n020","mode":"versions","note":"(from chat) When I press Continue, the way it enters the next page: come up with three versions","screen":"/f/06_Mobile_App/UI_Screens/S02-studying/index.html?proto=1&theme=light&state=guest"}
+{"id":"n021","mode":"fix","note":"(from chat) As I scroll it must never break: the title What are you studying is sliced at the top edge","screen":"/f/06_Mobile_App/UI_Screens/S02-studying/index.html?proto=1&theme=light&state=guest"}
+{"id":"n022","mode":"fix","note":"(from chat) These rows should match the filling style we had on the previous screen","screen":"/f/06_Mobile_App/UI_Screens/S03-looking-for/index.html?proto=1&theme=light&state=guest"}
+{"id":"n023","mode":"fix","note":"(from chat) S03: Metro card styling, a bento box with illustrations, instead of these rows","screen":"/f/06_Mobile_App/UI_Screens/S03-looking-for/index.html?proto=1&theme=light&state=guest"}
+{"id":"n024","mode":"fix","note":"(from chat) Still the old clicking on the university list: match the new selected look and tap interaction","screen":"/f/06_Mobile_App/UI_Screens/S04-university/index.html?proto=1&theme=light&state=guest"}
+{"id":"n025","mode":"versions","note":"(from chat) Get another agent to redesign this Explore screen in three versions","screen":"/f/06_Mobile_App/UI_Screens/S30-explore/a-pile.html?proto=1&theme=light"}
+{"id":"n026","mode":"fix","note":"(from chat) Fix the filter: This month / All time","screen":"/f/06_Mobile_App/UI_Screens/S50-top-contributors/index.html?proto=1&theme=light"}
+{"id":"n027","mode":"versions","note":"(from chat) Get another agent to redesign the leaderboard, with two podium references","screen":"/f/06_Mobile_App/UI_Screens/S50-top-contributors/index.html?proto=1&theme=light"}
+{"id":"n028","mode":"versions","note":"(from chat) The bento is too big, come up with 2 versions","screen":"/f/06_Mobile_App/UI_Screens/S03-looking-for/index.html?proto=1&theme=light&state=guest"}
+{"id":"n029","mode":"versions","note":"(from chat) Settings page: get another agent to make 2 versions (screenshot shows the guest Me page)","screen":"/f/06_Mobile_App/UI_Screens/S60-me/index.html?proto=1&theme=light&state=guest"}
+{"id":"n030","mode":"fix","note":"(from chat) Love Explore A, but not a fan of the purple colour stuff, I need white: remove the pink-lilac tint from the cards","screen":"/f/06_Mobile_App/Prototypes/versions/n025-explore/index.html"}
+{"id":"n031","mode":"versions","note":"(from chat) After onboarding: a Welcome to Plix moment using the box unboxing concept from Pinterest pin 667517976059648025","screen":"/f/06_Mobile_App/UI_Screens/S04-university/index.html?proto=1&theme=light&state=guest"}
+{"id":"n032","mode":"fix","note":"(from chat) The filter is off, I need something like the Pinterest pin 667236501116481134: black capsule with a white capsule sliding inside it","screen":"/f/06_Mobile_App/UI_Screens/S50-top-contributors/index.html?proto=1&theme=light"}
+{"id":"n033","mode":"pick","note":"me-settings: B · One page","screen":"/f/06_Mobile_App/Prototypes/versions/n029-me-settings/index.html"}
+{"id":"n034","mode":"versions","note":"(from chat) Settings: use this reference as inspiration (grouped white cards on a pale page, profile row, one dark card)","screen":"/f/06_Mobile_App/Prototypes/versions/n029-me-settings/index.html"}
+{"id":"n035","mode":"fix","note":"(from chat) Sign out: something neat and sleek, like the floating white sheet reference with a centred badge and one dark button","screen":"/f/06_Mobile_App/UI_Screens/S62-settings/index.html"}
+{"id":"n036","mode":"versions","note":"(from chat) Redesign this Library page in three versions","screen":"/f/06_Mobile_App/UI_Screens/S10-library/a-pile.html?proto=1&theme=light"}
+{"id":"n037","mode":"pick","note":"leaderboard: A · The stage","screen":"/f/06_Mobile_App/Prototypes/versions/n027-leaderboard/index.html"}
+{"id":"n038","mode":"pick","note":"explore: A · Course wall","screen":"/f/06_Mobile_App/Prototypes/versions/n025-explore/index.html"}
+{"id":"n039","mode":"pick","note":"s03-bento: B · Offset rows","screen":"/f/06_Mobile_App/Prototypes/versions/n028-s03-bento/index.html"}
+{"id":"n040","mode":"pick","note":"(from chat) Welcome to Plix: loves it, put it after onboarding","screen":"/f/06_Mobile_App/Prototypes/versions/n031-welcome/index.html"}
+{"id":"n041","mode":"fix","note":"(from chat) After the splash there is no entrance animation on What are you studying","screen":"/f/06_Mobile_App/UI_Screens/S02-studying/index.html?proto=1&theme=light&state=guest"}
+{"id":"n042","mode":"fix","note":"(from chat) Filter: I need this light, with a sleek interaction to switch. Light colour instead of the black capsule","screen":"/f/06_Mobile_App/UI_Screens/S50-top-contributors/index.html?proto=1&theme=light"}
+{"id":"n043","mode":"versions","note":"(from chat) S02 entrance after the splash: no text animation, only the cards, as the page shows. Three versions of the entrance","screen":"/f/06_Mobile_App/UI_Screens/S02-studying/index.html?proto=1&theme=light&state=guest"}
+{"id":"n044","mode":"versions","note":"(from chat) Explore Course wall: when they click each course there should be a sleek interaction in the way the stuff opens. Three versions, I will pick","screen":"/f/06_Mobile_App/Prototypes/versions/n025-explore/index.html"}
+{"id":"n045","mode":"fix","note":"(from chat) When I switch This month / All time the podium animation should show","screen":"/f/06_Mobile_App/UI_Screens/S50-top-contributors/index.html?proto=1&theme=light"}
+{"id":"n046","mode":"pick","note":"s02-entrance: A · Stickers land","screen":"/f/06_Mobile_App/Prototypes/versions/n043-s02-entrance/index.html"}
+{"id":"n047","mode":"fix","note":"(from chat) S02: it is frustrating if users cannot find their course. Account for almost all university courses. Keep showing only a few, but search must find everything","screen":"/f/06_Mobile_App/UI_Screens/S02-studying/index.html?proto=1&theme=light&state=guest"}
+{"id":"n048","mode":"fix","note":"(from chat) Make Explore the first tab instead of Library, Explore is the first thing a new user comes to do","screen":"/f/06_Mobile_App/Prototypes/index.html"}
+{"id":"n049","mode":"versions","note":"(from chat) Library: arrange courses the way books are arranged on library shelves, books stacked so you can see your courses","screen":"/f/06_Mobile_App/UI_Screens/S10-library/a-pile.html?proto=1&theme=light"}
+{"id":"n050","mode":"versions","note":"(from chat) Library filter tabs: three versions. Replace Saved with Bookmark","screen":"/f/06_Mobile_App/UI_Screens/S10-library/a-pile.html?proto=1&theme=light"}
+{"id":"n051","mode":"fix","note":"(from chat) The search button on Library is not working","screen":"/f/06_Mobile_App/UI_Screens/S10-library/a-pile.html?proto=1&theme=light"}
+{"id":"n052","mode":"pick","note":"course-open: A · Unfold","screen":"/f/06_Mobile_App/Prototypes/versions/n044-course-open/index.html"}
+{"id":"n053","mode":"versions","note":"(from chat) Resource card: redesign in three versions, something neat and well arranged","screen":"/f/06_Mobile_App/UI_Screens/S30-explore/a-pile.html?proto=1&theme=light"}
+{"id":"n054","mode":"fix","note":"(from chat) Onboarding must ask for level (100 to 500, or Part 1, 2, 3 for schools that use parts, and they can type theirs). Results filters must not ask University or Level again once the student has answered","screen":"/f/06_Mobile_App/UI_Screens/S31-results/index.html?proto=1&theme=light"}
+{"id":"n055","mode":"fix","note":"(from chat) Sign-in prompt card is too big","screen":"/f/06_Mobile_App/UI_Screens/S60-me/index.html?proto=1&theme=light&state=guest"}
+{"id":"n056","mode":"versions","note":"(from chat) Interests section (Subjects, University): redesign in three variations","screen":"/f/06_Mobile_App/UI_Screens/S60-me/index.html?proto=1&theme=light&state=guest"}
+{"id":"n057","mode":"versions","note":"(from chat) How points work is too basic: another three versions","screen":"/f/06_Mobile_App/UI_Screens/S51-how-points-work/index.html?proto=1&theme=light"}
+{"id":"n058","mode":"versions","note":"(from chat) Folder page inspiration: overlapping colour subject cards, and folder-shaped tiles (two screenshots from Mikky, source unknown). Inspiration only","screen":"/f/06_Mobile_App/Prototypes/versions/library-shelf/index.html"}
+{"id":"n059","mode":"pick","note":"resource-card: A · Byline","screen":"/f/06_Mobile_App/Prototypes/versions/resource-card/index.html"}
+{"id":"n060","mode":"pick","note":"how-points: C · Board","screen":"/f/06_Mobile_App/Prototypes/versions/how-points/index.html"}
+{"id":"n061","mode":"pick","note":"interests: A · Tiles","screen":"/f/06_Mobile_App/Prototypes/versions/interests/index.html"}
+{"id":"n062","mode":"fix","note":"(from chat) Get an agent to make sure almost all universities have their logos on the university list","screen":"/f/06_Mobile_App/UI_Screens/S04-university/index.html?proto=1&theme=light&state=guest"}
+{"id":"n063","mode":"pick","note":"library-filter: D · Fit capsule","screen":"/f/06_Mobile_App/Prototypes/versions/n050-library-filter/index.html"}
+{"id":"n064","mode":"pick","note":"library-shelf: B · Covers","screen":"/f/06_Mobile_App/Prototypes/versions/library-shelf/index.html"}
+{"id":"n065","mode":"versions","note":"(from chat) Resource page: three versions","screen":"/f/06_Mobile_App/UI_Screens/S32-resource/a-pile.html?proto=1&theme=light"}
+{"id":"n066","mode":"fix","note":"(from chat) Sign-in sheet: the interaction should come up gently","screen":"/f/06_Mobile_App/UI_Screens/S05-sign-in/index.html?proto=1&theme=light"}
+{"id":"n067","mode":"fix","note":"(from chat) Add Sign in with Apple too","screen":"/f/06_Mobile_App/UI_Screens/S05-sign-in/index.html?proto=1&theme=light"}
+{"id":"n068","mode":"fix","note":"(from chat) Add sign in with email and password too","screen":"/f/06_Mobile_App/UI_Screens/S05-sign-in/index.html?proto=1&theme=light"}
+{"id":"n069","mode":"fix","note":"(from chat) Redesign Settings: dark and white switch and App icon row from the App Settings reference (capsule, icon tiles with black check), the page from the grouped Settings reference","screen":"/f/06_Mobile_App/UI_Screens/"}
+{"id":"n070","mode":"fix","note":"(from chat) Redesign the Phone storage bar like the iPhone Storage bar: segments and a legend","screen":"/f/06_Mobile_App/UI_Screens/"}
+{"id":"n071","mode":"versions","note":"(from chat) Design our own dropdown for the Results filters (Type, Subject, Year): three versions","screen":"/f/06_Mobile_App/UI_Screens/S31-results/a-pile.html"}
+{"id":"n072","mode":"pick","note":"resource-page: A · Viewer","screen":"/f/06_Mobile_App/Prototypes/versions/resource-page/index.html"}
+{"id":"n073","mode":"versions","note":"(from chat) Save sheet after scanning: redesign in three versions, too basic","screen":"/f/06_Mobile_App/UI_Screens/"}
+{"id":"n074","mode":"fix","note":"(from chat) Settings: the Light/System/Dark capsule should not be first at the top","screen":"/f/06_Mobile_App/UI_Screens/S62-settings/index.html"}
+{"id":"n075","mode":"fix","note":"(from chat) Settings About: account for these pages, Privacy and Terms need to exist","screen":"/f/06_Mobile_App/UI_Screens/S62-settings/index.html"}
+{"id":"n076","mode":"fix","note":"(from chat) Me page: Interests should come before My publications when it is empty","screen":"/f/06_Mobile_App/UI_Screens/S60-me/index.html"}
+{"id":"n077","mode":"fix","note":"(from chat) Publish sheet University dropdown: account for other universities, not just five","screen":"/f/06_Mobile_App/UI_Screens/S40-publish/index.html"}
+{"id":"n078","mode":"versions","note":"(from chat) Earned icon moment: the interaction when this shows, three versions, something unique","screen":"/f/06_Mobile_App/UI_Screens/"}
+{"id":"n079","mode":"versions","note":"(from chat) Added-pages snackbar: three versions too, the interaction when it shows, something unique","screen":"/f/06_Mobile_App/UI_Screens/"}
+{"id":"n080","mode":"pick","note":"s21-save: A · The pile","screen":"/f/06_Mobile_App/Prototypes/versions/s21-save/index.html"}
+{"id":"n081","mode":"fix","note":"(from chat) Resource page details card: too much info, make it minimal","screen":"/f/06_Mobile_App/UI_Screens/S32-resource/a-pile.html"}
+{"id":"n082","mode":"pick","note":"pages-added: B · Counted in","screen":"/f/06_Mobile_App/Prototypes/versions/pages-added/index.html"}
+{"id":"n083","mode":"fix","note":"(from chat) Explore: Fresher shelf should only show to freshers (100 level or Part 1)","screen":"/f/06_Mobile_App/UI_Screens/S30-explore/a-pile.html"}
+{"id":"n084","mode":"pick","note":"s31-menu: C · In place","screen":"/f/06_Mobile_App/Prototypes/versions/s31-menu/index.html"}
+{"id":"n085","mode":"fix","note":"(from chat) Explore: students past first year should get a similarly sleek course wall too, not only plain rows","screen":"/f/06_Mobile_App/UI_Screens/S30-explore/a-pile.html"}
+{"id":"n086","mode":"fix","note":"(from chat) Save sheet: students should type the course name themselves instead of picking a Subject","screen":"/f/06_Mobile_App/UI_Screens/S21-save-sheet/index.html"}
+{"id":"n087","mode":"fix","note":"(from chat) Save sheet: the pen next to the title is not working","screen":"/f/06_Mobile_App/UI_Screens/S21-save-sheet/index.html"}
+{"id":"n088","mode":"fix","note":"(from chat) Results Subject filter: they should be able to search for their course","screen":"/f/06_Mobile_App/UI_Screens/S31-results/a-pile.html"}
+{"id":"n089","mode":"fix","note":"(from chat) Resource page: remove the unnecessary space between the details line and the buttons","screen":"/f/06_Mobile_App/UI_Screens/S32-resource/a-pile.html"}
+{"id":"n090","mode":"fix","note":"(from chat) Results: a second search inside the filter does not make sense next to the main search","screen":"/f/06_Mobile_App/UI_Screens/S31-results/a-pile.html"}
+{"id":"n091","mode":"versions","note":"(from chat) Document page header: redesign in two versions","screen":"/f/06_Mobile_App/UI_Screens/S12-document/a-pile.html"}
+{"id":"n092","mode":"fix","note":"(from chat) Menus in the app still use the stock look (Scan/Import). Use our custom one everywhere","screen":"/f/06_Mobile_App/UI_Screens/S12-document/a-pile.html"}
+{"id":"n093","mode":"fix","note":"(from chat) Save button should have an animation that shows it saving. Reference: pinterest.com/pin/858709853987962531","screen":"/f/06_Mobile_App/UI_Screens/S20-scan"}
+{"id":"n094","mode":"pick","note":"s12-head: B · Album","screen":"/f/06_Mobile_App/Prototypes/versions/s12-head/index.html"}
+{"id":"n095","mode":"pick","note":"earned-icon: A · Peel","screen":"/f/06_Mobile_App/Prototypes/versions/earned-icon/index.html"}

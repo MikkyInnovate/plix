@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plix · Slice 1 · onboarding and the core loop</title>
+<!-- Phase 06 · Slice 1 design board (2026-11-06). S01–S06, SYS-perm, S20–S22, T1, S40, S41 and T2 in every state, light and dark, 360 × 780 and 412 × 915 dp.
+     Frames are static. Each screen folds its own content: anything that would be cut by the bottom edge, the nav or a snackbar is moved below the frame
+     (P.fold in _shared/app.js, from Slice 1), so no frame shows a half-cut line. All data is made up for the demo. -->
+<link rel="stylesheet" href="../../03_Brand_Identity/shared/design-system/css/fonts.css">
+<link rel="stylesheet" href="_shared/emoji.css">
+<link rel="stylesheet" href="../../03_Brand_Identity/shared/design-system/css/tokens.css">
+<link rel="stylesheet" href="../../03_Brand_Identity/shared/design-system/css/components.css">
+<style>
+  html, body { margin: 0; background: var(--plix-surface-container-low); color: var(--plix-ink); font-family: var(--plix-font-sans); }
+  body { overflow-x: hidden; }
+  .wrap { max-width: calc(var(--plix-space-14) * 23); margin: 0 auto; padding: var(--plix-space-10) var(--plix-inset-screen) var(--plix-space-14); }
+  h1 { margin: 0; font: var(--plix-type-display-small-weight) var(--plix-type-display-small-size)/var(--plix-type-display-small-line) var(--plix-font-sans); letter-spacing: var(--plix-type-display-small-tracking); }
+  .lede { margin: var(--plix-space-4) 0 0; max-width: 64ch; color: var(--plix-ink-muted); font: var(--plix-type-body-large-weight) var(--plix-type-body-large-size)/var(--plix-type-body-large-line) var(--plix-font-sans); }
+  .jump { display: flex; flex-wrap: wrap; gap: 0 var(--plix-space-2); margin: var(--plix-space-6) 0 0 calc(var(--plix-button-text-padding-x) * -1); }
+  .screen { margin-top: var(--plix-space-14); scroll-margin-top: var(--plix-space-8); }
+  .screen__title { margin: 0; font: var(--plix-type-headline-large-weight) var(--plix-type-headline-large-size)/var(--plix-type-headline-large-line) var(--plix-font-sans); }
+  .screen__note { margin: var(--plix-space-2) 0 0; max-width: 72ch; color: var(--plix-ink-muted); font: var(--plix-type-body-medium-weight) var(--plix-type-body-medium-size)/var(--plix-type-body-medium-line) var(--plix-font-sans); }
+  .state { margin-top: var(--plix-space-10); padding-top: var(--plix-space-6); box-shadow: inset 0 var(--plix-border-hairline) 0 var(--plix-line); }
+  .state__name { margin: 0; font: var(--plix-type-title-large-weight) var(--plix-type-title-large-size)/var(--plix-type-title-large-line) var(--plix-font-sans); }
+  .state__note { margin: var(--plix-space-1) 0 0; max-width: 72ch; color: var(--plix-ink-muted); font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); }
+  .frames { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--plix-space-8) var(--plix-space-7); margin-top: var(--plix-space-6); }
+  .frame { margin: 0; display: grid; gap: var(--plix-space-3); }
+  .frame__box { --s: 0.7; position: relative; width: calc(var(--w) * var(--s)); height: calc(var(--h) * var(--s)); border-radius: calc(var(--plix-radius-3xl) * var(--s) * 1.4);
+    overflow: hidden; background: var(--plix-background); box-shadow: 0 0 0 var(--plix-border-hairline) var(--plix-line-strong); }
+  .frame iframe { position: absolute; top: 0; left: 0; border: 0; transform: scale(var(--s)); transform-origin: 0 0; pointer-events: none; }
+  .frame figcaption { color: var(--plix-ink-muted); font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); font-variant-numeric: tabular-nums; }
+  .foot { margin-top: var(--plix-space-14); max-width: 72ch; color: var(--plix-ink-muted); font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); }
+  .foot a, .lede a { color: var(--plix-primary); }
+
+  /* journey strip: one key frame per step, wraps, never scrolls sideways */
+  .journey { margin-top: var(--plix-space-10); }
+  .journey__list { display: grid; grid-template-columns: repeat(auto-fill, minmax(calc(360px * var(--js)), 1fr)); gap: var(--plix-space-7) var(--plix-space-5); margin: var(--plix-space-6) 0 0; padding: 0; list-style: none; --js: 0.42; }
+  .journey .frame__box { --s: var(--js); }
+  .step__n { color: var(--plix-ink); font: var(--plix-type-label-large-weight) var(--plix-type-label-large-size)/var(--plix-type-label-large-line) var(--plix-font-sans); }
+  .step__note { display: block; color: var(--plix-ink-muted); }
+  .step__sys { display: grid; place-items: center; width: calc(360px * var(--js)); height: calc(780px * var(--js)); padding: var(--plix-space-5); box-sizing: border-box; border-radius: calc(var(--plix-radius-3xl) * var(--js) * 1.4);
+    background: var(--plix-surface-container); color: var(--plix-ink-muted); text-align: center; font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); }
+
+  /* landing rules: S01 decides where the app opens */
+  .rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(calc(var(--plix-space-14) * 4), 1fr)); gap: var(--plix-space-4); margin: var(--plix-space-6) 0 0; padding: 0; list-style: none; }
+  .rule { padding: var(--plix-space-5); border-radius: var(--plix-radius-card); background: var(--plix-background); box-shadow: 0 0 0 var(--plix-border-hairline) var(--plix-line); }
+  .rule__if { margin: 0; color: var(--plix-ink-muted); font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); }
+  .rule__go { margin: var(--plix-space-1) 0 0; font: var(--plix-type-title-medium-weight) var(--plix-type-title-medium-size)/var(--plix-type-title-medium-line) var(--plix-font-sans); }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1>Onboarding and the core loop</h1>
+  <p class="lede">Slice 1: from first launch to a first published document. Every state, light and dark, at 360 and 412 dp. The journey strip shows one key frame per step; each screen follows below. All data is made up for the demo. The demo student is @tolu 🐝 (the same @tolu as the shared demo data).</p>
+  <nav class="jump" aria-label="Jump to screen" data-jump></nav>
+
+  <section class="journey" aria-labelledby="h-journey">
+    <h2 class="screen__title" id="h-journey">The journey</h2>
+    <p class="screen__note">A first-time student: picks, Explore, a first scan, then Publish, which asks them to sign in and make a Tag. Sign-in comes before the publish form, as in App_Architecture. Nav is hidden on S01–S06, S20 and full-screen tasks. Sheets sit over it.</p>
+    <ol class="journey__list" data-journey></ol>
+  </section>
+
+  <div data-board></div>
+  <p class="foot">Frames are static designs. Slice 1 shared code is in _shared/slice-1/ (s1.css, s1.js, s41.js, doc.js); its glyphs, Tag emoji and fold helpers are in the core _shared files since the merge pass. Illustrations are the untouched 05b Sticker book files. Backdrops for the fresher: S12-first-document/ (MTH 101 notes, 4 pages) and core S30 with ?picks=done (no finish card). The Slice 0 board is <a href="index.html">index.html</a>. Handoff: HANDOFF-slice-1.md.</p>
+</main>
+<script>
+  // One fresher (@tolu 🐝), one document (MTH 101 notes: 4 pages) from first launch to the first publish. Grey tiles are system UI Plix doesn't draw.
+  const JOURNEY = [
+    ['S01-splash/index.html?v=end', 'S01 Splash', 'First launch, about 1 s'],
+    ['S02-studying/index.html?v=picking', 'S02 Studying', 'Picks 2 subjects'],
+    ['S03-looking-for/index.html?v=picked', 'S03 Looking for', 'Picks 2 types'],
+    ['S04-university/index.html?v=picked', 'S04 University', 'Picks a university'],
+    ['S30-explore/a-pile.html?state=guest&picks=done', 'S30 Explore', 'Lands on Explore as a guest. Picks done, so no finish card', true],
+    [null, 'Scan', 'ML Kit Document Scanner. System UI, not drawn.'],
+    ['S21-save-sheet/index.html?v=first', 'S21 Save', 'The first document'],
+    ['T1-pages-added/index.html?v=first', 'S12 + T1', 'MTH 101 notes: 4 pages land, tinted'],
+    ['S05-sign-in/index.html?v=publish', 'S05 Sign in', 'Taps Publish as a guest'],
+    [null, 'Google account picker', 'Credential Manager (SYS-google). System UI, not drawn.'],
+    ['S06-create-tag/index.html?v=default', 'S06 Tag', 'Makes @tolu 🐝'],
+    ['S06-create-tag/index.html?v=moment', 'Tag moment', 'Their own Tag, peeled'],
+    ['S40-publish/index.html?v=ready', 'S40 Publish', 'The same 4 pages, ticked'],
+    ['S41-published/index.html?v=peek', 'S41 + Peek', 'First publish: the Peek icon moment replaces T2'],
+    ['S41-published/index.html?v=first', 'S41', 'After Use it or Not now: “It’s live. Share it.” Done goes back to S12'],
+    ['SYS-perm-notifications/index.html?v=live', 'SYS-perm', 'The first notification ask, now there is something to hear about'],
+    [null, 'Android permission dialog', 'Android 13 notification permission, after Allow. System UI, not drawn.']
+  ];
+
+  const SCREENS = [
+    { id: 's01', path: 'S01-splash/index.html', title: 'S01 Splash', note: 'Version C “Resolve” (n001, picked 2026-11-08). The system splash shows the symbol; then, in one move, it glides left as the wordmark slides out from behind it, then the lockup leaves and the app opens where the student was going: usable at about 1.1 s. A tap skips it. Reduced motion: a 150 ms cross-fade. Light: the app background. Dark: neutral.950, the approved ground for the symbol and the L2 lockup.', rules: true,
+      states: [['v=start', 'Start: the system splash', 'The Android 12+ splash: the symbol, 112 dp wide, centred on the window. Flutter’s first frame is the same frame, so the hand-over can’t be seen.'],
+        ['v=mid', 'Middle (0.18 s)', 'One move: the icon is three-quarters of the way to its place in the lockup, the wordmark is sliding out from behind it and fading in. 500 ms, emphasized decelerate, after a 100 ms hold.'],
+        ['v=end', 'End: the lockup', 'The horizontal lockup (L1 light, L2 dark), untouched, 220 dp wide. At 0.70 s it leaves (150 ms, fade and scale to 0.96), then the next screen fades in over the bare ground, so logo and content never show together.']] },
+    { id: 's02', path: 'S02-studying/index.html', title: 'S02 What are you studying?', note: 'Question 1 of 3, version B+ “Grid with art” (n002-s02, Mikky 2026-11-08). No top bar: title, a compact white search field, then two columns of white subject tiles, each with its 05b sticker. Up to 3. Skip bottom-left, Continue bottom-right. No back on the first question.',
+      states: [['v=default', 'None picked', 'Continue is off until one is picked. Skip always works.'], ['v=picking', '2 picked', 'White + Orchid outline + a Fill check. “2 of 3” sits by Popular.'], ['v=full', '3 picked', 'The rest are disabled and the label says why: “That’s 3. Remove one to pick another.”'],
+        ['v=search', 'Search', 'Typing filters the tiles live, art and all. The match is bold. Results sort by what starts with the word.'], ['v=nomatch', 'No results', 'Says what to try next. Never a dead end.'], ['v=edit', 'Edit from Me', 'Back to Me and Save. No Skip.'], ['v=worst', 'Worst-case data', 'The longest subject names, three picked: labels wrap at full tile width, never mid-word.']] },
+    { id: 's03', path: 'S03-looking-for/index.html', title: 'S03 What are you looking for?', note: 'Question 2 of 3, in S02’s frame (PM 2026-11-08): no progress bar, a plain back arrow top-left, title and subtitle left, Skip bottom-left, Continue bottom-right. Four full-width rows, pick any.',
+      states: [['v=default', 'Empty', 'Continue is off until one is picked. Skip always works.'], ['v=picked', 'Picked', 'Two picked: white + Orchid outline, the Fill icon and the check.'], ['v=edit', 'Edit from Me', 'Back to Me and Save. No Skip.'], ['v=picked&scale=130', 'Large text (130%)', 'Rows grow. Nothing truncates.']] },
+    { id: 's04', path: 'S04-university/index.html', title: 'S04 Which university?', note: 'Question 3 of 3, version C “Search first” (n006-s04, Mikky 2026-11-08) in S02’s frame: back arrow, title, a compact search with the whole list under it, narrowing as you type. Short names and cities match. The pick rises into the confirm row above Continue. The list ships with the app, so it works offline. Crests are real files, prototype only (crests/SOURCES.md); the rest show a monogram.',
+      states: [['v=default', 'Browse', 'The whole list A to Z under the search, with the hint “Try UNILAG or a city”. Continue is off.'], ['v=results', 'Results', '“lag” matches names and cities, the match in bold, ranked.'], ['v=short', 'Short name', '“knust” finds Kwame Nkrumah University of Science and Technology by its short name.'], ['v=picked', 'Picked', 'The pick sits in the confirm row above Continue, with Clear. Continue turns on.'],
+        ['v=nomatch', 'No match', 'Says nothing matches, then offers the Not listed row with what they typed. Never a dead end.'], ['v=notlisted', 'Not listed picked', 'Their own text is kept and sent to the list.'], ['v=offline', 'Offline', 'Search still works: the list ships with the app. A new name is sent when they’re back.'], ['v=edit', 'Edit from Me', 'The current pick in the confirm row. Back to Me and Save.'], ['v=worst', 'Worst-case data', 'The longest names, in the list and in the confirm row: they wrap, never truncate.']] },
+    { id: 's05', path: 'S05-sign-in/index.html', title: 'S05 Sign in', note: 'A short sheet over the screen that asked. One reason at a time, then Google (Google’s official G mark, google/SOURCE.md), then the system account picker. Not now always closes it. Publish and Send sit over the fresher’s own 4-page document.',
+      states: [['v=publish', 'To publish', 'Over S12.'], ['v=backup', 'To back up', 'Over S10.'], ['v=report', 'To report', 'Over S30 (stand-in for S32 in this slice).'], ['v=send', 'To send', 'Over S12.'], ['v=busy', 'Signing in', 'The button holds a spinner.'], ['v=failed', 'Cancelled or failed', 'One calm line. Try again.']] },
+    { id: 's06', path: 'S06-create-tag/index.html', title: 'S06 Create your Tag', note: 'Handle, colour, emoji, with a live preview. Then the Tag moment. Back (top left) returns to where the action started, still a guest, nothing lost, same as Not now on S05. The Tag is offered again at the next publish, back up, report or send.',
+      states: [['v=default', 'Default', 'Back arrow top left. Preview at the top. Colour comes before emoji.'], ['v=checking', 'Checking', 'Handle is checked as they type.'], ['v=taken', 'Taken', 'Three free handles to tap, and the line says so.'], ['v=offline', 'Offline', 'Can’t check the handle until online.'],
+        ['v=edit', 'Edit from Me', 'Back and Save.'], ['v=worst', 'Worst-case data', 'The longest handle.'], ['v=moment', 'The Tag moment', 'The Tag they just made (DS Tag sticker, live data, no baked art) with one corner peeled. The one place onboarding gets loud.'], ['', 'After Back', 'Back from S06 opened from Publish: S12 as it was, still a guest. Publish asks again next time.', 'S12-first-document/index.html?v=guest']] },
+    { id: 'perm', path: 'SYS-perm-notifications/index.html', title: 'SYS-perm Notifications', note: 'Our sheet before the Android ask, first shown on S41 (In review or Live), once there is something to be told about. Never at launch or between Publish and the form. The second chance is Slice 2’s inline prompt on S16.',
+      states: [['v=review', 'First ask, in review', 'S41 In review hands its sheet over to the ask: “We’ll tell you when it’s live.”'], ['v=live', 'First ask, live', 'After the Peek moment closes, S41 hands its sheet over to the ask.']] },
+    { id: 's20', path: 'S20-scanner/index.html', title: 'S20 Scan', note: 'Entry is the Scan button (or Add pages on S12). The ML Kit scanner is system UI and is not drawn. Hand-off: Done in the scanner opens S21 with the pages. No pre-scan hint: it would add a tap before every scan.',
+      states: [['v=download', 'First run', 'The scanner module downloads once.'], ['v=camera', 'Fallback scanner', 'Our own camera, only where ML Kit can’t run. Dark in both themes.'], ['v=ask', 'Camera ask', 'Fallback only.'], ['v=denied', 'Camera denied', 'Open settings, or import instead.'], ['v=none', 'No scanner', 'Import still works.']] },
+    { id: 's21', path: 'S21-save-sheet/index.html', title: 'S21 Save', note: 'After a scan or import. Adds to the last document by default.',
+      states: [['v=default', 'Add to last document', 'The target is big and obvious.'], ['v=switched', 'Switched document', 'Another recent pile picked.'], ['v=new', 'New document', 'Title, folder, subject.'], ['v=first', 'First document', 'No other document yet, so New is the only option.'], ['v=fixed', 'From a document', 'Started from S12, so the target is fixed.'],
+        ['v=import', 'From import', 'A PDF’s pages.'], ['v=textmode', 'Text mode', 'Smaller files for text-only pages.'], ['v=storage', 'Storage full', 'Nothing lost. Retry.'], ['v=over300', 'Over 300 pages', 'The last document is full, so New document is chosen with a suggested title. The warning and the button both say “Save as a new document”.'], ['v=worst', 'Worst-case data', 'Long titles and many pages.']] },
+    { id: 's22', path: 'S22-import/index.html', title: 'S22 Import', note: 'The file picker and share sheet are system UI. Plix checks the file, then opens S21 or says why not.',
+      states: [['v=checking', 'Checking', 'A PDF being read.'], ['v=images', 'Images', 'Several photos at once.'], ['v=toobig', 'Too big', 'Says the limit.'], ['v=password', 'Password', 'Can’t open protected PDFs.'], ['v=corrupt', 'Damaged', 'Try another.'], ['v=cap', 'Over 300 pages', 'A document holds up to 300.']] },
+    { id: 't1', path: 'T1-pages-added/index.html', title: 'T1 Pages added', note: 'Tier 1: the new pages are tinted on S12 and a snackbar offers Undo and Move…. Light haptic. No confetti.',
+      states: [['v=first', 'First document', 'MTH 101 notes, 4 pages. Undo only: there is nowhere to move pages.'], ['v=one', 'One page', 'The next class: 4 → 5 pages, still a guest. Singular copy.'], ['v=existing', 'Added to a document', 'A member adds 4 more pages: 4 → 8. Undo · Move….'], ['v=worst', 'Worst-case data', 'A long document title: the title clamps at 2 lines and the snackbar stays at 2 lines.']] },
+    { id: 's40', path: 'S40-publish/index.html', title: 'S40 Publish to community', note: 'Full-height sheet: a snapshot of the document, then up to 9 fields. Publish needs the rights tick. The next field runs under the sticky footer, so the form reads as going on.',
+      states: [['v=default', 'Default', 'Prefilled. Not ticked yet.'], ['v=ready', 'Ready', 'Ticked: Publish turns on.'], ['v=pq', 'Past questions', 'Exam year and session appear.'], ['v=textbook', 'Textbook', 'Licence question.'], ['v=missing', 'Missing field', 'Says what’s missing, on the field.'], ['v=duplicate', 'Already published', 'The tick and Publish are off, with the reason. View it is the one live action.'],
+        ['v=near', 'Looks similar', 'Publish anyway is allowed.'], ['v=limit', 'Daily limit', 'The tick is off, the reason shows, and the action is Done.'], ['v=offline', 'Offline', 'Queues and publishes later.'], ['v=suspended', 'Publishing paused', 'Says until when, with See why. The tick is off and the action is Done.'], ['v=busy', 'Publishing', '“Publishing…” with a spinner. The form and the tick are locked.'], ['v=worst', 'Worst-case data', 'Long title, long university.']] },
+    { id: 's41', path: 'S41-published/index.html', title: 'S41 Published', note: 'Where the resource is now. The celebration line lives in the T2 toast, so this sheet never repeats it.',
+      states: [['v=first', 'First publish, after the moment', 'The card itself says “It’s live. Share it.”: there is no T2 on the first publish.'], ['v=peek', 'First publish: Peek icon', 'The ICON moment from slice 3 replaces the T2 toast. The S41 card carries “It’s live. Share it.” Use it opens Settings › App icon.'], ['v=live', 'Live', 'Share and the points line. Art: s41-live-slot with the student’s live Tag on the slot (05b slots.json).'], ['v=review', 'In review', '“Usually within 24 h.” lives here, so no toast repeats it.'], ['v=queued', 'Queued', 'Goes live when back online.'], ['v=failed', 'Failed, retrying', 'Nothing to do.'], ['v=fix', 'Needs a fix', 'One clear fix.'], ['v=removed', 'Removed', 'See why.'], ['v=worst', 'Worst-case data', 'A very long title.']] },
+    { id: 't2', path: 'T2-published-toast/index.html', title: 'T2 Published toast', note: 'Tier 2: the Orchid toast at the top over S41, only when a later publish is really live (the first gets the Peek moment). Art 40 dp (bare -slot art), the line only: Share is the sheet’s. 6 s. In review gets no toast.',
+      states: [['v=live', 'Live', 'It’s live. Share it.'], ['', 'Offline: waiting to publish', 'No celebration for a publish that hasn’t happened. A neutral snackbar on S12; T2 fires when it really goes live.', 'S12-first-document/index.html?v=waiting']] }
+  ];
+  const SIZES = [{ w: 360, h: 780, min: 640 }, { w: 412, h: 915, min: 732 }];
+  let fn = 0;
+  const THEMES = [['light', 'Light'], ['dark', 'Dark']];
+
+  document.querySelector('[data-jump]').innerHTML = SCREENS.map((s) => `<a class="px-btn px-btn--text px-sl px-focusable" href="#${s.id}">${s.title.split(' ')[0]}</a>`).join('');
+
+  document.querySelector('[data-journey]').innerHTML = JOURNEY.map(([src, name, note, fit], i) => `<li><figure class="frame">
+    ${src ? `<div class="frame__box" ${fit ? `id="j${i}"` : ''} style="--w:360px;--h:780px"><iframe src="${src}&theme=light${fit ? `&fit=640-780&fid=j${i}` : ''}" width="360" height="780" title="Step ${i + 1}, ${name}" loading="lazy" tabindex="-1"></iframe></div>`
+      : `<div class="step__sys">${note}</div>`}
+    <figcaption><span class="step__n">${i + 1}. ${name}</span>${src ? `<span class="step__note">${note}</span>` : ''}</figcaption></figure></li>`).join('');
+
+  const RULES = `<ul class="rules" aria-label="Where S01 lands">
+    <li class="rule"><p class="rule__if">1. A link or referrer is waiting</p><p class="rule__go">S32 the shared item</p></li>
+    <li class="rule"><p class="rule__if">2. First launch</p><p class="rule__go">S02 the 3 questions</p></li>
+    <li class="rule"><p class="rule__if">3. No documents yet</p><p class="rule__go">S30 Explore</p></li>
+    <li class="rule"><p class="rule__if">4. Has a document</p><p class="rule__go">S10 Library</p></li></ul>
+    <p class="state__note">Checked in this order (App_Architecture E-launch, PRD F15). Someone who arrives by link skips the questions; Explore offers them later with the finish-your-picks card.</p>`;;
+
+  document.querySelector('[data-board]').innerHTML = SCREENS.map((sc) => `<section class="screen" id="${sc.id}" aria-labelledby="h-${sc.id}">
+    <h2 class="screen__title" id="h-${sc.id}">${sc.title}</h2><p class="screen__note">${sc.note}</p>${sc.rules ? RULES : ''}
+    ${sc.states.map(([q, name, note, alt]) => `<div class="state"><h3 class="state__name">${name}</h3><p class="state__note">${note}</p><div class="frames">
+      ${SIZES.map((z) => THEMES.map(([t, tl]) => `<figure class="frame"><div class="frame__box" ${alt ? `id="a${fn}"` : ''} style="--w:${z.w}px;--h:${z.h}px"><iframe src="${alt ? alt.replace('?', `?theme=${t}&fit=${z.min}-${z.h}&fid=a${fn}&`) : `${sc.path}?theme=${t}${q ? '&' + q : ''}`}" width="${z.w}" height="${z.h}" title="${sc.title}, ${name}, ${z.w} dp, ${tl}" loading="lazy" tabindex="-1"></iframe></div>
+          <figcaption ${alt ? `data-cap="a${fn++}"` : ''}>${z.w} × ${z.h} dp · ${tl}</figcaption></figure>`).join('')).join('')}</div></div>`).join('')}</section>`).join('');
+
+  // Slice 0 screens (After Back) report the height where nothing sits under the nav, as on the Slice 0 board
+  addEventListener('message', (e) => {
+    const m = e.data; if (!m || !m.plixFit || !m.id) return;
+    const box = document.getElementById(m.id); if (!box) return;
+    box.style.setProperty('--h', `${m.plixFit.h}px`); box.querySelector('iframe').height = m.plixFit.h;
+    const cap = document.querySelector(`[data-cap="${m.id}"]`); if (cap) cap.textContent = cap.textContent.replace(/× \d+/, `× ${m.plixFit.h}`);
+  });
+
+  // four frames per row on a wide screen, fewer as it narrows, never sideways scroll
+  function scale() {
+    const W = document.querySelector('.wrap').clientWidth - 32;
+    const gap = 28, row = 360 * 2 + 412 * 2;
+    let s = Math.min(0.7, (W - gap * 3) / row);
+    if (s < 0.45) s = Math.min(0.7, (W - gap) / (412 * 2));
+    if (s < 0.45) s = Math.min(1, W / 412);
+    document.querySelectorAll('[data-board] .frame__box').forEach((b) => b.style.setProperty('--s', s.toFixed(3)));
+    const js = Math.min(0.42, (document.querySelector('.wrap').clientWidth - 32) / 360);
+    document.querySelector('.journey__list').style.setProperty('--js', js.toFixed(3));
+  }
+  scale(); addEventListener('resize', scale);
+</script>
+</body>
+</html>

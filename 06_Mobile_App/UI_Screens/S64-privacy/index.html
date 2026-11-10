@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S64 Privacy &middot; Plix</title>
+<!-- S64 Privacy: Settings > About. Draft copy from the PRD, Decision_Log, W02 and W03 only; [square brackets] are placeholders. -->
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/fonts.css">
+<link rel="stylesheet" href="../_shared/emoji.css">
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/tokens.css">
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/components.css">
+<link rel="stylesheet" href="../_shared/app.css">
+<link rel="stylesheet" href="../_shared/nav.css">
+<link rel="stylesheet" href="../_shared/pile.css">
+<link rel="stylesheet" href="../_shared/slice-3/s3.css">
+<link rel="stylesheet" href="../_shared/legal.css">
+</head>
+<body>
+<script src="../_shared/icons.js"></script>
+<script src="../_shared/data.js"></script>
+<script src="../_shared/slice-3/data-s3.js"></script>
+<script src="../_shared/pages.js"></script>
+<script src="../_shared/nav.js"></script>
+<script src="../_shared/app.js"></script>
+<script src="../_shared/common.js"></script>
+<script src="../_shared/pile.js"></script>
+<script src="../_shared/slice-3/s3.js"></script>
+<script>
+  const { icon } = P;
+  S3.mount({
+    screen: 'S64', nav: 'me', pushed: true, back: '../S62-settings/index.html',
+    render: () => `
+      <div class="app-bar"><div class="px-appbar s62-bar"><button class="px-iconbtn px-hit px-focusable s62-back" aria-label="Back to Settings" data-back>${icon('back')}</button><h2 class="px-appbar__title">Privacy</h2></div></div>
+      <article class="lg">
+        <p class="lg-draft">Draft with sample details. Not reviewed by a lawyer yet.</p>
+        <section class="lg-sum" aria-labelledby="hsum"><h2 id="hsum">In short</h2><p>You can explore and download on Plix without an account. Your scans and private notes stay on your phone unless you sign in and back them up. Other students see only your Tag, never your real name.</p></section>
+<section aria-labelledby="h1"><h2 id="h1">1. Without an account</h2><p>You don't need an account to explore or download.</p><p>Scans and private notes stay on your device. Plix doesn't keep a copy unless you sign in and back them up.</p></section>
+<section aria-labelledby="h2"><h2 id="h2">2. When you sign in</h2><p>You sign in only to publish, back up, report or send. You can use Google, Apple, or an email and password.</p><p>Backup is optional and has a Wi-Fi only setting in Settings. Notes you made before signing in are kept and offered for backup.</p></section>
+<section aria-labelledby="h3"><h2 id="h3">3. What other students see</h2><p>The Tag is your whole public identity: a handle, an emoji and a colour. Plix shows no real name and no profile photo.</p><p>Real names and emails are never shown publicly. Everything you publish is tied to your Tag.</p></section>
+<section aria-labelledby="h4"><h2 id="h4">4. University and level</h2><p>If you choose a university and level, Plix uses them to rank search results. They are never used to limit what you can see.</p><p>Both are optional. A university you add that isn't listed is kept so the team can review it.</p></section>
+<section aria-labelledby="h5"><h2 id="h5">5. Sending files</h2><p>You choose who can send you files: anyone, only people you've accepted, or no one. First-time senders go to Requests, and you can block or report a sender.</p></section>
+<section aria-labelledby="h6"><h2 id="h6">6. Notifications</h2><p>Plix only notifies you about things that concern you, such as a file sent to you or a change to something you published. Plix never sends reminders. Each type has a switch in Settings.</p></section>
+<section aria-labelledby="h7"><h2 id="h7">7. Reporting and takedowns</h2><p>If a resource uses your work without permission, rights holders can send a takedown request from the web form. A valid request hides the resource within 48 hours while it is checked.</p></section>
+<section aria-labelledby="h8"><h2 id="h8">8. Deleting your account</h2><p>You can delete your account in the app: Me, Settings, Delete account. It removes your Tag and your private documents, and private files are cleared within 24 hours.</p><p>You choose what happens to your public resources: remove them, or keep them as “Deleted user”.</p><p>If you can't open the app, the web page for account deletion does the same.</p></section>
+<section aria-labelledby="h9"><h2 id="h9">9. Who runs Plix</h2><p>Plix is run by <span class="lg-ph">Plix Demo Ltd</span>, <span class="lg-ph">1 Demo Road, Lagos</span>. Privacy questions: <span class="lg-ph">hello@plix.example</span>.</p></section>
+<section aria-labelledby="h10"><h2 id="h10">10. Changes to this page</h2><p>If this page changes, the new version will show here with its date: <span class="lg-ph">9 November 2026</span>.</p></section>
+        <div class="lg-end"></div>
+      </article>
+      <div class="app-pad"></div>`
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+{
+ "source": "npm @fluentui/svg-icons 1.1.345 (icons/<name>_24_regular.svg, _24_filled.svg)",
+ "files": {
+  "book_open": {
+   "line": "regular/book_open_24_regular.svg",
+   "fill": "filled/book_open_24_filled.svg"
+  },
+  "compass_northwest": {
+   "line": "regular/compass_northwest_24_regular.svg",
+   "fill": "filled/compass_northwest_24_filled.svg"
+  },
+  "data_bar_vertical": {
+   "line": "regular/data_bar_vertical_24_regular.svg",
+   "fill": "filled/data_bar_vertical_24_filled.svg"
+  },
+  "scan_text": {
+   "line": "regular/scan_text_24_regular.svg",
+   "fill": "filled/scan_text_24_filled.svg"
+  },
+  "person": {
+   "line": "regular/person_24_regular.svg",
+   "fill": "filled/person_24_filled.svg"
+  },
+  "search": {
+   "line": "regular/search_24_regular.svg"
+  },
+  "arrow_sort": {
+   "line": "regular/arrow_sort_24_regular.svg"
+  },
+  "more_vertical": {
+   "line": "regular/more_vertical_24_regular.svg"
+  },
+  "arrow_left": {
+   "line": "regular/arrow_left_24_regular.svg"
+  },
+  "folder": {
+   "line": "regular/folder_24_regular.svg"
+  },
+  "arrow_download": {
+   "line": "regular/arrow_download_24_regular.svg"
+  },
+  "share_android": {
+   "line": "regular/share_android_24_regular.svg"
+  },
+  "delete": {
+   "line": "regular/delete_24_regular.svg"
+  },
+  "settings": {
+   "line": "regular/settings_24_regular.svg"
+  },
+  "alert": {
+   "line": "regular/alert_24_regular.svg"
+  },
+  "add": {
+   "line": "regular/add_24_regular.svg"
+  },
+  "checkmark": {
+   "line": "regular/checkmark_24_regular.svg"
+  },
+  "trophy": {
+   "line": "regular/trophy_24_regular.svg"
+  }
+ },
+ "licence_files": [
+  "LICENSE"
+ ]
+}

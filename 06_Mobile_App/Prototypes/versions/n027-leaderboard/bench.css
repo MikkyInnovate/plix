@@ -1,0 +1,38 @@
+/* n027 bench: the page around the phone. Tokens only. */
+html, body { height: auto; min-height: 100%; }
+body.n27-page { margin: 0; background: var(--plix-surface); color: var(--plix-ink); font-family: var(--plix-font-sans); overflow-x: hidden; }
+.n27-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 420px; min-height: 100vh; }
+.n27-stagecol { display: flex; align-items: center; justify-content: center; padding: var(--plix-space-6); min-width: 0; box-sizing: border-box; position: sticky; top: 0; height: 100vh; }
+.n27-panel { padding: var(--plix-space-10) var(--plix-space-9); }
+@media (max-width: 860px) {
+  .n27-wrap { grid-template-columns: minmax(0, 1fr); }
+  .n27-panel { order: -1; padding: var(--plix-space-9) var(--plix-inset-screen) var(--plix-space-4); }
+  .n27-stagecol { position: static; height: auto; padding: var(--plix-space-6) var(--plix-inset-screen) var(--plix-space-10); }
+}
+.n27-h1 { margin: 0; font: var(--plix-type-headline-medium-weight) var(--plix-type-headline-medium-size)/var(--plix-type-headline-medium-line) var(--plix-font-sans); letter-spacing: var(--plix-type-headline-medium-tracking); }
+.n27-sub { margin: var(--plix-space-3) 0 0; color: var(--plix-ink-muted); font: var(--plix-type-body-medium-weight) var(--plix-type-body-medium-size)/var(--plix-type-body-medium-line) var(--plix-font-sans); }
+.n27-page .px-seg { background: var(--plix-surface-container-low); }
+.n27-page { --plix-focus: var(--plix-ink); }
+.n27-page .px-btn--outlined { color: var(--plix-ink); }
+.n27-page .n27-pick { background: var(--plix-inverse-surface); color: var(--plix-on-inverse-surface); }
+.n27-keeps { font-weight: var(--plix-weight-semibold); }
+.n27-seg { margin-top: var(--plix-space-8); width: 100%; }
+.n27-actions { display: flex; align-items: center; gap: var(--plix-space-6); margin-top: var(--plix-space-6); flex-wrap: wrap; }
+.n27-you { flex: 1; min-width: 200px; }
+.n27-vers { list-style: none; margin: var(--plix-space-9) 0 0; padding: 0; display: grid; gap: var(--plix-space-9); }
+.n27-ver { padding: var(--plix-space-6); border-radius: var(--plix-radius-card); background: var(--plix-surface-container-low); }
+.n27-ver.is-current { background: var(--plix-grey-100); }
+.n27-ver h2 { margin: 0; font: var(--plix-type-title-large-weight) var(--plix-type-title-large-size)/var(--plix-type-title-large-line) var(--plix-font-sans); }
+.n27-ver p { margin: var(--plix-space-2) 0 0; color: var(--plix-ink-muted); text-wrap: pretty; font: var(--plix-type-body-medium-weight) var(--plix-type-body-medium-size)/var(--plix-type-body-medium-line) var(--plix-font-sans); }
+.n27-ver .n27-range { color: var(--plix-ink); }
+.n27-ver .n27-mine { margin-top: var(--plix-space-4); color: var(--plix-ink); font-weight: var(--plix-weight-semibold); }
+.n27-ver__pick { display: flex; align-items: center; gap: var(--plix-space-5); margin-top: var(--plix-space-5); }
+.n27-ver__status { color: var(--plix-ink-muted); font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); }
+.n27-foot { margin: var(--plix-space-9) 0 0; color: var(--plix-ink-muted); text-wrap: pretty; font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); }
+
+/* the phone: 402 x 874 pt screen, bezel drawn as an approximation */
+.n27-fit { position: relative; flex: none; }
+.n27-phone { position: absolute; left: 0; top: 0; width: 402px; height: 874px; padding: var(--plix-space-5); border-radius: 68px; background: var(--plix-grey-1000); transform-origin: 0 0; box-sizing: content-box; box-shadow: 0 0 0 var(--plix-border-strong) var(--plix-grey-800); }
+.n27-glass { position: relative; width: 402px; height: 874px; border-radius: 56px; overflow: hidden; background: var(--plix-surface); isolation: isolate; }
+.n27-glass iframe { display: block; width: 402px; height: 874px; border: 0; }
+.n27-island { position: absolute; left: 138px; top: 11px; width: 126px; height: 37px; border-radius: var(--plix-radius-full); background: var(--plix-grey-1000); z-index: 2; pointer-events: none; }

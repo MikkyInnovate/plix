@@ -1,0 +1,57 @@
+{
+  "updated": "2026-11-08 13:30",
+  "picks": [
+    {
+      "id": "onboarding-motion",
+      "title": "Onboarding: the move between steps (note 4)",
+      "ask": "Press Play the flow, try slow-mo ×4. Which one?",
+      "link": "/f/06_Mobile_App/Prototypes/versions/n004-onboarding-motion/index.html",
+      "options": [
+        "A · Hold the frame",
+        "B · Deal the card",
+        "C · Rewrite the question"
+      ],
+      "recommend": "C · Rewrite the question",
+      "why": "The question itself turns into the next one, which feels most crafted. A is the safe fallback on cheap Android phones."
+    },
+    {
+      "id": "uni-crests",
+      "title": "Universities: real crests in version C",
+      "ask": "23 of 37 have real crests from Wikipedia; 14 keep monograms (no usable logo). Keep crests?",
+      "link": "/f/06_Mobile_App/Prototypes/versions/n006-s04/index.html",
+      "options": [
+        "Keep crests",
+        "Monograms only"
+      ],
+      "recommend": "Keep crests",
+      "why": "Students spot their school faster by crest. Prototype only: before launch each university must give permission, or it falls back to its monogram (SOURCES.md lists every file and licence)."
+    }
+  ],
+  "working": [
+    {
+      "title": "Paused overnight: L1 Droplet motion into the real nav (web nav + design system done, Flutter part next)",
+      "link": ""
+    }
+  ],
+  "decided": [
+    "Speed: the app loads about 4× faster and reloads in about half a second (no visual change)",
+    "Universities A–Z index: B · Magnifier, live in the app",
+    "Universities: your pick stays in place in the list (no box at the bottom); crests have no outline",
+    "Nav motion: L1 · Droplet stretch (the glass stretches like a drop, Scan falls into the bar and rises back)",
+    "Nav glass is live across the whole app, the design system and Flutter (v0.2.6)",
+    "PM: \"Leaderboard\" fits the pink glass on small phones (360) with a slightly tighter fit",
+    "S03 + S04 match S02: back arrow, title, Skip + Continue, no progress bar",
+    "PM: S03 drops its top illustration so S02, S03 and S04 share one frame",
+    "Nav: iOS 26 glass bar with labels, pink glass on the active tab, Scan floating above right (S1)",
+    "Subjects screen (B+) is live in the app and prototype",
+    "Nav look stays as today (white glass capsule + lens, white Scan); only the interaction changes",
+    "S02 B+ approved as is (\"this is cool\"), pink sticker shadows stay",
+    "Splash: C · Resolve, live in the prototype (Reset to first run)",
+    "S02: B grid with art, left-aligned, search on top",
+    "S04: C search first",
+    "Selected = white + pink outline + check, across the app (DS v0.2.4)",
+    "Clean whites: search fields and inputs white with a hairline",
+    "Library/Explore/Me: big title on the same line as its icons",
+    "PM: the save card in S21 goes white with a pink outline too"
+  ]
+}

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S65 Terms &middot; Plix</title>
+<!-- S65 Terms: Settings > About. Draft copy from the PRD, Decision_Log, W02 and W03 only; [square brackets] are placeholders. -->
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/fonts.css">
+<link rel="stylesheet" href="../_shared/emoji.css">
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/tokens.css">
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/components.css">
+<link rel="stylesheet" href="../_shared/app.css">
+<link rel="stylesheet" href="../_shared/nav.css">
+<link rel="stylesheet" href="../_shared/pile.css">
+<link rel="stylesheet" href="../_shared/slice-3/s3.css">
+<link rel="stylesheet" href="../_shared/legal.css">
+</head>
+<body>
+<script src="../_shared/icons.js"></script>
+<script src="../_shared/data.js"></script>
+<script src="../_shared/slice-3/data-s3.js"></script>
+<script src="../_shared/pages.js"></script>
+<script src="../_shared/nav.js"></script>
+<script src="../_shared/app.js"></script>
+<script src="../_shared/common.js"></script>
+<script src="../_shared/pile.js"></script>
+<script src="../_shared/slice-3/s3.js"></script>
+<script>
+  const { icon } = P;
+  S3.mount({
+    screen: 'S65', nav: 'me', pushed: true, back: '../S62-settings/index.html',
+    render: () => `
+      <div class="app-bar"><div class="px-appbar s62-bar"><button class="px-iconbtn px-hit px-focusable s62-back" aria-label="Back to Settings" data-back>${icon('back')}</button><h2 class="px-appbar__title">Terms</h2></div></div>
+      <article class="lg">
+        <p class="lg-draft">Draft with sample details. Not reviewed by a lawyer yet.</p>
+        <section class="lg-sum" aria-labelledby="hsum"><h2 id="hsum">In short</h2><p>Plix is free. Share only what is yours to share, and be kind to other students. If something breaks the rules, the team can hide or remove it.</p></section>
+<section aria-labelledby="h1"><h2 id="h1">1. Using Plix</h2><p>Plix is a free app for scanning, organising and sharing study material. You can explore and download without an account.</p><p>You need to sign in to publish, back up, report or send.</p></section>
+<section aria-labelledby="h2"><h2 id="h2">2. Your Tag</h2><p>Your Tag is how others know you. It is the only identity shown in the app. There is no real name and no profile photo.</p></section>
+<section aria-labelledby="h3"><h2 id="h3">3. What you can share</h2><p>The public library takes past questions and student-made notes. Textbooks can be shared only if they have a free licence or you wrote them.</p><p>The rule is simple: if it's sold, it can't be shared here. That includes lecturer handouts that are sold.</p><p>Share only what you have the right to share.</p></section>
+<section aria-labelledby="h4"><h2 id="h4">4. Reviews and removals</h2><p>Some publications are reviewed before they go live. Textbooks are always reviewed.</p><p>A resource that is reported or breaks these rules can be hidden or removed. If it is removed, the point it earned is taken back.</p></section>
+<section aria-labelledby="h5"><h2 id="h5">5. Takedown requests</h2><p>Rights holders can ask for a resource to be taken down using the takedown form on the web. A valid request hides the resource within 48 hours. If it is upheld, the resource is removed. If it is dismissed, the resource comes back with its point.</p></section>
+<section aria-labelledby="h6"><h2 id="h6">6. Points and rewards</h2><p>A resource earns a point after it is live, passes review, and has been opened by 5 or more different people. Any rewards are run by the team outside the app, with published rules and a manual check of every winner.</p></section>
+<section aria-labelledby="h7"><h2 id="h7">7. Sending files</h2><p>You choose who can send you files. If someone sends you something you don't want, you can decline, block or report them.</p></section>
+<section aria-labelledby="h8"><h2 id="h8">8. Your account</h2><p>You can delete your account at any time in Settings. Private files are cleared within 24 hours. Your choice for public resources is remove them, or keep them as “Deleted user”.</p></section>
+<section aria-labelledby="h9"><h2 id="h9">9. Who runs Plix</h2><p>Plix is run by <span class="lg-ph">Plix Demo Ltd</span>, <span class="lg-ph">1 Demo Road, Lagos</span>. Questions: <span class="lg-ph">hello@plix.example</span>. These terms are governed by <span class="lg-ph">the laws of Nigeria, in the courts of Lagos</span>.</p></section>
+<section aria-labelledby="h10"><h2 id="h10">10. Changes to these terms</h2><p>If these terms change, the new version will show here with its date: <span class="lg-ph">9 November 2026</span>.</p></section>
+        <div class="lg-end"></div>
+      </article>
+      <div class="app-pad"></div>`
+  });
+</script>
+</body>
+</html>

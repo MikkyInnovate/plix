@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content=""><!-- set from the theme background token at runtime -->
+<title>Plix · Prototype</title>
+<!-- Phase 06 Step 3 · the clickable prototype. One phone-sized app that runs the approved screen pages (../UI_Screens/<ID>-*/) in frames,
+     with real tabs and stacks, back, sheets, dialogs and snackbars. Nothing is redesigned here: the shell only routes, moves and stands in for
+     system UI (scanner, Google account picker, Android dialogs), which is labelled as a stand-in. All data is made up for the demo. README.md. -->
+<!-- iPhone test bench hook (device.html): only with ?device=iphone18pro|iphone18promax. Without the param nothing changes. -->
+<script>(function () { var d = new URLSearchParams(location.search).get('device'); if (d === 'iphone18pro' || d === 'iphone18promax') { document.documentElement.classList.add('dev-ios'); document.documentElement.dataset.device = d; } })();</script>
+<link rel="stylesheet" href="../../03_Brand_Identity/shared/design-system/css/fonts.css">
+<link rel="stylesheet" href="../UI_Screens/_shared/emoji.css">
+<link rel="stylesheet" href="../../03_Brand_Identity/shared/design-system/css/tokens.css">
+<link rel="stylesheet" href="../../03_Brand_Identity/shared/design-system/css/components.css">
+<link rel="stylesheet" href="../UI_Screens/_shared/nav.css">
+<link rel="stylesheet" href="proto.css">
+<link rel="stylesheet" href="frame.css" media="not all" data-frame-css><!-- never applies here: fetched once so every screen page takes it from the cache (proto.js prep, PERF.md) -->
+</head>
+<body class="app proto-shell">
+<div class="stage">
+  <div class="device" data-device>
+    <div class="screen" data-screen>
+      <div class="pages" data-pages></div>
+      <div class="navclone" data-navclone aria-hidden="true"></div>
+      <div class="sys" data-sys></div>
+      <div class="sbar" aria-hidden="true"><span class="plix-num">9:30</span><span class="sbar__icons">
+        <svg viewBox="0 0 16 16"><path d="M8 13.5 1.2 6.3a9.6 9.6 0 0 1 13.6 0Z" fill="currentColor"/></svg>
+        <svg viewBox="0 0 16 16"><path d="M14.5 2v12H2.5Z" fill="currentColor"/></svg>
+        <svg viewBox="0 0 16 16"><rect x="4.5" y="1.5" width="7" height="13" rx="1.5" fill="none" stroke="currentColor"/><rect x="6" y="5" width="4" height="8" rx=".5" fill="currentColor"/></svg></span>
+        <span class="sbar__ios"><!-- iPhone test bench only (html.dev-ios): iOS-style signal, Wi-Fi and battery, drawn for the mock-up; hidden otherwise -->
+        <svg viewBox="0 0 18 12" class="sbar__sig"><rect x="0" y="8" width="3" height="4" rx="1" fill="currentColor"/><rect x="5" y="5.5" width="3" height="6.5" rx="1" fill="currentColor"/><rect x="10" y="3" width="3" height="9" rx="1" fill="currentColor"/><rect x="15" y="0" width="3" height="12" rx="1" fill="currentColor"/></svg>
+        <svg viewBox="0 0 16 12" class="sbar__wifi"><path d="M8 11.6 5.7 9.2a3.3 3.3 0 0 1 4.6 0Z" fill="currentColor"/><path d="M3.6 6.9a6.2 6.2 0 0 1 8.8 0M1.2 4.4a9.6 9.6 0 0 1 13.6 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        <svg viewBox="0 0 27 13" class="sbar__bat"><rect x=".5" y=".5" width="23" height="12" rx="3.6" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="16" height="9" rx="2.2" fill="currentColor"/><path d="M25 4.5v4a2 2 0 0 0 0-4Z" fill="currentColor" opacity=".45"/></svg></span></div>
+      <div class="hbar" aria-hidden="true"><i></i></div>
+      <button class="dbg-dot" type="button" data-dbg-open aria-label="Prototype settings"><span aria-hidden="true"></span></button>
+    </div>
+  </div>
+  <p class="caption">Plix prototype · demo data, made up · system screens are labelled stand-ins</p>
+</div>
+<button class="dbg-corner px-btn px-btn--tonal px-sl px-focusable" type="button" data-dbg-open aria-label="Prototype settings">Prototype</button>
+
+<div class="dbg" data-dbg hidden>
+  <div class="dbg__scrim" data-dbg-close></div>
+  <section class="dbg__panel px-sheet" role="dialog" aria-modal="true" aria-labelledby="dbg-t">
+    <div class="px-sheet__handle" aria-hidden="true"></div>
+    <h2 class="dbg__title" id="dbg-t">Prototype settings</h2>
+    <p class="dbg__note">Not part of Plix. Saved on this browser.</p>
+    <div class="dbg__rows">
+      <div class="dbg__row"><span>Theme</span><div class="px-seg" role="radiogroup" aria-label="Theme" data-dbg-seg="theme"></div></div>
+      <div class="dbg__row"><span>Account</span><div class="px-seg" role="radiogroup" aria-label="Account" data-dbg-seg="account"></div></div>
+      <div class="dbg__row"><span>Network</span><div class="px-seg" role="radiogroup" aria-label="Network" data-dbg-seg="net"></div></div>
+    </div>
+    <div class="dbg__acts">
+      <button class="px-btn px-btn--outlined px-btn--block px-sl px-focusable" type="button" data-dbg-act="returning">A week later (same student)</button>
+      <button class="px-btn px-btn--outlined px-btn--block px-sl px-focusable" type="button" data-dbg-act="moment-t3">Show “Helped 5 students”</button>
+      <button class="px-btn px-btn--outlined px-btn--block px-sl px-focusable" type="button" data-dbg-act="moment-t4">Show “Top 10 this month”</button>
+      <button class="px-btn px-btn--danger px-btn--block px-sl px-focusable" type="button" data-dbg-act="reset">Reset to first run</button>
+    </div>
+    <p class="dbg__where" data-dbg-where></p>
+  </section>
+</div>
+
+<script src="../UI_Screens/_shared/icons.js"></script>
+<script src="../UI_Screens/_shared/nav.js"></script><!-- the shell runs the nav too: its copy holds still and keeps moving while pages slide under it -->
+<script src="../UI_Screens/_shared/data.js"></script>
+<script src="../UI_Screens/_shared/slice-2/s2-data.js"></script>
+<script src="../UI_Screens/_shared/slice-2/s2.js"></script>
+<script src="../UI_Screens/_shared/universities.js"></script>
+<script src="proto.js"></script>
+<script src="wire.js"></script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S12 Document · B Class by class</title>
+<!-- Phase 06 slice 0 · Direction B "Class by class". Demo data only.
+     Grounded in: Files by Google browse (pages grouped under a date header per group), Genius Scan multi-page PDF (the page you need, large),
+     Internet Archive item page ("Page 10/343": where you are in a long document), OneDrive "Add new" (Scan or Import). Structure only. -->
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/fonts.css">
+<link rel="stylesheet" href="../_shared/emoji.css">
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/tokens.css">
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/components.css">
+<link rel="stylesheet" href="../_shared/app.css">
+<link rel="stylesheet" href="../_shared/nav.css">
+<style>
+  .head { padding: 0 var(--plix-inset-screen); display: grid; gap: var(--plix-space-2); }
+  .head__title { margin: 0; overflow-wrap: anywhere; font: var(--plix-type-headline-large-weight) var(--plix-type-headline-large-size)/var(--plix-type-headline-large-line) var(--plix-font-sans); letter-spacing: var(--plix-type-headline-large-tracking); }
+  .head__meta { margin: 0; color: var(--plix-ink-muted); font-variant-numeric: tabular-nums; }
+  .head__flags { display: flex; flex-wrap: wrap; gap: var(--plix-space-2) var(--plix-space-4); align-items: center; color: var(--plix-ink-muted); font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); }
+  .tools { display: flex; flex-wrap: wrap; gap: 0 var(--plix-space-2); padding: var(--plix-space-4) calc(var(--plix-inset-screen) - var(--plix-button-text-padding-x)) 0; }
+  .tools .px-btn--text { color: var(--plix-ink); }
+  .tools .px-btn--text svg { color: var(--plix-ink-muted); }
+  /* one class = one row of its pages, newest class first */
+  .classes { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--plix-space-7); padding-top: var(--plix-space-8); }
+  .cls__head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--plix-space-4); padding: 0 var(--plix-inset-screen) var(--plix-space-4); }
+  .cls__when { margin: 0; font: var(--plix-type-title-medium-weight) var(--plix-type-title-medium-size)/var(--plix-type-title-medium-line) var(--plix-font-sans); white-space: nowrap; }
+  .cls__range { color: var(--plix-ink-muted); font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); font-variant-numeric: tabular-nums; text-align: right; }
+  .hscroll { display: flex; gap: var(--plix-page-grid-gap); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 var(--plix-inset-screen); padding: var(--plix-space-2) var(--plix-inset-screen); scrollbar-width: none; }
+  .hscroll::-webkit-scrollbar { display: none; }
+  .hscroll .px-page { flex: 0 0 var(--w); scroll-snap-align: start; }
+  .cls { --w: var(--plix-page-grid-target-width); }
+  .cls--latest { --w: calc((100% - var(--plix-inset-screen) * 2 - var(--plix-page-grid-gap)) / 1.6); }
+  .cls--latest .cls__when { font: var(--plix-type-title-large-weight) var(--plix-type-title-large-size)/var(--plix-type-title-large-line) var(--plix-font-sans); }
+  .cls.is-fresh { box-shadow: none; border-radius: 0; padding: var(--plix-space-4) 0; }
+  .older { display: flex; justify-content: center; padding-top: var(--plix-space-6); }
+  .app-prompt { margin-top: var(--plix-space-8); }
+</style>
+</head>
+<body>
+<script src="../_shared/icons.js"></script>
+<script src="../_shared/data.js"></script>
+<script src="../_shared/pages.js"></script>
+<script src="../_shared/nav.js"></script>
+<script src="../_shared/app.js"></script>
+<script src="../_shared/common.js"></script>
+<script>
+  const { guest, params, icon, esc } = P;
+  const doc = P.currentDoc();
+  const first = params.state === 'empty';
+  const STEP = 12; // older classes load in pages (large documents load page by page)
+  let shown = STEP;
+
+  const cls = (s, latest) => {
+    let pages = '';
+    for (let i = s.from; i <= s.to; i++) pages += `<button class="px-page px-focusable" data-page aria-label="Page ${i + 1} of ${doc.pages}">${P.docPaper(doc, i, latest ? '' : 'paper--m', '')}<span class="px-page__n">${P.num(i + 1)}</span></button>`;
+    const range = s.from === s.to ? `Page ${P.num(s.from + 1)}` : `Pages ${P.num(s.from + 1)}–${P.num(s.to + 1)}`;
+    return `<section class="cls ${latest ? 'cls--latest' : ''}" ${s.fresh ? 'data-fresh' : ''} aria-label="${esc(s.label)}, ${range}">
+      <div class="cls__head"><h2 class="cls__when">${esc(s.label)}</h2><span class="cls__range">${range}</span></div>
+      <div class="hscroll">${pages}</div></section>`;
+  };
+  const classes = () => {
+    const list = doc.sessions.slice().reverse();
+    const more = list.length - shown;
+    return `<div class="classes">${list.slice(0, shown).map((s, i) => cls(s, i === 0)).join('')}</div>` +
+      (more > 0 ? `<div class="older"><button class="px-btn px-btn--outlined px-sl px-focusable" data-older>Show ${P.pl(Math.min(more, STEP), 'older class', 'older classes')}</button></div>` : '');
+  };
+  const head = () => `<div class="head">
+      <h1 class="head__title" dir="auto">${esc(doc.title)}</h1>
+      <p class="head__meta">${P.sizePages(doc)} · ${P.pl(doc.sessions.length, 'class', 'classes')}</p>
+      <div class="head__flags">${P.status(doc)}${doc.status === 'live' && doc.helped ? `<span>${P.helped(doc.helped)}</span>` : ''}${guest ? '' : P.syncState(doc)}</div></div>
+    <div class="tools">
+      ${doc.status === 'live' ? '' : `<button class="px-btn px-btn--text px-sl px-focusable" aria-label="Publish to community" data-publish>${icon('publish')}Publish</button>`}
+      <button class="px-btn px-btn--text px-sl px-focusable" aria-label="Send to a handle" data-send>${icon('send')}Send</button>
+      <button class="px-btn px-btn--text px-sl px-focusable" data-note="Edit pages (S13)">${icon('edit')}Edit pages</button></div>`;
+
+  function render() {
+    return `
+      <div class="app-bar"><div class="px-appbar"><button class="px-iconbtn px-sl px-focusable" aria-label="Back to Library" data-back>${icon('back')}</button>
+        <h2 class="px-appbar__title t-fade" aria-hidden="true" dir="auto">${esc(doc.title)}</h2>
+        <div class="px-appbar__actions"><button class="px-iconbtn px-sl px-focusable" aria-label="More options" aria-haspopup="menu" data-more>${icon('more')}</button></div></div></div>
+      <div data-head>${head()}</div>
+      ${first ? `<div class="px-prompt app-prompt">${P.art('s12-first-document')}<div class="px-prompt__body"><p class="px-prompt__title">Add pages after every class</p><p class="px-prompt__text">This stays one document all semester. Each class gets its own row here.</p><div class="px-prompt__actions"><button class="px-btn px-btn--text px-sl px-focusable" data-prompt-add>Add pages</button></div></div><button class="px-iconbtn px-sl px-focusable" aria-label="Dismiss" data-dismiss>${icon('close')}</button></div>` : ''}
+      <div data-classes>${classes()}</div>
+      <div class="app-pad"></div>`;
+  }
+  function wire() {
+    document.querySelectorAll('[data-page]').forEach((b) => b.addEventListener('click', () => P.note('Viewer (S33)')));
+    document.querySelector('[data-older]')?.addEventListener('click', () => { shown += STEP; document.querySelector('[data-classes]').innerHTML = classes(); wire(); PlixPages.hydrate(); });
+    document.querySelector('[data-send]').addEventListener('click', () => P.note(guest ? 'Sign-in to send (S05)' : 'Send to a handle (S42)'));
+    document.querySelector('[data-publish]')?.addEventListener('click', () => P.note(guest ? 'Sign-in to publish (S05)' : 'Publish to community (S40)'));
+  }
+  function rerender() {
+    document.querySelector('[data-head]').innerHTML = head();
+    document.querySelector('[data-classes]').innerHTML = classes();
+    wire(); PlixPages.hydrate();
+  }
+
+  P.mount({
+    screen: 'S12', dir: 'b', render,
+    fab: () => P.fab('Add pages', 'stack', 'Add pages'),
+    after: () => {
+      wire();
+      document.querySelector('[data-back]').addEventListener('click', () => P.go('S10'));
+      document.querySelector('[data-more]').addEventListener('click', (e) => P.moreMenu(e.currentTarget, doc));
+      document.querySelectorAll('[data-dismiss]').forEach((b) => b.addEventListener('click', () => b.closest('.px-prompt').remove()));
+      const fab = document.querySelector('[data-fab]');
+      fab.setAttribute('aria-haspopup', 'menu');
+      fab.addEventListener('click', () => P.addMenu(fab, doc, rerender));
+      document.querySelector('[data-prompt-add]')?.addEventListener('click', () => P.addMenu(fab, doc, rerender));
+      if (params.added) setTimeout(() => P.addPages(doc, params.added, rerender), 350);
+    }
+  });
+</script>
+</body>
+</html>

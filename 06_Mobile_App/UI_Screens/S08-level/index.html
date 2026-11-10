@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S08 What level are you?</title>
+<!-- Onboarding step after S04 (Mikky 2026-11-09: "Let's ask for level on entering the app"). The S03 and S04 frame: back arrow, title and one line, Skip bottom-left, Continue bottom-right.
+     The dial: inspired by Pinterest pin 112097478221225231, sent by Mikky (creator not confirmed). Idea only; see dial.js.
+     Variants: default · picked · part · typed · edit. wire.js SETUP.S08 keeps the state and calls S08.paint on every change. -->
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/fonts.css">
+<link rel="stylesheet" href="../_shared/emoji.css">
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/tokens.css">
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/components.css">
+<link rel="stylesheet" href="../_shared/app.css">
+<link rel="stylesheet" href="../_shared/nav.css">
+<link rel="stylesheet" href="../_shared/pile.css">
+<link rel="stylesheet" href="../_shared/slice-1/s1.css">
+<link rel="stylesheet" href="index.css">
+</head>
+<body>
+<script src="../_shared/icons.js"></script>
+<script src="../_shared/data.js"></script>
+<script src="../_shared/pages.js"></script>
+<script src="../_shared/nav.js"></script>
+<script src="../_shared/app.js"></script>
+<script src="../_shared/common.js"></script>
+<script src="../_shared/pile.js"></script>
+<script src="../_shared/slice-1/s1.js"></script>
+<script src="../_shared/slice-1/s41.js"></script>
+<script src="../_shared/slice-1/doc.js"></script>
+<script src="dial.js"></script>
+<script>
+(() => {
+  const { v, btn, ib, field } = S1;
+  const { esc, icon } = P;
+  const edit = v === 'edit';
+  const LEVELS = ['100', '200', '300', '400', '500', '600+'];
+  const PARTS = ['Part 1', 'Part 2', 'Part 3', 'Part 4', 'Part 5', '6+'];
+  const MIDDLE = 2; // an untouched dial rests on the third value, with room to spin both ways; Continue stays off until it's touched
+  // Schools whose official documents name their years as Parts; everywhere else the capsule opens on Level. Only add a school with a source.
+  // OAU: "Part I (First Year) in any Faculty", Faculty of Pharmacy handbook, https://oauife.edu.ng/wp-content/uploads/2022/11/pharmacyhandbook2019.pdf (read 2026-11-09).
+  const PART_SCHOOLS = new Set(['Obafemi Awolowo University, Ile-Ife']);
+  const schemeFor = (uni) => PART_SCHOOLS.has(uni) ? 'part' : 'level';
+  const label = (st) => st.scheme === 'part' ? (st.i === 5 ? 'Part 6+' : PARTS[st.i]) : `${LEVELS[st.i]} level`;
+
+  const st0 = { scheme: 'level', i: null, custom: '', other: false, ...({ picked: { i: 2 }, part: { scheme: 'part', i: 2 }, typed: { other: true, custom: 'HND 1' }, edit: { i: 2 } }[v] || {}) };
+
+  const seg = ['level', 'part'].map((s) => `<button type="button" class="px-seg__opt px-sl px-focusable" role="radio" aria-checked="${s === st0.scheme}" data-scheme="${s}">${icon('tick')}<span>${s === 'level' ? 'Level' : 'Part'}</span></button>`).join('');
+  const H = edit ? 'h2' : 'h1';
+  const top = `${edit ? `<div class="app-bar"><div class="px-appbar">${ib('back', 'Back to Me')}<h1 class="px-appbar__title">Level</h1></div></div>` : `<div class="s1-backrow">${ib('back', 'Back to question 3')}</div>`}
+    <div class="s08-top"><div class="s1-qhead"><${H} class="s1-title">What level are you?</${H}><p class="s1-lede">Drag to yours. We’ll show its notes first.</p></div>
+    <div class="s08-seg"><div class="px-seg" role="radiogroup" aria-label="How your school counts years">${seg}</div></div></div>`;
+  const dial = `<div class="s08-dial"><svg class="s08-band" aria-hidden="true" focusable="false"><path d=""/></svg>
+      <div class="s08-vals" aria-hidden="true">${LEVELS.map((n, i) => `<div class="s08-val" data-i="${i}">${esc(n)}</div>`).join('')}</div>
+      <div class="s08-handle px-focusable" role="slider" tabindex="0" aria-orientation="vertical" aria-label="Your level">${icon('drag')}</div></div>`;
+  const typed = `<div class="s08-typed">${field('Your level', { ph: 'For example, HND 1', id: 's08-f' })}</div>`;
+  const body = `<div class="s08-stage"><div class="s08-swap">${dial}${typed}</div><button type="button" class="s08-alt px-sl px-focusable"><span class="s08-alt__t"></span></button></div>`;
+  const foot = edit ? btn('Save', 'filled', { disabled: true }) : `${btn('Skip', 'text', { cls: 's1-skip' })}${btn('Continue', 'filled', { disabled: true })}`;
+
+  const $ = (s) => document.querySelector(s);
+  const S08 = window.S08 = { st0, schemeFor, label, paint, dial: null };
+  let scheme = st0.scheme, names = null;
+  function paint(st, o = {}) {
+    const next = st.scheme === 'part' ? PARTS : LEVELS;
+    scheme = st.scheme;
+    if (names !== next) { S08.dial.setLabels(next, !!names); names = next; }
+    document.querySelectorAll('.s08-seg .px-seg__opt').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.scheme === st.scheme)));
+    const stage = $('.s08-stage'), inp = $('.s08-typed input');
+    stage.classList.toggle('is-typing', !!st.other);
+    $('.s08-dial').inert = !!st.other;
+    $('.s08-typed').inert = !st.other;
+    $('.s08-alt__t').textContent = st.other ? 'Use the dial' : 'Mine’s different';
+    if (inp.value !== st.custom) inp.value = st.custom;
+    const go = $('.s1-foot .px-btn--filled');
+    if (go) go.disabled = !(st.other ? st.custom.trim() : st.i !== null);
+    if (o.focus) inp.focus({ preventScroll: true });
+  }
+  S1.screen({ screen: 'S08', top, body, foot, after: () => {
+    $('.s08-typed input').maxLength = 24;
+    S08.dial = S08Dial($('.s08-dial'), { labels: LEVELS, valueText: (i) => label({ scheme, i }), onPick: (i) => S08.onPick && S08.onPick(i), onTick: () => S08.dial.onTickHook && S08.dial.onTickHook() });
+    S08.dial.seat(st0.i === null ? MIDDLE : st0.i, st0.i !== null);
+    paint(st0);
+  } });
+  S08.MIDDLE = MIDDLE;
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S43 Sent · A The pile</title>
+<!-- Phase 06 slice 2 · Direction A "The pile". Demo data only. The snackbar is the screen's own (P.snackbar), shown over the screen you sent from.
+     Grounded in: M3 snackbar in context (one line, one action: Unsend), Play Books (a confirmation that never blocks the screen). Scan hides while it shows. -->
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/fonts.css">
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/tokens.css">
+<link rel="stylesheet" href="../_shared/slice-2/s2.css">
+</head>
+<body>
+<script src="../_shared/icons.js"></script>
+<script src="../_shared/data.js"></script>
+<script src="../_shared/slice-2/s2-data.js"></script>
+<script src="../_shared/slice-2/s2.js"></script>
+<script>
+  const { v, D } = S2;
+  const many = D.picked.length > 1 && v !== 'one';
+  const who = `${D.picked[0].h}${many ? ` and ${D.picked.length - 1} ${D.picked.length === 2 ? 'other' : 'others'}` : ''}`;
+  const pub = v === 'public';
+  S2.host({ screen: pub ? 'S32' : 'S12', fit: true, title: pub ? 'S32 Resource' : 'S12 Document',
+    ready: (win) => {
+      if (v === 'unsent') return S2.snack(win, `Unsent. ${many ? 'They' : D.picked[0].h} won’t see it.`);
+      if (v === 'cant') return S2.snack(win, `${D.picked[0].h} already saved this, so it can’t be unsent.`);
+      S2.snack(win, `Sent to ${who}`, ['Unsend']);
+    } });
+</script>
+</body>
+</html>

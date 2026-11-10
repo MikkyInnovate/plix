@@ -1,0 +1,775 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>n006 · S04 Which university? · 3 versions</title>
+<!-- Plix · feedback n006 (Mikky, 2026-11-08): "list unis with a sleek interaction, they can search too". Three structurally different versions of S04 behind a switcher.
+     New file only; S04 and every shared file are untouched. Tokens and DS classes only (lint clean). Phosphor icons from _shared/icons.js (MIT).
+     Refs (from 04_UI_Research/Selected_References.md): Wise "Choose a currency" (search on top, long list with a short-name mark), Files by Google (field stays pinned).
+     A's side index follows the iOS Contacts pattern (Apple); the spring maths follows Apple's "Designing Fluid Interfaces" (WWDC 2018). Ideas, not copies.
+     Data: 37 real institutions. 19 come from the project's data (_shared/data.js, pages.js, slice-3/4); 18 well-known real ones fill the A–Z. Crests (2026-11-08, Mikky picked C): 23 real files from Wikipedia infoboxes / Wikimedia Commons in crests/ (sources + licence status in crests/SOURCES.md, prototype only); the other 14 keep the monogram.
+     Mikky 2026-11-08 "clean whites": fields, rows, tiles and banners are white with a hairline; greys only for pressed and disabled. -->
+<link rel="stylesheet" href="../../../../03_Brand_Identity/shared/design-system/css/fonts.css">
+<link rel="stylesheet" href="../../../../03_Brand_Identity/shared/design-system/css/tokens.css">
+<link rel="stylesheet" href="../../../../03_Brand_Identity/shared/design-system/css/components.css">
+<style>
+/* ================= bench (not part of Plix) ================= */
+html, body { margin: 0; }
+html { -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; }
+body.bench { --ease-out: cubic-bezier(0.23, 1, 0.32, 1); background: var(--plix-surface-container-low); color: var(--plix-ink);
+  font: var(--plix-type-body-medium-weight) var(--plix-type-body-medium-size)/var(--plix-type-body-medium-line) var(--plix-font-sans); }
+.vh { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+button { font: inherit; color: inherit; touch-action: manipulation; -webkit-user-select: none; user-select: none; }
+.wrap { display: grid; grid-template-columns: minmax(300px, 400px) minmax(0, 1fr); grid-template-areas: "ctl stage" "notes stage"; align-items: start;
+  column-gap: var(--plix-space-10); padding: var(--plix-space-8) var(--plix-space-10); box-sizing: border-box; max-width: 1280px; margin: 0 auto; }
+.ctl { grid-area: ctl; } .notes { grid-area: notes; } .stage { grid-area: stage; position: sticky; top: var(--plix-space-8); display: grid; justify-items: center; }
+@media (max-width: 860px) {
+  .wrap { grid-template-columns: minmax(0, 1fr); grid-template-areas: "ctl" "stage" "notes"; padding: var(--plix-space-6); row-gap: var(--plix-space-8); }
+  .stage { position: static; }
+}
+.b-h1 { margin: 0; font: var(--plix-type-headline-medium-weight) var(--plix-type-headline-medium-size)/var(--plix-type-headline-medium-line) var(--plix-font-sans); letter-spacing: var(--plix-type-headline-medium-tracking); }
+.b-sub { margin: var(--plix-space-3) 0 0; color: var(--plix-ink-muted); }
+.b-sub q { color: var(--plix-ink); }
+.b-label { margin: var(--plix-space-9) 0 var(--plix-space-4); font: var(--plix-type-title-small-weight) var(--plix-type-title-small-size)/var(--plix-type-title-small-line) var(--plix-font-sans); }
+.vers { display: grid; gap: var(--plix-space-4); }
+.ver { appearance: none; border: 0; margin: 0; text-align: left; cursor: pointer; display: grid; grid-template-columns: var(--plix-space-10) minmax(0, 1fr) var(--plix-icon-lg); gap: var(--plix-space-5); align-items: start;
+  padding: var(--plix-space-6); border-radius: var(--plix-radius-card); background: var(--plix-surface); box-shadow: inset 0 0 0 var(--plix-border-hairline) var(--plix-line);
+  transition: box-shadow 200ms var(--ease-out), transform 120ms var(--ease-out); }
+.ver:active { transform: scale(0.99); }
+.ver[aria-checked="true"] { box-shadow: inset 0 0 0 var(--plix-border-strong) var(--plix-primary); }
+.ver__l { display: grid; place-items: center; width: var(--plix-space-10); height: var(--plix-space-10); border-radius: var(--plix-radius-md); box-shadow: inset 0 0 0 var(--plix-border-hairline) var(--plix-line-strong);
+  font: var(--plix-type-title-medium-weight) var(--plix-type-title-medium-size)/1 var(--plix-font-sans); }
+.ver__t { display: block; font: var(--plix-type-title-medium-weight) var(--plix-type-title-medium-size)/var(--plix-type-title-medium-line) var(--plix-font-sans); }
+.ver__d { display: block; margin-top: var(--plix-space-2); color: var(--plix-ink-muted); }
+.ver__c { color: var(--plix-primary); opacity: 0; transition: opacity 150ms ease; }
+.ver__c svg { width: var(--plix-icon-lg); height: var(--plix-icon-lg); }
+.ver[aria-checked="true"] .ver__c { opacity: 1; }
+.chips { display: flex; flex-wrap: wrap; gap: var(--plix-space-3); }
+.chip { appearance: none; border: 0; margin: 0; cursor: pointer; min-height: 36px; padding: 0 var(--plix-space-6); border-radius: var(--plix-radius-full); background: var(--plix-surface);
+  box-shadow: inset 0 0 0 var(--plix-border-hairline) var(--plix-line-strong); font: var(--plix-type-label-large-weight) var(--plix-type-label-large-size)/1 var(--plix-font-sans); position: relative;
+  transition: box-shadow 150ms ease; }
+.chip::after { content: ""; position: absolute; inset: -6px 0; }
+.chip[aria-pressed="true"] { box-shadow: inset 0 0 0 var(--plix-border-strong) var(--plix-primary); }
+.chip:active { background: var(--plix-surface-container-low); }
+.row2 { display: flex; flex-wrap: wrap; gap: var(--plix-space-6) var(--plix-space-8); margin-top: var(--plix-space-6); }
+.seg { display: inline-flex; gap: 2px; padding: 2px; border-radius: var(--plix-radius-md); background: var(--plix-surface); box-shadow: inset 0 0 0 var(--plix-border-hairline) var(--plix-line-strong); }
+.seg button { appearance: none; border: 0; margin: 0; cursor: pointer; min-width: 52px; height: 36px; padding: 0 var(--plix-space-5); border-radius: calc(var(--plix-radius-md) - 2px); background: transparent; color: var(--plix-ink-muted);
+  font: var(--plix-type-label-large-weight) var(--plix-type-label-large-size)/1 var(--plix-font-sans); font-variant-numeric: tabular-nums; }
+.seg button[aria-checked="true"] { color: var(--plix-ink); box-shadow: inset 0 0 0 var(--plix-border-strong) var(--plix-primary); }
+.seg__cap { display: block; margin-bottom: var(--plix-space-3); color: var(--plix-ink-muted); font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); }
+.rec { margin: 0; padding: var(--plix-space-6); border-radius: var(--plix-radius-card); background: var(--plix-surface); box-shadow: inset 0 0 0 var(--plix-border-hairline) var(--plix-line); }
+.rec b { font-weight: var(--plix-weight-semibold); }
+.rec p { margin: 0; } .rec p + p { margin-top: var(--plix-space-4); }
+.fine { margin: 0; padding-left: var(--plix-space-7); color: var(--plix-ink-muted); font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); }
+.fine li + li { margin-top: var(--plix-space-3); }
+:focus-visible { outline: var(--plix-state-focus-ring-width) solid var(--plix-focus); outline-offset: var(--plix-state-focus-ring-offset); }
+@media (hover: hover) and (pointer: fine) { .chip:hover:not([aria-pressed="true"]), .ver:hover:not([aria-checked="true"]) { box-shadow: inset 0 0 0 var(--plix-border-hairline) var(--plix-field-border); } }
+
+/* the device: a plain dark bezel around a 402 x 874 screen (switchable to 360 x 800 and 412 x 915) */
+.devbox { position: relative; }
+.dev { position: absolute; top: 0; left: 0; padding: 10px; border-radius: 56px; background: var(--plix-grey-1000); transform-origin: 0 0;
+  box-shadow: 0 0 0 1px var(--plix-grey-800), 0 24px 48px -16px color-mix(in srgb, var(--plix-scrim) 30%, transparent); }
+.stage__cap a { color: inherit; text-underline-offset: 2px; }
+.stage__cap + .stage__cap { margin-top: var(--plix-space-2); }
+.stage__cap { margin: var(--plix-space-5) 0 0; color: var(--plix-ink-muted); font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); text-align: center; }
+
+/* ================= the phone (Plix UI) ================= */
+.ph { --w: 402px; --h: 874px; --status-h: 36px; --gest-h: 20px; --kb-h: 272px; --stick-h: 64px;
+  position: relative; width: var(--w); height: var(--h); overflow: hidden; border-radius: 46px; display: flex; flex-direction: column; isolation: isolate;
+  background: var(--plix-background); color: var(--plix-ink); font: var(--plix-type-body-medium-weight) var(--plix-type-body-medium-size)/var(--plix-type-body-medium-line) var(--plix-font-sans); }
+.ph.no-anim *, .ph.no-anim { transition: none !important; }
+.ph-status { flex: none; height: var(--status-h); display: flex; align-items: center; justify-content: space-between; padding: 0 var(--plix-space-9) 0 var(--plix-space-9);
+  font: var(--plix-type-label-large-weight) var(--plix-type-label-large-size)/1 var(--plix-font-sans); font-variant-numeric: tabular-nums; }
+.ph-status__ic { display: flex; gap: var(--plix-space-2); } .ph-status__ic svg { width: var(--plix-icon-sm); height: var(--plix-icon-sm); }
+.ph-main { position: relative; flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+.ph-gest { flex: none; height: var(--gest-h); display: grid; place-items: center; background: var(--plix-background); }
+.ph-gest i { display: block; width: 108px; height: 4px; border-radius: var(--plix-radius-full); background: var(--plix-ink); opacity: 0.85; }
+
+/* top bar: neutral placeholder (n002 is redesigning it) */
+.qbar { flex: none; display: grid; grid-template-columns: var(--plix-touch-target) minmax(0, 1fr) auto; align-items: center; gap: var(--plix-space-4); min-height: 56px; padding: 0 var(--plix-space-2); background: var(--plix-background); position: relative; z-index: 4; }
+.qbar__prog { justify-self: center; width: 96px; height: 4px; border-radius: var(--plix-radius-full); background: var(--plix-line); overflow: hidden; }
+.qbar__prog i { display: block; height: 100%; width: 100%; background: var(--plix-ink); border-radius: inherit; }
+
+.sw { position: relative; flex: 1 1 auto; min-height: 0; overflow: hidden; }
+.scroll { position: absolute; inset: 0; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; scrollbar-width: none; }
+.scroll::-webkit-scrollbar { display: none; }
+.is-kb .scroll { padding-bottom: calc(var(--kb-h) - var(--gest-h)); }
+.end { height: var(--plix-space-8); }
+
+.q-head { padding: var(--plix-space-2) var(--plix-inset-screen) var(--plix-space-5); }
+.q-title { margin: 0; text-wrap: balance; font: var(--plix-type-headline-large-weight) var(--plix-type-headline-large-size)/var(--plix-type-headline-large-line) var(--plix-font-sans); letter-spacing: var(--plix-type-headline-large-tracking); }
+.q-lede { margin: var(--plix-space-3) 0 0; color: var(--plix-ink-muted); text-wrap: pretty; font: var(--plix-type-body-medium-weight) var(--plix-type-body-medium-size)/var(--plix-type-body-medium-line) var(--plix-font-sans); }
+.u-off { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--plix-space-5); align-items: start; margin: var(--plix-space-6) 0 0; padding: var(--plix-space-5) var(--plix-space-6);
+  border-radius: var(--plix-radius-card); background: var(--plix-surface); box-shadow: inset 0 0 0 var(--plix-border-hairline) var(--plix-line-strong); color: var(--plix-ink); }
+.u-off svg { width: var(--plix-icon-md); height: var(--plix-icon-md); margin-top: var(--plix-space-1); color: var(--plix-ink-muted); }
+
+/* search: compact iOS-style field (Mikky 2026-11-08, "too big"). Same family as n002-s02 B+: white, 1 dp neutral hairline, 12 dp radius, 16 px text,
+   Orchid 2 dp outline on focus, Fill clear button. The visual field is 44 dp: a 48 dp hit area with the drawn field inset 2 dp top and bottom. Icon 20 dp.
+   Shared by A, B's sheet and C; B's trigger button wears the same skin. */
+.stick { position: sticky; top: 0; z-index: 3; padding: var(--plix-space-4) var(--plix-inset-screen); background: var(--plix-background); transition: box-shadow 150ms ease; }
+.stick.is-stuck { box-shadow: 0 var(--plix-border-hairline) 0 var(--plix-line); }
+.u-search.px-search, .b-trig { position: relative; isolation: isolate; box-sizing: border-box; min-height: var(--plix-search-height); gap: var(--plix-search-gap);
+  padding: 0 var(--plix-search-padding-end) 0 var(--plix-space-5); border-radius: var(--plix-search-radius); background: transparent; box-shadow: none; transition: none; }
+.u-search.px-search::before, .b-trig::before { content: ""; position: absolute; z-index: -1; inset: var(--plix-space-1) 0; border-radius: var(--plix-search-radius);
+  background: var(--plix-search-bg); box-shadow: inset 0 0 0 var(--plix-search-border-width) var(--plix-search-border); }
+.u-search.px-search:focus-within { background: transparent; box-shadow: none; }
+.u-search.px-search:focus-within::before { box-shadow: inset 0 0 0 var(--plix-search-focused-border-width) var(--plix-search-focused-border); }
+.u-search.px-search > svg, .b-trig > svg { width: var(--plix-icon-md); height: var(--plix-icon-md); color: var(--plix-search-icon-color); }
+.u-search input { min-height: var(--plix-search-height); font: var(--plix-type-body-large-weight) var(--plix-type-body-large-size)/var(--plix-type-body-large-line) var(--plix-font-sans); }
+.u-search .px-search__clear { width: var(--plix-touch-target); height: var(--plix-touch-target); margin-right: calc(var(--plix-space-4) * -1); background: transparent; border-radius: var(--plix-radius-full); }
+.u-search .px-search__clear svg { width: var(--plix-icon-md); height: var(--plix-icon-md); }
+
+/* university rows: white, a crest or monogram tile, selected = white + Orchid outline + Phosphor Fill check */
+.u-list { display: grid; gap: var(--plix-space-1); padding: 0 var(--plix-inset-screen); }
+.u-row { appearance: none; border: 0; margin: 0; width: 100%; text-align: left; cursor: pointer; display: grid; grid-template-columns: var(--plix-list-row-leading-size) minmax(0, 1fr) var(--plix-icon-lg);
+  gap: var(--plix-space-5); align-items: center; min-height: 64px; padding: var(--plix-space-4) var(--plix-space-5); box-sizing: border-box; border-radius: var(--plix-radius-card);
+  background: var(--plix-background); color: var(--plix-ink); box-shadow: inset 0 0 0 0 var(--plix-primary); -webkit-user-select: none; user-select: none; touch-action: manipulation;
+  transition: box-shadow 200ms cubic-bezier(0.23, 1, 0.32, 1), background-color 200ms ease; }
+.u-row:active { background: var(--plix-surface-container-low); transition-duration: 0ms; }
+.u-row.is-selected { background: var(--plix-background); box-shadow: inset 0 0 0 var(--plix-border-strong) var(--plix-primary); }
+.u-row:focus-visible { outline: var(--plix-state-focus-ring-width) solid var(--plix-focus); outline-offset: var(--plix-state-focus-ring-offset); }
+.u-mono { display: grid; place-items: center; width: var(--plix-list-row-leading-size); height: var(--plix-list-row-leading-size); border-radius: var(--plix-radius-md); background: var(--plix-background);
+  box-shadow: inset 0 0 0 var(--plix-border-hairline) var(--plix-line-strong); color: var(--plix-ink-muted); font: var(--plix-type-label-medium-weight) var(--plix-type-label-medium-size)/1 var(--plix-font-sans); letter-spacing: -0.01em; }
+.u-mono svg { width: var(--plix-icon-md); height: var(--plix-icon-md); }
+/* crest tile: the real crest contained on white in both themes (dark-on-transparent crests stay visible in dark), 1 dp hairline, 4 dp breathing room */
+.u-mono.has-crest { display: block; overflow: hidden; box-sizing: border-box; padding: var(--plix-space-2); background: var(--plix-grey-0); box-shadow: inset 0 0 0 var(--plix-border-hairline) var(--plix-line-strong); }
+.u-mono.has-crest > .u-mono__t { display: none; }
+.u-crest { display: block; width: 100%; height: 100%; object-fit: contain; }
+.u-body { display: grid; gap: var(--plix-space-1); min-width: 0; }
+.u-title { overflow-wrap: anywhere; font: var(--plix-type-title-medium-weight) var(--plix-type-title-medium-size)/var(--plix-type-title-medium-line) var(--plix-font-sans); }
+.u-meta { color: var(--plix-ink-muted); overflow-wrap: anywhere; font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); font-variant-numeric: tabular-nums; }
+.u-check { display: grid; place-items: center; color: var(--plix-primary); opacity: 0; transform: scale(0.7); transition: opacity 150ms ease, transform 250ms cubic-bezier(0.23, 1, 0.32, 1); }
+.u-check svg { width: var(--plix-icon-lg); height: var(--plix-icon-lg); }
+.is-selected > .u-check { opacity: 1; transform: none; }
+/* search mode: titles drop to regular and the matched letters carry the weight */
+.u-row.is-search .u-title { font-weight: var(--plix-weight-regular); }
+.hit { font-weight: var(--plix-weight-bold); color: var(--plix-ink); }
+.u-count { margin: 0; padding: var(--plix-space-2) calc(var(--plix-inset-screen) + var(--plix-space-5)) var(--plix-space-4); color: var(--plix-ink-muted); font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); font-variant-numeric: tabular-nums; }
+.u-none { display: flex; gap: var(--plix-space-4); align-items: flex-start; margin: 0; padding: var(--plix-space-4) calc(var(--plix-inset-screen) + var(--plix-space-5)) var(--plix-space-6); color: var(--plix-ink); }
+.u-none svg { flex: none; width: var(--plix-icon-md); height: var(--plix-icon-md); margin-top: var(--plix-space-1); color: var(--plix-ink-muted); }
+.u-row--add .u-title { font-weight: var(--plix-weight-semibold); }
+
+/* footer */
+.foot { flex: none; display: flex; align-items: center; gap: var(--plix-space-5); padding: var(--plix-space-5) var(--plix-inset-screen) var(--plix-space-5); background: var(--plix-background); position: relative; z-index: 5; }
+.foot__note { flex: 1 1 auto; min-width: 0; margin: 0; color: var(--plix-ink-muted); overflow-wrap: anywhere; }
+.foot__note b { color: var(--plix-ink); font-weight: var(--plix-weight-semibold); }
+.is-kb .foot { display: none; }
+
+/* A · indexed list */
+.a-sec { position: sticky; top: var(--stick-h); z-index: 2; margin: 0; padding: var(--plix-space-3) calc(var(--plix-inset-screen) + var(--plix-space-5)); background: var(--plix-background); color: var(--plix-ink-muted);
+  font: var(--plix-type-title-small-weight) var(--plix-type-title-small-size)/var(--plix-type-title-small-line) var(--plix-font-sans); }
+.a-index { position: absolute; right: 0; top: 50%; transform: translateY(-50%); z-index: 4; width: 28px; display: grid; justify-items: end; padding: var(--plix-space-4) 0; touch-action: none; cursor: ns-resize;
+  -webkit-user-select: none; user-select: none; transition: opacity 150ms ease; }
+.a-index span { display: block; height: 15px; padding-right: 3px; color: var(--plix-ink-muted); font: var(--plix-type-label-medium-weight) 11px/15px var(--plix-font-sans); }
+.a-index span.is-on { color: var(--plix-ink); font-weight: var(--plix-weight-extrabold); }
+.a-index:focus-visible { outline-offset: -2px; border-radius: var(--plix-radius-sm); }
+.is-kb .a-index, .a-index.is-off { opacity: 0; pointer-events: none; }
+.a-bubble { position: absolute; top: 0; right: 40px; z-index: 6; width: 56px; height: 56px; display: grid; place-items: center; border-radius: var(--plix-radius-lg);
+  background: var(--plix-inverse-surface); color: var(--plix-on-inverse-surface); opacity: 0; pointer-events: none; transition: opacity 120ms ease;
+  font: var(--plix-type-headline-medium-weight) var(--plix-type-headline-medium-size)/1 var(--plix-font-sans); }
+.a-bubble.is-on { opacity: 1; }
+
+/* B · popular first + search sheet */
+.b-trig-wrap { padding: var(--plix-space-2) var(--plix-inset-screen) 0; }
+.b-trig { appearance: none; border: 0; margin: 0; width: 100%; cursor: text; display: flex; align-items: center; color: var(--plix-search-placeholder);
+  font: var(--plix-type-body-large-weight) var(--plix-type-body-large-size)/var(--plix-type-body-large-line) var(--plix-font-sans); }
+.b-trig:active::before { background: var(--plix-surface-container-low); }
+.b-sec { display: flex; align-items: baseline; gap: var(--plix-space-3); margin: 0; padding: var(--plix-space-8) calc(var(--plix-inset-screen) + var(--plix-space-5)) var(--plix-space-4);
+  font: var(--plix-type-title-small-weight) var(--plix-type-title-small-size)/var(--plix-type-title-small-line) var(--plix-font-sans); }
+.b-sec .num { color: var(--plix-ink-muted); font-weight: var(--plix-weight-regular); font-variant-numeric: tabular-nums; }
+.b-sheet { position: absolute; left: 0; right: 0; top: var(--status-h); bottom: 0; z-index: 10; display: flex; flex-direction: column; }
+.b-sheet[hidden] { display: none; }
+.b-sheet__bg { position: absolute; inset: 0; background: var(--plix-background); }
+.b-sheet__top { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--plix-space-2); min-height: 56px; padding: var(--plix-space-2) var(--plix-space-2) var(--plix-space-4) var(--plix-inset-screen); }
+.b-sheet__field { min-width: 0; }
+.b-sheet__body { position: relative; flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
+.b-sheet__body::-webkit-scrollbar { display: none; }
+.is-kb .b-sheet__body { padding-bottom: var(--kb-h); }
+.b-sheet .b-sec { padding-top: var(--plix-space-5); }
+.b-try { margin: 0; padding: var(--plix-space-5) calc(var(--plix-inset-screen) + var(--plix-space-5)) var(--plix-space-4); color: var(--plix-ink-muted); }
+.b-chips { display: flex; flex-wrap: wrap; gap: var(--plix-space-4); padding: 0 var(--plix-inset-screen); }
+.b-chip { appearance: none; border: 0; margin: 0; cursor: pointer; position: relative; min-height: 36px; padding: 0 var(--plix-space-6); border-radius: var(--plix-radius-chip); background: var(--plix-surface);
+  box-shadow: inset 0 0 0 var(--plix-border-hairline) var(--plix-line-strong); color: var(--plix-ink); font: var(--plix-type-label-large-weight) var(--plix-type-label-large-size)/1 var(--plix-font-sans); }
+.b-chip::after { content: ""; position: absolute; inset: -6px -2px; }
+.b-chip:active { background: var(--plix-surface-container-low); }
+
+/* C · search first + the confirm dock */
+.c-hint { margin: 0; padding: 0 calc(var(--plix-inset-screen) + var(--plix-space-2)) var(--plix-space-4); color: var(--plix-ink-muted); font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); }
+.c-dock { position: absolute; left: 0; right: 0; bottom: 0; z-index: 4; display: none; padding: var(--plix-space-2) var(--plix-inset-screen) 0; background: var(--plix-background); box-shadow: 0 calc(var(--plix-border-hairline) * -1) 0 var(--plix-line); }
+.c-dock.is-open { display: block; }
+.is-kb .c-dock { visibility: hidden; }
+.c-dock__head { display: flex; align-items: center; justify-content: space-between; min-height: 40px; }
+.c-dock__head > span { color: var(--plix-ink-muted); font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); }
+.c-dock__head .px-btn { margin: -4px calc(var(--plix-button-text-padding-x) * -1) -4px 0; }
+.c-card { cursor: default; }
+.c-fly { position: absolute; z-index: 15; margin: 0; pointer-events: none; will-change: transform; }
+
+/* simulated system keyboard (not Plix UI) so the list can be seen staying above it */
+.kb { --kb-bg: var(--plix-surface-container); --kb-key: var(--plix-surface); --kb-fn: var(--plix-surface-container-high);
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 20; height: var(--kb-h); box-sizing: border-box; padding: 0 var(--plix-space-2) var(--gest-h); background: var(--kb-bg);
+  transform: translateY(100%); transition: transform 280ms cubic-bezier(0.32, 0.72, 0, 1); -webkit-user-select: none; user-select: none; touch-action: manipulation; }
+.ph[data-theme="dark"] .kb { --kb-bg: var(--plix-surface-container-low); --kb-key: var(--plix-surface-container-high); --kb-fn: var(--plix-surface-container); }
+.is-kb .kb { transform: none; }
+.kb__strip { height: 34px; }
+.kb__row { display: flex; gap: 6px; margin-bottom: 10px; }
+.kb__k { flex: 1 1 0; min-width: 0; height: 42px; display: grid; place-items: center; border-radius: var(--plix-radius-xs); background: var(--kb-key); color: var(--plix-ink); cursor: pointer;
+  font: var(--plix-weight-regular) 20px/1 var(--plix-font-sans); }
+.kb.is-shift .kb__k { text-transform: uppercase; }
+.kb__k--fn { background: var(--kb-fn); font-size: 13px; font-weight: var(--plix-weight-semibold); }
+.kb__k--w { flex-grow: 1.5; } .kb__k--space { flex-grow: 5; } .kb__sp { flex: 0.5 1 0; }
+.kb__k svg { width: var(--plix-icon-md); height: var(--plix-icon-md); }
+.kb__k.is-down { background: var(--kb-fn); }
+
+.snack { position: absolute; left: var(--plix-inset-screen); right: var(--plix-inset-screen); bottom: 96px; z-index: 30; padding: var(--plix-space-6); border-radius: var(--plix-radius-snackbar);
+  background: var(--plix-inverse-surface); color: var(--plix-on-inverse-surface); opacity: 0; transform: translateY(8px); pointer-events: none; transition: opacity 150ms ease, transform 200ms cubic-bezier(0.23, 1, 0.32, 1); }
+.snack.is-on { opacity: 1; transform: none; }
+
+@media (hover: hover) and (pointer: fine) {
+  .u-row:not(.c-card):hover { background: var(--plix-surface-container-low); }
+  .u-row.is-selected:hover { background: var(--plix-background); }
+  .b-trig:hover::before, .b-chip:hover { box-shadow: inset 0 0 0 var(--plix-border-hairline) var(--plix-field-border); }
+}
+/* reduced motion: cross-fades only (the page toggle sets .rm; the OS setting does the same) */
+.ph.rm .kb { transition: opacity 150ms linear; transform: none; opacity: 0; pointer-events: none; }
+.ph.rm.is-kb .kb { opacity: 1; pointer-events: auto; }
+.ph.rm .u-check { transform: none; transition: opacity 150ms linear; }
+.ph.rm .snack { transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .kb { transition: opacity 150ms linear; transform: none; opacity: 0; pointer-events: none; }
+  .is-kb .kb { opacity: 1; pointer-events: auto; }
+  .u-check, .snack { transform: none !important; }
+  .ver, .chip { transition: none; }
+}
+</style>
+</head>
+<body class="bench">
+<div class="wrap">
+  <section class="ctl" aria-label="Controls">
+    <h1 class="b-h1">S04 · Which university?</h1>
+    <p class="b-sub">n006 · Mikky: <q>list unis with a sleek interaction, they can search too</q>. Three ways to browse and search. The phone is live: scroll, type, pick.</p>
+
+    <h2 class="b-label">Version</h2>
+    <div class="vers" role="radiogroup" aria-label="Version" id="vers"></div>
+
+    <h2 class="b-label">State</h2>
+    <div class="chips" role="group" aria-label="State" id="states"></div>
+    <div class="row2">
+      <div><span class="seg__cap" id="cap-theme">Theme</span><div class="seg" role="radiogroup" aria-labelledby="cap-theme" id="theme"></div></div>
+      <div><span class="seg__cap" id="cap-w">Width (dp)</span><div class="seg" role="radiogroup" aria-labelledby="cap-w" id="width"></div></div>
+      <div><span class="seg__cap" id="cap-rm">Reduce motion</span><div class="seg" role="radiogroup" aria-labelledby="cap-rm" id="rmseg"></div></div>
+    </div>
+  </section>
+
+  <div class="stage">
+    <div class="devbox" id="devbox"><div class="dev" id="dev"><div class="ph" id="ph" data-theme="light" data-ver="c"></div></div></div>
+    <p class="stage__cap" id="cap">402 × 874</p>
+    <p class="stage__cap">Crests: Wikimedia/Wikipedia, prototype only, see <a href="crests/SOURCES.md">crests/SOURCES.md</a></p>
+  </div>
+
+  <section class="notes" aria-label="Recommendation and notes">
+    <h2 class="b-label">My pick</h2>
+    <div class="rec">
+      <p><b>C, search first.</b> It's one surface. The whole list is there when you arrive, typing narrows it in place, and there's no mode switch. Short names match the way students talk (UNILAG, KNUST, Wits), and the pick rising into the confirm row gives the choice a moment without being gamey.</p>
+      <p>Take one thing from B: once the real list gets long, put that country's five most picked universities at the top of C's list.</p>
+    </div>
+    <h2 class="b-label">Notes</h2>
+    <ul class="fine">
+      <li>37 real universities: 19 already in the project's data, plus 18 well-known ones so the A–Z has something under most letters.</li>
+      <li>Crests: 23 are real files from each university's Wikipedia infobox or Wikimedia Commons, shown whole on a white tile (white in dark mode too). The other 14 keep the short name or initials, because there was no file or only a wide wordmark that would have needed cropping. If an image fails to load, the monogram shows. Prototype only: logos are trademarks, so launch needs each university's permission or monograms. Sources are in crests/SOURCES.md.</li>
+      <li>A sorts by the name students say (Lagos, Ibadan), not by "University of", so the index is useful. Without that, half the list would sit under U.</li>
+      <li>B's "Popular in Nigeria" order is made up. The country would come from the phone's region setting, never from location.</li>
+      <li>Offline (assumed): the list ships with the app, so browsing and search still work and a "Not listed" name is sent later. Today's S04 says search needs a connection, so this changes that rule. Flagging it.</li>
+      <li>"Not listed" only appears when nothing matches, as on today's S04. It keeps exactly what was typed.</li>
+      <li>The keyboard is drawn in so you can see the list stay above it. The top bar is a neutral stand-in, because n002 is redesigning it.</li>
+    </ul>
+  </section>
+</div>
+
+<script src="../../../UI_Screens/_shared/icons.js"></script>
+<script>
+(() => {
+  'use strict';
+  const I = window.PlixIcons || {};
+  const icon = (k) => I[k] || '';
+  const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const EASE_OUT = 'cubic-bezier(0.23, 1, 0.32, 1)';
+  const EASE_DRAWER = 'cubic-bezier(0.32, 0.72, 0, 1)';
+  const coarse = matchMedia('(pointer: coarse)').matches;
+  const sysReduce = matchMedia('(prefers-reduced-motion: reduce)');
+
+  // ---------- data: real institutions only (name, short name, city, country, extra search words) ----------
+  const RAW = [
+    ['Addis Ababa University', 'AAU', 'Addis Ababa', 'Ethiopia'],
+    ['Ahmadu Bello University, Zaria', 'ABU', 'Zaria', 'Nigeria'],
+    ['Ain Shams University', 'ASU', 'Cairo', 'Egypt'],
+    ['Ashesi University', '', 'Berekuso', 'Ghana'],
+    ['Babcock University', '', 'Ilishan-Remo', 'Nigeria'],
+    ['Cairo University', '', 'Giza', 'Egypt'],
+    ['Covenant University', 'CU', 'Ota', 'Nigeria'],
+    ['Federal University of Technology, Akure', 'FUTA', 'Akure', 'Nigeria'],
+    ['Kenyatta University', 'KU', 'Nairobi', 'Kenya'],
+    ['Kwame Nkrumah University of Science and Technology', 'KNUST', 'Kumasi', 'Ghana', ['tech']],
+    ['Lagos Business School', 'LBS', 'Lagos', 'Nigeria'],
+    ['Lagos State University', 'LASU', 'Lagos', 'Nigeria'],
+    ['Makerere University', 'Mak', 'Kampala', 'Uganda'],
+    ['Nnamdi Azikiwe University', 'UNIZIK', 'Awka', 'Nigeria'],
+    ['Obafemi Awolowo University, Ile-Ife', 'OAU', 'Ile-Ife', 'Nigeria', ['ife']],
+    ['Peking University', 'PKU', 'Beijing', 'China'],
+    ['Stellenbosch University', 'SU', 'Stellenbosch', 'South Africa'],
+    ['Strathmore University', '', 'Nairobi', 'Kenya'],
+    ['Université Cheikh Anta Diop de Dakar', 'UCAD', 'Dakar', 'Senegal'],
+    ['University College London', 'UCL', 'London', 'United Kingdom'],
+    ['University of Benin', 'UNIBEN', 'Benin City', 'Nigeria'],
+    ['University of Cape Coast', 'UCC', 'Cape Coast', 'Ghana'],
+    ['University of Cape Town', 'UCT', 'Cape Town', 'South Africa'],
+    ['University of Dar es Salaam', 'UDSM', 'Dar es Salaam', 'Tanzania'],
+    ['University of Delhi', 'DU', 'Delhi', 'India'],
+    ['University of Ghana', 'UG', 'Accra', 'Ghana', ['legon']],
+    ['University of Ibadan', 'UI', 'Ibadan', 'Nigeria'],
+    ['University of Ilorin', 'UNILORIN', 'Ilorin', 'Nigeria'],
+    ['University of Lagos', 'UNILAG', 'Lagos', 'Nigeria', ['akoka']],
+    ['University of Nairobi', 'UoN', 'Nairobi', 'Kenya'],
+    ['University of Nigeria, Nsukka', 'UNN', 'Nsukka', 'Nigeria'],
+    ['University of Port Harcourt', 'UNIPORT', 'Port Harcourt', 'Nigeria'],
+    ['University of Pretoria', 'UP', 'Pretoria', 'South Africa'],
+    ['University of Rwanda', 'UR', 'Kigali', 'Rwanda'],
+    ['University of the Witwatersrand, Johannesburg', 'Wits', 'Johannesburg', 'South Africa'],
+    ['University of Toronto', 'U of T', 'Toronto', 'Canada'],
+    ['University of Zambia', 'UNZA', 'Lusaka', 'Zambia']
+  ];
+  // real crests (crests/SOURCES.md): Wikipedia infobox or Wikimedia Commons files, trimmed + resized only. The rest keep the monogram.
+  const CREST = { 'Addis Ababa University': 'aau', 'Ahmadu Bello University, Zaria': 'abu', 'Ain Shams University': 'asu', 'Babcock University': 'babcock', 'Cairo University': 'cairo',
+    'Kenyatta University': 'ku', 'Kwame Nkrumah University of Science and Technology': 'knust', 'Lagos State University': 'lasu', 'Nnamdi Azikiwe University': 'unizik', 'Peking University': 'pku',
+    'Stellenbosch University': 'su', 'Université Cheikh Anta Diop de Dakar': 'ucad', 'University College London': 'ucl', 'University of Cape Town': 'uct', 'University of Dar es Salaam': 'udsm',
+    'University of Delhi': 'du', 'University of Ghana': 'ug', 'University of Lagos': 'unilag', 'University of Nairobi': 'uon', 'University of Pretoria': 'up',
+    'University of the Witwatersrand, Johannesburg': 'wits', 'University of Toronto': 'uoft', 'University of Zambia': 'unza' };
+  const STOP = new Set(['of', 'the', 'de', 'and', 'university', 'université', 'school', 'college']);
+  const norm = (s) => String(s).normalize('NFD').replace(/[̀-ͯ⁠]/g, '').toLowerCase();
+  const compact = (s) => norm(s).replace(/[^a-z0-9]/g, '');
+  // normalised string + a map back to the original indices (so highlights land on the real letters, accents included)
+  const normMap = (str) => { let n = ''; const map = []; for (let i = 0; i < str.length; i++) { for (const ch of norm(str[i])) { n += ch; map.push(i); } } return { n, map }; };
+  // a word joiner after each hyphen so "Ile-Ife" never breaks at the hyphen (norm() drops it, so search is unaffected)
+  const UNIS = RAW.map(([n0, s, c0, k, a = []], i) => {
+    const n = n0.replace(/-/g, '-⁠'), c = c0.replace(/-/g, '-⁠');
+    const key = n.replace(/^University of (the )?/, '').replace(/^Université /, '');
+    const words = key.split(/[\s,]+/).filter((w) => w && !STOP.has(w.toLowerCase()));
+    const sc = s.replace(/\s/g, '');
+    const mono = sc && sc.length <= 4 ? sc : words.length > 1 ? words[0][0] + words[1][0] : words[0].slice(0, 2);
+    return { id: 'u' + i, n, s, c, k, a, key, mono, crest: CREST[n0] ? `crests/${CREST[n0]}.png` : '', letter: norm(key)[0].toUpperCase() };
+  }).sort((x, y) => x.key.localeCompare(y.key));
+  const uById = (id) => UNIS.find((u) => u.id === id);
+  const byShort = (s) => UNIS.find((u) => u.s === s);
+  const LETTERS = [...new Set(UNIS.map((u) => u.letter))];
+  const POPULAR = ['UNILAG', 'UI', 'OAU', 'UNN', 'LASU'].map((s) => byShort(s).id); // made-up order
+
+  function search(q) {
+    const qn = norm(q).trim().replace(/\s+/g, ' ');
+    const qc = qn.replace(/[^a-z0-9]/g, '');
+    if (!qc) return null;
+    const out = [];
+    for (const u of UNIS) {
+      const r = { u, score: 99, n: null, s: false, m: null };
+      const nm = normMap(u.n); const ni = nm.n.indexOf(qn);
+      if (ni >= 0) { r.n = [nm.map[ni], nm.map[ni + qn.length - 1] + 1]; r.score = Math.min(r.score, ni === 0 || /[\s,(-]/.test(nm.n[ni - 1]) ? 1 : 2); }
+      const sc = compact(u.s);
+      if (sc && sc.startsWith(qc) && (qc.length >= 2 || sc.length === 1)) { r.s = true; r.score = Math.min(r.score, sc === qc ? 0 : 1); }
+      if (qc.length >= 2 && u.a.some((a) => compact(a).startsWith(qc))) r.score = Math.min(r.score, 1);
+      const meta = `${u.c}, ${u.k}`; const mm = normMap(meta); const mi = mm.n.indexOf(qn);
+      if (mi >= 0 && qn.length >= 2) { r.m = [mm.map[mi], mm.map[mi + qn.length - 1] + 1]; r.score = Math.min(r.score, 3); }
+      if (r.score === 99) { const toks = qn.split(' '); const hay = norm(`${u.n} ${u.s} ${meta} ${u.a.join(' ')}`); if (toks.length > 1 && toks.every((t) => hay.includes(t))) r.score = 4; }
+      if (r.score < 99) out.push(r);
+    }
+    return out.sort((a, b) => a.score - b.score || a.u.key.localeCompare(b.u.key));
+  }
+  const hl = (text, rg) => rg ? `${esc(text.slice(0, rg[0]))}<b class="hit">${esc(text.slice(rg[0], rg[1]))}</b>${esc(text.slice(rg[1]))}` : esc(text);
+
+  // ---------- state ----------
+  const HS = { 360: 800, 402: 874, 412: 915 };
+  const VERS = {
+    a: ['Indexed list', 'Everything A to Z under a pinned search, with a letter scrubber on the edge like Contacts. Best for people who browse; heavy once the list runs to hundreds.'],
+    b: ['Popular first', 'The five most picked in your country up top, then everyone. Search opens a full-screen sheet with recent picks. Fastest for most people, one extra step for the rest.'],
+    c: ['Search first', 'A compact search with the whole list right under it, narrowing as you type. Short names match (UNILAG, KNUST), and the pick rises into a confirm row above Continue.']
+  };
+  const STATES = [['browse', 'Browse'], ['typing', 'Typing'], ['nomatch', 'No match'], ['picked', 'Picked'], ['offline', 'Offline'], ['worst', 'Long name']];
+  const Q = new URLSearchParams(location.search);
+  const S = { ver: VERS[Q.get('v')] ? Q.get('v') : 'c', state: STATES.some(([k]) => k === Q.get('state')) ? Q.get('state') : 'browse', theme: Q.get('theme') === 'dark' ? 'dark' : 'light',
+    w: HS[Q.get('w')] ? +Q.get('w') : 402, reduce: Q.get('rm') === '1', scale: 1, q: '', picked: null, kb: false, offline: false, sheet: false, shift: false, recent: [] };
+  const reduced = () => S.reduce || sysReduce.matches;
+  const ph = $('#ph');
+  const isPicked = (id) => S.picked?.id === id;
+  const isPickedCustom = (t) => !!S.picked?.custom && norm(S.picked.custom) === norm(t);
+
+  // ---------- markup ----------
+  const statusBar = () => `<div class="ph-status" aria-hidden="true"><span>9:30</span><span class="ph-status__ic">
+    <svg viewBox="0 0 16 16"><path d="M8 13.5 1.2 6.3a9.6 9.6 0 0 1 13.6 0Z" fill="currentColor"/></svg>
+    <svg viewBox="0 0 16 16"><path d="M14.5 2v12H2.5Z" fill="currentColor"/></svg>
+    <svg viewBox="0 0 16 16"><rect x="4.5" y="1.5" width="7" height="13" rx="1.5" fill="none" stroke="currentColor"/><rect x="6" y="5" width="4" height="8" rx=".5" fill="currentColor"/></svg></span></div>`;
+  const qbar = () => `<div class="qbar"><button type="button" class="px-iconbtn px-sl px-focusable" aria-label="Back to question 2" data-act="end">${icon('back')}</button>
+    <div class="qbar__prog" role="progressbar" aria-label="Question 3 of 3" aria-valuemin="0" aria-valuemax="3" aria-valuenow="3"><i></i></div>
+    <button type="button" class="px-btn px-btn--text px-sl px-focusable" data-act="end">Skip</button></div>`;
+  const head = () => `<header class="q-head" id="head"><h1 class="q-title">Which university?</h1><p class="q-lede">Used to rank results, never to hide any. You can change this any time in Me.</p>${S.offline ? `<p class="u-off" role="status">${icon('offline')}<span>You're offline. The saved list still works, and a new name is sent when you're back.</span></p>` : ''}</header>`;
+  const field = (ph, cls = '') => `<label class="px-search u-search ${cls}">${icon('search')}<span class="vh">Search universities</span><input id="q" type="search" placeholder="${esc(ph)}" value="${esc(S.q)}" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="search"${coarse ? ' inputmode="none"' : ''} aria-controls="list"><button type="button" class="px-iconbtn px-search__clear px-focusable" data-act="clear" aria-label="Clear search">${icon('xCircleFill') || icon('close')}</button></label>`;
+  const metaOf = (u, r) => `${u.s ? (r?.s ? `<b class="hit">${esc(u.s)}</b>` : esc(u.s)) + ' · ' : ''}${hl(`${u.c}, ${u.k}`, r?.m)}`;
+  // crest tile; if the image fails, the error listener below drops it and the monogram underneath shows (never a broken image)
+  const tile = (u) => u.crest ? `<span class="u-mono has-crest" aria-hidden="true"><img class="u-crest" src="${esc(u.crest)}" alt="" width="32" height="32" decoding="async" draggable="false"><span class="u-mono__t">${esc(u.mono)}</span></span>`
+    : `<span class="u-mono" aria-hidden="true">${esc(u.mono)}</span>`;
+  const inner = (u, r) => `${tile(u)}<span class="u-body"><span class="u-title" dir="auto">${hl(u.n, r?.n)}</span><span class="u-meta">${metaOf(u, r)}</span></span><span class="u-check" aria-hidden="true">${icon('checkCircleFill')}</span>`;
+  const customInner = (t, title) => `<span class="u-mono" aria-hidden="true">${icon('plus')}</span><span class="u-body"><span class="u-title" dir="auto">${title}</span><span class="u-meta">${title.startsWith('Not listed') ? 'Kept as you typed it. We add it to the list.' : 'Not listed yet · kept as you typed it'}</span></span><span class="u-check" aria-hidden="true">${icon('checkCircleFill')}</span>`;
+  const row = (u, r) => { const sel = isPicked(u.id); return `<button type="button" class="u-row px-focusable ${r ? 'is-search' : ''} ${sel ? 'is-selected' : ''}" role="radio" aria-checked="${sel}" data-id="${u.id}">${inner(u, r)}</button>`; };
+  const customRow = (t, asPick) => { const sel = isPickedCustom(t); return `<button type="button" class="u-row u-row--add px-focusable ${sel ? 'is-selected' : ''}" role="radio" aria-checked="${sel}" data-custom="${esc(t)}">${customInner(t, asPick ? esc(t) : `Not listed? Use “${esc(t)}”`)}</button>`; };
+
+  function resultsHtml() {
+    const res = search(S.q);
+    if (!res) return null;
+    const t = S.q.trim();
+    if (!res.length) return `<p class="u-none" role="status">${icon('search')}<span>No university matches “${esc(t)}” yet.</span></p><div class="u-list">${customRow(t)}</div>`;
+    return `<p class="u-count" role="status">${res.length === 1 ? '1 result' : `${res.length} results`}</p><div class="u-list">${res.map((r) => row(r.u, r)).join('')}</div>`;
+  }
+  const yourPick = (label, cls) => S.picked?.custom ? `<h2 class="${cls}">${label}</h2><div class="u-list">${customRow(S.picked.custom, true)}</div>` : '';
+
+  // A · indexed list
+  function listA() {
+    const r = resultsHtml(); if (r !== null) return r;
+    return yourPick('Your pick', 'a-sec') + LETTERS.map((L) => `<section class="a-group"><h2 class="a-sec" id="sec-${L}">${L}</h2><div class="u-list">${UNIS.filter((u) => u.letter === L).map((u) => row(u)).join('')}</div></section>`).join('');
+  }
+  // B · popular first
+  function listB() {
+    const p = S.picked; let h = '';
+    if (p?.custom) h += yourPick('Your pick', 'b-sec');
+    else if (p && !POPULAR.includes(p.id)) h += `<h2 class="b-sec">Your pick</h2><div class="u-list">${row(uById(p.id))}</div>`;
+    h += `<h2 class="b-sec">Popular in Nigeria</h2><div class="u-list">${POPULAR.map((id) => row(uById(id))).join('')}</div>`;
+    h += `<h2 class="b-sec">All universities <span class="num">${UNIS.length}</span></h2><div class="u-list">${UNIS.map((u) => row(u)).join('')}</div>`;
+    return h;
+  }
+  function sheetList() {
+    const r = resultsHtml(); if (r !== null) return r;
+    if (S.recent.length) return `<h2 class="b-sec">Recent</h2><div class="u-list">${S.recent.map((id) => row(uById(id))).join('')}</div>`;
+    return `<p class="b-try">Try a short name or a city</p><div class="b-chips">${['UNILAG', 'KNUST', 'Nairobi'].map((t) => `<button type="button" class="b-chip px-focusable" data-try="${t}">${t}</button>`).join('')}</div>`;
+  }
+  // C · search first
+  function listC() { const r = resultsHtml(); return r !== null ? r : `<div class="u-list">${UNIS.map((u) => row(u)).join('')}</div>`; }
+  const cardInner = () => S.picked?.custom ? customInner(S.picked.custom, esc(S.picked.custom)) : S.picked ? inner(uById(S.picked.id)) : '';
+
+  const footNote = () => { if (S.ver === 'c' || !S.picked) return ''; const u = S.picked.id && uById(S.picked.id); return `Picked <b dir="auto">${esc(u ? (u.s || u.n) : `“${S.picked.custom}”`)}</b>`; };
+  const foot = () => `<div class="foot" id="foot"><p class="foot__note" id="note" aria-live="polite">${footNote()}</p><button type="button" class="px-btn px-btn--filled px-sl px-focusable" data-act="end" id="go"${S.picked ? '' : ' disabled'}>Continue</button></div>`;
+  const key = (k) => `<span class="kb__k" data-k="${k}">${k}</span>`;
+  const keyboard = () => `<div class="kb" id="kb" aria-hidden="true"><div class="kb__strip"></div>
+    <div class="kb__row">${[...'qwertyuiop'].map(key).join('')}</div>
+    <div class="kb__row"><span class="kb__sp"></span>${[...'asdfghjkl'].map(key).join('')}<span class="kb__sp"></span></div>
+    <div class="kb__row"><span class="kb__k kb__k--fn kb__k--w" data-k="shift">${icon('up')}</span>${[...'zxcvbnm'].map(key).join('')}<span class="kb__k kb__k--fn kb__k--w" data-k="back">${icon('back')}</span></div>
+    <div class="kb__row"><span class="kb__k kb__k--fn kb__k--w" data-k="none">?123</span><span class="kb__k" data-k=",">,</span><span class="kb__k kb__k--space" data-k=" "></span><span class="kb__k" data-k=".">.</span><span class="kb__k kb__k--fn kb__k--w" data-k="enter">${icon('search')}</span></div></div>`;
+
+  function phoneHtml() {
+    let main = '';
+    if (S.ver === 'a') {
+      main = `${qbar()}<div class="sw"><div class="scroll" id="sc">${head()}<div class="stick" id="stick">${field('Search universities')}</div><div id="list" role="radiogroup" aria-label="Universities">${listA()}</div><div class="end"></div></div>
+        <div class="a-index ${S.q.trim() ? 'is-off' : ''} px-focusable" id="idx" role="slider" tabindex="0" aria-label="Jump to letter" aria-valuemin="0" aria-valuemax="${LETTERS.length - 1}" aria-valuenow="0" aria-valuetext="${LETTERS[0]}">${LETTERS.map((L) => `<span>${L}</span>`).join('')}</div>
+        <div class="a-bubble" id="bubble" aria-hidden="true"></div></div>${foot()}`;
+    } else if (S.ver === 'b') {
+      main = `${qbar()}<div class="sw"><div class="scroll" id="sc">${head()}<div class="b-trig-wrap"><button type="button" class="b-trig px-focusable" id="trig" data-act="open"${S.sheet ? ' style="visibility:hidden"' : ''}>${icon('search')}<span>Search universities</span></button></div>
+        <div id="list-m" role="radiogroup" aria-label="Universities">${listB()}</div><div class="end"></div></div></div>${foot()}`;
+    } else {
+      main = `${qbar()}<div class="sw"><div class="scroll" id="sc">${head()}<div class="stick" id="stick">${field('Search universities')}</div>
+        <p class="c-hint" id="hint"${S.q.trim() ? ' hidden' : ''}>Try UNILAG or a city</p><div id="list" role="radiogroup" aria-label="Universities">${listC()}</div><div class="end"></div></div>
+        <div class="c-dock ${S.picked ? 'is-open' : ''}" id="dock"><div class="c-dock__head"><span>Your university</span><button type="button" class="px-btn px-btn--text px-sl px-focusable" data-act="unpick">Clear</button></div><div class="u-row is-selected c-card" id="dock-card">${cardInner()}</div></div></div>${foot()}`;
+    }
+    const sheet = S.ver === 'b' ? `<div class="b-sheet" id="sheet" role="dialog" aria-label="Search universities"${S.sheet ? '' : ' hidden'}><div class="b-sheet__bg"></div><div class="b-sheet__top"><div class="b-sheet__field" id="sfield">${field('Search universities')}</div><button type="button" class="px-btn px-btn--text px-sl px-focusable b-sheet__cancel" data-act="cancel">Cancel</button></div><div class="b-sheet__body" id="sbody"><div id="list" role="radiogroup" aria-label="Search results">${sheetList()}</div><div class="end"></div></div></div>` : '';
+    return `${statusBar()}<div class="ph-main">${main}</div><div class="ph-gest" aria-hidden="true"><i></i></div>${sheet}${keyboard()}<div class="snack" id="snack" role="status"></div>`;
+  }
+
+  // ---------- a small spring (Apple's response + damping), interruptible: a new target keeps the current velocity ----------
+  function springTo(el, to, { from, response = 0.4, damping = 1, onDone } = {}) {
+    let st = el._sp;
+    if (!st) { const f = from || to; st = el._sp = { x: f.x, y: f.y, vx: 0, vy: 0, raf: 0 }; }
+    Object.assign(st, { to, onDone, k: (2 * Math.PI / response) ** 2, c: (4 * Math.PI * damping) / response });
+    if (st.raf) return;
+    let last = performance.now();
+    const tick = (now) => {
+      const dt = Math.min(0.05, (now - last) / 1000); last = now;
+      const n = Math.max(1, Math.ceil(dt * 240)), h = dt / n;
+      for (let i = 0; i < n; i++) for (const a of ['x', 'y']) { const v = 'v' + a; st[v] += (-st.k * (st[a] - st.to[a]) - st.c * st[v]) * h; st[a] += st[v] * h; }
+      const done = Math.abs(st.x - st.to.x) < 0.25 && Math.abs(st.y - st.to.y) < 0.25 && Math.abs(st.vx) < 4 && Math.abs(st.vy) < 4;
+      if (done) { st.x = st.to.x; st.y = st.to.y; }
+      el.style.transform = `translate3d(${st.x}px, ${st.y}px, 0)`;
+      if (done) { st.raf = 0; el._sp = null; const cb = st.onDone; cb && cb(); return; }
+      st.raf = requestAnimationFrame(tick);
+    };
+    st.raf = requestAnimationFrame(tick);
+  }
+  const rel = (r) => { const p = ph.getBoundingClientRect(); return { x: (r.left - p.left) / S.scale, y: (r.top - p.top) / S.scale, w: r.width / S.scale, h: r.height / S.scale }; };
+
+  // ---------- render + bind ----------
+  function render() {
+    ph.dataset.ver = S.ver;
+    ph.classList.toggle('rm', reduced());
+    ph.classList.add('no-anim');
+    ph.classList.remove('is-kb');
+    sheetAnims = null; sheetClosing = false;
+    ph.innerHTML = phoneHtml();
+    bind();
+    if (S.ver === 'c' && S.picked) $('#sc').style.paddingBottom = $('#dock').offsetHeight + 'px';
+    if (S.ver === 'a' && S.picked?.id) {
+      const sc = $('#sc'), el = $(`[data-id="${S.picked.id}"]`, sc);
+      if (el) jump(uById(S.picked.id).letter);
+      onScrollA();
+    }
+    if (S.kb) $('#q')?.focus({ preventScroll: true });
+    requestAnimationFrame(() => requestAnimationFrame(() => ph.classList.remove('no-anim')));
+    syncUrl();
+  }
+
+  let kbPress = false;
+  function bind() {
+    const inp = $('#q');
+    if (inp) {
+      inp.addEventListener('input', onInput);
+      inp.addEventListener('focus', () => { S.kb = true; ph.classList.add('is-kb'); });
+      inp.addEventListener('blur', () => {
+        if (kbPress) { requestAnimationFrame(() => inp.focus({ preventScroll: true })); return; }
+        S.kb = false; ph.classList.remove('is-kb');
+      });
+      inp.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') inp.blur();
+        if (e.key === 'Escape') { if (S.ver === 'b' && S.sheet) closeSheet(); else inp.blur(); }
+      });
+    }
+    // scrolling the list puts the keyboard away (iOS keyboard dismiss on drag)
+    for (const sc of [$('#sc'), $('#sbody')].filter(Boolean)) {
+      const dismiss = () => { if (S.kb && document.activeElement === $('#q')) $('#q').blur(); };
+      sc.addEventListener('touchmove', dismiss, { passive: true });
+      sc.addEventListener('wheel', dismiss, { passive: true });
+    }
+    if (S.ver === 'a') { $('#sc').addEventListener('scroll', onScrollA, { passive: true }); bindIndex(); }
+    const kb = $('#kb');
+    kb.addEventListener('mousedown', (e) => e.preventDefault());
+    kb.addEventListener('pointerdown', (e) => {
+      const k = e.target.closest('[data-k]'); if (!k) return;
+      kbPress = true; setTimeout(() => { kbPress = false; }, 350);
+      k.classList.add('is-down'); setTimeout(() => k.classList.remove('is-down'), 120);
+      press(k.dataset.k);
+    });
+  }
+  function press(k) {
+    const inp = $('#q'); if (!inp) return;
+    if (k === 'enter') { kbPress = false; inp.blur(); return; }
+    if (k === 'shift') { S.shift = !S.shift; $('#kb').classList.toggle('is-shift', S.shift); return; }
+    if (k === 'none') return;
+    if (k === 'back') inp.value = inp.value.slice(0, -1);
+    else { inp.value += S.shift ? k.toUpperCase() : k; if (S.shift) { S.shift = false; $('#kb').classList.remove('is-shift'); } }
+    onInput();
+  }
+  function onInput() {
+    S.q = $('#q').value;
+    const searching = !!S.q.trim();
+    if (S.ver === 'a') {
+      $('#list').innerHTML = listA();
+      $('#idx').classList.toggle('is-off', searching);
+      keepSearchTop();
+    } else if (S.ver === 'b') {
+      $('#list').innerHTML = sheetList();
+      $('#sbody').scrollTop = 0;
+    } else {
+      $('#hint').hidden = searching;
+      flipList(() => { $('#list').innerHTML = listC(); });
+      keepSearchTop();
+    }
+  }
+  // results start right under the pinned search, never half-way down a scrolled list
+  function keepSearchTop() { const sc = $('#sc'), h = $('#head').offsetHeight; if (sc.scrollTop > h) sc.scrollTop = h; }
+  // C: rows that stay glide to their new place, new rows fade in (FLIP, 220 ms ease-out, interruptible because it measures what's on screen)
+  function flipList(change) {
+    const list = $('#list');
+    if (reduced()) { change(); return; }
+    const before = new Map(); $$('[data-id]', list).forEach((el) => before.set(el.dataset.id, el.getBoundingClientRect().top));
+    change();
+    const sc = $('#sc').getBoundingClientRect();
+    $$('[data-id]', list).forEach((el) => {
+      const t1 = el.getBoundingClientRect().top; if (t1 > sc.bottom) return;
+      const t0 = before.get(el.dataset.id);
+      if (t0 == null) el.animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 180, easing: EASE_OUT });
+      else if (Math.abs(t0 - t1) > 0.5 && t0 < sc.bottom) el.animate([{ transform: `translateY(${(t0 - t1) / S.scale}px)` }, { transform: 'none' }], { duration: 220, easing: EASE_OUT });
+    });
+  }
+
+  // A: the search joins the top bar once the title has scrolled away; the side index scrubs
+  function onScrollA() { const sc = $('#sc'); $('#stick').classList.toggle('is-stuck', sc.scrollTop >= $('#head').offsetHeight - 1); }
+  function jump(L) { const sc = $('#sc'), sec = $('#sec-' + L); if (sec) sc.scrollTop = sec.parentElement.offsetTop - $('#stick').offsetHeight; }
+  function bindIndex() {
+    const ix = $('#idx'), bub = $('#bubble'), sw = $('.sw'); let on = false, cur = 0;
+    const mark = (i) => { ix.setAttribute('aria-valuenow', i); ix.setAttribute('aria-valuetext', LETTERS[i]); $$('span', ix).forEach((s, j) => s.classList.toggle('is-on', on && j === i)); };
+    const at = (e) => {
+      const spans = $$('span', ix);
+      const top = spans[0].getBoundingClientRect().top, bot = spans[spans.length - 1].getBoundingClientRect().bottom;
+      const i = Math.max(0, Math.min(LETTERS.length - 1, Math.floor(((e.clientY - top) / (bot - top)) * LETTERS.length)));
+      const y = (Math.max(top, Math.min(bot, e.clientY)) - sw.getBoundingClientRect().top) / S.scale - 28;
+      if (reduced() || !bub.classList.contains('is-on')) { bub._sp = null; bub.style.transform = `translate3d(0, ${y}px, 0)`; bub.classList.add('is-on'); }
+      else springTo(bub, { x: 0, y }, { response: 0.22, damping: 1 });
+      if (i !== cur || !bub.textContent) { cur = i; bub.textContent = LETTERS[i]; jump(LETTERS[i]); }
+      mark(i);
+    };
+    ix.addEventListener('pointerdown', (e) => { e.preventDefault(); ix.setPointerCapture(e.pointerId); on = true; bub.textContent = ''; at(e); });
+    ix.addEventListener('pointermove', (e) => { if (on) at(e); });
+    const end = () => { if (!on) return; on = false; bub.classList.remove('is-on'); mark(cur); };
+    ix.addEventListener('pointerup', end); ix.addEventListener('pointercancel', end); ix.addEventListener('lostpointercapture', end);
+    ix.addEventListener('keydown', (e) => {
+      const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (!d) return;
+      e.preventDefault(); cur = Math.max(0, Math.min(LETTERS.length - 1, cur + d)); jump(LETTERS[cur]); mark(cur);
+    });
+  }
+
+  // B: the field travels from the screen into the sheet; Cancel or a pick sends it back (the same path, reversible mid-flight)
+  let sheetAnims = null, sheetClosing = false;
+  function openSheet() {
+    const sh = $('#sheet'), trig = $('#trig'), inp = $('#q');
+    S.sheet = true; sh.hidden = false; trig.style.visibility = 'hidden';
+    if (sheetAnims && sheetClosing) { sheetClosing = false; sheetAnims[0].onfinish = null; sheetAnims.forEach((a) => a.reverse()); inp.focus({ preventScroll: true }); return; }
+    S.q = ''; inp.value = ''; $('#list').innerHTML = sheetList();
+    const o = { duration: reduced() ? 150 : 380, easing: reduced() ? 'linear' : EASE_DRAWER, fill: 'both' };
+    if (reduced()) sheetAnims = [sh.animate([{ opacity: 0 }, { opacity: 1 }], o)];
+    else {
+      const tr = rel(trig.getBoundingClientRect()), f = $('#sfield'), fr = rel(f.getBoundingClientRect());
+      sheetAnims = [
+        $('.b-sheet__bg', sh).animate([{ opacity: 0 }, { opacity: 1 }], o),
+        f.animate([{ transform: `translate(${tr.x - fr.x}px, ${tr.y - fr.y}px)`, width: `${tr.w}px` }, { transform: 'translate(0, 0)', width: `${fr.w}px` }], o),
+        $('.b-sheet__cancel', sh).animate([{ opacity: 0, transform: 'translateX(16px)' }, { opacity: 1, transform: 'none' }], o),
+        $('.b-sheet__body', sh).animate([{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], o)
+      ];
+    }
+    inp.focus({ preventScroll: true });
+  }
+  function closeSheet() {
+    const sh = $('#sheet'), trig = $('#trig');
+    S.sheet = false; $('#q')?.blur();
+    const done = () => { sh.hidden = true; trig.style.visibility = ''; sheetAnims?.forEach((a) => a.cancel()); sheetAnims = null; sheetClosing = false; S.q = ''; const i = $('#q'); if (i) i.value = ''; };
+    if (!sheetAnims) { done(); return; }
+    sheetClosing = true; sheetAnims.forEach((a) => a.reverse());
+    sheetAnims[0].onfinish = () => { if (sheetClosing) done(); };
+  }
+
+  // picking
+  function syncSelection() {
+    $$('[data-id]', ph).forEach((el) => { const on = isPicked(el.dataset.id); el.classList.toggle('is-selected', on); el.setAttribute('aria-checked', on); });
+    $$('[data-custom]', ph).forEach((el) => { const on = isPickedCustom(el.dataset.custom); el.classList.toggle('is-selected', on); el.setAttribute('aria-checked', on); });
+    $('#note').innerHTML = footNote();
+    $('#go').disabled = !S.picked;
+  }
+  function pick(item, el) {
+    if (S.ver === 'c') { riseC(item, el); return; }
+    S.picked = item;
+    if (S.ver === 'b') {
+      if (item.id) S.recent = [item.id, ...S.recent.filter((x) => x !== item.id)].slice(0, 3);
+      const sc = $('#sc'), top = sc.scrollTop, fromSheet = S.sheet;
+      $('#list-m').innerHTML = listB();
+      syncSelection();
+      if (fromSheet) { sc.scrollTop = 0; closeSheet(); } else sc.scrollTop = top;
+      return;
+    }
+    syncSelection();
+  }
+  // C: the picked row rises into the confirm row above Continue on a spring (a fresh pick mid-flight takes over)
+  function riseC(item, el) {
+    S.picked = item; syncSelection();
+    const dock = $('#dock'), card = $('#dock-card'), sc = $('#sc');
+    card.innerHTML = cardInner();
+    const wasOpen = dock.classList.contains('is-open');
+    dock.getAnimations().forEach((a) => a.cancel());
+    dock.classList.add('is-open');
+    sc.style.paddingBottom = dock.offsetHeight + 'px';
+    $$('.c-fly', ph).forEach((c) => { c.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 120, fill: 'forwards' }).onfinish = () => c.remove(); });
+    if (reduced() || !el) {
+      card.style.visibility = '';
+      if (!wasOpen) dock.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 150, easing: 'linear' });
+      else card.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 150, easing: 'linear' });
+      return;
+    }
+    const cr = rel(card.getBoundingClientRect()), rr = rel(el.getBoundingClientRect());
+    card.style.visibility = 'hidden';
+    const fly = card.cloneNode(true); fly.removeAttribute('id'); fly.classList.add('c-fly'); fly.style.visibility = ''; fly.setAttribute('aria-hidden', 'true');
+    Object.assign(fly.style, { left: cr.x + 'px', top: cr.y + 'px', width: cr.w + 'px' });
+    const from = { x: rr.x - cr.x, y: rr.y - cr.y };
+    fly.style.transform = `translate3d(${from.x}px, ${from.y}px, 0)`;
+    ph.appendChild(fly);
+    if (!wasOpen) dock.animate([{ transform: 'translateY(100%)' }, { transform: 'none' }], { duration: 300, easing: EASE_OUT });
+    springTo(fly, { x: 0, y: 0 }, { from, response: 0.48, damping: 0.82, onDone: () => { if (S.picked === item) card.style.visibility = ''; fly.remove(); } });
+  }
+  function unpickC() {
+    const dock = $('#dock');
+    S.picked = null; syncSelection(); $$('.c-fly', ph).forEach((c) => c.remove());
+    const fin = () => { dock.classList.remove('is-open'); $('#sc').style.paddingBottom = ''; $('#dock-card').style.visibility = ''; };
+    const a = reduced() ? dock.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 150, easing: 'linear', fill: 'forwards' })
+      : dock.animate([{ transform: 'none' }, { transform: 'translateY(100%)' }], { duration: 200, easing: EASE_OUT, fill: 'forwards' });
+    a.onfinish = () => { if (!S.picked) { fin(); a.cancel(); } };
+  }
+
+  // a crest that fails to load falls back to its monogram (capture: error events don't bubble)
+  ph.addEventListener('error', (e) => { const im = e.target; if (!(im instanceof HTMLImageElement) || !im.classList.contains('u-crest')) return; im.parentElement?.classList.remove('has-crest'); im.remove(); }, true);
+
+  let snackT = 0;
+  function snack(msg) { const s = $('#snack'); s.textContent = msg; s.classList.add('is-on'); clearTimeout(snackT); snackT = setTimeout(() => s.classList.remove('is-on'), 2200); }
+
+  ph.addEventListener('click', (e) => {
+    const t = e.target;
+    const r = t.closest('[data-id]');
+    if (r && !r.classList.contains('c-card')) { pick({ id: r.dataset.id }, r); return; }
+    const c = t.closest('[data-custom]');
+    if (c) { pick({ custom: c.dataset.custom }, c); return; }
+    const tr = t.closest('[data-try]');
+    if (tr) { const i = $('#q'); i.value = tr.dataset.try; i.focus({ preventScroll: true }); onInput(); return; }
+    const a = t.closest('[data-act]')?.dataset.act;
+    if (a === 'clear') { const i = $('#q'); i.value = ''; i.focus({ preventScroll: true }); onInput(); }
+    else if (a === 'open') openSheet();
+    else if (a === 'cancel') closeSheet();
+    else if (a === 'unpick') unpickC();
+    else if (a === 'end') snack('End of this prototype. S04 is the last question.');
+  });
+
+  // ---------- bench controls ----------
+  function setState(name) {
+    Object.assign(S, { state: name, q: '', picked: null, kb: false, offline: false, sheet: false, shift: false, recent: [] });
+    if (name === 'typing') Object.assign(S, { q: S.ver === 'c' ? 'unilag' : 'lag', kb: true, sheet: S.ver === 'b' });
+    if (name === 'nomatch') Object.assign(S, { q: 'Kwara Poly', kb: true, sheet: S.ver === 'b' });
+    if (name === 'picked') S.picked = { id: byShort('UNILAG').id };
+    if (name === 'worst') S.picked = { id: byShort('KNUST').id };
+    if (name === 'offline') S.offline = true;
+    if (S.ver === 'b' && S.picked?.id) S.recent = [S.picked.id];
+    render(); paintControls();
+  }
+  function paintControls() {
+    $('#vers').innerHTML = Object.entries(VERS).map(([k, [t, d]]) => `<button type="button" class="ver" role="radio" aria-checked="${S.ver === k}" data-ver="${k}"><span class="ver__l">${k.toUpperCase()}</span><span><span class="ver__t">${t}</span><span class="ver__d">${d}</span></span><span class="ver__c" aria-hidden="true">${icon('checkCircleFill')}</span></button>`).join('');
+    $('#states').innerHTML = STATES.map(([k, l]) => `<button type="button" class="chip" aria-pressed="${S.state === k}" data-state="${k}">${l}</button>`).join('');
+    const seg = (el, items, cur, attr) => { $(el).innerHTML = items.map(([v, l]) => `<button type="button" role="radio" aria-checked="${String(cur) === String(v)}" data-${attr}="${v}">${l}</button>`).join(''); };
+    seg('#theme', [['light', 'Light'], ['dark', 'Dark']], S.theme, 'theme');
+    seg('#width', [[360, '360'], [402, '402'], [412, '412']], S.w, 'w');
+    seg('#rmseg', [['0', 'Off'], ['1', 'On']], S.reduce ? '1' : '0', 'rm');
+  }
+  function syncUrl() { const p = new URLSearchParams({ v: S.ver, state: S.state, theme: S.theme, w: S.w }); if (S.reduce) p.set('rm', '1'); history.replaceState(null, '', '?' + p); }
+  function fit() {
+    const W = S.w, H = HS[W], box = $('#devbox'), dev = $('#dev');
+    ph.style.setProperty('--w', W + 'px'); ph.style.setProperty('--h', H + 'px');
+    const avail = box.parentElement.clientWidth, narrow = innerWidth <= 860;
+    const s = Math.min(1, avail / (W + 20), narrow ? 9 : (innerHeight - 80) / (H + 20));
+    S.scale = s;
+    box.style.width = (W + 20) * s + 'px'; box.style.height = (H + 20) * s + 'px';
+    dev.style.transform = `scale(${s})`;
+    $('#cap').textContent = `${W} × ${H}${s < 1 ? ` · shown at ${Math.round(s * 100)}%` : ''}`;
+  }
+  document.querySelector('.ctl').addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.ver) { S.ver = b.dataset.ver; setState(S.state); }
+    else if (b.dataset.state) setState(b.dataset.state);
+    else if (b.dataset.theme) { S.theme = b.dataset.theme; ph.dataset.theme = S.theme; document.documentElement.dataset.theme = S.theme; paintControls(); syncUrl(); }
+    else if (b.dataset.w) { S.w = +b.dataset.w; fit(); setState(S.state); }
+    else if (b.dataset.rm) { S.reduce = b.dataset.rm === '1'; setState(S.state); }
+  });
+  addEventListener('resize', fit);
+
+  ph.dataset.theme = S.theme; document.documentElement.dataset.theme = S.theme;
+  fit();
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { setState(S.state); window.__n006Ready = true; });
+})();
+</script>
+</body>
+</html>

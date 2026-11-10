@@ -1,0 +1,614 @@
+/* Plix Phase 06 · Slice 1 (onboarding and the core loop) · shared layout for S01–S06, SYS-perm, S20–S22, T1, S40, S41, T2.
+   New file. Tokens only (var(--plix-*)); local --s1-* are layout knobs. Loads after app.css + nav.css. Core _shared/ files are untouched.
+   The chrome stays calm and white; the 05b art (backing sheet removed by P.untile) is where onboarding breathes. */
+
+/* Tag emoji: the 40-emoji palette is in the core emoji font (_shared/emoji.css, merged 2026-11-06). */
+
+/* ---------- full-screen task shell (nav hidden: S01–S06, S20) ---------- */
+.s1-main { position: absolute; inset: 0; display: flex; flex-direction: column; }
+.s1-scroll { position: relative; flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden; scrollbar-width: none; overscroll-behavior: contain; }
+.s1-scroll::-webkit-scrollbar { display: none; }
+.s1-scroll { --s1-fade-top: 0px; --s1-fade-bot: 0px; -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 var(--s1-fade-top), #000 calc(100% - var(--s1-fade-bot)), transparent 100%); mask-image: linear-gradient(to bottom, transparent 0, #000 var(--s1-fade-top), #000 calc(100% - var(--s1-fade-bot)), transparent 100%); }
+.s1-foot { flex: none; display: flex; align-items: center; gap: var(--plix-space-5); padding: var(--plix-space-5) var(--plix-inset-screen) var(--plix-space-6); background: var(--plix-background); }
+.s1-foot.is-over { box-shadow: inset 0 var(--plix-border-hairline) 0 var(--plix-line); }
+.s1-foot .px-btn--block { flex: 1 1 auto; }
+.s1-foot__count { flex: 1 1 auto; min-width: 0; margin: 0; color: var(--plix-ink-muted); font: var(--plix-type-body-medium-weight) var(--plix-type-body-medium-size)/var(--plix-type-body-medium-line) var(--plix-font-sans); font-variant-numeric: tabular-nums; }
+.s1-foot__count b { color: var(--plix-ink); font-weight: var(--plix-weight-semibold); }
+.s1-gesture { flex: none; background: var(--plix-background); }
+.s1-pad { padding-left: var(--plix-inset-screen); padding-right: var(--plix-inset-screen); }
+.s1-end { height: var(--plix-space-6); }
+
+/* ---------- question screens (S02–S04): one question, Skip always visible. .s1-qbar (progress + Skip on top) is no longer used: S02–S04 share the S02 frame (see the S03 + S04 section at the end) ---------- */
+.s1-qbar { display: grid; grid-template-columns: var(--plix-touch-target) minmax(0, 1fr) auto; align-items: center; gap: var(--plix-space-4); min-height: var(--plix-app-bar-height); padding: 0 var(--plix-space-2) 0 var(--plix-space-2); background: var(--plix-background); }
+.s1-qbar .px-progress { max-width: calc(var(--plix-space-14) * 2); justify-self: center; width: 100%; }
+.s1-qbar .px-btn--text { justify-self: end; }
+.s1-qbar__spacer { width: var(--plix-touch-target); }
+.s1-q { padding: var(--plix-space-2) var(--plix-inset-screen) 0; }
+.s1-q__art { display: block; width: calc(var(--plix-space-14) + var(--plix-space-12)); height: auto; margin: 0 0 var(--plix-space-6) calc(var(--plix-space-3) * -1); }
+.s1-title { margin: 0; overflow-wrap: anywhere; text-wrap: balance; font: var(--plix-type-headline-large-weight) var(--plix-type-headline-large-size)/var(--plix-type-headline-large-line) var(--plix-font-sans); letter-spacing: var(--plix-type-headline-large-tracking); }
+.s1-lede { margin: var(--plix-space-3) 0 0; color: var(--plix-ink-muted); text-wrap: pretty; font: var(--plix-type-body-large-weight) var(--plix-type-body-large-size)/var(--plix-type-body-large-line) var(--plix-font-sans); }
+.s1-label { margin: 0; color: var(--plix-ink-muted); font: var(--plix-type-title-small-weight) var(--plix-type-title-small-size)/var(--plix-type-title-small-line) var(--plix-font-sans); }
+.s1-sec { padding: var(--plix-space-8) var(--plix-inset-screen) 0; }
+.s1-sec > .s1-label { margin-bottom: var(--plix-space-2); }
+.s1-sec .app-chipwrap { padding: var(--plix-space-4) 0 0; }
+.s1-search { margin-top: var(--plix-space-7); }
+.s1-helper { margin: var(--plix-space-3) 0 0; color: var(--plix-ink-muted); font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); }
+.s1-chip-dim { opacity: var(--plix-state-disabled-content); }
+/* the selected chip's tick reads in the chip's own selected ink */
+.px-chip[aria-pressed="true"] svg { flex: none; }
+.s1-mark { color: var(--plix-ink); font-weight: var(--plix-weight-semibold); }
+
+/* S03 options: four full-width rows, Duolingo-sized targets. Selected (2026-11-08, Mikky n005) stays white: a 2 dp Orchid outline + the Orchid check-circle + the Fill icon (never colour alone) */
+.s1-opts { display: grid; gap: var(--plix-space-4); padding: var(--plix-space-8) var(--plix-inset-screen) 0; }
+.s1-opt.px-row { position: relative; isolation: isolate; min-height: calc(var(--plix-touch-target) + var(--plix-space-5)); padding: var(--plix-space-4) var(--plix-space-5); border-radius: var(--plix-radius-card); touch-action: manipulation;
+  background: var(--plix-surface-container-low); background: var(--plix-surface-container-low); box-shadow: none; color: var(--plix-ink); gap: var(--plix-space-5);
+  transition: color var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing); }
+/* chosen: the S02 tile's near-black, spread from the icon (n019). No outline, no hover or press tint (px-sl is off these rows). */
+.s1-opt.px-row.is-selected { background: var(--plix-surface-container-low); background: var(--plix-surface-container-low); color: var(--plix-on-inverse-surface); box-shadow: none; transition-delay: var(--plix-duration-instant); }
+.s1-opt__layer { position: absolute; inset: 0; z-index: -1; overflow: hidden; border-radius: inherit; pointer-events: none; }
+.s1-opt__ink { position: absolute; top: 50%; left: calc(var(--plix-space-5) + var(--plix-icon-lg) / 2); width: 220%; aspect-ratio: 1; translate: -50% -50%; border-radius: var(--plix-radius-full); background: var(--plix-inverse-surface); transform: scale(0); }
+.s1-opt.is-selected .s1-opt__ink { transform: none; }
+.s1-opt .px-row__lead { width: auto; min-height: 0; transition: color var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing); }
+.s1-opt.is-selected .px-row__lead { color: var(--plix-on-inverse-surface); transition-delay: var(--plix-duration-instant); }
+.s1-opt__check { color: var(--plix-on-inverse-surface); opacity: 0; transform: scale(var(--plix-nav-capsule-scan-gone-scale)); transition: opacity var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing), transform var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing); }
+.s1-opt.is-selected .s1-opt__check { opacity: 1; transform: none; transition-delay: var(--plix-duration-short); }
+@media (prefers-reduced-motion: reduce) {
+  .s1-opt.px-row, .s1-opt__check { transition: opacity var(--plix-motion-reduced-duration) var(--plix-motion-reduced-easing), color var(--plix-motion-reduced-duration) var(--plix-motion-reduced-easing) !important; transition-delay: 0s !important; }
+  .s1-opt__check, .s1-opt__ink, .s1-opt.is-selected .s1-opt__ink { transform: none; }
+  .s1-opt__ink { opacity: 0; } .s1-opt.is-selected .s1-opt__ink { opacity: 1; }
+}
+
+/* S04 results: list rows inside the screen inset */
+.s1-list { display: grid; gap: var(--plix-space-1); padding: var(--plix-space-4) var(--plix-inset-screen) 0; } /* rows sit inside the 16 dp screen inset, like the S03 options */
+.s1-list--flush { padding: 0 0 var(--plix-space-6); }
+.s1-list .px-row { padding-left: var(--plix-space-4); padding-right: var(--plix-space-4); border-radius: var(--plix-radius-card); }
+.s1-list > .s1-pad { padding-left: var(--plix-space-4); padding-right: var(--plix-space-4); }
+.s1-list .px-row.is-selected { border-radius: var(--plix-radius-card); }
+.s1-list .px-row__lead > svg { color: var(--plix-ink-muted); }
+.s1-skelrow { display: grid; grid-template-columns: var(--plix-list-row-leading-size) minmax(0, 1fr); gap: var(--plix-space-5); align-items: center; min-height: var(--plix-list-row-two-line-min-height); padding: 0 var(--plix-inset-screen); }
+.s1-skelrow > span:first-child { width: var(--plix-icon-lg); height: var(--plix-icon-lg); border-radius: var(--plix-radius-full); justify-self: center; }
+.s1-skelrow > span:last-child { display: grid; gap: var(--plix-space-3); }
+
+/* ---------- sheets over the screen they came from (the screen keeps its nav; the sheet sits over it) ---------- */
+.s1-backdrop { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; pointer-events: none; }
+.s1-scrim { position: absolute; inset: 0; }
+.s1-sheetwrap { position: absolute; left: 0; right: 0; bottom: 0; top: calc(var(--plix-space-8) + var(--plix-space-4)); display: flex; flex-direction: column; justify-content: flex-end; pointer-events: none; }
+.s1-sheetwrap > .px-sheet { pointer-events: auto; display: flex; flex-direction: column; max-height: 100%; min-height: 0; padding: 0; }
+.s1-sheetwrap.is-full > .px-sheet { height: 100%; }
+.s1-sheet__top { flex: none; padding: var(--plix-sheet-handle-top) var(--plix-sheet-padding) 0; }
+.s1-sheet__top .px-sheet__handle { margin-bottom: var(--plix-space-6); }
+.s1-sheet__body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden; scrollbar-width: none; padding: 0 var(--plix-sheet-padding); }
+.s1-sheet__body::-webkit-scrollbar { display: none; }
+.s1-sheet__foot { flex: none; display: grid; gap: var(--plix-space-4); padding: var(--plix-space-5) var(--plix-sheet-padding) calc(var(--plix-space-5) + var(--plix-space-6)); }
+.s1-sheet__foot.is-over { box-shadow: inset 0 var(--plix-border-hairline) 0 var(--plix-line); }
+.s1-sheet__foot .px-sheet__small { margin: 0; }
+.s1-sheet__art { display: block; width: calc(var(--plix-space-14) + var(--plix-space-12)); height: auto; margin: 0 auto var(--plix-space-5); }
+.s1-sheet__art--micro { width: var(--plix-space-12); margin: 0 0 var(--plix-space-5); }
+.s1-sheet__title { margin: 0; overflow-wrap: anywhere; text-wrap: balance; font: var(--plix-type-headline-small-weight) var(--plix-type-headline-small-size)/var(--plix-type-headline-small-line) var(--plix-font-sans); letter-spacing: var(--plix-type-headline-small-tracking); }
+.s1-sheet__text { margin: var(--plix-space-3) 0 0; color: var(--plix-ink-muted); text-wrap: pretty; font: var(--plix-type-body-medium-weight) var(--plix-type-body-medium-size)/var(--plix-type-body-medium-line) var(--plix-font-sans); }
+.s1-center { text-align: center; }
+.s1-center .s1-sheet__title, .s1-center .s1-sheet__text { margin-left: auto; margin-right: auto; max-width: 36ch; }
+.s1-actions { display: grid; gap: var(--plix-space-3); }
+.s1-actions--row { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--plix-space-3); }
+.s1-gap { height: var(--plix-space-7); }
+.s1-gap--s { height: var(--plix-space-5); }
+
+/* full-height sheet header (S40): close, title, nothing else */
+.s1-fullhead { flex: none; display: flex; align-items: center; gap: var(--plix-space-2); min-height: var(--plix-app-bar-height); padding: var(--plix-space-2) var(--plix-space-2) 0; }
+.s1-fullhead h1 { flex: 1; min-width: 0; margin: 0; overflow-wrap: anywhere; font: var(--plix-type-headline-small-weight) var(--plix-type-headline-small-size)/var(--plix-type-headline-small-line) var(--plix-font-sans); letter-spacing: var(--plix-type-headline-small-tracking); }
+.s1-fullhead.is-over { box-shadow: inset 0 calc(var(--plix-border-hairline) * -1) 0 var(--plix-line); }
+
+/* stacked form fields with breathing room */
+.s1-form { display: grid; gap: var(--plix-space-7); }
+.s1-form .px-field { max-width: none; }
+.s1-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--plix-space-5); }
+.s1-req { color: var(--plix-ink-muted); font-weight: var(--plix-weight-regular); }
+
+/* a quiet info line with an icon (helper rows inside sheets) */
+.s1-note { display: flex; gap: var(--plix-space-4); align-items: flex-start; margin: 0; color: var(--plix-ink-muted); font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); }
+.s1-note > svg { flex: none; width: var(--plix-icon-md); height: var(--plix-icon-md); margin-top: var(--plix-space-1); }
+.s1-note--ink { color: var(--plix-ink); font: var(--plix-type-body-medium-weight) var(--plix-type-body-medium-size)/var(--plix-type-body-medium-line) var(--plix-font-sans); }
+.s1-note a, .s1-link { color: var(--plix-primary); font-weight: var(--plix-weight-semibold); text-decoration: none; }
+
+/* a grey info card (prompt-card ground) for warnings and blocks inside a sheet: grey ground, the action in Orchid */
+.s1-card { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--plix-space-5); align-items: start; padding: var(--plix-space-5); border-radius: var(--plix-radius-card); background: var(--plix-surface-container); color: var(--plix-ink); }
+.s1-card > img { width: var(--plix-space-12); height: auto; }
+.s1-card > svg { width: var(--plix-icon-lg); height: var(--plix-icon-lg); color: var(--plix-ink-muted); }
+.s1-card--warn > svg { color: var(--plix-warning); }
+.s1-card--error > svg { color: var(--plix-error); }
+.s1-card__title { margin: 0; overflow-wrap: anywhere; font: var(--plix-type-title-small-weight) var(--plix-type-title-small-size)/var(--plix-type-title-small-line) var(--plix-font-sans); }
+.s1-card__text { margin: var(--plix-space-1) 0 0; color: var(--plix-ink-muted); overflow-wrap: anywhere; font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); }
+.s1-card .px-btn--text { margin: var(--plix-space-2) 0 0 calc(var(--plix-button-text-padding-x) * -1); }
+
+/* the target document card in S21: the pile, large, beside its title (original: no reference shows a big target card) */
+.s1-target { display: grid; grid-template-columns: calc(var(--plix-space-12) + var(--plix-space-6)) minmax(0, 1fr); gap: var(--plix-space-6); align-items: center; padding: var(--plix-space-5); border-radius: var(--plix-radius-card); background: var(--plix-primary-container); color: var(--plix-on-primary-container); box-shadow: inset 0 0 0 var(--plix-border-strong) var(--plix-primary); }
+.s1-target.is-plain { background: var(--plix-surface-container); color: var(--plix-ink); box-shadow: none; }
+.s1-target .pile { width: 100%; }
+.s1-target__title { margin: 0; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; font: var(--plix-type-title-medium-weight) var(--plix-type-title-medium-size)/var(--plix-type-title-medium-line) var(--plix-font-sans); }
+.s1-target__meta { margin: var(--plix-space-1) 0 0; font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); font-variant-numeric: tabular-nums; opacity: 0.86; }
+.s1-target__to { margin: 0 0 var(--plix-space-1); font: var(--plix-type-label-medium-weight) var(--plix-type-label-medium-size)/var(--plix-type-label-medium-line) var(--plix-font-sans); }
+
+/* the captured pages, real paper, in a row that never scrolls */
+.s1-shots { display: flex; gap: var(--plix-space-3); align-items: flex-end; }
+.s1-shots .paper { flex: 0 1 calc(var(--plix-space-12) + var(--plix-space-4)); width: auto; }
+.s1-shots__more { flex: 0 1 calc(var(--plix-space-12) + var(--plix-space-4)); aspect-ratio: 1 / 1.414; display: grid; place-items: center; border-radius: var(--plix-radius-thumbnail); background: var(--plix-page-strip-more-bg); color: var(--plix-page-strip-more-fg);
+  font: var(--plix-type-label-medium-weight) var(--plix-type-label-medium-size)/var(--plix-type-label-medium-line) var(--plix-font-sans); font-variant-numeric: tabular-nums; text-align: center; padding: var(--plix-space-2); }
+
+/* radio rows inside a sheet, with content hanging under the label */
+.s1-radio { display: grid; gap: var(--plix-space-4); }
+.s1-radio + .s1-radio { margin-top: var(--plix-space-5); }
+.s1-under { padding-left: calc(var(--plix-radio-size) + var(--plix-checkbox-row-gap)); display: grid; gap: var(--plix-space-5); }
+.s1-chips { display: flex; flex-wrap: wrap; gap: var(--plix-space-4); }
+.s1-chips .px-chip { max-width: 100%; min-width: 0; position: relative; }
+.s1-chips .px-chip > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.s1-chips .px-chip::after { content: ""; position: absolute; left: 0; right: 0; top: calc((var(--plix-chip-touch-target) - var(--plix-chip-height)) / -2); bottom: calc((var(--plix-chip-touch-target) - var(--plix-chip-height)) / -2); }
+
+/* ---------- S06 create your Tag ---------- */
+.s1-tagpreview { display: grid; justify-items: center; align-content: center; gap: var(--plix-space-5); min-height: calc(var(--plix-space-14) + var(--plix-space-12)); padding: var(--plix-space-7) 0 var(--plix-space-6); }
+.s1-tagpreview .px-tag-sticker { max-width: 100%; }
+.s1-tagpreview .px-tag { max-width: calc(100vw / var(--plix-tag-sticker-scale) - var(--plix-space-10)); }
+.s1-sugs { display: flex; flex-wrap: wrap; gap: var(--plix-space-4); margin-top: var(--plix-space-4); }
+.s1-sugs .px-chip { position: relative; }
+.s1-sugs .px-chip::after { content: ""; position: absolute; left: 0; right: 0; top: calc((var(--plix-chip-touch-target) - var(--plix-chip-height)) / -2); bottom: calc((var(--plix-chip-touch-target) - var(--plix-chip-height)) / -2); }
+.s1-maker { display: grid; gap: var(--plix-space-8); padding: var(--plix-space-8) var(--plix-inset-screen) 0; }
+.s1-maker .px-emoji { font-size: var(--plix-tag-maker-emoji-size); line-height: 1; }
+.s1-maker .px-emoji-grid { grid-template-columns: repeat(var(--plix-tag-maker-emoji-columns), minmax(0, var(--plix-tag-maker-emoji-cell))); }
+.s1-maker .px-emoji { width: 100%; max-width: var(--plix-tag-maker-emoji-cell); }
+.s1-maker .px-swatches { grid-template-columns: repeat(var(--plix-tag-maker-swatch-columns), minmax(0, var(--plix-tag-maker-swatch-target))); }
+.px-field__helper .px-spinner { width: var(--plix-icon-sm); height: var(--plix-icon-sm); border-width: var(--plix-border-default); }
+.s1-ok { color: var(--plix-input-success-helper); }
+
+/* the Tag moment (s06-tag-peel): full screen, the art is the hero, the person's Tag is the subject */
+.s1-moment { position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; gap: var(--plix-space-6); padding: 0 var(--plix-space-8) var(--plix-space-12); text-align: center; background: var(--plix-background); }
+.s1-moment > img { width: min(100%, calc(var(--plix-space-14) * 3.9)); height: auto; }
+.s1-moment__head { margin: 0; overflow-wrap: anywhere; text-wrap: balance; font: var(--plix-type-headline-medium-weight) var(--plix-type-headline-medium-size)/var(--plix-type-headline-medium-line) var(--plix-font-sans); letter-spacing: var(--plix-type-headline-medium-tracking); }
+.s1-moment__body { margin: 0; color: var(--plix-ink-muted); max-width: 32ch; font: var(--plix-type-body-large-weight) var(--plix-type-body-large-size)/var(--plix-type-body-large-line) var(--plix-font-sans); }
+
+/* ---------- S01 splash (Android 12+ splash API: the icon on the window background) ---------- */
+.s1-splash { position: fixed; inset: 0; z-index: 0; display: grid; place-items: center; background: var(--plix-background); }
+/* C "Resolve" (n001): the horizontal lockup (L1 light, L2 dark) at rest is 220 dp; it starts as the symbol at the system-splash size (112 dp), centred */
+.s1-lock { position: relative; width: calc(var(--plix-space-14) * 2.75); }
+.s1-lock > svg, .s1-lock > img { display: block; width: 100%; height: auto; overflow: visible; }
+.s1-lock svg path { transform-box: view-box; }
+.s1-splash > .s1-lock { grid-area: 1 / 1; } /* reduced motion: the start frame sits on the lockup while they cross-fade */
+
+/* ---------- S20 fallback scanner (Plix-drawn, only where ML Kit can't run). Camera UI is dark in both themes ---------- */
+.s1-cam { position: absolute; inset: 0; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; background: var(--plix-grey-950); color: var(--plix-grey-0); }
+.s1-cam__bar { display: flex; align-items: center; justify-content: space-between; min-height: var(--plix-app-bar-height); padding: var(--plix-space-8) var(--plix-space-2) 0; }
+.s1-cam__bar .px-iconbtn { color: var(--plix-grey-0); }
+.s1-cam__view { position: relative; display: grid; place-items: center; margin: var(--plix-space-4) var(--plix-space-6); border-radius: var(--plix-radius-card); background: var(--plix-grey-800); overflow: hidden; }
+.s1-cam__page { width: 62%; transform: rotate(-3deg); box-shadow: 0 var(--plix-space-4) var(--plix-space-9) color-mix(in srgb, var(--plix-scrim) 50%, transparent); border-radius: var(--plix-radius-thumbnail); }
+.s1-cam__edge { position: absolute; width: 66%; aspect-ratio: 1 / 1.414; transform: rotate(-3deg); border-radius: var(--plix-radius-thumbnail); box-shadow: 0 0 0 var(--plix-border-strong) var(--plix-grey-0); }
+.s1-cam__hint { position: absolute; left: 50%; top: var(--plix-space-6); transform: translateX(-50%); white-space: nowrap; padding: var(--plix-space-2) var(--plix-space-5); border-radius: var(--plix-radius-full); background: color-mix(in srgb, var(--plix-grey-950) 72%, transparent); color: var(--plix-grey-0);
+  font: var(--plix-type-label-large-weight) var(--plix-type-label-large-size)/var(--plix-type-label-large-line) var(--plix-font-sans); }
+.s1-cam__ctrl { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: var(--plix-space-7) var(--plix-space-7) var(--plix-space-9); }
+.s1-cam__thumbs { position: relative; justify-self: start; width: var(--plix-space-11); }
+.s1-cam__thumbs .paper { width: 100%; }
+.s1-cam__count { position: absolute; top: calc(var(--plix-space-3) * -1); right: calc(var(--plix-space-3) * -1); min-width: var(--plix-space-7); height: var(--plix-space-7); padding: 0 var(--plix-space-2); display: grid; place-items: center; border-radius: var(--plix-radius-full);
+  background: var(--plix-orchid-400); color: var(--plix-grey-950); font: var(--plix-weight-semibold) var(--plix-type-label-small-size)/1 var(--plix-font-sans); font-variant-numeric: tabular-nums; }
+.s1-cam__shutter { width: calc(var(--plix-space-12) + var(--plix-space-6)); height: calc(var(--plix-space-12) + var(--plix-space-6)); border-radius: var(--plix-radius-full); border: 0; background: var(--plix-grey-0); box-shadow: 0 0 0 var(--plix-space-2) var(--plix-grey-950), 0 0 0 calc(var(--plix-space-2) + var(--plix-border-strong)) var(--plix-grey-0); cursor: pointer; }
+.s1-cam__done { justify-self: end; color: var(--plix-orchid-300); }
+.s1-cam .px-btn--text.s1-cam__done { color: var(--plix-orchid-300); }
+
+/* ---------- toasts and snackbars placed in a static frame ---------- */
+.s1-toastslot { position: absolute; left: var(--plix-space-4); right: var(--plix-space-4); top: calc(var(--plix-space-8) + var(--plix-space-4)); z-index: 8; }
+.s1-toastslot .px-toast img { border-radius: 0; }
+
+/* ---------- T1: the S12 composition with the just-added pages tinted (static frame: the 1.5 s hold, before the fade) ---------- */
+.s1-doc .grid { padding: 0 var(--plix-inset-screen); }
+.s1-doc .grid .px-page .paper { width: 100%; }
+/* while the snackbar shows, Scan / Add pages steps aside (DS: hidden while a snackbar shows) */
+body.has-snack .pn-scan { opacity: 0; pointer-events: none; }
+/* static frame: the snackbar sits where app.js puts it, without its entrance */
+.s1-static .app-snack { animation: none; }
+
+@media (prefers-reduced-motion: reduce) { .s1-moment .px-tag-sticker { animation: none; } }
+/* list rows sit on the page itself in both themes; only the selected row gets a ground */
+.s1-list .px-row:not(.is-selected) { background: transparent; }
+.s1-q--top { padding-top: var(--plix-space-8); }
+.s1-under, .s1-radio, .s1-form { grid-template-columns: minmax(0, 1fr); min-width: 0; }
+.s1-two .px-field__value { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.s1-two .px-field { min-width: 0; }
+/* S22: a failed import shows its 05b micro art as the row's lead */
+.s1-importrow { padding-left: 0; padding-right: 0; align-items: start; background: transparent; }
+.s1-importrow .px-row__lead { align-self: start; }
+.s1-importrow .px-row__lead img { width: var(--plix-space-12); height: auto; }
+.s1-importrow .px-row__title { -webkit-line-clamp: 3; line-clamp: 3; }
+.app-snack.px-snackbar img { width: var(--plix-snackbar-art-size); height: auto; }
+/* S40 first-page preview row */
+.s1-pubdoc { display: grid; grid-template-columns: calc(var(--plix-space-12) + var(--plix-space-2)) minmax(0, 1fr); gap: var(--plix-space-5); align-items: center; margin-bottom: var(--plix-space-5); }
+.s1-sheet__body > .px-banner--offline { margin: 0 calc(var(--plix-sheet-padding) * -1); }
+.s1-sheet__top.is-over { box-shadow: inset 0 calc(var(--plix-border-hairline) * -1) 0 var(--plix-line); padding-bottom: var(--plix-space-4); }
+/* S41 resource card: the real first page, status and the publisher's Tag */
+.s1-pubcard { position: relative; text-align: left; }
+.s1-pubcard .px-card__thumb { width: 100%; height: auto; padding: 0; }
+.s1-pubcard__row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--plix-space-3); margin-top: var(--plix-space-2); }
+.s1-toastslot .px-toast img { width: var(--plix-celebration-toast-art-size); height: auto; }
+body:has(.s1-splash) .app-status { position: relative; z-index: 1; }
+/* S01 dark: the splash ground is neutral.950, the approved ground for the S1 symbol (logo-colourways), status bar included */
+[data-theme="dark"] .s1-splash, [data-theme="dark"] body:has(.s1-splash) .app-status, body[data-theme="dark"]:has(.s1-splash) .app-status { background: var(--plix-neutral-950); }
+/* S05: Google's official G mark (google/SOURCE.md), 20 dp in the button */
+.px-btn .s1-btnimg { width: var(--plix-icon-md); height: var(--plix-icon-md); flex: none; }
+/* S05 three ways in (2026-11-09): Apple near-black (white in dark, Apple's own two styles), Google and email in the neutral fill, no outlines, nothing Orchid */
+.s05-ways, .s05-email { display: grid; gap: var(--plix-space-4); }
+.s05-ways[hidden], .s05-email[hidden], .s05-eh[hidden] { display: none; }
+.s05-apple, .s05-go:not([disabled]) { background: var(--plix-inverse-surface); color: var(--plix-on-inverse-surface); }
+.s05-way { background: var(--plix-surface); color: var(--plix-ink); } /* the sheet ground is surface-container-low, so the neutral fill here is white */
+.s05-go[disabled] { background: var(--plix-surface); }
+.s05-email .px-field__box { background: var(--plix-surface); }
+.s05-email .px-field:not(:focus-within) .px-field__box { box-shadow: none; }
+body[data-screen="S05"] .px-btn--text { color: var(--plix-ink-muted); }
+.s05-eh { display: flex; align-items: center; gap: var(--plix-space-3); margin-inline-start: calc(var(--plix-space-3) * -1); }
+.s05-eh .s1-sheet__title { outline: 0; text-align: start; }
+.s05-email { --plix-input-focused-border: var(--plix-ink); --plix-input-focused-label: var(--plix-ink); caret-color: var(--plix-ink); }
+.s05-show { all: unset; flex: none; cursor: pointer; padding: var(--plix-space-2) 0; color: var(--plix-ink-muted); font: var(--plix-type-label-large-weight) var(--plix-type-label-large-size)/1 var(--plix-font-sans); }
+.s05-links { display: flex; justify-content: space-between; gap: var(--plix-space-4); }
+.s05-links:has(> :only-child), .s05-links:has(> [hidden]) { justify-content: center; }
+.s05-links [hidden] { display: none; }
+
+/* S06 Tag moment: the student's live Tag (DS Tag sticker), not baked art, with its top-right corner peeled in UI.
+   ::before clears the corner (and its cut ring) to the ground; ::after is the folded flap showing the sticker's white back, with a fold line. */
+.s1-moment__tag { display: grid; place-items: center; min-height: calc(var(--plix-space-14) * 2.4); padding: 0 var(--plix-space-4); }
+.s1-moment__tag .px-tag-sticker { --s: calc(var(--plix-tag-sticker-scale) * 1.25); max-width: 100%; }
+.s1-peel .px-tag { position: relative; --peel: var(--plix-space-5); --peel-e: calc(var(--plix-tag-sticker-cut-width) / var(--s) + var(--plix-space-2)); }
+.s1-peel .px-tag::before, .s1-peel .px-tag::after { content: ''; position: absolute; pointer-events: none; }
+.s1-peel .px-tag::before { top: calc(var(--peel-e) * -1); right: calc(var(--peel-e) * -1); width: calc(var(--peel) + var(--peel-e) * 2); height: calc(var(--peel) + var(--peel-e) * 2);
+  background: linear-gradient(to bottom left, var(--plix-background) 50%, transparent 50%); }
+.s1-peel .px-tag::after { top: 0; right: 0; width: var(--peel); height: var(--peel); border-bottom-left-radius: var(--plix-radius-xs);
+  background: linear-gradient(to bottom left, transparent 50%, var(--plix-line-strong) 50%, var(--plix-grey-100) 56%, var(--plix-sticker-cut) 100%); }
+/* -slot art: core (app.css .app-slot, P.slotArt / P.sizeSlots) */
+/* T1: the snackbar is 2 lines at most; a long title ellipsises inside the message. S12 hero title clamps at 2 lines (PM 2026-11-06) */
+.s1-snack2 .px-snackbar__msg { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; min-width: 0; flex: 1 1 0; }
+/* the app bar title is one line (it fades in on scroll); a long title ellipsises */
+.s1-doc .px-appbar__title { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* inline links (See why, How points work) get a 48 dp hit area without moving the text */
+.s1-link { position: relative; }
+.s1-link::after { content: ''; position: absolute; inset: calc(var(--plix-space-6) * -1) calc(var(--plix-space-2) * -1); }
+/* a disabled checkbox or radio (S21 over 300, S40 blocked and publishing): app.css (merged 2026-11-06) */
+/* S40: the reason a blocked publish can't go, next to the action */
+.s1-reason { margin: 0; color: var(--plix-ink-muted); text-align: center; font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); }
+
+/* S06: the emoji grid scrolls inside itself, two rows tall, and opens on the selected emoji's row (PM 2026-11-06). The 4 dp inset keeps focus rings whole. */
+.s1-maker .s1-emoji-scroll { max-height: var(--s1-emoji-h, none); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; padding: var(--plix-space-1); margin: calc(var(--plix-space-1) * -1); }
+.s1-maker .s1-emoji-scroll::-webkit-scrollbar { display: none; }
+
+/* ---------- S02 · What are you studying? B+ "Grid with art" (n002-s02, Mikky approved 2026-11-08: "this is cool") ----------
+   No top bar: title and subtitle on the 16 dp edge, a compact white search field right under them (typing filters the tiles in place, art and all),
+   then "Popular" over two even columns of white tiles. Each tile: a 05b subject sticker top-left (svg/subjects/, 48 dp file, the object reads at ~40 dp;
+   pulled 4 dp up and left so the object's edge meets the label's), the label below at full tile width, so long names never break mid-word.
+   Selected = white + 2 dp Orchid outline + a Fill check in the corner (DS selected state). At 3 the rest are disabled and the label says why.
+   Skip bottom-left, Continue bottom-right. Source: Prototypes/versions/n002-s02/ (v=BP). */
+.s02-top { flex: none; height: var(--plix-space-6); }
+.s02-hero { padding: var(--plix-space-4) var(--plix-inset-screen) 0; }
+.s02-hero .s1-lede { margin-top: var(--plix-space-4); }
+/* the compact field (n006-s04): the drawn field is 44 dp, inset 2 dp top and bottom inside the 48 dp hit area; white + hairline at rest, Orchid outline on focus.
+   24 dp from the subtitle to the drawn field and from the field to "Popular", net of the 2 dp hit-area air. No outline transition: it would replay on re-render. */
+.s02-search { padding: calc(var(--plix-space-8) - var(--plix-space-1)) var(--plix-inset-screen) 0; margin-bottom: calc(var(--plix-space-1) * -1); }
+.s02-search .px-search { position: relative; isolation: isolate; box-sizing: border-box; min-height: var(--plix-search-height); gap: var(--plix-search-gap);
+  padding: 0 var(--plix-search-padding-end) 0 var(--plix-space-5); border-radius: var(--plix-search-radius); background: transparent; box-shadow: none; transition: none; }
+.s02-search .px-search::before { content: ""; position: absolute; z-index: -1; inset: var(--plix-space-1) 0; border-radius: var(--plix-search-radius);
+  background: var(--plix-search-bg); box-shadow: inset 0 0 0 var(--plix-search-border-width) var(--plix-search-border); }
+.s02-search .px-search:focus-within, .s02-search .px-search.is-focus { background: transparent; box-shadow: none; }
+.s02-search .px-search:focus-within::before, .s02-search .px-search.is-focus::before { box-shadow: inset 0 0 0 var(--plix-search-focused-border-width) var(--plix-search-focused-border); }
+.s02-search .px-search > svg { flex: none; width: var(--plix-icon-md); height: var(--plix-icon-md); color: var(--plix-search-icon-color); }
+.s02-search .px-search input { min-height: var(--plix-search-height); font: var(--plix-type-body-large-weight) var(--plix-type-body-large-size)/var(--plix-type-body-large-line) var(--plix-font-sans); }
+.s02-search .px-search__clear { appearance: none; border: 0; padding: 0; display: grid; place-items: center; cursor: pointer; flex: none; width: var(--plix-touch-target); height: var(--plix-touch-target);
+  margin-right: calc(var(--plix-space-4) * -1); background: transparent; border-radius: var(--plix-radius-full); }
+.s02-search .px-search__clear svg { width: var(--plix-icon-md); height: var(--plix-icon-md); }
+/* "Popular" (or "Results for …", or the reason at 3) with the count on the right */
+.s02-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--plix-space-6); padding: var(--plix-space-8) var(--plix-inset-screen) var(--plix-space-5); }
+.s02-head .s1-label { min-width: 0; overflow-wrap: anywhere; }
+.s02-count { flex: none; margin: 0; color: var(--plix-ink-muted); font: var(--plix-type-body-medium-weight) var(--plix-type-body-medium-size)/var(--plix-type-body-medium-line) var(--plix-font-sans); font-variant-numeric: tabular-nums; }
+.s02-count b { color: var(--plix-ink); font-weight: var(--plix-weight-semibold); }
+.s02-why { margin: 0; padding: 0 var(--plix-inset-screen) var(--plix-space-5); color: var(--plix-ink-muted); font: var(--plix-type-body-medium-weight) var(--plix-type-body-medium-size)/var(--plix-type-body-medium-line) var(--plix-font-sans); }
+.s02-head + .s02-why { margin-top: calc(var(--plix-space-3) * -1); }
+.s02-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--plix-space-4); margin: 0; padding: 0 var(--plix-inset-screen); list-style: none; }
+.s02-grid li { display: grid; }
+/* S02 tile: C · Warm cards (Mikky, n016 + n018, picked n019; Prototypes/versions/n016-s02-selected). No outline or shadow at rest, no state layer, so no grey on hover or press.
+   Chosen = the near-black layer, a light copy of the label and the check. wire.js (SETUP.S02) springs the press, the spreading dark and the sticker pop, writing transform and clearing it on settle; these rules are the end states. */
+.s02-tile { appearance: none; border: 0; margin: 0; position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; justify-items: start; gap: var(--plix-space-4);
+  padding: var(--plix-space-5); border-radius: var(--plix-radius-card); text-align: left; cursor: pointer; touch-action: manipulation;
+  background: var(--plix-surface-container-low); background: var(--plix-surface-container-low); color: var(--plix-ink); box-shadow: none;
+  font: var(--plix-type-title-small-weight) var(--plix-type-title-small-size)/var(--plix-type-title-small-line) var(--plix-font-sans); }
+.s02-tile__layer { position: absolute; inset: 0; z-index: -1; overflow: hidden; border-radius: inherit; pointer-events: none; }
+.s02-tile__ink { position: absolute; top: calc(var(--plix-space-5) + var(--plix-space-8) - var(--plix-space-2)); left: calc(var(--plix-space-5) + var(--plix-space-8) - var(--plix-space-2)); width: 300%; aspect-ratio: 1; translate: -50% -50%; border-radius: var(--plix-radius-full); background: var(--plix-inverse-surface); transform: scale(0); }
+.s02-tile[aria-pressed="true"] .s02-tile__ink { transform: none; }
+.s02-tile__t { display: grid; overflow-wrap: anywhere; }
+.s02-tile__t > span { grid-area: 1 / 1; min-width: 0; transition: opacity var(--plix-duration-fast) var(--plix-motion-state-change-easing); }
+.s02-tile__t b { font-weight: var(--plix-weight-bold); }
+.s02-tile__on { color: var(--plix-on-inverse-surface); opacity: 0; }
+.s02-tile[aria-pressed="true"] .s02-tile__on { opacity: 1; transition: opacity var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing) var(--plix-duration-instant); }
+.s02-tile[aria-pressed="true"] .s02-tile__off { opacity: 0; }
+.s02-tile__art { display: block; width: var(--plix-space-11); height: var(--plix-space-11); margin: calc(var(--plix-space-2) * -1) 0 calc(var(--plix-space-2) * -1) calc(var(--plix-space-2) * -1); }
+.s02-tile__check { position: absolute; top: var(--plix-space-4); right: var(--plix-space-4); width: var(--plix-icon-md); height: var(--plix-icon-md); color: var(--plix-on-inverse-surface); opacity: 0; transform: scale(var(--plix-nav-capsule-scan-gone-scale));
+  transition: opacity var(--plix-duration-fast) var(--plix-motion-state-change-easing), transform var(--plix-duration-fast) var(--plix-motion-state-change-easing); }
+.s02-tile__check svg { display: block; width: var(--plix-icon-md); height: var(--plix-icon-md); }
+.s02-tile[aria-pressed="true"] .s02-tile__check { opacity: 1; transform: none; transition: opacity var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing) var(--plix-duration-short), transform var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing) var(--plix-duration-short); }
+.s02-tile[aria-disabled="true"] { cursor: default; }
+.s02-tile[aria-disabled="true"] > :not(.s02-tile__check, .s02-tile__layer) { opacity: var(--plix-state-disabled-content); }
+.s02-none { display: flex; gap: var(--plix-space-5); margin: 0; padding: var(--plix-space-8) var(--plix-inset-screen); color: var(--plix-ink);
+  font: var(--plix-type-body-large-weight) var(--plix-type-body-large-size)/var(--plix-type-body-large-line) var(--plix-font-sans); }
+.s02-none > svg { flex: none; width: var(--plix-icon-lg); height: var(--plix-icon-lg); color: var(--plix-ink-muted); margin-top: var(--plix-space-1); }
+.s02-none span span { display: block; margin-top: var(--plix-space-2); color: var(--plix-ink-muted); font: var(--plix-type-body-medium-weight) var(--plix-type-body-medium-size)/var(--plix-type-body-medium-line) var(--plix-font-sans); }
+.s02-none > span { min-width: 0; overflow-wrap: anywhere; }
+.s02-none .s02-add { background: var(--plix-inverse-surface); color: var(--plix-on-inverse-surface); display: flex; width: fit-content; max-width: 100%; margin-top: var(--plix-space-5); padding-block: var(--plix-space-3); white-space: normal; overflow-wrap: anywhere; text-align: start; }
+.s02-list [hidden] { display: none; }
+body[data-screen="S02"] .s1-end { height: var(--plix-space-8); }
+body[data-screen="S02"] .s1-foot { justify-content: space-between; }
+body[data-screen="S02"] .s1-foot .s02-skip { margin-left: calc(var(--plix-button-text-padding-x) * -1); }
+body[data-screen="S02"] .s1-foot .px-btn--filled { margin-left: auto; }
+@media (prefers-reduced-motion: reduce) {
+  .s02-tile *, .s02-tile[aria-pressed="true"] * { transition: opacity var(--plix-motion-reduced-duration) var(--plix-motion-reduced-easing) !important; }
+  .s02-tile__check, .s02-tile__ink, .s02-tile[aria-pressed="true"] .s02-tile__ink { transform: none; }
+  .s02-tile__layer { opacity: 0; }
+  .s02-tile[aria-pressed="true"] .s02-tile__layer { opacity: 1; }
+}
+
+/* S03 Offset rows (Mikky n023, resized n028 pick B): flat Metro tiles in the S02 C · Warm cards language. 5 columns, rows split 3+2 then 2+3; the block is sized by its tiles and the page breathes under it.
+   Art top-left with the label straight under it, in every tile. Labels wrap and tiles grow, so 360 and 1.3x text scroll instead of clipping. wire.js (SETUP.S03) springs the press, dark and sticker pop; these rules are the end states. */
+.s03-bento { --s03-art: var(--plix-space-13); --s03-pad: var(--plix-space-5); display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--plix-space-4); padding: var(--plix-space-8) var(--plix-inset-screen) 0; }
+.s03-tile:nth-child(1), .s03-tile:nth-child(4) { grid-column: span 3; }
+.s03-tile:nth-child(2), .s03-tile:nth-child(3) { grid-column: span 2; }
+.s03-tile { appearance: none; border: 0; margin: 0; position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; justify-items: start; gap: var(--plix-space-4); min-width: 0; padding: var(--s03-pad); border-radius: var(--plix-radius-card); text-align: left; cursor: pointer; touch-action: manipulation;
+  background: var(--plix-surface-container-low); color: var(--plix-ink); box-shadow: none;
+  font: var(--plix-type-title-small-weight) var(--plix-type-title-small-size)/var(--plix-type-title-small-line) var(--plix-font-sans); }
+.s03-tile__layer { position: absolute; inset: 0; z-index: -1; overflow: hidden; border-radius: inherit; pointer-events: none; }
+/* the dark spreads from the sticker's middle; 300% of the tile's width reaches the far corner of the widest tile */
+.s03-tile__ink { position: absolute; top: calc(var(--s03-pad) + var(--s03-art) / 2); left: calc(var(--s03-pad) + var(--s03-art) / 2); width: 300%; aspect-ratio: 1; translate: -50% -50%; border-radius: var(--plix-radius-full); background: var(--plix-inverse-surface); transform: scale(0); }
+.s03-tile[aria-pressed="true"] .s03-tile__ink { transform: none; }
+.s03-tile__art { display: block; width: var(--s03-art); height: var(--s03-art); object-fit: contain; object-position: left center; margin-left: calc(var(--plix-space-2) * -1); }
+.s03-tile__t { display: grid; overflow-wrap: anywhere; }
+.s03-tile__t > span { grid-area: 1 / 1; min-width: 0; transition: opacity var(--plix-duration-fast) var(--plix-motion-state-change-easing); }
+.s03-tile__on { color: var(--plix-on-inverse-surface); opacity: 0; }
+.s03-tile[aria-pressed="true"] .s03-tile__on { opacity: 1; transition: opacity var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing) var(--plix-duration-instant); }
+.s03-tile[aria-pressed="true"] .s03-tile__off { opacity: 0; }
+.s03-tile__check { position: absolute; top: var(--plix-space-4); right: var(--plix-space-4); width: var(--plix-icon-md); height: var(--plix-icon-md); color: var(--plix-on-inverse-surface); opacity: 0; transform: scale(var(--plix-nav-capsule-scan-gone-scale));
+  transition: opacity var(--plix-duration-fast) var(--plix-motion-state-change-easing), transform var(--plix-duration-fast) var(--plix-motion-state-change-easing); }
+.s03-tile__check svg { display: block; width: var(--plix-icon-md); height: var(--plix-icon-md); }
+.s03-tile[aria-pressed="true"] .s03-tile__check { opacity: 1; transform: none; transition: opacity var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing) var(--plix-duration-short), transform var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing) var(--plix-duration-short); }
+@media (prefers-reduced-motion: reduce) {
+  .s03-tile *, .s03-tile[aria-pressed="true"] * { transition: opacity var(--plix-motion-reduced-duration) var(--plix-motion-reduced-easing) !important; }
+  .s03-tile__check, .s03-tile__ink, .s03-tile[aria-pressed="true"] .s03-tile__ink { transform: none; }
+  .s03-tile__layer { opacity: 0; }
+  .s03-tile[aria-pressed="true"] .s03-tile__layer { opacity: 1; }
+}
+
+/* ---------- S03 + S04 · the S02 frame (PM 2026-11-08, after Mikky on the old top bar: "I don't like this concept here") ----------
+   No progress bar. A plain back arrow top-left in a 48 dp row (its glyph on the 16 dp edge) and nothing else in that row; S02 has none, it's the first step.
+   Title and subtitle left on the 16 dp edge below it, each screen's content, then Skip bottom-left and Continue bottom-right, the same footer as S02. */
+.s1-backrow { flex: none; display: flex; align-items: center; min-height: var(--plix-touch-target); padding: 0 var(--plix-space-2); background: var(--plix-background); }
+.s1-qhead { padding: var(--plix-space-2) var(--plix-inset-screen) 0; }
+.s1-qhead .s1-lede { margin-top: var(--plix-space-4); }
+:is(body[data-screen="S03"], body[data-screen="S04"]) .s1-end { height: var(--plix-space-8); }
+:is(body[data-screen="S03"], body[data-screen="S04"]) .s1-foot { position: relative; z-index: 2; justify-content: space-between; }
+:is(body[data-screen="S03"], body[data-screen="S04"]) .s1-foot .s1-skip { margin-left: calc(var(--plix-button-text-padding-x) * -1); }
+:is(body[data-screen="S03"], body[data-screen="S04"]) .s1-foot .px-btn--filled { margin-left: auto; }
+
+/* ---------- S04 · Which university? version C "Search first" (n006-s04, Mikky picked 2026-11-08) ----------
+   One surface: the whole list under a compact search, narrowing as you type (short names and cities match: UNILAG, KNUST, Lagos). The list ships with
+   the app, so search works offline. The pick rises into a confirm row above Continue. Rows are white; a real crest (crests/, prototype only) or a monogram. */
+.s04-head { padding: var(--plix-space-2) var(--plix-inset-screen) calc(var(--plix-space-6) - var(--plix-space-1)); }
+.s04-head .s1-lede { margin-top: var(--plix-space-4); }
+.s04-off { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--plix-space-5); align-items: start; margin: var(--plix-space-6) 0 0; padding: var(--plix-space-5) var(--plix-space-6);
+  border-radius: var(--plix-radius-card); background: var(--plix-surface); box-shadow: inset 0 0 0 var(--plix-border-hairline) var(--plix-line-strong); color: var(--plix-ink);
+  font: var(--plix-type-body-medium-weight) var(--plix-type-body-medium-size)/var(--plix-type-body-medium-line) var(--plix-font-sans); }
+.s04-off > svg { width: var(--plix-icon-md); height: var(--plix-icon-md); margin-top: var(--plix-space-1); color: var(--plix-ink-muted); }
+/* the search stays pinned while the list scrolls under it; a hairline once it's stuck */
+.s04-stick { position: sticky; top: 0; z-index: 3; padding: var(--plix-space-4) var(--plix-inset-screen); background: var(--plix-background); }
+.s04-stick.is-stuck { box-shadow: 0 var(--plix-border-hairline) 0 var(--plix-line); }
+/* the compact field, as S02 (n006): 44 dp drawn inside the 48 dp hit area, white + hairline, 2 dp Orchid outline on focus */
+.s04-stick .px-search { position: relative; isolation: isolate; box-sizing: border-box; min-height: var(--plix-search-height); gap: var(--plix-search-gap);
+  padding: 0 var(--plix-search-padding-end) 0 var(--plix-space-5); border-radius: var(--plix-search-radius); background: transparent; box-shadow: none; transition: none; }
+.s04-stick .px-search::before { content: ""; position: absolute; z-index: -1; inset: var(--plix-space-1) 0; border-radius: var(--plix-search-radius);
+  background: var(--plix-search-bg); box-shadow: inset 0 0 0 var(--plix-search-border-width) var(--plix-search-border); }
+.s04-stick .px-search:focus-within, .s04-stick .px-search.is-focus { background: transparent; box-shadow: none; }
+.s04-stick .px-search:focus-within::before, .s04-stick .px-search.is-focus::before { box-shadow: inset 0 0 0 var(--plix-search-focused-border-width) var(--plix-search-focused-border); }
+.s04-stick .px-search > svg { flex: none; width: var(--plix-icon-md); height: var(--plix-icon-md); color: var(--plix-search-icon-color); }
+.s04-stick .px-search input { min-height: var(--plix-search-height); font: var(--plix-type-body-large-weight) var(--plix-type-body-large-size)/var(--plix-type-body-large-line) var(--plix-font-sans); }
+.s04-stick .px-search__clear { appearance: none; border: 0; padding: 0; display: grid; place-items: center; cursor: pointer; flex: none; width: var(--plix-touch-target); height: var(--plix-touch-target);
+  margin-right: calc(var(--plix-space-4) * -1); background: transparent; border-radius: var(--plix-radius-full); }
+.s04-stick .px-search__clear svg { width: var(--plix-icon-md); height: var(--plix-icon-md); }
+.s04-hint, .s04-count { margin: 0; padding: 0 calc(var(--plix-inset-screen) + var(--plix-space-2)) var(--plix-space-4); color: var(--plix-ink-muted);
+  font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); font-variant-numeric: tabular-nums; }
+.s04-hint[hidden] { display: none; }
+/* rows: white; selected = white + the DS 2 dp Orchid outline + a Fill check (never colour alone) */
+/* the right edge keeps a 32 dp gutter for the A–Z rail (below) */
+.s04-list { display: grid; gap: var(--plix-space-1); padding: 0 var(--s04-gutter) 0 var(--plix-inset-screen); }
+.s04-row { appearance: none; border: 0; margin: 0; width: 100%; box-sizing: border-box; text-align: left; cursor: pointer; display: grid;
+  grid-template-columns: var(--plix-list-row-leading-size) minmax(0, 1fr) var(--plix-icon-lg); gap: var(--plix-space-5); align-items: center;
+  min-height: var(--plix-space-13); padding: var(--plix-space-4) var(--plix-space-5); border-radius: var(--plix-radius-card);
+  background: var(--plix-background); color: var(--plix-ink); box-shadow: inset 0 0 0 0 var(--plix-list-row-selected-border); -webkit-user-select: none; user-select: none; touch-action: manipulation;
+  transition: box-shadow var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing), background-color var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing); }
+.s04-row { position: relative; isolation: isolate; }
+/* chosen: the S02 / S03 near-black, spread from the crest (n024). Rest rows are the plain list: no fill, outline, shadow or hover / press tint. */
+.s04-layer { position: absolute; inset: 0; z-index: -1; overflow: hidden; border-radius: inherit; pointer-events: none; }
+.s04-ink { position: absolute; top: 50%; left: calc(var(--plix-space-5) + var(--plix-list-row-leading-size) / 2); width: 220%; aspect-ratio: 1; translate: -50% -50%; border-radius: var(--plix-radius-full); background: var(--plix-inverse-surface); transform: scale(0); }
+.s04-row.is-selected .s04-ink { transform: none; }
+.s04-row, .s04-title, .s04-meta, .s04-hit { transition: color var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing); }
+.s04-row.is-selected { color: var(--plix-on-inverse-surface); box-shadow: none; }
+.s04-row.is-selected :is(.s04-title, .s04-meta, .s04-hit) { color: var(--plix-on-inverse-surface); transition-delay: var(--plix-duration-instant); }
+.s04-row.is-selected .s04-mono { box-shadow: none; }
+.s04-mono { display: grid; place-items: center; width: var(--plix-list-row-leading-size); height: var(--plix-list-row-leading-size); border-radius: var(--plix-radius-md); background: var(--plix-background);
+  box-shadow: inset 0 0 0 var(--plix-border-hairline) var(--plix-line-strong); color: var(--plix-ink-muted); font: var(--plix-type-label-medium-weight) var(--plix-type-label-medium-size)/1 var(--plix-font-sans); }
+.s04-mono > svg { width: var(--plix-icon-md); height: var(--plix-icon-md); }
+/* crest tile: the real crest contained on white in both themes (dark crests stay visible in dark), 1 dp hairline, 4 dp air. On error the monogram shows. */
+.s04-mono.has-crest { display: block; overflow: hidden; box-sizing: border-box; padding: var(--plix-space-2); background: var(--plix-grey-0); box-shadow: none; } /* no hairline round crests (Mikky 2026-11-08) */
+.s04-mono.has-crest > .s04-mono__t { display: none; }
+.s04-crest { display: block; width: 100%; height: 100%; object-fit: contain; }
+.s04-body { display: grid; gap: var(--plix-space-1); min-width: 0; }
+.s04-title { overflow-wrap: anywhere; text-wrap: balance; font: var(--plix-type-title-medium-weight) var(--plix-type-title-medium-size)/var(--plix-type-title-medium-line) var(--plix-font-sans); }
+.s04-meta { overflow-wrap: anywhere; text-wrap: pretty; color: var(--plix-ink-muted); font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); }
+.s04-check { display: grid; place-items: center; color: var(--plix-on-inverse-surface); opacity: 0; transform: scale(0.8);
+  transition: opacity var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing), transform var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing); }
+.s04-check svg { width: var(--plix-icon-lg); height: var(--plix-icon-lg); }
+.is-selected > .s04-check { opacity: 1; transform: none; }
+/* while searching, titles drop to regular and the matched letters carry the weight */
+.s04-row.is-search .s04-title { font-weight: var(--plix-weight-regular); }
+.s04-hit { font-weight: var(--plix-weight-bold); color: var(--plix-ink); }
+.s04-row--add .s04-title { font-weight: var(--plix-weight-semibold); }
+.s04-none { display: flex; gap: var(--plix-space-4); align-items: flex-start; margin: 0; padding: var(--plix-space-4) calc(var(--plix-inset-screen) + var(--plix-space-5)) var(--plix-space-6); color: var(--plix-ink);
+  font: var(--plix-type-body-medium-weight) var(--plix-type-body-medium-size)/var(--plix-type-body-medium-line) var(--plix-font-sans); }
+.s04-none > svg { flex: none; width: var(--plix-icon-md); height: var(--plix-icon-md); margin-top: var(--plix-space-1); color: var(--plix-ink-muted); }
+/* the confirm row above Continue: "Your university" + Clear, then the pick as a selected row. In the flow, so the list ends above it. */
+.s04-dock { flex: none; position: relative; z-index: 1; padding: var(--plix-space-2) var(--plix-inset-screen) 0; background: var(--plix-background); box-shadow: 0 calc(var(--plix-border-hairline) * -1) 0 var(--plix-line); }
+.s04-dock[hidden] { display: none; }
+.s04-dock__head { display: flex; align-items: center; justify-content: space-between; min-height: var(--plix-space-10); }
+.s04-dock__head > span { color: var(--plix-ink-muted); font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); }
+.s04-dock__head .px-btn { margin: calc(var(--plix-space-2) * -1) calc(var(--plix-button-text-padding-x) * -1) calc(var(--plix-space-2) * -1) 0; }
+.s04-card { cursor: default; }
+.s04-fly { position: absolute; z-index: 15; margin: 0; pointer-events: none; will-change: transform; }
+.s1-foot.s04-foot--dock { box-shadow: none; }
+@media (hover: hover) and (pointer: fine) {
+}
+@media (prefers-reduced-motion: reduce) {
+  .s04-row, .s04-check { transition: none; }
+  .s04-check, .s04-ink, .s04-row.is-selected .s04-ink { transform: none; }
+  .s04-ink { opacity: 0; } .s04-row.is-selected .s04-ink { opacity: 1; }
+}
+/* the A–Z rail, B "Magnifier" (n012-s04-index, Mikky picked 2026-11-08). The S04 page script (makeRail) sets its top and height to the list area and moves the
+   letters, lens and bubble with springs (transform and opacity only). Rows keep a 32 dp gutter; the rail's hit area is 44 dp (32 + 12), so it ends exactly
+   where a row's check ends. Glass on the lens (while touching) and the Reduce motion bubble: the nav's Liquid Glass recipe, a DS exception granted by the PM
+   2026-11-08 (small, only while touching), with the nav's opaque fallbacks under Reduce Transparency and Increase Contrast (shared/TOKEN-REQUESTS.md). */
+body[data-screen="S04"] { --s04-gutter: var(--plix-space-9); --s04-hit: calc(var(--plix-space-9) + var(--plix-space-5)); }
+.s04-rail { position: fixed; right: 0; top: 0; z-index: 4; width: var(--s04-hit); height: 0; touch-action: none; cursor: default; outline: none;
+  -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; transition: opacity var(--plix-motion-reduced-duration) linear; }
+.s04-rail.is-off { opacity: 0; pointer-events: none; }
+.s04-rail__col { position: absolute; right: 0; top: 0; width: var(--s04-gutter); }
+.s04-rail__l { position: absolute; left: 0; right: 0; top: 0; height: var(--plix-space-6); display: grid; place-items: center; color: var(--plix-ink-muted); transform-origin: 50% 50%;
+  will-change: transform; font: var(--plix-type-label-medium-weight) var(--plix-type-label-medium-size)/1 var(--plix-font-sans); font-variant-numeric: tabular-nums; }
+.s04-rail__l.is-cur { color: var(--plix-ink); }
+.s04-rail__l.is-on { color: var(--plix-primary); }
+.s04-rail:is(.is-held, .is-kbd) .s04-rail__l.is-cur:not(.is-on) { color: var(--plix-ink-muted); } /* while scrubbing or keying, only the chosen letter is marked */
+.s04-rail.is-held .s04-rail__l { text-shadow: 0 0 var(--plix-space-2) var(--plix-background), 0 0 var(--plix-space-1) var(--plix-background); } /* a knockout in the page colour, so swollen letters read over rows */
+/* focus: a ring round the letter column (keyboard only; pointer presses never focus the rail) */
+.s04-rail__col::after { content: ""; position: absolute; inset: calc(var(--plix-space-3) * -1) var(--plix-space-2); border-radius: var(--plix-radius-full); pointer-events: none;
+  box-shadow: 0 0 0 var(--plix-state-focus-ring-width) var(--plix-focus); opacity: 0; }
+.s04-rail:focus-visible .s04-rail__col::after { opacity: 1; }
+@media (hover: hover) and (pointer: fine) { .s04-rail { cursor: pointer; } }
+.s04-lens { position: absolute; left: 0; top: 0; width: var(--plix-space-11); height: var(--plix-space-11); margin: calc(var(--plix-space-11) / -2) 0 0 calc(var(--plix-space-11) / -2); pointer-events: none; }
+.s04-lens__in { width: 100%; height: 100%; border-radius: var(--plix-radius-full); opacity: 0; }
+.s04-bub { position: fixed; left: 0; top: 0; z-index: 6; width: var(--plix-space-13); height: var(--plix-space-13); pointer-events: none; }
+.s04-bub__in { width: 100%; height: 100%; border-radius: var(--plix-radius-full); display: grid; place-items: center; opacity: 0; }
+.s04-bub__l { color: var(--plix-ink); font: var(--plix-type-headline-large-weight) var(--plix-type-headline-large-size)/var(--plix-type-headline-large-line) var(--plix-font-sans);
+  letter-spacing: var(--plix-type-headline-large-tracking); }
+.s04-glass { position: relative; isolation: isolate; background: var(--plix-nav-glass-bg); box-shadow: var(--plix-nav-glass-edge);
+  -webkit-backdrop-filter: blur(10px) saturate(180%) brightness(1.05); backdrop-filter: var(--plix-nav-glass-filter); } /* -webkit- literal: Safari ignores var() there */
+[data-theme="dark"] .s04-glass { -webkit-backdrop-filter: blur(10px) saturate(180%) brightness(0.9); }
+.s04-glass::before { content: ""; position: absolute; inset: 0; z-index: 3; padding: var(--plix-nav-capsule-glass-rim-width); border-radius: inherit; pointer-events: none;
+  background: var(--plix-nav-glass-rim);
+  -webkit-mask: linear-gradient(var(--plix-scrim) 0 0) content-box, linear-gradient(var(--plix-scrim) 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(var(--plix-scrim) 0 0) content-box, linear-gradient(var(--plix-scrim) 0 0); mask-composite: exclude; }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .s04-glass { background: var(--plix-nav-glass-fallback); } }
+@media (prefers-reduced-transparency: reduce) { .s04-glass { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--plix-nav-surface); } }
+@media (prefers-contrast: more) {
+  .s04-glass { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--plix-nav-surface);
+    box-shadow: 0 0 0 var(--plix-nav-capsule-glass-hc-ring-width) var(--plix-ink), var(--plix-nav-capsule-shadow); }
+  .s04-glass::before { display: none; } }
+
+/* ---------- S21 Save sheet: A · The pile (picked 2026-11-09, review: Prototypes/versions/s21-save). Grey sheet, white grouped rows, near-black action and selected (inverse-surface: see TOKEN-REQUESTS 2026-11-09). ---------- */
+[data-screen="S21"] {
+  --t-sheet: var(--plix-type-headline-small-weight) var(--plix-type-headline-small-size)/var(--plix-type-headline-small-line) var(--plix-font-sans);
+  --t-row: var(--plix-type-title-small-weight) var(--plix-type-title-small-size)/var(--plix-type-title-small-line) var(--plix-font-sans);
+  --t-body: var(--plix-type-body-medium-weight) var(--plix-type-body-medium-size)/var(--plix-type-body-medium-line) var(--plix-font-sans);
+  --t-meta: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans);
+  --t-label: var(--plix-type-label-large-weight) var(--plix-type-label-large-size)/var(--plix-type-label-large-line) var(--plix-font-sans);
+  --press: var(--plix-nav-capsule-press-scale);
+}
+[data-screen="S21"] .s1-sheetwrap > .px-sheet { background: var(--plix-surface-container-low); }
+[data-screen="S21"] .s1-sheet__body { padding-bottom: var(--plix-space-2); }
+.s21-save { appearance: none; border: 0; width: 100%; min-height: var(--plix-button-height); padding: 0 var(--plix-space-7); display: grid; place-items: center; border-radius: var(--plix-radius-button); background: var(--plix-inverse-surface); color: var(--plix-on-inverse-surface); font: var(--t-label); cursor: pointer; transition: transform var(--plix-duration-fast) var(--plix-ease-standard), opacity var(--plix-duration-fast) var(--plix-ease-standard); }
+.s21-save > * { grid-area: 1 / 1; display: inline-flex; align-items: center; gap: var(--plix-space-3); transition: opacity var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing), transform var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing); }
+.s21-save svg { width: var(--plix-icon-md); height: var(--plix-icon-md); }
+.s21-save__d { opacity: 0; transform: translateY(var(--plix-space-3)); }
+.s21-save.is-done .s21-save__l { opacity: 0; transform: translateY(calc(var(--plix-space-3) * -1)); }
+.s21-save.is-done .s21-save__d { opacity: 1; transform: none; }
+.s21-save:active { transform: scale(var(--press)); }
+.s21-save[disabled] { opacity: var(--plix-state-disabled-content); cursor: default; }
+/* Save lands in a pill (n093; the modal-collapses-to-a-toast idea from Mikky's Pinterest reference, in Plix's near-black) */
+.s21-pill { position: fixed; z-index: 70; box-sizing: border-box; width: max-content; max-width: calc(100vw - var(--plix-space-8)); display: flex; align-items: center; gap: var(--plix-space-3); padding: 0 var(--plix-space-6) 0 var(--plix-space-3); border-radius: var(--plix-radius-full); background: var(--plix-inverse-surface); color: var(--plix-on-inverse-surface); font: var(--t-label); overflow: hidden; }
+.s21-pill__was { position: absolute; inset: 0; display: grid; place-items: center; }
+.s21-pill__slot { flex: none; height: var(--plix-space-9); aspect-ratio: 1 / 1.414; }
+.s21-pill__t { min-width: 0; opacity: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: transparent; background: linear-gradient(90deg, var(--plix-on-inverse-surface) 45%, color-mix(in srgb, var(--plix-on-inverse-surface) 38%, transparent) 55%) 100% 0 / 220% 100% no-repeat; -webkit-background-clip: text; background-clip: text; }
+.s21-fly { position: fixed; z-index: 71; display: block; pointer-events: none; }
+.s21-fly .paper { width: 100%; height: 100%; }
+.s21-title { display: block; width: 100%; box-sizing: border-box; appearance: none; border: 0; outline: 0; resize: none; background: none; color: var(--plix-ink); margin: 0; padding: 0; overflow: hidden; }
+.s21-title:focus { background: var(--plix-surface); }
+body:not(.kbd) .s21-title:focus-visible { outline: 0; }
+.s21-file, .s21-help { margin: var(--plix-space-2) 0 0; color: var(--plix-ink-muted); font: var(--t-meta); }
+.s21-err { display: flex; gap: var(--plix-space-3); align-items: flex-start; margin: var(--plix-space-4) 0 0; font: var(--t-body); color: var(--plix-ink); }
+.s21-err svg { flex: none; width: var(--plix-icon-md); height: var(--plix-icon-md); color: var(--plix-error); }
+.s21-full { display: flex; align-items: center; gap: var(--plix-space-5); padding: var(--plix-space-4) 0; }
+.s21-full img { width: calc(var(--plix-space-14) + var(--plix-space-2)); flex: none; height: auto; }
+.s21-full__t { margin: 0; font: var(--t-row); }
+.s21-full__s { margin: var(--plix-space-1) 0 0; color: var(--plix-ink-muted); font: var(--t-body); }
+.s21-pile { position: relative; height: calc(var(--plix-space-14) * 2.3); display: flex; justify-content: center; align-items: flex-start; margin-bottom: var(--plix-space-5); outline-offset: var(--plix-space-1); touch-action: pan-y; cursor: pointer; user-select: none; --k: 1; }
+.s21-card { position: absolute; top: 0; height: 100%; aspect-ratio: 1 / 1.414; display: block; --x: 0px; --r: 0deg; --dx: 0px; --dr: 0deg; transform: translateX(calc(var(--x) * var(--k) + var(--dx))) rotate(calc(var(--r) * var(--k) + var(--dr))); transition: transform var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing), opacity var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing); }
+.s21-card .paper { width: 100%; height: 100%; }
+.s21-card.is-drag { transition: none; }
+.s21-card[data-slot="0"] { z-index: 4; }
+.s21-card[data-slot="1"] { z-index: 3; --x: var(--plix-space-9); --r: 6deg; }
+.s21-card[data-slot="2"] { z-index: 2; --x: calc(var(--plix-space-9) * -1); --r: -6deg; }
+.s21-card[data-slot="3"] { z-index: 1; --x: 0px; --r: 3deg; opacity: 0; }
+.s21-card.is-flung { --x: calc(var(--plix-space-14) * 2.5); --r: 14deg; opacity: 0; }
+.s21-pile.is-closing .s21-card { transition: none; }
+.s21-pile.is-closing .s21-card[data-slot="3"] { opacity: 0; }
+.s21-count { position: absolute; z-index: 5; bottom: calc(var(--plix-space-3) * -1); left: 50%; transform: translateX(-50%); transition: opacity var(--plix-duration-fast) var(--plix-ease-standard); }
+.s21-pile.is-closing .s21-count { opacity: 0; }
+.s21-check { position: absolute; z-index: 5; left: 50%; top: 50%; width: var(--plix-space-11); height: var(--plix-space-11); margin: calc(var(--plix-space-11) / -2) 0 0 calc(var(--plix-space-11) / -2); display: grid; place-items: center; border-radius: var(--plix-radius-full); background: var(--plix-inverse-surface); color: var(--plix-on-inverse-surface); opacity: 0; transform: scale(0.6); transition: opacity var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing), transform var(--plix-motion-state-change-duration) var(--plix-ease-settle); }
+.s21-check svg { width: var(--plix-icon-lg); height: var(--plix-icon-lg); }
+.s21-pile.is-saved .s21-check { opacity: 1; transform: none; }
+.s21-head { display: grid; justify-items: center; text-align: center; gap: var(--plix-space-1); padding: var(--plix-space-3) 0 var(--plix-space-5); }
+.s21-edit { position: relative; width: 100%; display: grid; grid-template-columns: var(--plix-icon-md) minmax(0, 1fr) var(--plix-icon-md); align-items: start; gap: var(--plix-space-2); }
+.s21-pen { appearance: none; border: 0; background: none; padding: 0; margin: 0; position: absolute; top: calc((var(--plix-icon-sm) + var(--plix-space-3) * 2 - var(--plix-space-11)) / 2); inset-inline-end: calc((var(--plix-icon-md) - var(--plix-space-11)) / 2); display: grid; place-items: center; width: var(--plix-space-11); height: var(--plix-space-11); border-radius: var(--plix-radius-full); color: var(--plix-ink-muted); cursor: pointer; } /* the 20 dp icon keeps its place; the tap area around it is bigger */
+.s21-edit .s21-pen svg { display: block; margin: 0; width: var(--plix-icon-sm); height: var(--plix-icon-sm); color: inherit; }
+.s21-pen:active { color: var(--plix-ink); }
+.s21-edit .s21-title { grid-column: 2; text-align: center; border-radius: var(--plix-radius-sm); }
+.s21-edit svg { grid-column: 3; width: var(--plix-icon-sm); height: var(--plix-icon-sm); margin-top: var(--plix-space-3); color: var(--plix-ink-muted); }
+.s21-title { font: var(--t-sheet); letter-spacing: var(--plix-type-headline-small-tracking); }
+.s21-title--ro { margin: 0; overflow-wrap: anywhere; text-wrap: balance; }
+.s21-sub { margin: 0; color: var(--plix-ink-muted); font: var(--t-meta); }
+.s21-rows { border-radius: var(--plix-radius-card); background: var(--plix-surface); overflow: hidden; }
+.s21-row { appearance: none; border: 0; width: 100%; display: flex; align-items: center; justify-content: space-between; gap: var(--plix-space-4); min-height: var(--plix-space-12); padding: var(--plix-space-3) var(--plix-space-4) var(--plix-space-3) var(--plix-space-5); background: var(--plix-surface); color: var(--plix-ink); font: var(--t-body); text-align: start; cursor: pointer; }
+.s21-row + .s21-row { box-shadow: inset 0 var(--plix-border-hairline) 0 var(--plix-surface-container); }
+.s21-row:active:not(.s21-row--q) { background: var(--plix-surface-container-low); }
+.s21-row:focus-visible { outline-offset: calc(var(--plix-state-focus-ring-width) * -1); }
+.s21-row__l { flex: none; color: var(--plix-ink-muted); }
+.s21-row__v { min-width: 0; overflow-wrap: anywhere; text-align: end; font-weight: var(--plix-type-title-small-weight); margin-inline-start: auto; }
+.s21-row__v.is-ph { color: var(--plix-ink-muted); font-weight: var(--plix-type-body-medium-weight); }
+.s21-row > svg { flex: none; width: var(--plix-icon-sm); height: var(--plix-icon-sm); color: var(--plix-ink-muted); margin-inline-start: calc(var(--plix-space-2) * -1); }
+.s21-row--q { cursor: default; flex-wrap: wrap; }
+.s21-row--course { cursor: text; }
+.s21-row--course:active { background: var(--plix-surface); }
+.s21-row--course:focus-within { box-shadow: inset 0 0 0 var(--plix-input-focused-border-width) var(--plix-ink); border-radius: var(--plix-radius-card); }
+.s21-course { all: unset; flex: 1; min-width: 0; text-align: end; color: var(--plix-ink); caret-color: var(--plix-ink); font: var(--t-body); font-weight: var(--plix-type-title-small-weight); }
+.s21-course::placeholder { color: var(--plix-ink-muted); font-weight: var(--plix-type-body-medium-weight); }
+.s21-seg { display: flex; gap: var(--plix-space-1); margin-inline-start: auto; padding: var(--plix-space-1); border-radius: var(--plix-radius-chip); background: var(--plix-surface-container-low); }
+.s21-seg button { appearance: none; border: 0; background: none; color: var(--plix-ink-muted); cursor: pointer; min-height: var(--plix-space-9); padding: 0 var(--plix-space-4); border-radius: var(--plix-radius-sm); font: var(--t-label); transition: background var(--plix-duration-fast) var(--plix-ease-standard), color var(--plix-duration-fast) var(--plix-ease-standard); }
+.s21-seg button[aria-checked="true"] { background: var(--plix-inverse-surface); color: var(--plix-on-inverse-surface); }
+.s21-rows + .s21-help { margin-inline-start: var(--plix-space-5); }
+.s21-row.px-field { display: block; position: relative; max-width: none; padding: 0; }
+.s21-row.px-field .px-field__label { position: absolute; z-index: 1; inset-inline-start: var(--plix-space-5); top: 50%; transform: translateY(-50%); pointer-events: none; color: var(--plix-ink-muted); font: var(--t-body); }
+.s21-row.px-field .px-field__box { width: 100%; min-height: var(--plix-space-12); box-shadow: none; border-radius: 0; background: var(--plix-surface); padding: var(--plix-space-3) var(--plix-space-4) var(--plix-space-3) var(--plix-space-5); justify-content: flex-end; gap: var(--plix-space-4); color: var(--plix-ink); }
+.s21-row.px-field .px-field__box > svg { width: var(--plix-icon-sm); height: var(--plix-icon-sm); margin-inline-start: calc(var(--plix-space-2) * -1); transform: none; }
+.s21-row.px-field .px-field__value { flex: 0 1 auto; margin-inline-start: auto; padding-inline-start: var(--plix-space-14); text-align: end; overflow-wrap: anywhere; font: var(--t-body); font-weight: var(--plix-type-title-small-weight); }
+.s21-row.px-field .px-field__value.is-placeholder { color: var(--plix-ink-muted); font-weight: var(--plix-type-body-medium-weight); }
+.s21-row.px-field:focus-within .px-field__box, .s21-row.px-field.is-open .px-field__box { box-shadow: none; }
+.s21-row.px-field .px-field__box:active { background: var(--plix-surface-container-low); }
+.s21-row.px-field .px-field__box:focus-visible { outline-offset: calc(var(--plix-state-focus-ring-width) * -1); }
+.s21-row + .s21-row.px-field, .s21-row + .s21-row.px-field:focus-within, .s21-row.px-field + .s21-row { box-shadow: none; }
+.s21-row + .s21-row.px-field .px-field__box, .s21-row + .s21-row.px-field:focus-within .px-field__box, .s21-row + .s21-row.px-field.is-open .px-field__box { box-shadow: inset 0 var(--plix-border-hairline) 0 var(--plix-surface-container); }
+.s21-row.px-field + .s21-row--q { box-shadow: inset 0 var(--plix-border-hairline) 0 var(--plix-surface-container); }
+.s21-hooks { display: none; }
+.proto-pick [aria-disabled="true"] { opacity: var(--plix-state-disabled-content); cursor: default; }
+@media (prefers-reduced-motion: reduce) {
+  .s21-card, .s21-save > *, .s21-check { transition: opacity var(--plix-motion-reduced-duration) var(--plix-motion-reduced-easing) !important; transform: none; }
+  .s21-card.is-flung { --x: 0px; --r: 0deg; }
+  .s21-save:active { transform: none; }
+}
+
+/* Onboarding main button, Mikky 2026-11-09: every first-run step matches S01b's Get started (56 tall, 18 label). :has() keeps it off the Save button when S02 or S08 opens from Settings. Continue fills the row beside Skip. */
+.s1-foot:has(.s1-skip, .s02-skip) .px-btn--filled { flex: 1 1 auto; height: var(--plix-space-12); min-height: var(--plix-space-12); font: var(--plix-type-title-large-weight) var(--plix-type-title-large-size)/var(--plix-type-title-large-line) var(--plix-font-sans); }
+
+/* S21 All documents */
+.s21-all { position: fixed; inset: 0; z-index: 70; display: flex; flex-direction: column; gap: var(--plix-space-5); padding: var(--plix-space-9) var(--plix-inset-screen) var(--plix-space-6); background: var(--plix-background); }
+.s21-all__list { flex: 1 1 0; min-height: 0; overflow: auto; }

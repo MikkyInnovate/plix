@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S10 Library · A The pile</title>
+<!-- Phase 06 slice 0 · Direction A "The pile". Demo data only. Built from DS v0.2.0 tokens and components.
+     Grounded in: Genius Scan organise (first-page thumbnails in a grid), Goodreads shelves (covers stacked as a pile with the count beside),
+     OneDrive backup (folders as one row before the files). Structure only; nothing copied. -->
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/fonts.css">
+<link rel="stylesheet" href="../_shared/emoji.css">
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/tokens.css">
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/components.css">
+<link rel="stylesheet" href="../_shared/app.css">
+<link rel="stylesheet" href="../_shared/nav.css">
+<link rel="stylesheet" href="../_shared/pile.css">
+<link rel="stylesheet" href="../_shared/shelf.css">
+</head>
+<body>
+<script src="../_shared/icons.js"></script>
+<script src="../_shared/data.js"></script>
+<script src="../_shared/pages.js"></script>
+<script src="../_shared/nav.js"></script>
+<script src="../_shared/app.js"></script>
+<script src="../_shared/common.js"></script>
+<script src="../_shared/pile.js"></script>
+<script src="../_shared/shelf.js"></script>
+<script>
+  const { data, guest, params, icon, esc, offline, loading, failed } = P;
+  const empty = params.state === 'empty';
+  // error state: the two newest documents didn't back up. offline: the newest is waiting to back up.
+  if (failed) data.docs.slice(0, 2).forEach((d) => { d.sync = 'failed'; });
+  if (offline) data.docs.slice(0, 1).forEach((d) => { d.sync = 'waiting'; });
+  const failedN = data.docs.filter((d) => d.sync === 'failed').length;
+
+  const S = P.shelf;
+  const flagOf = (d) => (!guest && d.sync === 'failed' ? 'alert' : !guest && d.sync === 'waiting' ? 'clock' : d.status === 'live' ? 'globe' : d.status === 'review' ? 'clock' : '');
+  function item(d) {
+    return S.book(d, {
+      attrs: `data-open-doc="${d.id}"`, flag: flagOf(d),
+      aria: `${d.title}, ${P.sizePages(d)}, updated ${d.updated}${P.flagWords(d)}`,
+      peek: () => ({ meta: `${P.sizePages(d)}, updated ${d.updated}`, lines: [P.status(d), guest ? '' : P.syncState(d)].filter(Boolean),
+        actions: [{ label: 'Open', primary: true, run: (el) => el.click() }].concat(!guest && d.sync === 'failed' ? [{ label: 'Retry', run: () => P.note('Retry') }] : []) })
+    });
+  }
+  // the words the cover's small mark stands for, under the shelf; these narrow with search too
+  const statusRows = () => (guest ? [] : data.docs.filter((d) => d.sync === 'failed' || d.sync === 'waiting').map((d) => (d.sync === 'failed'
+    ? `<li class="is-failed">${icon('alert')}<span dir="auto">${esc(d.title)} didn’t back up.</span><button class="px-btn px-btn--text px-sl px-focusable" data-note="Retry">Retry</button></li>`
+    : `<li>${icon('clock')}<span dir="auto">${esc(d.title)} is waiting to back up.</span></li>`)));
+  const box = (f) => S.box(f.name, f.n, 'data-folder', `${f.name}, ${P.pl(f.n, 'document', 'documents')}`);
+  const emptyShelf = () => S.empty({ art: 's10-empty-library', head: 'Scan your first class.', body: 'Each subject stays one document.',
+    acts: `<button class="sb-btn px-focusable" data-empty-scan>${icon('scan')}Scan</button><button class="px-btn px-btn--outlined px-sl px-focusable" data-note="Import (S22)">${icon('fileImport')}Import PDF</button>` });
+  const backup = () => P.backupPrompt().replace(/src="[^"]*(s05-reason-backup[^"/]*\.svg)"/, 'src="../_shared/covers/$1"');
+
+  P.mount({
+    screen: 'S10', dir: 'a',
+    render: () => `
+      <div class="app-bar"><div class="px-appbar"><h2 class="px-appbar__title t-fade" aria-hidden="true">Library</h2>
+        <div class="px-appbar__actions"><button class="px-iconbtn px-sl px-focusable" aria-label="Search your documents" data-search>${icon('search')}</button>
+        <button class="px-iconbtn px-sl px-focusable" aria-label="Sort and new folder" aria-haspopup="menu" data-sort>${icon('sort')}</button></div></div></div>
+      <h1 class="app-largetitle">Library</h1>
+      <div class="app-tabs">${P.libTabs()}</div>
+      <section id="panel-docs" role="tabpanel" aria-labelledby="tab-docs">
+        ${offline ? P.offlineBanner() : ''}
+        ${failed && failedN ? P.errorBanner(`${P.pl(failedN, 'document', 'documents')} didn't back up.`) : ''}
+        ${loading ? S.skeleton(6, 'Loading your documents') : empty ? emptyShelf() : `
+          ${guest && data.docs.length >= 3 ? backup() : ''}
+          ${S.list([...data.docs.map(item), ...data.folders.map(box)], 'Your documents')}
+          ${S.strip(statusRows())}`}
+        <div class="app-pad"></div>
+      </section>
+      ${P.libPanels()}`,
+    fab: () => P.fab('Scan', 'scanFilled', 'Scan'),
+    after: () => { P.wireLibrary(); S.wire(); }
+  });
+</script>
+</body>
+</html>

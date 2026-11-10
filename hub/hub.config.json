@@ -1,0 +1,514 @@
+{
+  "title": "Plix",
+  "port": 10012,
+  "logo": "03_Brand_Identity/Logo/concepts/svg/b-favicon.svg",
+  "favicon": "03_Brand_Identity/Logo/concepts/svg/b-favicon.svg",
+  "sections": [
+    {
+      "id": "overview",
+      "group": "Overview",
+      "title": "Plix",
+      "label": "Readme",
+      "lede": "A free, student-powered notebook and library. What it is, the decisions made so far and where it stands.",
+      "docs": [
+        "README.md"
+      ]
+    },
+    {
+      "id": "picks",
+      "group": "Overview",
+      "title": "Your picks",
+      "label": "Your picks",
+      "lede": "Every decision waiting on Mikky, with the PM's recommendation. Reply \"all recommended\" or give a number with your call.",
+      "docs": [
+        "00_Project_Overview/Open_Picks.md"
+      ]
+    },
+    {
+      "id": "handoff",
+      "group": "Overview",
+      "title": "Handoff",
+      "label": "Where we stopped",
+      "lede": "What's done, what's next, and what's waiting on Mikky.",
+      "docs": [
+        "HANDOFF.md"
+      ]
+    },
+    {
+      "id": "pipeline",
+      "group": "Overview",
+      "title": "Pipeline",
+      "lede": "The eight phases, who leads each one and what it produces.",
+      "docs": [
+        "00_Project_Overview/Project_Roadmap.md"
+      ]
+    },
+    {
+      "id": "deliverables",
+      "group": "Overview",
+      "title": "Agent deliverables",
+      "label": "Deliverables",
+      "lede": "What every agent in every phase must read, deliver and prove before it's done.",
+      "docs": [
+        "00_Project_Overview/Agent_Deliverables.md"
+      ]
+    },
+    {
+      "id": "pm",
+      "group": "Overview",
+      "title": "PM updates",
+      "label": "PM updates",
+      "lede": "Every agent's output checked against the deliverables contract and the quality bar.",
+      "docs": [
+        "00_Project_Overview/PM_Updates.md"
+      ]
+    },
+    {
+      "id": "vision",
+      "group": "Overview",
+      "title": "Product vision",
+      "label": "Vision",
+      "lede": "Mikky's vision, word for word. It overrides earlier strategy drafts.",
+      "docs": [
+        "00_Project_Overview/Product_Vision.md"
+      ]
+    },
+    {
+      "id": "decisions",
+      "group": "Overview",
+      "title": "Decision log",
+      "label": "Decisions",
+      "lede": "Every decision, when it was made and why.",
+      "docs": [
+        "00_Project_Overview/Decision_Log.md"
+      ]
+    },
+    {
+      "id": "prd",
+      "group": "PRD",
+      "title": "Product requirements",
+      "label": "Requirements",
+      "lede": "Objectives, roles, every functional requirement, data model, MVP scope and open items.",
+      "docs": [
+        "02_PRD/Product_Requirements.md"
+      ]
+    },
+    {
+      "id": "flows",
+      "group": "PRD",
+      "title": "User flows",
+      "lede": "F1 to F9: first open, scan and add pages, find, publish, points, share, report, delete, send to a handle.",
+      "docs": [
+        "02_PRD/User_Flows.md"
+      ]
+    },
+    {
+      "id": "screens",
+      "group": "PRD",
+      "title": "Feature specifications",
+      "label": "Screens & states",
+      "lede": "Navigation, the screen inventory and the key interaction specs.",
+      "docs": [
+        "02_PRD/Feature_Specifications.md"
+      ]
+    },
+    {
+      "id": "acceptance",
+      "group": "PRD",
+      "title": "Acceptance criteria",
+      "label": "Acceptance",
+      "lede": "Given / When / Then tests for QA, analytics events and core metrics.",
+      "docs": [
+        "02_PRD/Acceptance_Criteria.md"
+      ]
+    },
+    {
+      "id": "flow-lab",
+      "group": "PRD",
+      "title": "Interactive user flows",
+      "label": "Flow lab",
+      "lede": "Every flow from the PRD, clickable end to end, so you can walk it and validate it.",
+      "page": "02_PRD/flows/index.html"
+    },
+    {
+      "id": "flow-audit",
+      "group": "PRD",
+      "title": "UX flow audit",
+      "label": "Flow audit",
+      "lede": "Gaps, dead ends and missing states found while mapping the flows, with proposed fixes.",
+      "docs": [
+        "02_PRD/flows/UX_Flow_Audit.md"
+      ]
+    },
+    {
+      "id": "nav",
+      "group": "PRD",
+      "title": "Navigation",
+      "label": "Navigation",
+      "lede": "How the bottom nav looks and behaves: states, badges, guest vs member, back behaviour. Wireframe only, no brand yet.",
+      "page": "02_PRD/flows/navigation.html"
+    },
+    {
+      "id": "review",
+      "group": "Strategy",
+      "title": "Idea review",
+      "lede": "The idea scored 1 to 5, re-validated after every big change.",
+      "docs": [
+        "01_Product_Strategy/Idea_Review.md"
+      ]
+    },
+    {
+      "id": "strategy",
+      "group": "Strategy",
+      "title": "Product strategy",
+      "label": "Strategy",
+      "lede": "Positioning, audience and the business path.",
+      "docs": [
+        "01_Product_Strategy/Product_Strategy.md"
+      ]
+    },
+    {
+      "id": "market",
+      "group": "Strategy",
+      "title": "Market research",
+      "label": "Market",
+      "lede": "Verified numbers only. Each one is sourced.",
+      "docs": [
+        "01_Product_Strategy/Market_Research.md"
+      ]
+    },
+    {
+      "id": "competitors",
+      "group": "Strategy",
+      "title": "Competitor analysis",
+      "label": "Competitors",
+      "lede": "AbS, Studocu, scanners, exam-prep apps and WhatsApp.",
+      "docs": [
+        "01_Product_Strategy/Competitor_Analysis.md"
+      ]
+    },
+    {
+      "id": "exploration",
+      "group": "Strategy",
+      "title": "Idea exploration",
+      "label": "Exploration",
+      "lede": "Ten critiques of the first brief and what was decided.",
+      "docs": [
+        "01_Product_Strategy/Idea_Exploration.md"
+      ]
+    },
+    {
+      "id": "brief-v1",
+      "group": "Strategy",
+      "title": "Idea brief v1",
+      "label": "Brief v1",
+      "lede": "The original brief, kept for the record. Partly superseded.",
+      "docs": [
+        "01_Product_Strategy/00_Idea_Brief_v1.md"
+      ]
+    },
+    {
+      "id": "brand-brief",
+      "group": "Brand",
+      "title": "Brand brief",
+      "lede": "Intake for the brand. Lines marked ASK are waiting on Mikky.",
+      "docs": [
+        "03_Brand_Identity/BRIEF.md"
+      ]
+    },
+    {
+      "id": "brand-research",
+      "group": "Brand",
+      "title": "Brand research",
+      "label": "Research",
+      "lede": "P1: the full asset inventory and a teardown of how the best apps in the space run their brand.",
+      "dir": "03_Brand_Identity/brand/research",
+      "docs": [
+        "03_Brand_Identity/brand/research/04-brand-platform.md",
+        "03_Brand_Identity/brand/research/05-name-protection.md",
+        "03_Brand_Identity/brand/research/01-asset-audit.md",
+        "03_Brand_Identity/brand/research/02-brand-teardown.md",
+        "03_Brand_Identity/brand/research/03-logo-research.md",
+        "03_Brand_Identity/brand/research/00-skills.md",
+        "03_Brand_Identity/HANDOFF.md"
+      ]
+    },
+    {
+      "id": "brand-inspiration",
+      "group": "Brand",
+      "title": "Inspiration",
+      "lede": "P2: references sorted by group, each one credited. Flag what you love or hate.",
+      "docs": [
+        "03_Brand_Identity/brand/inspiration/_index.md"
+      ],
+      "dir": "03_Brand_Identity/brand/inspiration"
+    },
+    {
+      "id": "brand-colour-system",
+      "title": "Colour: Orchid",
+      "label": "Colour system",
+      "group": "Brand",
+      "lede": "P4a: the Orchid palette. Ramp, neutrals, status, squirrel fur, Tag colours, contrast, Material 3 and print.",
+      "page": "03_Brand_Identity/brand/foundations/colour/index.html",
+      "docs": [
+        "03_Brand_Identity/brand/foundations/colour.md"
+      ]
+    },
+    {
+      "id": "brand-type-system",
+      "title": "Type: Plix Sans",
+      "label": "Type system",
+      "group": "Brand",
+      "lede": "P4b: Plix Sans (Onest + hooked ƙ/Ƙ). Glyphs, 15-role scale, screens, 1.3× test, poster, Flutter and web.",
+      "page": "03_Brand_Identity/brand/foundations/type/index.html",
+      "docs": [
+        "03_Brand_Identity/brand/foundations/typography.md"
+      ]
+    },
+    {
+      "id": "brand-logo-final",
+      "title": "Logo: final (B Tag sticker)",
+      "label": "Logo (P4)",
+      "group": "Brand",
+      "lede": "P4: the final logo kit. Symbol, wordmark, lockups, Android adaptive, themed and notification icons, favicon, Play Store icon, 14 colourways, clear space and do/don't.",
+      "page": "03_Brand_Identity/brand/guide/logo.html",
+      "docs": [
+        "03_Brand_Identity/shared/brand/logo/README.md",
+        "03_Brand_Identity/shared/brand/logo/HANDOFF.md"
+      ]
+    },
+    {
+      "id": "brand-icons",
+      "title": "Icons: Hugeicons + Plix",
+      "label": "Icons (P4c)",
+      "group": "Brand",
+      "lede": "P4c: Hugeicons 4.4.0 (MIT) base at a 1.75 stroke, 6 custom brand icons with the Tag peel, 5 nav icons with filled selected states, every screen mapped.",
+      "page": "03_Brand_Identity/brand/foundations/icons/index.html",
+      "docs": [
+        "03_Brand_Identity/brand/foundations/icons.md",
+        "03_Brand_Identity/brand/foundations/icons-HANDOFF.md"
+      ]
+    },
+    {
+      "id": "voice",
+      "group": "Brand",
+      "title": "Voice and tone",
+      "label": "Voice & tone",
+      "lede": "How Plix talks: rules, 60+ real lines for every screen and moment, words we use and never use.",
+      "docs": [
+        "03_Brand_Identity/brand/foundations/voice-and-tone.md"
+      ]
+    },
+    {
+      "id": "brand-assets",
+      "group": "Brand",
+      "title": "Brand assets",
+      "label": "Brand assets (P5)",
+      "lede": "Phase 03 P5: the launch brand assets (app and store, email templates, share cards, banners, ID cards, flyers and posters, stickers, merch). Two versions each; Mikky picks.",
+      "page": "03_Brand_Identity/brand/assets/index.html",
+      "docs": [
+        "03_Brand_Identity/brand/assets/pipeline.md"
+      ]
+    },
+    {
+      "id": "brand-guide",
+      "group": "Brand",
+      "title": "Brand guide",
+      "label": "Brand guide (approve)",
+      "lede": "P6: the Plix brand guideline. Logo, colour, type, Tag, celebration, illustration, icons, motion, voice and applications. Approving it closes Phase 03.",
+      "page": "03_Brand_Identity/brand/guide/index.html"
+    },
+    {
+      "id": "illustration",
+      "group": "Design & build",
+      "title": "Illustration: Sticker book",
+      "label": "05b Illustration",
+      "lede": "Every product illustration, grouped by where it lives in the app, with a light/dark switch. Sticker book v1.",
+      "docs": [
+        "05b_Illustration/style.md",
+        "05b_Illustration/inventory.md",
+        "05b_Illustration/HANDOFF.md",
+        "05b_Illustration/README.md"
+      ],
+      "page": "05b_Illustration/gallery.html"
+    },
+    {
+      "id": "app-icons",
+      "group": "Design & build",
+      "title": "Alternate app icons",
+      "label": "05b App icons",
+      "lede": "The earned alternate icons: the Tag sticker with a mood, in 3 versions (flat, soft gloss, bold Tag colours). Mikky kept 15 of 18.",
+      "page": "05b_Illustration/app-icons/index.html",
+      "docs": [
+        "05b_Illustration/app-icons/HANDOFF.md"
+      ]
+    },
+    {
+      "id": "ui-refs",
+      "group": "Design & build",
+      "title": "Mobile UI references",
+      "label": "UI references",
+      "lede": "Phase 04, approved: 256 real-app screens in 11 categories, scored, with 1–3 picks per screen ID (23 covered, 15 partial, 1 gap).",
+      "docs": [
+        "04_UI_Research/Selected_References.md",
+        "04_UI_Research/Reference_Analysis.md",
+        "04_UI_Research/UI_Interaction_Guidelines.md",
+        "04_UI_Research/HANDOFF.md"
+      ],
+      "dir": "04_UI_Research/Categorized_References"
+    },
+    {
+      "id": "architecture",
+      "group": "Design & build",
+      "title": "App architecture",
+      "label": "App architecture",
+      "lede": "Phase 05 Step 3: every screen and surface (63), tabs and stacks, deep links, guest vs member paths, components and data per screen. Click any screen on the map.",
+      "page": "05_Design_System/navigation-map.html",
+      "docs": [
+        "05_Design_System/App_Architecture.md",
+        "05_Design_System/HANDOFF.md"
+      ]
+    },
+    {
+      "id": "app-screens",
+      "title": "App screens",
+      "label": "App screens",
+      "group": "Design & build",
+      "lede": "Phase 06 screens: Slice 0 anchor directions, then the core journeys.",
+      "page": "06_Mobile_App/UI_Screens/index.html",
+      "docs": [
+        "06_Mobile_App/Prototypes/README.md",
+        "06_Mobile_App/Prototypes/PERF.md"
+      ]
+    },
+    {
+      "id": "tokens",
+      "group": "Design & build",
+      "title": "Design system",
+      "lede": "Plix design system docs: foundations, components and patterns, light and dark.",
+      "label": "Design system",
+      "page": "03_Brand_Identity/shared/design-system/docs/index.html"
+    },
+    {
+      "id": "buttons",
+      "group": "Design & build",
+      "title": "Button style lab",
+      "label": "Buttons (pick)",
+      "lede": "Four button styles in Orchid from Mikky's liquid-pill reference. Every state is live. Mikky picks one.",
+      "page": "03_Brand_Identity/shared/design-system/buttons/index.html"
+    },
+    {
+      "id": "tech",
+      "group": "Design & build",
+      "title": "Technical feasibility",
+      "label": "Tech feasibility",
+      "lede": "The risky parts of the build checked early: PDF engine and licence, scanner, icon switching, links, push, size budget.",
+      "docs": [
+        "07_Development/Technical_Feasibility.md",
+        "07_Development/HANDOFF.md"
+      ]
+    },
+    {
+      "id": "workflow",
+      "group": "Design & build",
+      "title": "Workflow",
+      "lede": "Mikky's eight-phase process, word for word.",
+      "docs": [
+        "00_Project_Overview/Plix_Workflow.md"
+      ]
+    },
+    {
+      "id": "brand-font-pick",
+      "title": "Pick the type",
+      "label": "Font pick",
+      "group": "Archive (explorations)",
+      "lede": "P4b: 14 font pairs in orchid on the same screens. Every one checked for ẹ ọ ṣ ń ụ ị ƙ ɗ. Star, then This or that.",
+      "page": "03_Brand_Identity/brand/font-pick/index.html"
+    },
+    {
+      "id": "brand-logo",
+      "title": "Logo concepts",
+      "label": "Logo (P3b)",
+      "group": "Archive (explorations)",
+      "lede": "P3b: 4 routes in orchid (stack p, Tag sticker, scan corner, squirrel-tail p), each with app icon, sizes and home-screen shelf test.",
+      "page": "03_Brand_Identity/Logo/concepts/index.html",
+      "docs": [
+        "03_Brand_Identity/Logo/concepts/concepts.md",
+        "03_Brand_Identity/Logo/HANDOFF.md"
+      ]
+    },
+    {
+      "id": "brand-mascot-character",
+      "title": "The squirrel (02 polished)",
+      "label": "Squirrel",
+      "group": "Archive (explorations)",
+      "lede": "Picked: 02 Ink line. Polish round: fox fix, turnaround, revised expressions and the chunky small-size version.",
+      "page": "03_Brand_Identity/brand/mascot/character/index.html",
+      "docs": [
+        "03_Brand_Identity/brand/mascot/HANDOFF.md",
+        "03_Brand_Identity/brand/mascot/inspiration/_index.md"
+      ]
+    },
+    {
+      "id": "brand-mascot-routes",
+      "title": "Squirrel routes",
+      "label": "Mascot (P3c)",
+      "group": "Archive (explorations)",
+      "lede": "P3c: 3 squirrel character routes. The squirrel hands out the Tag stickers. Hero, expressions, celebration, empty state and earned icon.",
+      "page": "03_Brand_Identity/brand/mascot/routes/index.html",
+      "docs": [
+        "03_Brand_Identity/brand/mascot/routes.md",
+        "03_Brand_Identity/brand/mascot/HANDOFF.md"
+      ]
+    },
+    {
+      "id": "brand-colour-more",
+      "title": "Find the colour",
+      "label": "Colour explorer",
+      "group": "Archive (explorations)",
+      "lede": "53 colours plus any colour you choose. Click one to recolour the app, star your favourites, then play This or that.",
+      "page": "03_Brand_Identity/brand/colour-pick/explore.html"
+    },
+    {
+      "id": "brand-colour",
+      "title": "Pick the orange",
+      "label": "Colour pick",
+      "group": "Archive (explorations)",
+      "lede": "The three oranges side by side on the same icon, screen, buttons and share card. Pick the colour first.",
+      "page": "03_Brand_Identity/brand/colour-pick/index.html"
+    },
+    {
+      "id": "brand-directions",
+      "group": "Archive (explorations)",
+      "title": "Brand directions",
+      "lede": "P3: three orange-led directions on the same 7 real assets. Pick one, or the recommended mix.",
+      "label": "Directions",
+      "page": "03_Brand_Identity/brand/directions/index.html",
+      "docs": [
+        "03_Brand_Identity/brand/directions/directions.md"
+      ]
+    },
+    {
+      "id": "mascot",
+      "group": "Archive (explorations)",
+      "title": "Mascot",
+      "lede": "Pick the animal. Real photos with credits. The character is designed after the logo pick.",
+      "docs": [
+        "03_Brand_Identity/brand/mascot/animal-ideas.md"
+      ],
+      "page": "03_Brand_Identity/brand/mascot/index.html"
+    },
+    {
+      "id": "illustration-routes",
+      "group": "Archive (explorations)",
+      "title": "Illustration routes",
+      "label": "05b Routes",
+      "lede": "3 illustration routes (sticker book, desk scenes, students), each shown on the same 3 screens. Mikky picks one.",
+      "docs": [
+        "05b_Illustration/routes/README.md",
+        "05b_Illustration/routes/HANDOFF.md"
+      ],
+      "page": "05b_Illustration/routes/index.html"
+    }
+  ]
+}

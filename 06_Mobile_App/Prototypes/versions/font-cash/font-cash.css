@@ -1,0 +1,32 @@
+/* Specimen faces only. Self-hosted from Google Fonts, OFL 1.1. Nothing here touches the app's tokens. */
+@font-face { font-family: "FC TikTok"; src: url("fonts/TikTokSans.woff2") format("woff2"); font-weight: 400 800; font-display: block; } /* lint-ok: candidate face for this specimen only */
+@font-face { font-family: "FC SN"; src: url("fonts/SNPro.woff2") format("woff2"); font-weight: 400 800; font-display: block; } /* lint-ok: candidate face for this specimen only */
+@font-face { font-family: "FC Mont"; src: url("fonts/Montserrat.woff2") format("woff2"); font-weight: 400 800; font-display: block; } /* lint-ok: candidate face for this specimen only */
+
+html, body { background: var(--plix-background); color: var(--plix-ink); margin: 0; }
+.fc { max-width: 1040px; margin: 0 auto; padding: var(--plix-space-11) var(--plix-space-6) var(--plix-space-13); box-sizing: border-box; }
+.fc-head p { margin: var(--plix-space-3) 0 0; max-width: 40em; }
+.fc-head h1 { margin: 0; }
+.fc-muted { color: var(--plix-ink-muted); }
+
+.fc-row { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: var(--plix-space-9); padding: var(--plix-space-11) 0; border-top: 1px solid var(--plix-line); }
+.fc-row:first-child { margin-top: var(--plix-space-10); }
+.fc-name { margin: 0; }
+.fc-top { margin: var(--plix-space-2) 0 0; color: var(--plix-primary); }
+.fc-why { margin: var(--plix-space-3) 0 0; color: var(--plix-ink-muted); }
+.fc-meta { margin: var(--plix-space-5) 0 var(--plix-space-7); color: var(--plix-ink-muted); }
+.fc-meta a { color: inherit; }
+.fc-status { margin: var(--plix-space-3) 0 0; color: var(--plix-ink-muted); min-height: 1.4em; }
+
+.fc-spec { min-width: 0; font-family: var(--fc-face); font-synthesis: none; } /* lint-ok: shows the candidate face, not an app token */
+.fc-big { margin: 0; font-size: clamp(64px, 12vw, 128px); line-height: 1.05; font-weight: 600; letter-spacing: -0.03em; }
+.fc-amount { margin: var(--plix-space-4) 0 0; font-size: clamp(32px, 6vw, 60px); line-height: 1.15; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.fc-app { margin: var(--plix-space-8) 0 0; font-size: 18px; line-height: 1.5; font-weight: 400; }
+.fc-app b { font-weight: 600; }
+.fc-lang { margin: var(--plix-space-5) 0 0; font-size: 24px; line-height: 1.6; font-weight: 500; overflow-wrap: anywhere; }
+
+@media (max-width: 760px) {
+  .fc { padding: var(--plix-space-9) var(--plix-space-6) var(--plix-space-11); }
+  .fc-row { grid-template-columns: minmax(0, 1fr); gap: var(--plix-space-7); padding: var(--plix-space-9) 0; }
+  .fc-meta { margin-bottom: var(--plix-space-5); }
+}

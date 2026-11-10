@@ -1,0 +1,161 @@
+/* n007 · Look preview (2026-11-08). Three asks from Mikky's bench session: the nav expands edge to edge at the top of a page and folds back
+   into the locked capsule on scroll (versions A, B, C), the Me page all white, and a font check. Preview only: nothing here is shipped.
+   Tokens only (var(--plix-*)); --n7-* are local layout knobs. The nav values copy nav.css (E1 + G1 + M1) so the folded state is the locked bar. */
+
+/* ---------- page ---------- */
+html { -webkit-text-size-adjust: 100%; }
+body.n7 { margin: 0; min-height: 100vh; overflow-x: hidden; }
+.n7-head { margin: 0; }
+.n7-head h1 { margin: 0; font: var(--plix-type-headline-medium-weight) var(--plix-type-headline-medium-size)/var(--plix-type-headline-medium-line) var(--plix-font-sans);
+  letter-spacing: var(--plix-type-headline-medium-tracking); }
+.n7-head p { margin: var(--plix-space-2) 0 0; max-width: 62ch; color: var(--plix-ink-muted);
+  font: var(--plix-type-body-medium-weight) var(--plix-type-body-medium-size)/var(--plix-type-body-medium-line) var(--plix-font-sans); }
+.n7-grid { display: grid; grid-template-columns: auto minmax(0, 420px); gap: var(--plix-space-11); justify-content: center; align-items: start;
+  padding: var(--plix-space-9); max-width: 1180px; margin: 0 auto; box-sizing: border-box; }
+.n7-stage { display: grid; gap: var(--plix-space-9); justify-items: center; min-width: 0; }
+.n7-panel { display: grid; gap: var(--plix-space-9); min-width: 0; }
+
+.n7-label { margin: 0 0 var(--plix-space-4); font: var(--plix-type-title-small-weight) var(--plix-type-title-small-size)/var(--plix-type-title-small-line) var(--plix-font-sans); }
+.n7-why { margin: var(--plix-space-4) 0 0; color: var(--plix-ink-muted);
+  font: var(--plix-type-body-medium-weight) var(--plix-type-body-medium-size)/var(--plix-type-body-medium-line) var(--plix-font-sans); }
+.n7-why b { color: var(--plix-ink); font-weight: var(--plix-weight-semibold); }
+.n7-ctl + .n7-ctl { padding-top: var(--plix-space-9); box-shadow: inset 0 var(--plix-border-hairline) 0 var(--plix-line); }
+.n7-row { display: flex; align-items: center; justify-content: space-between; gap: var(--plix-space-6); }
+.n7-row .n7-label { margin: 0; }
+.n7-fonts { display: grid; }
+.n7-fonts .px-check { padding: var(--plix-space-2) 0; }
+.n7-fonts .n7-fname { font-size: var(--plix-type-title-medium-size); line-height: var(--plix-type-title-medium-line); font-weight: var(--plix-weight-semibold); }
+.n7-pick { margin: 0; padding: var(--plix-space-6) 0 0; box-shadow: inset 0 var(--plix-border-hairline) 0 var(--plix-line); }
+.n7-pick h2 { margin: 0 0 var(--plix-space-3); font: var(--plix-type-title-medium-weight) var(--plix-type-title-medium-size)/var(--plix-type-title-medium-line) var(--plix-font-sans); }
+.n7-pick ol { margin: 0; padding-left: var(--plix-space-8); display: grid; gap: var(--plix-space-3);
+  font: var(--plix-type-body-medium-weight) var(--plix-type-body-medium-size)/var(--plix-type-body-medium-line) var(--plix-font-sans); }
+.n7-pick code, .n7-why code { font-size: var(--plix-type-body-small-size); }
+.n7-link { color: var(--plix-primary); text-underline-offset: var(--plix-space-1); }
+.n7-hint { color: var(--plix-ink-muted); font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); margin: 0; }
+
+/* ---------- phone (402 x 874, scaled to fit by look.js) ---------- */
+.n7-fit { position: relative; }
+.n7-phone { position: absolute; top: 0; left: 0; transform-origin: 0 0; padding: var(--plix-space-5); border-radius: calc(var(--n7-r) + var(--plix-space-5));
+  background: var(--plix-grey-900); box-shadow: 0 var(--plix-space-6) var(--plix-space-11) color-mix(in srgb, var(--plix-scrim) 18%, transparent); --n7-r: 40px; }
+[data-theme="dark"] .n7-phone { background: var(--plix-grey-800); }
+.n7-screen { position: relative; width: 402px; height: 874px; border-radius: var(--n7-r); overflow: hidden; background: var(--plix-background); isolation: isolate; }
+.n7-page { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; background: var(--plix-background); visibility: hidden; }
+.n7-page.is-on { visibility: visible; }
+.n7-home { position: absolute; left: 0; right: 0; bottom: 0; height: var(--plix-space-6); display: grid; place-items: center; z-index: 9; pointer-events: none; }
+.n7-home i { display: block; width: 108px; height: var(--plix-space-2); border-radius: var(--plix-radius-full); background: var(--plix-ink); opacity: 0.5; }
+.n7-toast { position: absolute; left: var(--plix-space-6); right: var(--plix-space-6); bottom: 132px; z-index: 10; padding: var(--plix-space-5) var(--plix-space-6);
+  border-radius: var(--plix-radius-card); background: var(--plix-inverse-surface); color: var(--plix-on-inverse-surface);
+  font: var(--plix-type-body-medium-weight) var(--plix-type-body-medium-size)/var(--plix-type-body-medium-line) var(--plix-font-sans);
+  opacity: 0; transform: translateY(var(--plix-space-4)); pointer-events: none;
+  transition: opacity var(--plix-motion-snackbar-exit-duration) linear, transform var(--plix-motion-snackbar-exit-duration) var(--plix-motion-state-change-easing); }
+.n7-toast.is-on { opacity: 1; transform: none; transition-duration: var(--plix-motion-snackbar-enter-duration); }
+
+/* ---------- the nav: one surface that is clipped between the full bar and the capsule ---------- */
+.n7-nav { position: absolute; inset: 0; z-index: 8; pointer-events: none;
+  --pn-bg: var(--plix-surface); --pn-rest: var(--plix-surface); --pn-fg: var(--plix-ink); --pn-accent: var(--plix-orchid-600);
+  --pn-shadow-key: color-mix(in srgb, var(--plix-scrim) 8%, transparent); --pn-shadow-contact: color-mix(in srgb, var(--plix-scrim) 6%, transparent);
+  --pn-shadow: 0 var(--plix-space-4) var(--plix-space-8) var(--pn-shadow-key), 0 var(--plix-border-hairline) var(--plix-space-2) var(--pn-shadow-contact);
+  --pn-lens: linear-gradient(180deg, color-mix(in srgb, var(--plix-grey-100) 40%, transparent), color-mix(in srgb, var(--plix-grey-100) 65%, transparent));
+  --pn-rim: inset 0 var(--plix-border-hairline) 0 color-mix(in srgb, var(--plix-grey-0) 80%, transparent), inset 0 0 0 var(--plix-border-hairline) color-mix(in srgb, var(--plix-grey-0) 60%, transparent);
+  --k: 1;
+  --d: calc(var(--plix-motion-container-duration) * var(--k));          /* the morph: 500 ms on a critically damped spring */
+  --d-fast: calc(var(--plix-motion-state-change-duration) * var(--k));  /* M1 lens slide on a tab switch: 200 ms */
+  --e: var(--n7-spring, var(--plix-motion-container-easing));
+  --e-y: var(--n7-spring-y, var(--plix-motion-container-easing));
+  --e-pop: var(--n7-spring-pop, var(--plix-motion-sticker-settle-easing)); }
+[data-theme="dark"] .n7-nav { --pn-bg: var(--plix-surface-container); --pn-rest: var(--plix-surface); --pn-fg: var(--plix-grey-0); --pn-accent: var(--plix-orchid-400);
+  --pn-shadow-key: color-mix(in srgb, var(--plix-scrim) 45%, transparent); --pn-shadow-contact: color-mix(in srgb, var(--plix-scrim) 35%, transparent);
+  --pn-lens: linear-gradient(180deg, color-mix(in srgb, var(--plix-grey-0) 10%, transparent), color-mix(in srgb, var(--plix-grey-0) 7%, transparent));
+  --pn-rim: inset 0 var(--plix-border-hairline) 0 color-mix(in srgb, var(--plix-grey-0) 22%, transparent), inset 0 0 0 var(--plix-border-hairline) color-mix(in srgb, var(--plix-grey-0) 9%, transparent); }
+.n7-nav.is-slow { --k: 4; }
+
+/* the shadow follows the clip: drop-shadow on the wrapper of the clipped surface */
+.n7-shade { position: absolute; left: 0; right: 0; bottom: 0; height: 92px;
+  filter: drop-shadow(0 var(--plix-space-4) var(--plix-space-8) var(--pn-shadow-key)) drop-shadow(0 var(--plix-border-hairline) var(--plix-space-2) var(--pn-shadow-contact)); }
+.n7-surf { position: absolute; inset: 0; clip-path: inset(0 0 0 0 round 0); transition: clip-path var(--d) var(--e); pointer-events: auto; }
+.n7-fill { position: absolute; inset: 0; background: var(--pn-rest); }
+.n7-fill--fold { background: var(--pn-bg); opacity: 0; transition: opacity var(--d) var(--e); }
+.n7-hair { position: absolute; left: 0; right: 0; top: 0; height: var(--plix-border-hairline); background: var(--plix-line); transition: opacity var(--d) var(--e); }
+
+.n7-lens, .n7-tab { position: absolute; top: 0; left: 0; width: 74.5px; height: var(--plix-nav-capsule-slot-height); border-radius: var(--plix-radius-full); }
+.n7-lens { background: var(--pn-lens); box-shadow: var(--pn-rim); transition: transform var(--d) var(--e), opacity var(--d) var(--e); }
+.n7-tab { appearance: none; border: 0; margin: 0; padding: 0; background: none; cursor: pointer; color: var(--pn-fg); pointer-events: auto;
+  display: grid; place-items: center; -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+  transition: transform var(--d) var(--e), opacity var(--d) var(--e); }
+.n7-nav.is-switch .n7-lens { transition-duration: var(--d-fast); transition-timing-function: var(--plix-motion-state-change-easing); }
+.n7-tab.is-hidden { pointer-events: none; transition: transform var(--d) var(--e), opacity calc(var(--plix-nav-capsule-press-duration) * var(--k)) linear; }
+/* C: tabs coming back follow the pill's edge out, one after another (look.js sets --n7-i = slots away from the current tab) */
+.n7-tab.is-showing { transition: transform var(--d) var(--e), opacity calc(var(--plix-motion-snackbar-exit-duration) * var(--k)) linear calc(var(--n7-i, 1) * var(--plix-motion-snackbar-exit-duration) / 3 * var(--k)); }
+.n7-tab:focus-visible, .n7-scan:focus-visible { outline: var(--plix-state-focus-ring-width) solid var(--plix-focus); outline-offset: calc(var(--plix-space-1) * -1); }
+.n7-ico { position: relative; display: grid; place-items: center; width: var(--plix-nav-bar-icon-size); height: var(--plix-nav-bar-icon-size);
+  transition: transform calc(var(--plix-nav-capsule-press-duration) * var(--k)) var(--plix-motion-state-change-easing); }
+.n7-tab.is-pressed .n7-ico, .n7-scan.is-pressed .n7-scan-in { transform: scale(var(--plix-nav-capsule-press-scale)); }
+.n7-ico > * { grid-area: 1 / 1; }
+.n7-g { display: grid; place-items: center; transition: opacity calc(var(--plix-motion-snackbar-exit-duration) * var(--k)) linear; }
+.n7-g svg, .n7-scan svg { width: var(--plix-nav-bar-icon-size); height: var(--plix-nav-bar-icon-size); }
+.n7-g--on { opacity: 0; color: var(--pn-accent); }
+.n7-tab[aria-selected="true"] .n7-g--off { opacity: 0; }
+.n7-tab[aria-selected="true"] .n7-g--on { opacity: 1; transition-duration: var(--d-fast); }
+.n7-me { width: var(--plix-nav-bar-icon-size); height: var(--plix-nav-bar-icon-size); border-radius: var(--plix-radius-full); background: var(--tag-bg); display: grid; place-items: center;
+  font-size: var(--plix-type-label-medium-size); line-height: 1; outline: var(--plix-border-default) solid transparent; outline-offset: var(--plix-border-default); }
+.n7-tab[aria-selected="true"] .n7-me { outline-color: var(--pn-accent); }
+.n7-tab .px-badge { top: var(--plix-space-2); left: calc(50% + var(--plix-space-5)); background: var(--plix-nav-badge); color: var(--plix-on-brand);
+  font-weight: var(--plix-weight-semibold); box-shadow: 0 0 0 var(--plix-badge-ring-width) var(--pn-bg); }
+
+/* Scan: x and y ride separate springs so A's Scan travels on a short arc, not a straight diagonal */
+.n7-scanx, .n7-scany { position: absolute; top: 0; left: 0; }
+.n7-scanx { transition: transform var(--d) var(--e); }
+.n7-scany { transition: transform var(--d) var(--e-y); }
+/* A: Scan has to pass the right-hand tabs. Folding, it lifts a little, slides along the top and drops last; unfolding, it rises first,
+   then slides. Hand-drawn linear() curves, A only, so it never sits on a tab mid-move */
+.n7-nav[data-v="A"].is-folding .n7-scanx { transition-timing-function: var(--e-y); }
+.n7-nav[data-v="A"].is-folding .n7-scany { transition-timing-function: linear(0, -0.45 10%, -0.7 25%, -0.7 50%, -0.2 65%, 0.6 80%, 0.95 92%, 1); }
+.n7-nav[data-v="A"]:not(.is-folding) .n7-scanx { transition-timing-function: linear(0, 0.02 15%, 0.25 35%, 0.7 55%, 0.93 75%, 1); }
+.n7-nav[data-v="A"]:not(.is-folding) .n7-scany { transition-timing-function: linear(0, 0.9 12%, 1.6 25%, 1.7 40%, 1.5 60%, 1.1 82%, 1); }
+.n7-scan { appearance: none; border: 0; margin: 0; padding: 0; position: relative; width: var(--plix-nav-capsule-height); height: var(--plix-nav-capsule-height);
+  border-radius: var(--plix-radius-full); background: none; color: var(--pn-fg); cursor: pointer; pointer-events: auto; display: grid; place-items: center;
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+  transition: opacity var(--d) var(--e), transform var(--d) var(--e), visibility 0s; }
+.n7-scan.is-gone { opacity: 0; transform: scale(0.9); visibility: hidden; pointer-events: none;
+  transition: opacity calc(var(--plix-motion-snackbar-exit-duration) * var(--k)) linear, transform calc(var(--plix-motion-snackbar-exit-duration) * var(--k)) var(--plix-motion-state-change-easing), visibility 0s linear calc(var(--plix-motion-snackbar-exit-duration) * var(--k)); }
+.n7-disc { position: absolute; inset: 0; border-radius: var(--plix-radius-full); background: var(--pn-rest);
+  transition: transform calc(var(--plix-motion-snackbar-exit-duration) * var(--k)) var(--plix-motion-state-change-easing); }
+.n7-disc::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--pn-bg); box-shadow: var(--pn-shadow); opacity: var(--n7-lift, 1);
+  transition: opacity calc(var(--plix-motion-snackbar-exit-duration) * var(--k)) linear; }
+/* B: at rest the disc is the bar's own colour (invisible); folding, its lift and shadow fade in and it pops to full size */
+.n7-disc.is-pop { transition: transform var(--d) var(--e-pop); }
+.n7-disc.is-pop::after { transition-duration: var(--d-fast); }
+.n7-scan-in { position: relative; display: grid; place-items: center; transition: transform calc(var(--plix-nav-capsule-press-duration) * var(--k)) var(--plix-motion-state-change-easing); }
+
+/* Remove animations: no movement; look.js swaps instantly and fades the bar in over 150 ms */
+@media (prefers-reduced-motion: reduce) {
+  .n7-nav *, .n7-nav *::after, .n7-nav { transition: none !important; }
+  .n7-tab.is-pressed .n7-ico, .n7-scan.is-pressed .n7-scan-in { transform: none; }
+}
+
+/* ---------- coverage card ---------- */
+.n7-cov { width: 100%; max-width: 442px; box-sizing: border-box; padding: var(--plix-space-8) 0 0; box-shadow: inset 0 var(--plix-border-hairline) 0 var(--plix-line); }
+.n7-cov h2 { margin: 0; font: var(--plix-type-title-large-weight) var(--plix-type-title-large-size)/var(--plix-type-title-large-line) var(--plix-font-sans); }
+.n7-lang { padding: var(--plix-space-6) 0; box-shadow: inset 0 calc(var(--plix-border-hairline) * -1) 0 var(--plix-line); }
+.n7-lang__name { display: flex; justify-content: space-between; gap: var(--plix-space-4); color: var(--plix-ink-muted);
+  font: var(--plix-type-label-medium-weight) var(--plix-type-label-medium-size)/var(--plix-type-label-medium-line) var(--plix-font-sans); }
+.n7-lang__line { margin: var(--plix-space-3) 0 0; font-size: var(--plix-type-headline-medium-size); line-height: 1.5; overflow-wrap: anywhere; }
+.n7-miss { color: var(--plix-error); text-decoration: underline wavy var(--plix-error); text-underline-offset: var(--plix-space-2); }
+.n7-verdict { display: inline-flex; align-items: center; gap: var(--plix-space-2); color: var(--plix-ink); }
+.n7-verdict svg { width: var(--plix-icon-sm); height: var(--plix-icon-sm); }
+.n7-verdict.is-ok svg { color: var(--plix-success); }
+.n7-verdict.is-bad { color: var(--plix-error); }
+.n7-table { width: 100%; margin-top: var(--plix-space-6); border-collapse: collapse;
+  font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); }
+.n7-table th, .n7-table td { text-align: left; padding: var(--plix-space-3) var(--plix-space-2); box-shadow: inset 0 calc(var(--plix-border-hairline) * -1) 0 var(--plix-line); vertical-align: top; }
+.n7-table th { color: var(--plix-ink-muted); font-weight: var(--plix-weight-semibold); }
+.n7-table tr.is-on td { background: var(--plix-surface-container-low); }
+.n7-table td.is-bad { color: var(--plix-error); }
+.n7-table td.is-ok { color: var(--plix-success); }
+
+/* ---------- small screens: phone first, then the controls ---------- */
+@media (max-width: 960px) {
+  .n7-grid { grid-template-columns: minmax(0, 1fr); padding: var(--plix-space-6); gap: var(--plix-space-9); }
+  .n7-head { order: -1; }
+  .n7-panel { display: contents; }
+}

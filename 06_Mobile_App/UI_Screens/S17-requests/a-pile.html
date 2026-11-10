@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S17 Requests · A The pile</title>
+<!-- Phase 06 slice 2 · Direction A "The pile". Demo data only.
+     Grounded in: Google Classroom invites (Join / Decline inline on the card: one tonal action plus a text button), LinkedIn invitations
+     (a person card with its own overflow for the rare actions = Block / Report). The first-page preview is the pile, so you see what's waiting. -->
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/fonts.css">
+<link rel="stylesheet" href="../_shared/emoji.css">
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/tokens.css">
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/components.css">
+<link rel="stylesheet" href="../_shared/app.css">
+<link rel="stylesheet" href="../_shared/nav.css">
+<link rel="stylesheet" href="../_shared/pile.css">
+<link rel="stylesheet" href="../_shared/slice-2/s2.css">
+<style>
+  .px-appbar__title { -webkit-line-clamp: 1; }
+  .intro { display: grid; grid-template-columns: var(--plix-space-13) minmax(0, 1fr); gap: var(--plix-space-5); align-items: center; padding: var(--plix-space-2) var(--plix-inset-screen) var(--plix-space-4); }
+  .intro img { width: var(--plix-space-13); height: auto; }
+  .intro p { margin: 0; color: var(--plix-ink-muted); font: var(--plix-type-body-medium-weight) var(--plix-type-body-medium-size)/var(--plix-type-body-medium-line) var(--plix-font-sans); }
+  .cards { display: grid; gap: var(--plix-space-6); padding: var(--plix-space-4) var(--plix-inset-screen) 0; }
+  .px-request { grid-template-columns: var(--plix-space-13) minmax(0, 1fr); }
+  .px-request__who .px-tag { max-width: 100%; }
+  .px-request__who > span:not(.px-tag) { overflow-wrap: anywhere; }
+  .rq-thumb { grid-area: thumb; display: block; }
+  .rq-thumb .pile { --step: 2px; }
+  .px-request__title { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .px-request__why { color: var(--plix-ink-muted); }
+  .px-banner--offline { margin-bottom: var(--plix-space-2); }
+  .skel-card { display: grid; grid-template-columns: var(--plix-space-13) minmax(0, 1fr); gap: var(--plix-space-5); padding: var(--plix-space-6); border-radius: var(--plix-radius-card); box-shadow: inset 0 0 0 var(--plix-border-hairline) var(--plix-line); }
+  .skel-card > div { display: grid; gap: var(--plix-space-3); align-content: start; }
+</style>
+</head>
+<body>
+<script src="../_shared/icons.js"></script>
+<script src="../_shared/data.js"></script>
+<script src="../_shared/slice-2/s2-data.js"></script>
+<script src="../_shared/pages.js"></script>
+<script src="../_shared/nav.js"></script>
+<script src="../_shared/app.js"></script>
+<script src="../_shared/common.js"></script>
+<script src="../_shared/pile.js"></script>
+<script src="../_shared/slice-2/s2.js"></script>
+<script>
+  const { icon, esc, params, offline, loading } = P;
+  const v = S2.v;
+  const gone = ['accepted', 'declined', 'blocked'].includes(v);
+  const list = params.state === 'empty' ? [] : gone ? S2.D.requests.slice(1) : S2.D.requests;
+  const first = S2.D.requests[0];
+
+  const card = (x, i) => `<article class="px-request" aria-label="${esc(`Request from ${x.by.h}, ${x.when}`)}">
+      <div class="px-request__who">${P.tag(x.by)}<span>wants to send you a file</span>
+        <button type="button" class="px-iconbtn px-sl px-focusable" aria-label="${esc(`More options for the request from ${x.by.h}`)}" aria-haspopup="menu" data-rmore="${i}">${icon('more')}</button></div>
+      <span class="rq-thumb" aria-hidden="true">${S2.rowPile(x.r)}</span>
+      <div class="px-request__body"><p class="px-request__title" dir="auto">${esc(x.r.title)}</p><p class="px-request__meta">${P.sizePages(x.r)}</p><p class="px-request__meta">${esc(x.when)}</p></div>
+      <div class="px-request__actions"><div class="px-request__buttons">
+        <button class="px-btn px-btn--tonal px-sl px-focusable" ${offline ? 'disabled' : ''} data-accept>Accept</button>
+        <button class="px-btn px-btn--text app-ink px-sl px-focusable" ${offline ? 'disabled' : ''} data-decline>Decline</button></div>
+        <p class="px-request__helper ${offline ? 'px-request__why' : ''}">${offline ? 'Answering needs a connection.' : 'They won’t know if you decline.'}</p></div></article>`;
+  const skel = () => `<div class="skel-card" aria-hidden="true"><span class="px-skel app-skel-page"></span><div><span class="px-skel px-skel--line app-skel-w60"></span><span class="px-skel px-skel--title"></span><span class="px-skel px-skel--line app-skel-w40"></span></div></div>`;
+
+  P.mount({
+    screen: 'S17', dir: 'a',
+    render: () => `
+      <div class="app-bar"><div class="px-appbar"><button class="px-iconbtn px-sl px-focusable" aria-label="Back to Shared with me" data-back>${icon('back')}</button>
+        <h1 class="px-appbar__title">Requests</h1></div></div>
+      ${offline ? P.offlineBanner() : ''}
+      ${loading ? `<div class="cards" role="status" aria-label="Loading requests">${skel().repeat(2)}</div>`
+        : !list.length ? `<div class="px-empty px-empty--compact s2-state">${S2.slotArt('s17-request', P.people.me)}<p class="px-empty__head">No requests right now.</p>
+            <p class="px-empty__body">When someone new sends you a file, it waits here until you say yes.</p></div>`
+        : `<div class="intro">${S2.slotArt('s17-request', P.people.me)}<p>New senders wait here. Nothing opens until you accept.</p></div>
+           <div class="cards">${list.map(card).join('')}</div>`}
+      <div class="app-pad"></div>`,
+    after: () => {
+      S2.fitSlots();
+      S2.noFab(); // Scan hides on Requests (App_Architecture §2.2)
+      document.querySelector('[data-back]').addEventListener('click', () => S2.go('S16'));
+      const menuFor = (b) => {
+        const x = list[b.dataset.rmore];
+        P.menu(b, [{ label: `Block ${x.by.h}`, icon: 'block', run: () => P.snackbar(`Blocked ${x.by.h}`, [{ label: 'Undo' }]) },
+          { label: `Report ${x.by.h}`, icon: 'flag', run: () => S2.go('S34', { v: 'sender' }) }], 'app-menu--top');
+        const m = document.querySelector('.app-menu'), r = b.getBoundingClientRect(), top = document.querySelector('.app-main').getBoundingClientRect().top;
+        m.style.top = `${r.bottom - top}px`;
+      };
+      document.querySelectorAll('[data-rmore]').forEach((b) => b.addEventListener('click', () => menuFor(b)));
+      document.querySelectorAll('[data-accept]').forEach((b) => b.addEventListener('click', () => { b.closest('.px-request').remove(); P.snackbar('Accepted. It’s in Shared with me.', [{ label: 'View', run: () => S2.go('S16') }]); }));
+      document.querySelectorAll('[data-decline]').forEach((b) => b.addEventListener('click', () => { b.closest('.px-request').remove(); P.snackbar('Declined', [{ label: 'Undo' }]); }));
+      if (v === 'menu') { menuFor(document.querySelector('[data-rmore]')); document.activeElement.blur(); }
+      if (v === 'accepted') P.snackbar('Accepted. It’s in Shared with me.', [{ label: 'View' }], { ms: 1e9 });
+      if (v === 'declined') P.snackbar('Declined', [{ label: 'Undo' }], { ms: 1e9 });
+      if (v === 'blocked') P.snackbar(`Blocked ${first.by.h}`, [{ label: 'Undo' }], { ms: 1e9 });
+    }
+  });
+</script>
+</body>
+</html>

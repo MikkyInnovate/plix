@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Library bookshelf</title>
+<link rel="stylesheet" href="../../../../03_Brand_Identity/shared/design-system/css/fonts.css">
+<link rel="stylesheet" href="../../../../03_Brand_Identity/shared/design-system/css/tokens.css">
+<link rel="stylesheet" href="../../../../03_Brand_Identity/shared/design-system/css/components.css">
+<link rel="stylesheet" href="index.css">
+</head>
+<body class="px-surface">
+<main class="page">
+  <section class="info">
+    <h1>Library bookshelf</h1>
+    <p class="lead">Your courses as books on a shelf. A book's thickness is its real page count. Tap one to pull it off the shelf, or hold it to read its full name.</p>
+    <div class="controls">
+      <div class="px-seg px-seg--block" role="radiogroup" aria-label="Version" data-versions></div>
+      <div class="px-seg px-seg--block" role="radiogroup" aria-label="State" data-states></div>
+      <button type="button" class="demo" data-add>Add pages</button>
+      <span class="demo-note" data-add-note aria-live="polite"></span>
+    </div>
+    <div class="versions"></div>
+  </section>
+  <section class="stage" aria-label="Phone preview"><iframe id="phone" title="Library screen" width="402" height="874"></iframe></section>
+</main>
+<script src="index.js"></script>
+</body>
+</html>

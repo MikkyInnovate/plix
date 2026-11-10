@@ -1,0 +1,1395 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plix Flow Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fff; --fg:#0a0a0a; --muted:#666; --faint:#8f8f8f; --line:#e6e6e6; --line2:#cfcfcf; --soft:#f6f6f6; --soft2:#efefef;
+  --red:#c4001a; --focus:#0a0a0a;
+  --sans:"Geist",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--fg)}
+body{font:14px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.mono{font-family:var(--mono)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- top bar ---------- */
+.top{display:flex;align-items:center;gap:16px;padding:14px 20px;border-bottom:1px solid var(--line);flex-wrap:wrap;background:var(--bg);position:sticky;top:0;z-index:20}
+.top h1{font-size:15px;font-weight:600;margin:0;letter-spacing:-.01em}
+.top h1 span{color:var(--muted);font-weight:400}
+.seg{display:inline-flex;border:1px solid var(--line2);border-radius:8px;padding:2px;gap:2px}
+.seg button{border:0;background:none;padding:5px 12px;border-radius:6px;cursor:pointer;color:var(--muted);font-size:13px}
+.seg button[aria-pressed="true"]{background:var(--fg);color:#fff}
+.top .spacer{flex:1}
+.top .prog{font-size:13px;color:var(--muted)}
+.top .prog b{color:var(--fg);font-weight:600}
+
+/* ---------- shell ---------- */
+.shell{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:600px}
+.side{border-right:1px solid var(--line);padding:14px 10px 30px;position:sticky;top:53px;align-self:start;max-height:calc(100vh - 53px);overflow:auto}
+.side h2{font-size:11px;font-weight:500;color:var(--faint);margin:14px 10px 6px;letter-spacing:.02em}
+.side h2:first-child{margin-top:2px}
+.fl{display:flex;align-items:flex-start;gap:8px;width:100%;text-align:left;border:0;background:none;padding:6px 10px;border-radius:6px;cursor:pointer;font-size:13px;line-height:1.35}
+.fl:hover{background:var(--soft)}
+.fl[aria-current="true"]{background:var(--soft2);font-weight:500}
+.fl .fid{font-family:var(--mono);font-size:11.5px;color:var(--muted);width:28px;flex:none;padding-top:1px}
+.fl .ft{flex:1}
+.fl .tick{width:16px;flex:none;text-align:right;font-size:12px}
+.side .note{font-size:12px;color:var(--muted);margin:16px 10px 0;line-height:1.5}
+.flowpick{display:none;padding:10px 16px;border-bottom:1px solid var(--line)}
+.flowpick select{width:100%;font:inherit;padding:8px;border:1px solid var(--line2);border-radius:8px;background:#fff}
+main{min-width:0;padding:20px 24px 60px}
+.pane[hidden]{display:none}
+
+/* ---------- flow header ---------- */
+.fh{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap;margin-bottom:14px}
+.fh .ttl{flex:1;min-width:260px}
+.fh .ttl .k{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.fh h2{margin:2px 0 4px;font-size:20px;font-weight:600;letter-spacing:-.015em}
+.fh p{margin:0;color:var(--muted);max-width:70ch}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line2);background:#fff;border-radius:8px;padding:6px 12px;cursor:pointer;font-size:13px;white-space:nowrap}
+.btn:hover{border-color:var(--fg)}
+.btn.pri{background:var(--fg);color:#fff;border-color:var(--fg)}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+.vt{display:inline-flex;align-items:center;gap:8px;font-size:13px;cursor:pointer;border:1px solid var(--line2);border-radius:8px;padding:6px 12px;background:#fff}
+.vt input{width:15px;height:15px;accent-color:#000;margin:0}
+.vt.on{background:var(--fg);color:#fff;border-color:var(--fg)}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+
+/* ---------- legend ---------- */
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:0 0 10px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.lg{display:inline-block;width:18px;height:12px;border:1.5px solid #000;background:#fff}
+.lg.sys{border-style:dashed;border-color:#555;background:var(--soft)}
+.lg.dec{width:12px;height:12px;transform:rotate(45deg);margin:0 3px}
+.lg.end{border-radius:6px;border-width:2px}
+.lg.err{border-style:dotted}
+.lg.back{border:0;border-top:1.5px dashed #777;height:0;width:20px}
+
+/* ---------- map ---------- */
+.maprow{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:start}
+.maprow.has-sel{grid-template-columns:minmax(0,1fr) 320px}
+.dclose{float:right;border:1px solid var(--line2);background:#fff;border-radius:6px;width:28px;height:28px;cursor:pointer;font-size:14px;line-height:1}
+.canvas-wrap{border:1px solid var(--line);border-radius:10px;overflow:auto;background:#fbfbfb;background-image:radial-gradient(#e2e2e2 1px,transparent 1px);background-size:16px 16px}
+.canvas{position:relative;margin:0 auto}
+.canvas svg{position:absolute;inset:0;overflow:visible;pointer-events:none}
+.mn{position:absolute;width:188px;border:1.5px solid #000;background:#fff;border-radius:6px;padding:7px 9px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:2px;overflow:hidden}
+.mn:hover{box-shadow:0 0 0 3px rgba(0,0,0,.08)}
+.mn[aria-pressed="true"]{box-shadow:0 0 0 3px #000}
+.mn .id{font-family:var(--mono);font-size:11px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:34px}
+.mn .nm{font-size:12px;font-weight:500;line-height:1.25;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.mn .tx{font-size:11.5px;line-height:1.3;color:#444;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mn.sys{border-style:dashed;border-color:#555;background:var(--soft)}
+.mn.sys .tx{-webkit-line-clamp:3}
+.mn.err{border-style:dotted;border-width:2px}
+.mn.end{border-radius:28px;border-width:2px;align-items:center;justify-content:center;text-align:center;padding:6px 14px}
+.mn.end .tx{color:#000}
+.mn.dec{border:0;background:none;padding:0;align-items:center;justify-content:center;text-align:center}
+.mn.dec svg{position:absolute;inset:0;width:100%;height:100%}
+.mn.dec .tx{position:relative;max-width:128px;font-size:11px;-webkit-line-clamp:4;color:#000}
+.mn.dec[aria-pressed="true"]{box-shadow:none}
+.mn.dec[aria-pressed="true"] polygon{stroke-width:3}
+.mn.start::before{content:"Start";position:absolute;top:-1px;right:-1px;font:500 9.5px var(--mono);background:#000;color:#fff;padding:1px 5px;border-radius:0 5px 0 4px}
+.mn.dec.start::before{display:none}
+.mn .as{font-size:10px;font-style:italic;color:var(--muted)}
+.elabel{position:absolute;font-size:10.5px;line-height:1.25;background:#fff;border:1px solid var(--line);padding:1px 5px;border-radius:4px;color:#333;transform:translate(-50%,-50%);max-width:150px;text-align:center;pointer-events:none;white-space:normal}
+.detail{border:1px solid var(--line);border-radius:10px;padding:16px;position:sticky;top:70px;max-height:calc(100vh - 90px);overflow:auto;background:#fff}
+.detail .empty{color:var(--muted);font-size:13px}
+.dk{font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+.detail h3{margin:2px 0 6px;font-size:16px;font-weight:600;letter-spacing:-.01em}
+.detail h4{font-size:11.5px;font-weight:500;color:var(--faint);margin:14px 0 4px}
+.detail ul{margin:0;padding-left:16px}
+.detail li{margin:2px 0;font-size:13px}
+.detail p{margin:4px 0;font-size:13px}
+.assume{border-left:2px solid #000;padding:4px 10px;background:var(--soft);font-size:12.5px;margin:8px 0}
+.frl{font-family:var(--mono);font-size:11.5px}
+.zoom{display:flex;gap:6px;align-items:center;margin:0 0 8px;font-size:12px;color:var(--muted)}
+
+/* ---------- walkthrough ---------- */
+.walk{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:start}
+.phone-wrap{width:380px;height:800px;position:relative}
+.phone{width:380px;height:800px;border:10px solid #1a1a1a;border-radius:46px;background:#1a1a1a;transform-origin:top left;position:absolute;top:0;left:0}
+.ph{width:360px;height:780px;border-radius:36px;overflow:hidden;background:#fff;position:relative;display:flex;flex-direction:column;filter:grayscale(1);color:#1a1a1a;font-size:13px;line-height:1.4}
+.ph-status{height:28px;flex:none;display:flex;justify-content:space-between;align-items:center;padding:0 22px;font:500 11px var(--mono);color:#555}
+.ph-body{flex:1;overflow:auto;display:flex;flex-direction:column;position:relative}
+.winfo{min-width:0;max-width:640px}
+.loc{font-family:var(--mono);font-size:22px;font-weight:500;letter-spacing:-.02em;margin:4px 0 2px;word-break:break-word}
+.loc small{font-size:13px;color:var(--muted);font-weight:400}
+.wstep{font-size:12.5px;color:var(--muted)}
+.wtitle{font-size:16px;font-weight:500;margin:8px 0}
+.crumbs{display:flex;flex-wrap:wrap;gap:4px;font-family:var(--mono);font-size:11px;color:var(--muted);margin:10px 0}
+.crumbs span:not(:last-child)::after{content:" ›";color:#bbb}
+.crumbs span:last-child{color:#000;font-weight:500}
+.exits{list-style:none;padding:0;margin:4px 0}
+.exits li{display:flex;gap:8px;font-size:13px;padding:5px 0;border-bottom:1px solid var(--line)}
+.exits li .to{margin-left:auto;font-family:var(--mono);font-size:11.5px;color:var(--muted);text-align:right}
+.kbd{font-family:var(--mono);font-size:11px;border:1px solid var(--line2);border-radius:4px;padding:0 4px}
+.hint{font-size:12px;color:var(--muted);margin-top:10px}
+
+/* ---------- coverage ---------- */
+.covsum{display:flex;gap:28px;flex-wrap:wrap;margin:6px 0 16px}
+.covsum div{font-size:13px;color:var(--muted)}
+.covsum b{display:block;font-size:24px;font-weight:600;color:var(--fg);letter-spacing:-.02em}
+.covsum .bad b{color:var(--red)}
+table.cov{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:28px}
+table.cov th{text-align:left;font-weight:500;color:var(--faint);font-size:11.5px;border-bottom:1px solid var(--line2);padding:6px 8px}
+table.cov td{border-bottom:1px solid var(--line);padding:6px 8px;vertical-align:top}
+table.cov td.id{font-family:var(--mono);font-size:12px;white-space:nowrap}
+table.cov tr.unreached td{color:var(--red)}
+table.cov tr.unreached td.st{font-weight:600}
+table.cov .fx{display:flex;flex-wrap:wrap;gap:4px}
+table.cov .fx button{font-family:var(--mono);font-size:11px;border:1px solid var(--line2);background:#fff;border-radius:4px;padding:0 5px;cursor:pointer}
+table.cov .fx button:hover{border-color:#000}
+.cov-h{display:flex;align-items:baseline;gap:12px;margin:8px 0 4px}
+.cov-h h3{font-size:15px;margin:0;font-weight:600}
+.cov-h span{color:var(--muted);font-size:12.5px}
+.tblwrap{overflow-x:auto}
+
+/* ---------- wireframe primitives (inside phone) ---------- */
+.ph .hs{cursor:pointer}
+.ph .hs[aria-disabled="true"]{cursor:default}
+.show-hs .ph [data-edge]{outline:1.5px dashed #000;outline-offset:1px}
+.flash .ph [data-edge]{animation:fl .5s 2}
+@keyframes fl{50%{background-color:#d9d9d9;outline-width:3px}}
+@media (prefers-reduced-motion:reduce){.flash .ph [data-edge]{animation:none;outline:3px solid #000}}
+.w-bar{display:flex;align-items:center;gap:6px;padding:6px 10px;min-height:48px;flex:none}
+.w-bar-t{flex:1;font-size:16px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.w-bar-r{display:flex;gap:4px;align-items:center}
+.w-ic{width:36px;height:36px;border:0;background:none;font-size:18px;border-radius:18px;padding:0;display:inline-flex;align-items:center;justify-content:center}
+.w-pad{padding:4px 16px 12px}
+.w-h{font-size:19px;font-weight:600;margin:6px 0 4px;letter-spacing:-.01em}
+.w-sub{color:#707070;font-size:12.5px;margin:2px 0 8px}
+.w-err{font-size:12px;color:#000;font-weight:600;border-left:3px solid #000;padding:2px 8px;margin:6px 0;background:#eee}
+.w-btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;border-radius:10px;padding:10px 14px;font-size:13px;font-weight:500;border:1.5px solid #1a1a1a;background:#fff;min-height:44px;text-align:center}
+.w-pri{background:#1a1a1a;color:#fff}
+.w-sec{background:#fff}
+.w-txt{border-color:transparent;background:none;text-decoration:underline;text-underline-offset:3px}
+.w-ic.w-btn{min-height:36px}
+.w-sm{padding:6px 10px;min-height:34px;font-size:12px}
+.w-blk{display:flex;width:100%;margin-top:8px}
+.w-dis{opacity:.35}
+.w-tlink{border:0;background:none;color:#fff;font-weight:600;text-decoration:underline;padding:4px 6px;font-size:12.5px}
+.w-row-b{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.w-foot{margin-top:auto;padding:12px 16px 16px;display:flex;gap:8px;justify-content:space-between;align-items:center;border-top:1px solid #eee;background:#fff}
+.w-foot .w-btn:last-child{flex:1}
+.w-steps{font:500 11px var(--mono);color:#888;padding:12px 16px 0}
+.w-chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.w-chip{border:1.5px solid #bbb;border-radius:8px;padding:6px 10px;font-size:12.5px;background:#fff}
+.w-chip.on{border-color:#1a1a1a;background:#1a1a1a;color:#fff}
+.w-field{border:1.5px solid #cfcfcf;border-radius:10px;padding:7px 11px;margin:6px 0;display:block;width:100%;text-align:left;background:#fff}
+.w-field .l{display:block;font-size:10.5px;color:#888}
+.w-field .v{display:block;font-size:13px;min-height:18px}
+.w-field.bad{border-color:#000;border-width:2px}
+.w-field .e{display:block;font-size:11.5px;font-weight:600;margin-top:2px}
+.w-field .ok{display:block;font-size:11.5px;color:#555;margin-top:2px}
+.w-two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.w-row{display:flex;gap:10px;align-items:center;padding:9px 16px;border:0;border-bottom:1px solid #eee;background:#fff;width:100%;text-align:left}
+.w-row-tx{flex:1;min-width:0;display:flex;flex-direction:column}
+.w-row-t{font-weight:500;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.w-row-m{font-size:11.5px;color:#777;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.w-row-r{font-size:12px;color:#777;flex:none}
+.w-th{display:inline-block;background:#e9e9e9;border:1px solid #d6d6d6;position:relative;flex:none;overflow:hidden}
+.w-th svg{position:absolute;inset:0;width:100%;height:100%}
+.w-th-row{width:36px;height:46px;border-radius:4px}
+.w-th-card{width:100%;height:96px;border-radius:6px;display:block}
+.w-th-ill{width:120px;height:90px;border-radius:12px;margin:0 auto 8px;display:block}
+.w-th-pg{width:100%;aspect-ratio:3/4;border-radius:4px;display:block}
+.w-th-prev{width:100%;height:150px;border-radius:8px;display:block;margin:8px 0}
+.w-th.hl{border:3px solid #000}
+.w-av{width:32px;height:32px;border-radius:50%;background:#d9d9d9;border:1.5px solid #888;display:inline-flex;align-items:center;justify-content:center;font-weight:600;font-size:13px;flex:none}
+.w-av-lg{width:64px;height:64px;font-size:24px}
+.w-sec-t{font-size:12px;font-weight:600;color:#555;padding:12px 16px 4px}
+.w-shelf{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:2px 16px 6px}
+.w-card{border:0;background:none;padding:0;text-align:left;display:flex;flex-direction:column;gap:4px}
+.w-card-t{font-size:11.5px;font-weight:500}
+.w-search{display:flex;align-items:center;gap:8px;border:1.5px solid #cfcfcf;border-radius:12px;padding:10px 12px;color:#888;width:100%;background:#fff;text-align:left;font-size:13px}
+.w-cardbox{border:1.5px solid #1a1a1a;border-radius:12px;padding:10px 12px;margin:8px 16px}
+.w-cardbox b{font-size:13.5px}
+.w-cardbox .w-sub{margin-bottom:0}
+.w-banner{background:#1a1a1a;color:#fff;font-size:11.5px;padding:6px 16px;flex:none}
+.w-empty{text-align:center;padding:36px 24px;display:flex;flex-direction:column;align-items:center}
+.w-empty .w-row-b{justify-content:center}
+.w-tabs{display:flex;gap:2px;padding:0 10px;border-bottom:1px solid #e5e5e5;overflow-x:auto;flex:none}
+.w-tab{border:0;background:none;padding:10px 8px;font-size:12.5px;white-space:nowrap;border-bottom:2.5px solid transparent;color:#777;position:relative}
+.w-tab.on{border-bottom-color:#1a1a1a;color:#1a1a1a;font-weight:600}
+.w-dot{position:absolute;top:7px;right:0;width:7px;height:7px;border-radius:50%;background:#1a1a1a}
+.w-nav{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #e5e5e5;flex:none;height:64px;background:#fff}
+.w-nav-i{position:relative;border:0;background:none;font-size:10.5px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#888}
+.w-nav-i i{width:20px;height:20px;border:1.5px solid #aaa;border-radius:6px;display:block}
+.w-nav-i.on{color:#1a1a1a;font-weight:600}
+.w-nav-i.on i{border-color:#1a1a1a;background:#1a1a1a}
+.w-nav-i .w-dot{top:9px;right:calc(50% - 20px)}
+.w-fab{position:absolute;right:14px;bottom:78px;height:46px;padding:0 16px 0 14px;border:0;border-radius:14px;background:#1a1a1a;color:#fff;font-weight:600;font-size:13.5px;display:flex;align-items:center;gap:7px;box-shadow:0 4px 12px rgba(0,0,0,.28)}
+.w-fab.nonav{bottom:16px}
+.w-fab span{font-size:18px;line-height:1}
+.w-tgt{display:flex;gap:12px;align-items:center;border:1.5px solid #1a1a1a;border-radius:12px;padding:10px;margin:6px 0 8px}
+.w-tgt .w-th{width:52px;height:68px;flex:none}
+.w-tgt b{display:block;font-size:17px;line-height:1.2;margin:2px 0}
+.w-pop{position:absolute;left:20px;right:20px;top:250px;background:#fff;border-radius:16px;padding:6px 6px 8px}
+.w-dim{position:absolute;inset:0;background:rgba(0,0,0,.42)}
+.w-sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:18px 18px 0 0;padding:8px 16px 18px;max-height:88%;overflow:auto}
+.w-grab{width:36px;height:4px;border-radius:2px;background:#ccc;margin:2px auto 8px}
+.w-dlg{position:absolute;left:24px;right:24px;top:50%;transform:translateY(-50%);background:#fff;border-radius:16px;padding:18px}
+.w-dlg-t{font-size:16px;font-weight:600;margin-bottom:4px}
+.w-dlg-a{display:flex;justify-content:flex-end;gap:4px;margin-top:10px}
+.w-toast>span:first-child{flex:1;min-width:0}.w-toast>span:last-child{display:flex;flex:none}
+.w-toast{position:absolute;left:12px;right:12px;bottom:76px;background:#1a1a1a;color:#fff;border-radius:10px;padding:8px 8px 8px 14px;display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:12.5px}
+.w-toast.nonav{bottom:16px}
+.w-ln{display:block;height:10px;border-radius:5px;background:#e6e6e6;margin:10px 16px}
+.w-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:4px 16px 8px}
+.w-div{display:flex;justify-content:space-between;align-items:center;font:500 11px var(--mono);color:#777;padding:10px 16px 2px}
+.w-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px 16px}
+.w-actions .w-btn:first-child{grid-column:1/-1}
+.w-meta{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;padding:6px 16px;font-size:12px}
+.w-meta span{color:#888}
+.w-type{display:inline-block;border:1px solid #888;border-radius:4px;font:500 10px var(--mono);padding:0 4px;margin-right:4px}
+.w-radio{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border:0;border-bottom:1px solid #eee;background:none;width:100%;text-align:left}
+.w-radio i{width:18px;height:18px;border-radius:50%;border:2px solid #999;flex:none;margin-top:1px}
+.w-radio.on i{border:6px solid #1a1a1a}
+.w-radio.off{opacity:.45}
+.w-check{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1.5px solid #1a1a1a;border-radius:10px;background:#fff;width:100%;text-align:left;font-size:12.5px;margin-top:8px}
+.w-check i{width:18px;height:18px;border:2px solid #1a1a1a;border-radius:4px;flex:none;font-style:normal;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}
+.w-check.on i{background:#1a1a1a;color:#fff}
+.w-cam{background:#222;color:#ddd;flex:1;display:flex;flex-direction:column}
+.w-cam-top{display:flex;align-items:center;gap:8px;padding:8px 10px;font-size:12px}
+.w-cam-top .w-btn{background:none;color:#fff;border-color:#666}
+.w-cam-view{flex:1;display:flex;align-items:center;justify-content:center}
+.w-cam-page{width:200px;height:270px;border:2px dashed #aaa;background:#444}
+.w-cam-bot{display:flex;align-items:center;justify-content:space-between;padding:16px 20px 26px;font-size:12px}
+.w-cam-bot .w-btn{background:#fff;color:#000;border-color:#fff}
+.w-shutter{width:62px;height:62px;border-radius:50%;border:4px solid #ddd}
+.w-home{display:grid;grid-template-columns:repeat(4,1fr);gap:18px 6px;padding:40px 16px;background:#eee;flex:1;align-content:start}
+.w-app{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11px;border:0;background:none;padding:4px}
+.w-app-i{width:52px;height:52px;border-radius:16px;background:#cfcfcf;display:flex;align-items:center;justify-content:center}
+.w-app-plix{background:#1a1a1a;color:#fff;font-weight:700;font-size:22px}
+.w-splash{flex:1;border:0;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.w-logo{font-size:40px;font-weight:700;letter-spacing:-.04em;border:2px solid #1a1a1a;padding:4px 18px;border-radius:12px}
+.w-cap{font-size:11.5px;color:#888}
+.w-tagc{display:flex;gap:12px;align-items:center;border:1.5px solid #ccc;border-radius:14px;padding:12px;margin:8px 0}
+.w-tagc b{display:block;font-size:15px}
+.w-tagc span{font-size:11.5px;color:#777}
+.w-emo{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:6px 0}
+.w-emo i{aspect-ratio:1;border-radius:50%;background:#e3e3e3;border:1.5px solid #ccc;display:block}
+.w-emo i.on{border:3px solid #1a1a1a}
+.w-sw{display:flex;gap:8px;margin:6px 0}
+.w-sw i{width:28px;height:28px;border-radius:50%;display:block;border:1.5px solid #999}
+.w-pin{position:sticky;bottom:0;background:#fff;border-top:1.5px solid #1a1a1a;padding:10px 16px;font-weight:600;font-size:13px;margin-top:auto}
+.w-pod{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:8px 16px;align-items:end;text-align:center}
+.w-pod .hs,.w-pod>div{border:1.5px solid #ccc;border-radius:12px;background:#fff;padding:10px 4px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11.5px}
+.w-pod .first{padding-bottom:22px;border-color:#1a1a1a}
+.w-url{margin:6px 10px;border-radius:18px;background:#eee;padding:7px 14px;font:11.5px var(--mono);color:#555;flex:none}
+.w-req{border:1.5px solid #1a1a1a;border-radius:14px;padding:12px;margin:10px 16px}
+.w-req-h{display:flex;align-items:center;gap:8px;font-size:12.5px}
+.w-shade{background:#e9e9e9;flex:1;padding:16px 12px}
+.w-shade .t{font:500 26px var(--sans);margin:4px 6px 14px}
+.w-notif{display:block;width:100%;text-align:left;border:0;background:#fff;border-radius:16px;padding:12px 14px;font-size:13px}
+.w-notif small{display:block;color:#888;font-size:11px;margin-bottom:2px}
+.w-bubble{background:#fff;border-radius:12px;padding:8px;margin:8px 16px 8px 50px;border:1px solid #ddd;display:block;text-align:left;width:auto}
+.w-chat{background:#eaeaea;flex:1;padding:8px 0}
+.w-step{flex:1;display:flex;flex-direction:column;justify-content:center;padding:28px 24px;background:#f3f3f3;background-image:repeating-linear-gradient(45deg,transparent 0 10px,rgba(0,0,0,.025) 10px 11px)}
+.w-step-k{font:500 11px var(--mono);color:#666;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.w-step-q{font-size:17px;font-weight:600;line-height:1.35;margin-bottom:14px}
+.w-step-n{font-size:12px;color:#666;margin-top:12px;border-left:2px solid #999;padding-left:8px}
+.w-step .w-btn{justify-content:flex-start;text-align:left}
+.w-grid-pg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:8px 16px}
+.w-grid-pg .w-th{aspect-ratio:3/4;border-radius:4px;width:100%}
+.w-grid-pg .sel{border:3px solid #000}
+.w-pgnum{font:10px var(--mono);color:#888;text-align:center;display:block}
+
+/* ---------- responsive ---------- */
+@media (max-width:1180px){.maprow.has-sel{grid-template-columns:1fr}.detail{position:static;max-height:none}}
+@media (max-width:900px){
+  .shell{grid-template-columns:1fr}
+  .side{display:none}
+  .flowpick{display:block}
+  main{padding:16px}
+  .walk{grid-template-columns:minmax(0,1fr)}
+  .walk>div{min-width:0}
+  .top{position:static;padding:12px 16px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Plix Flow Lab <span>· PRD v0.4 · wireframe only</span></h1>
+  <div class="seg" role="group" aria-label="Mode">
+    <button type="button" data-mode="map" aria-pressed="true">Flow map</button>
+    <button type="button" data-mode="walk" aria-pressed="false">Walkthrough</button>
+    <button type="button" data-mode="cov" aria-pressed="false">Coverage</button>
+  </div>
+  <div class="spacer"></div>
+  <div class="prog" id="prog" aria-live="polite"></div>
+</header>
+<div class="flowpick"><label class="sr" for="flowSel">Flow</label><select id="flowSel"></select></div>
+<div class="shell">
+  <nav class="side" id="side" aria-label="Flows"></nav>
+  <main>
+    <section class="pane" id="pane-map"></section>
+    <section class="pane" id="pane-walk" hidden></section>
+    <section class="pane" id="pane-cov" hidden></section>
+  </main>
+</div>
+
+<script>
+(function(){
+"use strict";
+/* =====================================================================
+   1. REFERENCE DATA (from 02_PRD v0.4)
+   ===================================================================== */
+const FR={
+'ONB-01':'No sign-up needed. First launch goes to 3 skippable questions.',
+'ONB-02':'Q1 "What are you studying?": pick 1–3, searchable.',
+'ONB-03':'Q2 "What are you looking for?": multi-select types.',
+'ONB-04':'Q3 "Which university?": optional, Skip / Not listed. Ranks, never limits.',
+'ONB-05':'Answers stored on the device, editable in Me, personalise Explore.',
+'ONB-06':'Google sign-in (only method), offered only at publish, back up, report or send. You join the leaderboard by publishing.',
+'ONB-07':'First sign-in creates a Tag: unique handle (suggested, editable) + emoji + colour.',
+'ONB-08':'Notes made as a guest are kept on sign-in and offered for backup.',
+'ONB-09':'Delete account in the app and via a web link. Remove resources or keep as "Deleted user".',
+'DOC-01':'Multi-page scan with the ML Kit Document Scanner. No camera permission.',
+'DOC-02':'Save sheet: Add to existing (most recent preselected) or New document. The target shows large (thumbnail + title) with the last 3 documents as one-tap chips. Toast: "Added 4 pages to MTH 101 notes · Undo · Move…". Folder / subject.',
+'DOC-03':'Add pages to any saved PDF, scanned or imported. New pages at the end; existing never altered.',
+'DOC-04':'Import PDFs and images from Files and the Android share sheet.',
+'DOC-05':'Compression ≈1600 px, ≤250 KB/page. Text mode ≤120 KB.',
+'DOC-06':'Saved locally first, works fully offline. Members back up in the background, Wi-Fi-only option.',
+'DOC-07':'Reorder, rotate, delete with undo. "Remove the pages I just added".',
+'DOC-08':'Rename, one level of folders, subject tag, sort, search by title.',
+'DOC-09':'Export or share as a PDF via the Android share sheet.',
+'EXP-01':'Explore home: search, Fresher shelf, For you, Popular this week, New.',
+'EXP-02':'Search title, normalised course code, subject, university, handle. University ranks higher, never restricts.',
+'EXP-03':'Filters: type, subject, university, level, year.',
+'EXP-04':'Resource detail: 3-page preview, metadata, licence, uploader, pages, file size, downloads, date.',
+'EXP-05':'Download without an account. Opens in the viewer and stays offline.',
+'EXP-06':'Saved: guests on the device, members across devices.',
+'EXP-07':'Tap an uploader to see their public profile.',
+'PUB-01':'Publish to community from any document. Guests sign in here. Back to private in one tap.',
+'PUB-02':'Types: Past questions, Lecture notes, Study materials, Textbook, Other.',
+'PUB-03':'Title + subject required. Course code + university required for Past questions.',
+'PUB-04':'Textbook needs a licence + source link. Always reviewed.',
+'PUB-05':'One confirmation tick + personal-info reminder. No other step.',
+'PUB-06':'The public version is a snapshot. "Update published version" makes a new one.',
+'PUB-07':'Exact hash blocks and links the existing resource. Near-duplicate title warns.',
+'PUB-08':'Status shown: In review, Live, Hidden, Removed (with reason). A push for each status change ("Your MTH 101 notes are live" / "needs a fix") plus a dot on the Me tab until seen.',
+'PUB-09':'20 publications per member per day. Uploads of ≤2 pages earn no points.',
+'PRF-01':'Public profile: handle, avatar, university, rank, points, resources, downloads, history.',
+'PRF-02':'Me: edit handle and avatar, my publications with status, interests, settings.',
+'PRF-03':'Real names and emails never shown publicly. Everything tied to the handle.',
+'PRF-06':'Alternate app icons in Settings › App icon (4–6, shared monochrome layer). Celebration icons are earned, never sold or tied to streaks. Launcher warning.',
+'LDB-01':'Global leaderboard. This month / All time.',
+'LDB-02':'1 point = live, not a duplicate, reviewed (or 7 clean days), opened by 5+ distinct people.',
+'LDB-03':'Append-only points ledger. Auditable and reversible. Removal removes the point.',
+'LDB-04':'Distinct openers per member or install ID. Farm-like installs excluded.',
+'LDB-05':'My rank in Me and pinned on the leaderboard ("You · #142").',
+'LDB-07':'Celebration tone. Contributor mark. "Helped 5 students" moment + optional push.',
+'SND-01':'Send from S12 or S32. Prefix handle search, up to 10, 140-char note. Guests sign in.',
+'SND-02':'Private document → read-only snapshot copy. Never public.',
+'SND-03':'Public resource → reference. "No longer available" if removed.',
+'SND-04':'Shared with me. First-time senders go to Requests (Accept / Decline / Block).',
+'SND-05':'Save to my Library: becomes the recipient\'s own document.',
+'SND-06':'FCM push for sends and requests, and for publication status changes. Permission is asked right after the Tag is created.',
+'SND-07':'"Who can send me files": Anyone / Only accepted / No one. Block list. Report a sender.',
+'SND-08':'30 sends a day, upload size limits, only members receive, unsend until saved.',
+'SND-09':'Private sends never earn points. Opens of a sent resource count normally.',
+'SHR-01':'Share a public resource link (WhatsApp first).',
+'SHR-02':'Web preview page (W01) with Open Graph tags, under 100 KB.',
+'SHR-03':'App Links open in the app. Install Referrer opens the resource after install.',
+'SHR-04':'Share private docs as a file, or send to a handle.',
+'MOD-01':'First 3 publications reviewed. Trusted go live. Textbooks always reviewed.',
+'MOD-02':'Members report a resource with a reason.',
+'MOD-03':'3 reports from distinct members auto-hide a resource.',
+'MOD-04':'Admin screens: review queue, reports, takedowns, ledger audit, catalogue.',
+'MOD-05':'Web takedown form. Hidden within 48 h.',
+'MOD-06':'Upheld report removes trust + that resource\'s points. 3 upheld suspend publishing.',
+'CLA-04':'Architecture only: stable IDs, owner-scoped API, consent model in the data.'
+};
+const FR_NONUI={'CLA-04':'Architecture only (no screen). Verified in engineering review, not in a flow.'};
+
+const AC={
+'AC-ONB-01':'Fresh install reaches Explore and downloads with no sign-in screen.',
+'AC-ONB-02/03/04':'Each question skippable; answers saved on device change "For you"; skip-all still shows Fresher shelf + Popular.',
+'AC-ONB-06':'Guest taps Publish / Back up / Report / Send → sign-in sheet; afterwards back in place and the action carries on.',
+'AC-ONB-07':'Handles unique ignoring case; taken flagged in 1 s with 3 alternatives; every profile has emoji + colour.',
+'AC-ONB-08':'Guest documents still there after sign-in, and backed up.',
+'AC-ONB-09':'After delete with "remove", private files purged in 24 h and resources say "No longer available".',
+'AC-DOC-01':'Scan opens ML Kit without a camera permission prompt.',
+'AC-DOC-02':'Save sheet preselects the most recently edited document.',
+'AC-DOC-02b':'Right after adding pages, [Move…] moves exactly those pages to another document in one step. Both documents stay valid and nothing is lost.',
+'AC-DOC-03a':'12-page scanned doc + 4 pages = 16 pages; pages 1–12 byte-identical.',
+'AC-DOC-03b':'Imported 30-page PDF + 2 scans = valid 32-page PDF; text layer kept.',
+'AC-DOC-05':'Standard ≤250 KB per A4 page; Text mode ≤120 KB; readable at 100%.',
+'AC-DOC-06':'Airplane mode: scan, add pages, reorder and export all work.',
+'AC-DOC-07':'"Remove these pages" right after adding restores the document exactly.',
+'AC-REL-01':'App killed mid-append → all new pages or none; never corrupt.',
+'AC-EXP-01':'Guest Explore shows the Fresher shelf with ≥10 courses at launch.',
+'AC-EXP-02':'"mth101", "MTH 101", "mth-101" give the same results; university changes order, not set.',
+'AC-EXP-04':'File size on every result row and the detail screen.',
+'AC-EXP-05':'Guest downloads a resource and it opens later with no network.',
+'AC-PUB-03':'Past question can\'t publish without course code + university.',
+'AC-PUB-04':'Textbook needs a licence; always reviewed, even from trusted.',
+'AC-PUB-05':'Publish disabled until the tick. No other step.',
+'AC-PUB-06':'Adding private pages after publishing doesn\'t change the public PDF.',
+'AC-PUB-07':'Byte-identical upload blocked with a link to the existing resource.',
+'AC-PUB-09':'21st publication in a day refused. ≤2-page resources never earn points.',
+'AC-PUB-10':'Publishing offline queues the submission and publishes automatically within 1 minute of reconnecting. Send is disabled offline, with the reason shown.',
+'AC-NOT-01':'The notification permission is asked right after Tag creation, never at cold start. A member who denies it still sees a Library badge for new items and a Me dot for publication updates.',
+'AC-LDB-01':'One global list; any university in the same ranking.',
+'AC-LDB-02':'4 openers = 0 points; 5th = +1 within 15 min; repeat opener counts once.',
+'AC-LDB-02b':'A resource still in review earns no points.',
+'AC-LDB-03':'Every points change has a ledger row; removal adds −1.',
+'AC-LDB-05':'A signed-in member always sees their pinned rank row.',
+'AC-LDB-07':'No copy about losing rank; "helped 5 students" within 15 min.',
+'AC-LDB-sec':'Points can\'t be written from the client (RLS).',
+'AC-SND-01':'"@to" lists matching handles within 1 s; handle, avatar, university only.',
+'AC-SND-02':'Private send makes a copy; sender\'s doc stays private; later pages don\'t change the copy.',
+'AC-SND-04':'First send from @ade lands in Requests; after Accept, next lands in Shared with me.',
+'AC-SND-07':'After block, sends never arrive. "No one" → "isn\'t accepting files".',
+'AC-SND-08':'31st send refused. Unsend removes an unsaved item.',
+'AC-SND-09':'Private sends never create a ledger row.',
+'AC-SHR-01/02':'Rich WhatsApp preview; W01 under 3 s on 3G, under 100 KB.',
+'AC-SHR-03':'Installed → link opens S32. After install from W01, the resource opens on first launch.',
+'AC-MOD-01':'First 3 go to review; after 3 approved and no upheld reports, live at once (not textbooks).',
+'AC-MOD-03':'Third distinct report hides the resource immediately.',
+'AC-MOD-05':'Takedown in A02 with 48 h timer; hiding removes it from search, W01 and new downloads.',
+'AC-MOD-06':'Upheld report reverses the point and trust; 3 upheld suspend publishing.',
+'AC-SEC-02':'Non-admins can\'t call admin endpoints.',
+'AC-PRF-06':'Alternate icon changes the launcher icon within 10 s, keeps data and sign-in, survives updates; themed mode shows the shared mark; a celebration icon can\'t be picked until earned, and once earned is never taken back.'
+};
+
+const SCREENS={
+S01:['Splash','First run',['—'],'Logo only, under 1 s'],
+S02:['Q1 Studying','First run',['—'],'"What are you studying?" Search + field chips. Pick 1–3. [Skip]'],
+S03:['Q2 Looking for','First run',['—'],'Type chips. [Skip]'],
+S04:['Q3 University','First run',['No match → "Not listed"'],'Search, "Not listed", [Skip]'],
+S05:['Sign-in sheet','First run',['Cancelled or failed → stay, inline error'],'Reason line + [Continue with Google]'],
+S06:['Create your Tag','First run',['Handle taken → suggest alternatives'],'Suggested handle, emoji grid + colour, live Tag preview, [Done]'],
+S10:['Library · Documents','Library',['Empty: "Scan your first class"'],'Folders row, documents, search, sort, [New folder], floating [Scan]'],
+S11:['Folder','Library',['Empty: "Move documents here"'],'Documents in the folder. Rename or delete.'],
+S12:['Document','Library',['New pages highlighted after adding','Large docs load in pages'],'Pages, floating [Add pages], [Publish], [Send to @handle] (off when offline), ⋯'],
+S13:['Edit pages','Library',['—'],'Grid: reorder, rotate, delete (undo)'],
+S14:['Library · Saved','Library',['Empty: "Save resources from Explore"'],'Saved resources'],
+S15:['Library · Downloads','Library',['Empty: "Downloads you make show up here, ready offline"'],'Offline copies, storage used, delete'],
+S16:['Library · Shared with me','Library',['Empty: "Files your friends send you land here"'],'Requests row, received items, [Save to my Library]'],
+S17:['Requests','Library',['Empty: hidden row'],'Sender, preview, [Accept] [Decline] ⋯ Block / Report'],
+S20:['Scanner','Capture',['Cancel → back, nothing saved','Play services missing → offer import'],'ML Kit system UI'],
+S21:['Save sheet','Capture',['Storage full → error, nothing lost'],'◉ Add to an existing document (target shown large + 3 recent chips) / ○ New, folder, subject, quality, [Save]'],
+S22:['Import','Capture',['Unsupported, corrupt or >50 MB → clear error'],'System picker or share intent → Save sheet'],
+S30:['Explore home','Explore',['Offline: cached shelves + banner'],'Search, Fresher shelf, For you, Popular, New, finish-questions card, floating [Scan]'],
+S31:['Results','Explore',['No results: "Nobody has shared this yet. Be the first"'],'Rows with size; filters'],
+S32:['Resource detail','Explore',['Hidden or removed → "No longer available"'],'Preview, metadata, uploader, [Download] [Save] [Share ▾] ⋯ Report'],
+S33:['Viewer','Explore',['Works offline once downloaded'],'Pinch zoom, page jump, share'],
+S34:['Report sheet','Explore',['Guests → sign-in sheet'],'Reasons + note → thanks'],
+S40:['Publish sheet','Publish',['Duplicate → link','Rate limit reached','Required field missing'],'Type, fields, licence, one tick, [Publish]'],
+S41:['Published','Publish',['Offline or failed → "Queued. Publishes when you\'re back online"'],'Live / In review / Queued + how points work'],
+S42:['Send sheet','Publish',['No match','Recipient not accepting','Daily limit'],'Handle search, up to 10, note, [Send]'],
+S43:['Sent','Publish',['—'],'Toast "Sent to @tolu · [Unsend]"'],
+S50:['Leaderboard','Leaderboard',['Guest: "You join by publishing" + [Go to Library]','Empty month: "Be first this month"'],'"Top contributors" heading, This month / All time, top 3, list, pinned "You"'],
+S51:['How points work','Leaderboard',['—'],'Qualifying + anti-gaming rules'],
+S60:['Me','Me',['Guest: sign-in card + interests + settings','Offline publish: "Waiting to upload"','Dot on the Me tab after a publication status change'],'Tag, rank, my publications, interests, settings, admin Review'],
+S61:['Public profile','Me',['No live resources: "Nothing published yet"'],'Avatar, handle, rank, points, downloads, history'],
+S62:['Settings','Me',['Celebration icon not yet earned → shows how to earn it'],'App icon grid + launcher note, who can send me files, blocked, Wi-Fi backup, text mode, storage, sign out, delete'],
+S63:['Delete account','Me',['—'],'Remove / keep as "Deleted user", type DELETE'],
+A01:['Review queue','Admin',['—'],'Oldest first, textbook licence flags, approve / reject / edit'],
+A02:['Reports + takedowns','Admin',['—'],'Grouped by resource, 48 h timers, hide / remove / dismiss'],
+A03:['Points audit','Admin',['—'],'Opener mix, ledger, reverse / suspend'],
+A04:['Catalogue','Admin',['—'],'Subjects, universities, "Not listed" queue'],
+W01:['Share preview /r/<slug>','Web',['Resource hidden → "No longer available" (assumed)'],'Title, type, thumbnail, size, handle, [Open in Plix] [Get it on Google Play]'],
+W02:['Takedown form','Web',['—'],'Name, email, role, link, statement, declaration'],
+W03:['Account deletion','Web',['—'],'Google sign-in → delete']
+};
+const SYSNAMES={'X.home':'Android home screen','X.google':'Google account picker','X.files':'Android file picker','X.share':'Android share sheet','X.whatsapp':'WhatsApp chat','X.play':'Google Play listing','X.push':'Notification shade','X.perm':'Android 13 permission dialog'};
+
+/* =====================================================================
+   2. WIREFRAME PRIMITIVES
+   ===================================================================== */
+const X='<svg viewBox="0 0 10 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0L10 10M10 0L0 10" stroke="#c9c9c9" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>';
+const thumb=(c='',extra='')=>`<span class="w-th ${c}" ${extra}>${X}</span>`;
+const hb=(hot,inner,cls='')=>`<button type="button" class="hs ${cls}" data-hot="${hot}">${inner}</button>`;
+const B=(hot,label,k='pri')=>{const cls='w-btn '+k.split(' ').map(x=>'w-'+x).join(' ');return hot?hb(hot,label,cls):`<span class="${cls}">${label}</span>`;};
+const bar=(title,back='back',right='')=>`<div class="w-bar">${back?hb(back,'←','w-ic'):'<span class="w-ic" aria-hidden="true">←</span>'}<div class="w-bar-t">${title}</div><div class="w-bar-r">${right}</div></div>`;
+const bar0=(title,right='')=>`<div class="w-bar"><div class="w-bar-t" style="padding-left:6px">${title}</div><div class="w-bar-r">${right}</div></div>`;
+const lines=(n=6)=>Array.from({length:n},(_,i)=>`<span class="w-ln" style="width:${[82,64,74,58,88,50][i%6]}%"></span>`).join('');
+const row=(hot,t,m='',o={})=>{const inner=`${o.av?`<span class="w-av">${o.av}</span>`:(o.th===false?'':thumb('w-th-row'))}<span class="w-row-tx"><span class="w-row-t">${t}</span>${m?`<span class="w-row-m">${m}</span>`:''}</span>${o.r?`<span class="w-row-r">${o.r}</span>`:''}`;return hot?hb(hot,inner,'w-row'):`<div class="w-row">${inner}</div>`;};
+const chips=(arr,on=[])=>`<div class="w-chips">${arr.map(c=>Array.isArray(c)?hb(c[1],c[0],'w-chip'+(on.includes(c[0])?' on':'')):`<span class="w-chip ${on.includes(c)?'on':''}">${c}</span>`).join('')}</div>`;
+const field=(l,v,o={})=>{const inner=`<span class="l">${l}</span><span class="v">${v||'&nbsp;'}</span>${o.err?`<span class="e">${o.err}</span>`:''}${o.ok?`<span class="ok">${o.ok}</span>`:''}`;return o.hot?hb(o.hot,inner,'w-field'+(o.err?' bad':'')):`<div class="w-field${o.err?' bad':''}">${inner}</div>`;};
+const radio=(label,on,hot,off)=>{const inner=`<i></i><span>${label}</span>`;const c='w-radio'+(on?' on':'')+(off?' off':'');return hot?hb(hot,inner,c):`<div class="${c}">${inner}</div>`;};
+const sheet=h=>`<div class="w-dim"></div><div class="w-sheet"><div class="w-grab"></div>${h}</div>`;
+const dlg=(t,b,a)=>`<div class="w-dim"></div><div class="w-dlg" role="dialog"><div class="w-dlg-t">${t}</div>${b}<div class="w-dlg-a">${a}</div></div>`;
+const toast=(t,a='',nonav)=>`<div class="w-toast${nonav?' nonav':''}"><span>${t}</span><span>${a}</span></div>`;
+const banner=t=>`<div class="w-banner">${t}</div>`;
+const OFF='Offline: your documents and downloads still work';
+const libTabs=(a,badge)=>`<div class="w-tabs">${[['docs','Documents'],['shared','Shared with me'],['saved','Saved'],['downloads','Downloads']].map(([k,l])=>hb('tab-'+k,l+(k==='shared'&&badge?'<i class="w-dot" aria-label="new"></i>':''),'w-tab'+(k===a?' on':''))).join('')}</div>`;
+const shelf=(t,hot,names)=>`<div class="w-sec-t">${t}</div><div class="w-shelf">${names.map((n,i)=>{const inner=`${thumb('w-th-card')}<span class="w-card-t">${n}</span>`;return i===0&&hot?hb(hot,inner,'w-card'):`<div class="w-card">${inner}</div>`;}).join('')}</div>`;
+const pages=(n,hl)=>`<div class="w-grid">${Array.from({length:n},()=>thumb('w-th-pg'+(hl?' hl':''))).join('')}</div>`;
+
+/* =====================================================================
+   3. VIEWS (wireframes). r(p) returns body html or [body, overlay]
+   ===================================================================== */
+const V={};
+const view=(k,s,st,nav,r)=>{V[k]={s,st,nav,r};};
+
+view('X.home','SYS',p=>p.menu?'Long-press app shortcuts':'Android home screen',null,p=>{const body=`<div class="w-home">${['Clock','Photos','WhatsApp','Files','Chrome','Play Store','Camera'].map(a=>`<div class="w-app"><span class="w-app-i"></span>${a}</div>`).join('')}${hb('icon','<span class="w-app-i w-app-plix">P</span>Plix','w-app')}</div>`;return p.menu?[body,`<div class="w-dim"></div><div class="w-pop">${row('scan','Scan','Opens the scanner straight away',{th:false})}${row('addpages','Add pages to MTH 101 notes','Scanner, then adds to your last document',{th:false})}</div>`]:body;});
+
+view('S01','S01','Default',null,()=>hb('auto','<span class="w-logo">Plix</span><span class="w-cap">Logo only · moves on in under 1 s (tap to continue)</span>','w-splash'));
+
+const qFoot=(p)=>`<div class="w-foot">${p.edit?'<span></span>':B('skip','Skip','txt')}${B('next',p.edit?'Next':'Continue')}</div>`;
+view('S02','S02',p=>p.edit?'Edit mode (from Me)':'Default',null,p=>`${p.edit?bar('Your interests',null):'<div class="w-steps">1 of 3</div>'}<div class="w-pad"><h3 class="w-h">What are you studying?</h3><p class="w-sub">Pick 1–3. This shapes "For you".</p>${field('','Search fields and subjects')}${chips(['Computer Science','Medicine','Law','Engineering','Economics','Pharmacy','Accounting','Mass Comm'],['Engineering','Economics'])}</div>${qFoot(p)}`);
+view('S03','S03',p=>p.edit?'Edit mode':'Default',null,p=>`${p.edit?bar('Your interests',null):'<div class="w-steps">2 of 3</div>'}<div class="w-pad"><h3 class="w-h">What are you looking for?</h3><p class="w-sub">Pick any.</p>${chips(['Past questions','Lecture notes','Textbooks','Study materials'],['Past questions','Lecture notes'])}</div>${qFoot(p)}`);
+view('S04','S04',p=>p.edit?'Edit mode':'Default',null,p=>`${p.edit?bar('Your interests',null):'<div class="w-steps">3 of 3</div>'}<div class="w-pad"><h3 class="w-h">Which university?</h3><p class="w-sub">Optional. Used to rank results, never to limit them.</p>${field('','Search universities')}</div>${row('next','Obafemi Awolowo University','OAU · Ile-Ife',{th:false,r:'Pick'})}${row(null,'University of Lagos','UNILAG',{th:false})}${row(null,'Federal University of Technology, Akure','FUTA',{th:false})}${row(p.edit?null:'notlisted','Not listed','Type your university\'s name',{th:false,r:'›'})}<div class="w-foot">${p.edit?'<span></span>':B('skip','Skip','txt')}<span></span></div>`);
+
+const REASON={Publish:'Publishing needs a Tag so people know who helped. Exploring and downloading never need one.',Report:'Reports come from members so they can\'t be spammed.',Send:'Sending needs a Tag so the other person knows it\'s you.','Back up':'Back up your notes so a new phone doesn\'t lose them.'};
+view('S05','S05',p=>(p.err?'Failed / cancelled · ':'')+'Reason: '+(p.reason||'Publish'),null,p=>[lines(9),sheet(`<h3 class="w-h">${p.reason||'Publish'} with Google</h3><p class="w-sub">${REASON[p.reason||'Publish']}</p>${p.err?'<p class="w-err">Sign-in didn\'t finish. Nothing was lost. Try again.</p>':''}${B('google','Continue with Google','pri blk')}${B('cancel','Not now','txt blk')}`)]);
+
+view('X.google','SYS','Google account picker',null,()=>[lines(9),dlg('Choose an account','<p class="w-sub">to continue to Plix</p>'+row('acct','Ade O.','ade.o@gmail.com',{av:'A'})+row(null,'Add another account','',{th:false}),B('cancel','Cancel','txt'))]);
+
+view('S06','S06',p=>p.taken?'Handle taken':p.edit?'Edit mode (from Me)':'Default',null,p=>`${bar(p.edit?'Edit your Tag':'Create your Tag',null)}<div class="w-pad"><div class="w-tagc"><span class="w-av w-av-lg">A</span><div><b>${p.taken?'@ade':'@ade.builds'}</b><span>Your Tag: handle + emoji + colour. Your name and email are never shown.</span></div></div>${field('Handle',p.taken?'@ade':'@ade.builds',{hot:'handle',err:p.taken?'@ade is taken':null,ok:p.taken?null:'Available'})}${p.taken?'<p class="w-sub">Try one of these:</p>'+chips([['@ade.notes','alt'],['@ade_101','alt'],['@adeoau','alt']]):''}<div class="w-sec-t" style="padding-left:0">Emoji</div><div class="w-emo">${Array.from({length:12},(_,i)=>`<i class="${i===2?'on':''}"></i>`).join('')}</div><div class="w-sec-t" style="padding-left:0">Colour</div><div class="w-sw">${['#222','#555','#888','#aaa','#ccc','#eee'].map(c=>`<i style="background:${c}"></i>`).join('')}</div></div><div class="w-foot"><span></span>${B(p.taken?null:'done',p.edit?'Save':'Done','pri'+(p.taken?' dis':''))}</div>`);
+
+const docRows=p=>`${row('doc','MTH 101 notes','16 pages · 3.4 MB · edited 10:02',{r:p.sync?'synced':''})}${row(p.sync?'retry':null,'CHM 101 practicals','8 pages · 1.6 MB · yesterday',{r:p.sync?'⚠ retry':(p.off?'':'')})}${row(null,'GST 111 essay draft','3 pages · 0.6 MB · Mon',{r:p.sync?'◷ waiting':''})}`;
+view('S10','S10',p=>p.empty?'Empty':p.folderOnly?'Empty, with one empty folder':p.backup?'Guest, backup card (3+ docs)':p.badge?'Badge on Shared with me':p.off?'Offline':p.sync?'Sync states':'With documents','library',p=>{
+  let main;
+  const empty=`<div class="w-empty">${thumb('w-th-ill')}<h3 class="w-h">Scan your first class</h3><p class="w-sub">One document per subject. Add pages after every class.</p><div class="w-row-b">${B('scan','Scan')}${B('import','Import','sec')}</div></div>`;
+  if(p.empty) main=`<div class="w-folders" style="padding:8px 16px">${B('newfolder','+ New folder','sec sm')}</div>${empty}`;
+  else if(p.folderOnly) main=`<div class="w-sec-t">Folders</div><div style="padding:0 16px;display:flex;gap:8px">${B(null,'▭ MTH 101 · empty','sec sm')}</div>${empty}`;
+  else main=`${p.backup?`<div class="w-cardbox"><b>Back up your 3 notes</b><p class="w-sub">Free with Google. Never required.</p><div class="w-row-b">${B('backup','Back up','pri sm')}${B('dismiss','Not now','txt sm')}</div></div>`:''}<div class="w-sec-t">Folders</div><div style="padding:0 16px;display:flex;gap:8px;flex-wrap:wrap">${B('folder','▭ MTH 101','sec sm')}${B('newfolder','+ New folder','sec sm')}</div><div class="w-sec-t">Documents · Recent ▾</div>${docRows(p)}`;
+  return `${p.off?banner(OFF):''}${bar0('Library',B('search','⌕','sec ic')+B('import','Import','txt sm'))}${libTabs('docs',p.badge)}${main}`;
+});
+view('S11','S11',p=>p.empty?'Empty':'With documents',null,p=>`${bar('MTH 101','back',B('rename','⋯','sec ic'))}${p.empty?`<div class="w-empty">${thumb('w-th-ill')}<h3 class="w-h">Move documents here</h3><p class="w-sub">Open a document › ⋯ › Move to folder</p></div>`:row('doc','MTH 101 notes','16 pages · 3.4 MB')+row(null,'MTH 101 tutorial sheets','6 pages · 1.1 MB')}`);
+
+const s12body=p=>{const n=p.pages||12;const size=n>=32?'6.1 MB':n>12?'3.4 MB':'2.6 MB';
+  let pg;
+  if(n===32) pg=`<div class="w-div"><span>Imported · 30 pages</span></div>${pages(8)}<div class="w-div"><span>+ 22 more</span></div><div class="w-div"><span>Today 11:20 · 2 pages</span></div>${pages(2,true)}`;
+  else pg=`<div class="w-div"><span>Tue 9:00 · 12 pages</span>${B('editpages','Edit pages','txt sm')}</div>${pages(12)}${n>12?`<div class="w-div"><span>Tue 10:00 · 4 pages${p.hl?' · just added':''}</span></div>${pages(4,p.hl)}`:''}`;
+  return `${p.off?banner(OFF):''}${bar(p.own?'MTH 101 notes':'MTH 101 notes','back',B('more','⋯','sec ic'))}<div class="w-pad" style="padding-bottom:0"><p class="w-sub">${n} pages · ${size} · ${p.off?'on this phone':'on this phone + backed up'}${p.pub?' · <b>Published</b>':''}</p>${p.own?'<p class="w-sub">Saved from @ade. It\'s your own document now.</p>':''}</div>${p.pub?`<div class="w-cardbox"><b>Published version · Live</b><p class="w-sub">Snapshot of 16 pages from 14 Oct. Pages you add stay private until you update.</p><div class="w-row-b">${B('update','Update published version','sec sm')}${B('private','Make private','txt sm')}</div></div>`:''}<div class="w-actions">${B('publish','Publish to community','pri')}${B(p.off?null:'send','Send to @handle','sec'+(p.off?' dis':''))}</div>${p.off?'<p class="w-sub" style="padding:0 16px">Send needs a connection. Publish is queued and goes out when you\'re back online.</p>':''}${pg}`;};
+view('S12','S12',p=>p.add?'Add pages menu':p.more?'⋯ menu':p.toast?'Pages just added (highlighted + toast: Undo · Move…)':p.moved?'New pages moved to another document':p.removed?'New pages removed':p.pub?'Has a published version':p.off?'Offline':p.own?'Received, saved to my Library':(p.pages||12)+' pages',null,p=>{
+  let o='';
+  if(p.toast) o=toast('Added 4 pages to MTH 101 notes',B('undo','Undo','tlink')+B('movepages','Move…','tlink'),1);
+  if(p.moved) o=toast('Moved 4 pages to CHM 101 practicals',B(null,'Undo','tlink'),1);
+  if(p.removed) o=toast('Removed the 4 new pages. Back to 12.','',1);
+  if(p.add) o=sheet(`<h3 class="w-h">Add pages to MTH 101 notes</h3><p class="w-sub">New pages go at the end. Existing pages never change.</p>${row('scan','Scan pages','Opens the scanner',{th:false})}${row('import','Import PDF or images','From Files',{th:false})}`);
+  if(p.more) o=sheet(`${row('rename','Rename','',{th:false})}${row('move','Move to folder','',{th:false})}${row('subject','Subject','Mathematics',{th:false})}${row('export','Export PDF','Android share sheet',{th:false})}${row('share','Share file','',{th:false})}${row('delete','Delete','',{th:false})}`);
+  return [s12body(p),o];
+});
+view('S13','S13',p=>p.undo?'Page deleted (undo snackbar)':'Default',null,p=>[`${bar('Edit pages',null,B('done','Done','txt'))}<p class="w-sub" style="padding:0 16px">Drag to reorder. Tap a page for tools.</p><div class="w-grid-pg">${Array.from({length:p.undo?15:16},(_,i)=>`<div>${thumb(i===6&&!p.undo?'sel':'')}<span class="w-pgnum">${i+1}</span></div>`).join('')}</div><div class="w-row-b" style="padding:0 16px">${B('rotate','Rotate p.7','sec sm')}${B('delete','Delete p.7','sec sm')}</div>`,p.undo?toast('Page 7 deleted',B('undo','Undo','tlink'),1):'']);
+view('S14','S14',p=>p.empty?'Empty':'With items','library',p=>`${bar0('Library')}${libTabs('saved')}${p.empty?`<div class="w-empty">${thumb('w-th-ill')}<h3 class="w-h">Save resources from Explore</h3><p class="w-sub">Tap Save on anything useful. It stays here.</p></div>`:row('item','MTH 101 Past questions 2019–2023','<span class="w-type">PQ</span>18 pages · 2.1 MB · saved on this phone')+row(null,'CSC 101 Intro notes','<span class="w-type">LN</span>40 pages · 6.0 MB')}`);
+view('S15','S15',p=>p.empty?'Empty':p.off?'Offline':'With downloads','library',p=>`${p.off?banner(OFF):''}${bar0('Library')}${libTabs('downloads')}${p.empty?`<div class="w-empty">${thumb('w-th-ill')}<h3 class="w-h">Nothing downloaded yet</h3><p class="w-sub">Downloads you make show up here, ready offline.</p></div>`:`<p class="w-sub" style="padding:8px 16px 0">Using 48 MB on this phone</p>${row('item','MTH 101 Past questions 2019–2023','18 pages · 2.1 MB · ready offline')}${row(null,'CHM 101 Lab manual','22 pages · 3.0 MB · ready offline')}<div style="padding:4px 16px">${B('delete','Delete a download','txt sm')}</div>`}`);
+view('S16','S16',p=>p.empty?'Empty (Requests row hidden)':'With a request + items','library',p=>`${bar0('Library')}${libTabs('shared')}${p.empty?`<div class="w-empty">${thumb('w-th-ill')}<h3 class="w-h">Files your friends send you land here</h3><p class="w-sub">Only people with a Tag can send to you.</p></div>`:`${row('requests','Requests · 1','@ade wants to send you a file',{th:false,r:'›'})}<div class="w-sec-t">Received</div>${row('item','MTH 101 notes','@ade · "for tomorrow\'s test" · 16 pages · 3.4 MB · 2 min',{av:'A'})}<div style="padding:4px 16px 10px 58px">${B('save','Save to my Library','sec sm')}</div>${row('gone','PHY 101 past questions','@kemi · public resource · No longer available',{av:'K'})}`}`);
+view('S17','S17',p=>p.more?'⋯ Block / Report':'One request',null,p=>[`${bar('Requests',null)}<div class="w-req"><div class="w-req-h"><span class="w-av">A</span><span><b>@ade</b> · OAU wants to send you a file</span></div>${thumb('w-th-prev')}<b>MTH 101 notes</b><p class="w-sub">16 pages · 3.4 MB · "for tomorrow's test"</p><div class="w-row-b">${B('accept','Accept')}${B('decline','Decline','sec')}${B('more','⋯','sec')}</div></div>`,p.more?sheet(row('block','Block @ade','Future sends fail quietly',{th:false})+row('report','Report @ade','Goes to the Plix team',{th:false})):'']);
+
+view('S20','S20',p=>p.noplay?'Play services missing':'Scanning',null,p=>[`<div class="w-cam"><div class="w-cam-top">${B('cancel','✕','sec ic')}<span>Google document scanner (system UI)</span></div><div class="w-cam-view"><span class="w-cam-page"></span></div><div class="w-cam-bot"><span>${p.n||4} pages</span><span class="w-shutter"></span>${B('done','Save','sec')}</div></div>`,p.noplay?dlg('Scanner not available','<p class="w-sub">Google Play services is missing or out of date on this phone.</p>',B('cancel','Cancel','txt')+B('import','Import a PDF instead','txt')):'']);
+
+view('S21','S21',p=>p.full?'Storage full':p.max?'Would exceed 300 pages (assumed)':p.fixed?'From the shortcut: target fixed':p.target?'Another recent chip picked':({first:'First save: New document only',append:'Add to existing (preselected)',new:'New document chosen',import:'Import: add to existing',importnew:'Import: new document'})[p.mode||'append'],null,p=>{
+  const m=p.mode||'append';const imp=m.startsWith('import');
+  const title=imp?'Save past-q.pdf · 30 pages':`Save ${p.n||4} pages`;
+  let body;
+  if(p.full) body=`<p class="w-err">Phone storage is full. Your scan is kept here. Free up space and try again.</p>${B('retry','Try again','pri blk')}${B('cancel','Cancel','txt blk')}`;
+  else if(p.max) body=`<p class="w-err">"MTH 101 notes" would reach 312 pages. A document holds up to 300.</p>${B('toggle','Save as a new document','pri blk')}${B('cancel','Cancel','txt blk')}`;
+  else {
+    const addOn=(m==='append'||m==='import');
+    const tgt=p.target||'MTH 101 notes';
+    const meta={'MTH 101 notes':'12 pages · most recent','CHM 101 practicals':'8 pages · yesterday','GST 111 essay draft':'3 pages · Mon'}[tgt];
+    const card=`<div class="w-tgt">${thumb('w-th-row')}<span><span class="w-sub">${imp?'Adding to':`Adding ${p.n||4} pages to`}</span><b>${tgt}</b><span class="w-sub">${meta}</span></span></div>`;
+    const other=tgt==='MTH 101 notes'?'CHM 101 practicals':'MTH 101 notes';
+    const chp=['MTH 101 notes','CHM 101 practicals','GST 111 essay draft'].map(t=>t===tgt?`<span class="w-chip on">${t}</span>`:t===other?hb('chip',t,'w-chip'):`<span class="w-chip">${t}</span>`).join('');
+    const r1=m==='first'?radio('Add to an existing document · none yet',false,null,true):radio('Add to an existing document',addOn,addOn?null:'toggle');
+    const r2=radio('New document',!addOn,(addOn&&m!=='first')?'toggle':null);
+    const target=(addOn&&m!=='first')?(p.fixed?card+'<p class="w-sub">From your home-screen shortcut.</p>':card+`<div class="w-sec-t" style="padding-left:0">Recent</div><div class="w-chips">${chp}</div>`):'';
+    body=`${p.fixed?'':r1}${target}${p.fixed?'':r2}${!addOn?field('Title',m==='first'?'MTH 101 notes':imp?'past-q':'Notes · Tue 10:00'):''}<div class="w-two">${field('Folder','MTH 101 ▾')}${field('Subject','Mathematics ▾')}</div>${imp?'<p class="w-sub">Imported pages are kept as they are.</p>':`<div class="w-chips"><span class="w-chip on">Standard · ≤250 KB/page</span><span class="w-chip">Text mode · ≤120 KB</span></div>`}<p class="w-sub">≈ ${imp?'4.2':'1.0'} MB · saved on this phone</p>${B('save','Save','pri blk')}`;
+  }
+  return [lines(10),sheet(`<h3 class="w-h">${title}</h3>${body}`)];
+});
+view('S22','S22',p=>p.err?'Unsupported / corrupt / too big':'Preparing file',null,p=>[lines(10),p.err?dlg('Can\'t import this file','<p class="w-sub">It may be damaged, password-protected, not a PDF or image, or over 50 MB / 300 pages.</p>',B('cancel','Cancel','txt')+B('pick','Choose another','txt')):dlg('Importing past-q.pdf','<p class="w-sub">30 pages · 4.2 MB</p><span class="w-ln" style="margin:8px 0;width:100%;background:#1a1a1a"></span>',B('continue','Continue','txt'))]);
+view('X.files','SYS','Android file picker',null,()=>`${bar0('Open from',B('cancel','Cancel','txt sm'))}<div class="w-sec-t">Recent</div>${row('pick','past-q.pdf','4.2 MB · Downloads')}${row(null,'IMG_2031.jpg','1.8 MB · Camera')}${row(null,'WhatsApp Documents','Folder',{th:false})}`);
+view('X.share','SYS','Android share sheet',null,p=>[lines(10),sheet(`<p class="w-sub">${p.file?'MTH 101 notes.pdf · 3.4 MB':'"MTH 101 past questions on Plix" https://&lt;domain&gt;/r/mth101-pq-2023'}</p><div class="w-home" style="background:none;padding:8px 0">${hb('whatsapp','<span class="w-app-i"></span>WhatsApp','w-app')}<div class="w-app"><span class="w-app-i"></span>Telegram</div><div class="w-app"><span class="w-app-i"></span>Gmail</div>${hb('plix','<span class="w-app-i w-app-plix">P</span>Plix','w-app')}<div class="w-app"><span class="w-app-i"></span>Drive</div><div class="w-app"><span class="w-app-i"></span>Copy</div></div>`)]);
+view('X.whatsapp','SYS','WhatsApp chat',null,p=>`${bar('Study group · MTH 101',null)}<div class="w-chat">${p.mode==='doc'?`<div class="w-bubble">${row(null,'CHM 101 practical manual.pdf','4.2 MB · 30 pages',{th:true})}<div style="padding:6px">${B('share','Long-press › Share','sec sm')}</div></div>`:`<div class="w-bubble" style="margin-left:16px;margin-right:50px">past qs for tomorrow 👇</div>${hb('link',`${thumb('w-th-card')}<b>MTH 101 Past questions 2019–2023</b><br><span class="w-sub">Plix · 18 pages · 2.1 MB · shared by @ade</span><br><span class="w-sub">https://&lt;domain&gt;/r/mth101-pq-2023</span>`,'w-bubble')}`}</div>`);
+view('X.play','SYS','Google Play listing',null,()=>`${bar('Google Play',null)}<div class="w-pad"><div class="w-tagc"><span class="w-app-i w-app-plix">P</span><div><b>Plix: Scan, Stack, Share Notes</b><span>Free · no ads</span></div></div>${B('install','Install','pri blk')}<p class="w-sub">After install, Plix opens the shared resource (Install Referrer).</p>${lines(4)}</div>`);
+view('X.push','SYS','Notification',null,p=>`<div class="w-shade"><div class="t">10:41</div>${hb('notif',`<small>Plix · now</small>${p.text}`,'w-notif')}</div>`);
+view('X.perm','SYS','Notification permission',null,()=>[lines(10),dlg('Allow Plix to send you notifications?','<p class="w-sub">Get told when someone sends you a file, or when your notes help people or change status. Asked right after your Tag is created.</p>',B('deny','Don\'t allow','txt')+B('allow','Allow','txt'))]);
+
+view('S30','S30',p=>p.firstoff?'Offline on first open':p.off?'Offline (cached shelves)':p.toast?'After account deletion (guest)':p.card?'With "Finish setting up" card':'Default','explore',p=>{
+  if(p.firstoff) return `<div class="w-pad" style="padding-top:12px"><div class="w-search">⌕ Search notes, past questions, MTH 101</div></div><div class="w-empty">${thumb('w-th-ill')}<h3 class="w-h">Connect to explore</h3><p class="w-sub">The library needs a connection the first time. Scanning works offline.</p><div class="w-row-b">${B('retry','Retry')}${B('scan','Scan notes','sec')}</div></div>`;
+  const h=p.off?'cached':'fresher';const sfx=p.off?' · saved earlier':'';
+  return [`${p.off?banner(OFF):''}<div class="w-pad" style="padding-top:12px">${hb('search','⌕ Search notes, past questions, MTH 101','w-search')}</div>${p.card?`<div class="w-cardbox"><b>Finish setting up</b><p class="w-sub">3 quick questions make "For you" better.</p><div class="w-row-b">${B('finish','Answer','sec sm')}</div></div>`:''}${shelf('Fresher shelf · 100-level courses'+sfx,h,['MTH 101','CHM 101','GST 111'])}${shelf('For you'+sfx,null,['ECO 101 notes','CSC 101 PQ','ENG 101'])}${shelf('Popular this week'+sfx,null,['PHY 101 PQ','BIO 101','MTH 102'])}${shelf('New',null,['STA 111','LAW 101','PHM 101'])}`,p.toast?toast(p.toast):''];
+});
+const res=(hot,t,m,ty)=>row(hot,t,`<span class="w-type">${ty}</span>${m}`);
+view('S31','S31',p=>p.empty?'No results':p.filter?'Filters sheet':p.course?'Course from Fresher shelf':'Results','explore',p=>{
+  const top=`<div class="w-pad" style="padding-top:12px">${bar0('',' ').slice(0,0)}<div class="w-search" style="color:#1a1a1a">⌕ ${p.empty?'phy 999':p.course?'MTH 101':'mth101'}</div><div class="w-chips">${B('filter','Filters','sec sm')}<span class="w-chip">Type ▾</span><span class="w-chip">Subject ▾</span><span class="w-chip">University ▾</span><span class="w-chip">Level ▾</span><span class="w-chip">Year ▾</span></div></div>`;
+  if(p.empty) return top+`<div class="w-empty">${thumb('w-th-ill')}<h3 class="w-h">Nobody has shared this yet. Be the first.</h3><p class="w-sub">No results for "phy 999".</p><div class="w-row-b">${B('scan','Scan')}${B('import','Import','sec')}</div></div>`;
+  const list=`<p class="w-sub" style="padding:0 16px">24 results · OAU first (your university)</p>${res('result','MTH 101 Past questions 2019–2023','OAU · 18 pages · 2.1 MB · @ade','PQ')}${res(null,'MTH 101 Lecture notes, weeks 1–6','UNILAG · 42 pages · 5.0 MB · @kemi','LN')}${res(null,'Calculus I (open textbook)','CC BY · 870 pages · 48 MB · @plix','TB')}${res(null,'MTH 101 tutorial answers','FUTA · 9 pages · 1.2 MB · @zainab','SM')}`;
+  return [top+list,p.filter?sheet(`<h3 class="w-h">Filters</h3><div class="w-sec-t" style="padding-left:0">Type</div>${chips(['Past questions','Lecture notes','Study materials','Textbook','Other'],['Past questions'])}<div class="w-sec-t" style="padding-left:0">University</div>${chips(['Any','OAU','UNILAG','FUTA'],['Any'])}<div class="w-sec-t" style="padding-left:0">Level · Year</div>${chips(['100','200','2023','2022'],['100'])}${B('apply','Show 12 results','pri blk')}${B('clear','Clear all','txt blk')}`):''];
+});
+view('S32','S32',p=>p.gone?'No longer available':p.share?'Share ▾ menu':p.more?'⋯ menu':p.dl?'Downloaded':p.off?'Offline (download disabled)':p.guest?'Guest, first launch from a link':'Default',null,p=>{
+  if(p.gone) return `${bar('','back')}<div class="w-empty">${thumb('w-th-ill')}<h3 class="w-h">No longer available</h3><p class="w-sub">This resource was removed or hidden.</p>${B('explore','Back to Explore','sec')}</div>`;
+  const dlb=p.dl?B('open','Open'):p.off?B(null,'Download · needs a connection','pri dis'):B('download','Download · 2.1 MB');
+  const body=`${p.off?banner(OFF):''}${bar('','back',B('more','⋯','sec ic'))}<div class="w-shelf">${thumb('w-th-card')}${thumb('w-th-card')}${thumb('w-th-card')}</div><p class="w-sub" style="padding:0 16px">Preview · 3 of 18 pages</p><div class="w-pad"><span class="w-type">Past questions</span><h3 class="w-h">MTH 101 Past questions 2019–2023</h3>${hb('uploader','<span class="w-av">A</span> @ade.builds · #142','w-chip')}</div><div class="w-meta"><div><span>Subject</span><br>Mathematics</div><div><span>Course</span><br>MTH 101</div><div><span>University</span><br>OAU</div><div><span>Level · Year</span><br>100 · 2023</div><div><span>Size</span><br>2.1 MB · 18 pages</div><div><span>Downloads</span><br>1,204 · 12 Oct</div></div><div class="w-actions">${dlb}${B('save',p.saved?'Saved':'Save','sec')}${B('share','Share ▾','sec')}</div>`;
+  let o='';
+  if(p.share) o=sheet(row('link','Share link','WhatsApp first',{th:false})+row('send','Send to @handle','Inside Plix',{th:false}));
+  if(p.more) o=sheet(row('report','Report','Sold material, personal info, wrong details…',{th:false}));
+  return [body,o];
+});
+view('S33','S33',p=>p.off?'Offline copy':'Default',null,p=>`${bar('MTH 101 Past questions','back',B('share','Share','txt sm'))}<div class="w-pad">${thumb('w-th-pg')}</div><div class="w-row-b" style="padding:0 16px;justify-content:space-between"><span class="w-sub">3 / 18${p.off?' · offline copy':''}</span>${B('jump','Go to page','txt sm')}</div>`);
+view('S34','S34',p=>p.thanks?'Thanks':'Reasons',null,p=>[s32mini(),sheet(p.thanks?`<h3 class="w-h">Thanks</h3><p class="w-sub">The Plix team will look at it. Three reports hide a resource until it's reviewed.</p>${B('done','Done','pri blk')}`:`<h3 class="w-h">Report this resource</h3>${['Sold or copyrighted material','Personal information','Wrong details','Unreadable','Inappropriate','Spam or duplicate','Other'].map((r,i)=>radio(r,i===0)).join('')}${field('Note (optional)','')}${B('submit','Send report','pri blk')}`)]);
+function s32mini(){return `${bar('',null)}<div class="w-shelf">${thumb('w-th-card')}${thumb('w-th-card')}${thumb('w-th-card')}</div>${lines(8)}`;}
+
+view('S40','S40',p=>p.dup?'Exact duplicate':p.near?'Near-duplicate warning':p.limit?'Daily limit reached':p.susp?'Publishing suspended (assumed)':p.err?'Required fields missing (Past questions)':p.off?'Offline, ticked: Publish queues (AC-PUB-10)':p.type==='tb'?'Textbook: licence + source':p.tick?'Ticked, ready':'Not ticked (Publish disabled)',null,p=>{
+  const t=p.type||'ln';const pq=t==='pq',tb=t==='tb';
+  const types=chips([['Past questions','pq'],'Lecture notes','Study materials',['Textbook','tb'],'Other'],[pq?'Past questions':tb?'Textbook':'Lecture notes']);
+  const body=`${p.off?banner(OFF):''}${bar('Publish to community','cancel')}<div class="w-pad"><div class="w-tagc">${thumb('w-th-row')}<div><b>MTH 101 notes</b><span>16 pages · 3.4 MB · snapshot of today</span></div></div><div class="w-sec-t" style="padding-left:0">Type</div>${types}${field('Title *',tb?'Calculus I (open textbook)':'MTH 101 notes')}${field('Subject *','Mathematics')}<div class="w-two">${field('Course code'+(pq?' *':''),p.err?'':'MTH 101',{err:p.err?'Required for past questions':null})}${field('University'+(pq?' *':''),p.err?'':'OAU',{err:p.err?'Required':null})}</div>${p.err?B('fix','Fill course code and university','sec sm'):''}<div class="w-two">${field('Level','100')}${field('Year','2023')}</div>${tb?field('Licence *','CC BY 4.0 ▾ (Open · Public domain · I wrote it)')+field('Source link *','source link to the open licence page')+'<p class="w-sub">Textbooks are always reviewed.</p>':''}<p class="w-sub">Check for personal info: phone numbers, matric numbers, grades.</p>${hb(p.tick?'untick':'tick',`<i>${p.tick?'✓':''}</i><span>I have the right to share this. It isn't something that's sold (commercial textbook or paid handout).</span>`,'w-check'+(p.tick?' on':''))}${p.off?'<p class="w-sub">You\'re offline. Publishing queues and goes out when you\'re back online.</p>':''}${B(p.tick&&!p.err?'publish':null,'Publish','pri blk'+(p.tick&&!p.err?'':' dis'))}</div>`;
+  let o='';
+  if(p.dup) o=dlg('Already in the library','<p class="w-sub">This exact file is already published as "MTH 101 notes (Week 1–6)" by @kemi.</p>',B('cancel','Close','txt')+B('view','View it','txt'));
+  if(p.near) o=dlg('Looks similar','<p class="w-sub">"MTH 101 notes" by @kemi has the same course and type. Publish anyway?</p>',B('view','View similar','txt')+B('continue','Publish anyway','txt'));
+  if(p.limit) o=dlg('Daily limit reached','<p class="w-sub">You\'ve published 20 today. Try again tomorrow. Your document is safe.</p>',B('ok','OK','txt'));
+  if(p.susp) o=dlg('Publishing is paused','<p class="w-sub">After 3 upheld reports, publishing is paused on your Tag. Scanning, downloads and private sends still work.</p>',B('ok','OK','txt'));
+  return [body,o];
+});
+view('S41','S41',p=>({live:'Live',review:'In review',queued:'Queued (offline or failed)'})[p.st],null,p=>{
+  const m={live:['It\'s live. Share it','People can find it in Explore now.'],review:['In review','Usually within 24 h. You\'ll see the status in Me.'],queued:['Queued. Publishes when you\'re back online','It goes out by itself within a minute of reconnecting. In Me it shows as "Waiting to upload".']}[p.st];
+  return `<div class="w-empty" style="flex:1;justify-content:center">${thumb('w-th-ill')}<h3 class="w-h">${m[0]}</h3><p class="w-sub">${m[1]}</p><p class="w-sub"><b>You earn a point when 5 people open it.</b></p><div class="w-row-b">${p.st==='live'?B('share','Share'):''}${B('done','Done',p.st==='live'?'sec':'pri')}</div></div>`;
+});
+view('S42','S42',p=>({empty:'Empty',nomatch:'No match',pick:'Recipient picked',notacc:'Recipient not accepting',limit:'Daily limit'})[p.st],null,p=>{
+  const kind=p.kind==='public'?'Public resource · they get a link, no copy':'Private copy, not published';
+  let to,mid='';
+  if(p.st==='empty') to=field('To','Type a handle',{hot:'to'});
+  else if(p.st==='nomatch') to=field('To','@toluu',{hot:'to',err:'No one with that handle'});
+  else if(p.st==='notacc'){to=field('To','@tolu',{err:'@tolu isn\'t accepting files'});mid=B('remove','Remove @tolu','sec sm');}
+  else {to=field('To','@tolu · OAU ×');mid=`<div class="w-sec-t" style="padding-left:0">Suggestions</div>${row(null,'@tobi','UNILAG',{av:'T'})}`;}
+  const ready=p.st==='pick';
+  return [lines(10),sheet(`<div class="w-row-b" style="justify-content:space-between;align-items:center;margin:0"><h3 class="w-h">Send</h3>${B('cancel','Close','txt sm')}</div><p class="w-sub">${kind}</p>${to}${mid}${field('Note (optional) · 22/140','for tomorrow\'s test')}<p class="w-sub">Up to 10 people. 30 sends a day.</p>${B(ready?'send':null,'Send','pri blk'+(ready?'':' dis'))}`)+(p.st==='limit'?dlg('Daily limit reached','<p class="w-sub">You\'ve sent 30 files today. Try again tomorrow.</p>',B('ok','OK','txt')):'')];
+});
+view('S43','S43',p=>({sent:'Sent toast',unsent:'Unsent',cant:'Can\'t unsend (already saved, assumed)'})[p.st],null,p=>{
+  const t={sent:['Sent to @tolu',B('unsend','Unsend','tlink')+B('dismiss','✕','tlink')],unsent:['Unsent. @tolu won\'t see it.',B('dismiss','OK','tlink')],cant:['@tolu already saved it, so it can\'t be unsent.',B('dismiss','OK','tlink')]}[p.st];
+  return [s12body({pages:16}),toast(t[0],t[1],1)];
+});
+
+view('S50','S50',p=>p.guest&&p.empty?'Guest · empty month':p.guest?'Guest':p.empty?'Empty month':p.all?'All time':'Member · This month','leaderboard',p=>{
+  const seg=`<div class="w-chips" style="padding:0 16px">${p.all?hb('toggle','This month','w-chip')+'<span class="w-chip on">All time</span>':'<span class="w-chip on">This month</span>'+hb('toggle','All time','w-chip')}</div>`;
+  const list=p.empty?`<div class="w-empty">${thumb('w-th-ill')}<h3 class="w-h">Be first this month</h3><p class="w-sub">Publish something useful. It counts when 5 people open it.</p></div>`:`<p class="w-sub" style="padding:0 16px">Thank you to everyone who shared ${p.all?'so far':'this month'}.</p><div class="w-pod"><div><span class="w-av">Z</span>@zainab<br><b>29</b></div>${hb('row','<span class="w-av">K</span>@kemi<br><b>41</b> · #1','first')}<div><span class="w-av">A</span>@ade<br><b>37</b></div></div>${['#4 @tobi · UNILAG · 22 · thank you','#5 @ife · FUTA · 19 · thank you','#6 @chi · UNN · 17 · thank you','#7 @musa · ABU · 15 · thank you'].map(x=>row(null,x,'',{av:x[4].toUpperCase()==='@'?'·':x.split('@')[1][0].toUpperCase()})).join('')}`;
+  const pin=p.guest?`<div class="w-pin"><span class="w-sub">You join by publishing. Start from a document in your Library.</span>${B('library','Go to Library','sec blk')}</div>`:`<div class="w-pin">You · #142 · 7 people-helping points 🎉</div>`;
+  return `${bar0('Top contributors',B('how','How points work','txt sm'))}${seg}${list}${pin}`;
+});
+view('S51','S51','Default',null,()=>`${bar('How points work')}<div class="w-pad"><h3 class="w-h">You earn a point when 5 people open it.</h3><ul class="w-sub" style="padding-left:18px;line-height:1.7"><li>It has to be live and not a duplicate.</li><li>New members: after review. Trusted: after 7 days with no upheld report.</li><li>Uploads of 2 pages or fewer don't count.</li><li>Each person counts once. Fake installs don't count.</li><li>Every point is logged, so it can be checked and reversed.</li></ul></div>`);
+view('S60','S60',p=>(p.sheet?'Admin menu':p.guest?'Guest':p.admin?'Admin':p.susp?'Publishing suspended':p.cele?'Celebration card':p.rej?'Rejected publication':p.rm?'Removed publication':p.queued?'Offline: publication "Waiting to upload"':p.nopub?'New member, nothing published':'Member')+(p.medot?' · dot on the Me tab':''),'me',p=>{
+  if(p.guest) return `${bar0('Me')}<div class="w-cardbox"><b>Sign in with Google</b><p class="w-sub">Only needed to publish, back up, report or send.</p><div class="w-row-b">${B('signin','Sign in with Google','pri sm')}</div></div>${row('interests','Interests','Engineering, Economics · Past questions, Lecture notes',{th:false,r:'›'})}${row('settings','Settings','On-device settings',{th:false,r:'›'})}`;
+  const pubs=p.nopub?row(null,'Nothing published yet','Publish from any document',{th:false}):`${p.queued?row('pubq','MTH 101 notes','Waiting to upload',{th:false}):p.rm?row('pubrm','MTH 101 Past questions','Removed: sold material (upheld report)',{th:false}):row('pub','MTH 101 notes','Live · 9 opens · 1 point',{th:false})}${row(null,'PHY 101 past questions','In review',{th:false})}${p.rej?row('pubrej','GST 111 essay','Removed: personal info visible',{th:false}):''}`;
+  const body=`${p.off?banner(OFF):''}${bar0('Me')}<div class="w-pad"><div class="w-tagc"><span class="w-av w-av-lg">A</span><div><b>@ade.builds</b><span>OAU${p.nopub?'':' · Contributor'}<br>${p.nopub?'Not ranked yet · 0 points':'#142 · 7 points'}</span></div></div><div class="w-row-b" style="margin-top:0">${B('tag','Edit Tag','sec sm')}${B('profile','View public profile','txt sm')}</div></div>${p.cele?`<div class="w-cardbox"><b>Your MTH 101 notes just helped 5 students 🎉</b><p class="w-sub">That's a point. Thank you.</p><div class="w-row-b">${B('rank','See the leaderboard','sec sm')}</div></div>`:''}${p.susp?`<div class="w-cardbox"><b>Publishing is paused</b><p class="w-sub">After 3 upheld reports. Scanning, downloads and private sends still work.</p></div>`:''}<div class="w-sec-t">My publications</div>${pubs}<div class="w-sec-t">More</div>${row('interests','Interests','Engineering, Economics',{th:false,r:'›'})}${row('settings','Settings','',{th:false,r:'›'})}${p.admin?row('review','Review','Admin only · 14 waiting',{th:false,r:'›'}):''}`;
+  return [body,p.sheet?sheet(`<h3 class="w-h">Admin</h3>${row('a01','Review queue','14 waiting',{th:false})}${row('a02','Reports + takedowns','3 open · 1 takedown',{th:false})}${row('a03','Points audit','',{th:false})}${row('a04','Catalogue','"Not listed" queue · 7',{th:false})}${B('close','Close','txt blk')}`):''];
+});
+view('S61','S61',p=>p.empty?'Nothing published yet':p.mark?'With contributor mark':'Default',null,p=>`${bar('')}<div class="w-pad" style="text-align:center"><span class="w-av w-av-lg">A</span><h3 class="w-h">@ade.builds</h3><p class="w-sub">OAU${p.empty?'':' · Contributor'}</p><p class="w-sub">${p.empty?'Not ranked yet · 0 points':'#142 · 7 points · 1.9k downloads of their work'}</p></div><div class="w-sec-t">Published</div>${p.empty?`<div class="w-empty" style="padding-top:12px"><p class="w-sub">Nothing published yet</p></div>`:row('resource','MTH 101 Past questions 2019–2023','<span class="w-type">PQ</span>18 pages · 1,204 downloads')+row(null,'MTH 101 notes','<span class="w-type">LN</span>16 pages · 210 downloads')}`);
+view('S62','S62',p=>p.icon?'App icon grid':p.iconLocked?'Celebration icon not earned yet':p.iconWarn?'Launcher note before switching':p.iconDone?'App icon changed':p.who?'Who can send me files':p.blocked?'Blocked handles':p.so?'Sign-out confirm':p.guest?'Guest (on-device only, assumed)':'Member',null,p=>{
+  const body=p.guest?`${bar('Settings')}${row(null,'Text mode as default','Off',{th:false})}${row(null,'Storage','48 MB on this phone',{th:false})}${row(null,'Privacy · Terms','',{th:false})}<p class="w-sub" style="padding:8px 16px">Sign in to back up and receive files.</p>`:`${bar('Settings')}${row('appicon','App icon',p.iconDone?'Dark':'Default',{th:false,r:'›'})}${row('who','Who can send me files','Anyone (first-timers go to Requests)',{th:false,r:'›'})}${row('blocked','Blocked handles','1',{th:false,r:'›'})}${row(null,'Back up on Wi-Fi only','On',{th:false})}${row(null,'Text mode as default','Off',{th:false})}${row(null,'Storage','48 MB on this phone',{th:false})}${row('signout','Sign out','',{th:false})}${row('delete','Delete account','',{th:false})}${row(null,'Privacy · Terms','',{th:false})}`;
+  let o='';
+  if(p.who) o=sheet(`<h3 class="w-h">Who can send me files</h3>${radio('Anyone · first-time senders go to Requests',true,'anyone')}${radio('Only people I\'ve accepted',false,'accepted')}${radio('No one',false,'none')}`);
+  if(p.blocked) o=sheet(`<h3 class="w-h">Blocked</h3>${row(null,'@spam.bot','Blocked 2 Nov',{av:'S'})}${B('unblock','Unblock @spam.bot','sec blk')}`);
+  const ic=(l,on,hot,lock)=>{const inner=`<span class="w-app-i${on?' w-app-plix':''}" style="${lock?'border:1.5px dashed #888;background:#f4f4f4':''}">${on?'✓':lock?'◌':''}</span>${l}`;return hot?hb(hot,inner,'w-app'):`<div class="w-app">${inner}</div>`;};
+  if(p.icon) o=sheet(`<h3 class="w-h">App icon</h3><div class="w-home" style="background:none;padding:6px 0;grid-template-columns:repeat(3,1fr)">${ic('Default',true)}${ic('Dark',false,'pick')}${ic('Paper',false)}${ic('Tag colour',false)}${ic('Helped 100 students',false,'earned',true)}${ic('Helped 500 students',false,null,true)}</div><p class="w-sub">Celebration icons are earned from running totals. Never sold, never taken back.</p>${B('close','Close','txt blk')}`);
+  if(p.iconLocked) o=sheet(`<h3 class="w-h">Not earned yet</h3><p class="w-sub">This icon is earned when your resources have helped 100 students. It's a thank-you, never sold and never tied to streaks. Once earned, it's yours for good.</p><p class="w-sub">So far: 37 students helped.</p>${B('ok','OK','pri blk')}`);
+  if(p.iconWarn) o=dlg('Change app icon?','<p class="w-sub">Some launchers move the icon or remove your home-screen shortcut after switching. Your documents and sign-in stay as they are.</p>',B('cancel','Cancel','txt')+B('confirm','Change icon','txt'));
+  if(p.iconDone) o=toast('App icon changed. It can take a few seconds to update.','',1);
+  if(p.so) o=dlg('Sign out?','<p class="w-sub">Your documents stay on this phone.</p>',B('cancel','Cancel','txt')+B('confirm','Sign out','txt'));
+  return [body,o];
+});
+view('S63','S63','Default',null,()=>`${bar('Delete account','cancel')}<div class="w-pad"><p class="w-sub">This deletes your Tag and your backups. Private files are purged within 24 h.</p><div class="w-sec-t" style="padding-left:0">Your 6 public resources</div>${radio('Remove them',false)}${radio('Keep them under "Deleted user"',true)}${field('Type DELETE to confirm','DELETE')}${B('confirm','Delete account','pri blk')}</div>`);
+view('A01','A01',p=>p.reject?'Reject reason':'Queue',null,p=>[`${bar('Review queue · 14')}<p class="w-sub" style="padding:0 16px">Oldest first</p><div class="w-req"><span class="w-type">Textbook</span> <b>Calculus I (open textbook)</b><p class="w-sub">Licence: CC BY 4.0 · Source link given · @new.user · 1st publication · 870 pages</p>${thumb('w-th-prev')}<div class="w-row-b">${B('approve','Approve')}${B('reject','Reject + reason','sec')}${B('edit','Edit metadata','txt')}</div></div>`,p.reject?sheet(`<h3 class="w-h">Reject: reason</h3>${['Sold or copyrighted','Personal info visible','Wrong details','Unreadable','Other'].map((r,i)=>radio(r,i===1)).join('')}${B('confirm','Reject','pri blk')}`):'']);
+view('A02','A02','Default',null,()=>`${bar('Reports + takedowns')}<div class="w-req"><b>MTH 101 Past questions 2019–2023</b><p class="w-sub">@kemi · 3 reports · auto-hidden</p><p class="w-sub">Takedown request · <b>31 h left</b></p>${row(null,'Sold or copyrighted ×2','',{th:false})}${row(null,'Personal info ×1','',{th:false})}<div class="w-row-b">${B('hide','Hide','sec')}${B('remove','Remove (uphold)')}${B('dismiss','Dismiss','txt')}</div></div>`);
+view('A03','A03','Default',null,()=>`${bar('Points audit')}${row(null,'#1 @kemi · 41 pts','Openers 62% members / 38% installs · 12% from one source',{av:'K'})}${row(null,'#2 @ade · 37 pts','Openers 70% / 30% · 4% one source',{av:'A'})}<div class="w-sec-t">Ledger · @kemi</div>${row(null,'+1 MTH 101 PQ','system · 12 Oct',{th:false})}${row(null,'+1 CHM 101 notes','system · 9 Oct',{th:false})}<div class="w-row-b" style="padding:0 16px">${B('reverse','Reverse point','sec')}${B('suspend','Suspend','sec')}</div>`);
+view('A04','A04','Default',null,()=>`${bar('Catalogue')}<div class="w-chips" style="padding:0 16px"><span class="w-chip">Subjects</span><span class="w-chip">Universities</span><span class="w-chip on">Not listed · 7</span></div>${row(null,'"Uni of Ilorin"','typed 4 times',{th:false})}${row(null,'"UNILORIN"','typed 2 times',{th:false})}<div class="w-row-b" style="padding:0 16px">${B('add','Add as university','sec sm')}${B('merge','Merge duplicates','sec sm')}</div>`);
+view('W01','W01',p=>p.gone?'Resource no longer available':'Default',null,p=>`<div class="w-url">&lt;domain&gt;/r/mth101-pq-2023</div><div class="w-pad">${p.gone?`<div class="w-empty"><h3 class="w-h">No longer available</h3><p class="w-sub">This resource was removed.</p>${B('play','Get Plix on Google Play','pri blk')}</div>`:`${thumb('w-th-prev')}<span class="w-type">Past questions</span><h3 class="w-h">MTH 101 Past questions 2019–2023</h3><p class="w-sub">18 pages · 2.1 MB · shared by @ade.builds</p>${B('open','Open in Plix','pri blk')}${B('play','Get it on Google Play','sec blk')}<p class="w-sub">Page under 100 KB. Rich preview in WhatsApp.</p>`}</div>`);
+view('W02','W02',p=>p.done?'Received':'Form',null,p=>`<div class="w-url">&lt;domain&gt;/takedown</div><div class="w-pad">${p.done?`<div class="w-empty"><h3 class="w-h">Request received</h3><p class="w-sub">Valid requests are acted on within 48 h.</p>${B('ok','OK')}</div>`:`<h3 class="w-h">Report a copyright problem</h3>${field('Name','')}${field('Email','')}${field('Role','Rights holder ▾')}${field('Link to the resource','<domain>/r/…')}${field('Statement','')}<div class="w-check on"><i>✓</i><span>I declare this is accurate.</span></div>${B('submit','Submit request','pri blk')}`}</div>`);
+view('W03','W03',p=>({start:'Sign in',confirm:'Confirm',done:'Deleted'})[p.st||'start'],null,p=>{const st=p.st||'start';return `<div class="w-url">&lt;domain&gt;/delete-account</div><div class="w-pad">${st==='start'?`<h3 class="w-h">Delete your Plix account</h3><p class="w-sub">Sign in with the Google account you use in Plix.</p>${B('google','Sign in with Google','pri blk')}`:st==='confirm'?`<h3 class="w-h">@ade.builds</h3><div class="w-sec-t" style="padding-left:0">Your 6 public resources</div>${radio('Remove them',false)}${radio('Keep them under "Deleted user"',true)}${field('Type DELETE to confirm','DELETE')}${B('delete','Delete account','pri blk')}`:`<div class="w-empty"><h3 class="w-h">Account deleted</h3><p class="w-sub">Private files are purged within 24 h.</p>${B('done','Close')}</div>`}</div>`;});
+const DLGS={
+  newfolder:['New folder',field('Folder name','MTH 101'),()=>B('cancel','Cancel','txt')+B('create','Create','txt')],
+  rename:['Rename',field('Title','MTH 101 notes'),()=>B('cancel','Cancel','txt')+B('save','Save','txt')],
+  subject:['Subject',field('Subject','Mathematics ▾'),()=>B('cancel','Cancel','txt')+B('save','Save','txt')],
+  move:['Move to folder',row('pick','MTH 101','2 documents',{th:false})+row(null,'CHM 101','1 document',{th:false}),()=>B('cancel','Cancel','txt')],
+  movepages:['Move the 4 new pages to…',row('pick','CHM 101 practicals','8 pages · yesterday',{th:false})+row(null,'GST 111 essay draft','3 pages · Mon',{th:false})+'<p class="w-sub">Only the pages you just added move. Nothing is lost.</p>',()=>B('cancel','Cancel','txt')],
+  delete:['Delete "MTH 101 notes"?','<p class="w-sub">16 pages. This can\'t be undone. A published version stays public until you make it private.</p>',()=>B('cancel','Cancel','txt')+B('delete','Delete','txt')]
+};
+view('DLG','DLG',p=>DLGS[p.kind][0]+' dialog',null,p=>{const d=DLGS[p.kind];return [lines(12),dlg(d[0],d[1],d[2]())];});
+
+/* =====================================================================
+   4. FLOWS
+   node: [id, kind, a, b, meta]  kinds: S screen (a=view, b=params), D decision, Y system, E end
+   edges in meta.e: screen [hot,to,label]; others [to,label]
+   ===================================================================== */
+const S=(id,v,p,m)=>Object.assign({id,k:'scr',v,p:p||{}},m);
+const D=(id,t,m)=>Object.assign({id,k:'dec',t},m);
+const Y=(id,t,m)=>Object.assign({id,k:'sys',t},m);
+const E=(id,t,m)=>Object.assign({id,k:'end',t,e:[]},m);
+
+const FLOWS=[
+{id:'F1',name:'A fresher\'s first open',src:'prd',sum:'Install → 3 skippable questions → Explore → download, with no account. Includes Not listed, offline first open and the finish-questions card.',nodes:[
+ S('home','X.home',{}, {e:[['icon','s01','Tap Plix']]}),
+ S('s01','S01',{}, {fr:'ONB-01',e:[['auto','s02','After < 1 s']]}),
+ S('s02','S02',{}, {fr:'ONB-01 ONB-02',ac:'AC-ONB-02/03/04',e:[['next','s03','Continue'],['skip','s03','Skip']]}),
+ S('s03','S03',{}, {fr:'ONB-03',e:[['next','s04','Continue'],['skip','s04','Skip']]}),
+ S('s04','S04',{}, {fr:'ONB-04',e:[['next','save','Pick OAU'],['notlisted','nl','Not listed'],['skip','save','Skip']]}),
+ Y('nl','"Not listed": the typed name is kept and queued for the catalogue (A04).',{fr:'ONB-04',a:'The PRD has a "Not listed" queue in A04 but doesn\'t say how the typed name gets there. Modelled as: typed name saved on device and sent anonymously.',e:[['save','Continue']]}),
+ Y('save','Answers saved on this phone with an anonymous install ID. No documents yet, so the landing tab is Explore.',{fr:'ONB-05',e:[['net','Continue']]}),
+ D('net','Is there a connection?',{e:[['s30','Online'],['off','Offline']]}),
+ S('off','S30',{firstoff:1},{err:1,t:'"Connect to explore"',fr:'DOC-06',e:[['retry','s30','Retry when online'],['scan','endscan','Scan notes']]}),
+ E('endscan','Scanning works offline. Continue in F2.',{link:'F2'}),
+ S('s30','S30',{card:1},{fr:'EXP-01',ac:'AC-EXP-01',n:'The finish-questions card shows only if a question was skipped.',e:[['fresher','s31','Tap MTH 101 on the Fresher shelf'],['search','endsearch','Search'],['finish','s02','Answer skipped questions']]}),
+ E('endsearch','Search continues in F3.',{link:'F3'}),
+ S('s31','S31',{course:1},{t:'MTH 101 from the Fresher shelf',fr:'EXP-02',a:'Fresher shelf items are courses, so a tap opens course results (S31) rather than a single resource.',e:[['result','s32','Open a result']]}),
+ S('s32','S32',{guest:1},{fr:'EXP-04',ac:'AC-EXP-04',e:[['download','dl','Download · 2.1 MB']]}),
+ Y('dl','Downloads with no account. The size was shown first. The copy is kept for offline use.',{fr:'EXP-05',ac:'AC-ONB-01 AC-EXP-05',e:[['s33','Open']]}),
+ S('s33','S33',{}, {fr:'EXP-05',e:[['back','end','Back']]}),
+ E('end','Useful in the first minute. No sign-in screen seen.')
+]},
+{id:'F2',name:'Scan at 9, add pages at 10',src:'prd',sum:'The notebook loop: one document, many classes. New document at 9:00, append at 10:00, remove or edit pages, plus storage-full, no-scanner and the guest backup card.',nodes:[
+ S('s10','S10',{empty:1},{fr:'DOC-08',e:[['tab-scan','chk','Scan (floating button)'],['scan','chk','Scan (empty state)']]}),
+ D('chk','Is the ML Kit scanner available (Google Play services)?',{fr:'DOC-01',e:[['s20a','Yes'],['noplay','No']]}),
+ S('noplay','S20',{noplay:1},{err:1,e:[['import','endimp','Import a PDF instead'],['cancel','s10','Cancel']]}),
+ E('endimp','Import continues in F18.',{link:'F18'}),
+ S('s20a','S20',{n:12},{fr:'DOC-01',ac:'AC-DOC-01',e:[['done','s21a','Save 12 pages'],['cancel','s10','Cancel: nothing saved']]}),
+ S('s21a','S21',{mode:'first',n:12},{fr:'DOC-02 DOC-05',ac:'AC-DOC-05',e:[['save','save1','Save']]}),
+ Y('save1','Compressed and saved on the phone in one atomic step. No network needed.',{fr:'DOC-05 DOC-06',ac:'AC-REL-01 AC-DOC-06',e:[['s12a','Saved'],['full','Storage full']]}),
+ S('full','S21',{full:1},{err:1,a:'The scanned pages are held in memory until the user retries or cancels ("nothing lost").',e:[['retry','save1','Try again'],['cancel','s10','Cancel']]}),
+ S('s12a','S12',{pages:12},{t:'"MTH 101 notes" · 12 pages · Tue 9:00',fr:'DOC-03',e:[['back','later','Back to Library']]}),
+ Y('later','10:00, next class. The user has a document now, so Plix opens on Library from here on.',{e:[['s10b','Open Plix']]}),
+ S('s10b','S10',{},{fr:'DOC-08',e:[['tab-scan','s20b','Scan (floating button)'],['doc','s12alt','Open "MTH 101 notes" (other path)']]}),
+ S('s20b','S20',{n:4},{e:[['done','s21b','Save 4 pages']]}),
+ S('s21b','S21',{mode:'append'},{fr:'DOC-02 DOC-03',ac:'AC-DOC-02',n:'The target notebook is shown large with the last 3 documents as one-tap chips (PRD v0.4, H1).',e:[['save','save2','Save'],['chip','s21c','Tap another recent chip'],['toggle','s21n','Switch to New document']]}),
+ S('s21c','S21',{mode:'append',target:'CHM 101 practicals'},{fr:'DOC-02',e:[['save','save3','Save'],['chip','s21b','Back to MTH 101 notes'],['toggle','s21n','Switch to New document']]}),
+ Y('save3','Atomic append to CHM 101 practicals: the pages go at the end, existing pages never change.',{fr:'DOC-03',ac:'AC-DOC-03a AC-REL-01',e:[['endchip','Saved']]}),
+ E('endchip','Saved to the chosen document. The same Undo · Move… toast follows.'),
+ S('s21n','S21',{mode:'new'},{e:[['save','endnew','Save as new'],['toggle','s21b','Back to "Add to"']]}),
+ E('endnew','A second document is created. Allowed, but not the default.'),
+ Y('save2','Atomic append: pages 13–16 go at the end. Pages 1–12 are byte-identical.',{fr:'DOC-03',ac:'AC-DOC-03a AC-REL-01',e:[['s12b','Saved']]}),
+ S('s12b','S12',{pages:16,hl:1,toast:1},{fr:'DOC-02 DOC-07',ac:'AC-DOC-02b AC-DOC-07',n:'Toast: "Added 4 pages to MTH 101 notes · Undo · Move…". New pages are highlighted for 1.5 s. Session dividers show "Tue 9:00" and "Tue 10:00".',e:[['undo','s12c','Undo'],['movepages','mvp','Move…'],['editpages','s13','Edit pages'],['back','guest','Back']]}),
+ S('s12c','S12',{pages:12,removed:1},{fr:'DOC-07',ac:'AC-DOC-07',e:[['back','guest','Back']]}),
+ S('mvp','DLG',{s:'S12',kind:'movepages'},{fr:'DOC-02',ac:'AC-DOC-02b',n:'One step, lossless: only the just-added pages move.',e:[['pick','s12mv','CHM 101 practicals'],['cancel','s12b','Cancel']]}),
+ S('s12mv','S12',{pages:12,moved:1},{t:'MTH 101 notes is back to 12 pages',fr:'DOC-02',ac:'AC-DOC-02b',e:[['back','guest','Back']]}),
+ S('s13','S13',{},{fr:'DOC-07',e:[['delete','s13u','Delete page 7'],['done','s12b','Done']]}),
+ S('s13u','S13',{undo:1},{e:[['undo','s13','Undo'],['done','s12b','Done']]}),
+ D('guest','Guest with 3 or more documents?',{e:[['card','Yes'],['end','No']]}),
+ S('card','S10',{backup:1},{fr:'ONB-08',e:[['backup','endbk','Back up'],['dismiss','end','Not now']]}),
+ E('endbk','Sign-in interrupt continues in F11.',{link:'F11'}),
+ S('s12alt','S12',{pages:12},{e:[['addpages','add','Add pages (floating button)']]}),
+ S('add','S12',{add:1,pages:12},{fr:'DOC-03',e:[['scan','s20b','Scan pages'],['import','files','Import PDF or images']]}),
+ S('files','X.files',{},{fr:'DOC-04',e:[['pick','s21b','Pick a file']]}),
+ E('end','One document per subject, many sessions.')
+]},
+{id:'F3',name:'Find and download',src:'prd',sum:'Search with course-code normalisation, filters, detail, download, save, uploader profile, offline reading. Includes no results.',nodes:[
+ S('s30','S30',{},{fr:'EXP-01',e:[['search','q','Search "mth101"']]}),
+ D('q','Any results?',{fr:'EXP-02',ac:'AC-EXP-02',e:[['s31','Yes'],['none','No']]}),
+ S('none','S31',{empty:1},{err:1,e:[['scan','endscan','Scan'],['import','endup','Import']]}),
+ E('endscan','Continue in F2.',{link:'F2'}),
+ E('endup','Continue in F18 (import, then publish).',{link:'F18',a:'The PRD doesn\'t say where [Import] leads from an empty search. Modelled as Import → Save sheet → Publish.'}),
+ S('s31','S31',{},{fr:'EXP-02 EXP-03',ac:'AC-EXP-04',e:[['result','s32','Open a result'],['filter','flt','Filters']]}),
+ S('flt','S31',{filter:1},{fr:'EXP-03',e:[['apply','s31','Show results'],['clear','s31','Clear all']]}),
+ S('s32','S32',{},{fr:'EXP-04',e:[['download','dl','Download'],['save','sv','Save'],['uploader','s61','Tap @ade.builds'],['share','endsh','Share ▾']]}),
+ E('endsh','Sharing continues in F6 (link) or F9 (send).',{link:'F6'}),
+ Y('dl','Download (size shown first). The opener is counted once per member or install.',{fr:'EXP-05 LDB-04',e:[['s33','Open']]}),
+ S('s33','S33',{},{fr:'EXP-05',e:[['back','s32d','Back']]}),
+ S('s32d','S32',{dl:1},{e:[['open','s33','Open'],['back','later','Back']]}),
+ Y('later','Later, with no connection: Library › Downloads.',{e:[['s15','Continue']]}),
+ S('s15','S15',{off:1},{fr:'EXP-05 DOC-06',ac:'AC-EXP-05',e:[['item','s33o','Open offline copy'],['delete','end','Delete a download']]}),
+ S('s33o','S33',{off:1},{e:[['back','end','Back']]}),
+ Y('sv','Saved: on this phone for guests, on the account for members.',{fr:'EXP-06',e:[['s14','Library › Saved']]}),
+ S('s14','S14',{},{fr:'EXP-06',e:[['item','s32','Open saved item'],['tab-downloads','s15','Downloads tab']]}),
+ S('s61','S61',{},{fr:'EXP-07 PRF-01 PRF-03',e:[['resource','s32','Open one of their resources'],['back','end','Back']]}),
+ E('end','Found, downloaded, readable offline.')
+]},
+{id:'F4',name:'Publish (sign-in happens here)',src:'prd',sum:'Document → guest sign-in + Tag → publish sheet with type rules → upload, hash check, review routing. Includes taken handle, missing fields, textbook licence, rate limit, duplicates, queued upload, suspended.',nodes:[
+ S('s12','S12',{pages:16},{fr:'PUB-01',e:[['publish','g','Publish to community']]}),
+ D('g','Signed in?',{fr:'ONB-06',e:[['s05','No (guest)'],['susp','Yes']]}),
+ S('s05','S05',{reason:'Publish'},{fr:'ONB-06',ac:'AC-ONB-06',e:[['google','acct','Continue with Google'],['cancel','s12','Not now']]}),
+ S('acct','X.google',{},{e:[['acct','first','Pick account'],['cancel','s05e','Cancel']]}),
+ S('s05e','S05',{reason:'Publish',err:1},{err:1,e:[['google','acct','Try again'],['cancel','s12','Not now']]}),
+ D('first','First sign-in on Plix?',{e:[['s06','Yes'],['susp','No, Tag exists']]}),
+ S('s06','S06',{},{fr:'ONB-07 PRF-03',ac:'AC-ONB-07',e:[['done','perm','Done'],['handle','s06t','Type a taken handle']]}),
+ S('s06t','S06',{taken:1},{err:1,ac:'AC-ONB-07',e:[['alt','s06','Pick a suggestion']]}),
+ S('perm','X.perm',{},{fr:'SND-06',ac:'AC-NOT-01',n:'Asked right after the Tag is created, never at cold start (PRD v0.4, H2).',e:[['allow','keep','Allow'],['deny','pdn','Don\'t allow']]}),
+ Y('pdn','Denied. No pushes, but the Library tab badge and the Me tab dot still show new items and publication updates.',{fr:'SND-06 PUB-08',ac:'AC-NOT-01',e:[['keep','Continue']]}),
+ Y('keep','Guest documents kept and offered for backup. Back to the Publish action.',{fr:'ONB-08',ac:'AC-ONB-08',e:[['susp','Continue']]}),
+ D('susp','Is publishing suspended on this Tag (3 upheld reports)?',{fr:'MOD-06',a:'The check runs before the sheet opens, so nobody fills a form they can\'t submit.',e:[['s40','No'],['blocked','Yes']]}),
+ S('blocked','S40',{susp:1},{err:1,a:'Copy and placement are assumed. The PRD defines suspension, not what the user sees.',e:[['ok','s12','OK']]}),
+ S('s40','S40',{},{fr:'PUB-02 PUB-03 PUB-05',ac:'AC-PUB-05',e:[['tick','s40ok','Tick the confirmation'],['pq','s40pq','Type: Past questions'],['tb','s40tb','Type: Textbook'],['cancel','s12','Close']]}),
+ S('s40ok','S40',{tick:1},{fr:'PUB-05',e:[['publish','lim','Publish']]}),
+ S('s40pq','S40',{type:'pq',tick:1,err:1},{err:1,fr:'PUB-03',ac:'AC-PUB-03',e:[['fix','s40ok','Fill course code + university']]}),
+ S('s40tb','S40',{type:'tb',tick:1},{fr:'PUB-04',ac:'AC-PUB-04',e:[['publish','lim','Publish']]}),
+ D('lim','Already published 20 today?',{fr:'PUB-09',ac:'AC-PUB-09',e:[['up','No'],['limit','Yes']]}),
+ S('limit','S40',{limit:1,tick:1},{err:1,e:[['ok','s12','OK']]}),
+ Y('up','Snapshot PDF + thumbnail made. Resumable upload. SHA-256 checked on the server.',{fr:'PUB-06 PUB-07',e:[['route','Unique'],['dup','Exact duplicate'],['near','Similar title, same course + type'],['queued','Publish fails or the phone is offline']]}),
+ S('dup','S40',{dup:1,tick:1},{err:1,fr:'PUB-07',ac:'AC-PUB-07',e:[['view','exist','View it'],['cancel','s12','Close']]}),
+ S('exist','S32',{},{t:'The existing resource',e:[['back','enddup','Back']]}),
+ E('enddup','Not published. The existing copy gets the downloads.'),
+ S('near','S40',{near:1,tick:1},{fr:'PUB-07',e:[['continue','route','Publish anyway'],['view','exist','View similar']]}),
+ S('queued','S41',{st:'queued'},{err:1,fr:'DOC-06 PUB-08',ac:'AC-PUB-10',e:[['done','meq','Done']]}),
+ S('meq','S60',{queued:1},{fr:'PUB-08',ac:'AC-PUB-10',e:[['pubq','endq','Later: back online']]}),
+ E('endq','It publishes by itself within a minute of reconnecting. Outcomes continue in F13.',{link:'F13'}),
+ D('route','Fewer than 3 approved, or a Textbook?',{fr:'MOD-01',ac:'AC-MOD-01',e:[['review','Yes: review'],['live','No: trusted']]}),
+ S('review','S41',{st:'review'},{fr:'PUB-08',e:[['done','endrev','Done']]}),
+ E('endrev','In review. Outcomes continue in F13.',{link:'F13'}),
+ S('live','S41',{st:'live'},{fr:'PUB-08',e:[['share','endsh','Share'],['done','endlive','Done']]}),
+ E('endsh','Share continues in F6.',{link:'F6'}),
+ E('endlive','Live. Points continue in F5.',{link:'F5'})
+]},
+{id:'F5',name:'Earn a leaderboard point',src:'prd',sum:'Distinct openers, farm exclusion, the qualifying checks, ledger, the celebration moment, leaderboard and profile.',nodes:[
+ Y('live','A resource is Live.',{fr:'PUB-08',e:[['open','Someone opens it']]}),
+ Y('open','An opener is recorded once per member ID or install ID.',{fr:'LDB-04',ac:'AC-LDB-02',e:[['farm','Check opener']]}),
+ D('farm','Does the opener look like a farm (new install that only opens this uploader)?',{fr:'LDB-04',e:[['open','Yes: excluded'],['n5','No: counted']]}),
+ D('n5','Is this the 5th distinct opener?',{e:[['open','Not yet'],['chk','Yes']]}),
+ D('chk','Qualifies? Not a duplicate · reviewed, or auto-live with no upheld report for 7 days · more than 2 pages',{fr:'LDB-02 PUB-09 SND-09',ac:'AC-LDB-02b AC-SND-09',e:[['ledger','Yes'],['wait','No']]}),
+ Y('wait','No point yet. Re-checked when review passes or the 7-day window closes. Uploads of 2 pages or fewer never qualify.',{a:'The PRD doesn\'t say when the check reruns. Modelled as event-driven (approval, day 7).',e:[['endno','Done']]}),
+ E('endno','No point, and no message to the publisher (no guilt).'),
+ Y('ledger','Server writes points_ledger +1. The leaderboard view refreshes within 15 min.',{fr:'LDB-03',ac:'AC-LDB-03 AC-LDB-sec',e:[['push','Notify']]}),
+ S('push','X.push',{text:'Your MTH 101 notes just helped 5 students 🎉'},{fr:'LDB-07',ac:'AC-LDB-07',n:'The push can be turned off. The permission was asked right after the Tag was created (AC-NOT-01).',e:[['notif','me','Tap notification']]}),
+ S('me','S60',{cele:1},{fr:'LDB-05 LDB-07 PRF-02',e:[['rank','s50','See the leaderboard'],['profile','s61','View public profile']]}),
+ S('s50','S50',{},{fr:'LDB-01 LDB-05',ac:'AC-LDB-01 AC-LDB-05',e:[['how','s51','How points work'],['toggle','s50a','All time'],['row','s61','Tap a contributor']]}),
+ S('s50a','S50',{all:1},{fr:'LDB-01',e:[['toggle','s50','This month'],['how','s51','How points work']]}),
+ S('s51','S51',{},{fr:'LDB-02',e:[['back','s50','Back']]}),
+ S('s61','S61',{mark:1},{fr:'PRF-01 LDB-07',e:[['back','end','Back']]}),
+ E('end','Celebrated. Reversal after an upheld report is in F14.',{link:'F14'})
+]},
+{id:'F6',name:'Share link and cold start',src:'prd',sum:'Share to WhatsApp, then the friend opens it: App Link if installed, W01 → Play → Install Referrer → the resource if not. Includes removed resources and a lost referrer.',nodes:[
+ S('s32','S32',{},{fr:'SHR-01',e:[['share','menu','Share ▾']]}),
+ S('menu','S32',{share:1},{e:[['link','sheet','Share link'],['send','endsend','Send to @handle']]}),
+ E('endsend','Continue in F9.',{link:'F9'}),
+ S('sheet','X.share',{},{fr:'SHR-01',e:[['whatsapp','wa','WhatsApp']]}),
+ S('wa','X.whatsapp',{mode:'link'},{fr:'SHR-02',ac:'AC-SHR-01/02',e:[['link','inst','Friend taps the link']]}),
+ D('inst','Is Plix installed on the friend\'s phone?',{e:[['al','Yes'],['wl','No']]}),
+ Y('al','Android App Link opens Plix directly (assetlinks.json verified).',{fr:'SHR-03',ac:'AC-SHR-03',e:[['st','Open']]}),
+ D('st','Is the resource still live?',{e:[['s32r','Yes'],['gone','No (hidden or removed)']]}),
+ S('gone','S32',{gone:1},{err:1,fr:'SND-03',e:[['explore','end','Back to Explore']]}),
+ D('wl','Is the resource still live?',{fr:'MOD-05',ac:'AC-MOD-05',e:[['w01','Yes'],['w01g','No']]}),
+ S('w01','W01',{},{fr:'SHR-02',ac:'AC-SHR-01/02',e:[['play','play','Get it on Google Play'],['open','play','Open in Plix (not installed → Play)']]}),
+ S('w01g','W01',{gone:1},{err:1,a:'W01 copy for a hidden resource is assumed; AC-MOD-05 only says it disappears from W01.',e:[['play','endg','Get Plix']]}),
+ E('endg','Installs Plix, which opens on Explore (assumed).'),
+ S('play','X.play',{},{e:[['install','ref','Install and open']]}),
+ D('ref','Does the Install Referrer carry the link?',{fr:'SHR-03',e:[['s32r','Yes'],['endf1','No (referrer lost)']]}),
+ E('endf1','Falls back to the normal first open (F1).',{link:'F1',a:'Fallback assumed. The PRD only describes the happy path.'}),
+ S('s32r','S32',{guest:1},{t:'The shared resource, first launch, no questions',fr:'SHR-03 ONB-01',ac:'AC-SHR-03',e:[['download','dl','Download'],['back','s30','Back']]}),
+ Y('dl','Downloads with no account.',{fr:'EXP-05',e:[['s33','Open']]}),
+ S('s33','S33',{},{e:[['back','s30','Back']]}),
+ S('s30','S30',{card:1},{t:'Explore with the "Finish setting up" card',fr:'ONB-01',e:[['finish','endonb','Answer the 3 questions'],['fresher','end','Keep exploring']]}),
+ E('endonb','Questions (F1) answered later, from the card.',{link:'F1'}),
+ E('end','A friend became a user through one link.')
+]},
+{id:'F7',name:'Report and takedown',src:'prd',sum:'Member report (guest signs in first), 3-report auto-hide, rights-holder web form, and the admin decision.',nodes:[
+ D('who','Who is reporting?',{e:[['s32','A member in the app'],['w02','A rights holder on the web']]}),
+ S('s32','S32',{},{e:[['more','more','⋯']]}),
+ S('more','S32',{more:1},{fr:'MOD-02',e:[['report','g','Report']]}),
+ D('g','Signed in?',{e:[['s34','Yes'],['s05','No (guest)']]}),
+ S('s05','S05',{reason:'Report'},{fr:'ONB-06',ac:'AC-ONB-06',e:[['google','res','Continue with Google'],['cancel','s32','Not now']]}),
+ Y('res','Signed in (Tag created if first time, see F11). Back on the same resource; the Report sheet opens.',{e:[['s34','Continue']]}),
+ S('s34','S34',{},{fr:'MOD-02',e:[['submit','thx','Send report']]}),
+ S('thx','S34',{thanks:1},{e:[['done','cnt','Done']]}),
+ D('cnt','Is this the 3rd report from distinct members?',{fr:'MOD-03',ac:'AC-MOD-03',e:[['hide','Yes'],['a02','No']]}),
+ Y('hide','Auto-hidden: gone from search, W01 and new downloads until reviewed.',{fr:'MOD-03 PUB-08',ac:'AC-MOD-05',e:[['a02','To A02']]}),
+ S('w02','W02',{},{fr:'MOD-05',e:[['submit','w02d','Submit request']]}),
+ S('w02d','W02',{done:1},{e:[['ok','tm','OK']]}),
+ Y('tm','The takedown shows in A02 with a 48 h timer.',{fr:'MOD-05',ac:'AC-MOD-05',e:[['a02','To A02']]}),
+ S('a02','A02',{},{fr:'MOD-04',e:[['remove','endup','Remove (uphold)'],['hide','endhide','Hide'],['dismiss','dis','Dismiss']]}),
+ Y('dis','Dismissed. If it was auto-hidden, it goes live again.',{a:'Restore-on-dismiss is assumed.',e:[['end','Done']]}),
+ E('endhide','Hidden while more information is gathered.'),
+ E('endup','Upheld. Consequences in F14.',{link:'F14'}),
+ E('end','Report closed.')
+]},
+{id:'F8',name:'Delete account',src:'prd',sum:'In the app (Me › Settings › Delete) or through the web link required by Play.',nodes:[
+ D('where','Where does the member start?',{e:[['s60','In the app'],['w03','Web link (Play requirement)']]}),
+ S('s60','S60',{},{e:[['settings','s62','Settings']]}),
+ S('s62','S62',{},{e:[['delete','s63','Delete account']]}),
+ S('s63','S63',{},{fr:'ONB-09',e:[['confirm','del','Choose · type DELETE · Delete'],['cancel','s62','Back']]}),
+ Y('del','Account deleted. Private files purged within 24 h. Public resources removed ("No longer available") or kept as "Deleted user".',{fr:'ONB-09',ac:'AC-ONB-09',e:[['after','Continue']]}),
+ S('after','S30',{toast:'Account deleted'},{a:'The app returns to guest mode on Explore. Documents on the phone stay. The PRD doesn\'t say.',e:[['fresher','end','Keep using as a guest']]}),
+ S('w03','W03',{},{fr:'ONB-09',e:[['google','wg','Sign in with Google']]}),
+ S('wg','X.google',{},{e:[['acct','w03c','Pick account'],['cancel','w03','Cancel']]}),
+ S('w03c','W03',{st:'confirm'},{e:[['delete','w03d','Delete account']]}),
+ S('w03d','W03',{st:'done'},{ac:'AC-ONB-09',e:[['done','end','Close']]}),
+ E('end','Account gone. Guest use still works.')
+]},
+{id:'F9',name:'Send to a handle',src:'prd',sum:'Send a private document (snapshot copy) or a public resource (reference) to up to 10 Tags. Includes guest sign-in, no match, not accepting, limit, blocked and unsend.',nodes:[
+ D('src','What is being sent?',{e:[['s12','A private document'],['s32','A public resource']]}),
+ S('s12','S12',{pages:16},{fr:'SND-01 SHR-04',e:[['send','g','Send to @handle']]}),
+ S('s32','S32',{},{e:[['share','m','Share ▾']]}),
+ S('m','S32',{share:1},{fr:'SND-01',e:[['send','g','Send to @handle']]}),
+ D('g','Signed in with a Tag?',{fr:'SND-01',e:[['s42','Yes'],['s05','No (guest)']]}),
+ S('s05','S05',{reason:'Send'},{fr:'ONB-06',e:[['google','res','Continue with Google'],['cancel','src','Not now']]}),
+ Y('res','Signed in (Tag created if first time, see F11). The Send sheet opens.',{e:[['s42','Continue']]}),
+ S('s42','S42',{st:'empty'},{fr:'SND-01',e:[['to','lk','Type "@to"']]}),
+ D('lk','Does the prefix search find the handle?',{ac:'AC-SND-01',e:[['s42p','Yes'],['nm','No']]}),
+ S('nm','S42',{st:'nomatch'},{err:1,e:[['to','lk','Edit the handle']]}),
+ S('s42p','S42',{st:'pick'},{fr:'SND-01 SND-02 SND-03',e:[['send','chk','Send'],['cancel','endc','Close']]}),
+ E('endc','Nothing sent.'),
+ D('chk','Can it be delivered?',{fr:'SND-07 SND-08',ac:'AC-SND-07 AC-SND-08',e:[['kind','Yes'],['na','Recipient set "No one"'],['lim','31st send today'],['kind','Sender is blocked (looks sent)']]}),
+ S('na','S42',{st:'notacc'},{err:1,e:[['remove','s42p','Remove @tolu']]}),
+ S('lim','S42',{st:'limit'},{err:1,e:[['ok','endc','OK']]}),
+ Y('kind','Private document → read-only snapshot copy, never public. Public resource → a reference, no copy.',{fr:'SND-02 SND-03',ac:'AC-SND-02',e:[['s43','Sent']]}),
+ S('s43','S43',{st:'sent'},{fr:'SND-08',e:[['unsend','us','Unsend'],['dismiss','end','Dismiss']]}),
+ D('us','Has @tolu saved it already?',{fr:'SND-08',e:[['s43u','No'],['s43c','Yes']]}),
+ S('s43u','S43',{st:'unsent'},{ac:'AC-SND-08',e:[['dismiss','endu','OK']]}),
+ S('s43c','S43',{st:'cant'},{a:'Copy assumed. The toast is gone by then in practice, so where Unsend lives after the toast is undefined (see audit).',e:[['dismiss','end','OK']]}),
+ E('endu','Unsent. Removed from @tolu\'s inbox.'),
+ E('end','Delivered. The recipient side is F10.',{link:'F10'})
+]},
+{id:'F10',name:'Receive a file: Requests',src:'add',sum:'The recipient side of F9: blocked, accepted vs first-time, notifications allowed or denied, Requests accept / decline / block / report, save to Library, removed references.',nodes:[
+ Y('arr','A send arrives for @tolu (a member).',{fr:'SND-08',e:[['blk','Check']]}),
+ D('blk','Has @tolu blocked the sender?',{fr:'SND-07',ac:'AC-SND-07',e:[['drop','Yes'],['known','No']]}),
+ Y('drop','Dropped quietly. @tolu never sees it.',{e:[['enddrop','Done']]}),
+ E('enddrop','Nothing delivered.'),
+ D('known','Has @tolu accepted this sender before?',{fr:'SND-04',ac:'AC-SND-04',e:[['dir','Yes'],['req','No (first time)']]}),
+ Y('dir','Lands in Shared with me.',{e:[['perm','Notify']]}),
+ Y('req','Lands in Requests, with a preview.',{e:[['perm','Notify']]}),
+ D('perm','Did @tolu allow notifications when the Tag was created?',{fr:'SND-06',ac:'AC-NOT-01',e:[['push','Yes'],['badge','No (denied)']]}),
+ S('push','X.push',{text:'@ade wants to send you a file'},{fr:'SND-06',e:[['notif','s16','Tap notification']]}),
+ S('badge','S10',{badge:1},{t:'Denied: Library tab badge only, no push',ac:'AC-NOT-01',e:[['tab-shared','s16','Shared with me']]}),
+ S('s16','S16',{},{fr:'SND-04',e:[['requests','s17','Requests · 1'],['item','view','Open a received file'],['save','sv','Save to my Library'],['gone','gone','Open a removed resource']]}),
+ S('s17','S17',{},{fr:'SND-04',e:[['accept','acc','Accept'],['decline','dec','Decline'],['more','s17m','⋯']]}),
+ Y('acc','Moves to Shared with me. @ade is accepted, so the next send arrives directly.',{ac:'AC-SND-04',e:[['s16','Continue']]}),
+ Y('dec','Declined and removed.',{a:'The sender isn\'t told, and a later send from them is a new request. The PRD is silent on both.',e:[['end','Done']]}),
+ S('s17m','S17',{more:1},{fr:'SND-07',e:[['block','bl','Block @ade'],['report','rp','Report @ade']]}),
+ Y('bl','Blocked. Future sends fail quietly. Listed in Settings › Blocked.',{fr:'SND-07',ac:'AC-SND-07',e:[['end','Done']]}),
+ Y('rp','The sender report goes to the admin team.',{fr:'SND-07 MOD-04',a:'Assumed to appear in A02; A02 is specified for resource reports only.',e:[['end','Done']]}),
+ S('view','S33',{},{t:'Read-only received copy',e:[['back','s16','Back']]}),
+ S('gone','S32',{gone:1},{err:1,fr:'SND-03',e:[['explore','end','Back']]}),
+ Y('sv','Copied into @tolu\'s Library as their own document. Unsend no longer possible.',{fr:'SND-05',e:[['own','Open']]}),
+ S('own','S12',{pages:16,own:1},{fr:'SND-05 DOC-03',e:[['addpages','endown','Add pages'],['publish','endown','Publish']]}),
+ E('endown','Now a normal document (F2 and F4 rules).',{link:'F2'}),
+ E('end','Inbox handled.')
+]},
+{id:'F11',name:'Guest → sign-in → resume',src:'add',sum:'The shared sign-in interrupt: cancel, failure, existing Tag on a new phone, taken handle, guest data merge, and resume the original action.',nodes:[
+ D('trig','A guest taps a members-only action',{fr:'ONB-06',e:[['s05','Publish · Back up · Report · Send']]}),
+ S('s05','S05',{reason:'Publish'},{fr:'ONB-06',ac:'AC-ONB-06',n:'The reason line changes with the trigger.',e:[['google','acct','Continue with Google'],['cancel','stay','Not now']]}),
+ Y('stay','The sheet closes. The user stays exactly where they were.',{a:'No repeat prompt for the same action in the session.',e:[['endstay','Done']]}),
+ E('endstay','Still a guest. Explore and download are unaffected.'),
+ S('acct','X.google',{},{e:[['acct','ok','Pick account'],['cancel','s05e','Cancel']]}),
+ D('ok','Did sign-in succeed?',{e:[['tag','Yes'],['s05e','No (network or Google error)']]}),
+ S('s05e','S05',{err:1},{err:1,e:[['google','acct','Try again'],['cancel','stay','Not now']]}),
+ D('tag','Does this Google account already have a Tag?',{e:[['s06','No'],['rest','Yes (new phone)']]}),
+ Y('rest','Restores Saved and backed-up documents to this phone.',{fr:'EXP-06 DOC-06',e:[['merge','Continue']]}),
+ S('s06','S06',{},{fr:'ONB-07',ac:'AC-ONB-07',e:[['done','perm','Done'],['handle','s06t','Type a taken handle']]}),
+ S('s06t','S06',{taken:1},{err:1,e:[['alt','s06','Pick one of 3 suggestions']]}),
+ S('perm','X.perm',{},{fr:'SND-06',ac:'AC-NOT-01',n:'Asked right after the Tag is created, never at cold start.',e:[['allow','merge','Allow'],['deny','pdn','Don\'t allow']]}),
+ Y('pdn','Denied. A Library badge and a Me dot still show new items and publication updates.',{ac:'AC-NOT-01',e:[['merge','Continue']]}),
+ Y('merge','Guest documents stay. Device Saved merges into the account. Backup starts (Wi-Fi only if set).',{fr:'ONB-08 DOC-06 EXP-06',ac:'AC-ONB-08',a:'Merging device Saved into the account is assumed; ONB-08 only covers notes.',e:[['resume','Continue']]}),
+ Y('resume','Back on the same screen. The original action carries on (e.g. the Publish sheet opens).',{ac:'AC-ONB-06',e:[['end','Done']]}),
+ E('end','Member, with nothing lost.')
+]},
+{id:'F12',name:'Offline mode',src:'add',sum:'No connection: cached Explore, Library, scan + append, downloads, export; network-only actions explain themselves; sync on reconnect.',nodes:[
+ S('s30','S30',{off:1},{fr:'DOC-06',e:[['cached','s32o','Open a cached item'],['tab-library','s10','Library']]}),
+ S('s32o','S32',{off:1},{err:1,e:[['back','s30','Back']]}),
+ S('s10','S10',{off:1},{fr:'DOC-06',ac:'AC-DOC-06',e:[['tab-scan','s20','Scan (floating button)'],['tab-downloads','s15','Downloads'],['doc','s12','Open a document']]}),
+ S('s20','S20',{},{fr:'DOC-01',e:[['done','s21','Save']]}),
+ S('s21','S21',{mode:'append'},{fr:'DOC-03',e:[['save','s12','Save (offline)']]}),
+ S('s12','S12',{pages:16,off:1},{fr:'DOC-06',ac:'AC-PUB-10',n:'Publish is allowed and queues. Send stays disabled offline, with the reason shown.',e:[['publish','pq','Publish to community'],['more','mo','⋯'],['back','on','Back (later, online)']]}),
+ S('pq','S40',{tick:1,off:1},{fr:'PUB-05 DOC-06',ac:'AC-PUB-10',e:[['publish','qd','Publish'],['cancel','s12','Close']]}),
+ S('qd','S41',{st:'queued'},{err:1,fr:'PUB-08',ac:'AC-PUB-10',e:[['done','meq','Done']]}),
+ S('meq','S60',{queued:1,off:1},{fr:'PUB-08',ac:'AC-PUB-10',e:[['pubq','on','Later: back online']]}),
+ S('mo','S12',{more:1,pages:16},{e:[['export','sh','Export PDF']]}),
+ S('sh','X.share',{file:1},{fr:'DOC-09',e:[['whatsapp','s12','Share the file']]}),
+ S('s15','S15',{off:1},{fr:'EXP-05',e:[['item','s33','Open']]}),
+ S('s33','S33',{off:1},{e:[['back','on','Back']]}),
+ Y('on','The connection returns: the banner clears, the backup queue syncs and the queued publication goes out within a minute.',{fr:'DOC-06',e:[['s10s','Library']]}),
+ S('s10s','S10',{sync:1},{t:'Sync: waiting (clock) · failed (warning, tap to retry)',e:[['retry','end','Retry a failed item']]}),
+ E('end','Being offline never blocks the notebook.')
+]},
+{id:'F13',name:'Publish outcomes',src:'add',sum:'After In review: approve, reject with a reason, what the publisher sees in Me, adding private pages, updating the snapshot, making it private again.',nodes:[
+ Y('q','The resource is In review and joins A01, oldest first.',{fr:'MOD-01 PUB-08',e:[['a01','Admin opens the queue']]}),
+ S('a01','A01',{},{fr:'MOD-01 PUB-04 MOD-04',e:[['approve','ap','Approve'],['reject','rj','Reject + reason']]}),
+ Y('ap','Live. approved_count +1. At 3 approved with no upheld reports, the Tag becomes trusted.',{fr:'MOD-01 PUB-08',ac:'AC-MOD-01',e:[['push','Notify']]}),
+ S('push','X.push',{text:'Your MTH 101 notes are live'},{fr:'PUB-08',ac:'AC-NOT-01',n:'A status change that concerns the publisher (PRD v0.4, H4). With notifications denied, the Me tab dot still shows.',e:[['notif','me','Tap notification']]}),
+ S('rj','A01',{reject:1},{e:[['confirm','rjs','Reject']]}),
+ Y('rjs','Status Removed, with the reason. No points.',{fr:'PUB-08',e:[['pushr','Notify']]}),
+ S('pushr','X.push',{text:'Your GST 111 essay needs a fix'},{fr:'PUB-08',ac:'AC-NOT-01',e:[['notif','mer','Tap notification']]}),
+ S('me','S60',{medot:1},{fr:'PRF-02 PUB-08',n:'The dot on the Me tab stays until the status is seen.',e:[['pub','s12p','MTH 101 notes · Live']]}),
+ S('mer','S60',{rej:1,medot:1},{err:1,e:[['pubrej','endrej','GST 111 · Removed: reason']]}),
+ E('endrej','They can fix it and publish again from the document (F4).',{link:'F4',a:'No appeal or "fix and resubmit" path in the MVP.'}),
+ S('s12p','S12',{pages:16,pub:1},{fr:'PUB-01 PUB-06',e:[['addpages','ap2','Add pages (private)'],['update','upd','Update published version'],['private','pv','Make private']]}),
+ Y('ap2','New pages are private. The public snapshot doesn\'t change.',{fr:'PUB-06',ac:'AC-PUB-06',e:[['s12p','Back to document']]}),
+ Y('upd','A new snapshot goes through the same rules (hash check, review if not trusted).',{fr:'PUB-06',a:'The old snapshot stays live until the new one is approved.',e:[['endupd','Done']]}),
+ Y('pv','Unpublished in one tap. Leaves Explore. Downloads already made stay on people\'s phones.',{fr:'PUB-01',a:'Its point is reversed like a removal, and Saved / sent references show "No longer available".',e:[['endpv','Done']]}),
+ E('endupd','Updated.'),
+ E('endpv','Private again.')
+]},
+{id:'F14',name:'Upheld report → point reversal',src:'add',sum:'An upheld report or an audit reversal: removal, ledger −1, trust revoked, suspension after 3, and what the publisher sees.',nodes:[
+ D('how','How is a point reversed?',{e:[['a02','A report is upheld (A02)'],['a03','An audit finds gaming (A03)']]}),
+ S('a02','A02',{},{fr:'MOD-04 MOD-06',ac:'AC-MOD-06',e:[['remove','rm','Remove (uphold)']]}),
+ Y('rm','Resource Removed with a reason. Gone from search, W01, downloads and senders\' references.',{fr:'PUB-08 SND-03',e:[['led','Continue']]}),
+ Y('led','points_ledger −1 for that resource (if it had a point). Leaderboard refreshes within 15 min.',{fr:'LDB-03',ac:'AC-LDB-03',e:[['tr','Continue']]}),
+ Y('tr','Trusted status removed: new publications are reviewed again.',{fr:'MOD-06',ac:'AC-MOD-06',e:[['n3','Continue']]}),
+ D('n3','Is this the publisher\'s 3rd upheld report?',{fr:'MOD-06',e:[['sus','Yes'],['me','No']]}),
+ Y('sus','Publishing suspended.',{fr:'MOD-06',e:[['mes','Publisher opens Me']]}),
+ S('me','S60',{rm:1,medot:1},{err:1,a:'A removal is a status change, so FR-PUB-08 applies: a push plus the Me tab dot. The push copy is assumed.',e:[['pubrm','end','Removed row']]}),
+ S('mes','S60',{rm:1,susp:1,medot:1},{err:1,e:[['pubrm','endsus','Removed row']]}),
+ E('endsus','Publishing shows the paused notice (F4). Scanning, downloads and private sends still work (assumed).',{link:'F4'}),
+ S('a03','A03',{},{fr:'LDB-03 LDB-04 MOD-04',e:[['reverse','led2','Reverse point'],['suspend','sus','Suspend']]}),
+ Y('led2','points_ledger −1 with the admin ID and reason.',{fr:'LDB-03',e:[['me','Publisher opens Me']]}),
+ E('end','Ledger and leaderboard agree. The copy never shames.')
+]},
+{id:'F15',name:'Landing tab on every launch',src:'add',sum:'Which screen Plix opens on: deep links first, then onboarding, then Explore until the first document, Library after.',nodes:[
+ S('home','X.home',{},{e:[['icon','s01','Tap Plix']]}),
+ S('s01','S01',{},{e:[['auto','src','After < 1 s']]}),
+ D('src','How was Plix opened?',{e:[['onb','From the icon'],['endl','From a shared link'],['endi','From "Share to Plix"'],['endp','From a notification'],['ends','From a home-screen shortcut']]}),
+ E('ends','Opens the scanner directly (F21).',{link:'F21'}),
+ E('endl','Opens S32 (F6).',{link:'F6'}),
+ E('endi','Opens the Save sheet (F18).',{link:'F18'}),
+ E('endp','Opens the item (F10 or F5).',{link:'F10'}),
+ D('onb','Has this install seen the questions (answered or skipped)?',{fr:'ONB-01',e:[['endq','No'],['docs','Yes']]}),
+ E('endq','First open (F1).',{link:'F1'}),
+ D('docs','Is there at least 1 document in Library › Documents?',{a:'Only Documents count. Saved, Downloads and received items don\'t. The rule is checked at every cold start.',e:[['lex','No'],['llib','Yes']]}),
+ S('lex','S30',{},{t:'Lands on Explore',fr:'EXP-01',e:[['fresher','end','Use Explore']]}),
+ S('llib','S10',{},{t:'Lands on Library',fr:'DOC-08',e:[['doc','end','Open a document']]}),
+ E('end','Landing rule applied.')
+]},
+{id:'F16',name:'Empty states tour',src:'add',sum:'Every empty state in one walk: Library tabs, folder, no results, leaderboard (guest + empty month) and a new member\'s profile.',nodes:[
+ S('s10','S10',{empty:1},{fr:'DOC-08',e:[['newfolder','nf','+ New folder'],['tab-shared','s16','Shared with me']]}),
+ S('nf','DLG',{s:'S10',kind:'newfolder'},{fr:'DOC-08',e:[['create','s11','Create']]}),
+ S('s11','S11',{empty:1},{fr:'DOC-08',e:[['back','s10f','Back']]}),
+ S('s10f','S10',{folderOnly:1},{e:[['tab-shared','s16','Shared with me']]}),
+ S('s16','S16',{empty:1},{n:'The Requests row (S17) is hidden when there are none.',e:[['tab-saved','s14','Saved']]}),
+ S('s14','S14',{empty:1},{e:[['tab-downloads','s15','Downloads']]}),
+ S('s15','S15',{empty:1},{e:[['tab-explore','s30','Explore']]}),
+ S('s30','S30',{},{n:'Explore is never empty: the launch gate seeds the Fresher shelf.',e:[['search','s31','Search "phy 999"']]}),
+ S('s31','S31',{empty:1},{fr:'EXP-02',e:[['tab-leaderboard','s50','Leaderboard'],['tab-me','s60','Me (as a new member)']]}),
+ S('s50','S50',{guest:1},{fr:'LDB-01',e:[['toggle','s50e','All time']]}),
+ S('s50e','S50',{guest:1,empty:1,all:1},{t:'Empty period: "Be first"',fr:'LDB-01',a:'Shown for a month with no points yet.',e:[['library','endsign','Go to Library']]}),
+ E('endsign','Opens Library. A guest joins by publishing from a document (F4), not from here.',{link:'F4'}),
+ S('s60','S60',{nopub:1},{fr:'PRF-02',e:[['profile','s61','View public profile']]}),
+ S('s61','S61',{empty:1},{fr:'PRF-01',e:[['back','end','Back']]}),
+ E('end','Every empty state invites a next step.')
+]},
+{id:'F17',name:'Organise and export',src:'add',sum:'Folders, rename, subject, move, export as PDF and delete.',nodes:[
+ S('s10','S10',{},{fr:'DOC-08',e:[['newfolder','nf','+ New folder'],['doc','s12','Open a document']]}),
+ S('nf','DLG',{s:'S10',kind:'newfolder'},{e:[['create','s10f','Create']]}),
+ S('s10f','S10',{},{e:[['doc','s12','Open a document'],['folder','s11','Open folder']]}),
+ S('s12','S12',{pages:16},{e:[['more','mo','⋯']]}),
+ S('mo','S12',{more:1,pages:16},{fr:'DOC-08 DOC-09 SHR-04',e:[['rename','rn','Rename'],['move','mv','Move to folder'],['subject','sb','Subject'],['export','sh','Export PDF'],['delete','dl','Delete']]}),
+ S('rn','DLG',{s:'S12',kind:'rename'},{fr:'DOC-08',e:[['save','s12','Save']]}),
+ S('sb','DLG',{s:'S12',kind:'subject'},{fr:'DOC-08',e:[['save','s12','Save']]}),
+ S('mv','DLG',{s:'S12',kind:'move'},{fr:'DOC-08',e:[['pick','s11','MTH 101']]}),
+ S('s11','S11',{},{fr:'DOC-08',e:[['doc','s12','Open document'],['back','end','Back']]}),
+ S('sh','X.share',{file:1},{fr:'DOC-09 SHR-04',ac:'AC-DOC-06',e:[['whatsapp','end','WhatsApp']]}),
+ S('dl','DLG',{s:'S12',kind:'delete'},{e:[['delete','endd','Delete'],['cancel','s12','Cancel']]}),
+ E('endd','Deleted.',{a:'If it was published, the public snapshot stays until made private.'}),
+ E('end','Organised.')
+]},
+{id:'F18',name:'Import a PDF (Files or WhatsApp)',src:'add',sum:'Import from Files or "Share to Plix" from WhatsApp, validation errors, add to an existing document or a new one, and the 300-page cap.',nodes:[
+ D('src','Where does the file come from?',{e:[['s10','Plix Library › Import'],['wa','WhatsApp › Share to Plix']]}),
+ S('s10','S10',{},{e:[['import','files','Import']]}),
+ S('files','X.files',{},{fr:'DOC-04',e:[['pick','s22','Pick past-q.pdf'],['cancel','s10','Cancel']]}),
+ S('wa','X.whatsapp',{mode:'doc'},{fr:'DOC-04',e:[['share','sh','Share']]}),
+ S('sh','X.share',{file:1},{e:[['plix','s22','Plix']]}),
+ S('s22','S22',{},{fr:'DOC-04',e:[['continue','ok','Continue']]}),
+ D('ok','Supported, not corrupt, ≤ 50 MB and ≤ 300 pages?',{e:[['s21','Yes'],['err','No']]}),
+ S('err','S22',{err:1},{err:1,e:[['pick','files','Choose another'],['cancel','endc','Cancel']]}),
+ E('endc','Nothing imported.'),
+ S('s21','S21',{mode:'import'},{fr:'DOC-02 DOC-03',e:[['save','sv','Save'],['toggle','s21n','New document instead']]}),
+ S('s21n','S21',{mode:'importnew'},{e:[['save','sv2','Save']]}),
+ D('sv','Would the document go over 300 pages?',{e:[['ap','No'],['max','Yes']]}),
+ S('max','S21',{max:1,mode:'import'},{err:1,a:'State and copy assumed; the NFR sets the cap but no screen state handles it.',e:[['toggle','s21n','Save as a new document'],['cancel','endc','Cancel']]}),
+ Y('ap','Appended atomically. The original pages keep their text layer.',{fr:'DOC-03',ac:'AC-DOC-03b AC-REL-01',e:[['s12','Open']]}),
+ Y('sv2','Saved as a new document.',{e:[['s12','Open']]}),
+ S('s12','S12',{pages:32},{e:[['back','end','Back']]}),
+ E('end','One file per subject, even for files from WhatsApp.')
+]},
+{id:'F19',name:'Me, Tag and settings',src:'add',sum:'Guest and member Me, edit Tag, edit interests, app icon (incl. earned celebration icons), who can send me files, blocked handles, sign out.',nodes:[
+ D('g','Guest or member?',{e:[['s60g','Guest'],['s60','Member']]}),
+ S('s60g','S60',{guest:1},{fr:'PRF-02',e:[['signin','endsi','Sign in with Google'],['interests','int','Edit interests'],['settings','s62g','Settings']]}),
+ E('endsi','Sign-in continues in F11.',{link:'F11'}),
+ S('s62g','S62',{guest:1},{a:'Guests see on-device settings only.',e:[['back','s60g','Back']]}),
+ S('int','S02',{edit:1},{fr:'ONB-05',ac:'AC-ONB-02/03/04',e:[['next','int3','Next']]}),
+ S('int3','S03',{edit:1},{e:[['next','int4','Next']]}),
+ S('int4','S04',{edit:1},{e:[['next','intd','Pick OAU']]}),
+ Y('intd','"For you" updates with the new interests.',{fr:'ONB-05',e:[['end','Done']]}),
+ S('s60','S60',{},{fr:'PRF-02 LDB-05',e:[['tag','s06e','Edit Tag'],['interests','int','Edit interests'],['settings','s62','Settings'],['profile','s61','View public profile']]}),
+ S('s06e','S06',{edit:1},{fr:'ONB-07 PRF-02',a:'Edit reuses S06. Handle change rules (cooldown, old handle freed) are undefined.',e:[['done','s60','Save']]}),
+ S('s61','S61',{},{fr:'PRF-01',e:[['back','s60','Back']]}),
+ S('s62','S62',{},{fr:'SND-07 DOC-06',e:[['appicon','icon','App icon'],['who','who','Who can send me files'],['blocked','bk','Blocked handles'],['signout','so','Sign out'],['delete','endd','Delete account']]}),
+ S('icon','S62',{icon:1},{fr:'PRF-06',e:[['pick','warn','Pick "Dark"'],['earned','ern','Tap "Helped 100 students"'],['close','s62','Close']]}),
+ D('ern','Has this Tag earned the celebration icon?',{fr:'PRF-06',ac:'AC-PRF-06',n:'Celebration icons are marked [Proposed] in FR-PRF-06.',e:[['warn','Yes, earned'],['lock','Not yet']]}),
+ S('lock','S62',{iconLocked:1},{err:1,fr:'PRF-06',a:'Copy and progress line ("So far: 37 students helped") are assumed.',e:[['ok','icon','OK']]}),
+ S('warn','S62',{iconWarn:1},{fr:'PRF-06',n:'The launcher note from FR-PRF-06.',e:[['confirm','sw','Change icon'],['cancel','icon','Cancel']]}),
+ Y('sw','The activity-alias switches. The launcher icon changes within 10 s, with data and sign-in kept. The choice survives app updates. Themed-icon mode shows the shared monochrome mark.',{fr:'PRF-06',ac:'AC-PRF-06',e:[['done','Continue']]}),
+ S('done','S62',{iconDone:1},{fr:'PRF-06',e:[['back','end','Back']]}),
+ S('who','S62',{who:1},{fr:'SND-07',e:[['anyone','s62','Anyone'],['accepted','s62','Only people I\'ve accepted'],['none','s62','No one']]}),
+ S('bk','S62',{blocked:1},{fr:'SND-07',e:[['unblock','s62','Unblock']]}),
+ S('so','S62',{so:1},{e:[['confirm','sod','Sign out'],['cancel','s62','Cancel']]}),
+ Y('sod','Signed out. Documents stay on this phone. Back to guest mode.',{a:'Local documents are kept on sign-out. The PRD is silent.',e:[['end','Done']]}),
+ E('endd','Delete account continues in F8.',{link:'F8'}),
+ E('end','Settings changed.')
+]},
+{id:'F20',name:'Admin tools',src:'add',sum:'Role-gated Review row in Me → review queue, reports + takedowns, points audit, catalogue.',nodes:[
+ S('s60','S60',{admin:1},{fr:'MOD-04',ac:'AC-SEC-02',n:'The Review row shows only to admins and is enforced on the server.',e:[['review','menu','Review']]}),
+ S('menu','S60',{admin:1,sheet:1},{e:[['a01','a01','Review queue'],['a02','a02','Reports + takedowns'],['a03','a03','Points audit'],['a04','a04','Catalogue'],['close','end','Close']]}),
+ S('a01','A01',{},{fr:'MOD-01 PUB-04',e:[['approve','menu','Approve'],['reject','endr','Reject']]}),
+ E('endr','The reject path is in F13.',{link:'F13'}),
+ S('a02','A02',{},{fr:'MOD-02 MOD-03 MOD-05',e:[['dismiss','menu','Dismiss'],['remove','endu','Remove (uphold)']]}),
+ E('endu','Upheld → F14.',{link:'F14'}),
+ S('a03','A03',{},{fr:'LDB-03 LDB-04',ac:'AC-LDB-03',e:[['reverse','endrv','Reverse point']]}),
+ E('endrv','The reversal is in F14.',{link:'F14'}),
+ S('a04','A04',{},{fr:'ONB-02 ONB-04',e:[['add','cat','Add from "Not listed"'],['merge','cat','Merge duplicates']]}),
+ Y('cat','Catalogue updated. Matching "Not listed" entries are re-tagged.',{a:'Re-tagging is assumed.',e:[['menu','Back']]}),
+ E('end','Admin session done.')
+]},
+{id:'F21',name:'Home-screen shortcuts',src:'add',sum:'Long-press the Plix icon: "Scan" and "Add pages to <last document>" open the scanner straight away, then the save sheet (nav option B, PRD §7).',nodes:[
+ S('home','X.home',{},{e:[['icon','menu','Long-press the Plix icon']]}),
+ S('menu','X.home',{menu:1},{fr:'DOC-01 DOC-03',a:'The dynamic shortcut "Add pages to <last document>" is hidden until a document exists. PRD §7 doesn\'t say.',n:'Android app shortcuts: a static "Scan" and a dynamic "Add pages to <last document>".',e:[['scan','sc','Scan'],['addpages','sa','Add pages to MTH 101 notes']]}),
+ S('sc','S20',{n:4},{fr:'DOC-01',ac:'AC-DOC-01',n:'Plix opens straight into the scanner with no tab first. Cancel returns to where you were.',e:[['done','s21','Save 4 pages'],['cancel','endc','Cancel: nothing saved']]}),
+ S('sa','S20',{n:4},{fr:'DOC-01 DOC-03',ac:'AC-DOC-01',n:'Same scanner. The target document is already chosen.',e:[['done','s21f','Save 4 pages'],['cancel','endc','Cancel: nothing saved']]}),
+ E('endc','Nothing saved. Back where you were.'),
+ S('s21','S21',{mode:'append'},{fr:'DOC-02',ac:'AC-DOC-02',e:[['save','sv','Save'],['toggle','s21n','Switch to New document']]}),
+ S('s21n','S21',{mode:'new'},{fr:'DOC-02',e:[['save','endnew','Save as new'],['toggle','s21','Back to "Add to"']]}),
+ E('endnew','A new document is created from the shortcut.'),
+ S('s21f','S21',{mode:'append',fixed:1},{fr:'DOC-02 DOC-03',e:[['save','sv','Save']]}),
+ Y('sv','Atomic append: the pages go at the end, existing pages never change.',{fr:'DOC-03',ac:'AC-DOC-03a AC-REL-01',e:[['s12','Saved']]}),
+ S('s12','S12',{pages:16,hl:1,toast:1},{fr:'DOC-02',ac:'AC-DOC-02b',e:[['undo','endu','Undo'],['movepages','endm','Move…'],['back','end','Back']]}),
+ E('endu','Undo removes exactly the new pages (F2).',{link:'F2'}),
+ E('endm','Move… continues in F2.',{link:'F2'}),
+ E('end','From the home screen to the notebook in two taps.')
+]}
+];
+
+/* normalise */
+const FMAP={};
+FLOWS.forEach(f=>{FMAP[f.id]=f;f.by={};f.nodes.forEach(n=>{
+  n.fr=(n.fr||'').split(/\s+/).filter(Boolean);n.ac=(n.ac||'').split(/\s+/).filter(Boolean);
+  n.e=(n.e||[]).map(x=>n.k==='scr'?{hot:x[0],to:x[1],label:x[2]}:{to:x[0],label:x[1]});
+  f.by[n.id]=n;});f.start=f.nodes[0].id;});
+const screenOf=n=>n.k!=='scr'?null:(n.p&&n.p.s)||V[n.v].s;
+const stateOf=n=>{const v=V[n.v];return typeof v.st==='function'?v.st(n.p||{}):v.st;};
+const nameOf=n=>{const s=screenOf(n);if(!s)return '';if(s==='SYS')return SYSNAMES[n.v];return SCREENS[s]?SCREENS[s][0]:s;};
+
+/* =====================================================================
+   5. STATE + STORAGE
+   ===================================================================== */
+const LS='plix-flowlab-validated-v1';
+let validated={};
+try{validated=JSON.parse(localStorage.getItem(LS)||'{}')||{};}catch(e){validated={};}
+const saveV=()=>{try{localStorage.setItem(LS,JSON.stringify(validated));}catch(e){}};
+const st={mode:'map',flow:'F1',sel:null,hist:[],showHs:true};
+
+/* =====================================================================
+   6. RENDER: shell
+   ===================================================================== */
+const $=(s,el=document)=>el.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function renderSide(){
+  const grp=(t,src)=>`<h2>${t}</h2>`+FLOWS.filter(f=>f.src===src).map(f=>`<button type="button" class="fl" data-flow="${f.id}" aria-current="${f.id===st.flow}"><span class="fid">${f.id}</span><span class="ft">${esc(f.name)}</span><span class="tick" aria-label="${validated[f.id]?'validated':'not validated'}">${validated[f.id]?'✓':''}</span></button>`).join('');
+  $('#side').innerHTML=grp('From the PRD (F1–F9)','prd')+grp('Added while mapping','add')+`<p class="note">Tick "Validated" on each flow once you've walked it. Ticks are saved in this browser only.</p>`;
+  $('#flowSel').innerHTML=FLOWS.map(f=>`<option value="${f.id}" ${f.id===st.flow?'selected':''}>${f.id} · ${esc(f.name)}${validated[f.id]?' ✓':''}</option>`).join('');
+  const n=Object.keys(validated).filter(k=>validated[k]&&FMAP[k]).length;
+  $('#prog').innerHTML=`<b>${n}</b> / ${FLOWS.length} flows validated`;
+}
+function vToggle(f){return `<label class="vt ${validated[f.id]?'on':''}"><input type="checkbox" data-validate="${f.id}" ${validated[f.id]?'checked':''}> ${validated[f.id]?'Validated':'Mark validated'}</label>`;}
+function flowHead(f,extra){
+  const c={scr:0,dec:0,sys:0,end:0};f.nodes.forEach(n=>c[n.k]++);
+  const scr=new Set(f.nodes.map(screenOf).filter(s=>s&&s!=='SYS'));
+  return `<div class="fh"><div class="ttl"><div class="k">${f.id} · ${f.src==='prd'?'from User_Flows.md':'added while mapping'}</div><h2>${esc(f.name)}</h2><p>${esc(f.sum)}</p><p class="wstep" style="margin-top:6px">${scr.size} screens · ${c.scr} screen steps · ${c.dec} decisions · ${c.sys} system steps · ${c.end} endings</p></div><div class="actions">${extra||''}${vToggle(f)}</div></div>`;
+}
+
+/* =====================================================================
+   7. FLOW MAP
+   ===================================================================== */
+const NW=188,H={scr:72,dec:96,sys:76,end:56},ROWH=150,COLW=212,PAD=40;
+function layout(f){
+  const depth={},order=[];const q=[f.start];depth[f.start]=0;
+  while(q.length){const id=q.shift();order.push(id);f.by[id].e.forEach(e=>{if(!(e.to in depth)){depth[e.to]=depth[id]+1;q.push(e.to);}});}
+  f.nodes.forEach(n=>{if(!(n.id in depth)){depth[n.id]=0;order.push(n.id);}});
+  const rows=[];order.forEach(id=>{(rows[depth[id]]=rows[depth[id]]||[]).push(id);});
+  const pos={};const maxC=Math.max(...rows.map(r=>r.length));
+  const W=maxC*COLW+PAD*2;
+  rows.forEach((r,ri)=>{
+    if(ri>0){ // barycenter on parents
+      const bc=id=>{const ps=f.nodes.filter(n=>n.e.some(e=>e.to===id)&&pos[n.id]&&depth[n.id]<ri);return ps.length?ps.reduce((a,n)=>a+pos[n.id].cx,0)/ps.length:W/2;};
+      r.sort((a,b)=>bc(a)-bc(b));
+    }
+    const rowW=r.length*COLW;const x0=(W-rowW)/2+(COLW-NW)/2;
+    r.forEach((id,i)=>{const n=f.by[id];const h=H[n.k];const x=x0+i*COLW;const y=PAD+ri*ROWH+(96-h)/2;pos[id]={x,y,w:NW,h,cx:x+NW/2,cy:y+h/2,row:ri};});
+  });
+  return {pos,W,Ht:PAD*2+rows.length*ROWH-54,depth};
+}
+function nodeHtml(f,n,p){
+  const sel=st.sel===n.id;const cls=['mn',n.k,n.err?'err':'',n.id===f.start?'start':''].join(' ');
+  const style=`left:${p.x}px;top:${p.y}px;height:${p.h}px`;
+  const as=n.a?'<span class="as">assumed</span>':'';
+  let inner;
+  if(n.k==='scr'){const s=screenOf(n);inner=`<span class="id">${s==='SYS'?'Android':s} <span style="font-weight:400;color:#666">· ${esc(nameOf(n))}</span></span><span class="tx">${esc(n.t||stateOf(n))}</span>${as}`;}
+  else if(n.k==='dec') inner=`<svg viewBox="0 0 188 96" preserveAspectRatio="none" aria-hidden="true"><polygon points="94,2 186,48 94,94 2,48" fill="#fff" stroke="#000" stroke-width="1.5"/></svg><span class="tx">${esc(n.t)}</span>`;
+  else if(n.k==='sys') inner=`<span class="id" style="color:#555">System${n.a?' · assumed':''}</span><span class="tx">${esc(n.t)}</span>`;
+  else inner=`<span class="tx">${esc(n.t)}</span>`;
+  const label=(n.k==='scr'?screenOf(n)+' '+nameOf(n)+': ':n.k==='dec'?'Decision: ':n.k==='sys'?'System: ':'End: ')+(n.t||stateOf(n)||'');
+  return `<button type="button" class="${cls}" style="${style}" data-node="${n.id}" aria-pressed="${sel}" aria-label="${esc(label)}">${inner}</button>`;
+}
+function renderMap(){
+  const f=FMAP[st.flow];const L=layout(f);
+  let paths='',labels='';
+  f.nodes.forEach(n=>n.e.forEach((e,i)=>{
+    const a=L.pos[n.id],b=L.pos[e.to];if(!b)return;
+    const back=b.row<=a.row;let d,mx,my;
+    if(!back){const sx=a.cx+(n.e.length>1?(i-(n.e.length-1)/2)*14:0),sy=a.y+a.h,tx=b.cx,ty=b.y-2;const k=Math.max(30,(ty-sy)/2);d=`M${sx},${sy} C${sx},${sy+k} ${tx},${ty-k} ${tx},${ty}`;mx=(sx+tx)/2;my=(sy+ty)/2;}
+    else{const sx=a.x+a.w,sy=a.cy,tx=b.x+b.w,ty=b.cy;const off=70+Math.abs(a.row-b.row)*12;d=`M${sx},${sy} C${sx+off},${sy} ${tx+off},${ty} ${tx+2},${ty}`;mx=Math.max(sx,tx)+off*.75;my=(sy+ty)/2;}
+    paths+=`<path d="${d}" fill="none" stroke="${back?'#888':'#222'}" stroke-width="1.3" ${back?'stroke-dasharray="4 4"':''} marker-end="url(#ah${back?'b':''})"/>`;
+    const lb=e.label.length>34?e.label.slice(0,32)+'…':e.label;
+    labels+=`<span class="elabel" style="left:${mx}px;top:${my}px" title="${esc(e.label)}">${esc(lb)}</span>`;
+  }));
+  const svg=`<svg width="${L.W}" height="${L.Ht}" aria-hidden="true"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#222"/></marker><marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#888"/></marker></defs>${paths}</svg>`;
+  const nodes=f.nodes.map(n=>nodeHtml(f,n,L.pos[n.id])).join('');
+  $('#pane-map').innerHTML=flowHead(f,`<button type="button" class="btn pri" data-play="${f.id}">Play this flow</button>`)+
+   `<div class="legend"><span><i class="lg"></i>Screen</span><span><i class="lg dec"></i>Decision</span><span><i class="lg sys"></i>System step</span><span><i class="lg end"></i>End</span><span><i class="lg err"></i>Error / edge state</span><span><i class="lg back"></i>Loop back</span><span>Click a node for details</span></div>`+
+   `<div class="maprow${st.sel&&f.by[st.sel]?' has-sel':''}"><div class="canvas-wrap" id="cw"><div class="canvas" style="width:${L.W}px;height:${L.Ht}px">${svg}${labels}${nodes}</div></div>${st.sel&&f.by[st.sel]?`<aside class="detail" id="detail" aria-live="polite"><button type="button" class="dclose" data-closesel aria-label="Close details">×</button>${detailHtml(f,f.by[st.sel],true)}</aside>`:''}</div>`;
+  const cw=$('#cw');const focus=L.pos[st.sel&&f.by[st.sel]?st.sel:f.start];if(cw&&focus){cw.scrollLeft=Math.max(0,focus.cx-cw.clientWidth/2);}
+}
+function frList(ids){return ids.length?`<ul>${ids.map(id=>`<li><span class="frl">FR-${id}</span> ${esc(FR[id]||'')}</li>`).join('')}</ul>`:'<p class="dk">None on this step</p>';}
+function acList(ids){return ids.length?`<ul>${ids.map(id=>`<li><span class="frl">${id}</span> ${esc(AC[id]||'')}</li>`).join('')}</ul>`:'';}
+function detailHtml(f,n,withPlay){
+  const s=screenOf(n);let h='';
+  if(n.k==='scr'){
+    const sc=SCREENS[s];
+    h+=`<div class="dk">${s==='SYS'?'Android / system surface':s+' · '+sc[1]}</div><h3>${esc(nameOf(n))}</h3><p><b>State:</b> ${esc(stateOf(n))}</p>${n.t?`<p>${esc(n.t)}</p>`:''}`;
+    if(sc){h+=`<h4>Screen contents (spec)</h4><p>${esc(sc[3])}</p><h4>Screen states (spec)</h4><ul>${sc[2].map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;}
+  } else h+=`<div class="dk">${({dec:'Decision',sys:'System step',end:'End of flow'})[n.k]}</div><h3>${esc(n.t)}</h3>`;
+  if(n.a) h+=`<div class="assume"><b>Assumed.</b> ${esc(n.a)}</div>`;
+  if(n.n) h+=`<p class="dk" style="font-family:var(--sans);font-size:12.5px">${esc(n.n)}</p>`;
+  if(n.k!=='end'){h+=`<h4>FR on this step</h4>${frList(n.fr)}`;}
+  if(n.ac.length) h+=`<h4>Acceptance criteria</h4>${acList(n.ac)}`;
+  if(n.e.length) h+=`<h4>Exits</h4><ul>${n.e.map(e=>{const t=f.by[e.to];return `<li>${esc(e.label)} → <span class="frl">${t.k==='scr'?screenOf(t):t.k}</span></li>`;}).join('')}</ul>`;
+  if(n.link) h+=`<p style="margin-top:10px"><button type="button" class="btn" data-goflow="${n.link}">Open ${n.link} →</button></p>`;
+  if(withPlay) h+=`<p style="margin-top:12px"><button type="button" class="btn pri" data-playfrom="${n.id}">Play from here</button></p>`;
+  return h;
+}
+
+/* =====================================================================
+   8. WALKTHROUGH
+   ===================================================================== */
+function pathTo(f,target){
+  const prev={};prev[f.start]=null;const q=[f.start];
+  while(q.length){const id=q.shift();if(id===target)break;f.by[id].e.forEach(e=>{if(!(e.to in prev)){prev[e.to]=id;q.push(e.to);}});}
+  const p=[];let c=target;if(!(c in prev))return [f.start];while(c!==null){p.unshift(c);c=prev[c];}return p;
+}
+function phoneHtml(f,n){
+  let body='',ov='',nav='';
+  if(n.k==='scr'){
+    const v=V[n.v];let r=v.r(n.p||{});if(!Array.isArray(r))r=[r,''];body=r[0];ov=r[1]||'';
+    if(v.nav)nav=`<div class="w-nav">${[['library','Library'],['explore','Explore'],['leaderboard','Leaderboard'],['me','Me']].map(([k,l])=>hb('tab-'+k,`<i></i>${l}${k==='me'&&(n.p||{}).medot?'<span class="w-dot" aria-label="new"></span>':''}`,'w-nav-i'+(v.nav===k?' on':''))).join('')}</div>`;
+    /* nav option B: extended floating Scan on Library + Explore, "Add pages" in a document, none on Leaderboard / Me */
+    const fk=(v.nav==='library'||v.nav==='explore')?['tab-scan','Scan']:(n.v==='S12'?['addpages','Add pages']:null);
+    if(fk&&!/w-toast/.test(ov))nav+=hb(fk[0],`<span aria-hidden="true">⊕</span>${fk[1]}`,'w-fab'+(v.nav?'':' nonav'));
+  } else {
+    const kind={dec:'DECISION',sys:'SYSTEM STEP',end:'END OF FLOW'}[n.k];
+    const icon=n.k==='dec'?'<svg width="14" height="14" viewBox="0 0 14 14"><polygon points="7,1 13,7 7,13 1,7" fill="none" stroke="#000" stroke-width="1.5"/></svg>':'';
+    let opts='';
+    if(n.k==='end'){
+      opts=`${n.link?`<button type="button" class="w-btn w-pri w-blk" data-act="link" data-flow="${n.link}">Continue in ${n.link} →</button>`:''}<button type="button" class="w-btn w-sec w-blk" data-act="restart">Play ${f.id} again</button>`;
+    } else opts=n.e.map((e,i)=>`<button type="button" class="hs w-btn ${n.e.length===1?'w-pri':'w-sec'} w-blk" data-edge="${i}">${esc(n.k==='dec'?e.label:(n.e.length===1?e.label+' →':e.label))}</button>`).join('');
+    body=`<div class="w-step"><div class="w-step-k">${icon}${kind}</div><div class="w-step-q">${esc(n.t)}</div>${opts}${n.a?`<div class="w-step-n">Assumed: ${esc(n.a)}</div>`:''}</div>`;
+  }
+  return `<div class="ph-status"><span>9:41</span><span>▴ ▮</span></div><div class="ph-body">${body}</div>${nav}${ov}`;
+}
+function bindHot(f,n,root){
+  if(n.k!=='scr')return;
+  const seen={};
+  n.e.forEach((e,i)=>{if(seen[e.hot])return;const all=root.querySelectorAll(`[data-hot="${CSS.escape(e.hot)}"]`);const el=all[all.length-1];/* last = topmost (overlay renders after body) */if(el){el.setAttribute('data-edge',i);el.setAttribute('aria-label',(el.textContent.trim()?el.textContent.trim()+' — ':'')+e.label);seen[e.hot]=1;}});
+  root.querySelectorAll('.hs:not([data-edge])').forEach(el=>{el.setAttribute('aria-disabled','true');el.tabIndex=-1;});
+}
+function renderWalk(){
+  const f=FMAP[st.flow];if(!st.hist.length)st.hist=[f.start];
+  const id=st.hist[st.hist.length-1];const n=f.by[id];const s=screenOf(n);
+  const loc=n.k==='scr'?`${s==='SYS'?'Android':s}${n.fr.length?` <small>· ${n.fr.map(x=>'FR-'+x).join(' · ')}</small>`:''}`:({dec:'Decision',sys:'System step',end:'End'})[n.k]+(n.fr.length?` <small>· ${n.fr.map(x=>'FR-'+x).join(' · ')}</small>`:'');
+  const pane=$('#pane-walk');
+  pane.innerHTML=flowHead(f,`<button type="button" class="btn" data-act="restart">Play from start</button><button type="button" class="btn" data-mapof="${f.id}">See on map</button>`)+
+  `<div class="walk"><div><div class="phone-wrap" id="pw"><div class="phone"><div class="ph ${st.showHs?'':''}" id="ph" aria-label="Phone wireframe">${phoneHtml(f,n)}</div></div></div></div>
+   <div class="winfo"><div class="wstep">Step ${st.hist.length} · ${f.id}</div><div class="loc" aria-live="polite">You are at ${loc}</div>
+   <div class="wtitle">${n.k==='scr'?esc(nameOf(n))+' — '+esc(n.t||stateOf(n)):esc(n.t)}</div>
+   <div class="actions"><button type="button" class="btn" data-act="back" ${st.hist.length<2?'disabled':''}>← Back</button><button type="button" class="btn" data-act="restart">Restart</button><label class="vt" style="border-style:dashed"><input type="checkbox" id="hsT" ${st.showHs?'checked':''}> Show tap targets</label></div>
+   <div class="crumbs" aria-label="Path so far">${st.hist.map(h=>{const x=f.by[h];return `<span>${x.k==='scr'?(screenOf(x)==='SYS'?'And.':screenOf(x)):x.k==='dec'?'◇':x.k==='sys'?'sys':'end'}</span>`;}).join('')}</div>
+   ${n.e.length?`<h4 class="dk" style="margin:14px 0 2px">Ways forward from here</h4><ul class="exits">${n.e.map(e=>{const t=f.by[e.to];return `<li><span>${esc(e.label)}</span><span class="to">${t.k==='scr'?screenOf(t)==='SYS'?'Android':screenOf(t):t.k==='dec'?'decision':t.k==='sys'?'system':'end'}</span></li>`;}).join('')}</ul>`:''}
+   <div class="detail" style="position:static;max-height:none;margin-top:14px">${detailHtml(f,n,false)}</div>
+   <p class="hint">Tap the dashed targets in the phone. Tapping anywhere else flashes them. <span class="kbd">Backspace</span> goes back.</p></div></div>`;
+  const ph=$('#ph');bindHot(f,n,ph);
+  pane.classList.toggle('show-hs',st.showHs);
+  fitPhone();
+}
+function fitPhone(){const pw=$('#pw');if(!pw)return;const avail=pw.parentElement.getBoundingClientRect().width||380;const s=Math.min(1,avail/380);const ph=pw.querySelector('.phone');ph.style.transform=s<1?`scale(${s})`:'';pw.style.width=(380*s)+'px';pw.style.height=(800*s)+'px';}
+function go(to){st.hist.push(to);renderWalk();updHash();const ph=$('#ph');if(ph){const b=ph.querySelector('.ph-body');if(b)b.scrollTop=0;}}
+
+/* =====================================================================
+   9. COVERAGE
+   ===================================================================== */
+function coverage(){
+  const scr={},fr={};
+  Object.keys(SCREENS).forEach(k=>scr[k]=new Map());Object.keys(FR).forEach(k=>fr[k]=new Map());
+  FLOWS.forEach(f=>f.nodes.forEach(n=>{const s=screenOf(n);if(s&&scr[s]&&!scr[s].has(f.id))scr[s].set(f.id,n.id);n.fr.forEach(x=>{if(fr[x]&&!fr[x].has(f.id))fr[x].set(f.id,n.id);});}));
+  return {scr,fr};
+}
+function renderCov(){
+  const c=coverage();
+  const sUn=Object.keys(c.scr).filter(k=>!c.scr[k].size);
+  const frIds=Object.keys(FR);const fUn=frIds.filter(k=>!c.fr[k].size&&!FR_NONUI[k]);
+  const fx=m=>`<div class="fx">${[...m].map(([fid,nid])=>`<button type="button" data-cov="${fid}|${nid}" title="Open ${fid} at this step">${fid}</button>`).join('')}</div>`;
+  $('#pane-cov').innerHTML=`<div class="fh"><div class="ttl"><div class="k">Coverage</div><h2>Every screen and every MVP requirement</h2><p>Computed live from the flows. A row turns red if no flow reaches it. Click a flow ID to jump to that step on the map.</p></div></div>
+  <div class="covsum"><div class="${sUn.length?'bad':''}"><b id="covScr">${Object.keys(SCREENS).length-sUn.length} / ${Object.keys(SCREENS).length}</b>screens reached (S, A, W)</div><div class="${fUn.length?'bad':''}"><b id="covFr">${frIds.length-fUn.length-Object.keys(FR_NONUI).length} / ${frIds.length-Object.keys(FR_NONUI).length}</b>MVP FRs reached (+${Object.keys(FR_NONUI).length} architecture-only)</div><div><b>${FLOWS.length}</b>flows (${FLOWS.filter(f=>f.src==='prd').length} from PRD + ${FLOWS.filter(f=>f.src==='add').length} added)</div><div><b>${Object.keys(validated).filter(k=>validated[k]&&FMAP[k]).length}</b>validated by Mikky</div></div>
+  <div class="cov-h"><h3>Screens</h3><span>${Object.keys(SCREENS).length} in Feature_Specifications.md (32 app + 4 admin + 3 web)</span></div>
+  <div class="tblwrap"><table class="cov"><thead><tr><th>ID</th><th>Screen</th><th>Group</th><th>Reached by</th><th>Status</th></tr></thead><tbody>${Object.keys(SCREENS).map(k=>`<tr class="${c.scr[k].size?'':'unreached'}" data-row="scr"><td class="id">${k}</td><td>${esc(SCREENS[k][0])}</td><td>${SCREENS[k][1]}</td><td>${fx(c.scr[k])}</td><td class="st">${c.scr[k].size?c.scr[k].size+' flow'+(c.scr[k].size>1?'s':''):'Unreached'}</td></tr>`).join('')}</tbody></table></div>
+  <div class="cov-h"><h3>MVP functional requirements</h3><span>${frIds.length} MVP rows in Product_Requirements.md</span></div>
+  <div class="tblwrap"><table class="cov"><thead><tr><th>ID</th><th>Requirement</th><th>Reached by</th><th>Status</th></tr></thead><tbody>${frIds.map(k=>{const un=!c.fr[k].size&&!FR_NONUI[k];return `<tr class="${un?'unreached':''}" data-row="fr"><td class="id">FR-${k}</td><td>${esc(FR[k])}</td><td>${FR_NONUI[k]?`<span class="dk">${esc(FR_NONUI[k])}</span>`:fx(c.fr[k])}</td><td class="st">${FR_NONUI[k]?'n/a':un?'Unreached':c.fr[k].size+' flow'+(c.fr[k].size>1?'s':'')}</td></tr>`;}).join('')}</tbody></table></div>`;
+}
+
+/* =====================================================================
+   10. ROUTING + EVENTS
+   ===================================================================== */
+function setMode(m){st.mode=m;document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===m));['map','walk','cov'].forEach(x=>$('#pane-'+x).hidden=x!==m);render();}
+function render(){renderSide();if(st.mode==='map')renderMap();else if(st.mode==='walk')renderWalk();else renderCov();updHash();}
+function updHash(){try{const h=st.mode==='cov'?'#/cov':st.mode==='walk'?`#/walk/${st.flow}/${st.hist[st.hist.length-1]||''}`:`#/map/${st.flow}`;if(location.hash!==h)history.replaceState(null,'',h);}catch(e){}}
+function selectFlow(id,keepHist){if(!FMAP[id])return;st.flow=id;st.sel=null;if(!keepHist)st.hist=[FMAP[id].start];if(st.mode==='cov')st.mode='map';setMode(st.mode);}
+function play(fid,nid){const f=FMAP[fid];st.flow=fid;st.hist=nid?pathTo(f,nid):[f.start];setMode('walk');}
+
+document.addEventListener('click',ev=>{
+  const t=ev.target;
+  const m=t.closest('[data-mode]');if(m){if(m.dataset.mode==='walk'&&!st.hist.length)st.hist=[FMAP[st.flow].start];setMode(m.dataset.mode);return;}
+  const fl=t.closest('[data-flow]:not([data-act])');if(fl&&fl.classList.contains('fl')){selectFlow(fl.dataset.flow);return;}
+  const nd=t.closest('[data-node]');if(nd){st.sel=nd.dataset.node;renderMap();const d=$('#detail');if(d&&window.innerWidth<1180)d.scrollIntoView({block:'nearest'});const b=document.querySelector(`[data-node="${CSS.escape(st.sel)}"]`);if(b)b.focus({preventScroll:true});return;}
+  if(t.closest('[data-closesel]')){const was=st.sel;st.sel=null;renderMap();const b=document.querySelector(`[data-node="${CSS.escape(was)}"]`);if(b)b.focus({preventScroll:true});return;}
+  const pl=t.closest('[data-play]');if(pl){play(pl.dataset.play);return;}
+  const pf=t.closest('[data-playfrom]');if(pf){play(st.flow,pf.dataset.playfrom);return;}
+  const gf=t.closest('[data-goflow]');if(gf){selectFlow(gf.dataset.goflow);return;}
+  const mo=t.closest('[data-mapof]');if(mo){st.sel=st.hist[st.hist.length-1];setMode('map');return;}
+  const cv=t.closest('[data-cov]');if(cv){const [fid,nid]=cv.dataset.cov.split('|');st.flow=fid;st.sel=nid;setMode('map');const b=document.querySelector(`[data-node="${CSS.escape(nid)}"]`);if(b){b.scrollIntoView({block:'center',inline:'center'});b.focus({preventScroll:true});}return;}
+  const act=t.closest('[data-act]');
+  if(act){const a=act.dataset.act;if(a==='back'){if(st.hist.length>1){st.hist.pop();renderWalk();updHash();}}else if(a==='restart'){st.hist=[FMAP[st.flow].start];renderWalk();updHash();}else if(a==='link'){play(act.dataset.flow);}return;}
+  const ph=t.closest('#ph');
+  if(ph){const ed=t.closest('[data-edge]');const f=FMAP[st.flow];const n=f.by[st.hist[st.hist.length-1]];
+    if(ed){go(n.e[+ed.dataset.edge].to);return;}
+    const pane=$('#pane-walk');pane.classList.remove('flash');void pane.offsetWidth;pane.classList.add('flash');setTimeout(()=>pane.classList.remove('flash'),1100);}
+});
+document.addEventListener('change',ev=>{
+  const t=ev.target;
+  if(t.matches('[data-validate]')){validated[t.dataset.validate]=t.checked;if(!t.checked)delete validated[t.dataset.validate];saveV();render();const again=document.querySelector(`[data-validate="${t.dataset.validate}"]`);if(again)again.focus();return;}
+  if(t.id==='hsT'){st.showHs=t.checked;$('#pane-walk').classList.toggle('show-hs',st.showHs);return;}
+  if(t.id==='flowSel'){selectFlow(t.value);}
+});
+document.addEventListener('keydown',ev=>{
+  if(st.mode!=='walk')return;if(ev.target.matches('input,select,textarea'))return;
+  if(ev.key==='Backspace'&&st.hist.length>1){ev.preventDefault();st.hist.pop();renderWalk();updHash();}
+});
+window.addEventListener('resize',()=>{if(st.mode==='walk')fitPhone();});
+
+/* initial route */
+(function(){let h='';try{h=location.hash||'';}catch(e){}
+  const m=h.match(/^#\/(map|walk|cov)(?:\/(F\d+))?(?:\/([\w-]+))?/);
+  if(m){if(m[2]&&FMAP[m[2]])st.flow=m[2];if(m[1]==='walk'){const f=FMAP[st.flow];st.hist=m[3]&&f.by[m[3]]?pathTo(f,m[3]):[f.start];}st.mode=m[1];}
+  setMode(st.mode);
+})();
+
+/* test hook */
+window.PlixFlowLab={FLOWS,FMAP,V,SCREENS,FR,FR_NONUI,coverage,screenOf,
+  walk(fid,nid){play(fid,nid);},cur(){return {flow:st.flow,node:st.hist[st.hist.length-1],depth:st.hist.length};},
+  validate(){const probs=[];FLOWS.forEach(f=>{
+    f.nodes.forEach(n=>{n.e.forEach(e=>{if(!f.by[e.to])probs.push(`${f.id}.${n.id} → missing ${e.to}`);});if(n.k==='scr'&&!V[n.v])probs.push(`${f.id}.${n.id} bad view ${n.v}`);if(n.k!=='end'&&!n.e.length)probs.push(`${f.id}.${n.id} dead end (no exits)`);n.fr.forEach(x=>{if(!FR[x])probs.push(`${f.id}.${n.id} unknown FR ${x}`);});n.ac.forEach(x=>{if(!AC[x])probs.push(`${f.id}.${n.id} unknown AC ${x}`);});if(n.link&&!FMAP[n.link])probs.push(`${f.id}.${n.id} bad link`);});
+    const seen=new Set([f.start]);const q=[f.start];while(q.length){const id=q.shift();f.by[id].e.forEach(e=>{if(!seen.has(e.to)){seen.add(e.to);q.push(e.to);}});}
+    f.nodes.forEach(n=>{if(!seen.has(n.id))probs.push(`${f.id}.${n.id} unreachable from start`);});
+    const ok=new Set(f.nodes.filter(n=>n.k==='end').map(n=>n.id));let ch=true;while(ch){ch=false;f.nodes.forEach(n=>{if(!ok.has(n.id)&&n.e.some(e=>ok.has(e.to))){ok.add(n.id);ch=true;}});}
+    f.nodes.forEach(n=>{if(!ok.has(n.id))probs.push(`${f.id}.${n.id} can't reach an end`);});
+  });return probs;}};
+})();
+</script>
+</body>
+</html>

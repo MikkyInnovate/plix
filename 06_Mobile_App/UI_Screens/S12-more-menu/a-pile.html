@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S12-more Document menu and dialogs · A The pile</title>
+<!-- Phase 06 slice 2 · Direction A "The pile". Demo data only. The real S12 runs in the frame; the menu is S12's own (P.moreMenu), the dialogs
+     are DS dialogs drawn over it. Grounded in: Google Docs ⋯ (document actions as one full list), M3 dialogs (one text field, or a can't-undo decision).
+     Each edit is a small dialog; Make private is reversible, so it's a snackbar with Undo, not a confirmation. -->
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/fonts.css">
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/tokens.css">
+<link rel="stylesheet" href="../_shared/slice-2/s2.css">
+</head>
+<body>
+<script src="../_shared/icons.js"></script>
+<script src="../_shared/data.js"></script>
+<script src="../_shared/slice-2/s2-data.js"></script>
+<script src="../_shared/slice-2/s2.js"></script>
+<script>
+  const { v, dialog, field, layer, esc, icon } = S2;
+  const live = v === 'menu-live' || v === 'delete-live' || v === 'private';
+  const docId = live ? 'gst111' : (S2.params.data === 'worst' ? 'yor' : 'mth101');
+  S2.host({
+    screen: 'S12', extra: { doc: docId }, fit: v.startsWith('menu') || v === 'private', title: 'S12 Document',
+    ready: (win, doc) => {
+      const P = win.P, d = P.currentDoc();
+      const btn = doc.querySelector('[data-more]');
+      if (v === 'menu' || v === 'menu-live') return P.moreMenu(btn, d);
+      if (v === 'password') layer(doc, dialog({ title: 'Make private', body: 'It leaves Explore. Anyone with the link needs this password to open it.', field: field({ label: 'Password', placeholder: 'At least 4 characters', state: 'focus' }), actions: [{ label: 'Cancel' }, { label: 'Make private', kind: 'filled', disabled: true }] })); // option B, Mikky 2026-11-09
+      if (v === 'password-change') layer(doc, dialog({ title: 'Change password', body: 'The old password stops working. Anyone you shared it with will need the new one.', field: field({ label: 'New password', placeholder: 'At least 4 characters', state: 'focus' }), actions: [{ label: 'Cancel' }, { label: 'Save', kind: 'filled', disabled: true }] }));
+      if (v === 'share-private') layer(doc, dialog({ title: 'Share link', body: 'They’ll need the password too. Send it separately. Plix can’t show it to you again.', actions: [{ label: 'Cancel' }, { label: 'Share link', kind: 'filled' }] }));
+      if (v === 'rename') layer(doc, dialog({ title: 'Rename document', field: field({ label: 'Name', value: d.title, state: 'focus' }), actions: [{ label: 'Cancel' }, { label: 'Save', kind: 'filled', disabled: true /* off until the value changes */ }] }));
+      if (v === 'subject') layer(doc, dialog({ title: 'Subject', field: field({ label: 'Subject (optional)', value: 'Mathematics', state: 'focus', helper: 'Helps you find it when you search your Library.' }), actions: [{ label: 'Cancel' }, { label: 'Save', kind: 'filled', disabled: true /* off until the value changes */ }] }));
+      if (v === 'move') {
+        const folders = P.data.folders;
+        const opt = (name, n, on) => `<label class="px-check"><input type="radio" class="px-check__input" name="f" ${on ? 'checked' : ''}><span class="px-check__box px-check__box--radio"></span>
+          <span class="px-check__text"><span dir="auto">${esc(name)}</span>${n !== null ? `<span class="px-check__helper">${P.pl(n, 'document', 'documents')}</span>` : ''}</span></label>`;
+        layer(doc, dialog({ title: `Move ${esc(d.title)} to`, field: `<div class="s2-picklist" role="radiogroup" aria-label="Folders">${opt('No folder', null, true)}${folders.map((f) => opt(f.name, f.n, false)).join('')}
+          <button class="px-btn px-btn--text px-sl px-focusable s2-newfolder">${icon('folderAdd')}New folder</button></div>`, actions: [{ label: 'Cancel' }, { label: 'Move', kind: 'filled', disabled: true }] }));
+      }
+      if (v === 'delete' || v === 'delete-live') layer(doc, dialog({ title: `Delete ${esc(d.title)}?`,
+        body: `This deletes all ${P.pages(d.pages)} from this phone${P.guest ? '' : ' and your backup'}. This can’t be undone.${v === 'delete-live' ? '<br><br>A published version stays public until you make it private.' : ''}`,
+        actions: [{ label: 'Cancel' }, { label: 'Delete', kind: 'danger' }] }));
+      if (v === 'private') {
+        d.status = null; doc.querySelector('.hero__flags')?.replaceChildren();
+        // private again, so Publish comes back beside Edit pages (as on any private document)
+        const acts = doc.querySelector('.actions');
+        if (acts && !acts.querySelector('[data-publish]')) acts.insertAdjacentHTML('afterbegin', `<button class="px-btn px-btn--outlined px-sl px-focusable" aria-label="Publish to community" data-publish>${P.icon('publish')}Publish</button>`);
+        S2.snack(win, 'Made private. It’s out of Explore.', ['Undo']);
+      }
+    }
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S10 Library · B Class by class</title>
+<!-- Phase 06 slice 0 · Direction B "Class by class". Demo data only.
+     Grounded in: Google Classroom to-do (a "This week" block above everything else), Coursera "Start today" (the course you were on, with one
+     button to carry on), Files by Google browse (items grouped under Today / Yesterday headers). Structure only. -->
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/fonts.css">
+<link rel="stylesheet" href="../_shared/emoji.css">
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/tokens.css">
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/components.css">
+<link rel="stylesheet" href="../_shared/app.css">
+<link rel="stylesheet" href="../_shared/nav.css">
+<style>
+  .group { margin: 0; padding: var(--plix-space-8) var(--plix-inset-screen) var(--plix-space-4); color: var(--plix-ink);
+    font: var(--plix-type-title-small-weight) var(--plix-type-title-small-size)/var(--plix-type-title-small-line) var(--plix-font-sans); }
+  /* the last class: newest pages shown big, with the one action that matters right after a lecture */
+  .last { margin: 0 var(--plix-inset-screen) var(--plix-space-5); padding: var(--plix-space-6); border-radius: var(--plix-radius-card); background: var(--plix-surface-container-low); display: grid; gap: var(--plix-space-5); }
+  .last__open { appearance: none; border: 0; margin: 0; padding: 0; background: transparent; color: inherit; text-align: left; cursor: pointer; display: grid; gap: var(--plix-space-5); border-radius: var(--plix-radius-lg); }
+  .last__open:focus-visible { outline: var(--plix-state-focus-ring-width) solid var(--plix-focus); outline-offset: var(--plix-state-focus-ring-offset); }
+  .last__title { margin: 0; overflow-wrap: anywhere; font: var(--plix-type-title-large-weight) var(--plix-type-title-large-size)/var(--plix-type-title-large-line) var(--plix-font-sans); }
+  .last__meta { display: block; margin: var(--plix-space-1) 0 0; color: var(--plix-ink-muted); font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); font-variant-numeric: tabular-nums; }
+  .last .px-strip__page { padding: 0; }
+  .last__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--plix-space-4); }
+  .last__foot .px-sync { font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); }
+  .px-row__thumb { padding: 0; }
+  .px-row__thumb.fan { position: relative; overflow: visible; background: transparent; box-shadow: none; }
+  .fan .paper { position: absolute; inset: 0; }
+  /* the page before peeks out behind the newest one: offset only, never tilted (only the Tag tilts, tokens.json page-grid) */
+  .fan .paper:first-child { translate: var(--plix-space-2) calc(var(--plix-space-2) * -1); }
+  .px-row__trail { align-self: start; padding-top: var(--plix-space-1); white-space: nowrap; }
+  .row-flags { display: flex; flex-wrap: wrap; gap: var(--plix-space-2) var(--plix-space-4); margin-top: var(--plix-space-2); font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); }
+  .px-row { align-items: start; }
+  .folders-row .px-row__meta { overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<script src="../_shared/icons.js"></script>
+<script src="../_shared/data.js"></script>
+<script src="../_shared/pages.js"></script>
+<script src="../_shared/nav.js"></script>
+<script src="../_shared/app.js"></script>
+<script src="../_shared/common.js"></script>
+<script>
+  const { data, guest, params, icon, esc } = P;
+  const empty = params.state === 'empty';
+  const docs = data.docs;
+  const lastS = (d) => d.sessions[d.sessions.length - 1];
+  const flags = (d) => { const f = [P.status(d), guest ? '' : P.syncState(d)].filter(Boolean).join(''); return f ? `<span class="row-flags">${f}</span>` : ''; };
+
+  // The newest pages of the most recent document, as a strip (CR-19 page preview: 3 pages + "+N pages"), oldest → newest, overflow count last
+  function lastClass(d) {
+    const s = lastS(d), n = Math.min(3, d.pages), from = d.pages - n;
+    let strip = '';
+    for (let i = from; i < d.pages; i++) strip += `<span class="px-strip__page">${P.docPaper(d, i, 'paper--m', '')}</span>`;
+    if (from > 0) strip += `<span class="px-strip__more">+${P.pages(from)}</span>`;
+    return `<div class="last">
+      <button class="last__open px-sl px-focusable" data-open-doc="${d.id}" aria-label="${esc(`${d.title}, ${P.sizePages(d)}, last class ${s.label}`)}">
+        <span><span class="last__title" dir="auto">${esc(d.title)}</span><span class="last__meta">${esc(s.label)} · +${P.pages(s.n)} this class</span><span class="last__meta">${P.sizePages(d)} in total</span></span>
+        <span class="px-strip" aria-hidden="true">${strip}</span></button>
+      <div class="last__foot"><span>${P.status(d)}${guest ? '' : P.syncState(d)}</span>
+        <button class="px-btn px-btn--tonal px-sl px-focusable" data-add="${d.id}" aria-label="Add pages to ${esc(d.title)}">${icon('stack')}Add pages</button></div></div>`;
+  }
+  // rows show the newest page on top of the one before it: what you wrote last, not the cover
+  const row = (d) => `<button class="px-row px-row--two px-sl px-focusable" data-open-doc="${d.id}" aria-label="${esc(`${d.title}, ${P.sizePages(d)}, updated ${d.updated}${P.flagWords(d)}`)}">
+      <span class="px-row__thumb fan" aria-hidden="true">${d.pages > 1 ? P.docPaper(d, d.pages - 2, 'paper--s', '') : ''}${P.docPaper(d, d.pages - 1, 'paper--s', '')}</span>
+      <span class="px-row__body"><span class="px-row__title" dir="auto">${esc(d.title)}</span><span class="px-row__meta">${P.sizePages(d)}</span>${flags(d)}</span>
+      <span class="px-row__trail">${esc(d.updated)}</span></button>`;
+
+  function body() {
+    if (empty) return P.libEmpty();
+    const [first, ...rest] = docs;
+    const week = rest.filter((d) => d.thisWeek), earlier = rest.filter((d) => !d.thisWeek);
+    const f = data.folders;
+    return `
+      ${f.length ? `<div class="px-list folders-row"><button class="px-row px-row--two px-sl px-focusable" data-folder aria-label="Folders, ${f.length}">
+        <span class="px-row__lead">${icon('folder')}</span><span class="px-row__body"><span class="px-row__title">Folders</span><span class="px-row__meta">${f.map((x) => esc(x.name)).join(', ')}</span></span>
+        <span class="px-row__trail"><span class="num">${P.num(f.length)}</span>${icon('chev')}</span></button></div>` : ''}
+      ${guest && docs.length >= 3 ? P.backupPrompt() : ''}
+      <h2 class="group">${first.thisWeek ? 'This week' : 'Most recent'}</h2>
+      ${lastClass(first)}
+      ${week.length ? `<div class="px-list px-list--divided">${week.map(row).join('')}</div>` : ''}
+      ${earlier.length ? `<h2 class="group">Earlier</h2><div class="px-list px-list--divided">${earlier.map(row).join('')}</div>` : ''}`;
+  }
+
+  P.mount({
+    screen: 'S10', dir: 'b',
+    render: () => `
+      <div class="app-bar"><div class="px-appbar"><h2 class="px-appbar__title t-fade" aria-hidden="true">Library</h2>
+        <div class="px-appbar__actions"><button class="px-iconbtn px-sl px-focusable" aria-label="Search your documents" data-search>${icon('search')}</button>
+        <button class="px-iconbtn px-sl px-focusable" aria-label="Sort and new folder" aria-haspopup="menu" data-sort>${icon('sort')}</button></div></div></div>
+      <h1 class="app-largetitle">Library</h1>
+      <div class="app-tabs">${P.libTabs()}</div>
+      <section id="panel-docs" role="tabpanel" aria-labelledby="tab-docs">${body()}<div class="app-pad"></div></section>
+      ${P.libPanels()}`,
+    fab: () => P.fab('Scan', 'scanFilled', 'Scan'),
+    after: () => {
+      P.wireLibrary();
+      // "Add pages" here is the app-shortcut path (F21): scanner → S21 with the target fixed → S12
+      document.querySelectorAll('[data-add]').forEach((b) => b.addEventListener('click', () => P.go('S12', { doc: b.dataset.add, added: 4 })));
+    }
+  });
+</script>
+</body>
+</html>

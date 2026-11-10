@@ -1,0 +1,101 @@
+/* Plix prototype · injected into every screen page the prototype opens (html.proto). It never changes how a frame looks:
+   it hides the per-page status bar text and home indicator (the shell draws one of each so they never slide), makes sheet pages transparent
+   so the live screen shows behind them, and lets sheets, overlays and static snackbars enter when the page is revealed (html.proto-in). Tokens only. */
+
+html.proto .app-status > * { visibility: hidden; }
+html.proto .app-gesture i { visibility: hidden; }
+html.proto.proto-nonav .app-bottom .pn-row { visibility: hidden; }
+html.proto.proto-nonav .pn-scan { visibility: hidden !important; } /* while a push or pop slides, the shell's copy of the nav and Scan holds still (proto.js holdNav) */
+html.proto.proto-instant *, html.proto.proto-instant *::before, html.proto.proto-instant *::after { transition: none !important; animation-duration: 0s !important; }
+
+/* a sheet page: transparent, the scrim fades and the sheet rises once the page is shown (and leaves the same way) */
+html.proto-sheet, html.proto-sheet body { background: transparent !important; }
+html.proto-sheet .s1-scrim { opacity: 0; transition: opacity var(--plix-motion-sheet-exit-duration) linear; }
+html.proto-sheet.proto-in .s1-scrim { opacity: 1; transition-duration: var(--plix-motion-sheet-enter-duration); }
+html.proto-sheet .s1-sheetwrap > .px-sheet { transform: translateY(100%); transition: transform var(--plix-motion-sheet-exit-duration) var(--plix-motion-sheet-exit-easing); }
+html.proto-sheet.proto-in .s1-sheetwrap > .px-sheet { transform: none; transition: transform var(--plix-motion-sheet-enter-duration) var(--plix-motion-sheet-enter-easing); }
+/* S05 sign-in comes up gently (n066): the long, even standard curve instead of the sharp decelerate, and the scrim fades with it */
+html.proto-sheet.proto-in body[data-screen="S05"] .s1-scrim { transition-duration: var(--plix-motion-container-duration); }
+html.proto-sheet.proto-in:not(.proto-drag) body[data-screen="S05"] .s1-sheetwrap > .px-sheet { transition: transform var(--plix-motion-container-duration) var(--plix-ease-standard); }
+html.proto-sheet.proto-drag .s1-sheetwrap > .px-sheet { transition: none; }
+html.proto .px-sheet__handle { touch-action: none; cursor: grab; }
+
+/* a long pick list (University): search stays at the top, the rows scroll under it */
+.proto-pick { align-content: start; overscroll-behavior: contain; }
+.proto-pick__find { position: sticky; top: 0; z-index: 1; margin-top: calc(var(--plix-menu-padding-y) * -1); padding: var(--plix-space-3); background: var(--plix-menu-bg); }
+.proto-pick__find input { all: unset; box-sizing: border-box; width: 100%; height: var(--plix-space-11); padding: 0 var(--plix-space-5); border-radius: var(--plix-radius-full); background: var(--plix-surface-container-low); color: var(--plix-ink); font: var(--plix-type-body-medium-weight) var(--plix-type-body-medium-size)/var(--plix-type-body-medium-line) var(--plix-font-sans); }
+.proto-pick__find input:focus { background: var(--plix-surface-container); }
+:root[data-theme="dark"] .proto-pick__find input:focus { background: var(--plix-surface-container-high); }
+.proto-pick__find input::placeholder { color: var(--plix-ink-muted); }
+.proto-pick__find input::-webkit-search-cancel-button { -webkit-appearance: none; }
+.proto-pick__none { margin: 0; padding: var(--plix-space-5); color: var(--plix-ink-muted); font: var(--plix-type-body-medium-weight) var(--plix-type-body-medium-size)/var(--plix-type-body-medium-line) var(--plix-font-sans); }
+.proto-pick__none[hidden] { display: none; }
+
+/* overlays already in the page (moments, the icon dialog, the earn sheet) enter on reveal */
+html.proto .app-overlay { opacity: 0; transition: opacity var(--plix-motion-state-change-duration) linear; }
+html.proto.proto-in .app-overlay { opacity: 1; }
+html.proto .app-overlay .px-moment, html.proto .app-overlay .px-dialog { transform: scale(0.96); transition: transform var(--plix-motion-sheet-enter-duration) var(--plix-motion-sheet-enter-easing); }
+html.proto.proto-in .app-overlay .px-moment, html.proto.proto-in .app-overlay .px-dialog { transform: none; }
+html.proto .app-overlay--bottom .px-sheet { transform: translateY(100%); transition: transform var(--plix-motion-sheet-enter-duration) var(--plix-motion-sheet-enter-easing); }
+html.proto.proto-in .app-overlay--bottom .px-sheet { transform: none; }
+html.proto .app-overlay.is-leaving { opacity: 0; transition-duration: var(--plix-motion-sheet-exit-duration); }
+html.proto .app-overlay.is-leaving .px-moment, html.proto .app-overlay.is-leaving .px-dialog { transform: scale(0.96); }
+html.proto .app-overlay--bottom.is-leaving .px-sheet { transform: translateY(100%); transition: transform var(--plix-motion-sheet-exit-duration) var(--plix-motion-sheet-exit-easing); }
+
+/* live overlays the prototype draws (slice-2 layers: dialogs and sheets) leave the way they came */
+html.proto .s2-layer.is-leaving > .px-scrim, html.proto .s2-layer.is-leaving > .px-dialog-scrim { opacity: 0; transition: opacity var(--plix-motion-sheet-exit-duration) linear; }
+html.proto .s2-layer.is-leaving .s2-sheet, html.proto .s2-layer.is-leaving .s2-sheet + .app-gesture { transform: translateY(100%); transition: transform var(--plix-motion-sheet-exit-duration) var(--plix-motion-sheet-exit-easing); animation: none; }
+html.proto .s2-layer.is-leaving .px-dialog { opacity: 0; transform: scale(0.96); transition: opacity var(--plix-motion-sheet-exit-duration) linear, transform var(--plix-motion-sheet-exit-duration) var(--plix-motion-sheet-exit-easing); }
+html.proto .s2-layer > .px-dialog-scrim { background: color-mix(in srgb, var(--plix-scrim) calc(var(--plix-opacity-scrim) * 100%), transparent); }
+html.proto .s2-layer .px-field__box input, html.proto .proto-field input { flex: 1; min-width: 0; border: 0; padding: 0; margin: 0; background: none; outline: none; color: var(--plix-ink);
+  font: var(--plix-type-body-large-weight) max(16px, var(--plix-type-body-large-size))/var(--plix-type-body-large-line) var(--plix-font-sans); }
+
+/* snackbars drawn into the page (T1, the waiting snackbar) rise when the page is shown, and leave like any snackbar */
+html.proto .app-snack { transition: opacity var(--plix-motion-snackbar-enter-duration) linear, transform var(--plix-motion-snackbar-enter-duration) var(--plix-motion-snackbar-enter-easing); }
+html.proto:not(.proto-in) .app-snack { opacity: 0; transform: translateY(var(--plix-space-6)); }
+html.proto .s1-static .app-snack.is-leaving { animation: app-snack-out var(--plix-motion-snackbar-exit-duration) var(--plix-motion-snackbar-exit-easing) both; }
+html.proto .s1-toastslot .px-toast { transition: opacity var(--plix-motion-snackbar-enter-duration) linear, transform var(--plix-motion-snackbar-enter-duration) var(--plix-motion-snackbar-enter-easing); }
+html.proto:not(.proto-in) .s1-toastslot .px-toast, html.proto .s1-toastslot .px-toast.is-leaving { opacity: 0; transform: translateY(var(--plix-space-6)); }
+
+/* the Tag lands on the moment (DS sticker-settle) */
+html.proto.proto-in .s1-moment .px-tag-sticker { animation: proto-land var(--plix-motion-sticker-settle-duration) var(--plix-motion-sticker-settle-easing) both; }
+@keyframes proto-land { from { opacity: 0; transform: translateY(calc(var(--plix-space-8) * -1)) scale(1.12); } }
+
+/* page tools in the prototype: a rotated page in S13 */
+html.proto .px-page.is-rot .paper { transform: rotate(90deg) scale(0.707); transition: transform var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing); }
+
+@media (prefers-reduced-motion: reduce) {
+  html.proto-sheet .s1-sheetwrap > .px-sheet, html.proto-sheet.proto-in .s1-sheetwrap > .px-sheet { transform: none; transition: opacity var(--plix-motion-reduced-duration) linear; }
+  html.proto-sheet:not(.proto-in) .s1-sheetwrap > .px-sheet { opacity: 0; }
+  html.proto .app-overlay .px-moment, html.proto .app-overlay .px-dialog, html.proto .app-overlay--bottom .px-sheet { transform: none; }
+  html.proto.proto-in .s1-moment .px-tag-sticker { animation: none; }
+  html.proto:not(.proto-in) .app-snack { transform: none; }
+}
+
+/* a sheet swapped for its next state keeps one scrim (the old page's) until the old page goes */
+html.proto-sheet.proto-noscrim .s1-scrim { opacity: 0 !important; transition: none !important; }
+
+/* ---- sign out sheet (n035): floating white sheet at the bottom of the live screen, prototype only ---- */
+.so-ask { position: absolute; inset: 0; z-index: 30; display: flex; flex-direction: column; justify-content: flex-end; }
+.so-scrim { position: absolute; inset: 0; background: color-mix(in srgb, var(--plix-scrim) calc(var(--plix-opacity-scrim) * 100%), transparent); -webkit-backdrop-filter: blur(var(--plix-space-4)); backdrop-filter: blur(var(--plix-space-4)); animation: so-fade var(--plix-motion-sheet-enter-duration) var(--plix-motion-sheet-enter-easing) both; }
+.so-sheet { position: relative; margin: 0 var(--plix-space-4) var(--plix-space-4); padding: var(--plix-space-8) var(--plix-space-7) var(--plix-space-9); border-radius: calc(var(--plix-space-9) + var(--plix-space-5)); background: var(--plix-surface); color: var(--plix-ink); text-align: center; touch-action: none;
+  animation: so-rise calc(var(--plix-spring-nav-scan-fall-response) * 1.348) linear(0, 0.099, 0.286, 0.471, 0.625, 0.741, 0.826, 0.884, 0.924, 0.951, 0.968, 0.98, 0.987, 0.992, 0.995, 0.997, 1) both; }
+.so-badge { position: relative; width: var(--plix-space-13); height: var(--plix-space-13); margin: 0 auto var(--plix-space-6); display: grid; place-items: center; }
+.so-badge svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.so-badge span { position: relative; display: grid; color: var(--plix-ink); }
+.so-badge span svg { position: static; width: calc(var(--plix-space-8) + var(--plix-space-4)); height: calc(var(--plix-space-8) + var(--plix-space-4)); }
+.so-title { margin: 0; font: var(--plix-type-headline-small-weight) var(--plix-type-headline-small-size)/var(--plix-type-headline-small-line) var(--plix-font-sans); }
+.so-body { margin: var(--plix-space-3) 0 var(--plix-space-8); color: var(--plix-ink-muted); font: var(--plix-type-body-large-weight) var(--plix-type-body-large-size)/var(--plix-type-body-large-line) var(--plix-font-sans); }
+.so-actions { display: grid; gap: var(--plix-space-4); }
+.so-btn { width: 100%; justify-content: center; min-height: calc(var(--plix-touch-target) + var(--plix-space-4)); border-radius: var(--plix-radius-full); box-shadow: none; border: 0; }
+.so-btn--keep { background: var(--plix-inverse-surface); color: var(--plix-on-inverse-surface); }
+.so-btn--remove { background: var(--plix-surface-container-low); color: var(--plix-error); }
+.so-btn--cancel { background: transparent; color: var(--plix-ink-muted); }
+.so-ask.is-leaving .so-scrim { opacity: 0; transition: opacity var(--plix-motion-sheet-exit-duration) linear; animation: none; }
+.so-ask.is-leaving .so-sheet { transform: translateY(calc(100% + var(--plix-space-9))); transition: transform var(--plix-motion-sheet-exit-duration) var(--plix-motion-sheet-exit-easing); animation: none; }
+@keyframes so-fade { from { opacity: 0; } }
+@keyframes so-rise { from { transform: translateY(calc(100% + var(--plix-space-9))); } }
+@media (prefers-reduced-motion: reduce) {
+  .so-sheet { animation: so-fade var(--plix-motion-reduced-duration) linear both; }
+  .so-ask.is-leaving .so-sheet { transform: none; opacity: 0; transition: opacity var(--plix-motion-reduced-duration) linear; }
+}

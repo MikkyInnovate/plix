@@ -1,0 +1,78 @@
+/* S31 filter menu, three versions. Tokens only. White and neutral; near-black marks what is chosen; no outlines; no grey state fills. */
+:root { --sm-float: var(--plix-surface); }
+[data-theme="dark"] { --sm-float: var(--plix-surface-container); }
+
+/* the live S31 row: one line that scrolls sideways */
+.px-appbar .px-search { flex: 1; min-width: 0; margin-right: var(--plix-space-2); }
+.app-chipwrap { padding-top: var(--plix-space-3); flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; align-items: center; }
+.app-chipwrap::-webkit-scrollbar { display: none; }
+.app-chipwrap .px-chip { flex: none; max-width: 100%; }
+.app-chipwrap .chip__name { white-space: normal; text-wrap: balance; overflow-wrap: anywhere; text-align: left; }
+.s2-count { padding-top: var(--plix-space-4); }
+.s2-list { padding-top: 0; }
+
+/* chips: tone, no outline; the near-black fill means a value is set */
+.fchip { height: auto; min-height: var(--plix-chip-height); padding-block: var(--plix-space-2); background: var(--plix-surface-container-low); box-shadow: none; transition: transform var(--plix-nav-capsule-press-duration) var(--plix-ease-standard), background-color var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing), color var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing); }
+.fchip > svg:last-child { margin-left: calc(var(--plix-space-1) * -1); transition: transform var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing); }
+.fchip[aria-expanded="true"] > svg:last-child { transform: rotate(180deg); }
+.fchip.is-set { background: var(--plix-inverse-surface); color: var(--plix-on-inverse-surface); }
+.fchip:active { transform: scale(var(--plix-nav-capsule-press-scale)); }
+.px-focusable.fchip:focus-visible, .px-focusable.opt:focus-visible, .px-focusable.fo-chip:focus-visible, .px-focusable.fo-head:focus-visible { outline-color: var(--plix-ink); }
+
+/* a row of a menu (A and B): even height, no fill on hover or press, the near-black tick on the chosen one */
+.opt { appearance: none; border: 0; margin: 0; width: 100%; display: flex; align-items: center; justify-content: space-between; gap: var(--plix-space-6); min-height: var(--plix-menu-item-height); padding: var(--plix-space-3) var(--plix-space-5); background: transparent; color: var(--plix-ink); text-align: left; cursor: pointer; border-radius: var(--plix-radius-sm); font: var(--plix-type-body-medium-weight) var(--plix-type-body-medium-size)/var(--plix-type-body-medium-line) var(--plix-font-sans); }
+.opt__l { min-width: 0; overflow-wrap: anywhere; transition: transform var(--plix-nav-capsule-press-duration) var(--plix-ease-standard), color var(--plix-nav-capsule-press-duration) var(--plix-ease-standard); }
+.opt__t { flex: none; display: inline-flex; color: var(--plix-ink); }
+.opt__t svg { width: var(--plix-menu-icon-size); height: var(--plix-menu-icon-size); }
+.opt[aria-checked="true"] { font-weight: var(--plix-type-title-small-weight); }
+.opt:active .opt__l { transform: translateX(var(--plix-space-2)); color: var(--plix-ink-muted); }
+.opt.px-focusable:focus-visible { outline-offset: calc(var(--plix-state-focus-ring-width) * -1); }
+
+/* A · Unfold: a floating layer that grows out of the chip's own footprint (--cl/--cr come from the chip) */
+.pop { position: absolute; z-index: 7; width: max-content; min-width: var(--plix-menu-min-width); max-width: calc(100% - var(--plix-inset-screen) * 2); box-sizing: border-box; padding: var(--plix-space-3); border-radius: var(--plix-radius-xl); background: var(--sm-float); box-shadow: var(--plix-nav-capsule-shadow); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; transform-origin: var(--ox, 50%) 0; opacity: 0; transform: scale(var(--plix-menu-enter-from-scale)); clip-path: inset(0 var(--cr, 0) 100% var(--cl, 0) round var(--plix-chip-radius));
+  transition: transform var(--sm-fall-dur) var(--sm-fall), clip-path var(--sm-fall-dur) var(--sm-fall), opacity var(--plix-motion-sheet-exit-duration) var(--plix-motion-sheet-exit-easing); }
+.pop::-webkit-scrollbar { display: none; }
+.pop.is-in { opacity: 1; transform: none; clip-path: inset(calc(var(--plix-space-13) * -1) calc(var(--plix-space-13) * -1) calc(var(--plix-space-13) * -1) calc(var(--plix-space-13) * -1) round 0); transition: transform var(--sm-lead-dur) var(--sm-lead), clip-path var(--sm-lead-dur) var(--sm-lead), opacity var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing); }
+
+/* B · Thumb sheet: floats clear of the edges, over the scrim, so depth comes from the scrim and no shadow is needed */
+.sm-scrim { position: fixed; inset: 0; z-index: 40; background: var(--plix-scrim); opacity: 0; transition: opacity var(--plix-motion-sheet-exit-duration) var(--plix-motion-sheet-exit-easing); }
+.sm-scrim.is-in { opacity: var(--plix-sheet-scrim-opacity); transition: opacity var(--plix-motion-sheet-enter-duration) var(--plix-motion-sheet-enter-easing); }
+.sheet { position: fixed; left: var(--plix-space-4); right: var(--plix-space-4); bottom: var(--plix-space-6); z-index: 41; max-height: 68vh; display: flex; flex-direction: column; border-radius: var(--plix-radius-sheet); background: var(--sm-float); transform: translateY(calc(100% + var(--plix-space-9))); transition: transform var(--sm-fall-dur) var(--sm-fall); touch-action: none; }
+.sheet.is-in { transform: none; transition: transform var(--sm-trail-dur) var(--sm-trail); }
+.sheet__top { flex: none; cursor: grab; padding: var(--plix-space-3) var(--plix-space-5) var(--plix-space-1); }
+.sheet__grab { display: block; width: var(--plix-space-9); height: var(--plix-space-2); margin: 0 auto var(--plix-space-3); border-radius: var(--plix-radius-full); background: var(--plix-sheet-handle-color); }
+.sheet__title { margin: 0; padding-inline: var(--plix-space-5); color: var(--plix-ink); font: var(--plix-type-title-small-weight) var(--plix-type-title-small-size)/var(--plix-type-title-small-line) var(--plix-font-sans); }
+.sheet__list { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; padding: var(--plix-space-1) var(--plix-space-3) var(--plix-space-5); touch-action: pan-y; }
+.sheet__list::-webkit-scrollbar { display: none; }
+
+/* C · In place: the row itself becomes the options; the results below are moved with a transform so layout changes once */
+.fr-wrap { position: relative; }
+.fr-chips-host { transition: opacity var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing); }
+.fr-wrap.is-open .fr-chips-host { opacity: 0; pointer-events: none; }
+.fr-opts { position: absolute; inset: 0 0 auto 0; display: flex; flex-wrap: wrap; align-items: center; gap: var(--plix-space-5) var(--plix-space-4); padding: var(--plix-space-3) var(--plix-inset-screen) var(--plix-space-2); clip-path: inset(0 0 100% 0); transition: clip-path var(--sm-fall-dur) var(--sm-fall); }
+.fr-opts.is-in { clip-path: inset(0 0 calc(var(--plix-space-5) * -1) 0); transition: clip-path var(--sm-trail-dur) var(--sm-trail); }
+.fo-list { display: contents; }
+.fo-head { appearance: none; border: 0; margin: 0; background: none; color: var(--plix-ink); cursor: pointer; display: inline-flex; align-items: center; gap: var(--plix-chip-gap); height: var(--plix-chip-height); padding: 0 var(--plix-space-1); flex: none; opacity: 0; border-radius: var(--plix-chip-radius); font: var(--plix-type-title-small-weight) var(--plix-type-title-small-size)/var(--plix-type-title-small-line) var(--plix-font-sans); transition: opacity var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing); }
+.fo-head svg { width: var(--plix-chip-icon-size); height: var(--plix-chip-icon-size); transform: rotate(180deg); }
+.fr-opts.is-in .fo-head { opacity: 1; }
+.fo-chip { appearance: none; border: 0; margin: 0; cursor: pointer; flex: 0 1 auto; max-width: 100%; box-sizing: border-box; display: inline-flex; align-items: center; gap: var(--plix-chip-gap); min-height: var(--plix-chip-height); padding: var(--plix-space-2) var(--plix-chip-padding-x); border-radius: var(--plix-chip-radius); background: var(--plix-surface-container-low); color: var(--plix-ink); text-align: left; opacity: 0; transform: translateX(calc(var(--plix-space-4) * -1)); font: var(--plix-type-label-medium-weight) var(--plix-type-label-medium-size)/var(--plix-type-label-medium-line) var(--plix-font-sans); transition: opacity var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing), transform var(--sm-trail-dur) var(--sm-trail), background-color var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing), color var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing); }
+.fr-opts.is-in .fo-chip { opacity: 1; transform: none; }
+.fo-chip__l { min-width: 0; overflow-wrap: anywhere; }
+.fo-chip svg { flex: none; width: var(--plix-chip-icon-size); height: var(--plix-chip-icon-size); }
+.fo-chip[aria-checked="true"] { background: var(--plix-inverse-surface); color: var(--plix-on-inverse-surface); }
+.fr-opts.is-in .fo-chip:active { transform: scale(var(--plix-nav-capsule-press-scale)); }
+.fr-after { transition: transform var(--sm-trail-dur) var(--sm-trail); }
+
+@media (prefers-reduced-motion: reduce) {
+  .pop, .pop.is-in { transform: none; clip-path: none; transition: opacity var(--plix-motion-reduced-duration) var(--plix-motion-reduced-easing); }
+  .sheet, .sheet.is-in { transform: none; opacity: 0; transition: opacity var(--plix-motion-reduced-duration) var(--plix-motion-reduced-easing); }
+  .sheet.is-in { opacity: 1; }
+  .sm-scrim, .sm-scrim.is-in { transition: opacity var(--plix-motion-reduced-duration) var(--plix-motion-reduced-easing); }
+  .fr-opts, .fr-opts.is-in { clip-path: none; opacity: 0; transition: opacity var(--plix-motion-reduced-duration) var(--plix-motion-reduced-easing); }
+  .fr-opts.is-in { opacity: 1; }
+  .fo-chip, .fr-after, .fr-opts.is-in .fo-chip { transform: none; transition: none; }
+  .fo-head { transition: none; }
+  .fr-opts .fo-chip { opacity: 1; }
+  .fchip, .fchip > svg:last-child, .opt__l { transition: none; }
+  .fchip:active, .opt:active .opt__l, .fr-opts.is-in .fo-chip:active { transform: none; }
+}

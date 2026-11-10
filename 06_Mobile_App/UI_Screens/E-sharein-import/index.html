@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E-sharein Share to Plix · Plix</title>
+<!-- Phase 06 slice 4 · E-sharein Share to Plix. Demo data only (made up). FR-DOC-04, App_Architecture E-sharein → S22. The Android share sheet is system UI and is not drawn: a labelled grey ground holds only what Plix supplies to it (its target label and icon, and the file types it accepts). Plix's own part starts at S22 (checking the file), then S21. The app icon is the untouched brand file. -->
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/fonts.css">
+<link rel="stylesheet" href="../_shared/emoji.css">
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/tokens.css">
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/components.css">
+<link rel="stylesheet" href="../_shared/app.css">
+<link rel="stylesheet" href="../_shared/nav.css">
+<link rel="stylesheet" href="../_shared/pile.css">
+<link rel="stylesheet" href="../_shared/slice-3/s3.css">
+<link rel="stylesheet" href="../_shared/slice-4/s4.css">
+</head>
+<body>
+<script src="../_shared/icons.js"></script>
+<script src="../_shared/data.js"></script>
+<script src="../_shared/slice-3/data-s3.js"></script>
+<script src="../_shared/slice-4/data-s4.js"></script>
+<script src="../_shared/pages.js"></script>
+<script src="../_shared/nav.js"></script>
+<script src="../_shared/app.js"></script>
+<script src="../_shared/common.js"></script>
+<script src="../_shared/pile.js"></script>
+<script src="../_shared/slice-3/s3.js"></script>
+<script src="../_shared/slice-4/s4.js"></script>
+<script>
+const { esc } = P;
+const { v } = S4;
+const icon512 = '../../../03_Brand_Identity/shared/brand/logo/app-icon/play-store-icon-512.png';
+const sup = (lead, title, rows, note) => `<div class="s4-sup">${lead}<div><p class="s4-sup__t">${esc(title)}</p>${S4.kv(rows)}${note ? `<p class="s4-sup__note">${esc(note)}</p>` : ''}</div></div>`;
+const content = `${S4.sysLabel('System UI, not drawn.', 'Someone shares a PDF from WhatsApp or Files. Android shows its own share sheet. Plix supplies one target.')}
+  <p class="app-sys__day">Plix supplies</p>
+  <div class="s4-supply">
+    ${sup(`<img class="s4-appicon" src="${icon512}" alt="">`, 'Plix', [['Label', 'Plix'], ['Icon', 'The Plix app icon'], ['Opens', 'Import (S22), then Save (S21)']], 'One target, no extra rows. The save sheet picks the document.')}
+    ${sup(`<span class="s4-scut" data-theme="light" aria-hidden="true">${P.icon('filePdf')}</span>`, 'Files it takes', [['Yes', 'PDF, JPG and PNG, one or many'], ['No', 'Anything else: S22 says “We can’t open that file. Try another.”'], ['Limits', 'Up to 50 MB and 300 pages']], '')}
+  </div>`;
+S3.mount({ screen: 'E-sharein', nav: null, render: () => `<div class="app-sys">${content}</div>` });
+</script>
+</body>
+</html>

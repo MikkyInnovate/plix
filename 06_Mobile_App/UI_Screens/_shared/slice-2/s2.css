@@ -1,0 +1,110 @@
+/* Plix Phase 06 · slice 2 · shared styles for Library and Explore in depth. Tokens only (var(--plix-*)).
+   New file: the approved _shared/ files are untouched. The pile grid below is S10's own inline style, copied verbatim so Folder (S11)
+   and Saved (S14) are the same grid as Documents (S10). */
+
+/* ---------- the S10 pile grid (verbatim from S10-library/a-pile.html) ---------- */
+.piles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--plix-space-8) var(--plix-space-6); padding: var(--plix-space-6) var(--plix-inset-screen) 0; }
+.pile-item { appearance: none; border: 0; margin: 0; padding: 0; background: transparent; color: var(--plix-ink); text-align: left; cursor: pointer; display: grid; gap: var(--plix-space-2); align-content: start; min-width: 0; border-radius: var(--plix-radius-lg); }
+.pile-item .pile { margin-bottom: var(--plix-space-4); }
+.pile-item__title { overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  font: var(--plix-type-title-small-weight) var(--plix-type-title-small-size)/var(--plix-type-title-small-line) var(--plix-font-sans); }
+.pile-item__meta { color: var(--plix-ink-muted); font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); font-variant-numeric: tabular-nums; }
+.pile-item__flags { display: flex; flex-wrap: wrap; gap: var(--plix-space-2) var(--plix-space-4); align-items: center; font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); }
+.pile-item[aria-hidden] { cursor: default; }
+.pile-item .px-skel + .px-skel { margin-top: var(--plix-space-2); }
+.pile-item:focus-visible { outline: var(--plix-state-focus-ring-width) solid var(--plix-focus); outline-offset: var(--plix-state-focus-ring-offset); }
+
+/* resource tiles (Saved): the S30 shelf card's lines on the S10 grid: type, title, size, uploader Tag */
+.s2-type { display: flex; align-items: center; gap: var(--plix-space-2); color: var(--plix-ink-muted); min-width: 0;
+  font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); }
+.s2-type svg { width: var(--plix-icon-sm); height: var(--plix-icon-sm); flex: none; }
+.pile-item .px-tag { justify-self: start; margin-top: var(--plix-space-2); max-width: 100%; }
+.s2-flag { display: inline-flex; align-items: center; gap: var(--plix-space-2); color: var(--plix-ink-muted); }
+.s2-flag svg { width: var(--plix-icon-sm); height: var(--plix-icon-sm); flex: none; }
+/* a resource that was taken down or made private: no page to show, so the sheet is empty and the 05b micro flag holds its place */
+.s2-gone { display: grid; place-items: center; aspect-ratio: 1 / 1.414; border-radius: var(--plix-radius-thumbnail); background: var(--plix-surface-container);
+  box-shadow: inset 0 0 0 var(--plix-border-hairline) var(--plix-line); margin-bottom: var(--plix-space-4); }
+.s2-gone img { width: var(--plix-space-12); height: auto; }
+.is-gone .pile-item__title, .is-gone .s2-row__title { color: var(--plix-ink-muted); }
+
+/* ---------- rows with a small pile (Downloads, Shared with me, Results, Move, Send) ---------- */
+.s2-list { display: grid; padding: var(--plix-space-2) 0 0; }
+.s2-list > * + * { box-shadow: inset 0 var(--plix-border-hairline) 0 var(--plix-line); }
+/* Results: resource cards on the page, Explore's list spacing, no row lines */
+.s2-list:has(> .res-card) { gap: var(--plix-space-4); padding: var(--plix-space-5) var(--plix-inset-screen) 0; }
+.s2-list:has(> .res-card) > * + * { box-shadow: none; }
+.s2-list:has(> .res-card) > .s31-others { padding: var(--plix-space-4) 0 0; }
+.s2-row { appearance: none; border: 0; margin: 0; width: 100%; text-align: left; cursor: pointer; display: grid; grid-template-columns: var(--plix-space-12) minmax(0, 1fr) auto;
+  gap: var(--plix-space-5); align-items: start; padding: var(--plix-space-6) var(--plix-inset-screen); background: transparent; color: var(--plix-ink); font-family: var(--plix-font-sans); }
+.s2-row:focus-visible { outline: var(--plix-state-focus-ring-width) solid var(--plix-focus); outline-offset: calc(var(--plix-state-focus-ring-width) * -1); }
+.s2-row .pile { --step: 2px; }
+.s2-row .s2-gone { margin: 0; }
+.s2-row .s2-gone img { width: var(--plix-space-9); }
+.s2-row__body { display: grid; gap: var(--plix-space-1); min-width: 0; }
+.s2-row__title { margin: 0; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  font: var(--plix-type-title-medium-weight) var(--plix-type-title-medium-size)/var(--plix-type-title-medium-line) var(--plix-font-sans); }
+.s2-row__meta { margin: 0; color: var(--plix-ink-muted); font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.s2-row__flags { display: flex; flex-wrap: wrap; align-items: center; gap: var(--plix-space-2) var(--plix-space-4); margin-top: var(--plix-space-2);
+  font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); }
+.s2-row__trail { display: flex; align-items: center; margin-top: calc(var(--plix-space-3) * -1); margin-right: calc((var(--plix-touch-target) - var(--plix-icon-lg)) / -2); color: var(--plix-ink-muted); }
+.s2-row .px-tag { justify-self: start; margin-top: var(--plix-space-3); max-width: 100%; }
+.s2-row .px-btn--text { justify-self: start; margin-left: calc(var(--plix-button-text-padding-x) * -1); margin-top: var(--plix-space-2); }
+
+/* list section line ("6 results", "Downloads use 7.6 MB") */
+.s2-count { margin: 0; padding: var(--plix-space-6) var(--plix-inset-screen) 0; color: var(--plix-ink-muted);
+  font: var(--plix-type-body-medium-weight) var(--plix-type-body-medium-size)/var(--plix-type-body-medium-line) var(--plix-font-sans); font-variant-numeric: tabular-nums; }
+
+/* ---------- overlays: a sheet or dialog over a screen, or a menu, drawn into that screen's document ---------- */
+.s2-layer { position: absolute; inset: 0; z-index: 20; display: flex; flex-direction: column; justify-content: flex-end; }
+.s2-layer > .px-scrim { position: absolute; inset: 0; animation: s2-fade var(--plix-motion-sheet-enter-duration) var(--plix-motion-sheet-enter-easing) both; }
+.s2-layer > .px-dialog-scrim { position: absolute; inset: 0; animation: s2-fade var(--plix-motion-snackbar-enter-duration) var(--plix-motion-snackbar-enter-easing) both; }
+.s2-sheet { position: relative; flex: none; display: grid; max-height: calc(100% - var(--plix-space-12)); overflow-y: auto; scrollbar-width: none; box-sizing: border-box;
+  animation: s2-sheet-in var(--plix-motion-sheet-enter-duration) var(--plix-motion-sheet-enter-easing) both; }
+.s2-sheet::-webkit-scrollbar { display: none; }
+.s2-sheet > .px-sheet__handle { margin-top: calc(var(--plix-space-1) * -1); }
+.s2-sheet + .app-gesture { position: relative; flex: none; background: var(--plix-sheet-bg); animation: s2-sheet-in var(--plix-motion-sheet-enter-duration) var(--plix-motion-sheet-enter-easing) both; }
+@keyframes s2-sheet-in { from { transform: translateY(100%); } }
+@keyframes s2-fade { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .s2-sheet, .s2-sheet + .app-gesture { animation: s2-fade var(--plix-motion-reduced-duration) linear both; }
+}
+.s2-sheet__stack { display: grid; gap: var(--plix-space-5); }
+.s2-sheet .px-btn--block + .px-btn--block { margin-top: var(--plix-space-2); }
+.s2-dialog .px-field { margin-top: var(--plix-space-2); }
+.s2-dialog .px-field__box { background: var(--plix-dialog-bg); box-shadow: inset 0 0 0 var(--plix-border-hairline) var(--plix-field-border); }
+.s2-dialog .px-field.is-focus .px-field__box { box-shadow: inset 0 0 0 var(--plix-input-focused-border-width) var(--plix-input-focused-border); }
+.s2-dialog .px-field.is-error .px-field__box { box-shadow: inset 0 0 0 var(--plix-input-error-border-width) var(--plix-input-error-border); }
+/* review fields wrap their whole value (no inner scroll); vertical padding keeps stacked accents (Ọ̀, Ẹ̀) clear of the border */
+.s2-field .px-field__box { padding-top: var(--plix-space-3); padding-bottom: var(--plix-space-3); }
+.s2-field .px-field__value { overflow-wrap: anywhere; }
+.s2-caret { display: inline-block; width: var(--plix-border-default); height: 1.2em; margin-left: var(--plix-border-hairline); vertical-align: text-bottom; background: var(--plix-primary); }
+/* static menus placed by the review page (same classes and spots as P.menu) */
+.s2-menu { position: absolute; z-index: 7; }
+.s2-menu--top { top: calc(var(--plix-space-8) + var(--plix-space-12)); right: var(--plix-space-4); }
+.s2-menu--row { right: var(--plix-space-4); }
+.s2-menu .px-menu__item { min-width: 0; }
+/* a disabled item with a reason: app.css (.app-menu__text / .app-menu__sub, merged 2026-11-06) */
+
+/* the review wrapper: the real screen in a frame, nothing else */
+html.s2-host-doc, html.s2-host-doc body { margin: 0; height: 100%; overflow: hidden; background: var(--plix-background); }
+.s2-host { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+
+/* empty states inside a tab panel */
+.s2-state { padding: var(--plix-space-8) var(--plix-inset-screen) 0; }
+
+
+/* pick lists inside a dialog (Move to folder, Move the new pages) */
+.s2-picklist { display: flex; flex-direction: column; margin: var(--plix-space-2) calc(var(--plix-space-2) * -1) 0; max-height: calc(var(--plix-space-14) * 5); overflow-y: auto; scrollbar-width: none; }
+.s2-picklist.is-more { mask-image: linear-gradient(to bottom, #000 calc(100% - var(--plix-space-8)), transparent); }
+.s2-picklist .px-check { flex: none; padding: 0 var(--plix-space-2); }
+.s2-picklist .px-check__text { min-width: 0; overflow-wrap: anywhere; }
+.s2-picklist .px-check__text > :first-child { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.s2-picklist .s2-pickpile { width: var(--plix-space-9); flex: none; }
+.s2-picklist .s2-pickpile .pile { --step: 2px; }
+.s2-picklist .px-check--top { padding-top: var(--plix-space-3); padding-bottom: var(--plix-space-3); }
+.s2-newfolder { justify-self: start; margin-top: var(--plix-space-2); }
+
+/* ---------- -slot art (05b): the live Tag sticker laid on the art's kiss-cut slot (05b_Illustration/svg/slots.json) ---------- */
+.s2-slot { display: inline-block; line-height: 0; } /* the sticker and its sizing are core (app.css .app-slot, P.sizeSlots) */
+.px-empty > .s2-slot { width: var(--plix-empty-state-art-size); max-width: 100%; }
+.s2-slot .app-slot__tag { --plix-tag-sticker-cut-width: calc(1.5px * var(--s)); } /* the die-cut scales with the chip (3px at the DS scale of 2) */

@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plix Colour System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  /* Brand system document template (style of @Mikky-Innovate's SKINNO brand document):
+     white sheet, running header, huge uppercase title, label + bullet columns, one big image panel. */
+  :root { --brand:#792A73; --accent:#B04FA8; --panel:#B04FA8; --panel-ink:#FFFFFF; --panel-hi:#FBEBD6; --paper:#F7F5EF; --rule:#d9d9de; --desk:#0b0b0d; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--desk); font: 400 15px/1.5 "Plus Jakarta Sans", system-ui, sans-serif; color: var(--brand); -webkit-font-smoothing: antialiased; }
+  img { display: block; max-width: 100%; }
+
+  /* export bar */
+  .bar { position: sticky; top: 0; z-index: 10; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; padding: 12px 16px; background: rgba(11,11,13,.82); backdrop-filter: blur(14px); }
+  .bar a { color: #d4d4d8; text-decoration: none; font-size: 13px; font-weight: 500; padding: 8px 13px; border-radius: 999px; }
+  .bar a:hover, .bar a:focus-visible { background: rgba(255,255,255,.1); color: #fff; outline: none; }
+  .bar .sep { width: 1px; height: 18px; background: rgba(255,255,255,.15); margin: 0 4px; }
+
+  /* the sheet */
+  .sheet { width: min(1440px, calc(100vw - 48px)); aspect-ratio: 1440 / 860; margin: 28px auto; background: #fff; border-radius: 28px; padding: 3% 4.4% 4%;
+    display: grid; grid-template-rows: auto 1fr; box-shadow: 0 40px 90px -40px rgba(0,0,0,.8); overflow: hidden; }
+  .run { display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; padding-bottom: 14px; border-bottom: 1px solid var(--rule);
+    font: 500 clamp(12px, 1.25vw, 18px)/1 "Plus Jakarta Sans", sans-serif; text-transform: uppercase; letter-spacing: -.01em; }
+  .run span:nth-child(2) { text-align: center; }
+  .run span:nth-child(3) { text-align: right; }
+  .body { display: grid; grid-template-columns: 1fr 1fr; gap: 4%; padding-top: 5.5%; min-height: 0; }
+  h1 { margin: 0; font: 800 clamp(44px, 6.6vw, 104px)/.9 "Bricolage Grotesque", sans-serif; text-transform: uppercase; letter-spacing: -.045em; }
+  .lede { margin: 26px 0 0; max-width: 34ch; font-size: clamp(12px, 1.05vw, 15px); color: #4b4f68; }
+  .right { display: grid; grid-template-rows: auto 1fr; gap: 6%; min-height: 0; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 6%; font: 500 clamp(10px, .95vw, 14px)/1.25 "Plus Jakarta Sans", sans-serif; text-transform: uppercase; }
+  .cols h4 { margin: 0 0 10px; font: inherit; }
+  .cols h4 + h4 { margin-top: 0; }
+  .cols ul { margin: 0 0 18px; padding: 0; list-style: none; display: grid; gap: 8px; }
+  .cols li { position: relative; padding-left: 12px; }
+  .cols li::before { content: ""; position: absolute; left: 0; top: .42em; width: 4px; height: 4px; background: var(--accent); }
+  .panel { position: relative; border-radius: 4px; overflow: hidden; min-height: 0; }
+  .left { display: flex; flex-direction: column; }
+  .exp { margin-top: auto; display: flex; gap: 8px; flex-wrap: wrap; }
+  .exp a { display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 999px; font: 600 13px/1 "Plus Jakarta Sans", sans-serif; text-decoration: none; color: var(--brand); box-shadow: inset 0 0 0 1px var(--rule); }
+  .exp a.primary { background: var(--brand); color: #fff; box-shadow: none; }
+  .exp a:hover { box-shadow: inset 0 0 0 1px var(--brand); }
+  .exp a.primary:hover { background: #000; }
+  .exp svg { width: 14px; height: 14px; }
+
+  /* panels */
+  .p-hero { background: var(--panel); color: var(--panel-ink); }
+  .p-hero .mk { position: absolute; right: 7%; top: 12%; width: 44%; }
+  .p-hero .tag { position: absolute; left: 6%; top: 8%; font: 600 clamp(13px, 1.3vw, 19px)/1.25 "Plus Jakarta Sans", sans-serif; }
+  .p-hero .tag small { display: block; margin-top: 6px; font-weight: 400; font-size: .72em; opacity: .7; max-width: 26ch; }
+  .p-hero .big { position: absolute; left: 6%; bottom: 7%; font: 800 clamp(30px, 4.2vw, 64px)/.92 "Bricolage Grotesque", sans-serif; letter-spacing: -.04em; color: var(--panel-hi); }
+  .p-hero .yr { position: absolute; left: 6%; top: 34%; font-size: 12px; opacity: .55; }
+  .p-con { background: var(--paper); display: flex; align-items: center; justify-content: center; padding: 4%; }
+  .p-con img { max-height: 100%; max-width: 100%; height: auto; width: auto; object-fit: contain; }
+  .p-app { display: grid; grid-template-columns: 1.3fr 1fr; grid-template-rows: 1fr 1fr; gap: 6px; }
+  .p-app > div { border-radius: 4px; display: grid; place-items: center; padding: 8%; overflow: hidden; }
+  .p-app .a1 { background: var(--brand); grid-row: span 2; }
+  .p-app .a1 img { width: 100%; }
+  .p-app .a2 { background: var(--cotton); }
+  .p-app .a2 img { width: 100%; }
+  .p-app .a3 { background: var(--etu); }
+  .sizes { display: flex; align-items: end; gap: 14%; color: rgba(243,241,234,.6); font-size: 11px; text-align: center; }
+  .sizes img { margin: 0 auto 6px; }
+  .tabm { position: absolute; left: 50%; bottom: 7%; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 10px 10px 0 0; background: #fff; color: #202124; font-size: 12px; box-shadow: 0 10px 30px -10px rgba(0,0,0,.4); }
+  .tabm img { width: 16px; height: 16px; }
+
+  /* cover + verdict */
+  .cover-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; height: 100%; }
+  .cover-grid a { position: relative; display: grid; place-items: center; background: var(--brand); border-radius: 4px; text-decoration: none; color: var(--cotton); }
+  .cover-grid a img { width: 46%; }
+  .cover-grid a span { position: absolute; left: 8%; bottom: 7%; font: 500 12px/1 "Plus Jakarta Sans", sans-serif; text-transform: uppercase; opacity: .75; }
+  .cover-grid a:hover { outline: 2px solid var(--gold); outline-offset: -2px; }
+
+  @media (max-width: 900px) {
+    .sheet { aspect-ratio: auto; width: calc(100vw - 24px); margin: 14px auto; border-radius: 20px; padding: 18px; }
+    .body { grid-template-columns: 1fr; gap: 24px; padding-top: 24px; }
+    .panel { aspect-ratio: 4 / 3; }
+    .p-app { aspect-ratio: auto; height: 380px; }
+    .cover-grid { height: 300px; aspect-ratio: auto; }
+  }
+  /* print / PDF export: one sheet per page, no chrome */
+  @page { size: 1440px 860px; margin: 0; }
+  @media print {
+    html, body { background: #fff; }
+    .bar, .exp { display: none !important; }
+    .sheet { width: 1440px; height: 860px; aspect-ratio: auto; margin: 0; border-radius: 0; box-shadow: none; page-break-after: always; break-after: page; }
+  }
+  body.only-1 .sheet:not(.d1), body.only-2 .sheet:not(.d2), body.only-3 .sheet:not(.d3) { display: none; }
+
+  .pv { font-family: "Inter", system-ui, sans-serif; color: #1A151A; }
+  .ramp { display: grid; grid-template-columns: repeat(11, 1fr); height: 100%; gap: 3px; }
+  .ramp div { min-width: 0; overflow: hidden; border-radius: 4px; padding: 7px 4px; display: flex; flex-direction: column; justify-content: space-between; font: 600 10px/1.3 "Inter"; }
+  .ramp b { font-size: 12px; }
+  .ramp span { font-size: 8.5px; overflow-wrap: anywhere; }
+  .ramp em { font-style: normal; font-size: 9.5px; opacity: .9; }
+  .ramp .role { font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: .02em; }
+  .stack { display: grid; gap: 10px; height: 100%; align-content: start; }
+  .lab { font: 600 10.5px "Inter"; text-transform: uppercase; letter-spacing: .04em; color: #5F585E; }
+  .nrow { display: grid; grid-template-columns: repeat(14, 1fr); gap: 3px; }
+  .nrow div { height: 92px; border-radius: 4px; padding: 6px 4px; font: 600 9px/1.25 "Inter"; display: flex; flex-direction: column; justify-content: flex-end; }
+  .srow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .st { border-radius: 8px; padding: 10px; font: 600 11px/1.35 "Inter"; display: grid; gap: 4px; }
+  .st b { font-size: 13px; }
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; height: 100%; }
+  .duo > div { border-radius: 4px; position: relative; overflow: hidden; }
+  .furset { position: absolute; left: 7%; right: 7%; bottom: 7%; display: grid; grid-template-columns: repeat(4,1fr); gap: 6px; }
+  .furset div { height: 74px; border-radius: 8px; padding: 6px; font: 600 9.5px/1.25 "Inter"; display: flex; flex-direction: column; justify-content: flex-end; }
+  .photo { width: 100%; height: 100%; object-fit: cover; }
+  .cap { position: absolute; left: 8px; bottom: 8px; right: 8px; font: 500 9.5px "Inter"; color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,.6); }
+  .tags { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+  .tg { border-radius: 10px; padding: 9px; display: grid; gap: 6px; font: 600 10px "Inter"; min-height: 92px; align-content: space-between; }
+  .tg span.c { display: inline-flex; align-items: center; gap: 5px; background: rgba(255,255,255,.5); border-radius: 999px; padding: 3px 8px 3px 3px; width: max-content; font: 700 11px "Inter"; color: #1A151A; }
+  .tg span.c i { font-style: normal; width: 18px; height: 18px; border-radius: 50%; background: #fff; display: grid; place-items: center; font-size: 11px; }
+  .cvd { display: grid; grid-template-columns: 70px repeat(10, 1fr); gap: 4px; align-items: center; font: 600 10px "Inter"; color: #5F585E; }
+  .cvd span { height: 22px; border-radius: 4px; }
+  .use { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; height: 100%; }
+  .use > div { border-radius: 6px; padding: 10px; overflow: hidden; }
+  .ic { width: 52px; height: 52px; border-radius: 15px; display: grid; place-items: center; font: 800 30px/1 "Inter"; letter-spacing: -.04em; padding-bottom: 4px; }
+  .phone { border-radius: 14px; overflow: hidden; position: relative; font-family: "Inter"; height: 100%; display: flex; flex-direction: column; }
+  .ph-h { padding: 10px 10px 0; font: 800 15px "Inter"; }
+  .tabs { display: flex; gap: 9px; padding: 6px 10px 0; font-size: 9.5px; font-weight: 600; }
+  .tabs span { padding-bottom: 5px; }
+  .toast { margin: 7px 10px; border-radius: 7px; padding: 6px 8px; font-size: 9.5px; display: flex; justify-content: space-between; }
+  .doc { display: flex; gap: 7px; align-items: center; padding: 7px 10px; }
+  .th { width: 20px; height: 26px; border-radius: 3px; }
+  .doc b { font-size: 10.5px; display: block; } .doc i { font-style: normal; font-size: 9px; }
+  .fab { position: absolute; right: 9px; bottom: 44px; font: 700 10.5px "Inter"; padding: 8px 11px; border-radius: 12px; box-shadow: 0 6px 14px -6px rgba(0,0,0,.5); }
+  .nav { margin-top: auto; display: grid; grid-template-columns: repeat(4,1fr); padding: 6px 2px 8px; font-size: 8.5px; text-align: center; }
+  .nav span::before { content: ""; display: block; width: 13px; height: 13px; margin: 0 auto 3px; border: 1.5px solid currentColor; border-radius: 4px; }
+  .share { border-radius: 12px; padding: 14px; display: grid; gap: 10px; align-content: space-between; height: 100%; color: #fff; font-family: "Inter"; }
+  .share h5 { margin: 0; font: 800 19px/1.1 "Inter"; letter-spacing: -.02em; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; padding: 4px 10px 4px 4px; font: 700 11px "Inter"; width: max-content; }
+  .chip i { font-style: normal; width: 20px; height: 20px; border-radius: 50%; background: rgba(255,255,255,.75); display: grid; place-items: center; font-size: 12px; }
+  table.t { width: 100%; border-collapse: collapse; font: 500 11px/1.3 "Inter"; }
+  .t th, .t td { text-align: left; padding: 3px 6px; border-bottom: 1px solid #ECE8EB; }
+  .t th { background: #F8F4F7; font-weight: 600; color: #5F585E; }
+  .t td.n { font-variant-numeric: tabular-nums; text-align: right; }
+  .t td.ok::after { content: " ✓"; color: #1E7F55; }
+  .sw { display: inline-block; width: 11px; height: 11px; border-radius: 3px; vertical-align: -1px; margin-right: 5px; border: 1px solid rgba(0,0,0,.12); }
+  .rules { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; height: 100%; }
+  .rules > div { border-radius: 6px; padding: 14px; font: 500 12px/1.45 "Inter"; }
+  .rules h6 { margin: 0 0 8px; font: 800 14px "Inter"; }
+  .rules ul { margin: 0; padding-left: 16px; display: grid; gap: 5px; }
+  @media (max-width: 900px) { .ramp, .nrow { grid-template-columns: repeat(4, 1fr); height: auto; } .ramp div { min-height: 90px; } .use, .tags, .duo, .rules { grid-template-columns: 1fr 1fr; height: auto; } .panel.auto { aspect-ratio: auto; } .cvd { grid-template-columns: 50px repeat(10,1fr); } }
+</style>
+<script>const d = new URLSearchParams(location.search).get('dir'); if (d) addEventListener('DOMContentLoaded', () => document.body.classList.add('only-' + d));</script>
+</head>
+<body>
+<nav class="bar" aria-label="Sections and exports"><a href="#cover">Overview</a><a href="#cover">Orchid</a><span class="sep" aria-hidden="true"></span><a href="../colour.tokens.json" download>Tokens JSON</a><a href="downloads/plix-colour.pdf" download>PDF</a></nav>
+<section class="sheet " id="cover">
+  <div class="run"><span>Brand system document</span><span>01</span><span>Plix · Colour</span></div>
+  <div class="body">
+    <div class="left"><h1>Orchid</h1><p class="lede">Plix is orchid. The squirrel stays a natural orange, and every person brings their own Tag colour. Picked by Mikky on 2026-11-04.</p><div class="exp"><a class="primary" href="../colour.tokens.json" download><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v8m-3.5-3.5L8 10l3.5-3.5M3 13h10"/></svg>Download tokens (JSON)</a><a href="downloads/plix-colour.pdf" download>Export PDF</a></div></div>
+    <div class="right">
+      <div class="cols"><div><h4>One colour. People bring the rest.</h4><h4>The system</h4><ul><li>Orchid #B04FA8 leads</li><li>Plum-tinted neutrals</li><li>Orange is only the squirrel</li><li>10 Tag colours for people</li></ul></div><div><h4>Checked</h4><ul><li>Every text pair 4.5:1 or better</li><li>Tags tested for colour blindness</li><li>Clear of Clastro and Strava</li></ul><h4>Next</h4><ul><li>Mikky approves</li><li>Then type (P4b)</li></ul></div></div>
+      <div class="panel p-hero"><div class="p-hero" style="position:absolute;inset:0"><div class="tag">Scan. Stack. Share.<small>The brand colour on its own: the icon, the Scan button and the celebration ground.</small></div>
+ <div style="position:absolute;right:8%;top:14%;width:30%;aspect-ratio:1;border-radius:22%;background:#fff;color:#B04FA8;display:grid;place-items:center;font:800 clamp(60px,8vw,128px)/1 Inter;letter-spacing:-.05em;padding-bottom:4%">p</div>
+ <div style="position:absolute;right:8%;top:62%;display:flex;gap:6px"><span style="width:26px;height:26px;border-radius:50%;background:#D9782E;border:2px solid rgba(255,255,255,.6)"></span><span style="width:26px;height:26px;border-radius:50%;background:#F7DD5E;border:2px solid rgba(255,255,255,.6)"></span><span style="width:26px;height:26px;border-radius:50%;background:#A6DAF8;border:2px solid rgba(255,255,255,.6)"></span><span style="width:26px;height:26px;border-radius:50%;background:#7FE0CF;border:2px solid rgba(255,255,255,.6)"></span><span style="width:26px;height:26px;border-radius:50%;background:#F2786E;border:2px solid rgba(255,255,255,.6)"></span></div>
+ <span class="yr">#B04FA8 · 2026</span><div class="big">Proud<br>of you.</div></div></div>
+    </div>
+  </div>
+</section><section class="sheet d1">
+  <div class="run"><span>Brand system document</span><span>02</span><span>Plix · Colour</span></div>
+  <div class="body">
+    <div class="left"><h1>The orchid<br>ramp</h1><p class="lede">Eleven steps built in OKLCH on one hue (331°), so every step reads as the same orchid. W = contrast with white, I = contrast with ink.</p></div>
+    <div class="right">
+      <div class="cols"><div><h4>Five steps do the work.</h4><h4>Light mode</h4><ul><li>500: icon, Scan, share cards</li><li>600: buttons and links (6.55:1)</li><li>100: selected and toast</li></ul></div><div><h4>Dark mode</h4><ul><li>300: buttons and links (9.4:1)</li><li>800: containers</li></ul><h4>Rule</h4><ul><li>No text on 500 under 14 px</li><li>Never a gradient</li></ul></div></div>
+      <div class="panel "><div class="ramp"><div style="background:#FEF1FC;color:#1A151A"><span class="role"></span><span><b>50</b><br>#FEF1FC<br><em>W 1.09 · I 16.47</em></span></div><div style="background:#FFE0FA;color:#1A151A"><span class="role">Container</span><span><b>100</b><br>#FFE0FA<br><em>W 1.21 · I 14.83</em></span></div><div style="background:#FDC3F6;color:#1A151A"><span class="role"></span><span><b>200</b><br>#FDC3F6<br><em>W 1.47 · I 12.27</em></span></div><div style="background:#F2A0E9;color:#1A151A"><span class="role">Dark primary</span><span><b>300</b><br>#F2A0E9<br><em>W 1.91 · I 9.42</em></span></div><div style="background:#D879CF;color:#1A151A"><span class="role"></span><span><b>400</b><br>#D879CF<br><em>W 2.78 · I 6.48</em></span></div><div style="background:#B04FA8;color:#fff"><span class="role">Brand</span><span><b>500</b><br>#B04FA8<br><em>W 4.64 · I 3.88</em></span></div><div style="background:#93398C;color:#fff"><span class="role">Button · link</span><span><b>600</b><br>#93398C<br><em>W 6.55 · I 2.75</em></span></div><div style="background:#792A73;color:#fff"><span class="role"></span><span><b>700</b><br>#792A73<br><em>W 8.78 · I 2.05</em></span></div><div style="background:#5E1F5A;color:#fff"><span class="role">On container</span><span><b>800</b><br>#5E1F5A<br><em>W 11.54 · I 1.56</em></span></div><div style="background:#451441;color:#fff"><span class="role"></span><span><b>900</b><br>#451441<br><em>W 14.69 · I 1.23</em></span></div><div style="background:#2D092A;color:#fff"><span class="role"></span><span><b>950</b><br>#2D092A<br><em>W 17.74 · I 1.02</em></span></div></div></div>
+    </div>
+  </div>
+</section><section class="sheet d1">
+  <div class="run"><span>Brand system document</span><span>03</span><span>Plix · Colour</span></div>
+  <div class="body">
+    <div class="left"><h1>Neutrals<br>&amp; status</h1><p class="lede">Greys with a trace of orchid (chroma 0.012), so screens feel warm without looking pink. Status colours are only used for status.</p></div>
+    <div class="right">
+      <div class="cols"><div><h4>Quiet by default.</h4><h4>Neutrals</h4><ul><li>25: app background</li><li>0: cards and sheets</li><li>900: ink (18:1)</li><li>600: muted text (6.9:1)</li></ul></div><div><h4>Status</h4><ul><li>Green only means success</li><li>Never a brand colour</li><li>Always paired with an icon</li></ul></div></div>
+      <div class="panel "><div class="stack"><span class="lab">Neutral ramp</span><div class="nrow"><div style="background:#FFFFFF;color:#1A151A;box-shadow:inset 0 0 0 1px #ECE8EB"><b>0</b>FFFFFF</div><div style="background:#FDF9FC;color:#1A151A;box-shadow:inset 0 0 0 1px #ECE8EB"><b>25</b>FDF9FC</div><div style="background:#F8F4F7;color:#1A151A;box-shadow:inset 0 0 0 1px #ECE8EB"><b>50</b>F8F4F7</div><div style="background:#ECE8EB;color:#1A151A;"><b>100</b>ECE8EB</div><div style="background:#DED6DD;color:#1A151A;"><b>200</b>DED6DD</div><div style="background:#C2BBC1;color:#1A151A;"><b>300</b>C2BBC1</div><div style="background:#9D969C;color:#1A151A;"><b>400</b>9D969C</div><div style="background:#797278;color:#fff;"><b>500</b>797278</div><div style="background:#5F585E;color:#fff;"><b>600</b>5F585E</div><div style="background:#464045;color:#fff;"><b>700</b>464045</div><div style="background:#2F292E;color:#fff;"><b>800</b>2F292E</div><div style="background:#241E23;color:#fff;"><b>850</b>241E23</div><div style="background:#1A151A;color:#fff;"><b>900</b>1A151A</div><div style="background:#110C11;color:#fff;"><b>950</b>110C11</div></div><span class="lab">Status</span><div class="srow"><div class="st" style="background:#DDF2E7;color:#1E7F55"><b>Success</b>#1E7F55 on light · #6FD3A3 on dark<span style="color:#1A151A;font-weight:500">Published, sent, backed up</span></div><div class="st" style="background:#FCEBC4;color:#9A5B00"><b>Warning</b>#9A5B00 on light · #F4B740 on dark<span style="color:#1A151A;font-weight:500">Storage nearly full, slow upload</span></div><div class="st" style="background:#FBE0E2;color:#C42B3A"><b>Error</b>#C42B3A on light · #FF8A93 on dark<span style="color:#1A151A;font-weight:500">Upload failed, report needed</span></div></div></div></div>
+    </div>
+  </div>
+</section><section class="sheet d1">
+  <div class="run"><span>Brand system document</span><span>04</span><span>Plix · Colour</span></div>
+  <div class="body">
+    <div class="left"><h1>The<br>squirrel</h1><p class="lede">The squirrel keeps its natural orange fur. Orange and orchid sit opposite each other, so the squirrel pops on every orchid screen.</p></div>
+    <div class="right">
+      <div class="cols"><div><h4>The only orange in Plix.</h4><h4>Fur colours</h4><ul><li>Fur #D9782E</li><li>Deep #A6521E for shade</li><li>Light #F2B57A</li><li>Belly #FBEBD6</li></ul></div><div><h4>Rules</h4><ul><li>Orange is for the squirrel only</li><li>Never orange buttons or text</li><li>Character drawn after the logo (P3c)</li></ul></div></div>
+      <div class="panel "><div class="duo"><div style="background:#B04FA8"><div style="position:absolute;left:7%;top:8%;color:#fff;font:600 13px Inter">On orchid</div><div class="furset"><div style="background:#D9782E;color:#1A151A"><b>fur</b>#D9782E</div><div style="background:#A6521E;color:#fff"><b>fur-deep</b>#A6521E</div><div style="background:#F2B57A;color:#1A151A"><b>fur-light</b>#F2B57A</div><div style="background:#FBEBD6;color:#1A151A"><b>belly</b>#FBEBD6</div></div></div>
+ <div><img class="photo" src="../../mascot/photos/squirrel-2.jpg" alt="Red squirrel on a branch"><span class="cap">Reference fur. Photo: Rhododendrites, CC BY-SA 4.0, Wikimedia Commons</span></div></div></div>
+    </div>
+  </div>
+</section><section class="sheet d1">
+  <div class="run"><span>Brand system document</span><span>05</span><span>Plix · Colour</span></div>
+  <div class="body">
+    <div class="left"><h1>Tag<br>colours</h1><p class="lede">Ten colours for people. They stay out of orchid's way (closest is Iris, ΔE 15), so a person always stands out against the brand.</p></div>
+    <div class="right">
+      <div class="cols"><div><h4>The person is the brightest thing.</h4><h4>Rules</h4><ul><li>A Tag is colour + emoji + handle</li><li>Never identified by colour alone</li><li>Dark ones take white text</li></ul></div><div><h4>Colour-blind check</h4><ul><li>Normal: closest pair ΔE 7.6</li><li>Protan 6.0 · Deutan 5.4</li><li>Tritan 4.2 (Aqua and Sky)</li><li>Emoji + handle carry the rest</li></ul></div></div>
+      <div class="panel "><div class="stack"><div class="tags"><div class="tg" style="background:#F7DD5E;color:#1A151A"><span class="c"><i>🌻</i>@tolu</span><span>Butter<br>#F7DD5E</span></div><div class="tg" style="background:#F6A564;color:#1A151A"><span class="c"><i>🍑</i>@amara</span><span>Apricot<br>#F6A564</span></div><div class="tg" style="background:#F2786E;color:#1A151A"><span class="c"><i>🪸</i>@kemi</span><span>Coral<br>#F2786E</span></div><div class="tg" style="background:#7FE0CF;color:#1A151A"><span class="c"><i>🐬</i>@dayo</span><span>Aqua<br>#7FE0CF</span></div><div class="tg" style="background:#A6DAF8;color:#1A151A"><span class="c"><i>☁️</i>@zee</span><span>Sky<br>#A6DAF8</span></div><div class="tg" style="background:#9C88EE;color:#1A151A"><span class="c"><i>🔮</i>@ife</span><span>Iris<br>#9C88EE</span></div><div class="tg" style="background:#D4BC94;color:#1A151A"><span class="c"><i>🏜️</i>@sam</span><span>Sand<br>#D4BC94</span></div><div class="tg" style="background:#155E66;color:#FFFFFF"><span class="c"><i>🌊</i>@nneka</span><span>Teal<br>#155E66</span></div><div class="tg" style="background:#2F3A66;color:#FFFFFF"><span class="c"><i>🌙</i>@yusuf</span><span>Night<br>#2F3A66</span></div><div class="tg" style="background:#6B3E26;color:#FFFFFF"><span class="c"><i>🍫</i>@tobi</span><span>Cocoa<br>#6B3E26</span></div></div><span class="lab">Simulated colour blindness (Machado 2009)</span><div class="cvd"><span>normal</span><span style="background:#F7DD5E"></span><span style="background:#F6A564"></span><span style="background:#F2786E"></span><span style="background:#7FE0CF"></span><span style="background:#A6DAF8"></span><span style="background:#9C88EE"></span><span style="background:#D4BC94"></span><span style="background:#155E66"></span><span style="background:#2F3A66"></span><span style="background:#6B3E26"></span><span>protan</span><span style="background:#F1D850"></span><span style="background:#BDAC5E"></span><span style="background:#958D6D"></span><span style="background:#D8D6CE"></span><span style="background:#CCD8FA"></span><span style="background:#6799F2"></span><span style="background:#C7BC91"></span><span style="background:#555A67"></span><span style="background:#283F68"></span><span style="background:#4A4324"></span><span>deutan</span><span style="background:#F8E164"></span><span style="background:#D0BE64"></span><span style="background:#B3A66C"></span><span style="background:#C8CAD0"></span><span style="background:#C0CFF8"></span><span style="background:#6895EC"></span><span style="background:#CCC295"></span><span style="background:#4A5266"></span><span style="background:#233A65"></span><span style="background:#554D26"></span><span>tritan</span><span style="background:#FFCEC2"></span><span style="background:#FF9496"></span><span style="background:#FF6476"></span><span style="background:#58E3DB"></span><span style="background:#8BE2E3"></span><span style="background:#889BB0"></span><span style="background:#DFB5B1"></span><span style="background:#006260"></span><span style="background:#17434B"></span><span style="background:#753538"></span></div></div></div>
+    </div>
+  </div>
+</section><section class="sheet d2">
+  <div class="run"><span>Brand system document</span><span>06</span><span>Plix · Colour</span></div>
+  <div class="body">
+    <div class="left"><h1>In use</h1><p class="lede">The same Library screen in light and dark, the three icon versions (light, dark, themed) and the share card. Fonts are placeholders until type is picked.</p></div>
+    <div class="right">
+      <div class="cols"><div><h4>Calm screens, loud moments.</h4><h4>Light</h4><ul><li>Orchid only on Scan, the tab and the toast</li><li>Everything else is neutral</li></ul></div><div><h4>Dark</h4><ul><li>Orchid 300 for active and links</li><li>Scan stays orchid 500</li></ul><h4>Share card</h4><ul><li>Orchid ground, person's Tag on top</li></ul></div></div>
+      <div class="panel "><div class="use"><div style="background:#FDF9FC"><div class="phone" style="background:#FFFFFF;color:#1A151A;box-shadow:inset 0 0 0 1px #DED6DD">
+  <div class="ph-h">Library</div><div class="tabs" style="color:#5F585E;box-shadow:inset 0 -1px 0 #DED6DD"><span style="color:#93398C;box-shadow:inset 0 -2px 0 #93398C">Documents</span><span>Shared</span><span>Saved</span></div>
+  <div class="toast" style="background:#FFE0FA;color:#5E1F5A"><span>Added 4 pages to MTH 101</span><b style="color:#5E1F5A">Undo</b></div>
+  <div class="doc" style="box-shadow:inset 0 -1px 0 #DED6DD"><div class="th" style="background:#FFE0FA"></div><div><b>MTH 101 notes</b><i style="color:#5F585E">16 pages · today</i></div></div>
+  <div class="doc" style="box-shadow:inset 0 -1px 0 #DED6DD"><div class="th" style="background:#ECE8EB"></div><div><b>CHM 102 practicals</b><i style="color:#5F585E">9 pages · Mon</i></div></div>
+  <div class="fab" style="background:#B04FA8;color:#fff">⊕ Scan</div>
+  <div class="nav" style="color:#5F585E;box-shadow:inset 0 1px 0 #DED6DD"><span style="color:#93398C;font-weight:700">Library</span><span>Explore</span><span>Leaders</span><span>Me</span></div></div></div><div style="background:#110C11"><div class="phone" style="background:#1A151A;color:#F8F4F7;box-shadow:inset 0 0 0 1px #464045">
+  <div class="ph-h">Library</div><div class="tabs" style="color:#9D969C;box-shadow:inset 0 -1px 0 #464045"><span style="color:#F2A0E9;box-shadow:inset 0 -2px 0 #F2A0E9">Documents</span><span>Shared</span><span>Saved</span></div>
+  <div class="toast" style="background:#5E1F5A;color:#FFE0FA"><span>Added 4 pages to MTH 101</span><b style="color:#FFE0FA">Undo</b></div>
+  <div class="doc" style="box-shadow:inset 0 -1px 0 #464045"><div class="th" style="background:#5E1F5A"></div><div><b>MTH 101 notes</b><i style="color:#9D969C">16 pages · today</i></div></div>
+  <div class="doc" style="box-shadow:inset 0 -1px 0 #464045"><div class="th" style="background:#2F292E"></div><div><b>CHM 102 practicals</b><i style="color:#9D969C">9 pages · Mon</i></div></div>
+  <div class="fab" style="background:#B04FA8;color:#fff">⊕ Scan</div>
+  <div class="nav" style="color:#9D969C;box-shadow:inset 0 1px 0 #464045"><span style="color:#F2A0E9;font-weight:700">Library</span><span>Explore</span><span>Leaders</span><span>Me</span></div></div></div>
+<div style="background:#ECE8EB;display:grid;gap:8px;grid-template-rows:auto 1fr;padding:8px"><div style="display:flex;gap:8px;align-items:center"><div class="ic" style="background:#B04FA8;color:#fff">p</div><div class="ic" style="background:#110C11;color:#F2A0E9">p</div><div class="ic" style="background:#fff;color:#1A151A">p</div></div>
+<div class="share" style="background:#B04FA8"><h5>Your MTH 101 notes helped 5 students 🎉</h5><span class="chip" style="background:#F7DD5E;color:#1A151A"><i>🌻</i>@tolu</span><small style="font:600 10px Inter;opacity:.9">Shared on Plix · useplix.app</small></div></div></div></div>
+    </div>
+  </div>
+</section><section class="sheet d2">
+  <div class="run"><span>Brand system document</span><span>07</span><span>Plix · Colour</span></div>
+  <div class="body">
+    <div class="left"><h1>Contrast</h1><p class="lede">Every text pair in the system, measured with WCAG 2.2. All pass AA (4.5:1). The lowest is white on brand orchid at 4.64, so that pair is used only for labels 14 px and up.</p></div>
+    <div class="right">
+      <div class="cols"><div><h4>All ten pairs pass.</h4><h4>Lowest</h4><ul><li>White on orchid 500: 4.64</li><li>Used for the icon, Scan and share cards</li></ul></div><div><h4>Distinct from (ΔE OKLab)</h4><ul><li>Clastro Blue: 21.4</li><li>Clastro Marigold: 34.7</li><li>Strava: 23.1</li><li>Twitch purple: 15.1</li></ul></div></div>
+      <div class="panel "><table class="t pv"><tr><th>Pair</th><th>Light</th><th class="n">Ratio</th><th>Dark</th><th class="n">Ratio</th></tr><tr><td>Body text on background</td><td><span class="sw" style="background:#1A151A"></span><span class="sw" style="background:#FDF9FC"></span></td><td class="n ok">17.26</td><td><span class="sw" style="background:#F8F4F7"></span><span class="sw" style="background:#110C11"></span></td><td class="n ok">17.77</td></tr><tr><td>Body text on surface</td><td><span class="sw" style="background:#1A151A"></span><span class="sw" style="background:#FFFFFF"></span></td><td class="n ok">18.01</td><td><span class="sw" style="background:#F8F4F7"></span><span class="sw" style="background:#1A151A"></span></td><td class="n ok">16.53</td></tr><tr><td>Muted text on surface</td><td><span class="sw" style="background:#5F585E"></span><span class="sw" style="background:#FFFFFF"></span></td><td class="n ok">6.9</td><td><span class="sw" style="background:#9D969C"></span><span class="sw" style="background:#1A151A"></span></td><td class="n ok">6.24</td></tr><tr><td>Button label on primary</td><td><span class="sw" style="background:#FFFFFF"></span><span class="sw" style="background:#93398C"></span></td><td class="n ok">6.55</td><td><span class="sw" style="background:#2D092A"></span><span class="sw" style="background:#F2A0E9"></span></td><td class="n ok">9.27</td></tr><tr><td>Link on surface</td><td><span class="sw" style="background:#93398C"></span><span class="sw" style="background:#FFFFFF"></span></td><td class="n ok">6.55</td><td><span class="sw" style="background:#F2A0E9"></span><span class="sw" style="background:#1A151A"></span></td><td class="n ok">9.42</td></tr><tr><td>White on brand (icon, FAB, share card)</td><td><span class="sw" style="background:#FFFFFF"></span><span class="sw" style="background:#B04FA8"></span></td><td class="n ok">4.64</td><td><span class="sw" style="background:#FFFFFF"></span><span class="sw" style="background:#B04FA8"></span></td><td class="n ok">4.64</td></tr><tr><td>Text on primary container</td><td><span class="sw" style="background:#5E1F5A"></span><span class="sw" style="background:#FFE0FA"></span></td><td class="n ok">9.5</td><td><span class="sw" style="background:#FFE0FA"></span><span class="sw" style="background:#5E1F5A"></span></td><td class="n ok">9.5</td></tr><tr><td>Error text on surface</td><td><span class="sw" style="background:#C42B3A"></span><span class="sw" style="background:#FFFFFF"></span></td><td class="n ok">5.59</td><td><span class="sw" style="background:#FF8A93"></span><span class="sw" style="background:#1A151A"></span></td><td class="n ok">7.98</td></tr><tr><td>Success text on surface</td><td><span class="sw" style="background:#1E7F55"></span><span class="sw" style="background:#FFFFFF"></span></td><td class="n ok">4.97</td><td><span class="sw" style="background:#6FD3A3"></span><span class="sw" style="background:#1A151A"></span></td><td class="n ok">9.88</td></tr><tr><td>Warning text on surface</td><td><span class="sw" style="background:#9A5B00"></span><span class="sw" style="background:#FFFFFF"></span></td><td class="n ok">5.43</td><td><span class="sw" style="background:#F4B740"></span><span class="sw" style="background:#1A151A"></span></td><td class="n ok">10.03</td></tr></table></div>
+    </div>
+  </div>
+</section><section class="sheet d2">
+  <div class="run"><span>Brand system document</span><span>08</span><span>Plix · Colour</span></div>
+  <div class="body">
+    <div class="left"><h1>Android<br>&amp; print</h1><p class="lede">Mapping to Flutter's Material 3 ColorScheme (full list in the tokens file). Dynamic colour from the wallpaper is switched off, so Plix always looks like Plix.</p></div>
+    <div class="right">
+      <div class="cols"><div><h4>The brand stays the brand.</h4><h4>Flutter</h4><ul><li>Hand-built ColorScheme</li><li>No DynamicColorBuilder</li><li>Tertiary = squirrel fur</li></ul></div><div><h4>Print (approximate CMYK)</h4><ul><li>orchid-500: C0 M55 Y5 K31</li><li>orchid-600: C0 M61 Y5 K42</li><li>neutral-900: C0 M19 Y0 K90</li><li>fur: C0 M45 Y79 K15</li></ul><h4>Note</h4><ul><li>Proof with the printer first</li></ul></div></div>
+      <div class="panel "><table class="t pv"><tr><th>Role</th><th>Light</th><th>Dark</th></tr><tr><td>primary</td><td><span class="sw" style="background:#93398C"></span>#93398C</td><td><span class="sw" style="background:#F2A0E9"></span>#F2A0E9</td></tr><tr><td>onPrimary</td><td><span class="sw" style="background:#FFFFFF"></span>#FFFFFF</td><td><span class="sw" style="background:#2D092A"></span>#2D092A</td></tr><tr><td>primaryContainer</td><td><span class="sw" style="background:#FFE0FA"></span>#FFE0FA</td><td><span class="sw" style="background:#5E1F5A"></span>#5E1F5A</td></tr><tr><td>onPrimaryContainer</td><td><span class="sw" style="background:#5E1F5A"></span>#5E1F5A</td><td><span class="sw" style="background:#FFE0FA"></span>#FFE0FA</td></tr><tr><td>secondary</td><td><span class="sw" style="background:#464045"></span>#464045</td><td><span class="sw" style="background:#C2BBC1"></span>#C2BBC1</td></tr><tr><td>tertiary</td><td><span class="sw" style="background:#A6521E"></span>#A6521E</td><td><span class="sw" style="background:#F2B57A"></span>#F2B57A</td></tr><tr><td>error</td><td><span class="sw" style="background:#C42B3A"></span>#C42B3A</td><td><span class="sw" style="background:#FF8A93"></span>#FF8A93</td></tr><tr><td>surface</td><td><span class="sw" style="background:#FDF9FC"></span>#FDF9FC</td><td><span class="sw" style="background:#110C11"></span>#110C11</td></tr><tr><td>onSurface</td><td><span class="sw" style="background:#1A151A"></span>#1A151A</td><td><span class="sw" style="background:#F8F4F7"></span>#F8F4F7</td></tr><tr><td>onSurfaceVariant</td><td><span class="sw" style="background:#5F585E"></span>#5F585E</td><td><span class="sw" style="background:#9D969C"></span>#9D969C</td></tr><tr><td>surfaceContainer</td><td><span class="sw" style="background:#ECE8EB"></span>#ECE8EB</td><td><span class="sw" style="background:#241E23"></span>#241E23</td></tr><tr><td>outline</td><td><span class="sw" style="background:#9D969C"></span>#9D969C</td><td><span class="sw" style="background:#797278"></span>#797278</td></tr><tr><td>inversePrimary</td><td><span class="sw" style="background:#F2A0E9"></span>#F2A0E9</td><td><span class="sw" style="background:#93398C"></span>#93398C</td></tr></table></div>
+    </div>
+  </div>
+</section><section class="sheet d2">
+  <div class="run"><span>Brand system document</span><span>09</span><span>Plix · Colour</span></div>
+  <div class="body">
+    <div class="left"><h1>Rules</h1><p class="lede">Purple is the current "AI app" colour. These rules keep Plix from looking like one.</p></div>
+    <div class="right">
+      <div class="cols"><div><h4>Flat, warm, human.</h4><h4>Why it works</h4><ul><li>Rare among scanner and notes apps</li><li>Pairs with the orange squirrel</li><li>Lets Tag colours shine</li></ul></div><div><h4>The risk</h4><ul><li>Purple-blue gradients read as AI</li><li>Twitch purple is ΔE 15 away</li><li>So: flat orchid, pink-leaning, never violet</li></ul></div></div>
+      <div class="panel "><div class="rules"><div style="background:#FEF1FC;color:#451441"><h6>Do</h6><ul><li>Use flat orchid, nothing else</li><li>Keep orchid for Scan, the active tab, the toast, the icon and share cards</li><li>Let the person's Tag be the brightest thing</li><li>Use 600 for small text and buttons</li><li>Keep orange for the squirrel</li></ul></div>
+ <div style="background:#1A151A;color:#F8F4F7"><h6>Don't</h6><ul><li>No gradients, glows or sparkles</li><li>No violet or blue next to orchid</li><li>No orchid on large areas of the everyday UI</li><li>No orange buttons or text</li><li>Don't use wallpaper dynamic colour</li></ul></div></div></div>
+    </div>
+  </div>
+</section>
+</body></html>

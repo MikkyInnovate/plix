@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S16 Library · Shared with me · A The pile</title>
+<!-- Phase 06 slice 2 · Direction A "The pile". Demo data only. A tab inside Library: the header and tabs are S10's own.
+     Grounded in: Revolut received payments (the sender's note is the main line of each item), Google Drive activity (an "Access requests" entry
+     at the top of the list = the Requests row), WhatsApp (who sent it, then the thing they sent). Structure only. -->
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/fonts.css">
+<link rel="stylesheet" href="../_shared/emoji.css">
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/tokens.css">
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/components.css">
+<link rel="stylesheet" href="../_shared/app.css">
+<link rel="stylesheet" href="../_shared/nav.css">
+<link rel="stylesheet" href="../_shared/pile.css">
+<link rel="stylesheet" href="../_shared/slice-2/s2.css">
+<link rel="stylesheet" href="../_shared/shelf.css">
+<style>
+  .reqrow { appearance: none; border: 0; margin: 0; width: 100%; display: grid; grid-template-columns: var(--plix-space-12) minmax(0, 1fr) auto; align-items: center; gap: var(--plix-space-5);
+    padding: var(--plix-space-5) var(--plix-inset-screen); background: transparent; color: var(--plix-ink); text-align: left; cursor: pointer; font-family: var(--plix-font-sans);
+    box-shadow: inset 0 calc(var(--plix-border-hairline) * -1) 0 var(--plix-line); }
+  .reqrow:focus-visible { outline: var(--plix-state-focus-ring-width) solid var(--plix-focus); outline-offset: calc(var(--plix-state-focus-ring-width) * -1); }
+  .reqrow img { width: var(--plix-space-12); height: auto; }
+  .reqrow > svg { width: var(--plix-icon-lg); height: var(--plix-icon-lg); color: var(--plix-ink-muted); }
+  .px-prompt.app-prompt img { width: var(--plix-space-13); }
+</style>
+</head>
+<body>
+<script src="../_shared/icons.js"></script>
+<script src="../_shared/data.js"></script>
+<script src="../_shared/slice-2/s2-data.js"></script>
+<script src="../_shared/pages.js"></script>
+<script src="../_shared/nav.js"></script>
+<script src="../_shared/app.js"></script>
+<script src="../_shared/common.js"></script>
+<script src="../_shared/pile.js"></script>
+<script src="../_shared/slice-2/s2.js"></script>
+<script src="../_shared/shelf.js"></script>
+<script>
+  const { icon, esc, params, guest, offline, loading } = P;
+  const D = S2.D;
+  const S = P.shelf;
+  const empty = params.state === 'empty';
+  const savedNow = S2.v === 'saved';
+  const reqs = S2.v === 'norequests' ? [] : D.requests;
+  if (savedNow) D.shared[0].saved = true;
+
+  const reqRow = () => reqs.length ? `<button class="reqrow px-sl px-focusable" data-requests aria-label="${esc(`Requests, ${P.pl(reqs.length, 'person wants', 'people want')} to send you a file`)}">
+      ${S.art('s16-requests-row')}<span class="s2-row__body"><span class="s2-row__title">Requests (${P.num(reqs.length)})</span>
+      <span class="s2-row__meta" dir="auto">${reqs.length === 1 ? `${esc(reqs[0].by.h)} wants to send you a file` : `${esc(reqs[0].by.h)} and ${P.pl(reqs.length - 1, 'other', 'others')} want to send you files`}</span></span>${icon('chev')}</button>` : '';
+
+  const kind = (it) => it.kind === 'ref' ? `<span class="s2-flag">${icon('globe')}Public resource</span>` : `<span class="s2-flag">${icon('lock')}Private copy</span>`;
+  const emptyMine = () => S.empty({ art: 's16-empty-shared', head: 'Files your friends send you land here.', body: `Friends send to your Tag, ${P.people.me.h}.` });
+  function item(it) {
+    const r = it.r;
+    const who = () => `${P.tag(it.by)}<span class="sb-peek__when">${esc(it.when)}</span>${it.isNew ? '<span class="sb-peek__when">New</span>' : ''}`;
+    const peek = () => {
+      if (it.removed) return { meta: 'No longer available', who: who(), note: it.note, actions: [{ label: 'Remove', primary: true, run: (el) => { const ul = el.closest('ul'); el.closest('li').remove(); if (!ul.querySelector('[data-book]')) ul.outerHTML = emptyMine(); } }] };
+      const open = { label: 'Open', primary: true, run: (el) => el.click() };
+      const lines = [kind(it)];
+      if (it.saved) lines.push(`<span class="s2-flag">${icon('checkCircle')}In your Library</span>`);
+      else if (offline) lines.push('<span class="sb-peek__why">Saving needs a connection.</span>');
+      const save = it.saved ? [] : offline ? [{ label: 'Save to my Library', disabled: true }]
+        : [{ label: 'Save to my Library', run: () => { it.saved = true; P.snackbar('Saved to your Library', [{ label: 'Open', run: () => P.go('S12') }]); } }];
+      return { meta: P.sizePages(r), who: who(), note: it.note, lines, actions: [open, ...save] };
+    };
+    return S.book(r, { attrs: it.removed ? '' : 'data-open', gone: it.removed, tapPeek: it.removed, sub: it.removed ? 'No longer available' : '', isNew: it.isNew,
+      search: `${it.by.h} ${it.note}`, talk: P.avatar(it.by, 24), peek,
+      aria: it.removed ? `${r.title}. From ${it.by.h}. No longer available` : `Open ${r.title}, ${P.sizePages(r)}, from ${it.by.h}, ${it.when}${it.isNew ? ', new' : ''}` });
+  }
+  const ask = () => `<div class="px-prompt app-prompt">${S.art('not-permission-again')}<div class="px-prompt__body"><p class="px-prompt__title">Get told when someone sends you a file</p>
+      <p class="px-prompt__text">Nothing else. No reminders.</p>
+      <div class="px-prompt__actions"><button class="px-btn px-btn--text px-sl px-focusable" data-note="Android notification permission">Allow</button></div></div>
+      <button class="px-iconbtn px-sl px-focusable" aria-label="Not now" data-dismiss>${icon('close')}</button></div>`;
+
+  P.mount({
+    screen: 'S16', dir: 'a',
+    render: () => `${S2.libHeader('shared')}
+      <section id="panel-shared" role="tabpanel" aria-labelledby="tab-shared">
+        ${offline ? P.offlineBanner() : ''}
+        ${guest ? S.empty({ art: 's16-empty-shared', head: 'Files your friends send you land here.', body: 'People send files to a Tag. You get yours the first time you publish or send.' })
+          : loading ? S.skeleton(6, 'Loading Shared with me')
+          : empty ? emptyMine()
+          : `${S2.v === 'ask' ? ask() : ''}${reqRow()}${S.list(D.shared.map(item), 'Shared with me')}`}
+        <div class="app-pad"></div>
+      </section>`,
+    fab: () => P.fab('Scan', 'scanFilled', 'Scan'),
+    after: () => {
+      P.wireLibrary(); S.wire();
+      document.querySelector('[data-requests]')?.addEventListener('click', () => S2.go('S17'));
+      document.querySelectorAll('[data-open]').forEach((b) => b.addEventListener('click', () => S2.go('S33', { v: 'shared' })));
+      if (savedNow) P.snackbar('Saved to your Library', [{ label: 'Open' }], { ms: 1e9 });
+    }
+  });
+</script>
+</body>
+</html>

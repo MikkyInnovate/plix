@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>n010 · Liquid nav · Plix</title>
+<link rel="icon" href="data:,">
+<!-- n010 (2026-11-08): the approved n009 S1 nav (Liquid Glass capsule, labels, Orchid lens, glass Scan 12 dp above the right end), with three liquid
+     motions for the lens and for Scan's hide and return. Preview only: n009, _shared, the screens, proto.js and the DS are untouched.
+     The phone runs the real S10, S30, S50 and S60 pages (?proto=1) in frames, as n009 does; n10.js hides their nav and draws this one over them. -->
+<link rel="stylesheet" href="../../../../03_Brand_Identity/shared/design-system/css/fonts.css">
+<link rel="stylesheet" href="../../../UI_Screens/_shared/emoji.css">
+<link rel="stylesheet" href="../../../../03_Brand_Identity/shared/design-system/css/tokens.css">
+<link rel="stylesheet" href="../../../../03_Brand_Identity/shared/design-system/css/components.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&display=swap"> <!-- lint-ok: Inter for this preview only (OFL, Google Fonts), as n009 loads it -->
+<link rel="stylesheet" href="n10.css">
+</head>
+<body class="px-surface n10">
+<main class="n10-grid">
+  <section class="n10-stage" aria-label="Preview">
+    <div class="n10-fit" id="fit">
+      <div class="n10-phone" id="phone">
+        <div class="n10-screen" id="screen">
+          <div class="l-nav" id="nav"></div>
+          <div class="n10-toast" id="toast" role="status"></div>
+          <div class="n10-home" aria-hidden="true"><i></i></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <aside class="n10-panel" aria-label="Controls">
+    <header class="n10-head">
+      <h1>Liquid nav</h1>
+      <p>S1 from n009, with the motion made liquid. Tap the tabs: the lens travels like a droplet, and Scan leaves on Leaderboard and Me and comes back on Library and Explore. Tap fast to try to break it.</p>
+    </header>
+
+    <div class="n10-ctl">
+      <p class="n10-label" id="l-v">Motion</p>
+      <div class="px-seg px-seg--block" role="radiogroup" aria-labelledby="l-v" data-ctl="v"></div>
+      <p class="n10-why" id="why-v"></p>
+      <div class="n10-acts">
+        <button type="button" class="px-btn px-btn--outlined px-sl px-focusable" id="play-lens">Play a lens move</button>
+        <button type="button" class="px-btn px-btn--outlined px-sl px-focusable" id="play-scan">Play Scan out and back</button>
+        <button type="button" class="px-btn px-btn--text px-sl px-focusable" id="play-fast">Tap fast</button>
+      </div>
+    </div>
+
+    <div class="n10-ctl">
+      <p class="n10-label" id="l-theme">Theme</p>
+      <div class="px-seg px-seg--block" role="radiogroup" aria-labelledby="l-theme" data-ctl="theme"></div>
+      <div class="n10-row">
+        <p class="n10-label" id="l-slow">Slow motion ×4</p>
+        <span class="px-switch"><input type="checkbox" role="switch" class="px-switch__input" id="slow" aria-labelledby="l-slow"><span class="px-switch__track"></span><span class="px-switch__thumb" data-icon="tick"></span></span>
+      </div>
+      <div class="n10-row">
+        <p class="n10-label" id="l-rm">Reduced motion</p>
+        <span class="px-switch"><input type="checkbox" role="switch" class="px-switch__input" id="rm" aria-labelledby="l-rm"><span class="px-switch__track"></span><span class="px-switch__thumb" data-icon="tick"></span></span>
+      </div>
+      <div class="n10-row" id="goo-row">
+        <p class="n10-label" id="l-goo">Goo filter (L2)</p>
+        <span class="px-switch"><input type="checkbox" role="switch" class="px-switch__input" id="goo" aria-labelledby="l-goo"><span class="px-switch__track"></span><span class="px-switch__thumb" data-icon="tick"></span></span>
+      </div>
+      <p class="n10-why">Reduced motion previews the setting: nothing moves, the lens and Scan cross-fade in 150 ms. Turn the goo filter off to see what L2 does where the filter can't run: it plays L1.</p>
+    </div>
+
+    <section class="n10-pick" aria-labelledby="pick-h">
+      <h2 id="pick-h">My pick: L1 · Droplet stretch</h2>
+      <p>It's the only one that reads as liquid on every tap without ever covering a label. The lens is always one crisp Orchid shape with white text inside, so the stretch costs no legibility, and the fall, squash and ripple answer Mikky's "it falls like a liquid" literally. It's also the cheapest to ship: two springs and a clip in Flutter, no shader.</p>
+      <p class="n10-why"><b>L2</b> is the most liquid in a still frame, but its bridge drags Orchid under the ink icons it passes and needs a threshold layer on every frame; keep it for a marketing film. <b>L3</b> is the most glass-true (it's how iOS 26's lens behaves under a drag) but on a plain tap the magnify is gone in a blink, and Scan sinking out of sight reads as "dimmed", not "fell in".</p>
+      <p class="n10-why"><b>Honest limit:</b> Scan is white glass on a white app, so in light mode its liquid parts (the neck, L2's strand) read through their soft edge and the disc's own squash and stretch, not through colour. The ripple shows most where it crosses the Orchid lens (tap Me), and all of it reads more strongly in dark.</p>
+      <p class="n10-why"><b>Needs logging:</b> the springs aren't tokens yet. L1 needs a lens lead spring (response 0.30 s, damping 0.68), a trail spring (0.40, 0.9), a Scan fall (0.40, 1.0) and a rise (0.50, 0.72). They replace M1's 200 ms slide for the S1 nav only.</p>
+    </section>
+  </aside>
+</main>
+
+<svg class="n10-defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <!-- the goo: blur the blobs, then push alpha through a steep curve, so blobs closer than ~2 blur radii merge with a smooth neck -->
+  <filter id="n10-goo" x="-30%" y="-60%" width="160%" height="220%" color-interpolation-filters="sRGB">
+    <feGaussianBlur in="SourceGraphic" stdDeviation="5" result="b"/>
+    <feColorMatrix in="b" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 16 -6.5"/>
+  </filter>
+  <filter id="n10-goo-s" filterUnits="userSpaceOnUse" x="250" y="660" width="160" height="200" color-interpolation-filters="sRGB">
+    <feGaussianBlur in="SourceGraphic" stdDeviation="4.5" result="b"/>
+    <feColorMatrix in="b" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 16 -6.5"/>
+  </filter>
+</svg>
+
+<script src="../../../UI_Screens/_shared/icons.js"></script>
+<script src="n10.js"></script>
+</body>
+</html>

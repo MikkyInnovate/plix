@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S10 Library · nav round</title>
+<!-- Nav round (2026-11-05): a copy of S10-library/a-pile.html (Direction A "The pile") wearing the floating capsule nav. URL: ?v=1|2|3&theme=light|dark&active=library&scroll=1&glass=1&state=guest.
+     Phase 06 slice 0 · Direction A "The pile". Demo data only. Built from DS v0.2.0 tokens and components.
+     Grounded in: Genius Scan organise (first-page thumbnails in a grid), Goodreads shelves (covers stacked as a pile with the count beside),
+     OneDrive backup (folders as one row before the files). Structure only; nothing copied. -->
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/fonts.css">
+<link rel="stylesheet" href="vendor/emoji.css">
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/tokens.css">
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/components.css">
+<link rel="stylesheet" href="vendor/app.css">
+<link rel="stylesheet" href="vendor/pile.css">
+<link rel="stylesheet" href="nav-round.css">
+<link rel="stylesheet" href="r2.css">
+<link rel="stylesheet" href="r3.css">
+<style>
+  .piles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--plix-space-8) var(--plix-space-6); padding: var(--plix-space-6) var(--plix-inset-screen) 0; }
+  .pile-item { appearance: none; border: 0; margin: 0; padding: 0; background: transparent; color: var(--plix-ink); text-align: left; cursor: pointer; display: grid; gap: var(--plix-space-2); align-content: start; min-width: 0; border-radius: var(--plix-radius-lg); }
+  .pile-item .pile { margin-bottom: var(--plix-space-4); }
+  .pile-item__title { overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    font: var(--plix-type-title-small-weight) var(--plix-type-title-small-size)/var(--plix-type-title-small-line) var(--plix-font-sans); }
+  .pile-item__meta { color: var(--plix-ink-muted); font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); font-variant-numeric: tabular-nums; }
+  .pile-item__flags { display: flex; flex-wrap: wrap; gap: var(--plix-space-2) var(--plix-space-4); align-items: center; font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); }
+  .pile-item[aria-hidden] { cursor: default; }
+  .pile-item .px-skel + .px-skel { margin-top: var(--plix-space-2); }
+  .pile-item:focus-visible { outline: var(--plix-state-focus-ring-width) solid var(--plix-focus); outline-offset: var(--plix-state-focus-ring-offset); }
+</style>
+</head>
+<body>
+<script src="vendor/icons.js"></script>
+<script src="vendor/data.js"></script>
+<script src="vendor/pages.js"></script>
+<script src="nav-round.js"></script>
+<script src="nav-icons.js"></script>
+<script src="hg-icons.js"></script>
+<script src="ph-icons.js"></script>
+<script src="r2.js"></script>
+<script src="r3.js"></script>
+<script src="vendor/app.js"></script>
+<script src="vendor/common.js"></script>
+<script src="vendor/pile.js"></script>
+<script>
+  const { data, guest, params, icon, esc, offline, loading, failed } = P;
+  const empty = params.state === 'empty';
+  // error state: the two newest documents didn't back up. offline: the newest is waiting to back up.
+  if (failed) data.docs.slice(0, 2).forEach((d) => { d.sync = 'failed'; });
+  if (offline) data.docs.slice(0, 1).forEach((d) => { d.sync = 'waiting'; });
+  const failedN = data.docs.filter((d) => d.sync === 'failed').length;
+
+  // loading: the real layout at its real size, nothing pulsing under reduced motion
+  const skelItem = () => `<div class="pile-item" aria-hidden="true"><span class="px-skel app-skel-page"></span><span class="px-skel px-skel--title app-skel-w80"></span><span class="px-skel px-skel--line app-skel-w60"></span></div>`;
+  const skeleton = () => `<div class="app-chipwrap" aria-hidden="true">${'<span class="px-skel app-skel-chip"></span>'.repeat(3)}</div><div class="piles" role="status" aria-label="Loading your documents">${skelItem().repeat(4)}</div>`;
+
+  function item(d) {
+    const flags = [P.status(d), guest ? '' : P.syncState(d)].filter(Boolean).join('');
+    return `<button class="pile-item px-focusable" data-open-doc="${d.id}" aria-label="${esc(`${d.title}, ${P.sizePages(d)}, updated ${d.updated}${P.flagWords(d)}`)}">
+      ${P.pile(d, 'pile--grid')}
+      <span class="pile-item__title" dir="auto">${esc(d.title)}</span>
+      <span class="pile-item__meta">${P.sizePages(d)}</span>
+      <span class="pile-item__meta">Updated ${esc(d.updated)}</span>
+      ${flags ? `<span class="pile-item__flags">${flags}</span>` : ''}</button>`;
+  }
+
+  P.mount({
+    screen: 'S10', dir: 'a',
+    render: () => `
+      <div class="app-bar"><div class="px-appbar"><h2 class="px-appbar__title t-fade" aria-hidden="true">Library</h2>
+        <div class="px-appbar__actions"><button class="px-iconbtn px-sl px-focusable" aria-label="Search your documents" data-search>${icon('search')}</button>
+        <button class="px-iconbtn px-sl px-focusable" aria-label="Sort and new folder" aria-haspopup="menu" data-sort>${icon('sort')}</button></div></div></div>
+      <h1 class="app-largetitle">Library</h1>
+      <div class="app-tabs">${P.libTabs()}</div>
+      <section id="panel-docs" role="tabpanel" aria-labelledby="tab-docs">
+        ${offline ? P.offlineBanner() : ''}
+        ${failed && failedN ? P.errorBanner(`${P.pl(failedN, 'document', 'documents')} didn't back up.`) : ''}
+        ${loading ? skeleton() : empty ? P.libEmpty() : `
+          ${data.folders.length ? `<div class="app-chipwrap" role="group" aria-label="Folders">${data.folders.map((f) => `<button class="px-chip px-sl px-focusable" data-folder aria-label="${esc(f.name)}, ${P.pl(f.n, 'document', 'documents')}">${icon('folder')}<span class="chip__name">${esc(f.name)}</span><span class="num">${P.num(f.n)}</span></button>`).join('')}</div>` : ''}
+          ${guest && data.docs.length >= 3 ? P.backupPrompt() : ''}
+          <div class="piles">${data.docs.map(item).join('')}</div>`}
+        <div class="app-pad"></div>
+      </section>
+      ${P.libPanels()}`,
+    after: P.wireLibrary
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S12-add Add pages · A The pile</title>
+<!-- Phase 06 slice 2 · Direction A "The pile". Demo data only. The real S12 runs in the frame and opens its own Add pages menu (P.addMenu).
+     Grounded in: OneDrive "Add new" (a short choice, Scan or Import, straight from the button). New pages always go at the end. -->
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/fonts.css">
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/tokens.css">
+<link rel="stylesheet" href="../_shared/slice-2/s2.css">
+</head>
+<body>
+<script src="../_shared/icons.js"></script>
+<script src="../_shared/data.js"></script>
+<script src="../_shared/slice-2/s2-data.js"></script>
+<script src="../_shared/slice-2/s2.js"></script>
+<script>
+  S2.host({ screen: 'S12', extra: S2.v === 'first' ? { state: 'empty' } : S2.params.data === 'worst' ? { doc: 'yor' } : {}, fit: true, title: 'S12 Document',
+    ready: (win, doc) => { const fab = doc.querySelector('[data-fab]'); win.P.addMenu(fab, win.P.currentDoc(), () => {}); } });
+</script>
+</body>
+</html>

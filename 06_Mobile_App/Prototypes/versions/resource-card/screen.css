@@ -1,0 +1,51 @@
+/* Resource card, three arrangements. Tokens only. Page shell copied from S30; borrowed tokens are listed in HANDOFF.md. */
+.ex-search { padding: 0 var(--plix-inset-screen) var(--plix-space-2); }
+.ex-search .px-search { background: var(--plix-surface-container-low); box-shadow: none; }
+.ex-search .px-search:focus-within { box-shadow: inset 0 0 0 var(--plix-state-focus-ring-width) var(--plix-ink); }
+.ex-secs { display: grid; gap: var(--plix-section); padding-top: var(--plix-space-8); }
+.ex-sec { display: grid; gap: var(--plix-space-5); }
+.ex-list { list-style: none; margin: 0; padding: 0 var(--plix-inset-screen); display: grid; gap: var(--plix-space-4); }
+.px-shelf__head .px-btn--text { color: var(--plix-ink-muted); }
+.ex-secs .px-focusable:focus-visible { outline-color: var(--plix-ink); }
+
+/* the card */
+.res { appearance: none; border: 0; width: 100%; display: grid; padding: var(--plix-space-5); border-radius: var(--plix-radius-card); background: var(--plix-surface-container-low); color: var(--plix-ink); text-align: start; cursor: pointer;
+  transition: transform var(--plix-duration-fast) var(--plix-ease-standard); }
+.res:active { transform: scale(var(--plix-nav-capsule-press-scale)); }
+.res__page { display: block; }
+.res__title { align-self: start; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; font: var(--plix-type-title-medium-weight) var(--plix-type-title-medium-size)/var(--plix-type-title-medium-line) var(--plix-font-sans); }
+.res__body { min-width: 0; display: grid; }
+
+/* one quiet line of facts: dots sit between facts and a dot that would start a wrapped line falls outside the clip */
+.facts { --dot: var(--plix-space-4); display: flex; flex-wrap: wrap; min-width: 0; margin-inline-end: calc(var(--dot) * -1); overflow: hidden; color: var(--plix-ink-muted); font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); font-variant-numeric: tabular-nums; }
+.fact { position: relative; min-width: 0; max-width: calc(100% - var(--dot)); margin-inline: calc(var(--dot) * -1) var(--dot); padding-inline-start: var(--dot); overflow-wrap: anywhere; display: inline-flex; align-items: center; gap: var(--plix-space-2); }
+.fact::before { content: "·"; position: absolute; inset-inline-start: 0; width: var(--dot); text-align: center; }
+.fact svg { width: var(--plix-icon-sm); height: var(--plix-icon-sm); flex: none; }
+.fact--keep { white-space: nowrap; }
+.fact--name { color: var(--plix-ink); font: var(--plix-type-label-medium-weight) var(--plix-type-label-medium-size)/var(--plix-type-label-medium-line) var(--plix-font-sans); }
+
+/* A, Byline: three lines held together and centred on the page, with no reserved gap under the title */
+.res--a { grid-template-columns: var(--plix-space-13) minmax(0, 1fr); gap: var(--plix-space-5); }
+.res--a { align-items: center; }
+.res--a .res__body { align-content: center; gap: var(--plix-space-2); }
+.res__by { display: flex; align-items: flex-start; gap: var(--plix-space-3); margin-top: var(--plix-space-2); }
+.res__by .facts { flex: 1; padding-block: var(--plix-space-2); }
+
+/* B, Foot row: the paper above, the person on one full-width row (Tag left, university right; they stack when both can't fit) */
+.res--b { gap: var(--plix-space-5); }
+.res__top { display: grid; grid-template-columns: var(--plix-space-12) minmax(0, 1fr); gap: var(--plix-space-5); }
+.res--b .res__body { grid-template-rows: 1fr auto; }
+.res__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--plix-space-2) var(--plix-space-4); min-width: 0; }
+.res__foot .px-tag { cursor: inherit; }
+.res__foot .facts { max-width: calc(100% + var(--dot)); }
+.res__foot .fact { max-width: none; }
+
+/* C, Headline: the title has the whole width, the page and its details sit under it */
+.res--c { gap: var(--plix-space-4); }
+.res__row { display: grid; grid-template-columns: var(--plix-space-12) minmax(0, 1fr); gap: var(--plix-space-5); }
+.res--c .res__body { grid-template-rows: auto 1fr; gap: var(--plix-space-3); }
+.res__person { display: flex; align-items: flex-end; gap: var(--plix-space-4); align-self: end; min-width: 0; }
+.res__who { flex: 1; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); }
+.res__name { overflow-wrap: anywhere; font: var(--plix-type-label-medium-weight) var(--plix-type-label-medium-size)/var(--plix-type-label-medium-line) var(--plix-font-sans); }
+
+@media (prefers-reduced-motion: reduce) { .res { transition: none; } .res:active { transform: none; } }

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A03 Points audit · Plix</title>
+<!-- Phase 06 slice 4 · A03 Points audit. Demo data only (made up). FR-LDB-03/04/06, AC-LDB-03, FR-MOD-06. The top ranks with their opener mix (members vs installs, and the share from installs that open only that person's work), then one member's append-only ledger. Reverse a point and Suspend each ask first; both can be undone from the snackbar. Grounded in (structure only, Selected_References A03): Loop Habit Tracker and Strava (a history with a period switch). A plain internal tool, no chart for its own sake. -->
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/fonts.css">
+<link rel="stylesheet" href="../_shared/emoji.css">
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/tokens.css">
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/components.css">
+<link rel="stylesheet" href="../_shared/app.css">
+<link rel="stylesheet" href="../_shared/nav.css">
+<link rel="stylesheet" href="../_shared/pile.css">
+<link rel="stylesheet" href="../_shared/slice-3/s3.css">
+<link rel="stylesheet" href="../_shared/slice-4/s4.css">
+</head>
+<body>
+<script src="../_shared/icons.js"></script>
+<script src="../_shared/data.js"></script>
+<script src="../_shared/slice-3/data-s3.js"></script>
+<script src="../_shared/slice-4/data-s4.js"></script>
+<script src="../_shared/pages.js"></script>
+<script src="../_shared/nav.js"></script>
+<script src="../_shared/app.js"></script>
+<script src="../_shared/common.js"></script>
+<script src="../_shared/pile.js"></script>
+<script src="../_shared/slice-3/s3.js"></script>
+<script src="../_shared/slice-4/s4.js"></script>
+<script>
+const { esc, icon, num, pl } = P;
+const { D, set, v, q, offline, loading, failed, empty } = S4;
+const person = ['person', 'reverse', 'reversed', 'suspend', 'suspended'].includes(v);
+const alltime = v === 'alltime';
+let rows = alltime ? D.audit.alltime : D.audit[set];
+if (empty) rows = [];
+
+const seg = () => `<div class="s4-seg"><div class="px-seg px-seg--block" role="radiogroup" aria-label="Period">
+    <button class="px-seg__opt px-focusable" role="radio" aria-checked="${!alltime}" data-go="../A03-points-audit/index.html">${icon('tick')}This month</button>
+    <button class="px-seg__opt px-focusable" role="radio" aria-checked="${alltime}" data-go="../A03-points-audit/index.html?v=alltime">${icon('tick')}All time</button></div></div>`;
+const arow = (a) => { const i = rows.indexOf(a);
+  const flagged = a.flag ? S4.flag(`${a.src} % of opens come from new installs that open only ${a.p.h}’s work`) : '';
+  return `<li><button type="button" class="s4-arow px-sl px-focusable" data-go="../A03-points-audit/index.html?v=person" aria-label="${esc(`#${i + 1}, ${a.p.h}, ${pl(a.pts, 'point', 'points')}, ${num(a.open)} openers, ${a.mem} percent members${a.flag ? ', flagged' : ''}`)}">
+      <span class="s4-arow__n" aria-hidden="true">#${num(i + 1)}</span>${P.avatar(a.p, 40)}
+      <span aria-hidden="true"><span class="s4-arow__h" dir="auto">${esc(a.p.h)}</span><span class="s4-item__meta">${S3.pts(a.pts)} · ${pl(a.open, 'opener', 'openers')}</span><span class="s4-item__meta">Members ${a.mem} % · installs ${100 - a.mem} %</span>${flagged}</span>${icon('chev')}</button></li>`;
+};
+const list = () => loading ? `<div aria-hidden="true">${'<div class="s3-skel-rank"><span class="px-skel px-skel--line"></span><span class="px-skel s3-skel-av"></span><span class="px-skel-stack"><span class="px-skel px-skel--title app-skel-w60"></span><span class="px-skel px-skel--line app-skel-w80"></span></span></div>'.repeat(8)}</div><p class="px-vh" role="status">Loading</p>` : failed ? S3.errorState('The audit didn’t load.')
+  // flagged rows come first, in their own group (they keep their real rank); the ranks follow without them
+  : rows.length ? `<p class="s4-count">Opens count after the farm check.</p>${rows.some((a) => a.flag) ? `${S3.sec('Needs a look')}<ul class="s4-alist">${rows.filter((a) => a.flag).map(arow).join('')}</ul>${S3.sec('Ranks')}` : ''}<ul class="s4-alist">${rows.filter((a) => !a.flag).map(arow).join('')}</ul>`
+  : S3.empty('', 'No points this month yet.', 'Ranks show here once a resource earns its first point.');
+
+// ---------- one member ----------
+const M = D.person;
+const reversed = v === 'reversed', suspended = v === 'suspended';
+const quiet = q.get('snack') === 'off'; // the end-of-page frame of Suspended, without the snackbar
+const pts = M.pts - (reversed ? 1 : 0);
+const ledger = M.ledger.map((e) => Object.assign({}, e));
+if (reversed) { ledger[0].reversed = true; ledger.unshift({ d: -1, title: ledger[0].title, why: 'Reversed: farm-like opens', when: 'Thu 5 Nov 9:30', by: S3.meTag.h, isNew: true }); }
+const canReverse = (e) => e.d > 0 && !e.reversed && !M.ledger.some((x) => x.d < 0 && x.title === e.title);
+const led = (e) => `<li><div class="s4-led ${e.isNew ? 'is-new' : ''}">
+    <span class="s4-led__d ${e.d < 0 ? 's4-led__d--minus' : ''}" aria-label="${e.d > 0 ? 'Plus 1 point' : 'Minus 1 point'}">${e.d > 0 ? '+1' : '−1'}</span>
+    <span><p class="s4-led__t" dir="auto">${esc(e.title)}</p><span class="s4-item__meta">${esc(e.why)} · ${esc(e.when)} · ${esc(e.by)}</span>${e.flag && !e.reversed ? S4.flag(e.flag) : ''}${e.reversed ? `<span class="s4-chips">${S4.chip('', 'undo', 'Reversed')}</span>` : ''}
+    ${canReverse(e) ? `<span class="s4-acts app-ink-acts">${S4.btn('text', 'Reverse', { icon: 'undo', note: 'Reverse dialog' })}</span>` : ''}</span></div></li>`;
+const personView = () => `
+    <div class="s4-person">${P.avatar(M.who, 64)}<div><p class="s4-person__h" dir="auto">${esc(M.who.h)}</p>
+      <p class="s4-item__meta">#${M.rank} this month · ${S3.pts(pts)} · ${esc(M.uni)}</p>
+      <div class="s4-chips">${suspended ? S4.chip('px-status--removed', 'prohibit', 'Publishing suspended') : S4.chip('', 'seal', M.trust)}</div>${suspended ? S4.audit('Suspended') : ''}</div></div>
+    ${S3.sec('Who opened their notes')}
+    <div class="s4-stats"><dl class="px-stats"><div class="px-stat"><dt class="px-stat__l">Members</dt><dd class="px-stat__v">${num(M.openers.members)}</dd></div><div class="px-stat"><dt class="px-stat__l">Installs</dt><dd class="px-stat__v">${num(M.openers.installs)}</dd></div><div class="px-stat"><dt class="px-stat__l">Left out</dt><dd class="px-stat__v">${num(M.openers.excluded)}</dd></div></dl>
+      ${S4.flag('61 % of opens come from new installs that open only @bayo’s work. The farm check already left out 31.')}</div>
+    ${S3.sec('Ledger')}
+    <ul class="s4-ledger">${ledger.map(led).join('')}</ul>
+    <div class="s3-group s3-group--set">${suspended ? S3.setRow({ icon: 'restore', label: 'Restore publishing', helper: S4.auditWords('Suspended'), note: 'Publishing restored' }) : S3.setRow({ icon: 'prohibit', label: 'Suspend publishing', danger: true, note: 'Suspend dialog' })}</div>`;
+
+let overlay = '', snack = null;
+if (v === 'reverse') overlay = S4.dialog({ title: 'Reverse this point?', body: `${M.who.h} loses 1 point for ${M.ledger[0].title}. The ledger keeps both rows. Students helped doesn’t change.`,
+  field: S3.field('Reason, kept in the ledger', { value: 'Farm-like opens' }), act: S3.btn('danger', 'Reverse', { note: 'Point reversed' }) });
+if (v === 'suspend') overlay = S4.dialog({ title: `Suspend ${M.who.h}?`, body: 'Publishing pauses until an admin restores it. Their live resources stay up, and points already earned stay.',
+  act: S3.btn('danger', 'Suspend', { note: 'Suspended' }) });
+if (reversed) snack = [`Point reversed. ${M.who.h} has ${S3.pts(pts)}`, ['Undo']];
+if (suspended && !quiet) snack = [`Publishing suspended for ${M.who.h}`, ['Undo']];
+
+S4.admin({
+  screen: 'A03', overlay, snack, back: person ? '../A03-points-audit/index.html' : undefined,
+  render: () => person ? `
+    ${S4.bar(M.who.h, 'Back to Points audit')}
+    ${personView()}
+    <div class="app-pad"></div>` : `
+    ${S4.bar('Points audit')}
+    ${offline ? S4.banner('Offline · the audit from 9:15. Reversing needs a connection.') : ''}
+    ${seg()}
+    ${list()}
+    <div class="app-pad"></div>`
+});
+</script>
+</body>
+</html>

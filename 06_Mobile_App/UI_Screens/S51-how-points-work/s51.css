@@ -1,0 +1,44 @@
+/* S51 How points work, the board (Mikky's pick C, Prototypes/versions/how-points). Tokens only. White ground, pale surface-container-low tiles, no outlines or shadows; Tags and stickers carry the colour.
+   The five slots are the same Tag-corner shape as the Tag that fills them. */
+.s51-art { display: block; }
+.s51-sent { margin: 0; color: var(--plix-ink-muted); text-wrap: pretty; font: var(--plix-type-body-medium-weight) var(--plix-type-body-medium-size)/var(--plix-type-body-medium-line) var(--plix-font-sans); }
+
+.s51-meter { display: flex; align-items: center; gap: var(--plix-space-4); }
+.s51-slots { display: flex; gap: var(--plix-space-2); }
+.s51-slot { position: relative; flex: none; width: var(--plix-space-10); height: var(--plix-space-10); border-radius: calc(var(--plix-space-10) * var(--plix-tag-radius-ratio)); background: var(--plix-surface); display: grid; place-items: center; }
+.s51-slot .px-avatar { opacity: 0; transform: rotate(-8deg) scale(0.5); transition: opacity var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing), transform var(--plix-motion-sticker-settle-duration) var(--plix-motion-sticker-settle-easing); }
+.s51-slot.is-in .px-avatar { opacity: 1; transform: rotate(-8deg) scale(1); }
+.s51-eq { flex: none; color: var(--plix-ink-muted); font: var(--plix-type-title-large-weight) var(--plix-type-title-large-size)/var(--plix-type-title-large-line) var(--plix-font-sans); }
+.s51-token { flex: none; width: var(--plix-space-10); height: var(--plix-space-10); border-radius: var(--plix-radius-full); display: grid; place-items: center; background: var(--plix-surface); color: var(--plix-ink-muted); font: var(--plix-type-title-large-weight) var(--plix-type-title-large-size)/var(--plix-type-title-large-line) var(--plix-font-sans); font-variant-numeric: tabular-nums; transition: background var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing), color var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing); }
+.s51-token.is-paid { background: var(--plix-inverse-surface); color: var(--plix-on-inverse-surface); }
+
+.s51-disc { flex: none; width: var(--plix-space-10); height: var(--plix-space-10); border-radius: var(--plix-radius-full); display: grid; place-items: center; background: var(--plix-surface); color: var(--plix-ink); }
+.s51-disc svg { width: var(--plix-icon-md); height: var(--plix-icon-md); }
+
+.s51-rules { margin: 0; padding: 0 var(--plix-inset-screen); list-style: none; display: grid; gap: var(--plix-space-6); }
+.s51-rules .s51-disc { background: var(--plix-surface-container-low); }
+.s51-rule { display: flex; align-items: flex-start; gap: var(--plix-space-5); }
+.s51-rule__lead { flex: none; width: var(--plix-space-10); display: grid; place-items: center; }
+.s51-rule__text { min-width: 0; display: grid; gap: var(--plix-space-1); }
+.s51-rule__t { color: var(--plix-ink); font: var(--plix-type-title-small-weight) var(--plix-type-title-small-size)/var(--plix-type-title-small-line) var(--plix-font-sans); }
+.s51-rule__b { margin: 0; color: var(--plix-ink-muted); font: var(--plix-type-body-medium-weight) var(--plix-type-body-medium-size)/var(--plix-type-body-medium-line) var(--plix-font-sans); }
+
+.s51-step__n { flex: none; width: var(--plix-space-8); height: var(--plix-space-8); border-radius: var(--plix-radius-full); display: grid; place-items: center; background: var(--plix-inverse-surface); color: var(--plix-on-inverse-surface); font: var(--plix-type-label-medium-weight) var(--plix-type-label-medium-size)/var(--plix-type-label-medium-line) var(--plix-font-sans); font-variant-numeric: tabular-nums; }
+
+.s51-board { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--plix-space-4); padding: var(--plix-space-4) var(--plix-inset-screen) 0; }
+.s51-wide { grid-column: 1 / -1; }
+.s51-tile { min-width: 0; padding: var(--plix-space-6); border-radius: var(--plix-radius-card); background: var(--plix-surface-container-low); display: grid; align-content: start; justify-items: start; gap: var(--plix-space-3); }
+.s51-tile--hero { gap: var(--plix-space-5); }
+.s51-eqline { margin: 0; color: var(--plix-ink); font: var(--plix-type-headline-small-weight) var(--plix-type-headline-small-size)/var(--plix-type-headline-small-line) var(--plix-font-sans); font-variant-numeric: tabular-nums; }
+.s51-tile--row { grid-template-columns: var(--plix-space-13) minmax(0, 1fr); align-items: center; gap: var(--plix-space-6); }
+.s51-tile__col { display: grid; justify-items: start; gap: var(--plix-space-3); }
+.s51-tile__art { width: var(--plix-space-13); height: auto; max-width: 100%; }
+.s51-boardhead { margin: 0; padding: var(--plix-space-5) 0 0; color: var(--plix-ink); font: var(--plix-type-title-medium-weight) var(--plix-type-title-medium-size)/var(--plix-type-title-medium-line) var(--plix-font-sans); }
+.s51-once { display: flex; align-items: center; gap: var(--plix-space-2); }
+.s51-once__to { color: var(--plix-ink-muted); display: grid; place-items: center; margin-inline: var(--plix-space-2); }
+.s51-once__to svg { width: var(--plix-icon-sm); height: var(--plix-icon-sm); }
+.s51-slots--mini .s51-slot { width: var(--plix-space-9); height: var(--plix-space-9); border-radius: calc(var(--plix-space-9) * var(--plix-tag-radius-ratio)); }
+
+@media (prefers-reduced-motion: reduce) {
+  .s51-slot .px-avatar, .s51-token { transition: none; }
+}

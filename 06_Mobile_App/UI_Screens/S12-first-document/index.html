@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S12 First document · Slice 1</title>
+<!-- Phase 06 slice 1 · S12 with the fresher's first document (MTH 101 notes, 4 pages): the backdrop for S05, S41 and T2, so the journey keeps one student and one document. Same layout as Slice 0 S12. Demo data. -->
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/fonts.css">
+<link rel="stylesheet" href="../_shared/emoji.css">
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/tokens.css">
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/components.css">
+<link rel="stylesheet" href="../_shared/app.css">
+<link rel="stylesheet" href="../_shared/nav.css">
+<link rel="stylesheet" href="../_shared/pile.css">
+<link rel="stylesheet" href="../_shared/doc-head.css">
+<link rel="stylesheet" href="../_shared/slice-1/s1.css">
+</head>
+<body>
+<script src="../_shared/icons.js"></script>
+<script src="../_shared/data.js"></script>
+<script src="../_shared/pages.js"></script>
+<script src="../_shared/nav.js"></script>
+<script src="../_shared/app.js"></script>
+<script src="../_shared/common.js"></script>
+<script src="../_shared/pile.js"></script>
+<script src="../_shared/slice-1/s1.js"></script>
+<script src="../_shared/slice-1/s41.js"></script>
+<script src="../_shared/slice-1/doc.js"></script>
+<script>
+(() => {
+  // S12 with the fresher's first document (MTH 101 notes, 4 pages, 1 class). Slice 1 backdrop for S05, S41 and T2, so the journey keeps one document.
+  // Variants: guest (before sign-in) · member (after the Tag) · live (after publishing: Publish leaves the actions, as on Slice 0 S12) · waiting (T2 offline: neutral snackbar)
+  const { v } = S1;
+  const doc = S1.firstDoc();
+  const guest = v === 'guest';
+  // Offline publish (PM 2026-11-06): no Orchid celebration. A neutral snackbar says it's waiting; the T2 toast fires later, when it really goes live.
+  const snack = v === 'waiting' ? `<div class="app-snack px-snackbar s1-snack2" role="status"><span class="px-snackbar__msg">Waiting to publish. It goes live when you’re back online.</span><span class="px-snackbar__acts"><button type="button" class="px-snackbar__act px-sl px-focusable">See</button></span></div>` : '';
+  // waiting: Publish is already done, so it leaves the actions; the frame opens at the class so all 4 pages show above the snackbar
+  S1.docScreen({ screen: 'S12', doc, guest, live: v === 'live' || v === 'waiting', snack, scrollTo: v === 'waiting' ? '.px-session' : '' });
+})();
+</script>
+</body>
+</html>

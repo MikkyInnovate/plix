@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S12-move Move the new pages · A The pile</title>
+<!-- Phase 06 slice 2 · Direction A "The pile". Demo data only. Opened from Move… on the tier 1 snackbar (T1), over the real S12.
+     A pick list of your other documents, each as its pile, so you recognise it by its pages. Only the pages you just added move, in one step.
+     Grounded in: M3 simple dialog (one choice from a short list), and the S21 save sheet's recent-document chips (recency only). -->
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/fonts.css">
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/tokens.css">
+<link rel="stylesheet" href="../_shared/slice-2/s2.css">
+</head>
+<body>
+<script src="../_shared/icons.js"></script>
+<script src="../_shared/data.js"></script>
+<script src="../_shared/slice-2/s2-data.js"></script>
+<script src="../_shared/slice-2/s2.js"></script>
+<script>
+  const { v, dialog, layer, esc } = S2;
+  const worst = S2.params.data === 'worst';
+  S2.host({ screen: 'S12', extra: { doc: worst ? 'yor' : 'mth101' }, fit: v === 'moved', title: 'S12 Document',
+    ready: (win, doc) => {
+      const P = win.P, d = P.currentDoc();
+      const n = 4;
+      const others = P.data.docs.filter((x) => x.id !== d.id).slice(0, 4);
+      if (v === 'moved') {
+        // the moved class has left this document: its session goes, and the count, size and classes drop with it
+        const left = d.pages - n, s0 = doc.querySelector('.px-session');
+        for (let el = s0 && s0.nextElementSibling; el && !el.classList.contains('px-session');) { const nx = el.nextElementSibling; el.remove(); el = nx; }
+        s0 && s0.remove();
+        const count = doc.querySelector('.hero__count'); count.firstChild.textContent = P.num(left); count.setAttribute('aria-label', P.pages(left));
+        const meta = doc.querySelector('.hero__meta'); meta.innerHTML = meta.innerHTML.replace(/^[^·]+/, `${P.mb(d.mb * left / d.pages)} `).replace(/\d+ classes/, `${d.sessions.length - 1} classes`);
+        doc.querySelectorAll('.px-page[aria-label]').forEach((b) => b.setAttribute('aria-label', b.getAttribute('aria-label').replace(/of \d+$/, `of ${left}`)));
+        return S2.snack(win, `Moved ${P.pages(n)} to ${others[0].title}`, ['Undo']);
+      }
+      const opt = (x, on) => `<label class="px-check px-check--top"><input type="radio" class="px-check__input" name="m" ${on ? 'checked' : ''}><span class="px-check__box px-check__box--radio"></span>
+        <span class="s2-pickpile">${P.pile(x, '', { paper: 'paper--s', hidden: true })}</span>
+        <span class="px-check__text"><span dir="auto">${esc(x.title)}</span><span class="px-check__helper">${P.sizePages(x)} · Updated ${esc(x.updated)}</span></span></label>`;
+      layer(doc, dialog({ title: 'Move the new pages to…', body: `Only the ${P.pages(n)} you just added move. Nothing else changes.`,
+        field: `<div class="s2-picklist" role="radiogroup" aria-label="Documents">${others.map((x, i) => opt(x, v === 'picked' && i === 0)).join('')}</div>`,
+        actions: [{ label: 'Cancel' }, { label: 'Move', kind: 'filled', disabled: v !== 'picked' }] }));
+      P.untile && P.untile(); win.PlixPages.hydrate();
+    } });
+</script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S32-share Share: Link or Send · A The pile</title>
+<!-- Phase 06 slice 2 · Direction A "The pile". Demo data only. From Share on the real S32: two ways out, named for what they do.
+     Share link hands over to the Android share sheet (WhatsApp first); Send to a handle opens S42 (guests sign in first, at the action).
+     Grounded in: Google Docs share (a short menu before the system sheet), Android sharesheet (Plix never redraws it). -->
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/fonts.css">
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/tokens.css">
+<link rel="stylesheet" href="../_shared/slice-2/s2.css">
+</head>
+<body>
+<script src="../_shared/icons.js"></script>
+<script src="../_shared/data.js"></script>
+<script src="../_shared/slice-2/s2-data.js"></script>
+<script src="../_shared/slice-2/s2.js"></script>
+<script>
+  const { v, layer, menuHtml } = S2;
+  const off = S2.params.state === 'offline';
+  S2.host({ screen: 'S32', fit: true, title: 'S32 Resource',
+    ready: (win, doc) => {
+      const share = doc.querySelector('[data-share]'), top = doc.querySelector('.app-main').getBoundingClientRect().top, r = share.getBoundingClientRect();
+      share.setAttribute('aria-expanded', 'true');
+      doc.querySelector('.app-main').insertAdjacentHTML('beforeend', menuHtml([
+        { label: 'Share link', icon: 'link' },
+        off ? { label: 'Send to a handle', icon: 'send', disabled: true, sub: 'Sending needs a connection.' } : { label: 'Send to a handle', icon: 'send' }],
+        'is-entering', `top:${r.bottom - top}px;right:${doc.documentElement.clientWidth - r.right}px`));
+    } });
+</script>
+</body>
+</html>

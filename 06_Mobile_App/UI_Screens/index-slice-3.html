@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plix · Slice 3 · Leaderboard, Me and the web pages</title>
+<!-- Phase 06 · Slice 3 design board (same frame rules as index.html: fitFrame in _shared/app.js picks each app frame's height so no text sits under the nav or is cut).
+     App screens: every state, light and dark, 360 and 412 dp. Web pages: 375, 768 and 1280 px, light, plus 375 dark. Frames are static. All data is made up. -->
+<link rel="stylesheet" href="../../03_Brand_Identity/shared/design-system/css/fonts.css">
+<link rel="stylesheet" href="_shared/emoji.css">
+<link rel="stylesheet" href="../../03_Brand_Identity/shared/design-system/css/tokens.css">
+<link rel="stylesheet" href="../../03_Brand_Identity/shared/design-system/css/components.css">
+<style>
+  html, body { margin: 0; background: var(--plix-surface-container-low); color: var(--plix-ink); font-family: var(--plix-font-sans); }
+  body { overflow-x: hidden; }
+  .wrap { max-width: calc(var(--plix-space-14) * 23); margin: 0 auto; padding: var(--plix-space-10) var(--plix-inset-screen) var(--plix-space-14); }
+  h1 { margin: 0; font: var(--plix-type-display-small-weight) var(--plix-type-display-small-size)/var(--plix-type-display-small-line) var(--plix-font-sans); letter-spacing: var(--plix-type-display-small-tracking); }
+  .lede { margin: var(--plix-space-4) 0 0; max-width: 72ch; color: var(--plix-ink-muted); font: var(--plix-type-body-large-weight) var(--plix-type-body-large-size)/var(--plix-type-body-large-line) var(--plix-font-sans); }
+  .jump { display: flex; flex-wrap: wrap; gap: 0 var(--plix-space-2); margin: var(--plix-space-6) 0 0 calc(var(--plix-button-text-padding-x) * -1); }
+  .group { margin-top: var(--plix-space-14); font: var(--plix-type-title-small-weight) var(--plix-type-title-small-size)/var(--plix-type-title-small-line) var(--plix-font-sans); color: var(--plix-ink-muted); }
+  .screen { margin-top: var(--plix-space-10); scroll-margin-top: var(--plix-space-8); }
+  .screen__title { margin: 0; font: var(--plix-type-headline-large-weight) var(--plix-type-headline-large-size)/var(--plix-type-headline-large-line) var(--plix-font-sans); }
+  .screen__note { margin: var(--plix-space-2) 0 0; max-width: 80ch; color: var(--plix-ink-muted); font: var(--plix-type-body-medium-weight) var(--plix-type-body-medium-size)/var(--plix-type-body-medium-line) var(--plix-font-sans); }
+  .state { margin-top: var(--plix-space-10); padding-top: var(--plix-space-6); box-shadow: inset 0 var(--plix-border-hairline) 0 var(--plix-line); }
+  .state__name { margin: 0; font: var(--plix-type-title-large-weight) var(--plix-type-title-large-size)/var(--plix-type-title-large-line) var(--plix-font-sans); }
+  .state__note { margin: var(--plix-space-1) 0 0; max-width: 80ch; color: var(--plix-ink-muted); font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); }
+  .state__open { margin-left: var(--plix-space-2); color: var(--plix-primary); }
+  .frames { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--plix-space-8) var(--plix-space-7); margin-top: var(--plix-space-6); }
+  .frame { margin: 0; display: grid; gap: var(--plix-space-3); }
+  .frame__box { --s: 0.7; position: relative; width: calc(var(--w) * var(--s)); height: calc(var(--h) * var(--s)); border-radius: calc(var(--plix-radius-3xl) * var(--s) * 1.4);
+    overflow: hidden; background: var(--plix-background); box-shadow: 0 0 0 var(--plix-border-hairline) var(--plix-line-strong); }
+  .frame__box--web { border-radius: var(--plix-radius-sm); }
+  .frame iframe { position: absolute; top: 0; left: 0; border: 0; transform: scale(var(--s)); transform-origin: 0 0; pointer-events: none; }
+  .frame figcaption { color: var(--plix-ink-muted); font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); font-variant-numeric: tabular-nums; }
+  .foot { margin-top: var(--plix-space-14); max-width: 80ch; color: var(--plix-ink-muted); font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); }
+  .foot a, .lede a, .state__open { color: var(--plix-primary); }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1>Leaderboard, Me and the web pages</h1>
+  <p class="lede">Slice 3: the leaderboard that thanks people, the celebration moments for helping and for the top 10, Me, profiles, settings with the earned app icons, account deletion, and the four web pages. Every app state in light and dark at 360 and 412 dp. The web pages at 375, 768 and 1280. All names and numbers are made up for the demo.</p>
+  <nav class="jump" aria-label="Jump to screen" data-jump></nav>
+  <div data-board></div>
+  <p class="foot">Built on the approved pile direction and the shared nav (<a href="index.html">slice 0 board</a>). New slice code is in _shared/slice-3/. Hand-off: HANDOFF-slice-3.md.</p>
+</main>
+<script>
+  const A = (id, path, title, note, states, group) => ({ id, path, title, note, states, group });
+  const S = (q, name, note) => ({ q, name, note });
+  const SCREENS = [
+    A('s50', 'S50-top-contributors/index.html', 'S50 Top contributors', 'Leaderboard tab root. A compact title that steps down on scroll (ⓘ opens How points work), a calm list with a quiet podium (the top 3 a size larger, rank number in Orchid), then rows that each say thank you. Your row sits on a slim dock above the nav. Orchid only on the selected period, the top-3 numbers, the word "You" and links.', [
+      S('state=populated', 'Member · this month', 'Signed in, ranked #142. The pinned row opens Me.'),
+      S('v=alltime', 'All time', 'The same list over every point ever earned.'),
+      S('v=top10', 'You in the top 10', 'Your row is marked in place (grey ground). The dock is hidden: your row is already in the list.'),
+      S('v=unranked', 'Member with no points yet', 'The pinned slot invites, it never scolds. It opens Library.'),
+      S('state=guest', 'Guest', '"Share your notes to join the thank-you wall." + Go to Library, one line where your row would be.'),
+      S('state=empty', 'Empty month', 'Nobody has a point this month yet. All time is one tap away.'),
+      S('state=loading', 'Loading', 'Skeletons at the real size of the podium and rows.'),
+      S('state=offline', 'Offline', 'The cached list: "Offline · showing the list from 9:15".'),
+      S('state=error', 'Error', 'The list didn’t load.'),
+      S('data=worst', 'Worst-case data', '40-character handles, Yoruba, Arabic and Chinese handles, 99,999 points, long university names.'),
+      S('state=populated&scroll=end', 'End of the list', 'The list pages in as you scroll (50 at a time): a quiet "Loading more" row, then the next ranks.')], 'Leaderboard'),
+    A('s51', 'S51-how-points-work/index.html', 'S51 How points work', 'Pushed from S50 and S41. The rule in one line, three steps, then fair play in plain words (FR-LDB-02/03/04).', [
+      S('state=populated', 'Default', ''), S('state=populated&scroll=end', 'End of the page', 'Ends with the moderation reasons that "See why" in Me opens (Feature_Specifications S51).'), S('fs=130', '1.3× text', 'Rows grow; nothing is cut.')], 'Leaderboard'),
+    A('t3', 'T3-helped/index.html', 'T3 Helped 5 students (tier 3)', 'A moment card over the current screen. One 🎉, one tap dismisses, sharing is an offer.', [
+      S('state=populated', 'In-app moment', ''), S('v=blep', 'With an earned icon', 'Blep often lands with the first point: one moment, one added line and Use it (celebration.md).'),
+      S('v=push', 'Push', 'Can be switched off in Settings.'), S('v=share', 'Share a card', '9:16 or 4:5. The 05b -slot cards with your live Tag; a short handle steps up to 45 % of the card width.'),
+      S('data=worst', 'Worst case', 'A very long resource title, cut at a word so the moment stays a line, not a paragraph.')], 'Leaderboard'),
+    A('t4', 'T4-top10/index.html', 'T4 Top 10 this month (tier 4)', 'Full screen, no nav. The person’s own Tag lands on the podium (05b #98 has a slot for the live Tag).', [
+      S('state=populated', 'Full-screen moment', ''), S('v=push', 'Push', ''), S('v=share', 'Share a card', '9:16 first.'), S('data=worst', 'Worst case', 'A 40-character handle on the sticker and in the headline.')], 'Leaderboard'),
+    A('s60', 'S60-me/index.html', 'S60 Me', 'Me tab root. The Tag is the hero, three real numbers, then My publications with their status, then interests. Settings is the gear.', [
+      S('state=populated', 'Member', ''), S('state=guest', 'Guest', '"You never need an account to explore or download." Sign in opens S05 with the back-up reason.'),
+      S('state=empty&s3focus=.px-empty', 'Nothing published yet', 'Your own Tag sits on the empty page (05b -slot art).'), S('state=offline&s3focus=.s3-pub', 'Waiting to publish (offline)', 'Framed on the waiting row.'),
+      S('v=dot&s3focus=.s3-pub', 'Status changed (Me dot)', 'A publication needs a fix: the dot on your Tag in the nav and on the row’s thumbnail. See why opens the reasons in S51.'), S('v=menu&s3focus=.s3-pub', 'Row menu', 'Each live row’s ⋯ has Make private.'), S('v=private&s3focus=.s3-pub', 'Made private', 'Private, not Hidden: it’s out of Explore and keeps its point.'), S('v=admin&scroll=end', 'Admin', 'Admins get one more row at the end: Review.'),
+      S('state=loading', 'Loading', ''), S('state=error', 'Error', 'Your Tag is on the phone; the publications didn’t load.'),
+      S('data=worst', 'Worst-case data', 'A 40-character handle, all seven statuses (Hidden and Private too), 99,999 counts.'), S('state=populated&scroll=end', 'End of the page', '')], 'Me'),
+    A('s61', 'S61-public-profile/index.html', 'S61 Public profile', 'Opened from a leaderboard row or a resource’s uploader. No name, no photo: the Tag, the university, four numbers and their live resources.', [
+      S('state=populated', 'Default', 'With the contributor mark (1 point or more).'), S('state=empty', 'Nothing published yet', 'No mark, no rank.'),
+      S('state=loading', 'Loading', ''), S('state=offline', 'Offline', ''), S('state=error', 'Error', ''), S('data=worst', 'Worst-case data', '')], 'Me'),
+    A('s62', 'S62-settings/index.html', 'S62 Settings', 'App icon first: the default logo on its own row, then the six earned icons 3 + 3 (earned, or not yet with progress; never a lock). Then sending, notifications (all on), backup, scanning, storage, about and account.', [
+      S('state=populated', 'Member', ''), S('state=guest', 'Guest', 'Only the rows a guest can use (FR-PRF-02). Icons show how to earn them.'),
+      S('data=worst', 'Worst case: everything earned', ''), S('state=populated&scroll=end', 'End of the page', 'Delete account sits last.'), S('fs=130', '1.3× text', '')], 'Me'),
+    A('s62i', 'S62-icon-launcher-earn/index.html', 'S62-icon Launcher note and how to earn', 'Over S62.', [
+      S('v=launcher', 'Launcher note', 'Before switching. Copy from the voice deck §4.12.'), S('v=earn', 'How to earn', 'A not-yet icon: the rule, the progress and one way to get there.'),
+      S('v=earn&state=guest', 'How to earn (guest)', ''), S('v=changed', 'Icon changed', 'The new icon is current.')], 'Me'),
+    A('icon', 'ICON-earned-icon/index.html', 'ICON Earned an app icon (tier 3)', 'The earned icon at 160 dp in the moment card. Use it opens S62 with the launcher note; the icon stays earned either way.', [
+      S('state=populated', 'Moment', ''), S('v=two', 'Two icons at once', 'Named together.'), S('v=push', 'Push', 'No emoji in the push.')], 'Me'),
+    A('s63', 'S63-delete-account/index.html', 'S63 Delete account', 'A task surface, no nav. Say what is lost, choose what happens to public resources, type DELETE.', [
+      S('v=choose', 'Choose', 'Nothing chosen and the field is empty, so Delete is off.'), S('v=mismatch', 'Wrong word', ''), S('v=confirm', 'Ready to delete', ''), S('v=deleting', 'Deleting', ''),
+      S('state=offline', 'Offline', 'Deleting needs a connection.'), S('state=error', 'Error', 'Nothing has changed.'), S('v=deleted', 'Deleted', 'Then Explore, as a guest.')], 'Me')
+  ];
+  const WEB = [
+    A('w01', 'W01-share-preview/index.html', 'W01 Share preview /r/<slug>', 'What a WhatsApp link opens when Plix isn’t installed. Under 100 KB: the default page loads 80 KB uncompressed (two font weights, a tree-shaken stylesheet, the logo and the official Play badge).', [
+      S('', 'Default', ''), S('data=worst', 'Worst case', 'A 300-page Yoruba title and a 40-character handle.'), S('state=unavailable', 'No longer available', 'Hidden, removed or made private.')]),
+    A('w02', 'W02-takedown/index.html', 'W02 Takedown form', 'For rights holders. Lands in A02 with a 48 h timer.', [
+      S('', 'Form', ''), S('state=error', 'Fields need a fix', ''), S('state=sending', 'Sending', ''), S('state=received', 'Received', '')]),
+    A('w03', 'W03-account-deletion/index.html', 'W03 Account deletion', 'The web route Google Play requires. Same choice and type-DELETE step as S63.', [
+      S('', 'Sign in', ''), S('state=error', 'Sign-in failed', ''), S('state=confirm', 'Confirm', ''), S('state=deleting', 'Deleting', ''), S('state=deleted', 'Deleted', '')]),
+    A('w404', 'W-404/index.html', '404', 'Every unknown web link.', [S('', 'Not found', '')])
+  ];
+  const SIZES = [{ w: 360, min: 640, max: 780 }, { w: 412, min: 732, max: 915 }];
+  const THEMES = [['light', 'Light'], ['dark', 'Dark']];
+  const WEBSIZES = [[375, 'light'], [768, 'light'], [1280, 'light'], [375, 'dark']];
+  let n = 0, html = '', group = '';
+  const qs = (...p) => p.filter(Boolean).join('&');
+  SCREENS.forEach((sc) => {
+    if (sc.group !== group) { group = sc.group; html += `<h2 class="group">${group}</h2>`; }
+    html += `<section class="screen" id="${sc.id}" aria-labelledby="h-${sc.id}"><h2 class="screen__title" id="h-${sc.id}">${sc.title}</h2><p class="screen__note">${sc.note}</p>` +
+      sc.states.map((st) => `<div class="state"><h3 class="state__name">${st.name}<a class="state__open" href="${sc.path}?${st.q}">Open</a></h3>${st.note ? `<p class="state__note">${st.note}</p>` : ''}<div class="frames">` +
+        SIZES.map((z) => THEMES.map(([t, tl]) => {
+          const id = `f${n++}`;
+          return `<figure class="frame"><div class="frame__box" id="${id}" style="--w:${z.w}px;--h:${z.max}px"><iframe src="${sc.path}?${qs(`theme=${t}`, st.q, `fit=${z.min}-${z.max}`, `fid=${id}`)}" width="${z.w}" height="${z.max}" title="${sc.title}, ${st.name}, ${z.w} dp, ${tl}" loading="lazy" tabindex="-1"></iframe></div><figcaption data-cap="${id}">${z.w} × ${z.max} dp · ${tl}</figcaption></figure>`;
+        }).join('')).join('') + '</div></div>').join('') + '</section>';
+  });
+  html += '<h2 class="group">Web pages</h2>';
+  WEB.forEach((sc) => {
+    html += `<section class="screen" id="${sc.id}" aria-labelledby="h-${sc.id}"><h2 class="screen__title" id="h-${sc.id}">${sc.title}</h2><p class="screen__note">${sc.note}</p>` +
+      sc.states.map((st) => `<div class="state"><h3 class="state__name">${st.name}<a class="state__open" href="${sc.path}${st.q ? '?' + st.q : ''}">Open</a></h3>${st.note ? `<p class="state__note">${st.note}</p>` : ''}<div class="frames">` +
+        WEBSIZES.map(([w, t]) => {
+          const id = `f${n++}`;
+          return `<figure class="frame"><div class="frame__box frame__box--web" data-web id="${id}" style="--w:${w}px;--h:800px"><iframe src="${sc.path}?${qs(`theme=${t}`, st.q, `fid=${id}`)}" width="${w}" height="800" title="${sc.title}, ${st.name}, ${w} px, ${t}" loading="lazy" tabindex="-1"></iframe></div><figcaption data-cap="${id}">${w} × 800 px · ${t === 'dark' ? 'Dark' : 'Light'}</figcaption></figure>`;
+        }).join('') + '</div></div>').join('') + '</section>';
+  });
+  document.querySelector('[data-board]').innerHTML = html;
+  document.querySelector('[data-jump]').innerHTML = [...SCREENS, ...WEB].map((s) => `<a class="px-btn px-btn--text px-sl px-focusable" href="#${s.id}">${s.title.split(' ')[0]}</a>`).join('');
+
+  addEventListener('message', (e) => {
+    const m = e.data; if (!m) return;
+    const f = m.plixFit ? { id: m.id, h: m.plixFit.h } : m.plixWeb ? { id: m.plixWeb.id, h: m.plixWeb.h } : null;
+    if (!f) return;
+    const box = document.getElementById(f.id); if (!box) return;
+    box.style.setProperty('--h', `${f.h}px`); box.querySelector('iframe').height = f.h;
+    const cap = document.querySelector(`[data-cap="${f.id}"]`); cap.textContent = cap.textContent.replace(/× \d+/, `× ${f.h}`);
+  });
+  function scale() {
+    const W = document.querySelector('.wrap').clientWidth - 32, gap = 28;
+    let s = Math.min(0.7, (W - gap * 3) / (360 * 2 + 412 * 2));
+    if (s < 0.45) s = Math.min(0.7, (W - gap) / (412 * 2));
+    if (s < 0.45) s = Math.min(1, W / 412);
+    let sw = Math.min(0.5, (W - gap * 3) / (375 * 2 + 768 + 1280));
+    if (sw < 0.3) sw = Math.min(1, W / 1280);
+    document.querySelectorAll('.frame__box').forEach((b) => b.style.setProperty('--s', (b.dataset.web !== undefined ? sw : s).toFixed(3)));
+  }
+  scale(); addEventListener('resize', scale);
+</script>
+</body>
+</html>

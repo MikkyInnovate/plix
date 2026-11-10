@@ -1,0 +1,115 @@
+/* Plix Phase 06 · shared shell + page art for the anchor screens. Tokens only (var(--plix-*)); local --app-* / --pg-* are layout knobs. */
+
+html, body { height: 100%; margin: 0; overscroll-behavior: none; -webkit-text-size-adjust: 100%; }
+/* native feel (mobile-native): controls fire on tap with no double-tap wait, and a long-press never selects a label. Content text stays selectable. */
+.app button, .app [role="tab"] { touch-action: manipulation; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+body.app { display: grid; grid-template-rows: var(--plix-space-8) minmax(0, 1fr) auto; overflow: hidden; position: relative; -webkit-tap-highlight-color: transparent; }
+.app button { -webkit-tap-highlight-color: transparent; font-family: var(--plix-font-sans); }
+.app-status { display: flex; align-items: center; justify-content: space-between; padding: 0 var(--plix-space-7) 0 var(--plix-space-8); background: var(--plix-background); color: var(--plix-ink);
+  font: var(--plix-type-label-medium-weight) var(--plix-type-label-medium-size)/1 var(--plix-font-sans); }
+.app-status__icons { display: flex; gap: var(--plix-space-2); }
+.app-status__icons svg { width: var(--plix-icon-sm); height: var(--plix-icon-sm); }
+.app-main { position: relative; min-height: 0; background: var(--plix-background); }
+.scroll { position: absolute; inset: 0; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; scrollbar-width: none; outline: none; }
+.scroll::-webkit-scrollbar { display: none; }
+.app-pad { height: var(--plix-list-bottom-pad-under-fab); }
+.app-snack { position: absolute; left: var(--plix-snackbar-margin); right: var(--plix-snackbar-margin); bottom: var(--plix-snackbar-margin); z-index: 6;
+  animation: app-snack-in var(--plix-motion-snackbar-enter-duration) var(--plix-motion-snackbar-enter-easing) both; }
+.app-snack.is-leaving { animation: app-snack-out var(--plix-motion-snackbar-exit-duration) var(--plix-motion-snackbar-exit-easing) both; }
+@keyframes app-snack-in { from { opacity: 0; transform: translateY(var(--plix-space-6)); } }
+@keyframes app-snack-out { to { opacity: 0; transform: translateY(var(--plix-space-4)); } }
+.app-menu { position: absolute; z-index: 7; }
+.app-menu--top { top: var(--plix-space-12); right: var(--plix-space-4); }
+.app-menu--fab { bottom: calc(var(--plix-fab-margin) + var(--plix-fab-height) + var(--plix-space-4)); right: var(--plix-fab-margin); }
+.app-top { position: sticky; top: 0; z-index: 3; background: var(--plix-background); }
+.app-top .px-tabs { background: var(--plix-background); }
+.px-appbar .px-iconbtn, .px-iconbtn.px-sl { position: relative; }
+.inset { padding-left: var(--plix-inset-screen); padding-right: var(--plix-inset-screen); }
+.num { font-variant-numeric: tabular-nums; }
+.muted { color: var(--plix-ink-muted); }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.app .px-btn svg { flex: none; }
+.app [hidden] { display: none; }
+
+/* ---------- paper: a scanned page (paper in both themes, like .px-page__paper) ---------- */
+.paper { position: relative; display: block; width: 100%; aspect-ratio: 1 / 1.414; border-radius: var(--plix-radius-thumbnail); overflow: hidden; background: var(--plix-neutral-0); flex: none;
+  --pg-ink-w: 0.7; }
+.paper::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 var(--plix-border-hairline) var(--plix-page-grid-tile-border); pointer-events: none; }
+.paper--s { --pg-ink-w: 1.5; }
+.paper--m { --pg-ink-w: 1.05; }
+.pg { display: block; width: 100%; height: 100%; }
+.pg-paper { fill: var(--plix-neutral-0); }
+.pg-paper--copy { fill: color-mix(in srgb, var(--plix-tag-sand) 9%, var(--plix-neutral-0)); }
+.pg-copyedge { fill: color-mix(in srgb, var(--plix-neutral-400) 30%, transparent); }
+.pg-rule { fill: none; stroke: var(--plix-tag-sky); stroke-width: 0.4; }
+.pg-margin { fill: none; stroke: var(--plix-tag-coral); stroke-width: 0.5; opacity: 0.75; }
+.pg-ink { fill: none; stroke-width: var(--pg-ink-w); stroke-linecap: round; stroke-linejoin: round; }
+.pg-ink--blue { stroke: var(--plix-tag-night); }
+.pg-ink--black { stroke: var(--plix-neutral-900); }
+.pg-red { fill: none; stroke: var(--plix-tag-coral); stroke-width: calc(var(--pg-ink-w) * 1.2); stroke-linecap: round; }
+.pg-hl { fill: none; stroke: color-mix(in srgb, var(--plix-tag-butter) 70%, transparent); stroke-width: 6.4; }
+.pg-print { fill: var(--plix-neutral-900); font-family: var(--plix-font-sans); font-weight: var(--plix-weight-regular); }
+.pg-b { font-weight: var(--plix-weight-bold); }
+.pg-i { font-style: italic; }
+.pg-rule-print { fill: none; stroke: var(--plix-neutral-700); stroke-width: 0.45; }
+.pg-staple { stroke: var(--plix-neutral-500); stroke-width: 1.4; stroke-linecap: round; }
+
+/* new pages: tinted for 1.5 s (tier 1, motion.highlight), then fade */
+.is-fresh { background: var(--plix-highlight-new); box-shadow: 0 0 0 var(--plix-page-grid-new-padding) var(--plix-highlight-new); border-radius: var(--plix-page-grid-new-radius);
+  transition: background var(--plix-duration-medium) var(--plix-motion-highlight-easing), box-shadow var(--plix-duration-medium) var(--plix-motion-highlight-easing); }
+.is-fresh.is-fading { background: transparent; box-shadow: 0 0 0 var(--plix-page-grid-new-padding) transparent; }
+
+@media (prefers-reduced-motion: reduce) {
+  .app-snack, .app-snack.is-leaving { animation-duration: var(--plix-motion-reduced-duration); animation-timing-function: linear; }
+  @keyframes app-snack-in { from { opacity: 0; } }
+}
+
+/* large-title pattern (CR-01): the small title fades in once the large one has scrolled away */
+.px-appbar .t-fade { opacity: 0; transition: opacity var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing); }
+.px-appbar.is-scrolled .t-fade { opacity: 1; }
+.app-bar { position: sticky; top: 0; z-index: 3; background: var(--plix-app-bar-bg); }
+.app-tabs { position: sticky; top: var(--plix-app-bar-height); z-index: 3; }
+.app-largetitle { margin: 0; padding: var(--plix-app-bar-large-title-padding-top) var(--plix-app-bar-large-title-padding-x) var(--plix-app-bar-large-title-padding-bottom);
+  font: var(--plix-type-headline-large-weight) var(--plix-type-headline-large-size)/var(--plix-type-headline-large-line) var(--plix-font-sans); letter-spacing: var(--plix-type-headline-large-tracking); }
+.app-prompt { margin: var(--plix-space-6) var(--plix-inset-screen) 0; }
+.app-chiprow { display: flex; gap: var(--plix-space-4); overflow-x: auto; scrollbar-width: none; scroll-padding-inline: var(--plix-inset-screen); padding: var(--plix-space-5) var(--plix-inset-screen) var(--plix-space-4); }
+/* chips draw 32 dp but take a 48 dp tap (component.chip.touch-target). The row's padding holds the extra 8 dp above and below, so the scroller never clips it */
+.app-chiprow .px-chip { position: relative; }
+.app-chiprow .px-chip::after { content: ""; position: absolute; left: 0; right: 0; top: calc((var(--plix-chip-touch-target) - var(--plix-chip-height)) / -2); bottom: calc((var(--plix-chip-touch-target) - var(--plix-chip-height)) / -2); }
+.app-chiprow::-webkit-scrollbar { display: none; }
+.app-chiprow .px-chip { flex: none; }
+.app-chiprow .px-chip .num { color: var(--plix-ink-muted); font-variant-numeric: tabular-nums; }
+
+.px-search { position: relative; }
+
+/* press feedback on cards drawn from real pages (the shelf card's own feedback targets __thumb, which these covers replace): the paper's hairline thickens */
+.px-shelf-card:active .paper::after, .pile-item:active .pile__top::after { box-shadow: inset 0 0 0 var(--plix-border-strong) var(--plix-line-strong); }
+@media (hover: hover) and (pointer: fine) {
+  .px-shelf-card:hover .paper::after, .pile-item:hover .pile__top::after { box-shadow: inset 0 0 0 var(--plix-border-default) var(--plix-line-strong); }
+}
+
+/* Library tabs, fixed: four tabs share the width so every label reads whole at 360 dp (no scrolling, no sliced label) */
+.px-tabs.app-tabs-fixed { gap: 0; padding: 0 var(--plix-space-2); overflow-x: visible; }
+.app-tabs-fixed .px-tab { flex: 1 1 0; min-width: 0; justify-content: center; gap: var(--plix-space-2); padding: 0 var(--plix-space-1); }
+.app-tabs-fixed .px-tab::after { left: var(--plix-space-4); right: var(--plix-space-4); }
+
+/* banners sit full-bleed under the app bar (offline) or inset as a card (error) */
+.app-banner-wrap { padding: var(--plix-space-4) var(--plix-inset-screen) 0; }
+.px-banner .px-banner__msg { overflow-wrap: anywhere; }
+
+/* skeletons at the real size of what they stand for */
+.app-skel-page { aspect-ratio: 1 / 1.414; border-radius: var(--plix-radius-thumbnail); }
+.app-skel-w80 { width: 80%; } .app-skel-w60 { width: 60%; } .app-skel-w40 { width: 40%; }
+.app-skel-chip { width: var(--plix-space-14); height: var(--plix-chip-height); border-radius: var(--plix-radius-chip); flex: none; }
+
+/* shelves: two whole cards and a deliberate peek of the third (about a third of a card) at 360 and 412 */
+.px-shelf__list { scroll-padding-inline: var(--plix-shelf-padding-x); }
+.px-shelf__list > li { flex-basis: max(var(--plix-shelf-card-width), calc((100% - var(--plix-shelf-card-gap) * 2) / 2.35)); }
+
+/* a chip group that wraps instead of scrolling: nothing is ever sliced by the frame edge. Row gap keeps each chip's 48 dp tap area clear */
+.app-chipwrap { display: flex; flex-wrap: wrap; gap: var(--plix-space-4); padding: var(--plix-space-5) var(--plix-inset-screen) var(--plix-space-2); }
+.app-chipwrap .px-chip { position: relative; max-width: 100%; min-width: 0; }
+.app-chipwrap .px-chip::after { content: ""; position: absolute; left: 0; right: 0; top: calc((var(--plix-chip-touch-target) - var(--plix-chip-height)) / -2); bottom: calc((var(--plix-chip-touch-target) - var(--plix-chip-height)) / -2); }
+.app-chipwrap .px-chip svg { flex: none; }
+.app-chipwrap .chip__name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.app-chipwrap .px-chip .num { flex: none; color: var(--plix-ink-muted); font-variant-numeric: tabular-nums; }

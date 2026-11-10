@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>n027 · Leaderboard redesign · 3 versions</title>
+<!-- Plix · feedback n027 (Mikky, 2026-11-09). The phone is an iframe running the real shell (screen.html). Tokens only. References: supplied by Mikky, source unverified. -->
+<link rel="stylesheet" href="../../../../03_Brand_Identity/shared/design-system/css/fonts.css">
+<link rel="stylesheet" href="../../../../03_Brand_Identity/shared/design-system/css/tokens.css">
+<link rel="stylesheet" href="../../../../03_Brand_Identity/shared/design-system/css/components.css">
+<link rel="stylesheet" href="bench.css">
+</head>
+<body class="px-surface n27-page">
+<div class="n27-wrap">
+  <section class="n27-stagecol" aria-label="Phone">
+    <div class="n27-fit" id="fit"><div class="n27-phone" id="phone">
+      <div class="n27-glass"><iframe id="screen" title="Top contributors screen" src="screen.html?v=A"></iframe><span class="n27-island" aria-hidden="true"></span></div>
+    </div></div>
+  </section>
+  <div class="n27-panel">
+    <h1 class="n27-h1">Leaderboard redesign</h1>
+    <p class="n27-sub">Scroll the phone to see the whole screen. Replay runs the top 3 entrance again.</p>
+    <div class="px-seg n27-seg" role="radiogroup" aria-label="Version" id="seg"></div>
+    <div class="n27-actions">
+      <button type="button" class="px-btn px-btn--outlined px-focusable" id="replay">Replay</button>
+      <div class="px-seg n27-you" role="radiogroup" aria-label="Your row">
+        <button type="button" class="px-seg__opt px-focusable" role="radio" aria-checked="true" data-you="ranked"><span>You row</span></button>
+        <button type="button" class="px-seg__opt px-focusable" role="radio" aria-checked="false" data-you="share"><span>Share prompt</span></button>
+      </div>
+    </div>
+    <ul class="n27-vers" id="vers"></ul>
+    <p class="n27-foot">Needs a new token: the podium stage and floor, block faces, pile sheet and band, block heights, and the big numeral on first place. Colours come from the existing Orchid ramp (A only) and the true grey ramp for now.</p>
+  </div>
+</div>
+<script src="bench.js"></script>
+</body>
+</html>

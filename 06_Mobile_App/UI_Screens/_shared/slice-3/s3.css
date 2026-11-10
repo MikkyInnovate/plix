@@ -1,0 +1,287 @@
+/* Plix Phase 06 · Slice 3 (Leaderboard, Me, Settings, moments). Compositions of design-system components only. Tokens only (var(--plix-*)).
+   Local --s3-* are layout knobs. Loads after _shared/app.css + nav.css. */
+
+/* ---------- shared bits ---------- */
+.s3-sec { margin: 0; padding: var(--plix-space-9) var(--plix-inset-screen) var(--plix-space-3); color: var(--plix-ink);
+  font: var(--plix-type-title-medium-weight) var(--plix-type-title-medium-size)/var(--plix-type-title-medium-line) var(--plix-font-sans); letter-spacing: var(--plix-type-title-medium-tracking); }
+.s3-sec--first { padding-top: var(--plix-space-6); }
+.s3-group { margin: 0; padding: 0; list-style: none; }
+/* iOS-style inset hairlines between rows: they start where the text starts, never under the leading slot */
+.s3-group > li + li > .px-row, .s3-group > li + li > .px-rank, .s3-group > .px-set + .px-set, .s3-group > li + li > .px-set { position: relative; }
+.s3-group > li + li > .px-row::after, .s3-group > li + li > .px-rank::after, .s3-group > .px-set + .px-set::after, .s3-group > li + li > .px-set::after {
+  content: ""; position: absolute; top: 0; right: 0; left: var(--s3-div-inset, var(--plix-inset-screen)); height: var(--plix-border-hairline); background: var(--plix-list-row-divider); pointer-events: none; }
+/* the grey in-list You row and the row after it carry no divider: the grey band is its own edge */
+.s3-group > li + li > .px-rank.s3-inlist-you::after, .s3-group > li:has(> .s3-inlist-you) + li > .px-rank::after { display: none; }
+.s3-group--rank { --s3-div-inset: calc(var(--plix-rank-row-padding-x) + var(--plix-rank-row-rank-width) + var(--plix-rank-row-gap) * 2 + var(--plix-rank-row-avatar-size)); }
+.s3-group--set { --s3-div-inset: calc(var(--plix-inset-screen) + var(--plix-icon-lg) + var(--plix-space-6)); }
+.s3-group--row { --s3-div-inset: calc(var(--plix-inset-screen) + var(--plix-list-row-thumb-width) + var(--plix-list-row-gap)); }
+.s3-muted { color: var(--plix-ink-muted); }
+.s3-small { font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); }
+.s3-link { color: var(--plix-primary); }
+.s3-num { font-variant-numeric: tabular-nums; }
+.s3-note { margin: 0; padding: var(--plix-space-4) var(--plix-inset-screen) 0; color: var(--plix-ink-muted);
+  font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); }
+.s3-para { margin: 0; padding: 0 var(--plix-inset-screen); color: var(--plix-ink-muted); text-wrap: pretty;
+  font: var(--plix-type-body-medium-weight) var(--plix-type-body-medium-size)/var(--plix-type-body-medium-line) var(--plix-font-sans); }
+.px-stat__l { order: 2; }
+.s3-center { display: flex; justify-content: center; padding: var(--plix-space-4) var(--plix-inset-screen) 0; }
+.s3-center .px-btn svg { width: var(--plix-icon-md); height: var(--plix-icon-md); }
+.app .px-row svg, .app .px-set svg { flex: none; }
+.s3-state { padding: var(--plix-space-9) var(--plix-inset-screen) 0; }
+
+/* ---------- S50: period switch, the one-line rule, the quiet podium, the list ---------- */
+/* compact large title (iOS-style): the title sits in the bar itself at headline-small, and steps down to the bar's title size once the list scrolls.
+   One header row instead of an empty bar over a large title, so the list starts higher on a small phone. */
+.s3-cbar .px-appbar { min-height: var(--plix-space-12); }
+.s3-ctitle { margin: 0; padding: 0 var(--plix-space-2); flex: 1; min-width: 0; color: var(--plix-ink); text-align: left;
+  font: var(--plix-type-headline-small-weight) var(--plix-type-headline-small-size)/var(--plix-type-headline-small-line) var(--plix-font-sans); letter-spacing: var(--plix-type-headline-small-tracking);
+  transition: font-size var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing); }
+.px-appbar.is-scrolled .s3-ctitle { font-size: var(--plix-type-title-large-size); }
+@media (prefers-reduced-motion: reduce) { .s3-ctitle { transition: none; } }
+.s3-seg { padding: var(--plix-space-2) var(--plix-inset-screen) 0; }
+.s3-rule { margin: 0; padding: var(--plix-space-4) var(--plix-inset-screen) 0; color: var(--plix-ink-muted);
+  font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); }
+/* the link draws inline but takes a 48 dp tap: the pseudo box reaches above and below the line */
+.s3-rule a { position: relative; color: var(--plix-primary); font-weight: var(--plix-weight-semibold); text-decoration: none; border-radius: var(--plix-radius-2xs); }
+.s3-rule a::after { content: ""; position: absolute; left: calc(var(--plix-space-2) * -1); right: calc(var(--plix-space-2) * -1); top: 50%; height: var(--plix-touch-target); translate: 0 -50%; }
+.s3-rule a:focus-visible { outline: var(--plix-state-focus-ring-width) solid var(--plix-focus); outline-offset: var(--plix-state-focus-ring-offset); }
+/* podium: three equal columns on one baseline. #1 is a size step bigger; no stepped blocks, no medals, no metal colours.
+   The only accent is the rank number (rank-row top-3 colour = primary). */
+.s3-podium { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end; gap: var(--plix-space-4); margin: 0; padding: var(--plix-space-5) var(--plix-inset-screen) var(--plix-space-4); list-style: none; }
+.s3-podium > li { min-width: 0; grid-row: 1; }
+/* reading and focus order is #1, #2, #3 in the DOM; the grid places #2 left and #3 right */
+.s3-podium > li:nth-child(1) { grid-column: 2; } .s3-podium > li:nth-child(2) { grid-column: 1; } .s3-podium > li:nth-child(3) { grid-column: 3; }
+.s3-pod { appearance: none; border: 0; margin: 0; padding: var(--plix-space-4) var(--plix-space-2); width: 100%; background: none; color: var(--plix-ink); cursor: pointer; border-radius: var(--plix-radius-card);
+  display: grid; justify-items: center; gap: var(--plix-space-3); text-align: center; font-family: var(--plix-font-sans); }
+.s3-pod__pts { color: var(--plix-ink-muted); font-weight: var(--plix-weight-regular); }
+.s3-pod__who { display: grid; gap: var(--plix-space-1); min-width: 0; width: 100%; }
+.s3-pod__n { color: var(--plix-rank-row-top3-rank-color); font: var(--plix-type-label-large-weight) var(--plix-type-label-large-size)/var(--plix-type-label-large-line) var(--plix-font-sans); font-variant-numeric: tabular-nums; }
+.s3-pod__h { overflow-wrap: anywhere; font: var(--plix-type-title-small-weight) var(--plix-type-title-small-size)/var(--plix-type-title-small-line) var(--plix-font-sans); }
+.s3-pod--first .s3-pod__h { font: var(--plix-type-title-medium-weight) var(--plix-type-title-medium-size)/var(--plix-type-title-medium-line) var(--plix-font-sans); }
+.s3-pod__meta { color: var(--plix-ink-muted); overflow-wrap: anywhere; font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); font-variant-numeric: tabular-nums; }
+.s3-podium + .s3-group { box-shadow: inset 0 var(--plix-border-hairline) 0 var(--plix-line); }
+.px-rank.is-you .s3-you { color: var(--plix-primary); }
+.px-rank.s3-inlist-you { background: var(--plix-rank-row-you-pinned-bg); }
+.px-rank__title .s3-thank { color: var(--plix-ink-muted); font-weight: var(--plix-weight-regular); }
+
+/* the pinned You row: a calm grey card in the core dock (app.css .app-dock) above the nav capsule (like a mini player above a tab bar). Only the word "You" is Orchid. */
+/* slim pinned row: one line (a 32 dp Tag, "You · #142 · 7 pts", then the helped count), 48 dp tall */
+.s3-pinned { border-radius: var(--plix-radius-card); overflow: hidden; background: var(--plix-rank-row-you-pinned-bg); }
+.s3-pinned .px-rank { grid-template-columns: auto minmax(0, 1fr) auto; min-height: var(--plix-touch-target); padding: var(--plix-space-3) var(--plix-space-5); box-shadow: none; border-radius: inherit; }
+.s3-pinned .px-rank__who { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--plix-space-4); }
+.s3-pinned .px-rank__title { font: var(--plix-type-title-small-weight) var(--plix-type-title-small-size)/var(--plix-type-title-small-line) var(--plix-font-sans); }
+.s3-pinned .px-rank > svg { width: var(--plix-icon-md); height: var(--plix-icon-md); color: var(--plix-ink-muted); }
+/* guest: one line too, a small sheet-of-Tags spot, the line and a text button */
+.s3-pinned--guest { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--plix-space-4); padding: var(--plix-space-2) var(--plix-space-2) var(--plix-space-2) var(--plix-space-5); color: var(--plix-ink); }
+.s3-pinned--guest img { width: var(--plix-space-10); height: var(--plix-space-10); }
+.s3-pinned--guest p { margin: 0; font: var(--plix-type-title-small-weight) var(--plix-type-title-small-size)/var(--plix-type-title-small-line) var(--plix-font-sans); }
+/* paging: the list loads more as it nears the end */
+.s3-more { display: flex; align-items: center; justify-content: center; gap: var(--plix-space-4); min-height: var(--plix-rank-row-min-height); color: var(--plix-ink-muted);
+  font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); }
+.s3-more .px-spinner { width: var(--plix-icon-md); height: var(--plix-icon-md); }
+.s3-pod.px-sl, .px-rank.px-sl { position: relative; }
+
+/* ---------- S51 ---------- */
+.s3-sub { margin: 0; padding: var(--plix-space-6) var(--plix-inset-screen) var(--plix-space-2); color: var(--plix-ink-muted);
+  font: var(--plix-type-title-small-weight) var(--plix-type-title-small-size)/var(--plix-type-title-small-line) var(--plix-font-sans); }
+.s3-offline-note { display: flex; align-items: center; gap: var(--plix-space-3); }
+.s3-offline-note svg { width: var(--plix-icon-sm); height: var(--plix-icon-sm); flex: none; }
+.s3-hero-art { display: flex; justify-content: center; padding: var(--plix-space-6) var(--plix-inset-screen) 0; }
+.s3-hero-art img { width: var(--plix-empty-state-art-size-compact); max-width: 100%; height: auto; }
+.s3-lede { margin: 0; padding: var(--plix-space-6) var(--plix-inset-screen) 0; text-wrap: pretty;
+  font: var(--plix-type-headline-small-weight) var(--plix-type-headline-small-size)/var(--plix-type-headline-small-line) var(--plix-font-sans); letter-spacing: var(--plix-type-headline-small-tracking); }
+.s3-step { width: var(--plix-list-row-leading-size); height: var(--plix-list-row-leading-size); display: grid; place-items: center; border-radius: var(--plix-radius-full);
+  background: var(--plix-surface-container); color: var(--plix-ink); font: var(--plix-type-title-small-weight) var(--plix-type-title-small-size)/1 var(--plix-font-sans); font-variant-numeric: tabular-nums; }
+.px-row.s3-static { cursor: default; }
+.px-row.s3-static .px-row__title { display: block; -webkit-line-clamp: unset; line-clamp: unset; overflow: visible; }
+.px-row.s3-static .px-row__meta { font: var(--plix-type-body-medium-weight) var(--plix-type-body-medium-size)/var(--plix-type-body-medium-line) var(--plix-font-sans); }
+
+/* ---------- S60 / S61: profile ---------- */
+.s3-profile { padding-bottom: var(--plix-space-2); }
+.s3-profile .px-avatar { margin-top: var(--plix-space-2); }
+.s3-profile__meta { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--plix-space-2) var(--plix-space-4); }
+.s3-mark { display: inline-flex; align-items: center; gap: var(--plix-space-2); color: var(--plix-ink); font: var(--plix-type-label-medium-weight) var(--plix-type-label-medium-size)/var(--plix-type-label-medium-line) var(--plix-font-sans); }
+.s3-mark img { width: var(--plix-icon-lg); height: var(--plix-icon-lg); }
+.s3-profile .px-stats { margin-top: var(--plix-space-6); }
+.s3-profile .px-btn { margin-top: var(--plix-space-2); }
+.s3-thumb { width: var(--plix-list-row-thumb-width); flex: none; display: block; }
+.s3-thumb .paper { border-radius: var(--plix-list-row-thumb-radius); }
+.s3-rowline { display: flex; flex-wrap: wrap; align-items: center; gap: var(--plix-space-2) var(--plix-space-4); margin-top: var(--plix-space-1); }
+.s3-reason { margin: var(--plix-space-1) 0 0; color: var(--plix-ink); font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); }
+.px-row--two.s3-pub { align-items: start; padding-top: var(--plix-space-5); padding-bottom: var(--plix-space-5); }
+.s3-pub .px-row__trail { align-self: center; }
+/* ?land=: the publication a push opened Me on is tinted, as fresh pages are (Slice 4, merge pass 2) */
+.px-row.is-landed { background: var(--plix-highlight-new); }
+.s3-lead { position: relative; }
+/* the Me dot on the changed row sits on the thumbnail's corner, ringed in the page colour */
+.s3-thumbdot { top: calc(var(--plix-space-2) * -1); left: auto; right: calc(var(--plix-space-2) * -1); box-shadow: 0 0 0 var(--plix-badge-ring-width) var(--plix-background); }
+/* See why: an inline link with a 48 dp tap */
+.s3-why { position: relative; color: var(--plix-primary); font-weight: var(--plix-weight-semibold); text-decoration: none; border-radius: var(--plix-radius-2xs); white-space: nowrap; }
+.s3-why::after { content: ""; position: absolute; left: calc(var(--plix-space-4) * -1); right: calc(var(--plix-space-4) * -1); top: 50%; height: var(--plix-touch-target); translate: 0 -50%; }
+.s3-why:focus-visible { outline: var(--plix-state-focus-ring-width) solid var(--plix-focus); outline-offset: var(--plix-state-focus-ring-offset); }
+.s3-rowmenu { position: absolute; }
+/* slot art: where the 05b -slot picture sits in slice 3 (the sticker and its sizing are core: app.css .app-slot, P.sizeSlots) */
+.s3-slot { position: relative; display: block; width: 100%; max-width: var(--plix-empty-state-art-size-compact); margin-inline: auto; }
+.s3-guest-head { padding: var(--plix-space-2) 0 0; }
+.app-largetitle.head__title { padding-bottom: 0; }
+.px-set .px-badge--inline { margin-right: var(--plix-space-2); }
+.s3-skel-hero { width: var(--plix-profile-header-avatar-size); height: var(--plix-profile-header-avatar-size); border-radius: calc(var(--plix-profile-header-avatar-size) * var(--plix-tag-radius-ratio)); }
+.s3-skel-row { display: grid; grid-template-columns: var(--plix-list-row-thumb-width) minmax(0, 1fr); gap: var(--plix-list-row-gap); align-items: center; padding: var(--plix-space-5) var(--plix-inset-screen); }
+.s3-skel-row .app-skel-page { width: 100%; }
+.s3-skel-rank { display: grid; grid-template-columns: var(--plix-rank-row-rank-width) var(--plix-rank-row-avatar-size) minmax(0, 1fr); gap: var(--plix-rank-row-gap); align-items: center; padding: var(--plix-space-4) var(--plix-rank-row-padding-x); min-height: var(--plix-rank-row-min-height); }
+.s3-skel-av { width: var(--plix-rank-row-avatar-size); height: var(--plix-rank-row-avatar-size); border-radius: calc(var(--plix-rank-row-avatar-size) * var(--plix-tag-radius-ratio)); }
+.s3-skel-pod { display: grid; justify-items: center; gap: var(--plix-space-4); }
+.s3-skel-pod .s3-skel-av { width: var(--plix-space-12); height: var(--plix-space-12); }
+.s3-skel-stack { display: grid; gap: var(--plix-space-3); justify-items: center; padding: var(--plix-space-8) var(--plix-inset-screen); }
+
+/* ---------- S62 ---------- */
+.s3-radios { padding: 0 var(--plix-inset-screen); border: 0; margin: 0; min-width: 0; }
+.s3-radios legend { padding: 0; }
+.s3-meter { padding: var(--plix-space-2) var(--plix-inset-screen) var(--plix-space-4); }
+.px-set .s3-chev { color: var(--plix-settings-row-icon-color); }
+
+/* ---------- overlays: the overlay and moment layout moved to app.css (.app-overlay, .app-moment-*, merged 2026-11-06) ---------- */
+.s3-slot.app-moment-art { max-width: 280px; }
+.s3-sheet-art { display: flex; justify-content: center; margin-bottom: var(--plix-space-6); }
+.s3-sheet-art img { width: 128px; height: 128px; }
+.s3-sheet-actions { display: grid; gap: var(--plix-space-3); margin-top: var(--plix-space-8); }
+.s3-cards { display: grid; grid-template-columns: 9fr 10fr; gap: var(--plix-space-5); align-items: end; margin: 0; padding: 0; list-style: none; }
+.s3-card-opt { appearance: none; border: 0; margin: 0; padding: var(--plix-space-3); background: var(--plix-surface); border-radius: var(--plix-radius-card); cursor: pointer; display: grid; gap: var(--plix-space-3);
+  justify-items: center; color: var(--plix-ink); box-shadow: inset 0 0 0 var(--plix-border-hairline) var(--plix-line); font: var(--plix-type-label-medium-weight) var(--plix-type-label-medium-size)/var(--plix-type-label-medium-line) var(--plix-font-sans); width: 100%; }
+.s3-card-opt .s3-slot { max-width: none; border-radius: var(--plix-radius-sm); overflow: hidden; }
+.s3-card-opt[aria-checked="true"] { background: var(--plix-surface); color: var(--plix-ink); box-shadow: inset 0 0 0 var(--plix-border-strong) var(--plix-selected-border); } /* selected stays white (Mikky n005, 2026-11-08) */
+.s3-card-opt[aria-checked="true"] .s3-card-opt__l svg { color: var(--plix-selected-border); }
+.s3-card-opt__l { display: inline-flex; align-items: center; gap: var(--plix-space-2); }
+.s3-card-opt__l svg { width: var(--plix-icon-sm); height: var(--plix-icon-sm); }
+.s3-card-opt[aria-checked="false"] .s3-card-opt__l svg { display: none; }
+
+/* T4: the full-screen moment (no nav, no app bar) */
+.s3-huge { min-height: 100%; box-sizing: border-box; display: grid; align-content: center; justify-items: center; gap: var(--plix-space-6); padding: var(--plix-space-10) var(--plix-space-8) var(--plix-space-12); text-align: center; }
+.s3-huge .app-moment-art { max-width: 312px; }
+.s3-huge .px-moment__head { margin: 0; overflow-wrap: anywhere; text-wrap: balance; font: var(--plix-type-display-small-weight) var(--plix-type-display-small-size)/var(--plix-type-display-small-line) var(--plix-font-sans); letter-spacing: var(--plix-type-display-small-tracking); }
+.s3-huge .px-moment__body { margin: 0; color: var(--plix-ink-muted); font: var(--plix-type-body-large-weight) var(--plix-type-body-large-size)/var(--plix-type-body-large-line) var(--plix-font-sans); }
+.s3-huge__facts { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--plix-space-2) var(--plix-space-6); margin: 0; color: var(--plix-ink); font: var(--plix-type-title-small-weight) var(--plix-type-title-small-size)/var(--plix-type-title-small-line) var(--plix-font-sans); font-variant-numeric: tabular-nums; }
+/* long handles (worst case, up to 40 characters): a smaller sticker and headline so Share never leaves the screen */
+.s3-huge--long { gap: var(--plix-space-4); padding-top: var(--plix-space-14); }
+.s3-huge--long .px-moment__head { font: var(--plix-type-headline-small-weight) var(--plix-type-headline-small-size)/var(--plix-type-headline-small-line) var(--plix-font-sans); letter-spacing: var(--plix-type-headline-small-tracking); }
+.s3-huge .app-moment-actions { max-width: calc(var(--plix-space-14) * 4); }
+.s3-close { position: absolute; top: var(--plix-space-4); right: var(--plix-space-4); z-index: 2; }
+
+/* push: the heads-up is core (app.css .app-headsup + .app-notif) since merge pass 2 */
+.s3-push-dim .scroll, .s3-push-dim .app-bottom { filter: none; }
+
+/* S63 */
+.s3-form { display: grid; gap: var(--plix-space-7); padding: var(--plix-space-6) var(--plix-inset-screen) 0; }
+.s3-form .px-field { width: 100%; }
+.s3-form p { margin: 0; }
+.s3-body { color: var(--plix-ink-muted); font: var(--plix-type-body-large-weight) var(--plix-type-body-large-size)/var(--plix-type-body-large-line) var(--plix-font-sans); text-wrap: pretty; }
+.s3-legend { margin: 0 0 var(--plix-space-2); color: var(--plix-ink); font: var(--plix-type-title-small-weight) var(--plix-type-title-small-size)/var(--plix-type-title-small-line) var(--plix-font-sans); }
+.s3-done { min-height: 100%; box-sizing: border-box; display: grid; align-content: center; padding: var(--plix-space-10) var(--plix-inset-screen); }
+.px-btn.is-loading { pointer-events: none; }
+.px-btn .px-spinner { width: var(--plix-icon-md); height: var(--plix-icon-md); }
+/* on the red button the spinner takes the button's own on-colour, never Orchid */
+.px-btn--danger .px-spinner { color: currentColor; border-color: currentColor; border-right-color: transparent; }
+
+
+/* T4: the live Tag lands on the burst of 05b #98 (150,134 of 312 x 300, 70 tall, -8 deg). The sticker's own scale is raised to the slot's 70 */
+.s3-t4art { position: relative; width: 100%; max-width: 312px; }
+.s3-slot.s3-t4art { max-width: 312px; }
+.s3-form .s3-radios { padding: 0; }
+
+/* ---------- S60 Interests tiles (review version A, Mikky picked 2026-11-09). On the white Me page the filled tile is surface-container-low; a missing answer recedes to surface-container with a small near-black plus. One press: near-black at once, eases back. ---------- */
+.s60-tiles { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--plix-space-4); padding: 0 var(--plix-inset-screen); }
+.s60-tl { position: relative; box-sizing: border-box; display: grid; grid-template-rows: auto 1fr; gap: var(--plix-space-3); min-width: 0; margin: 0; border: 0; padding: var(--plix-space-5); text-align: left; background: var(--plix-surface-container-low); color: var(--plix-ink); border-radius: var(--plix-radius-2xl); appearance: none; cursor: pointer; touch-action: manipulation; -webkit-user-select: none; user-select: none; font-family: var(--plix-font-sans);
+  transition: background-color var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing), color var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing); }
+.s60-tl--subjects { grid-column: 1 / -1; }
+.s60-tl--uni { grid-column: span 4; }
+.s60-tl--level { grid-column: span 2; }
+.s60-tl__top { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--plix-space-3); min-height: var(--plix-space-9); }
+.s60-tl__l { color: var(--plix-ink-muted); font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); }
+.s60-tl__art { display: flex; flex: none; }
+.s60-tl__art > * { display: block; flex: none; width: var(--plix-space-9); height: var(--plix-space-9); }
+.s60-tl__art > * + * { margin-left: calc(var(--plix-space-4) * -1); }
+.s60-tl__a { align-self: end; min-width: 0; color: var(--plix-ink); font: var(--plix-type-title-medium-weight) var(--plix-type-title-medium-size)/var(--plix-type-title-medium-line) var(--plix-font-sans); text-wrap: pretty; overflow-wrap: anywhere; }
+.s60-tl--gap { background: var(--plix-surface-container); }
+.s60-tl--gap .s60-tl__a { display: flex; align-items: center; justify-content: space-between; gap: var(--plix-space-3); color: var(--plix-ink-muted); }
+.s60-plus { display: grid; place-items: center; flex: none; width: var(--plix-icon-lg); height: var(--plix-icon-lg); border-radius: var(--plix-radius-full); background: var(--plix-inverse-surface); color: var(--plix-on-inverse-surface); }
+.s60-plus svg { width: var(--plix-icon-sm); height: var(--plix-icon-sm); }
+.s60-tl:active { background-color: var(--plix-inverse-surface); color: var(--plix-on-inverse-surface); transition-duration: var(--plix-duration-instant); }
+.s60-tl:active .s60-tl__l, .s60-tl:active .s60-tl__a { color: var(--plix-on-inverse-surface); }
+.s60-tl:active .s60-plus { background: var(--plix-on-inverse-surface); color: var(--plix-inverse-surface); }
+/* narrow phones: University and Level share the row equally, so "Not set" and its plus always fit */
+@media (max-width: 379px) { .s60-tl--uni, .s60-tl--level { grid-column: span 3; } }
+@media (prefers-reduced-motion: reduce) { .s60-tl, .s60-tl:active { transition: background-color var(--plix-motion-reduced-duration) var(--plix-motion-reduced-easing), color var(--plix-motion-reduced-duration) var(--plix-motion-reduced-easing); } }
+
+/* ---------- S62 Settings (2026-11-09 redesign): white page, appearance capsule, scrolling app-icon row, grouped rows ----------
+   Page is pure white; groups are surface-container-low with no outline and no shadow; selected and on-states are inverse-surface (near-black), never Orchid.
+   Repointed on this page only, using existing roles: switch on-track, progress indicator, text-mode ticks (logged in TOKEN-REQUESTS). */
+.s62 { --plix-switch-on-track: var(--plix-inverse-surface); --plix-switch-on-thumb: var(--plix-on-inverse-surface); --plix-switch-on-icon-color: var(--plix-inverse-surface); --plix-progress-indicator: var(--plix-inverse-surface); }
+.s62-bar { position: relative; justify-content: center; }
+.s62-bar .px-appbar__title { position: absolute; inset-inline: 0; margin: 0; padding: 0 var(--plix-space-13); text-align: center; pointer-events: none; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  font: var(--plix-type-title-large-weight) var(--plix-type-title-large-size)/var(--plix-type-title-large-line) var(--plix-font-sans); }
+.s62-back.px-iconbtn { position: relative; z-index: 1; margin-right: auto; width: var(--plix-space-10); height: var(--plix-space-10); border-radius: var(--plix-radius-full); background: var(--plix-surface-container-low); color: var(--plix-ink); }
+.s62-back svg { width: var(--plix-icon-md); height: var(--plix-icon-md); }
+.s62-back:active { background: var(--plix-surface-container); }
+
+/* appearance capsule */
+.s62-cap { position: relative; display: flex; box-sizing: border-box; height: var(--plix-space-12); padding: var(--plix-space-2); margin: var(--plix-space-4) var(--plix-inset-screen) 0; border-radius: var(--plix-radius-full); background: var(--plix-surface-container); touch-action: manipulation; }
+.s62-cap__thumb { position: absolute; top: var(--plix-space-2); bottom: var(--plix-space-2); left: 0; width: var(--plix-space-11); border-radius: var(--plix-radius-full); background: var(--plix-segmented-selected-bg); will-change: transform, width; pointer-events: none; }
+:root[data-theme="dark"] .s62-cap__thumb { background: var(--plix-surface-container-high); }
+.s62-cap__opt { position: relative; flex: none; box-sizing: border-box; width: var(--plix-space-11); height: 100%; display: flex; align-items: center; justify-content: center; padding: 0; margin: 0; border: 0; background: transparent; cursor: pointer; overflow: hidden;
+  color: var(--plix-ink-muted); font: var(--plix-type-label-large-weight) var(--plix-type-label-large-size)/var(--plix-type-label-large-line) var(--plix-font-sans); border-radius: var(--plix-radius-full); -webkit-tap-highlight-color: transparent; }
+.s62-cap__opt.is-on { color: var(--plix-ink); }
+.s62-cap__opt:focus-visible { outline: var(--plix-state-focus-ring-width) solid var(--plix-ink); outline-offset: calc(var(--plix-state-focus-ring-width) * -1); }
+.s62-cap__g { position: relative; flex: none; width: var(--plix-icon-lg); height: var(--plix-icon-lg); }
+.s62-cap__g svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.s62-cap__f { opacity: 0; } .s62-cap__r { opacity: 1; }
+.is-on .s62-cap__f { opacity: 1; } .is-on .s62-cap__r { opacity: 0; }
+.s62-cap__lb { display: block; flex: none; overflow: hidden; white-space: nowrap; max-width: 0; opacity: var(--f, 0); margin-left: calc(var(--f, 0) * var(--plix-space-4)); }
+.s62-cap__opt.is-on .s62-cap__lb { max-width: none; }
+.s62-cap__opt:not(.is-on) .s62-cap__lb { max-width: 0; }
+.s62-cap__opt.is-on { gap: 0; }
+
+/* headings and the app-icon row */
+.s62-h { margin: 0; padding: var(--plix-space-9) var(--plix-inset-screen) var(--plix-space-4); color: var(--plix-ink);
+  font: var(--plix-type-headline-small-weight) var(--plix-type-title-large-size)/var(--plix-type-title-large-line) var(--plix-font-sans); letter-spacing: var(--plix-type-title-large-tracking); }
+.s62-sub { margin: calc(var(--plix-space-2) * -1) 0 0; padding: 0 var(--plix-inset-screen); color: var(--plix-ink-muted); font: var(--plix-type-body-medium-weight) var(--plix-type-body-medium-size)/var(--plix-type-body-medium-line) var(--plix-font-sans); }
+.s62-icons { display: flex; align-items: flex-start; gap: var(--plix-space-6); overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; padding: var(--plix-space-5) var(--plix-inset-screen) var(--plix-space-3); scroll-padding-inline: var(--plix-inset-screen); }
+.s62-icons::-webkit-scrollbar { display: none; }
+.s62-icons::after { content: ""; flex: none; width: calc(var(--plix-inset-screen) - var(--plix-space-6)); }
+.s62-tile { flex: none; width: var(--plix-space-14); display: grid; justify-items: center; gap: var(--plix-space-3); padding: 0; margin: 0; border: 0; background: transparent; color: var(--plix-ink); cursor: pointer; text-align: center; font-family: var(--plix-font-sans); -webkit-tap-highlight-color: transparent; border-radius: var(--plix-radius-xl); }
+.s62-tile:active .s62-art { transform: scale(var(--plix-nav-capsule-press-scale, .96)); }
+.s62-art { position: relative; display: block; width: var(--plix-space-14); height: var(--plix-space-14); border-radius: var(--plix-radius-2xl); transition: transform var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing); }
+.s62-art > img { display: block; width: 100%; height: 100%; border-radius: inherit; object-fit: cover; }
+.s62-art__slot { display: grid; place-items: center; width: 100%; height: 100%; border-radius: inherit; background: var(--plix-surface-container-low); overflow: hidden; }
+.s62-art__slot > * { width: 70%; height: 70%; object-fit: contain; filter: grayscale(1); opacity: .7; }
+.s62-tile.is-current .s62-art { box-shadow: 0 0 0 var(--plix-space-1) var(--plix-background), 0 0 0 calc(var(--plix-space-1) + var(--plix-space-2)) var(--plix-inverse-surface); }
+.s62-badge { position: absolute; top: calc(var(--plix-space-4) * -1); right: calc(var(--plix-space-4) * -1); box-sizing: border-box; width: var(--plix-space-8); height: var(--plix-space-8); display: grid; place-items: center; border-radius: var(--plix-radius-full);
+  background: var(--plix-inverse-surface); color: var(--plix-on-inverse-surface); border: var(--plix-border-strong) solid var(--plix-background); }
+.s62-badge svg { width: var(--plix-icon-sm); height: var(--plix-icon-sm); }
+.s62-tile__name { font: var(--plix-type-label-large-weight) var(--plix-type-label-large-size)/var(--plix-type-label-large-line) var(--plix-font-sans); }
+.s62-tile__meta { margin-top: calc(var(--plix-space-2) * -1); color: var(--plix-ink-muted); font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); font-variant-numeric: tabular-nums; }
+.s62-tile.is-quiet .s62-tile__name { color: var(--plix-ink-muted); }
+.s62-tile:focus-visible { outline: var(--plix-state-focus-ring-width) solid var(--plix-ink); outline-offset: var(--plix-state-focus-ring-offset); }
+
+/* grouped rows */
+.s62-g { display: grid; margin: 0 var(--plix-inset-screen); border-radius: var(--plix-radius-2xl); background: var(--plix-surface-container-low); overflow: hidden; }
+.s62-gap { height: var(--plix-space-4); }
+.s62-r { position: relative; box-sizing: border-box; width: 100%; min-height: var(--plix-space-12); display: flex; align-items: center; gap: var(--plix-space-5); margin: 0; padding: var(--plix-space-4) var(--plix-space-6) var(--plix-space-4) var(--plix-space-5); border: 0; background: transparent; color: var(--plix-ink); text-align: left; font-family: var(--plix-font-sans); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+div.s62-r { cursor: default; }
+.s62-r:is(button, label):active { background: var(--plix-surface-container); }
+.s62-r:focus-visible, .s62-r:has(:focus-visible) { outline: var(--plix-state-focus-ring-width) solid var(--plix-ink); outline-offset: calc(var(--plix-state-focus-ring-width) * -1); }
+.s62-r--opt { padding-left: var(--plix-space-6); }
+.s62-ic { flex: none; width: var(--plix-space-9); height: var(--plix-space-9); display: grid; place-items: center; border-radius: var(--plix-radius-md); background: var(--plix-surface); color: var(--plix-ink); }
+.s62-ic svg { width: var(--plix-icon-md); height: var(--plix-icon-md); }
+.s62-r__t { flex: 1; min-width: 0; display: grid; gap: var(--plix-space-1); justify-items: start; }
+.s62-r__l { font: var(--plix-type-body-large-weight) var(--plix-type-body-large-size)/var(--plix-type-body-large-line) var(--plix-font-sans); overflow-wrap: anywhere; }
+.s62-r__h { color: var(--plix-ink-muted); font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); }
+.s62-r__e { flex: none; display: flex; align-items: center; gap: var(--plix-space-2); color: var(--plix-ink-muted); font: var(--plix-type-body-medium-weight) var(--plix-type-body-medium-size)/var(--plix-type-body-medium-line) var(--plix-font-sans); font-variant-numeric: tabular-nums; }
+.s62-r__e > svg { width: var(--plix-icon-md); height: var(--plix-icon-md); }
+.s62-r--danger, .s62-r--danger .s62-ic { color: var(--plix-error); }
+.s62-in { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.s62-tick { flex: none; box-sizing: border-box; width: var(--plix-space-8); height: var(--plix-space-8); display: grid; place-items: center; border-radius: var(--plix-radius-full); background: var(--plix-inverse-surface); color: var(--plix-on-inverse-surface); opacity: 0; }
+.s62-tick svg { width: var(--plix-icon-sm); height: var(--plix-icon-sm); }
+.s62-in:checked ~ .s62-tick { opacity: 1; }
+.s62-r .px-switch { flex: none; }
+.s62-meter { padding: var(--plix-space-5) var(--plix-space-6); }
+@media (prefers-reduced-motion: reduce) { .s62-art { transition: none; } .s62-tile:active .s62-art { transform: none; } }

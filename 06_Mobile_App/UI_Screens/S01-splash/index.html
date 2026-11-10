@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S01 Splash · Slice 1</title>
+<!-- Phase 06 slice 1 · S01 splash, version C "Resolve" (n001, picked by Mikky 2026-11-08). The system-splash frame (the symbol, centred) resolves into the
+     horizontal lockup in one move: the icon glides left as the wordmark slides out from behind it, then the app opens where the student was going (landing rules
+     on the board). Logo files fetched and injected untouched; only transform and opacity animate. Build notes: 07_Development/app/README.md "Splash: version C".
+     URL params: theme=light|dark · v=start (default: the system-splash frame) | mid (0.18 s) | end (the resolved lockup) | play (plays it; tap to replay).
+     The prototype (?proto=1) shows the start frame and calls window.S01Splash.play() (Prototypes/wire.js). -->
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/fonts.css">
+<link rel="stylesheet" href="../_shared/emoji.css">
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/tokens.css">
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/components.css">
+<link rel="stylesheet" href="../_shared/app.css">
+<link rel="stylesheet" href="../_shared/nav.css">
+<link rel="stylesheet" href="../_shared/pile.css">
+<link rel="stylesheet" href="../_shared/slice-1/s1.css">
+</head>
+<body>
+<script src="../_shared/icons.js"></script>
+<script src="../_shared/data.js"></script>
+<script src="../_shared/pages.js"></script>
+<script src="../_shared/nav.js"></script>
+<script src="../_shared/app.js"></script>
+<script src="../_shared/common.js"></script>
+<script src="../_shared/pile.js"></script>
+<script src="../_shared/slice-1/s1.js"></script>
+<script src="../_shared/slice-1/s41.js"></script>
+<script src="../_shared/slice-1/doc.js"></script>
+<script>
+(() => {
+  'use strict';
+  // S01 Splash · C "Resolve": logo only, about 1 s to a usable app (PRD: under 1.2 s). Light: the app background. Dark: neutral.950, the approved ground for L2.
+  const q = new URLSearchParams(location.search);
+  const v = ['start', 'mid', 'end', 'play'].includes(q.get('v')) ? q.get('v') : 'start';
+  const dark = document.documentElement.dataset.theme === 'dark';
+  const LOGO = '../../../03_Brand_Identity/shared/brand/logo/';
+  const FILE = dark ? 'lockup/plix-lockup-horizontal-on-dark.svg' : 'lockup/plix-lockup-horizontal.svg';
+  // the s1-static hook makes the prototype wait for __s1Ready, so the frame it reveals is already the system-splash frame
+  document.body.classList.add('s1-static');
+  document.body.innerHTML = `${S1.statusBar()}<main class="app-main"><div class="s1-splash" role="img" aria-label="Plix"><div class="s1-lock" data-lock aria-hidden="true"></div></div></main>`;
+  const splash = document.querySelector('.s1-splash'), lock = document.querySelector('[data-lock]');
+
+  // ---------- the timeline (n001 C, exact). Tokens where one exists; 160, 700, 400 and the 0.16 offset are C's own beats ----------
+  const css = getComputedStyle(document.documentElement);
+  const tok = (n) => css.getPropertyValue(n).trim();
+  const ms = (n) => parseFloat(tok(n));
+  const E = { decel: tok('--plix-ease-emphasized-decelerate'), std: tok('--plix-ease-standard'), linear: tok('--plix-ease-linear') };
+  const T = {
+    hold: ms('--plix-duration-instant'),      // 100: the system-splash frame holds
+    move: ms('--plix-duration-longer'),       // 500: icon and wordmark, one move, emphasized decelerate
+    wordIn: 160, wordFade: ms('--plix-duration-short'), // the wordmark's opacity, 160 → 360, standard
+    exitAt: 700, exit: ms('--plix-duration-fast'), // the lockup leaves on its own first: 700 → 850, opacity 1 → 0 and scale 1 → 0.96, standard (ease-out).
+                                              // Only then does the next screen fade in, over clean ground, so logo and content never show together.
+    reduced: ms('--plix-motion-reduced-duration'), reducedExitAt: 400 // reduced motion: a 150 linear cross-fade in, then at 400 a 150 linear fade out
+  };
+  const FRAME = { start: 0, mid: 180, end: T.exitAt };
+  const EXIT_SCALE = 0.96;
+  const ICON = ms('--plix-space-14') * 1.4;   // 112: the symbol's width in the system splash (and C's start frame)
+  const WORD_FROM = -0.16;                    // the wordmark starts 16 % of the lockup's width to the left, behind the sticker
+
+  let anims = [], fades = [], ghost = null, timers = [], leaving = null, reduceNow = false;
+  const ready = (async () => {
+    try { lock.innerHTML = await (await fetch(LOGO + FILE)).text(); }
+    catch (e) { lock.innerHTML = `<img src="${LOGO + FILE}" alt="">`; } // opened from disk: the lockup, still
+    rig();
+    seek(FRAME[v === 'play' ? 'start' : v]);
+    window.__s1Ready = true;
+  })();
+
+  // every animation is built once, paused; a static frame is a seek, the prototype plays the same objects
+  function rig() {
+    const svg = lock.querySelector('svg'); if (!svg) return;
+    const [stk, flap, word] = svg.querySelectorAll('path');
+    svg.insertBefore(word, stk); // paint order only: the wordmark slides out from behind the sticker
+    const vb = svg.viewBox.baseVal, u = lock.offsetWidth / vb.width;
+    const b1 = stk.getBBox(), b2 = flap.getBBox();
+    const x0 = Math.min(b1.x, b2.x), y0 = Math.min(b1.y, b2.y), x1 = Math.max(b1.x + b1.width, b2.x + b2.width), y1 = Math.max(b1.y + b1.height, b2.y + b2.height);
+    const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+    const k = ICON / ((x1 - x0) * u);                                    // start at the system-splash size
+    const dx = vb.x + vb.width / 2 - cx, dy = vb.y + vb.height / 2 - cy; // start at the screen centre
+    const mk = (el, kf, o) => { const a = el.animate(kf, Object.assign({ fill: 'both' }, o)); a.pause(); anims.push(a); return a; };
+    const from = `translate(${dx}px, ${dy}px) scale(${k})`;
+    [stk, flap].forEach((p) => {
+      p.style.transformOrigin = `${cx}px ${cy}px`;
+      mk(p, [{ transform: from }, { transform: 'translate(0px, 0px) scale(1)' }], { duration: T.move, delay: T.hold, easing: E.decel });
+    });
+    mk(word, [{ transform: `translateX(${WORD_FROM * vb.width}px)` }, { transform: 'translateX(0px)' }], { duration: T.move, delay: T.hold, easing: E.decel });
+    mk(word, [{ opacity: 0 }, { opacity: 1 }], { duration: T.wordFade, delay: T.wordIn, easing: E.std });
+    // reduced motion: the start frame as a still copy, cross-faded out while the resolved lockup fades in (no movement)
+    ghost = document.createElement('div');
+    ghost.className = 's1-lock'; ghost.setAttribute('aria-hidden', 'true');
+    ghost.appendChild(svg.cloneNode(true));
+    const gp = ghost.querySelectorAll('path');
+    gp[0].style.opacity = '0';
+    [gp[1], gp[2]].forEach((p) => { p.style.transformOrigin = `${cx}px ${cy}px`; p.style.transform = from; });
+  }
+  function seek(t) { anims.forEach((a) => { a.pause(); a.currentTime = t; }); }
+  const later = (fn, t) => timers.push(setTimeout(fn, t));
+
+  // play from the system-splash frame. Resolves once the lockup has left: the caller then fades the next screen in over the bare ground.
+  async function play(o = {}) {
+    await ready; stop(); fades.forEach((a) => a.cancel()); fades = []; leaving = null; if (ghost) ghost.remove(); seek(0);
+    reduceNow = o.reduce !== undefined ? o.reduce : matchMedia('(prefers-reduced-motion: reduce)').matches;
+    return new Promise((res) => {
+      requestAnimationFrame(() => {
+        if (reduceNow && ghost) {
+          seek(T.exitAt);
+          splash.appendChild(ghost); // a sibling in the same grid cell, so the lockup's fade doesn't fade it too
+          const f = { duration: T.reduced, easing: E.linear, fill: 'both' };
+          fades = [lock.animate([{ opacity: 0 }, { opacity: 1 }], f), ghost.animate([{ opacity: 1 }, { opacity: 0 }], f)];
+          later(() => leave().then(res), T.reducedExitAt);
+        } else {
+          anims.forEach((a) => a.play());
+          later(() => leave().then(res), T.exitAt);
+        }
+      });
+    });
+  }
+  // the lockup leaves (also on a tap, from wherever it is): 150 ms, fade + a slight scale down, ease-out; reduced motion: fade only, linear
+  function leave() {
+    if (leaving) return leaving;
+    stop();
+    const kf = reduceNow ? [{ opacity: 1 }, { opacity: 0 }] : [{ opacity: 1, transform: 'scale(1)' }, { opacity: 0, transform: `scale(${EXIT_SCALE})` }];
+    const els = ghost && ghost.isConnected ? [lock, ghost] : [lock];
+    const a = els.map((el) => el.animate(kf, { duration: reduceNow ? T.reduced : T.exit, easing: reduceNow ? E.linear : E.std, fill: 'both' }));
+    fades.push(...a);
+    leaving = Promise.all(a.map((x) => x.finished)).then(() => {}, () => {});
+    return leaving;
+  }
+  function stop() { timers.forEach(clearTimeout); timers = []; anims.concat(fades).forEach((a) => a.pause()); }
+
+  window.S01Splash = { ready, play, leave, T };
+
+  // ?v=play: the page plays by itself; a tap replays it (reviewing the motion without the prototype)
+  if (v === 'play') {
+    ready.then(() => play());
+    splash.addEventListener('pointerdown', () => play());
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S14 Library · Saved · A The pile</title>
+<!-- Phase 06 slice 2 · Direction A "The pile". Demo data only. A tab inside Library: the header and tabs are S10's own.
+     Grounded in: Google Play Books (Saved is a tab inside the library, not a destination), Goodreads shelves (covers on a shelf, the count beside),
+     Everand ("You've saved" reads as a promise kept). Saved resources sit on the same pile grid as your documents, with the S30 card's lines. -->
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/fonts.css">
+<link rel="stylesheet" href="../_shared/emoji.css">
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/tokens.css">
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/components.css">
+<link rel="stylesheet" href="../_shared/app.css">
+<link rel="stylesheet" href="../_shared/nav.css">
+<link rel="stylesheet" href="../_shared/pile.css">
+<link rel="stylesheet" href="../_shared/slice-2/s2.css">
+<link rel="stylesheet" href="../_shared/shelf.css">
+<style>
+  .s2-count { display: flex; align-items: center; gap: var(--plix-space-2); }
+  .s2-count svg { width: var(--plix-icon-sm); height: var(--plix-icon-sm); flex: none; }
+</style>
+</head>
+<body>
+<script src="../_shared/icons.js"></script>
+<script src="../_shared/data.js"></script>
+<script src="../_shared/slice-2/s2-data.js"></script>
+<script src="../_shared/pages.js"></script>
+<script src="../_shared/nav.js"></script>
+<script src="../_shared/app.js"></script>
+<script src="../_shared/common.js"></script>
+<script src="../_shared/pile.js"></script>
+<script src="../_shared/slice-2/s2.js"></script>
+<script src="../_shared/shelf.js"></script>
+<script>
+  const { icon, params, guest, offline, loading } = P;
+  const empty = params.state === 'empty';
+  const list = S2.D.saved;
+  const S = P.shelf;
+  const open = { label: 'Open', primary: true, run: (el) => el.click() };
+  const res = (r) => (r.removed
+    ? S.book(r, { gone: true, sub: 'No longer available', attrs: 'data-gone', aria: `${r.title}. No longer available`, peek: { meta: 'No longer available' } })
+    : S.book(r, { attrs: `data-res="${r.id}"`, flag: r.downloaded ? 'download' : '', search: `${r.type} ${r.by.h}`,
+        aria: `${r.title}, ${r.type}, ${P.sizePages(r)}, shared by ${r.by.h}${r.downloaded ? ', ready offline' : ''}`,
+        peek: () => ({ meta: `${r.type} · ${P.sizePages(r)}`, who: P.tag(r.by), lines: r.downloaded ? [S2.readyOffline()] : [], actions: [open] }) }));
+
+  P.mount({
+    screen: 'S14', dir: 'a',
+    render: () => `${S2.libHeader('saved')}
+      <section id="panel-saved" role="tabpanel" aria-labelledby="tab-saved">
+        ${offline ? P.offlineBanner() : ''}
+        ${loading ? S.skeleton(6, 'Loading Bookmarks')
+          : empty ? S.empty({ art: 's14-empty-saved', head: 'Save resources from Explore.', acts: `<button class="sb-btn px-focusable" data-explore>${icon('navExplore')}Explore</button>` })
+          : `${guest ? `<p class="s2-count">${icon('phone')}Saved on this phone</p>` : ''}${S.list(list.map(res), 'Bookmarks')}`}
+        <div class="app-pad"></div>
+      </section>`,
+    fab: () => P.fab('Scan', 'scanFilled', 'Scan'),
+    after: () => {
+      P.wireLibrary(); S.wire();
+      document.querySelectorAll('[data-res]').forEach((b) => b.addEventListener('click', () => S2.go('S32')));
+      document.querySelector('[data-explore]')?.addEventListener('click', () => P.go('S30'));
+      document.querySelectorAll('[data-gone]').forEach((b) => b.addEventListener('click', () => P.snackbar('This resource is no longer available.', [{ label: 'Remove' }])));
+    }
+  });
+</script>
+</body>
+</html>

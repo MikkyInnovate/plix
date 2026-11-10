@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Document page header</title>
+<!-- Plix · two structurally different headers for S12 Document. Nothing goes live until Mikky picks. -->
+<link rel="stylesheet" href="../../../../03_Brand_Identity/shared/design-system/css/fonts.css">
+<link rel="stylesheet" href="../../../../03_Brand_Identity/shared/design-system/css/tokens.css">
+<link rel="stylesheet" href="../../../../03_Brand_Identity/shared/design-system/css/components.css">
+<link rel="stylesheet" href="index.css">
+</head>
+<body class="px-surface">
+<main class="page">
+  <section class="info">
+    <h1>Document page header</h1>
+    <p class="lead">Two ways to top the document page. The real page grid sits underneath, so judge the header by what it leaves room for.</p>
+    <div class="switch switch--v" role="tablist" aria-label="Versions"></div>
+    <div class="switch switch--3" role="group" aria-label="Title"><button type="button" data-mode="short" aria-pressed="true">Short</button><button type="button" data-mode="long" aria-pressed="false">Long title</button><button type="button" data-mode="worst" aria-pressed="false">Worst case</button></div>
+    <div class="switch switch--s" role="group" aria-label="State"></div>
+    <div class="row">
+      <div class="switch switch--3" role="group" aria-label="Width"><button type="button" data-w="360" aria-pressed="false">360</button><button type="button" data-w="402" aria-pressed="true">402</button><button type="button" data-w="440" aria-pressed="false">440</button></div>
+      <div class="switch switch--2" role="group" aria-label="Theme"><button type="button" data-t="light" aria-pressed="true">Light</button><button type="button" data-t="dark" aria-pressed="false">Dark</button></div>
+    </div>
+    <button type="button" class="ghost" data-add>Show the Added pages bar</button>
+    <div class="versions"></div>
+  </section>
+  <section class="stage" aria-label="Phone preview">
+    <iframe id="phone" title="Document screen" width="402" height="874"></iframe>
+  </section>
+</main>
+<script src="index.js"></script>
+</body>
+</html>

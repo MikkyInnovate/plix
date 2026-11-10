@@ -1,0 +1,30 @@
+.DS_Store
+node_modules/
+.env
+.env.*
+!.env.example
+*.keystore
+*.jks
+google-services.json
+
+# Not needed to build the app
+/.claude/
+/01_Product_Strategy/
+/04_UI_Research/
+/tools/
+/state-0.png
+
+# Brand: keep only what the app and prototype use
+/03_Brand_Identity/*
+!/03_Brand_Identity/shared/
+!/03_Brand_Identity/brand/
+/03_Brand_Identity/brand/*
+!/03_Brand_Identity/brand/foundations/
+!/03_Brand_Identity/brand/assets/
+/03_Brand_Identity/brand/assets/*
+!/03_Brand_Identity/brand/assets/_tools/
+/03_Brand_Identity/brand/assets/_tools/*
+!/03_Brand_Identity/brand/assets/_tools/google-play/
+!/03_Brand_Identity/brand/assets/09-web-store/
+/03_Brand_Identity/brand/assets/09-web-store/*
+!/03_Brand_Identity/brand/assets/09-web-store/09-01-og-image/

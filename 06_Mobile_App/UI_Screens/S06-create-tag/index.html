@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S06 Create your Tag · Slice 1</title>
+<!-- Phase 06 slice 1 · S06. Refs: Revolut card customiser (the live object on top, small tools under it), Discord live handle check (one line under the field, two states), Telegram emoji grid. Suggested handles as chips are our own. Emoji: the 40-emoji Tag palette (brand asset 15.02). Demo data. -->
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/fonts.css">
+<link rel="stylesheet" href="../_shared/emoji.css">
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/tokens.css">
+<link rel="stylesheet" href="../../../03_Brand_Identity/shared/design-system/css/components.css">
+<link rel="stylesheet" href="../_shared/app.css">
+<link rel="stylesheet" href="../_shared/nav.css">
+<link rel="stylesheet" href="../_shared/pile.css">
+<link rel="stylesheet" href="../_shared/slice-1/s1.css">
+</head>
+<body>
+<script src="../_shared/icons.js"></script>
+<script src="../_shared/data.js"></script>
+<script src="../_shared/pages.js"></script>
+<script src="../_shared/nav.js"></script>
+<script src="../_shared/app.js"></script>
+<script src="../_shared/common.js"></script>
+<script src="../_shared/pile.js"></script>
+<script src="../_shared/slice-1/s1.js"></script>
+<script src="../_shared/slice-1/s41.js"></script>
+<script src="../_shared/slice-1/doc.js"></script>
+<script>
+(() => {
+  // S06 Create your Tag. Variants: default · checking · taken · offline · edit · worst · moment (the live Tag, peeled in UI, after Done)
+  const { v, btn, ib, field, chip, tagSticker, art, ME } = S1;
+  const { esc, icon } = P;
+  const EMO = [['📚', 'Books'], ['✏️', 'Pencil'], ['📐', 'Ruler'], ['🔬', 'Microscope'], ['🧪', 'Test tube'], ['🎧', 'Headphones'], ['💡', 'Light bulb'], ['🗂️', 'Card dividers'],
+    ['🌙', 'Moon'], ['🍁', 'Maple leaf'], ['🌻', 'Sunflower'], ['🌵', 'Cactus'], ['🌸', 'Blossom'], ['🌊', 'Wave'], ['⭐', 'Star'], ['🍄', 'Mushroom'],
+    ['🥭', 'Mango'], ['🍋', 'Lemon'], ['🍉', 'Watermelon'], ['☕', 'Hot drink'], ['🌶️', 'Pepper'], ['🥑', 'Avocado'], ['🍩', 'Doughnut'], ['🍕', 'Pizza'],
+    ['🐢', 'Turtle'], ['🦊', 'Fox'], ['🐙', 'Octopus'], ['🐝', 'Bee'], ['🐼', 'Panda'], ['🦁', 'Lion'], ['🐸', 'Frog'], ['🐳', 'Whale'],
+    ['⚽', 'Football'], ['🎨', 'Palette'], ['🎸', 'Guitar'], ['🎲', 'Die'], ['🚀', 'Rocket'], ['🪐', 'Planet'], ['🎯', 'Target'], ['🧩', 'Puzzle piece']];
+  const TAGS = ['butter', 'apricot', 'coral', 'aqua', 'sky', 'iris', 'sand', 'teal', 'night', 'cocoa'];
+  const cap = (s) => s[0].toUpperCase() + s.slice(1);
+
+  if (v === 'moment') {
+    // Done → the student's own Tag (the one they just made: DS Tag sticker, live data, not baked art) lands and peels at one corner.
+    // Build: px-tag-sticker.is-landing (sticker-settle 600 ms) + light haptic. One tap or 1.6 s moves on to the notification ask. Static frame = the settled state.
+    document.body.classList.add('px-surface', 'app', 's1-static');
+    document.body.innerHTML = `${S1.statusBar()}<main class="app-main"><div class="s1-moment" role="status"><div class="s1-moment__tag">${tagSticker(ME).replace('class="px-tag-sticker"', 'class="px-tag-sticker s1-peel"')}</div>
+      <h1 class="s1-moment__head">${esc(ME.h)} is yours.</h1><p class="s1-moment__body">That's how people will see you on Plix.</p></div></main><div class="s1-gesture app-gesture" aria-hidden="true"><i></i></div>`;
+    document.fonts.ready.then(() => { window.__s1Ready = true; });
+    return;
+  }
+
+  const edit = v === 'edit';
+  const t = v === 'worst' ? { h: '@oluwaseun_adebayo_okonkwo_ifeanyichukwu', t: 'night', e: '🦁' } : ME; // @tolu is 🐝 everywhere, editing too (PM 2026-11-06)
+  const handle = t.h.slice(1);
+  const H = {
+    default: { cls: 'is-success', ic: 'checkCircle', msg: `<span class="s1-ok">${esc(t.h)} is yours.</span>` },
+    worst: { cls: 'is-success', ic: 'checkCircle', msg: `<span class="s1-ok">${esc(t.h)} is yours.</span>` },
+    edit: { cls: '', ic: '', msg: 'Your handle. People find you by it.' },
+    checking: { cls: '', spin: true, msg: `Checking ${esc(t.h)}…` },
+    taken: { cls: 'is-error', ic: 'warnCircle', msg: '@tolu is taken. Pick one of these, or try another.' },
+    offline: { cls: '', ic: 'offline', msg: 'Connect to the internet to check your handle.' }
+  }[v] || {};
+  const ok = v === 'default' || v === 'worst' || edit;
+
+  // Create mode: a standard back arrow. It returns to where the action started (Publish, Back up, Report or Send), still a guest, nothing lost (same as S05 Not now).
+  // The Tag is offered again the next time they publish, back up, report or send (PM 2026-11-06).
+  const top = edit ? `<div class="app-bar"><div class="px-appbar">${ib('back', 'Back to Me')}<h1 class="px-appbar__title">Edit your Tag</h1></div></div>`
+    : `<div class="app-bar"><div class="px-appbar">${ib('back', 'Back')}</div></div>`;
+  const body = `${edit ? '' : `<div class="s1-q"><h1 class="s1-title">Create your Tag</h1>
+      <p class="s1-lede">Your Tag is how people see you: a handle, an emoji and a colour. Never your real name.</p></div>`}
+    <div class="s1-tagpreview" aria-live="polite">${tagSticker(t)}</div>
+    <div class="s1-maker">
+      <div>${field('Handle', { prefix: '@', value: handle, cls: H.cls, helper: ' ', helperHtml: H.msg, helperIcon: H.ic, spin: H.spin, id: 'handle', live: true })}
+        ${v === 'taken' ? `<div class="s1-sugs" role="group" aria-label="Suggested handles">${['@tolu_b', '@tolu2', '@tolu_a'].map((h) => chip(h)).join('')}</div>` : ''}</div>
+      <div><p class="px-tagmaker__label">Colour</p><div class="px-swatches" role="radiogroup" aria-label="Tag colour">${TAGS.map((id) => `<button type="button" class="px-swatch px-focusable" role="radio" aria-checked="${id === t.t}" data-tag="${id}" aria-label="${cap(id)}"><span>${icon('tick')}</span></button>`).join('')}</div></div>
+      <div><p class="px-tagmaker__label">Emoji</p><div class="px-emoji-grid s1-emoji-scroll" role="radiogroup" aria-label="Emoji">${EMO.map(([x, n]) => `<button type="button" class="px-emoji px-sl px-focusable" role="radio" aria-checked="${x === t.e}" aria-label="${n}">${x}</button>`).join('')}</div></div>
+    </div><div class="s1-end"></div>`;
+  const foot = `<p class="s1-foot__count"></p>${btn(edit ? 'Save' : 'Done', 'filled', { disabled: !ok })}`;
+  // the emoji grid scrolls inside itself (two rows tall) and opens on the selected emoji's row, so the pick is in view with the preview (PM 2026-11-06)
+  const emojiInView = () => {
+    const g = document.querySelector('.s1-emoji-scroll'); if (!g) return;
+    const tops = [...new Set([...g.children].map((c) => c.offsetTop))].sort((x, y) => x - y);
+    const cell = g.firstElementChild.offsetHeight;
+    g.style.setProperty('--s1-emoji-h', `${tops[1] - tops[0] + cell}px`);
+    const sel = g.querySelector('[aria-checked="true"]'); if (!sel) return;
+    const row = tops.indexOf(sel.offsetTop);
+    g.scrollTop = row > 0 ? tops[row - 1] - tops[0] : 0;
+  };
+  S1.screen({ screen: 'S06', top, body, foot, after: emojiInView });
+})();
+</script>
+</body>
+</html>

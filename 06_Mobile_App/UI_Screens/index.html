@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plix · The pile · design board</title>
+<!-- Phase 06 · Direction A "The pile" (picked by Mikky 2026-11-05). Design board: S10, S12 and S30 in every state, light and dark, 360 and 412 dp.
+     Frames are static. Each frame asks its screen for a height (640–780 at 360 dp, 732–915 at 412 dp; up to 24 dp shorter only when nothing in range is clear of the floating bar) where no text sits under Scan or the nav,
+     or is cut by an edge (see fitFrame in _shared/app.js). The old A/B/C comparison is in index-directions.html. -->
+<link rel="stylesheet" href="../../03_Brand_Identity/shared/design-system/css/fonts.css">
+<link rel="stylesheet" href="_shared/emoji.css">
+<link rel="stylesheet" href="../../03_Brand_Identity/shared/design-system/css/tokens.css">
+<link rel="stylesheet" href="../../03_Brand_Identity/shared/design-system/css/components.css">
+<style>
+  html, body { margin: 0; background: var(--plix-surface-container-low); color: var(--plix-ink); font-family: var(--plix-font-sans); }
+  body { overflow-x: hidden; }
+  .wrap { max-width: calc(var(--plix-space-14) * 23); margin: 0 auto; padding: var(--plix-space-10) var(--plix-inset-screen) var(--plix-space-14); }
+  h1 { margin: 0; font: var(--plix-type-display-small-weight) var(--plix-type-display-small-size)/var(--plix-type-display-small-line) var(--plix-font-sans); letter-spacing: var(--plix-type-display-small-tracking); }
+  .lede { margin: var(--plix-space-4) 0 0; max-width: 64ch; color: var(--plix-ink-muted); font: var(--plix-type-body-large-weight) var(--plix-type-body-large-size)/var(--plix-type-body-large-line) var(--plix-font-sans); }
+  .jump { display: flex; flex-wrap: wrap; gap: 0 var(--plix-space-2); margin: var(--plix-space-6) 0 0 calc(var(--plix-button-text-padding-x) * -1); }
+  .screen { margin-top: var(--plix-space-14); scroll-margin-top: var(--plix-space-8); }
+  .screen__title { margin: 0; font: var(--plix-type-headline-large-weight) var(--plix-type-headline-large-size)/var(--plix-type-headline-large-line) var(--plix-font-sans); }
+  .screen__note { margin: var(--plix-space-2) 0 0; max-width: 72ch; color: var(--plix-ink-muted); font: var(--plix-type-body-medium-weight) var(--plix-type-body-medium-size)/var(--plix-type-body-medium-line) var(--plix-font-sans); }
+  .state { margin-top: var(--plix-space-10); padding-top: var(--plix-space-6); box-shadow: inset 0 var(--plix-border-hairline) 0 var(--plix-line); }
+  .state__name { margin: 0; font: var(--plix-type-title-large-weight) var(--plix-type-title-large-size)/var(--plix-type-title-large-line) var(--plix-font-sans); }
+  .state__note { margin: var(--plix-space-1) 0 0; max-width: 72ch; color: var(--plix-ink-muted); font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); }
+  .frames { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--plix-space-8) var(--plix-space-7); margin-top: var(--plix-space-6); }
+  .frame { margin: 0; display: grid; gap: var(--plix-space-3); }
+  .frame__box { --s: 0.7; position: relative; width: calc(var(--w) * var(--s)); height: calc(var(--h) * var(--s)); border-radius: calc(var(--plix-radius-3xl) * var(--s) * 1.4);
+    overflow: hidden; background: var(--plix-background); box-shadow: 0 0 0 var(--plix-border-hairline) var(--plix-line-strong); }
+  .frame iframe { position: absolute; top: 0; left: 0; border: 0; transform: scale(var(--s)); transform-origin: 0 0; pointer-events: none; }
+  .frame figcaption { color: var(--plix-ink-muted); font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); font-variant-numeric: tabular-nums; }
+  .foot { margin-top: var(--plix-space-14); max-width: 72ch; color: var(--plix-ink-muted); font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); }
+  .foot a, .lede a { color: var(--plix-primary); }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1>The pile</h1>
+  <p class="lede">Library, Document and Explore in every state, light and dark, at 360 and 412 dp. Every document is a pile of its real pages that gets thicker after each class. All data is made up for the demo.</p>
+  <nav class="jump" aria-label="Jump to screen"><a class="px-btn px-btn--text px-sl px-focusable" href="#s10">S10 Library</a><a class="px-btn px-btn--text px-sl px-focusable" href="#s12">S12 Document</a><a class="px-btn px-btn--text px-sl px-focusable" href="#s30">S30 Explore</a></nav>
+  <div data-board></div>
+  <p class="foot">Frames are static designs. The nav bar and Scan button are one shared component (_shared/nav.js + nav.css): the floating white capsule picked in _nav-round (E1 edge, G1 lens, M1 slide, Phosphor icons). The earlier comparison of all three directions is in <a href="index-directions.html">index-directions.html</a>.</p>
+</main>
+<script>
+  const SCREENS = [
+    { id: 's10', path: 'S10-library/a-pile.html', title: 'S10 Library · Documents', note: 'Tab root. Big two-per-row piles: each document is its first page on top of sheets that add up with its page count.' },
+    { id: 's12', path: 'S12-document/a-pile.html', title: 'S12 Document', note: 'The signature screen. Newest class first, so the pages added after a class land on top. Add pages offers Scan or Import.' },
+    { id: 's30', path: 'S30-explore/a-pile.html', title: 'S30 Explore', note: 'Search, then the Fresher shelf, For you, Popular this week and New. Works without an account.' }
+  ];
+  const STATES = [
+    { q: 'state=populated', name: 'Populated', note: { s10: 'Eight documents, three folders, one waiting to back up further down.', s12: 'MTH 101 notes: 46 pages from 12 classes.', s30: 'A signed-in student who finished their picks.' } },
+    { q: 'state=empty', name: 'Empty', note: { s10: 'First launch: nothing scanned yet.', s12: 'The first document, just saved: one page, one sheet.', s30: 'Nobody from the student’s courses has shared yet. Popular across Plix still shows.' } },
+    { q: 'state=guest', name: 'Guest', note: { s10: 'No account: the backup offer appears once there are three documents. No sync states.', s12: 'No account: no backup state. Publish and Send ask to sign in.', s30: 'No account needed. Picks were skipped, so the finish card shows.' } },
+    { q: 'state=loading', name: 'Loading', note: { s10: 'Skeletons at the real size of the piles.', s12: 'Skeletons for the pile, the count and the pages.', s30: 'Skeleton shelves.' } },
+    { q: 'state=offline', name: 'Offline', note: { s10: 'Neutral banner that says what still works. The newest document waits to back up.', s12: 'Send needs a connection, so it is off. Publish still queues.', s30: 'Search needs the internet. The banner says the Library still works.' } },
+    { q: 'state=error', name: 'Error', note: { s10: 'Backup failed for some documents, with Retry.', s12: 'This document didn’t back up. The pages are safe on the phone.', s30: 'Explore couldn’t load.' } },
+    { q: 'data=worst', name: 'Worst-case data', note: { s10: 'A 300-page Yoruba title, a 212-page English title, Chinese, Arabic and Hindi titles, a one-letter title, a long folder name, counts of 99,999.', s12: 'The 300-page Yoruba document: 86 classes, live, helped 99,999 students, backup failed.', s30: 'A 40-character handle, long university names, 0, 1 and 99,999 counts, non-Latin titles.' } },
+    { q: 'state=populated&scroll=end', name: 'End of the list', end: true, note: { s10: 'Scrolled to the bottom: Scan has shrunk and the last row clears it.', s12: 'Scrolled to the oldest class: page 1 clears Add pages.', s30: 'Scrolled to the bottom: the last shelf clears Scan.' } }
+  ];
+  const SIZES = [{ w: 360, min: 640, max: 780 }, { w: 412, min: 732, max: 915 }];
+  const THEMES = [['light', 'Light'], ['dark', 'Dark']];
+  let n = 0;
+  const frames = [];
+  document.querySelector('[data-board]').innerHTML = SCREENS.map((sc) => `<section class="screen" id="${sc.id}" aria-labelledby="h-${sc.id}">
+    <h2 class="screen__title" id="h-${sc.id}">${sc.title}</h2><p class="screen__note">${sc.note}</p>
+    ${STATES.map((st) => `<div class="state"><h3 class="state__name">${st.name}</h3><p class="state__note">${st.note[sc.id]}</p><div class="frames">
+      ${SIZES.map((z) => THEMES.map(([t, tl]) => {
+        const id = `f${n++}`;
+        const src = `${sc.path}?theme=${t}&${st.q}&fit=${z.min}-${z.max}&fid=${id}`;
+        frames.push({ id, w: z.w, h: z.max });
+        return `<figure class="frame"><div class="frame__box" id="${id}" style="--w:${z.w}px;--h:${z.max}px"><iframe src="${src}" width="${z.w}" height="${z.max}" title="${sc.title}, ${st.name}, ${z.w} dp, ${tl}" loading="lazy" tabindex="-1"></iframe></div>
+          <figcaption data-cap="${id}">${z.w} × ${z.max} dp · ${tl}</figcaption></figure>`;
+      }).join('')).join('')}</div></div>`).join('')}</section>`).join('');
+
+  // each frame reports the height where nothing readable sits under Scan or the nav
+  addEventListener('message', (e) => {
+    const m = e.data; if (!m || !m.plixFit || !m.id) return;
+    const box = document.getElementById(m.id); if (!box) return;
+    box.style.setProperty('--h', `${m.plixFit.h}px`);
+    box.querySelector('iframe').height = m.plixFit.h;
+    const cap = document.querySelector(`[data-cap="${m.id}"]`);
+    cap.textContent = cap.textContent.replace(/× \d+/, `× ${m.plixFit.h}`);
+  });
+  // scale: four frames per row on a wide screen, fewer as it narrows, never sideways scroll
+  function scale() {
+    const W = document.querySelector('.wrap').clientWidth - 32;
+    const gap = 28, row = 360 * 2 + 412 * 2;
+    let s = Math.min(0.7, (W - gap * 3) / row);
+    if (s < 0.45) s = Math.min(0.7, (W - gap) / (412 * 2));
+    if (s < 0.45) s = Math.min(1, W / 412);
+    document.querySelectorAll('.frame__box').forEach((b) => b.style.setProperty('--s', s.toFixed(3)));
+  }
+  scale(); addEventListener('resize', scale);
+</script>
+</body>
+</html>

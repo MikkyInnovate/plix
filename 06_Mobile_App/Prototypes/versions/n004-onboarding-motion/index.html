@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Onboarding motion · n004</title>
+<!-- Plix · feedback n004 · three step-to-step transitions for first-run onboarding (S02 → S03 → S04). Prototype only: proto.js, the screens and _shared are untouched.
+     The phone reuses the real screen pages: each one is loaded in a hidden frame and its rendered top bar, content and footer are cloned in here. -->
+<link rel="stylesheet" href="../../../../03_Brand_Identity/shared/design-system/css/fonts.css">
+<link rel="stylesheet" href="../../../UI_Screens/_shared/emoji.css">
+<link rel="stylesheet" href="../../../../03_Brand_Identity/shared/design-system/css/tokens.css">
+<link rel="stylesheet" href="../../../../03_Brand_Identity/shared/design-system/css/components.css">
+<link rel="stylesheet" href="../../../UI_Screens/_shared/app.css">
+<link rel="stylesheet" href="../../../UI_Screens/_shared/slice-1/s1.css">
+<style>
+  html, body { height: auto; min-height: 100%; }
+  body.n4-page { margin: 0; background: var(--plix-background); color: var(--plix-ink); font-family: var(--plix-font-sans); overflow-x: hidden; }
+  .n4-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 400px; grid-template-areas: "stage controls" "stage notes"; grid-template-rows: auto 1fr; min-height: 100vh; }
+  .n4-stagecol { grid-area: stage; display: flex; align-items: center; justify-content: center; padding: var(--plix-space-8); background: var(--plix-surface-container-low); min-width: 0; }
+  .n4-controls { grid-area: controls; padding: var(--plix-space-10) var(--plix-space-9) var(--plix-space-6); }
+  .n4-notes { grid-area: notes; padding: 0 var(--plix-space-9) var(--plix-space-10); }
+  @media (min-width: 861px) { .n4-controls, .n4-notes { border-left: var(--plix-border-hairline) solid var(--plix-line); } .n4-stagecol { position: sticky; top: 0; height: 100vh; box-sizing: border-box; } }
+  @media (max-width: 860px) {
+    .n4-wrap { grid-template-columns: minmax(0, 1fr); grid-template-areas: "controls" "stage" "notes"; grid-template-rows: auto auto auto; }
+    .n4-controls { padding: var(--plix-space-8) var(--plix-space-6) var(--plix-space-6); }
+    .n4-notes { padding: var(--plix-space-8) var(--plix-space-6) var(--plix-space-10); }
+    .n4-stagecol { padding: var(--plix-space-6) var(--plix-space-6); }
+  }
+
+  /* panel */
+  .n4-h1 { margin: 0; font: var(--plix-type-headline-small-weight) var(--plix-type-headline-small-size)/var(--plix-type-headline-small-line) var(--plix-font-sans); letter-spacing: var(--plix-type-headline-small-tracking); }
+  .n4-meta { margin: var(--plix-space-2) 0 0; color: var(--plix-ink-muted); font: var(--plix-type-body-medium-weight) var(--plix-type-body-medium-size)/var(--plix-type-body-medium-line) var(--plix-font-sans); }
+  .n4-seg { margin-top: var(--plix-space-8); }
+  .n4-seg .px-seg__opt { padding: 0 var(--plix-space-3); }
+  .n4-toggles { display: grid; gap: 0; margin-top: var(--plix-space-6); }
+  .n4-toggle { display: flex; align-items: center; justify-content: space-between; gap: var(--plix-space-6); min-height: var(--plix-touch-target);
+    font: var(--plix-type-body-large-weight) var(--plix-type-body-large-size)/var(--plix-type-body-large-line) var(--plix-font-sans); }
+  .n4-toggle small { display: block; color: var(--plix-ink-muted); font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); }
+  .n4-actions { display: flex; flex-wrap: wrap; gap: var(--plix-space-4); margin-top: var(--plix-space-6); }
+  .n4-hint { margin: var(--plix-space-5) 0 0; color: var(--plix-ink-muted); font: var(--plix-type-body-medium-weight) var(--plix-type-body-medium-size)/var(--plix-type-body-medium-line) var(--plix-font-sans); }
+  .n4-vers { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--plix-space-7); }
+  .n4-ver { padding-left: var(--plix-space-6); box-shadow: inset var(--plix-border-strong) 0 0 var(--plix-line); }
+  .n4-ver.is-on { box-shadow: inset var(--plix-border-strong) 0 0 var(--plix-primary); }
+  .n4-ver h3 { margin: 0; font: var(--plix-type-title-medium-weight) var(--plix-type-title-medium-size)/var(--plix-type-title-medium-line) var(--plix-font-sans); }
+  .n4-ver p { margin: var(--plix-space-2) 0 0; font: var(--plix-type-body-medium-weight) var(--plix-type-body-medium-size)/var(--plix-type-body-medium-line) var(--plix-font-sans); text-wrap: pretty; }
+  .n4-ver p.n4-tm { color: var(--plix-ink-muted); }
+  .n4-ver b { font-weight: var(--plix-type-title-small-weight); }
+  .n4-sub { margin: var(--plix-space-10) 0 var(--plix-space-4); font: var(--plix-type-title-small-weight) var(--plix-type-title-small-size)/var(--plix-type-title-small-line) var(--plix-font-sans); color: var(--plix-ink-muted); }
+  .n4-pick { margin: 0; padding: var(--plix-space-6); border-radius: var(--plix-radius-card); background: var(--plix-surface-container-low);
+    font: var(--plix-type-body-medium-weight) var(--plix-type-body-medium-size)/var(--plix-type-body-medium-line) var(--plix-font-sans); text-wrap: pretty; }
+  .n4-pick b { font-weight: var(--plix-type-title-small-weight); }
+  .n4-all { margin: 0; padding-left: var(--plix-space-7); font: var(--plix-type-body-medium-weight) var(--plix-type-body-medium-size)/var(--plix-type-body-medium-line) var(--plix-font-sans); }
+  .n4-all li + li { margin-top: var(--plix-space-3); }
+
+  /* phone: iPhone 18 Pro screen, 402 × 874 pt (bezel and island drawn as an approximation, like device.html) */
+  .n4-fit { position: relative; flex: none; }
+  .n4-phone { position: absolute; left: 0; top: 0; width: 402px; height: 874px; padding: var(--plix-space-5); border-radius: 68px; background: var(--plix-grey-1000); transform-origin: 0 0; box-sizing: content-box;
+    box-shadow: 0 0 0 var(--plix-border-strong) var(--plix-grey-800); }
+  .n4-glass { position: relative; width: 402px; height: 874px; border-radius: 56px; overflow: hidden; background: var(--plix-background); color: var(--plix-ink); isolation: isolate;
+    --n4-k: 1; --n4-ease: cubic-bezier(0.23, 1, 0.32, 1); }
+  .n4-sbar { position: absolute; left: 0; right: 0; top: 0; height: 59px; display: grid; grid-template-columns: minmax(0, 1fr) 126px minmax(0, 1fr); align-items: center; justify-items: center; z-index: 5;
+    font: var(--plix-type-title-small-weight) var(--plix-type-title-medium-size)/1 var(--plix-font-sans); }
+  .n4-sbar__time { padding-left: var(--plix-space-6); }
+  .n4-island { width: 126px; height: 37px; border-radius: var(--plix-radius-full); background: var(--plix-grey-1000); }
+  .n4-sbar__icons { display: flex; align-items: center; gap: var(--plix-space-3); padding-right: var(--plix-space-4); }
+  .n4-sbar__icons svg { display: block; height: 12px; width: auto; }
+  .n4-home { position: absolute; left: 0; right: 0; bottom: 0; height: 34px; display: grid; place-items: center; z-index: 5; pointer-events: none; }
+  .n4-home i { width: 134px; height: 5px; border-radius: var(--plix-radius-full); background: var(--plix-ink); }
+  .n4-glass > .app-main { position: absolute; left: 0; right: 0; top: 59px; bottom: 34px; }
+  .n4-glass .s1-qbar, .n4-glass .s1-foot { position: relative; z-index: 3; }
+  .n4-stage { position: relative; flex: 1 1 auto; min-height: 0; overflow: hidden; z-index: 1; }
+  .n4-layer { position: absolute; inset: 0; }
+  .n4-layer[hidden] { display: none; }
+  .n4-layer.is-leaving { pointer-events: none; }
+  .n4-dim { position: absolute; inset: 0; background: var(--plix-scrim); opacity: 0; pointer-events: none; z-index: 2; }
+  .n4-w { display: inline-block; }
+  /* B: the dealt card */
+  .n4-layer.n4-card { background: var(--plix-background); border-radius: var(--plix-radius-sheet) var(--plix-radius-sheet) 0 0; }
+  /* chrome that holds still: only its state changes */
+  .n4-glass .px-progress__bar > i { width: 100%; transition: transform calc(var(--n4-k) * 420ms) var(--n4-ease); }
+  .n4-glass .s1-qbar > .px-iconbtn { transition: opacity calc(var(--n4-k) * 200ms) var(--n4-ease); }
+  .n4-glass .s1-qbar > .px-iconbtn.n4-off { opacity: 0; pointer-events: none; }
+  .n4-glass .s1-foot__count { transition: opacity calc(var(--n4-k) * 160ms) linear; }
+  .n4-glass .s1-foot__count.n4-off { opacity: 0; }
+  .n4-glass.n4-rm .px-progress__bar > i { transition: none; }
+  .n4-glass.n4-rm .s1-qbar > .px-iconbtn, .n4-glass.n4-rm .s1-foot__count { transition-duration: calc(var(--n4-k) * 150ms); transition-timing-function: linear; }
+  .n4-harvest { position: fixed; left: -9999px; top: 0; width: 402px; height: 781px; border: 0; visibility: hidden; }
+</style>
+</head>
+<body class="px-surface n4-page">
+<div class="n4-wrap">
+  <section class="n4-stagecol" aria-label="Phone">
+    <div class="n4-fit" id="fit">
+      <div class="n4-phone" id="phone">
+        <div class="n4-glass app" id="glass">
+          <div class="n4-sbar" aria-hidden="true">
+            <span class="n4-sbar__time plix-num">9:30</span><span class="n4-island"></span>
+            <span class="n4-sbar__icons">
+              <svg viewBox="0 0 17 11"><rect x="0" y="7" width="3" height="4" rx="1" fill="currentColor"/><rect x="4.5" y="5" width="3" height="6" rx="1" fill="currentColor"/><rect x="9" y="2.5" width="3" height="8.5" rx="1" fill="currentColor"/><rect x="13.5" y="0" width="3" height="11" rx="1" fill="currentColor"/></svg>
+              <svg viewBox="0 0 16 12"><path d="M8 11.5 5.4 8.6a3.7 3.7 0 0 1 5.2 0Zm-4.2-4.6L2.1 5a8.4 8.4 0 0 1 11.8 0l-1.7 1.9a6 6 0 0 0-8.4 0Z" fill="currentColor"/></svg>
+              <svg viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="18" height="9" rx="2" fill="currentColor"/><rect x="24.5" y="4.5" width="1.6" height="4" rx=".8" fill="currentColor" opacity=".4"/></svg>
+            </span>
+          </div>
+          <main class="app-main"><div class="s1-main" id="main"><p class="n4-hint" style="padding: var(--plix-space-10) var(--plix-inset-screen)">Loading S02, S03 and S04…</p></div></main>
+          <div class="n4-home" aria-hidden="true"><i></i></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="n4-controls">
+    <h1 class="n4-h1">Onboarding, step to step</h1>
+    <p class="n4-meta">Note n004 · three ways S02 → S03 → S04 can move. Pick a subject, tap Continue, then Back.</p>
+    <div class="px-seg px-seg--block n4-seg" role="radiogroup" aria-label="Version" id="seg"></div>
+    <div class="n4-toggles">
+      <label class="n4-toggle"><span>Slow-mo ×4<small>See the choreography</small></span><span class="px-switch"><input type="checkbox" role="switch" class="px-switch__input" id="slow" aria-label="Slow-mo ×4"><span class="px-switch__track"></span><span class="px-switch__thumb" data-tick></span></span></label>
+      <label class="n4-toggle"><span>Dark</span><span class="px-switch"><input type="checkbox" role="switch" class="px-switch__input" id="dark" aria-label="Dark"><span class="px-switch__track"></span><span class="px-switch__thumb" data-tick></span></span></label>
+      <label class="n4-toggle"><span>Reduced motion<small>Preview; the phone setting also switches it on</small></span><span class="px-switch"><input type="checkbox" role="switch" class="px-switch__input" id="rm" aria-label="Reduced motion"><span class="px-switch__track"></span><span class="px-switch__thumb" data-tick></span></span></label>
+    </div>
+    <div class="n4-actions">
+      <button type="button" class="px-btn px-btn--tonal px-sl px-focusable" id="play">Play the flow</button>
+      <button type="button" class="px-btn px-btn--text px-sl px-focusable" id="restart">Start over</button>
+    </div>
+  </div>
+
+  <div class="n4-notes">
+    <ul class="n4-vers" id="vers"></ul>
+    <h2 class="n4-sub">All three</h2>
+    <ul class="n4-all">
+      <li>The status bar, progress, Back, Skip and the Continue footer never move. Only their state changes: the bar fills, Back fades in on S03.</li>
+      <li>Back plays the same motion in reverse. Back pressed mid-way reverses from where it is. A second Continue in the first 60 % is ignored, so a double tap never skips a step.</li>
+      <li>Reduced motion: a 150 ms fade (the old step out, then the new one in, so the two never overlap). Nothing moves.</li>
+      <li>Transform, opacity and blur only, ease-out curves. The picked version's timings become DS motion tokens (a token request), not one-offs.</li>
+    </ul>
+    <h2 class="n4-sub">My pick</h2>
+    <p class="n4-pick" id="pick"></p>
+  </div>
+</div>
+<div id="harvest" aria-hidden="true"></div>
+
+<script src="../../../UI_Screens/_shared/icons.js"></script>
+<script>
+(() => {
+  'use strict';
+  const I = window.PlixIcons;
+  const $ = (s, r = document) => r.querySelector(s);
+  const SCREENS = [
+    { id: 'S02', path: 'S02-studying/index.html', pct: 33 },
+    { id: 'S03', path: 'S03-looking-for/index.html', pct: 67 },
+    { id: 'S04', path: 'S04-university/index.html', pct: 100 },
+  ];
+  const ROOT = '../../../UI_Screens/';
+  const EO = 'cubic-bezier(0.23, 1, 0.32, 1)';      // strong ease-out (enter and exit)
+  const IO = 'cubic-bezier(0.77, 0, 0.175, 1)';     // on-screen move
+  const DRAWER = 'cubic-bezier(0.32, 0.72, 0, 1)';  // iOS sheet curve
+
+  const VERSIONS = {
+    A: { name: 'A · Hold the frame', short: 'A · Hold',
+      idea: 'Everything around the question stays put; only the question changes. The old content lifts away together, then the new art and title rise, the subtitle follows, then the options, each a little later and a little shorter.',
+      tm: 'Exit 120 ms, 12 px up, all at once. Enter from 60 ms, before the old has quite gone: art and title (22 px, 340 ms), subtitle at 100 ms, options from 140 ms, 24 / 18 / 14 ms apart (gaps shrink). Done by ~450 ms, strong ease-out. Back mirrors it downward.',
+      fl: 'Flutter: a fixed Scaffold (top bar + footer) around an AnimatedSwitcher keyed by step; the child runs one AnimationController with an Interval per block (SlideTransition + FadeTransition). No package.' },
+    B: { name: 'B · Deal the card', short: 'B · Card',
+      idea: 'Continue deals the next question up from behind the footer while the current one sinks back and dims under it, like an iOS card. Back drops the card and the step behind comes forward.',
+      tm: 'In 440 ms on the iOS sheet curve (0.32, 0.72, 0, 1): the card rises the full height, the step behind scales to 93 % under a scrim that peaks mid-way. Back 340 ms.',
+      fl: 'Flutter: a nested Navigator between the fixed top bar and footer with a PageRouteBuilder: SlideTransition (0, 1 → 0) on animation, ScaleTransition 1 → 0.93 + a scrim on secondaryAnimation.' },
+    C: { name: 'C · Rewrite the question', short: 'C · Rewrite',
+      idea: 'The title rewrites itself. Words both questions share (“What are you”) hold still; the old words blur out and the new ones blur in word by word. Art, subtitle and options cross-fade under a short blur.',
+      tm: 'Old words out 200 ms (6 px blur, 18 ms apart); new words in from 90 ms, 35 ms apart, 300 ms each. Art 8 px blur, subtitle and options 4 px, options land at ~430 ms.',
+      fl: 'Flutter: an AnimatedSwitcher per slot with a FadeTransition + ImageFiltered blur builder; the title is a Wrap of words, each in its own AnimatedSwitcher keyed by its text, so shared words keep their key and never move.' },
+  };
+  const PICK = '<b>C, Rewrite the question.</b> It answers “too basic” with an idea the person reads, not a movement they watch: the question itself changes, which is exactly what happens on these screens, and the shared “What are you” makes S02 → S03 feel like one sentence continuing. It stays calm (no big travel) and fits the quiet, type-led UI. A is the safe fallback and the cheapest on budget Android; on low-end phones C can drop its blur and becomes A-like fades. B reads as modal depth, which these steps aren’t, so I’d skip it.';
+
+  // ---------- state ----------
+  const S = { ver: 'A', dark: false, slow: false, rmPreview: false, cur: 0, picks: { S02: [], S03: [] } };
+  try { const s = JSON.parse(localStorage.getItem('n4') || '{}'); if (s.ver in VERSIONS) S.ver = s.ver; S.dark = !!s.dark; } catch (e) { /* per-viewer convenience only */ }
+  const save = () => { try { localStorage.setItem('n4', JSON.stringify({ ver: S.ver, dark: S.dark })); } catch (e) { /* ignore */ } };
+  const K = () => (S.slow ? 4 : 1);
+  const RM = () => S.rmPreview || matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const glass = $('#glass'), main = $('#main');
+  let stage, layers = [], qbar, fill, bar, back, skip, foot, count, cont, dim, scale = 1;
+
+  // ---------- harvest the real pages ----------
+  function load(theme) {
+    const box = $('#harvest'); box.innerHTML = '';
+    return Promise.all(SCREENS.map((s) => new Promise((res, rej) => {
+      const f = document.createElement('iframe');
+      f.className = 'n4-harvest'; f.tabIndex = -1; f.title = '';
+      f.src = `${ROOT}${s.path}?proto=1&theme=${theme}`;
+      box.append(f);
+      const t0 = performance.now();
+      const poll = () => {
+        let w; try { w = f.contentWindow; } catch (e) { w = null; }
+        if (w && w.__s1Ready && w.document.querySelector('.s1-scroll')) return res(w.document);
+        if (performance.now() - t0 > 15000) return rej(new Error(`${s.id} did not load`));
+        setTimeout(poll, 50);
+      };
+      f.addEventListener('load', poll);
+    })));
+  }
+  const words = (el) => { const t = el.textContent.trim().split(/\s+/); el.innerHTML = t.map((w) => `<span class="n4-w">${w.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</span>`).join(' '); };
+
+  async function build() {
+    const theme = S.dark ? 'dark' : 'light';
+    const docs = await load(theme);
+    if ((S.dark ? 'dark' : 'light') !== theme) return; // toggled again while loading
+    settleNow();
+    document.documentElement.dataset.theme = theme;
+    const qb = docs[1].querySelector('.s1-qbar').outerHTML;   // S03's bar: Back, progress, Skip
+    const ft = docs[0].querySelector('.s1-foot').outerHTML;   // S02's footer: count + Continue
+    main.innerHTML = `${qb}<div class="n4-stage" id="stage"><div class="n4-dim"></div></div>${ft}`;
+    stage = $('#stage'); dim = $('.n4-dim', stage);
+    qbar = $('.s1-qbar', main); bar = $('.px-progress__bar', qbar); fill = $('i', bar);
+    back = $('.px-iconbtn', qbar); skip = $('.px-btn--text', qbar);
+    foot = $('.s1-foot', main); count = $('.s1-foot__count', foot); cont = $('.px-btn--filled', foot);
+    layers = docs.map((d, i) => {
+      const L = document.createElement('div');
+      L.className = 's1-scroll n4-layer'; L.tabIndex = -1; L.dataset.i = i;
+      L.innerHTML = d.querySelector('.s1-scroll').innerHTML;
+      L.hidden = i !== S.cur;
+      words(L.querySelector('.s1-title'));
+      stage.append(L);
+      return L;
+    });
+    renderPicks(); chrome(S.cur, true);
+  }
+
+  // ---------- the screens' own behaviour (as wire.js does it) ----------
+  const OPT = { 'Past questions': 'pq', 'Lecture notes': 'note', 'Textbooks': 'book', 'Study materials': 'files' };
+  function renderPicks() {
+    const L0 = layers[0], L1 = layers[1]; if (!L0) return;
+    const p = S.picks.S02, full = p.length >= 3;
+    L0.querySelectorAll('.px-chip').forEach((c) => {
+      const label = c.textContent.trim(), on = p.includes(label);
+      c.setAttribute('aria-pressed', on);
+      c.querySelector('svg')?.remove();
+      if (on) c.insertAdjacentHTML('afterbegin', I.tick);
+      c.classList.toggle('s1-chip-dim', full && !on);
+      if (full && !on) c.setAttribute('aria-disabled', 'true'); else c.removeAttribute('aria-disabled');
+    });
+    const lab = L0.querySelector('.s1-sec .s1-label'); if (lab) lab.textContent = full ? 'That’s 3. Remove one to pick another.' : 'Popular';
+    L1.querySelectorAll('.s1-opt').forEach((r) => {
+      const label = r.querySelector('.px-row__title').textContent.trim(), on = S.picks.S03.includes(label), ic = OPT[label];
+      r.classList.toggle('is-selected', on); r.setAttribute('aria-checked', on);
+      r.querySelector('.px-row__lead').innerHTML = I[on ? ic + 'Fill' : ic] || I[ic];
+      r.querySelector('.px-row__trail').innerHTML = on ? `<span class="px-row__check">${I.tick}</span>` : '<span class="s1-opt__box" aria-hidden="true"></span>';
+    });
+  }
+  function chrome(i, instant) {
+    if (instant) fill.style.transition = 'none';
+    fill.style.transform = `translateX(${SCREENS[i].pct - 100}%)`;
+    bar.setAttribute('aria-valuenow', SCREENS[i].pct); bar.setAttribute('aria-label', `Question ${i + 1} of 3`);
+    back.classList.toggle('n4-off', i === 0); back.tabIndex = i === 0 ? -1 : 0;
+    if (i === 0) back.setAttribute('aria-hidden', 'true'); else back.removeAttribute('aria-hidden');
+    back.setAttribute('aria-label', i ? `Back to question ${i}` : 'Back');
+    const n = i === 0 ? S.picks.S02.length : 0;
+    if (n) count.innerHTML = `<b class="plix-num">${n}</b> of 3 picked`;
+    count.classList.toggle('n4-off', !n);
+    cont.disabled = !(i === 0 ? S.picks.S02.length : i === 1 ? S.picks.S03.length : 0);
+    if (instant) { fill.getBoundingClientRect(); fill.style.transition = ''; }
+  }
+
+  glass.addEventListener('click', (e) => {
+    const t = e.target.closest('button'); if (!t || !main.contains(t)) return;
+    if (t === back) return go(-1);
+    if (t === skip) return go(1);
+    if (t === cont) return t.disabled ? null : go(1);
+    const L = t.closest('.n4-layer'); if (!L || L.classList.contains('is-leaving')) return;
+    if (t.classList.contains('px-chip')) {
+      const label = t.textContent.trim(), p = S.picks.S02;
+      if (p.includes(label)) p.splice(p.indexOf(label), 1); else if (p.length < 3) p.push(label); else return;
+      renderPicks(); if (S.cur === 0) chrome(0);
+    } else if (t.classList.contains('s1-opt')) {
+      const label = t.querySelector('.px-row__title').textContent.trim(), p = S.picks.S03;
+      if (p.includes(label)) p.splice(p.indexOf(label), 1); else p.push(label);
+      renderPicks(); if (S.cur === 1) chrome(1);
+    }
+  });
+  glass.addEventListener('input', (e) => { // S02 search filters the chips
+    if (!e.target.matches('input[type="search"]') || !layers[0]?.contains(e.target)) return;
+    const q = e.target.value.trim().toLowerCase();
+    layers[0].querySelectorAll('.s1-sec .px-chip').forEach((c) => { c.hidden = !!q && !c.textContent.toLowerCase().includes(q); });
+  });
+
+  // ---------- the three transitions ----------
+  const an = (el, kf, o = {}) => el.animate(kf, { duration: (o.d || 300) * K(), delay: (o.delay || 0) * K(), easing: o.ease || EO, fill: 'both' });
+  function blocks(L) {
+    const q = L.querySelector('.s1-q');
+    const art = q.querySelector('.s1-q__art'), title = q.querySelector('.s1-title'), lede = q.querySelector('.s1-lede');
+    const items = [...q.children].filter((x) => x !== art && x !== title && x !== lede);
+    [...L.children].forEach((x) => { if (x === q || x.classList.contains('s1-end')) return; if (x.classList.contains('s1-opts')) items.push(...x.children); else items.push(x); });
+    return { art, title, lede, items };
+  }
+  const lcs = (a, b) => {
+    const dp = Array.from({ length: a.length + 1 }, () => Array(b.length + 1).fill(0));
+    for (let i = a.length - 1; i >= 0; i--) for (let j = b.length - 1; j >= 0; j--) dp[i][j] = a[i] === b[j] ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
+    const out = []; let i = 0, j = 0;
+    while (i < a.length && j < b.length) { if (a[i] === b[j]) { out.push([i, j]); i++; j++; } else if (dp[i + 1][j] >= dp[i][j + 1]) i++; else j++; }
+    return out;
+  };
+  const FX = {
+    // A: chrome holds, content relays. Old exits together; new arrives title-first, gaps shrink.
+    A(Lo, Ln, dir) {
+      const o = blocks(Lo), n = blocks(Ln), out = [];
+      [o.art, o.title, o.lede, ...o.items].filter(Boolean).forEach((el) => out.push(an(el, [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: `translateY(${-dir * 12}px)` }], { d: 120 })));
+      if (n.art) out.push(an(n.art, [{ opacity: 0, transform: `translateY(${dir * 8}px) scale(0.96)` }, { opacity: 1, transform: 'none' }], { d: 300, delay: 50 }));
+      out.push(an(n.title, [{ opacity: 0, transform: `translateY(${dir * 22}px)` }, { opacity: 1, transform: 'none' }], { d: 340, delay: 60 }));
+      out.push(an(n.lede, [{ opacity: 0, transform: `translateY(${dir * 16}px)` }, { opacity: 1, transform: 'none' }], { d: 320, delay: 100 }));
+      const GAP = [0, 24, 42, 56, 66, 72];
+      n.items.forEach((el, i) => out.push(an(el, [{ opacity: 0, transform: `translateY(${dir * 12}px)` }, { opacity: 1, transform: 'none' }], { d: 240, delay: 140 + GAP[Math.min(i, GAP.length - 1)] })));
+      return out;
+    },
+    // B: depth. Forward: the new step is a card rising over the old, which sinks back and dims. Back: the card drops away.
+    B(Lo, Ln, dir) {
+      const top = dir > 0 ? Ln : Lo, under = dir > 0 ? Lo : Ln, out = [];
+      top.classList.add('n4-card'); top.style.zIndex = 3; under.style.zIndex = 1;
+      const peak = S.dark ? 0.55 : 0.14, D = dir > 0 ? 440 : 340;
+      const sink = [{ transform: 'none' }, { transform: 'scale(0.93)' }], card = [{ transform: 'translateY(100%)' }, { transform: 'none' }];
+      under.style.transformOrigin = '50% 0';
+      out.push(an(top, dir > 0 ? card : card.slice().reverse(), { d: D, ease: DRAWER }));
+      out.push(an(under, dir > 0 ? sink : sink.slice().reverse(), { d: D, ease: DRAWER }));
+      out.push(an(dim, [{ opacity: 0 }, { opacity: peak, offset: dir > 0 ? 0.45 : 0.55 }, { opacity: 0 }], { d: D, ease: 'linear' }));
+      return out;
+    },
+    // C: the question rewrites itself. Shared words hold; the rest blur across.
+    C(Lo, Ln, dir) {
+      const o = blocks(Lo), n = blocks(Ln), out = [];
+      const ow = [...o.title.children], nw = [...n.title.children], key = (w) => w.textContent.toLowerCase();
+      const pairs = lcs(ow.map(key), nw.map(key)), mo = new Set(pairs.map((p) => p[0])), mn = new Set(pairs.map((p) => p[1]));
+      pairs.forEach(([i, j]) => {
+        const a = ow[i].getBoundingClientRect(), b = nw[j].getBoundingClientRect();
+        const dx = (a.left - b.left) / scale, dy = (a.top - b.top) / scale;
+        out.push(an(ow[i], [{ opacity: 0 }, { opacity: 0 }], { d: 440 }));
+        if (Math.abs(dx) > 0.5 || Math.abs(dy) > 0.5) out.push(an(nw[j], [{ transform: `translate(${dx}px, ${dy}px)` }, { transform: 'none' }], { d: 380, ease: IO }));
+      });
+      ow.filter((w, i) => !mo.has(i)).forEach((w, k) => out.push(an(w, [{ opacity: 1, filter: 'blur(0px)', transform: 'none' }, { opacity: 0, filter: 'blur(6px)', transform: `translateY(${-dir * 6}px)` }], { d: 200, delay: k * 18 })));
+      nw.filter((w, j) => !mn.has(j)).forEach((w, k) => out.push(an(w, [{ opacity: 0, filter: 'blur(6px)', transform: `translateY(${dir * 8}px)` }, { opacity: 1, filter: 'blur(0px)', transform: 'none' }], { d: 300, delay: 90 + k * 35 })));
+      const xOut = (el, blur, d) => el && out.push(an(el, [{ opacity: 1, filter: 'blur(0px)' }, { opacity: 0, filter: `blur(${blur}px)` }], { d }));
+      const xIn = (el, blur, d, delay, y = 0) => el && out.push(an(el, [{ opacity: 0, filter: `blur(${blur}px)`, transform: `translateY(${dir * y}px) scale(${y ? 1 : 0.96})` }, { opacity: 1, filter: 'blur(0px)', transform: 'none' }], { d, delay }));
+      xOut(o.art, 8, 200); xIn(n.art, 8, 320, 60);
+      xOut(o.lede, 4, 180); xIn(n.lede, 4, 280, 130, 4);
+      o.items.forEach((el) => xOut(el, 4, 160)); n.items.forEach((el) => xIn(el, 4, 260, 170, 6));
+      return out;
+    },
+    RM(Lo, Ln) {
+      return [an(Lo, [{ opacity: 1 }, { opacity: 0 }], { d: 75, ease: 'linear' }), an(Ln, [{ opacity: 0 }, { opacity: 1 }], { d: 75, delay: 75, ease: 'linear' })]; // 150 ms in all; out then in, so two screens never overlap
+    },
+  };
+
+  // ---------- the engine: one transition at a time, reversible mid-flight ----------
+  let T = null;
+  function go(dir) {
+    if (!stage) return;
+    if (T) {
+      if (dir === -T.dir) return reverse();
+      if (performance.now() - T.t0 < 0.6 * T.total) return; // double tap: ignored
+      settleNow();
+    }
+    const from = S.cur, to = from + dir;
+    if (to < 0 || to >= SCREENS.length) return;
+    const Lo = layers[from], Ln = layers[to];
+    Ln.hidden = false; Ln.scrollTop = 0; Lo.classList.add('is-leaving'); Ln.classList.remove('is-leaving');
+    Lo.style.zIndex = 1; Ln.style.zIndex = 3;
+    scale = $('#phone').getBoundingClientRect().width / $('#phone').offsetWidth;
+    const anims = (RM() ? FX.RM : FX[S.ver])(Lo, Ln, dir);
+    const total = Math.max(...anims.map((a) => { const t = a.effect.getComputedTiming(); return t.delay + t.activeDuration; }));
+    T = { from, to, dir, anims, total, t0: performance.now(), gen: 0 };
+    S.cur = to; chrome(to);
+    watch(T);
+  }
+  function reverse() {
+    const t = T; t.gen++;
+    t.anims.forEach((a) => a.reverse());
+    [t.from, t.to] = [t.to, t.from]; t.dir = -t.dir; t.t0 = performance.now();
+    layers[t.from].classList.add('is-leaving'); layers[t.to].classList.remove('is-leaving');
+    S.cur = t.to; chrome(t.to);
+    watch(t);
+  }
+  async function watch(t) {
+    for (;;) {
+      const g = t.gen;
+      await Promise.all(t.anims.map((a) => a.finished.catch(() => {})));
+      if (T !== t) return;
+      if (g === t.gen) break;
+    }
+    settle(t);
+  }
+  function settle(t) {
+    t.anims.forEach((a) => a.cancel());
+    layers.forEach((L, i) => { L.hidden = i !== t.to; L.classList.remove('is-leaving', 'n4-card'); L.style.zIndex = ''; L.style.transformOrigin = ''; });
+    if (T === t) T = null;
+  }
+  function settleNow() { if (T) { const t = T; t.anims.forEach((a) => a.finish()); settle(t); } }
+
+  // ---------- panel ----------
+  const seg = $('#seg');
+  seg.innerHTML = Object.entries(VERSIONS).map(([k, v]) => `<button type="button" class="px-seg__opt px-sl px-focusable" role="radio" aria-checked="${k === S.ver}" data-v="${k}">${I.tick}<span>${v.short}</span></button>`).join('');
+  const renderVers = () => {
+    $('#vers').innerHTML = Object.entries(VERSIONS).map(([k, v]) => `<li class="n4-ver ${k === S.ver ? 'is-on' : ''}"><h3>${v.name}</h3><p>${v.idea}</p><p class="n4-tm">${v.tm}</p><p class="n4-tm">${v.fl}</p></li>`).join('');
+    seg.querySelectorAll('.px-seg__opt').forEach((b) => b.setAttribute('aria-checked', b.dataset.v === S.ver));
+  };
+  seg.addEventListener('click', (e) => { const b = e.target.closest('[data-v]'); if (!b) return; settleNow(); S.ver = b.dataset.v; save(); renderVers(); });
+  seg.addEventListener('keydown', (e) => {
+    const ks = Object.keys(VERSIONS), i = ks.indexOf(S.ver), d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return;
+    e.preventDefault(); settleNow(); S.ver = ks[(i + d + ks.length) % ks.length]; save(); renderVers(); seg.querySelector(`[data-v="${S.ver}"]`).focus();
+  });
+  document.querySelectorAll('[data-tick]').forEach((t) => { t.innerHTML = I.tick; });
+  $('#pick').innerHTML = PICK;
+  const slow = $('#slow'), dark = $('#dark'), rm = $('#rm');
+  dark.checked = S.dark;
+  slow.addEventListener('change', () => { settleNow(); S.slow = slow.checked; glass.style.setProperty('--n4-k', K()); });
+  rm.addEventListener('change', () => { settleNow(); S.rmPreview = rm.checked; glass.classList.toggle('n4-rm', RM()); });
+  glass.classList.toggle('n4-rm', RM());
+  matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', () => { settleNow(); glass.classList.toggle('n4-rm', RM()); });
+  dark.addEventListener('change', () => { S.dark = dark.checked; save(); build().catch(fail); });
+  $('#restart').addEventListener('click', () => { stopPlay(); settleNow(); S.cur = 0; S.picks = { S02: [], S03: [] }; layers.forEach((L, i) => { L.hidden = i !== 0; L.scrollTop = 0; }); renderPicks(); chrome(0, true); });
+  let playing = 0;
+  const stopPlay = () => { playing++; };
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  $('#play').addEventListener('click', async () => {
+    const me = ++playing;
+    settleNow(); S.cur = 0; layers.forEach((L, i) => { L.hidden = i !== 0; L.scrollTop = 0; });
+    if (!S.picks.S02.length) S.picks.S02 = ['Computer Science', 'Economics'];
+    if (!S.picks.S03.length) S.picks.S03 = ['Past questions'];
+    renderPicks(); chrome(0, true);
+    for (const d of [1, 1, -1, -1]) {
+      await wait(900 * (S.slow ? 2 : 1)); if (me !== playing) return;
+      go(d);
+      await wait((T ? T.total : 0) + 50); if (me !== playing) return;
+    }
+  });
+  const fail = (e) => { main.innerHTML = `<p class="n4-hint" style="padding: var(--plix-space-10) var(--plix-inset-screen)">The screens didn’t load (${e.message}). Reload the page.</p>`; };
+
+  // ---------- fit the phone ----------
+  const fitBox = $('#fit'), phone = $('#phone');
+  function fit() {
+    const col = fitBox.parentElement, cs = getComputedStyle(col);
+    const aw = col.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    const W = phone.offsetWidth, H = phone.offsetHeight;
+    const narrow = matchMedia('(max-width: 860px)').matches;
+    const ah = narrow ? Infinity : innerHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+    const s = Math.min(1, aw / W, ah / H);
+    phone.style.transform = `scale(${s})`; fitBox.style.width = `${W * s}px`; fitBox.style.height = `${H * s}px`;
+  }
+  addEventListener('resize', fit);
+  fit(); renderVers();
+  build().catch(fail);
+  window.__n4 = { go, get T() { return T; }, S, settleNow };
+})();
+</script>
+</body>
+</html>

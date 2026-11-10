@@ -1,0 +1,44 @@
+{
+  "preset": "og",
+  "spec": {
+    "w": 1200,
+    "h": 630,
+    "formats": [
+      "jpg",
+      "png-opaque"
+    ],
+    "budgetKB": 300,
+    "safe": [
+      0,
+      15,
+      1200,
+      600
+    ],
+    "key": [
+      285,
+      0,
+      630,
+      630
+    ],
+    "rel": "O",
+    "note": "X crops to 2:1 (centre 1200 x 600); key mark in the centre 630 x 630. W01 thumbnail aims under 100 KB"
+  },
+  "template": "../variations/A/index.html",
+  "exported": "2026-11-04T12:14:42.941Z",
+  "files": [
+    {
+      "file": "09-01-og-og@1x.jpg",
+      "format": "jpg",
+      "scale": 1,
+      "verify": "1200x630 RGB 59 KB OK",
+      "ok": true
+    },
+    {
+      "file": "09-01-og-og@2x.jpg",
+      "format": "jpg",
+      "scale": 2,
+      "verify": "2400x1260 RGB 140 KB OK",
+      "ok": true
+    }
+  ]
+}

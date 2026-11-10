@@ -1,0 +1,151 @@
+/* Plix Phase 06 · Slice 4: admin screens (A00–A04) and the ways in (E-*). Tokens only. Loads after slice-3/s3.css.
+   Admin is dense and calm: grouped list items on white, hairline dividers, neutral status chips, Orchid only on the primary
+   action, selected tabs and segments, links and badges (Orchid budget). */
+
+/* ---------- admin list ---------- */
+.s4-count { margin: 0; padding: var(--plix-space-5) var(--plix-inset-screen) var(--plix-space-2); color: var(--plix-ink-muted);
+  font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); font-variant-numeric: tabular-nums; }
+.s4-list { margin: 0; padding: 0; list-style: none; --s4-lead: var(--plix-list-row-thumb-width); }
+.s4-list--people { --s4-lead: var(--plix-space-11); }
+.s4-item { position: relative; display: grid; gap: var(--plix-space-4); padding: var(--plix-space-6) var(--plix-inset-screen); }
+.s4-item + .s4-item::before { content: ""; position: absolute; top: 0; right: 0; left: calc(var(--plix-inset-screen) + var(--s4-lead) + var(--plix-list-row-gap)); height: var(--plix-border-hairline); background: var(--plix-line); }
+.s4-item__top { display: grid; grid-template-columns: var(--s4-lead) minmax(0, 1fr) auto; gap: var(--plix-list-row-gap); align-items: start; }
+.s4-item__top > .px-iconbtn { margin: calc(var(--plix-space-4) * -1) calc(var(--plix-space-4) * -1) 0 0; }
+.s4-item__title { margin: 0; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  font: var(--plix-type-title-medium-weight) var(--plix-type-title-medium-size)/var(--plix-type-title-medium-line) var(--plix-font-sans); letter-spacing: var(--plix-type-title-medium-tracking); }
+.s4-item__meta { margin: var(--plix-space-1) 0 0; color: var(--plix-ink-muted); overflow-wrap: anywhere; font-variant-numeric: tabular-nums;
+  font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); }
+.s4-item__meta--ink { color: var(--plix-ink); }
+.s4-chips { display: flex; flex-wrap: wrap; gap: var(--plix-space-2) var(--plix-space-3); margin: 0 0 var(--plix-space-3); }
+.s4-by { display: flex; flex-wrap: wrap; align-items: center; gap: var(--plix-space-2) var(--plix-space-3); margin-top: var(--plix-space-3); color: var(--plix-ink-muted);
+  font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); }
+.s4-by .px-tag { max-width: 100%; }
+.s4-by .px-tag__h { overflow-wrap: anywhere; }
+.s4-indent { margin-left: calc(var(--s4-lead) + var(--plix-list-row-gap)); min-width: 0; }
+/* the text buttons sit on the text edge: their own padding hangs into the gutter */
+.s4-acts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--plix-space-2) var(--plix-space-1); margin-top: calc(var(--plix-space-1) * -1); }
+.s4-acts .px-btn--text:first-child { margin-left: calc(var(--plix-button-text-padding-x) * -1); }
+.s4-avatar { display: grid; justify-items: start; }
+
+/* a quiet grey inset for facts, a statement, a reported file */
+.s4-box { display: grid; gap: var(--plix-space-3); padding: var(--plix-space-5); border-radius: var(--plix-radius-card); background: var(--plix-surface-container-low); min-width: 0;
+  font: var(--plix-type-body-medium-weight) var(--plix-type-body-medium-size)/var(--plix-type-body-medium-line) var(--plix-font-sans); }
+.s4-box__head { margin: 0; font: var(--plix-type-title-small-weight) var(--plix-type-title-small-size)/var(--plix-type-title-small-line) var(--plix-font-sans); overflow-wrap: anywhere; }
+.s4-box__line { margin: 0; color: var(--plix-ink-muted); overflow-wrap: anywhere; font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); font-variant-numeric: tabular-nums; }
+.s4-kv { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--plix-space-2) var(--plix-space-5); margin: 0; }
+.s4-kv dt { color: var(--plix-ink-muted); }
+.s4-kv dd { margin: 0; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.s4-link { color: var(--plix-link); text-decoration: underline; text-underline-offset: var(--plix-space-1); overflow-wrap: anywhere; }
+.s4-quote { margin: 0; color: var(--plix-ink); overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.s4-reasons { display: grid; gap: var(--plix-space-1); margin: 0; padding: 0; list-style: none; }
+.s4-reasons li { display: flex; justify-content: space-between; gap: var(--plix-space-5); }
+.s4-reasons li > span:first-child { min-width: 0; overflow-wrap: anywhere; }
+.s4-reasons li > span:last-child { flex: none; font-variant-numeric: tabular-nums; color: var(--plix-ink-muted); }
+.s4-file { display: grid; grid-template-columns: var(--plix-space-10) minmax(0, 1fr); gap: var(--plix-space-4); align-items: start; }
+.s4-file .s3-thumb { width: var(--plix-space-10); }
+
+/* warning line: icon + words, never colour alone */
+.s4-flag { display: flex; align-items: flex-start; gap: var(--plix-space-2); margin: var(--plix-space-2) 0 0; color: var(--plix-warning); overflow-wrap: anywhere;
+  font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); }
+.s4-flag svg { flex: none; width: var(--plix-icon-sm); height: var(--plix-icon-sm); margin-top: var(--plix-space-1); }
+
+/* A03 audit rows */
+.s4-arow { width: 100%; display: grid; grid-template-columns: var(--plix-space-9) var(--plix-space-11) minmax(0, 1fr) auto; gap: var(--plix-list-row-gap); align-items: start;
+  padding: var(--plix-space-5) var(--plix-inset-screen); border: 0; background: transparent; color: inherit; text-align: start; font: inherit; cursor: pointer; position: relative; }
+.s4-arow__n { padding-top: var(--plix-space-3); color: var(--plix-ink-muted); font: var(--plix-type-title-small-weight) var(--plix-type-title-small-size)/var(--plix-type-title-small-line) var(--plix-font-sans); font-variant-numeric: tabular-nums; }
+.s4-arow__h { display: block; overflow-wrap: anywhere; font: var(--plix-type-title-small-weight) var(--plix-type-title-small-size)/var(--plix-type-title-small-line) var(--plix-font-sans); }
+.s4-arow > svg { width: var(--plix-icon-md); height: var(--plix-icon-md); margin-top: var(--plix-space-4); color: var(--plix-ink-muted); }
+.s4-alist { margin: 0; padding: 0; list-style: none; }
+.s4-alist > li + li > .s4-arow::before { content: ""; position: absolute; top: 0; right: 0; left: calc(var(--plix-inset-screen) + var(--plix-space-9) + var(--plix-space-11) + var(--plix-list-row-gap) * 2); height: var(--plix-border-hairline); background: var(--plix-line); }
+.s4-seg { padding: var(--plix-space-4) var(--plix-inset-screen) 0; }
+
+/* A03 person */
+.s4-person { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--plix-space-5); align-items: center; padding: var(--plix-space-5) var(--plix-inset-screen) 0; }
+.s4-person__h { margin: 0; overflow-wrap: anywhere; font: var(--plix-type-headline-small-weight) var(--plix-type-headline-small-size)/var(--plix-type-headline-small-line) var(--plix-font-sans); }
+.s4-person .s4-chips { margin: var(--plix-space-3) 0 0; }
+.s4-stats { padding: 0 var(--plix-inset-screen); }
+.s4-stats .px-stats { margin: 0; }
+.s4-ledger { margin: 0; padding: 0; list-style: none; }
+.s4-led { position: relative; display: grid; grid-template-columns: var(--plix-space-10) minmax(0, 1fr); gap: var(--plix-list-row-gap); align-items: start; padding: var(--plix-space-5) var(--plix-inset-screen); }
+.s4-ledger > li + li > .s4-led::before { content: ""; position: absolute; top: 0; right: 0; left: calc(var(--plix-inset-screen) + var(--plix-space-10) + var(--plix-list-row-gap)); height: var(--plix-border-hairline); background: var(--plix-line); }
+.s4-led__d { font: var(--plix-type-title-medium-weight) var(--plix-type-title-medium-size)/var(--plix-type-title-medium-line) var(--plix-font-sans); font-variant-numeric: tabular-nums; }
+.s4-led__d--minus { color: var(--plix-ink-muted); }
+.s4-led__t { margin: 0; overflow-wrap: anywhere; font: var(--plix-type-title-small-weight) var(--plix-type-title-small-size)/var(--plix-type-title-small-line) var(--plix-font-sans); }
+.s4-led .s4-acts { margin-top: var(--plix-space-1); }
+.s4-led.is-new { background: var(--plix-surface-container-low); }
+.s4-led .s4-chips { margin: var(--plix-space-3) 0 0; }
+
+/* A04 search under the tabs */
+.s4-search { padding: var(--plix-space-4) var(--plix-inset-screen) 0; }
+.s4-search .px-search { width: 100%; box-sizing: border-box; }
+
+/* sheets and dialogs over a real screen */
+.s4-sheet { max-height: calc(100% - var(--plix-space-8)); overflow: auto; box-sizing: border-box; }
+.s4-sheet-acts { position: sticky; bottom: calc(var(--plix-sheet-padding) * -1); display: grid; gap: var(--plix-space-3); margin: var(--plix-space-7) 0 calc(var(--plix-sheet-padding) * -1); padding: var(--plix-space-4) 0 var(--plix-sheet-padding); background: var(--plix-sheet-bg); }
+.s4-sheet .px-sheet__text { margin-bottom: var(--plix-space-5); overflow-wrap: anywhere; }
+.s4-sheet__group { margin: var(--plix-space-5) 0 var(--plix-space-1); color: var(--plix-ink-muted); font: var(--plix-type-title-small-weight) var(--plix-type-title-small-size)/var(--plix-type-title-small-line) var(--plix-font-sans); }
+.s4-sheet__group:first-of-type { margin-top: 0; }
+.s4-fields { display: grid; gap: var(--plix-space-6); }
+.s4-sees { display: grid; gap: var(--plix-space-1); margin-top: var(--plix-space-5); padding: var(--plix-space-5); border-radius: var(--plix-radius-card); background: var(--plix-background); }
+.s4-sees__l { color: var(--plix-ink-muted); font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); }
+.s4-sees__t { margin: 0; overflow-wrap: anywhere; }
+.s4-conseq { display: grid; gap: var(--plix-space-3); margin: var(--plix-space-5) 0 0; padding: 0; list-style: none; }
+.s4-conseq li { display: grid; grid-template-columns: var(--plix-icon-md) minmax(0, 1fr); gap: var(--plix-space-4); align-items: start; overflow-wrap: anywhere; }
+.s4-conseq svg { width: var(--plix-icon-md); height: var(--plix-icon-md); color: var(--plix-ink-muted); }
+.s4-conseq .is-warn, .s4-conseq .is-warn svg { color: var(--plix-warning); }
+
+/* A00 foot note */
+.s4-foot { margin: 0; padding: var(--plix-space-6) var(--plix-inset-screen) 0; color: var(--plix-ink-muted);
+  font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); }
+.s4-skel-row { display: grid; grid-template-columns: var(--plix-list-row-thumb-width) minmax(0, 1fr); gap: var(--plix-list-row-gap); padding: var(--plix-space-6) var(--plix-inset-screen); }
+.s4-skel-row .app-skel-page { width: var(--plix-list-row-thumb-width); height: calc(var(--plix-list-row-thumb-width) * 1.3); border-radius: var(--plix-list-row-thumb-radius); }
+.s4-skel-row .px-skel-stack { gap: var(--plix-space-4); }
+.s4-skel-btns { display: flex; gap: var(--plix-space-4); }
+.s4-skel-btns .px-skel { width: var(--plix-space-14); height: var(--plix-space-9); border-radius: var(--plix-radius-full); }
+
+/* ---------- ways in: the system UI ground, the notification card and the tap hint are core (app.css app-sys, app-notif, app-tap) since merge pass 2 ---------- */
+
+/* what Plix supplies to a system surface (launcher shortcuts, the share sheet) */
+.s4-supply { display: grid; gap: var(--plix-space-1); }
+.s4-sup { display: grid; grid-template-columns: var(--plix-space-11) minmax(0, 1fr); gap: var(--plix-space-5); align-items: start; padding: var(--plix-space-5) var(--plix-space-6); background: var(--plix-surface); border-radius: var(--plix-space-2); }
+.s4-supply > .s4-sup:first-child { border-top-left-radius: var(--plix-radius-2xl); border-top-right-radius: var(--plix-radius-2xl); }
+.s4-supply > .s4-sup:last-child { border-bottom-left-radius: var(--plix-radius-2xl); border-bottom-right-radius: var(--plix-radius-2xl); }
+.s4-sup__t { margin: 0; overflow-wrap: anywhere; font: var(--plix-type-title-small-weight) var(--plix-type-title-small-size)/var(--plix-type-title-small-line) var(--plix-font-sans); }
+.s4-sup .s4-kv { margin-top: var(--plix-space-3); font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); }
+.s4-sup__note { margin: var(--plix-space-3) 0 0; color: var(--plix-ink-muted); font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); }
+.s4-sup__off { color: var(--plix-ink-muted); }
+.s4-sup__off .s4-sup__t { color: var(--plix-ink-muted); }
+/* a launcher shortcut icon: one bitmap on a light ground, so it is pinned to light tokens in both themes */
+.s4-scut { display: grid; place-items: center; width: var(--plix-space-11); height: var(--plix-space-11); border-radius: var(--plix-radius-full); background: var(--plix-surface-container); color: var(--plix-ink); }
+.s4-scut svg { width: var(--plix-icon-md); height: var(--plix-icon-md); }
+.s4-appicon { display: block; width: var(--plix-space-11); height: var(--plix-space-11); border-radius: var(--plix-radius-full); }
+.s4-fields--gap { margin-top: var(--plix-space-5); }
+/* A04: a typed name has no person behind it, so its lead is a plain glyph, never a Tag */
+.s4-ic { display: grid; place-items: center; width: var(--plix-space-11); height: var(--plix-space-11); border-radius: var(--plix-radius-full); background: var(--plix-surface-container); color: var(--plix-ink-muted); }
+.s4-ic svg { width: var(--plix-icon-md); height: var(--plix-icon-md); }
+.s4-crow .s4-acts--row { display: flex; margin: var(--plix-space-3) 0 0; }
+.s4-cgroup { --s3-div-inset: var(--plix-inset-screen); }
+span.s4-item__meta { display: block; }
+.s4-crow { background: transparent; }
+/* a multi-line field drawn as wrapping text (the prototype swaps in a textarea) */
+.s4-sees-field { margin-top: var(--plix-space-5); }
+.s4-area { height: auto; min-height: var(--plix-space-12); align-items: flex-start; padding-top: var(--plix-space-5); padding-bottom: var(--plix-space-5); overflow-wrap: anywhere; white-space: normal; }
+
+/* ---------- review fixes (UI_Review-slice-4) ---------- */
+/* the audit trail: who changed it and when, on everything an admin changed */
+.s4-audit { display: flex; align-items: flex-start; gap: var(--plix-space-2); margin: var(--plix-space-3) 0 0; color: var(--plix-ink); overflow-wrap: anywhere;
+  font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); font-variant-numeric: tabular-nums; }
+.s4-audit svg { flex: none; width: var(--plix-icon-sm); height: var(--plix-icon-sm); margin-top: var(--plix-space-1); color: var(--plix-ink-muted); }
+/* Orchid budget: one tonal action per card; the other actions are ink text buttons */
+/* links inside the grey boxes keep a 48 dp target without growing the line */
+.s4-link { position: relative; }
+.s4-link::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: var(--plix-touch-target); transform: translateY(-50%); }
+/* a catalogue row with a Merge pill: the ⋮ sits on the title line */
+.s4-crow .px-row__trail { align-self: flex-start; }
+/* the S60 Review row on Me (admins): the takedown clock under the label */
+.s4-set-urgent { display: flex; margin-top: var(--plix-space-2); }
+.s4-sheet__line { margin: calc(var(--plix-space-3) * -1) 0 var(--plix-space-2) var(--plix-space-10); color: var(--plix-ink-muted); overflow-wrap: anywhere;
+  font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); }
+/* a push landing: the row the push named, tinted like freshly added pages (the prototype fades it after the highlight hold) */
+.s4-set-urgent { min-width: 0; }
+.s4-set-urgent .px-status { max-width: 100%; white-space: normal; text-align: start; }

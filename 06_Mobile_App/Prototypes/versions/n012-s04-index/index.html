@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>n012 · S04 letter index · 3 versions</title>
+<!-- Plix · feedback n012 (Mikky, 2026-11-08): "let's do this indexing but we need to make the interaction neeeat". An A–Z index on S04, three ways.
+     The phone shows the real S04 (UI_Screens/S04-university, untouched) with the index injected from rail.js + rail.css; s04-wire.js lets search and picks work here.
+     Refs: the iOS Contacts section index (Apple, pattern only), macOS Dock magnification (Apple, pattern only; B), Android fast-scroll thumb
+     (Google Contacts / Files, pattern only; C). Springs follow Apple's "Designing Fluid Interfaces" (WWDC 2018). Ideas, not copies. Tokens only. -->
+<link rel="stylesheet" href="../../../../03_Brand_Identity/shared/design-system/css/fonts.css">
+<link rel="stylesheet" href="../../../../03_Brand_Identity/shared/design-system/css/tokens.css">
+<link rel="stylesheet" href="../../../../03_Brand_Identity/shared/design-system/css/components.css">
+<link rel="stylesheet" href="bench.css">
+</head>
+<body class="bench">
+<div class="wrap">
+  <section class="ctl" aria-label="Controls">
+    <h1 class="b-h1">S04 · A–Z index</h1>
+    <p class="b-sub">n012 · Mikky: <q>let's do this indexing but we need to make the interaction neeeat</q>. Three ways to jump through the list. The phone is the real S04: drag the letters, scroll, type, pick.</p>
+
+    <h2 class="b-label">Version</h2>
+    <div class="vers" role="radiogroup" aria-label="Version" id="vers"></div>
+
+    <div class="row2">
+      <div><span class="seg__cap" id="cap-theme">Theme</span><div class="seg" role="radiogroup" aria-labelledby="cap-theme" id="theme"></div></div>
+      <div><span class="seg__cap" id="cap-w">Width (dp)</span><div class="seg" role="radiogroup" aria-labelledby="cap-w" id="width"></div></div>
+      <div><span class="seg__cap" id="cap-slow">Speed</span><div class="seg" role="radiogroup" aria-labelledby="cap-slow" id="slow"></div></div>
+      <div><span class="seg__cap" id="cap-rm">Reduce motion</span><div class="seg" role="radiogroup" aria-labelledby="cap-rm" id="rmseg"></div></div>
+    </div>
+  </section>
+
+  <div class="stage">
+    <div class="devbox" id="devbox"><div class="dev" id="dev"><div class="ph" id="ph"><iframe id="screen" title="S04 Which university? with the letter index"></iframe></div></div></div>
+    <p class="stage__cap" id="cap">402 × 874</p>
+    <p class="stage__cap">Mouse: press and drag on the letters. Keyboard: Tab to the index (after the search), then the arrow keys or a letter.</p>
+  </div>
+
+  <section class="notes" aria-label="Recommendation and notes">
+    <h2 class="b-label">My pick</h2>
+    <div class="rec">
+      <p><b>A, the section index.</b> It's the one you showed: the letters are always there, so people see they can jump. Sticky letters in the list tell you where you are without the rail. The bubble snaps from letter to letter with a tick, so a fast scrub still reads as clear steps.</p>
+      <p>B is the most fun to touch, but the list gliding makes it harder to stop on a letter, and swelling letters cover the row ends while you drag. C is the calmest and keeps full-width rows, but at rest there's nothing to show the list can jump.</p>
+    </div>
+    <h2 class="b-label">Notes</h2>
+    <ul class="fine">
+      <li>Only letters that exist: A B C D F G I K L M N O P R S T U W Z, from the names students say (“University of Benin” sits under B). The jump lands the first row of that letter just under the search.</li>
+      <li>A and B keep a 32 dp gutter on the right of the rows; the index's touch area is 44 dp, so it ends where the row's check ends. C keeps today's full-width rows.</li>
+      <li>The index hides while search results show, and comes back when the search is cleared.</li>
+      <li>Accessibility: the index is a vertical slider (one Tab stop, arrows, Home, End, Page Up and Down, or type a letter), read as “L, 3 universities”. Keyboard jumps don't animate.</li>
+      <li>Haptic: one light tick per new letter while dragging (Android <code>HapticFeedback.selectionClick</code>). Phones only; desktop browsers have no vibration.</li>
+      <li>Reduce motion: no swelling or springs. Jumps are instant and the bubble fades in 150 ms. B and C behave like A.</li>
+      <li>The glass bubble, lens and thumb use the nav's Liquid Glass. That's a design-system exception (glass is only allowed on the nav and Scan for now), logged in TOKEN-REQUESTS.</li>
+    </ul>
+  </section>
+</div>
+<script src="../../../UI_Screens/_shared/icons.js"></script>
+<script src="bench.js"></script>
+</body>
+</html>

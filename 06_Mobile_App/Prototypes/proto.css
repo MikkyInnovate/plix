@@ -1,0 +1,162 @@
+/* Plix prototype shell (Phase 06 Step 3). Tokens only. The shell draws no app UI of its own: it frames the screen pages, moves them,
+   and stands in for system UI Plix doesn't draw (scanner, Google account picker, Android dialogs, share sheet), each labelled as a stand-in.
+   Desktop: a centred 390 x 844 device. A phone (440 wide or less): full screen inside the safe areas, no frame. */
+
+html, body { height: 100%; margin: 0; }
+html { -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; overscroll-behavior: none; }
+body.proto-shell { overflow: hidden; background: var(--plix-surface-container); color: var(--plix-ink); font-family: var(--plix-font-sans); }
+.proto-shell button { touch-action: manipulation; -webkit-user-select: none; user-select: none; }
+
+/* ---------- desktop: the device ---------- */
+.stage { --dev-w: 390px; --dev-h: 844px; --bezel: var(--plix-space-5); --scale: 1;
+  position: fixed; inset: 0; display: grid; place-items: center; align-content: center; gap: var(--plix-space-5); }
+.device { width: var(--dev-w); height: var(--dev-h); padding: var(--bezel); border-radius: calc(var(--plix-space-11) + var(--bezel));
+  background: var(--plix-grey-900); box-shadow: 0 var(--plix-space-8) var(--plix-space-14) color-mix(in srgb, var(--plix-scrim) 18%, transparent);
+  transform: scale(var(--scale)); transform-origin: center; flex: none; }
+[data-theme="dark"] .device { background: var(--plix-grey-800); }
+.screen { position: relative; width: 100%; height: 100%; overflow: hidden; isolation: isolate; border-radius: var(--plix-space-11); /* the status bar and home indicator are inset to clear this curve, as a real phone does */
+  background: var(--plix-background); contain: strict; }
+.caption { margin: 0; color: var(--plix-ink-muted); text-align: center; font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans);
+  transform: translateY(calc((var(--scale) - 1) * var(--dev-h) / 2)); }
+
+/* ---------- pages: every screen is a frame, absolutely stacked; the router moves them ---------- */
+.pages { position: absolute; inset: 0; }
+.pg { position: absolute; inset: 0; z-index: 1; background: var(--plix-background); will-change: transform; }
+.pg.is-clear { background: transparent; }
+.pg.is-hidden { visibility: hidden; pointer-events: none; }
+.pg > iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; background: transparent; color-scheme: inherit; } /* matches the page inside, so a see-through sheet stays see-through in dark */
+.pg__dim { position: absolute; inset: 0; background: var(--plix-scrim); opacity: 0; pointer-events: none; }
+.screen.is-busy .pages { pointer-events: none; }
+
+/* the floating nav, held still while a pushed page slides in (both pages carry the same bar) */
+.navclone { position: absolute; inset: 0; z-index: 400; pointer-events: none; }
+.navclone .app-gesture i { visibility: hidden; }
+.navclone .pn-tab .pn-tip { display: none; }
+
+/* status bar and home indicator: drawn once by the shell so they never slide with a page (desktop only) */
+.sbar { position: absolute; z-index: 900; top: 0; left: 0; right: 0; height: var(--plix-space-8); display: flex; align-items: center; justify-content: space-between;
+  padding: 0 var(--plix-space-10); color: var(--plix-ink); pointer-events: none; box-sizing: border-box;
+  font: var(--plix-type-label-medium-weight) var(--plix-type-label-medium-size)/1 var(--plix-font-sans); }
+.sbar__icons { display: flex; gap: var(--plix-space-2); }
+.sbar__icons svg { width: var(--plix-icon-sm); height: var(--plix-icon-sm); }
+.sbar.is-on-dark { color: var(--plix-grey-0); }
+.hbar { position: absolute; z-index: 900; left: 0; right: 0; bottom: 0; height: var(--plix-space-6); display: grid; place-items: center; pointer-events: none; }
+.hbar i { display: block; width: 108px; height: var(--plix-space-2); border-radius: var(--plix-radius-full); background: var(--plix-ink); opacity: 0.5; }
+.hbar.is-on-dark i { background: var(--plix-grey-0); }
+
+/* ---------- the prototype's own settings (not part of Plix) ---------- */
+.dbg-corner { position: fixed; right: var(--plix-space-6); bottom: var(--plix-space-6); z-index: 5; }
+.dbg-dot { display: none; }
+.dbg { position: fixed; inset: 0; z-index: 2000; display: grid; align-items: end; justify-items: center; }
+.dbg[hidden] { display: none; }
+.dbg__scrim { position: absolute; inset: 0; background: color-mix(in srgb, var(--plix-scrim) calc(var(--plix-opacity-scrim) * 100%), transparent); animation: dbg-fade var(--plix-motion-sheet-enter-duration) linear both; }
+.dbg__panel { position: relative; width: min(100%, calc(var(--plix-space-14) * 5.5)); box-sizing: border-box; padding-bottom: calc(var(--plix-sheet-padding) + env(safe-area-inset-bottom, 0px));
+  animation: dbg-up var(--plix-motion-sheet-enter-duration) var(--plix-motion-sheet-enter-easing) both; }
+@keyframes dbg-fade { from { opacity: 0; } }
+@keyframes dbg-up { from { transform: translateY(100%); } }
+.dbg__title { margin: var(--plix-space-4) 0 0; font: var(--plix-type-headline-small-weight) var(--plix-type-headline-small-size)/var(--plix-type-headline-small-line) var(--plix-font-sans); }
+.dbg__note, .dbg__where { margin: var(--plix-space-2) 0 0; color: var(--plix-ink-muted); font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); }
+.dbg__where { margin-top: var(--plix-space-5); font-variant-numeric: tabular-nums; }
+.dbg__rows { display: grid; gap: var(--plix-space-4); margin-top: var(--plix-space-6); }
+.dbg__row { display: flex; align-items: center; justify-content: space-between; gap: var(--plix-space-5);
+  font: var(--plix-type-title-small-weight) var(--plix-type-title-small-size)/var(--plix-type-title-small-line) var(--plix-font-sans); }
+.dbg__acts { display: grid; gap: var(--plix-space-3); margin-top: var(--plix-space-7); }
+@media (prefers-reduced-motion: reduce) { .dbg__panel { animation: dbg-fade var(--plix-motion-reduced-duration) linear both; } }
+
+/* ---------- system UI stand-ins (Plix doesn't draw these; labelled so nobody mistakes them for the design) ---------- */
+.sys { position: absolute; inset: 0; z-index: 800; pointer-events: none; }
+.sys > * { pointer-events: auto; }
+.sys__label { display: inline-flex; align-items: center; gap: var(--plix-space-2); margin: 0; padding: var(--plix-space-1) var(--plix-space-4); border-radius: var(--plix-radius-full);
+  background: var(--plix-surface-container-high); color: var(--plix-ink-muted); font: var(--plix-type-label-medium-weight) var(--plix-type-label-medium-size)/var(--plix-type-label-medium-line) var(--plix-font-sans); }
+.sys__label svg { flex: none; width: var(--plix-icon-sm); height: var(--plix-icon-sm); }
+.sys__scrim { position: absolute; inset: 0; background: color-mix(in srgb, var(--plix-scrim) calc(var(--plix-opacity-scrim) * 100%), transparent);
+  transition: opacity var(--plix-motion-sheet-enter-duration) linear; }
+.sys__sheet { position: absolute; left: 0; right: 0; bottom: 0; padding: var(--plix-space-5) var(--plix-sheet-padding) calc(var(--plix-sheet-padding) + var(--plix-space-6));
+  border-radius: var(--plix-sheet-radius-top) var(--plix-sheet-radius-top) 0 0; background: var(--plix-sheet-bg); color: var(--plix-ink);
+  transition: transform var(--plix-motion-sheet-enter-duration) var(--plix-motion-sheet-enter-easing); }
+.sys__dialog { position: absolute; left: var(--plix-space-9); right: var(--plix-space-9); top: 50%; padding: var(--plix-space-8) var(--plix-space-8) var(--plix-space-6);
+  border-radius: var(--plix-radius-3xl); background: var(--plix-dialog-bg); color: var(--plix-ink); translate: 0 -50%;
+  transition: transform var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing), opacity var(--plix-motion-state-change-duration) linear; }
+.sys.is-out .sys__scrim, .sys .is-pre .sys__scrim, .sys__wrap.is-pre .sys__scrim { opacity: 0; }
+.sys__wrap.is-pre .sys__sheet { transform: translateY(100%); }
+.sys__wrap.is-pre .sys__dialog { transform: scale(0.96); opacity: 0; }
+.sys__wrap.is-out .sys__scrim { opacity: 0; transition-duration: var(--plix-motion-sheet-exit-duration); }
+.sys__wrap.is-out .sys__sheet { transform: translateY(100%); transition: transform var(--plix-motion-sheet-exit-duration) var(--plix-motion-sheet-exit-easing); }
+.sys__wrap.is-out .sys__dialog { opacity: 0; transform: scale(0.96); }
+.sys__wrap { position: absolute; inset: 0; }
+.sys__h { margin: var(--plix-space-5) 0 var(--plix-space-2); font: var(--plix-type-title-large-weight) var(--plix-type-title-large-size)/var(--plix-type-title-large-line) var(--plix-font-sans); }
+.sys__p { margin: 0 0 var(--plix-space-5); color: var(--plix-ink-muted); font: var(--plix-type-body-medium-weight) var(--plix-type-body-medium-size)/var(--plix-type-body-medium-line) var(--plix-font-sans); }
+.sys__list { display: grid; margin: 0 calc(var(--plix-sheet-padding) * -1); }
+.sys__item { appearance: none; border: 0; margin: 0; background: none; color: var(--plix-ink); cursor: pointer; display: grid; grid-template-columns: var(--plix-space-10) minmax(0, 1fr); gap: var(--plix-space-5);
+  align-items: center; min-height: var(--plix-space-14); padding: var(--plix-space-3) var(--plix-sheet-padding); text-align: left; font: var(--plix-type-body-large-weight) var(--plix-type-body-large-size)/var(--plix-type-body-large-line) var(--plix-font-sans); }
+.sys__item small { display: block; color: var(--plix-ink-muted); font: var(--plix-type-body-small-weight) var(--plix-type-body-small-size)/var(--plix-type-body-small-line) var(--plix-font-sans); }
+.sys__item:active { background: var(--plix-surface-container); }
+.sys__item:disabled { cursor: default; opacity: var(--plix-state-disabled-content); }
+.sys__badge { display: grid; place-items: center; width: var(--plix-space-10); height: var(--plix-space-10); border-radius: var(--plix-radius-full); background: var(--plix-surface-container-high); color: var(--plix-ink);
+  font: var(--plix-type-title-medium-weight) var(--plix-type-title-medium-size)/1 var(--plix-font-sans); }
+.sys__badge svg { width: var(--plix-icon-md); height: var(--plix-icon-md); }
+.sys__acts { display: flex; justify-content: flex-end; gap: var(--plix-space-2); margin-top: var(--plix-space-6); }
+.sys__toast { position: absolute; left: 50%; bottom: calc(var(--plix-space-14) + var(--plix-space-9)); translate: -50% 0; padding: var(--plix-space-4) var(--plix-space-6); border-radius: var(--plix-radius-full);
+  background: var(--plix-inverse-surface); color: var(--plix-on-inverse-surface); white-space: nowrap; pointer-events: none;
+  font: var(--plix-type-body-medium-weight) var(--plix-type-body-medium-size)/var(--plix-type-body-medium-line) var(--plix-font-sans);
+  animation: dbg-fade var(--plix-motion-snackbar-enter-duration) linear both; }
+
+/* the scanner stand-in: dark, full screen, one honest button */
+.scan { position: absolute; inset: 0; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; padding: calc(var(--plix-space-8) + var(--plix-space-4)) var(--plix-space-6) calc(var(--plix-space-6) + var(--plix-space-8));
+  background: var(--plix-grey-900); color: var(--plix-grey-0); transition: transform var(--plix-motion-sheet-enter-duration) var(--plix-motion-sheet-enter-easing), opacity var(--plix-motion-state-change-duration) linear; }
+.sys__wrap.is-pre .scan { transform: translateY(100%); }
+.sys__wrap.is-out .scan { transform: translateY(100%); transition: transform var(--plix-motion-sheet-exit-duration) var(--plix-motion-sheet-exit-easing); }
+.scan__top { display: flex; align-items: center; justify-content: space-between; gap: var(--plix-space-4); }
+.scan__top .sys__label { background: color-mix(in srgb, var(--plix-grey-0) 14%, transparent); color: var(--plix-grey-0); }
+.scan__x { appearance: none; border: 0; margin: 0; padding: 0; width: var(--plix-hit-area-min); height: var(--plix-hit-area-min); display: grid; place-items: center; border-radius: var(--plix-radius-full);
+  background: none; color: var(--plix-grey-0); cursor: pointer; }
+.scan__x svg { width: var(--plix-icon-md); height: var(--plix-icon-md); }
+.scan__view { display: grid; place-items: center; align-content: center; gap: var(--plix-space-6); }
+.scan__page { width: 62%; aspect-ratio: 1 / 1.414; border-radius: var(--plix-radius-thumbnail); background: var(--plix-grey-0); box-shadow: 0 0 0 var(--plix-border-strong) var(--plix-grey-0), 0 0 0 calc(var(--plix-space-3) + var(--plix-border-strong)) color-mix(in srgb, var(--plix-grey-0) 18%, transparent);
+  transition: transform var(--plix-motion-state-change-duration) var(--plix-motion-state-change-easing); }
+.scan__page.is-snap { transform: scale(0.97); }
+.scan__hint { margin: 0; color: color-mix(in srgb, var(--plix-grey-0) 72%, transparent); text-align: center; font: var(--plix-type-body-medium-weight) var(--plix-type-body-medium-size)/var(--plix-type-body-medium-line) var(--plix-font-sans); }
+.scan__acts { display: grid; gap: var(--plix-space-3); }
+.scan__acts .px-btn--text { color: var(--plix-grey-0); }
+
+/* ---------- a phone: full screen, the real status bar and home indicator, inside the safe areas ---------- */
+@media (max-width: 440px) {
+  body.proto-shell { background: var(--plix-background); }
+  .stage { display: block; }
+  .device { width: 100%; height: 100%; padding: 0; border-radius: 0; background: none; box-shadow: none; transform: none; }
+  .screen { border-radius: 0; position: absolute; inset: 0; top: max(0px, calc(env(safe-area-inset-top, 0px) - var(--plix-space-8))); bottom: max(0px, calc(env(safe-area-inset-bottom, 0px) - var(--plix-space-6))); height: auto; }
+  .caption, .dbg-corner, .sbar, .hbar { display: none; }
+  /* the debug dot sits in the empty status band at the top left, faint: out of the app's way */
+  .dbg-dot { display: grid; place-items: center; position: absolute; z-index: 950; top: 0; left: 0; width: var(--plix-space-10); height: var(--plix-space-8); padding: 0; border: 0; background: none; cursor: pointer; }
+  /* invisible until focused: the top-left corner of the status band opens the prototype settings (README) */
+  .dbg-dot span { width: var(--plix-space-3); height: var(--plix-space-3); border-radius: var(--plix-radius-full); background: var(--plix-ink-muted); opacity: 0; }
+  .dbg-dot:focus-visible span { opacity: 0.6; }
+}
+
+/* ---------- the iPhone test bench (device.html) ----------
+   Only when index.html is opened with ?device=iphone18pro|iphone18promax (html.dev-ios, set in index.html) at phone width, so the plain
+   prototype and the review boards are unchanged. Inside the bench's iframe env(safe-area-inset-*) is 0, so these stand in for it:
+   59 top (Dynamic Island + status bar) and 34 bottom (home indicator). Approximations of iOS, not Apple's published numbers.
+   Each page pads its own top and bottom by the difference (proto.js, proto-dev), so scrims and full-bleed pages still reach the glass. */
+.sbar__ios { display: none; }
+@media (max-width: 440px) {
+  html.dev-ios { --dev-safe-top: 59px; --dev-safe-bottom: 34px; --dev-island-w: 126px; }
+  html.dev-ios .screen { top: 0; bottom: 0; }
+  html.dev-ios .sbar { display: grid; grid-template-columns: minmax(0, 1fr) var(--dev-island-w) minmax(0, 1fr); align-items: center; justify-items: center;
+    height: var(--dev-safe-top); padding: 0 var(--plix-space-4); font: var(--plix-type-title-medium-weight) var(--plix-type-title-medium-size)/1 var(--plix-font-sans); }
+  html.dev-ios .sbar > .plix-num { grid-column: 1; padding-left: var(--plix-space-4); }
+  html.dev-ios .sbar__icons { display: none; }
+  html.dev-ios .sbar__ios { grid-column: 3; display: flex; align-items: center; gap: var(--plix-space-3); padding-right: var(--plix-space-2); }
+  html.dev-ios .sbar__sig { width: 17px; height: 11px; }
+  html.dev-ios .sbar__wifi { width: 16px; height: 12px; }
+  html.dev-ios .sbar__bat { width: 26px; height: 12px; }
+  html.dev-ios .hbar { display: grid; height: calc(var(--plix-space-5) + var(--plix-space-4)); }
+  html.dev-ios .hbar i { width: 134px; height: 5px; opacity: 1; }
+  html.dev-ios .dbg__panel { padding-bottom: calc(var(--plix-sheet-padding) + var(--dev-safe-bottom)); }
+  /* the shell's own stand-ins cover the whole glass, so they clear the island and the home indicator themselves */
+  html.dev-ios .scan { padding-top: calc(var(--dev-safe-top) + var(--plix-space-4)); padding-bottom: calc(var(--dev-safe-bottom) + var(--plix-space-6)); }
+  html.dev-ios .sys__sheet { padding-bottom: calc(var(--plix-sheet-padding) + var(--dev-safe-bottom)); }
+}
+
+/* Scanner stand-in: Capture matches the onboarding main button (Mikky 2026-11-09), 56 tall, 18 label */
+.scan__acts [data-cap] { height: var(--plix-space-12); min-height: var(--plix-space-12); font: var(--plix-type-title-large-weight) var(--plix-type-title-large-size)/var(--plix-type-title-large-line) var(--plix-font-sans); }
