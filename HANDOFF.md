@@ -66,4 +66,4 @@ Logo concepts (P3b) → squirrel character (P3c) → colour (P4a) → type (P4b)
 
 ## 2026-11-10: handover to the Flutter developer
 Done: page-level duplicate check and stamp link in PRD v0.8, `START_HERE.md`, private GitHub repo. Left out of the repo through `.gitignore`: strategy docs, UI references, tools, and brand files the app doesn't use.
-Blocked: the private prototype link. Vercel refused the deploy with a fair-use block on the account. The staged site uses a Basic Auth middleware, with the password in the Vercel environment only.
+Prototype link: https://plix-prototype.pages.dev on Cloudflare Pages (Mikky's choice), behind a Basic Auth function. The password is a Cloudflare secret, not in the repo. The deployed copy is a snapshot: redeploy after prototype changes.

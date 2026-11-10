@@ -76,4 +76,4 @@ PRD is v0.7 (see the top of `02_PRD/Product_Requirements.md`). New in the protot
 
 PRD v0.8 (same day) adds Pass it on (`FR-PAS`, P1), specified only (S72 isn't designed). Ask for notes was built and then removed the same day (archived in `06_Mobile_App/Prototypes/versions/removed-ask-for-notes/`).
 
-Screens signed off 2026-11-10. Handover to the Flutter developer: private GitHub repo, read `START_HERE.md` first. The password-protected prototype link is waiting on the Vercel account block.
+Screens signed off 2026-11-10. Handover to the Flutter developer: private GitHub repo, read `START_HERE.md` first. The prototype is at https://plix-prototype.pages.dev on Cloudflare Pages, behind a password held by Mikky.

@@ -6,7 +6,9 @@ Plix is a free Android app for students: scan notes into PDFs you keep adding pa
 
 ## 1. See the app
 
-You need Node. From the repo root:
+**Online:** https://plix-prototype.pages.dev (username `plix`, ask Mikky for the password). The first load can take a minute.
+
+**On your machine:** you need Node. From the repo root:
 
 ```bash
 node hub/server.mjs
