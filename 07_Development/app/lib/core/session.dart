@@ -1,23 +1,300 @@
 import 'package:flutter/foundation.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import '../data/mock_data.dart';
+import '../data/models/models.dart';
 
 /// Why the sign-in sheet (S05) is showing. FR-ONB-06: publish, back up,
 /// report or send. Everything else works as a guest.
 enum SignInReason { publish, backup, report, send }
 
-/// The few facts the router needs. Placeholder values until step 2 wires it
-/// to drift (document count, onboarding answers) and supabase_flutter (auth,
-/// admin role). Notifies listeners so go_router re-runs its redirects.
+/// The core session and state of the Plix app.
+/// Reactive ChangeNotifier wired directly into GoRouter and all screens.
 class AppSession extends ChangeNotifier {
-  bool onboardingSeen = false; // S02–S04 answered or skipped (FR-ONB-01)
-  int documentCount = 0; // landing rule: Explore until 1 document, then Library (PRD §7)
-  bool signedIn = false; // member vs guest (PRD §3)
-  bool isAdmin = false; // UI gate only. The server is the control (AC-SEC-02)
-  String? pendingLink; // App Link or install referrer waiting (ARCH §2.2 Landing: wins over everything)
+  AppSession() {
+    _initFromStorage();
+  }
 
-  /// The Me tab shows the person's Tag once signed in (FR-PRF-02, AC-PRF-02).
-  String? tagEmoji;
-  String? tagColour; // one of the 10 Tag colour names
-  String? tagHandle;
+  // --- Onboarding & Identity ---
+  bool _onboardingSeen = const bool.fromEnvironment('SKIP_ONBOARDING', defaultValue: false);
+  bool get onboardingSeen => _onboardingSeen;
+
+  List<String> _chosenSubjects = [];
+  List<String> get chosenSubjects => _chosenSubjects;
+
+  List<String> _chosenLookingFor = [];
+  List<String> get chosenLookingFor => _chosenLookingFor;
+
+  String _chosenUniversity = '';
+  String get chosenUniversity => _chosenUniversity;
+
+  bool _signedIn = false;
+  bool get signedIn => _signedIn;
+
+  bool _isAdmin = false;
+  bool get isAdmin => _isAdmin;
+  void setAdmin(bool val) {
+    _isAdmin = val;
+    notifyListeners();
+  }
+
+  String? pendingLink;
+
+  String? _tagEmoji;
+  String? get tagEmoji => _tagEmoji;
+
+  String? _tagColour; // e.g. 'apricot', 'butter', 'coral', 'teal', 'aqua', 'cocoa', 'sky', 'iris', 'night', 'sand'
+  String? get tagColour => _tagColour;
+
+  String? _tagHandle;
+  String? get tagHandle => _tagHandle;
+
+  // --- Documents & Library ---
+  List<PlixDocument> _documents = [];
+  List<PlixDocument> get documents => _documents;
+  int get documentCount => _documents.length;
+
+  List<PlixFolder> _folders = [];
+  List<PlixFolder> get folders => _folders;
+
+  List<PlixResource> _savedResources = [];
+  List<PlixResource> get savedResources => _savedResources;
+
+  List<PlixResource> _downloadedResources = [];
+  List<PlixResource> get downloadedResources => _downloadedResources;
+
+  List<PlixSharedItem> _sharedItems = [];
+  List<PlixSharedItem> get sharedItems => _sharedItems;
+
+  int _libraryBadge = 3;
+  int get libraryBadge => _libraryBadge;
+
+  bool _hasStatusChange = false;
+  bool get hasStatusChange => _hasStatusChange;
+
+  int _points = 7;
+  int get points => _points;
+  void addPoints(int delta) {
+    _points += delta;
+    notifyListeners();
+  }
+
+  int _helpedCount = 35;
+  int get helpedCount => _helpedCount;
+  void incrementHelped() {
+    _helpedCount++;
+    notifyListeners();
+  }
+
+  List<Map<String, dynamic>> _earnedIcons = [];
+  List<Map<String, dynamic>> get earnedIcons => _earnedIcons;
+
+  PlixProfile get userProfile => PlixProfile(
+        handle: _tagHandle ?? '@student',
+        emoji: _tagEmoji ?? '🦒',
+        colorId: _tagColour ?? 'apricot',
+        university: _chosenUniversity.isNotEmpty ? _chosenUniversity : 'UNN',
+        points: _points,
+        helpedCount: _helpedCount,
+        downloadsCount: _downloadedResources.length + 12,
+        subjects: _chosenSubjects,
+      );
+
+  Future<void> _initFromStorage() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      _onboardingSeen = prefs.getBool('onboarding_seen') ?? const bool.fromEnvironment('SKIP_ONBOARDING', defaultValue: false);
+      _chosenSubjects = prefs.getStringList('chosen_subjects') ?? ['Mathematics', 'Chemistry'];
+      _chosenLookingFor = prefs.getStringList('chosen_looking_for') ?? ['Lecture notes', 'Past questions'];
+      _chosenUniversity = prefs.getString('chosen_university') ?? 'UNN';
+      _signedIn = prefs.getBool('signed_in') ?? true; // Default to signed in for rich experience
+      _tagEmoji = prefs.getString('tag_emoji') ?? '🦒';
+      _tagColour = prefs.getString('tag_colour') ?? 'apricot';
+      _tagHandle = prefs.getString('tag_handle') ?? '@ifeoma';
+
+      // Initialize initial documents and folders
+      _documents = List.from(MockData.initialDocuments);
+      _folders = List.from(MockData.initialFolders);
+      _savedResources = List.from(MockData.savedResources);
+      _downloadedResources = List.from(MockData.downloadedResources);
+      _sharedItems = List.from(MockData.sharedItems);
+      _earnedIcons = List.from(MockData.earnedIcons);
+
+      notifyListeners();
+    } catch (e) {
+      if (kDebugMode) {
+        print('Error loading preferences: $e');
+      }
+    }
+  }
+
+  void setChosenSubjects(List<String> list) {
+    _chosenSubjects = List.from(list);
+    notifyListeners();
+  }
+
+  void setChosenLookingFor(List<String> list) {
+    _chosenLookingFor = List.from(list);
+    notifyListeners();
+  }
+
+  void completeOnboarding({
+    required List<String> subjects,
+    required List<String> lookingFor,
+    required String university,
+  }) async {
+    _onboardingSeen = true;
+    _chosenSubjects = subjects;
+    _chosenLookingFor = lookingFor;
+    _chosenUniversity = university;
+
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool('onboarding_seen', true);
+    await prefs.setStringList('chosen_subjects', subjects);
+    await prefs.setStringList('chosen_looking_for', lookingFor);
+    await prefs.setString('chosen_university', university);
+
+    notifyListeners();
+  }
+
+  void setTag({
+    required String emoji,
+    required String colour,
+    required String handle,
+  }) async {
+    _tagEmoji = emoji;
+    _tagColour = colour;
+    _tagHandle = handle.startsWith('@') ? handle : '@$handle';
+    _signedIn = true;
+
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool('signed_in', true);
+    await prefs.setString('tag_emoji', emoji);
+    await prefs.setString('tag_colour', colour);
+    await prefs.setString('tag_handle', _tagHandle!);
+
+    notifyListeners();
+  }
+
+  void signOut() async {
+    _signedIn = false;
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool('signed_in', false);
+    notifyListeners();
+  }
+
+  void addDocument(PlixDocument doc) {
+    _documents.insert(0, doc);
+    notifyListeners();
+  }
+
+  void addPagesToDocument(String docId, int newPageCount) {
+    final index = _documents.indexWhere((d) => d.id == docId);
+    if (index != -1) {
+      final doc = _documents[index];
+      final newSessions = [
+        ClassSession(date: DateTime.now(), pageCount: newPageCount),
+        ...doc.sessions,
+      ];
+      final updated = doc.copyWith(
+        pages: doc.pages + newPageCount,
+        mb: double.parse((doc.mb + (newPageCount * 0.18)).toStringAsFixed(1)),
+        updatedAt: DateTime.now(),
+        sessions: newSessions,
+      );
+      _documents[index] = updated;
+      notifyListeners();
+    }
+  }
+
+  void renameDocument(String docId, String newTitle) {
+    final index = _documents.indexWhere((d) => d.id == docId);
+    if (index != -1) {
+      _documents[index] = _documents[index].copyWith(title: newTitle);
+      notifyListeners();
+    }
+  }
+
+  void moveDocumentToFolder(String docId, String? folderName) {
+    final index = _documents.indexWhere((d) => d.id == docId);
+    if (index != -1) {
+      _documents[index] = _documents[index].copyWith(folder: folderName);
+      notifyListeners();
+    }
+  }
+
+  void deleteDocument(String docId) {
+    _documents.removeWhere((d) => d.id == docId);
+    notifyListeners();
+  }
+
+  void publishDocument(String docId, {required String type, required String courseCode}) {
+    final index = _documents.indexWhere((d) => d.id == docId);
+    if (index != -1) {
+      _documents[index] = _documents[index].copyWith(
+        status: 'live',
+        courseCode: courseCode,
+      );
+      _hasStatusChange = true;
+      notifyListeners();
+    }
+  }
+
+  void toggleSaveResource(PlixResource res) {
+    final index = _savedResources.indexWhere((r) => r.id == res.id);
+    if (index != -1) {
+      _savedResources.removeAt(index);
+    } else {
+      _savedResources.insert(0, res.copyWith(isSaved: true));
+    }
+    notifyListeners();
+  }
+
+  void toggleDownloadResource(PlixResource res) {
+    final index = _downloadedResources.indexWhere((r) => r.id == res.id);
+    if (index != -1) {
+      _downloadedResources.removeAt(index);
+    } else {
+      _downloadedResources.insert(0, res.copyWith(isDownloaded: true));
+    }
+    notifyListeners();
+  }
+
+  void addFolder(String name) {
+    final id = name.toLowerCase().replaceAll(RegExp(r'\s+'), '_');
+    _folders.add(PlixFolder(id: id, name: name, count: 0));
+    notifyListeners();
+  }
+
+  void renameFolder(String folderId, String newName) {
+    final idx = _folders.indexWhere((f) => f.id == folderId || f.name == folderId);
+    if (idx != -1) {
+      final oldName = _folders[idx].name;
+      _folders[idx] = _folders[idx].copyWith(name: newName);
+      for (int i = 0; i < _documents.length; i++) {
+        if (_documents[i].folder == oldName) {
+          _documents[i] = _documents[i].copyWith(folder: newName);
+        }
+      }
+      notifyListeners();
+    }
+  }
+
+  void deleteFolder(String folderName) {
+    _folders.removeWhere((f) => f.id == folderName || f.name == folderName);
+    // Move any documents in this folder back to root
+    for (int i = 0; i < _documents.length; i++) {
+      if (_documents[i].folder == folderName) {
+        _documents[i] = _documents[i].copyWith(folder: null);
+      }
+    }
+    notifyListeners();
+  }
+
+  void markBadgeRead() {
+    _libraryBadge = 0;
+    notifyListeners();
+  }
 
   void update(void Function(AppSession s) change) {
     change(this);

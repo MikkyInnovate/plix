@@ -2,8 +2,6 @@
 // ignore_for_file: constant_identifier_names, public_member_api_docs
 
 import 'package:flutter/animation.dart';
-import 'package:flutter/painting.dart';
-import 'package:flutter/physics.dart';
 
 /// Design-system version these constants were generated from.
 const String plixTokensVersion = '0.2.8';
@@ -60,6 +58,10 @@ class PlixTagColor {
   final String id;
   final Color bg;
   final Color on;
+
+  Color get background => bg;
+  Color get ink => on;
+  Color get rim => on.withValues(alpha: 0.12);
 }
 
 abstract final class PlixTagColors {
@@ -113,6 +115,8 @@ abstract final class PlixSpace {
 
 abstract final class PlixRadius {
   static const double button = 999.0;
+  static const double full = 999.0;
+  static const double small = 6.0;
   static const double control = 16.0;
   static const double chip = 10.0;
   static const double field = 12.0;

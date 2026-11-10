@@ -1,0 +1,311 @@
+{
+ "_about": "Tag slots in the -slot art (05b). Units are the SVG viewBox: for app art 1 unit = 1 dp at the master width (frame[0]); scale everything by rendered_width / frame[0]. Cards are in px. Lay the live Tag sticker centred on `centre` (or `centre_pct`), rotated tilt_deg, at chip height `tag_height` (DS chip 28 dp x chip_scale). kiss_cut = the drawn slot [w, h]; the chip is always wider, so it covers it.",
+ "slots": {
+  "ldb-spotlight-card-slot": {
+   "frame": [
+    1080,
+    1350
+   ],
+   "centre": [
+    540.0,
+    939.0
+   ],
+   "max_chip_width": 936.0,
+   "centre_pct": [
+    50.0,
+    69.56
+   ],
+   "tag_height": 222.0,
+   "tag_height_pct_of_width": 20.56,
+   "chip_scale_at_master": 7.929,
+   "tilt_deg": -8,
+   "mark": "kiss-cut",
+   "kiss_cut": [
+    399.6,
+    222.0
+   ]
+  },
+  "prf-rank-card-slot": {
+   "frame": [
+    1080,
+    1350
+   ],
+   "centre": [
+    540.0,
+    765.0
+   ],
+   "max_chip_width": 936.0,
+   "centre_pct": [
+    50.0,
+    56.67
+   ],
+   "tag_height": 228.0,
+   "tag_height_pct_of_width": 21.11,
+   "chip_scale_at_master": 8.143,
+   "tilt_deg": -8,
+   "mark": "kiss-cut",
+   "kiss_cut": [
+    410.4,
+    228.0
+   ]
+  },
+  "s17-request-slot": {
+   "frame": [
+    312,
+    220
+   ],
+   "centre": [
+    150,
+    107.4
+   ],
+   "max_chip_width": 268,
+   "centre_pct": [
+    48.08,
+    48.8
+   ],
+   "tag_height": 48,
+   "tag_height_pct_of_width": 15.38,
+   "chip_scale_at_master": 1.714,
+   "tilt_deg": -8,
+   "mark": "kiss-cut",
+   "kiss_cut": [
+    86.4,
+    48
+   ]
+  },
+  "s41-live-slot": {
+   "frame": [
+    312,
+    220
+   ],
+   "centre": [
+    196,
+    160
+   ],
+   "max_chip_width": 200,
+   "centre_pct": [
+    62.82,
+    72.73
+   ],
+   "tag_height": 54,
+   "tag_height_pct_of_width": 17.31,
+   "chip_scale_at_master": 1.929,
+   "tilt_deg": -8,
+   "mark": "kiss-cut",
+   "kiss_cut": [
+    97.2,
+    54
+   ]
+  },
+  "s60-empty-publications-slot": {
+   "frame": [
+    312,
+    220
+   ],
+   "centre": [
+    198,
+    160
+   ],
+   "max_chip_width": 196,
+   "centre_pct": [
+    63.46,
+    72.73
+   ],
+   "tag_height": 50,
+   "tag_height_pct_of_width": 16.03,
+   "chip_scale_at_master": 1.786,
+   "tilt_deg": -8,
+   "mark": "kiss-cut",
+   "kiss_cut": [
+    90.0,
+    50
+   ]
+  },
+  "s61-empty-slot": {
+   "frame": [
+    312,
+    220
+   ],
+   "centre": [
+    104,
+    112
+   ],
+   "max_chip_width": 176,
+   "centre_pct": [
+    33.33,
+    50.91
+   ],
+   "tag_height": 34,
+   "tag_height_pct_of_width": 10.9,
+   "chip_scale_at_master": 1.214,
+   "tilt_deg": -8,
+   "mark": "kiss-cut",
+   "kiss_cut": [
+    61.2,
+    34
+   ]
+  },
+  "t3-card-feed-slot": {
+   "frame": [
+    1080,
+    1350
+   ],
+   "centre": [
+    540.0,
+    939.0
+   ],
+   "max_chip_width": 936.0,
+   "centre_pct": [
+    50.0,
+    69.56
+   ],
+   "tag_height": 228.0,
+   "tag_height_pct_of_width": 21.11,
+   "chip_scale_at_master": 8.143,
+   "tilt_deg": -8,
+   "mark": "kiss-cut",
+   "kiss_cut": [
+    410.4,
+    228.0
+   ]
+  },
+  "t3-card-story-slot": {
+   "frame": [
+    1080,
+    1920
+   ],
+   "centre": [
+    540.0,
+    1215.4
+   ],
+   "max_chip_width": 888.0,
+   "centre_pct": [
+    50.0,
+    63.3
+   ],
+   "tag_height": 216.3,
+   "tag_height_pct_of_width": 20.03,
+   "chip_scale_at_master": 7.725,
+   "tilt_deg": -8,
+   "mark": "kiss-cut",
+   "kiss_cut": [
+    389.4,
+    216.3
+   ]
+  },
+  "t3-helped-slot": {
+   "frame": [
+    312,
+    280
+   ],
+   "centre": [
+    156,
+    170
+   ],
+   "max_chip_width": 280,
+   "centre_pct": [
+    50.0,
+    60.71
+   ],
+   "tag_height": 76,
+   "tag_height_pct_of_width": 24.36,
+   "chip_scale_at_master": 2.714,
+   "tilt_deg": -8,
+   "mark": "kiss-cut",
+   "kiss_cut": [
+    136.8,
+    76
+   ]
+  },
+  "t4-card-feed-slot": {
+   "frame": [
+    1080,
+    1350
+   ],
+   "centre": [
+    522.8,
+    803.2
+   ],
+   "max_chip_width": 901.7,
+   "centre_pct": [
+    48.41,
+    59.5
+   ],
+   "tag_height": 200.2,
+   "tag_height_pct_of_width": 18.54,
+   "chip_scale_at_master": 7.15,
+   "tilt_deg": -8,
+   "mark": "burst",
+   "kiss_cut": null
+  },
+  "t4-card-story-slot": {
+   "frame": [
+    1080,
+    1920
+   ],
+   "centre": [
+    522.9,
+    1084.5
+   ],
+   "max_chip_width": 853.8,
+   "centre_pct": [
+    48.42,
+    56.48
+   ],
+   "tag_height": 199.2,
+   "tag_height_pct_of_width": 18.45,
+   "chip_scale_at_master": 7.115,
+   "tilt_deg": -8,
+   "mark": "burst",
+   "kiss_cut": null
+  },
+  "w01-hero-slot": {
+   "frame": [
+    312,
+    220
+   ],
+   "centre": [
+    196,
+    158
+   ],
+   "max_chip_width": 200,
+   "centre_pct": [
+    62.82,
+    71.82
+   ],
+   "tag_height": 50,
+   "tag_height_pct_of_width": 16.03,
+   "chip_scale_at_master": 1.786,
+   "tilt_deg": -8,
+   "mark": "kiss-cut",
+   "kiss_cut": [
+    90.0,
+    50
+   ]
+  },
+  "w01-og-slot": {
+   "frame": [
+    1200,
+    630
+   ],
+   "centre": [
+    392.8,
+    402.4
+   ],
+   "max_chip_width": 422.4,
+   "centre_pct": [
+    32.74,
+    63.87
+   ],
+   "tag_height": 91.0,
+   "tag_height_pct_of_width": 7.59,
+   "chip_scale_at_master": 3.251,
+   "tilt_deg": -8,
+   "mark": "kiss-cut",
+   "kiss_cut": [
+    163.8,
+    91.0
+   ]
+  }
+ }
+}

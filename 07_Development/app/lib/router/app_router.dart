@@ -2,48 +2,86 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../core/session.dart';
-import 'placeholder_page.dart';
+import '../features/admin/a00_review_screen.dart';
+import '../features/auth/s05_sign_in_sheet.dart';
+import '../features/auth/s06_create_tag_screen.dart';
+import '../features/capture/s20_scanner_screen.dart';
+import '../features/capture/s21_save_sheet.dart';
+import '../features/capture/s22_import_screen.dart';
+import '../features/explore/s30_explore_screen.dart';
+import '../features/explore/s31_results_screen.dart';
+import '../features/explore/s32_resource_screen.dart';
+import '../features/explore/s33_viewer_screen.dart';
+import '../features/explore/s34_report_sheet.dart';
+import '../features/leaderboard/s50_leaderboard_screen.dart';
+import '../features/leaderboard/s51_how_points_work_screen.dart';
+import '../features/leaderboard/t3_helped_moment.dart';
+import '../features/library/s10_library_screen.dart';
+import '../features/library/s11_folder_screen.dart';
+import '../features/library/s12_document_screen.dart';
+import '../features/library/s13_edit_pages_screen.dart';
+import '../features/library/s14_saved_screen.dart';
+import '../features/library/s15_downloads_screen.dart';
+import '../features/library/s16_shared_screen.dart';
+import '../features/library/s17_requests_screen.dart';
+import '../features/me/s60_me_screen.dart';
+import '../features/me/s61_public_profile_screen.dart';
+import '../features/me/s62_settings_screen.dart';
+import '../features/me/s63_delete_account_screen.dart';
+import '../features/onboarding/s02_studying_screen.dart';
+import '../features/onboarding/s03_looking_for_screen.dart';
+import '../features/onboarding/s04_university_screen.dart';
+import '../features/publish/s40_publish_sheet.dart';
+import '../features/publish/s41_published_screen.dart';
+import '../features/send/s42_send_sheet.dart';
+import '../features/splash/s01_splash_screen.dart';
 import 'routes.dart';
-import 'shell.dart';
 import 'sheet_page.dart';
+import 'shell.dart';
 
-/// Router for the approved architecture (ARCH §2, PRD §7 v0.6 nav rules):
-/// * 4 tab stacks in a StatefulShellRoute; screens open in the current tab's
-///   stack, except S12 (always Library) and links/pushes (the owning tab).
-/// * Task and full-screen surfaces sit on the ROOT navigator, so the nav bar is
-///   hidden there: S01–S06, S13, S20, S33, S63, T4. Sheets (S05, S21, S34,
-///   S40, S42) and S22/S41 also use the root navigator and sit over the bar.
-/// * Landing (ARCH §2.2): waiting link/referrer → the 3 questions on first
-///   launch → Explore until there's a document → Library.
-/// NOT COMPILED (no Flutter SDK on this machine).
+/// Router for Plix app architecture:
+/// * 4 tab stacks in a StatefulShellRoute aligned with PlixNavTab (Explore, Library, Leaderboard, Me).
+/// * Task and full-screen surfaces sit on the root navigator so the liquid glass nav bar is hidden:
+///   S01–S06, S13, S20, S33, S63, T4.
+/// * Modal sheets (S05, S21, S34, S40, S42) and task overlays (S22, S41) sit over the root navigator.
+/// * Landing rule: waiting link/referrer -> 3 questions on first launch -> Explore until 1st document -> Library.
 final _rootKey = GlobalKey<NavigatorState>(debugLabel: 'root');
 
 GoRouter buildRouter(AppSession session) {
-  GoRoute screen(String path, String id, String name, {List<RouteBase> routes = const []}) => GoRoute(
+  GoRoute screen(
+    String path,
+    String id,
+    Widget Function(BuildContext context, GoRouterState state) builder, {
+    List<RouteBase> routes = const [],
+  }) =>
+      GoRoute(
         path: path,
         name: id,
-        builder: (context, state) => PlaceholderPage(
-          screenId: id,
-          name: name,
-          params: {...state.pathParameters, ...state.uri.queryParameters},
-        ),
+        builder: builder,
         routes: routes,
       );
 
   // Nav bar hidden: full screens on the root navigator.
-  GoRoute task(String path, String id, String name) => GoRoute(
+  GoRoute task(
+    String path,
+    String id,
+    Widget Function(BuildContext context, GoRouterState state) builder,
+  ) =>
+      GoRoute(
         path: path,
         name: id,
         parentNavigatorKey: _rootKey,
-        builder: (context, state) => PlaceholderPage(
-          screenId: id,
-          name: name,
-          params: {...state.pathParameters, ...state.uri.queryParameters},
-        ),
+        builder: builder,
       );
 
   // Sheets over everything, nav bar included.
-  GoRoute sheet(String path, String id, String name, {bool fullHeight = false}) => GoRoute(
+  GoRoute sheet(
+    String path,
+    String id,
+    Widget Function(BuildContext context, GoRouterState state) builder, {
+    bool fullHeight = false,
+  }) =>
+      GoRoute(
         path: path,
         name: id,
         parentNavigatorKey: _rootKey,
@@ -51,28 +89,24 @@ GoRouter buildRouter(AppSession session) {
           key: state.pageKey,
           name: id,
           fullHeight: fullHeight,
-          child: PlaceholderPage(
-            screenId: id,
-            name: name,
-            params: {...state.pathParameters, ...state.uri.queryParameters},
-          ),
+          child: builder(context, state),
         ),
       );
 
   return GoRouter(
     navigatorKey: _rootKey,
-    initialLocation: '/',
+    initialLocation: '/explore',
     refreshListenable: session,
     redirect: (context, state) {
       final loc = state.matchedLocation;
-      // Admin screens: UI gate only. The server refuses non-admins anyway (AC-SEC-02).
+      // Admin screens: UI gate only. Server refuses non-admins anyway.
       if (loc.startsWith('/me/admin') && !session.isAdmin) return R.s60;
-      // Requests can't be reached as a guest (FR-SND-04 v0.6, AC-SND-04b).
+      // Requests cannot be reached as a guest.
       if (loc == R.s17 && !session.signedIn) return R.s16;
       return null;
     },
     routes: [
-      // Landing rule (ARCH §2.2, FS Navigation "Landing tab").
+      // Landing rule
       GoRoute(
         path: '/',
         redirect: (context, state) {
@@ -82,34 +116,140 @@ GoRouter buildRouter(AppSession session) {
           return session.documentCount > 0 ? R.s10 : R.s30;
         },
       ),
-      // E-link: an App Link to useplix.app/r/<slug> opens S32 in Explore (FR-SHR-03, AC-SHR-03).
+      // E-link: an App Link to useplix.app/r/<slug> opens S32 in Explore
       GoRoute(
         path: R.shareLink,
         redirect: (context, state) => '/explore/r/slug:${state.pathParameters['slug']}',
       ),
 
-      // ---- Nav hidden (PRD §7 v0.6) ----
-      task(R.s01, 'S01', 'Splash'),
-      task(R.s02, 'S02', 'What are you studying?'),
-      task(R.s03, 'S03', 'What are you looking for?'),
-      task(R.s04, 'S04', 'Which university?'),
-      sheet(R.s05, 'S05', 'Sign in'), // listed as nav-hidden; it's a sheet over everything
-      task(R.s06, 'S06', 'Create your Tag'),
-      task(R.s13, 'S13', 'Edit pages'),
-      task(R.s20, 'S20', 'Scanner'), // ML Kit system UI; Plix doesn't draw it (FS S20)
-      task(R.s33, 'S33', 'Viewer'),
-      task(R.s63, 'S63', 'Delete account'),
-      task(R.t4, 'T4', 'Top 10 this month'),
+      // ---- Nav hidden (Full-screen tasks on root navigator) ----
+      task(R.s01, 'S01', (context, state) => S01SplashScreen(session: session)),
+      task(
+        R.s02,
+        'S02',
+        (context, state) => S02StudyingScreen(
+          session: session,
+          isEdit: state.uri.queryParameters['edit'] == '1',
+        ),
+      ),
+      task(
+        R.s03,
+        'S03',
+        (context, state) => S03LookingForScreen(
+          session: session,
+          isEdit: state.uri.queryParameters['edit'] == '1',
+        ),
+      ),
+      task(
+        R.s04,
+        'S04',
+        (context, state) => S04UniversityScreen(
+          session: session,
+          isEdit: state.uri.queryParameters['edit'] == '1',
+        ),
+      ),
+      sheet(
+        R.s05,
+        'S05',
+        (context, state) {
+          final reasonParam = state.uri.queryParameters['reason'];
+          final reason = SignInReason.values.firstWhere(
+            (r) => r.name == reasonParam,
+            orElse: () => SignInReason.publish,
+          );
+          return S05SignInSheet(session: session, reason: reason);
+        },
+      ),
+      task(
+        R.s06,
+        'S06',
+        (context, state) => S06CreateTagScreen(
+          session: session,
+          isEdit: state.uri.queryParameters['edit'] == '1',
+        ),
+      ),
+      task(
+        R.s13,
+        'S13',
+        (context, state) => S13EditPagesScreen(
+          session: session,
+          docId: state.pathParameters['docId']!,
+        ),
+      ),
+      task(
+        R.s20,
+        'S20',
+        (context, state) => S20ScannerScreen(
+          session: session,
+          targetDocId: state.uri.queryParameters['target'],
+        ),
+      ),
+      task(
+        R.s33,
+        'S33',
+        (context, state) => S33ViewerScreen(
+          session: session,
+          kind: state.pathParameters['kind']!,
+          id: state.pathParameters['id']!,
+        ),
+      ),
+      task(R.s63, 'S63', (context, state) => S63DeleteAccountScreen(session: session)),
+      task(R.t4, 'T4', (context, state) => const T4Top10Screen()),
 
       // ---- Sheets and pushed task surfaces over the shell ----
-      sheet(R.s21, 'S21', 'Save'),
-      task(R.s22, 'S22', 'Import'),
-      sheet(R.s34, 'S34', 'Report'),
-      sheet(R.s40, 'S40', 'Publish to community', fullHeight: true),
-      task(R.s41, 'S41', 'Published'),
-      sheet(R.s42, 'S42', 'Send to a handle', fullHeight: true),
+      sheet(
+        R.s21,
+        'S21',
+        (context, state) => S21SaveSheet(
+          session: session,
+          pageCount: int.tryParse(state.uri.queryParameters['pages'] ?? '3') ?? 3,
+        ),
+      ),
+      task(
+        R.s22,
+        'S22',
+        (context, state) => S22ImportScreen(
+          session: session,
+          targetDocId: state.uri.queryParameters['target'],
+        ),
+      ),
+      sheet(
+        R.s34,
+        'S34',
+        (context, state) => S34ReportSheet(
+          session: session,
+          resourceId: state.pathParameters['resourceId']!,
+        ),
+      ),
+      sheet(
+        R.s40,
+        'S40',
+        (context, state) => S40PublishSheet(
+          session: session,
+          docId: state.pathParameters['docId']!,
+        ),
+        fullHeight: true,
+      ),
+      task(
+        R.s41,
+        'S41',
+        (context, state) => S41PublishedScreen(
+          session: session,
+          resourceId: state.pathParameters['resourceId']!,
+        ),
+      ),
+      sheet(
+        R.s42,
+        'S42',
+        (context, state) => S42SendSheet(
+          session: session,
+          docId: state.uri.queryParameters['doc'],
+          resourceId: state.uri.queryParameters['resource'],
+        ),
+        fullHeight: true,
+      ),
 
-      // ---- The four tabs ----
+      // ---- The four tabs (order matches PlixNavTab: 0: explore, 1: library, 2: leaderboard, 3: me) ----
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) => PlixShell(
           shell: navigationShell,
@@ -118,40 +258,163 @@ GoRouter buildRouter(AppSession session) {
           docId: state.pathParameters['docId'],
         ),
         branches: [
+          // Branch 0: Explore (PlixNavTab.explore)
           StatefulShellBranch(routes: [
-            screen(R.s10, 'S10', 'Library', routes: [
-              // Child paths are relative to /library.
-              screen('folder/:folderId', 'S11', 'Folder'),
-              screen('doc/:docId', 'S12', 'Document'),
-              screen('saved', 'S14', 'Saved'),
-              screen('downloads', 'S15', 'Downloads'),
-              screen('shared', 'S16', 'Shared with me', routes: [
-                screen('requests', 'S17', 'Requests'),
-              ]),
-            ]),
+            screen(
+              R.s30,
+              'S30',
+              (context, state) => S30ExploreScreen(session: session),
+              routes: [
+                screen(
+                  'results',
+                  'S31',
+                  (context, state) => S31ResultsScreen(
+                    session: session,
+                    initialQuery: state.uri.queryParameters['q'] ?? '',
+                  ),
+                ),
+                screen(
+                  'r/:resourceId',
+                  'S32',
+                  (context, state) => S32ResourceScreen(
+                    session: session,
+                    resourceId: state.pathParameters['resourceId']!,
+                  ),
+                ),
+                screen(
+                  'profile/:profileId',
+                  'S61',
+                  (context, state) => S61PublicProfileScreen(
+                    session: session,
+                    profileId: state.pathParameters['profileId']!,
+                  ),
+                ),
+              ],
+            ),
           ]),
+
+          // Branch 1: Library (PlixNavTab.library)
           StatefulShellBranch(routes: [
-            screen(R.s30, 'S30', 'Explore', routes: [
-              screen('results', 'S31', 'Results'),
-              screen('r/:resourceId', 'S32', 'Resource'),
-              screen('profile/:profileId', 'S61', 'Profile'),
-            ]),
+            screen(
+              R.s10,
+              'S10',
+              (context, state) => S10LibraryScreen(session: session),
+              routes: [
+                screen(
+                  'folder/:folderId',
+                  'S11',
+                  (context, state) => S11FolderScreen(
+                    session: session,
+                    folderId: state.pathParameters['folderId']!,
+                  ),
+                ),
+                screen(
+                  'doc/:docId',
+                  'S12',
+                  (context, state) => S12DocumentScreen(
+                    session: session,
+                    docId: state.pathParameters['docId']!,
+                  ),
+                ),
+                screen(
+                  'saved',
+                  'S14',
+                  (context, state) => S14SavedScreen(session: session),
+                ),
+                screen(
+                  'downloads',
+                  'S15',
+                  (context, state) => S15DownloadsScreen(session: session),
+                ),
+                screen(
+                  'shared',
+                  'S16',
+                  (context, state) => S16SharedScreen(session: session),
+                  routes: [
+                    screen(
+                      'requests',
+                      'S17',
+                      (context, state) => S17RequestsScreen(session: session),
+                    ),
+                  ],
+                ),
+              ],
+            ),
           ]),
+
+          // Branch 2: Leaderboard (PlixNavTab.leaderboard)
           StatefulShellBranch(routes: [
-            screen(R.s50, 'S50', 'Top contributors', routes: [
-              screen('how-points-work', 'S51', 'How points work'),
-              screen('profile/:profileId', 'S61-leaderboard', 'Profile'),
-            ]),
+            screen(
+              R.s50,
+              'S50',
+              (context, state) => S50LeaderboardScreen(session: session),
+              routes: [
+                screen(
+                  'how-points-work',
+                  'S51',
+                  (context, state) => const S51HowPointsWorkScreen(),
+                ),
+                screen(
+                  'profile/:profileId',
+                  'S61-leaderboard',
+                  (context, state) => S61PublicProfileScreen(
+                    session: session,
+                    profileId: state.pathParameters['profileId']!,
+                  ),
+                ),
+              ],
+            ),
           ]),
+
+          // Branch 3: Me (PlixNavTab.me)
           StatefulShellBranch(routes: [
-            screen(R.s60, 'S60', 'Me', routes: [
-              screen('settings', 'S62', 'Settings'),
-              screen('profile/:profileId', 'S61-me', 'Profile'),
-              screen('admin/review', 'A01', 'Review queue'),
-              screen('admin/reports', 'A02', 'Reports and takedowns'),
-              screen('admin/points', 'A03', 'Points audit'),
-              screen('admin/catalogue', 'A04', 'Catalogue'),
-            ]),
+            screen(
+              R.s60,
+              'S60',
+              (context, state) => S60MeScreen(session: session),
+              routes: [
+                screen(
+                  'settings',
+                  'S62',
+                  (context, state) => S62SettingsScreen(session: session),
+                ),
+                screen(
+                  'profile/:profileId',
+                  'S61-me',
+                  (context, state) => S61PublicProfileScreen(
+                    session: session,
+                    profileId: state.pathParameters['profileId']!,
+                  ),
+                ),
+                screen(
+                  'admin',
+                  'A00',
+                  (context, state) => A00ReviewScreen(session: session),
+                  routes: [
+                    screen(
+                      'review',
+                      'A01',
+                      (context, state) => A01ReviewQueueScreen(session: session),
+                    ),
+                    screen(
+                      'reports',
+                      'A02',
+                      (context, state) => A00ReviewScreen(session: session),
+                    ),
+                    screen(
+                      'points',
+                      'A03',
+                      (context, state) => A00ReviewScreen(session: session),
+                    ),
+                    screen(
+                      'catalogue',
+                      'A04',
+                      (context, state) => A00ReviewScreen(session: session),
+                    ),
+                  ],
+                ),
+              ],
+            ),
           ]),
         ],
       ),

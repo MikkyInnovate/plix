@@ -108,7 +108,10 @@ class PlixPromptCard extends StatelessWidget {
     return Semantics(
       container: true,
       child: Container(
-        decoration: BoxDecoration(color: px.surfaceContainerLow, // v0.2.1: grey ground, only the action is Orchid borderRadius: BorderRadius.circular(PlixC.promptCardRadius)),
+        decoration: BoxDecoration(
+          color: px.surfaceContainerLow, // v0.2.1: grey ground, only the action is Orchid
+          borderRadius: BorderRadius.circular(PlixC.promptCardRadius),
+        ),
         padding: const EdgeInsetsDirectional.only(start: PlixC.promptCardPadding, top: PlixC.promptCardPadding, bottom: PlixC.promptCardGap),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,

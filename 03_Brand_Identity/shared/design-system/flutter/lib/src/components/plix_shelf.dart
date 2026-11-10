@@ -2,7 +2,6 @@
 // A titled horizontal list of 144 dp resource cards with "See all". Cards snap to their own width (not
 // PageScrollPhysics) and the next one peeks, so the row reads as scrollable.
 import 'package:flutter/material.dart';
-import 'package:flutter/physics.dart';
 
 import '../generated/plix_components.g.dart';
 import '../generated/plix_theme.g.dart';

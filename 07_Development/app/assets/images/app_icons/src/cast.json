@@ -1,0 +1,38 @@
+[
+ {
+  "id": "peek",
+  "name": "Peek",
+  "earn": "First resource published (published total reaches 1)",
+  "why": "Shy first post: the peel folds down over one eye like a fringe."
+ },
+ {
+  "id": "blep",
+  "name": "Blep",
+  "earn": "Helped 5 students (distinct openers reach 5)",
+  "why": "The cheeky one. Its tongue is the logo\u2019s p turned on its side: :p."
+ },
+ {
+  "id": "wink",
+  "name": "Wink",
+  "earn": "Sent 10 files to handles (files sent reaches 10)",
+  "why": "Psst, passed it on. The wink is the send."
+ },
+ {
+  "id": "dogear",
+  "name": "Dog-ear",
+  "earn": "10 resources published (published total reaches 10)",
+  "why": "Well-thumbed notes get dog-eared: the folded corner is its ear."
+ },
+ {
+  "id": "chill",
+  "name": "Chill",
+  "earn": "100 pages scanned (pages total reaches 100)",
+  "why": "Done a lot, unbothered about it. The bigger peel slumps."
+ },
+ {
+  "id": "aww",
+  "name": "Aww",
+  "earn": "Helped 100 students (distinct openers reach 100)",
+  "why": "The big one. Pure gratitude, straight from the PRD\u2019s own example."
+ }
+]

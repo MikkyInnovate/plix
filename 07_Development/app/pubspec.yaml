@@ -1,39 +1,26 @@
 name: plix
-description: Plix, the free student notebook and community library (Android first).
-publish_to: none
-version: 0.1.0+1
+description: "Plix is a free app for students: scan notes into PDFs you keep adding pages to, publish them to a community library, and find what others shared without an account."
+publish_to: 'none'
 
-# NOT COMPILED. Written by hand on 2026-11-06; there is no Flutter SDK on this
-# machine. First run after the tooling is approved:
-#   flutter create --project-name plix --org app.useplix --platforms android .
-#   (adds android/ without touching lib/; then set applicationId "app.useplix",
-#   PRD §6 Distribution, Tech B8)
-#   flutter pub get && flutter analyze
-#
-# pdfrx needs Flutter 3.47 / Dart 3.13 or later (Technical_Feasibility §1, seen
-# on pub.dev 2026-11-03), so the floor is set there even though pdfrx joins later.
+version: 1.0.0+1
+
 environment:
-  sdk: ">=3.13.0 <4.0.0"
-  flutter: ">=3.47.0"
+  sdk: '>=3.4.0 <4.0.0'
 
 dependencies:
   flutter:
     sdk: flutter
-  # Tokens, ThemeData, Plix widgets. By path, never copied, so tokens stay one source.
+  cupertino_icons: ^1.0.8
   plix_design_system:
     path: ../../03_Brand_Identity/shared/design-system/flutter
-  # Icons: Phosphor, Regular at rest, Fill when active (Decision_Log 2026-11-06).
-  # Versions are the last ones known to the writer, NOT checked on pub.dev today:
-  # run `flutter pub outdated` and bump before the first commit.
   phosphor_flutter: ^2.1.0
   go_router: ^14.6.0
-
-  # Added feature by feature (Technical_Setup.md §6), not now, so the skeleton
-  # compiles with the fewest moving parts:
-  #   supabase_flutter (auth, db, storage), google_sign_in, drift + sqlite3_flutter_libs,
-  #   pdfrx (+ pdfrx_engine), google_mlkit_document_scanner, cunning_document_scanner,
-  #   file_picker / receive_sharing_intent, quick_actions, play_install_referrer,
-  #   firebase_core + firebase_messaging, flutter_svg (via the DS), app_links.
+  supabase_flutter: ^2.8.0
+  flutter_svg: ^2.0.10
+  shared_preferences: ^2.3.2
+  path_provider: ^2.1.4
+  file_picker: ^8.1.4
+  pdf: ^3.11.1
 
 dev_dependencies:
   flutter_test:
@@ -42,7 +29,13 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
-  # 05b illustration art is copied here untouched as illustration/<id>.svg and
-  # illustration/<id>-dark.svg (DS README "Illustration assets"). Not copied yet.
-  # assets:
-  #   - illustration/
+  assets:
+    - assets/images/illustrations/
+    - assets/images/illustrations/subjects/
+    - assets/images/app_icons/
+    - assets/images/crests/
+    - assets/images/covers/
+    - assets/images/logo/
+    - assets/images/logo/symbol/
+    - assets/images/logo/lockup/
+    - assets/data/

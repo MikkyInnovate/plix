@@ -49,6 +49,7 @@ abstract final class R {
   static const s60 = '/me'; // S60 Me
   static const s62 = '/me/settings'; // S62 Settings
   static const s61Me = '/me/profile/:profileId'; // S61
+  static const a00 = '/me/admin'; // A00 Admin menu
   static const a01 = '/me/admin/review'; // A01 Review queue (admins)
   static const a02 = '/me/admin/reports'; // A02 Reports + takedowns + People
   static const a03 = '/me/admin/points'; // A03 Points audit

@@ -36,3 +36,6 @@ class _PlixAppState extends State<PlixApp> {
     );
   }
 }
+
+typedef MyApp = PlixApp;
+
