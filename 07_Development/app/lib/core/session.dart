@@ -1,6 +1,8 @@
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
+import 'config/supabase_config.dart';
 import '../data/mock_data.dart';
 import '../data/models/models.dart';
 
@@ -124,6 +126,36 @@ class AppSession extends ChangeNotifier {
       _sharedItems = List.from(MockData.sharedItems);
       _earnedIcons = List.from(MockData.earnedIcons);
 
+      // Listen to live Supabase Auth state changes (OAuth callbacks, token refreshes, sign in / sign out)
+      try {
+        SupabaseConfig.client.auth.onAuthStateChange.listen((data) async {
+          final AuthChangeEvent event = data.event;
+          final Session? sbSession = data.session;
+          if (sbSession != null) {
+            _signedIn = true;
+            try {
+              final user = sbSession.user;
+              final profile = await SupabaseConfig.client
+                  .from('profiles')
+                  .select()
+                  .eq('id', user.id)
+                  .maybeSingle();
+              if (profile != null) {
+                _tagHandle = profile['handle'] ?? _tagHandle;
+                _tagEmoji = profile['emoji'] ?? _tagEmoji;
+                _tagColour = profile['avatar_colour'] ?? _tagColour;
+                _chosenUniversity = profile['university'] ?? _chosenUniversity;
+                _chosenLevel = profile['level'] ?? _chosenLevel;
+              }
+            } catch (_) {}
+            notifyListeners();
+          } else if (event == AuthChangeEvent.signedOut) {
+            _signedIn = false;
+            notifyListeners();
+          }
+        });
+      } catch (_) {}
+
       notifyListeners();
     } catch (e) {
       if (kDebugMode) {
@@ -198,6 +230,9 @@ class AppSession extends ChangeNotifier {
     _signedIn = false;
     final prefs = await SharedPreferences.getInstance();
     await prefs.setBool('signed_in', false);
+    try {
+      await SupabaseConfig.client.auth.signOut();
+    } catch (_) {}
     notifyListeners();
   }
 

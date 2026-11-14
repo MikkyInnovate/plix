@@ -1,8 +1,12 @@
+import 'dart:convert';
+import 'package:crypto/crypto.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:plix_design_system/plix_design_system.dart';
+import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../core/config/supabase_config.dart';
@@ -10,7 +14,8 @@ import '../../core/session.dart';
 import '../../router/routes.dart';
 
 /// S05 · Sign In Bottom Sheet
-/// Supports reasons: publish · backup · report · send
+/// Native Google & Apple SDK authentication + Supabase Email/Password.
+/// Implements solid reconciliation against `public.profiles` to prevent duplicate user tags or multiple IDs.
 class S05SignInSheet extends StatefulWidget {
   const S05SignInSheet({super.key, required this.session, this.reason = SignInReason.backup});
 
@@ -25,6 +30,7 @@ class _S05SignInSheetState extends State<S05SignInSheet> {
   bool _loading = false;
   String? _error;
   bool _showEmailForm = false;
+  bool _isSignUp = false;
   final TextEditingController _emailController = TextEditingController();
   final TextEditingController _passwordController = TextEditingController();
   bool _obscurePassword = true;
@@ -37,6 +43,9 @@ class _S05SignInSheetState extends State<S05SignInSheet> {
   }
 
   String get _title {
+    if (_showEmailForm && _isSignUp) {
+      return 'Create an account';
+    }
     switch (widget.reason) {
       case SignInReason.publish:
         return 'Sign in to publish';
@@ -50,6 +59,9 @@ class _S05SignInSheetState extends State<S05SignInSheet> {
   }
 
   String get _body {
+    if (_showEmailForm && _isSignUp) {
+      return 'Create your student account to back up and share notes.';
+    }
     switch (widget.reason) {
       case SignInReason.publish:
         return 'Your notes go live under your Tag.';
@@ -75,13 +87,52 @@ class _S05SignInSheetState extends State<S05SignInSheet> {
     }
   }
 
-  Future<void> _handleSuccess() async {
+  /// Reconciles the authenticated user with their canonical profile row.
+  /// If the user already has a Tag/profile, restores it directly without creating a duplicate.
+  Future<void> _handleSuccess(User user) async {
     if (!mounted) return;
-    context.pop();
-    // Navigate to Create Tag screen
-    context.push(R.s06);
+    try {
+      final profile = await SupabaseConfig.client
+          .from('profiles')
+          .select('handle, emoji, avatar_colour, university, level')
+          .eq('id', user.id)
+          .maybeSingle();
+
+      if (profile != null &&
+          profile['handle'] != null &&
+          (profile['handle'] as String).trim().isNotEmpty) {
+        // Reconciled existing user: restore Tag & preferences without duplicate onboarding
+        widget.session.setTag(
+          handle: profile['handle'],
+          emoji: profile['emoji'] ?? '🐝',
+          colour: profile['avatar_colour'] ?? 'coral',
+        );
+        if (profile['university'] != null) {
+          widget.session.setChosenUniversity(profile['university']);
+        }
+        if (profile['level'] != null) {
+          widget.session.setChosenLevel(profile['level']);
+        }
+        if (mounted) {
+          context.pop();
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text('Welcome back, ${profile['handle']}!')),
+          );
+        }
+        return;
+      }
+    } catch (e) {
+      debugPrint('Profile reconciliation check notice: $e');
+    }
+
+    if (mounted) {
+      context.pop();
+      // First-time user without a Tag: navigate to S06 Tag creation
+      context.push(R.s06);
+    }
   }
 
+  /// Native Apple Sign-In using Sign in with Apple SDK + Supabase signInWithIdToken
   Future<void> _signInWithApple() async {
     setState(() {
       _loading = true;
@@ -89,25 +140,49 @@ class _S05SignInSheetState extends State<S05SignInSheet> {
     });
 
     try {
-      try {
-        await SupabaseConfig.client.auth.signInWithOAuth(
-          OAuthProvider.apple,
-          redirectTo: 'app.useplix://login-callback',
-        );
-      } catch (_) {
-        // Fallback for prototype / local run
+      final rawNonce = SupabaseConfig.client.auth.generateRawNonce();
+      final hashedNonce = sha256.convert(utf8.encode(rawNonce)).toString();
+
+      final credential = await SignInWithApple.getAppleIDCredential(
+        scopes: [
+          AppleIDAuthorizationScopes.email,
+          AppleIDAuthorizationScopes.fullName,
+        ],
+        nonce: hashedNonce,
+      );
+
+      final idToken = credential.identityToken;
+      if (idToken == null) {
+        throw const AuthException('No Apple ID Token returned.');
       }
-      await _handleSuccess();
+
+      final AuthResponse response = await SupabaseConfig.client.auth.signInWithIdToken(
+        provider: OAuthProvider.apple,
+        idToken: idToken,
+        nonce: rawNonce,
+      );
+
+      if (response.user != null) {
+        await _handleSuccess(response.user!);
+      }
+    } on AuthException catch (e) {
+      if (mounted) {
+        setState(() {
+          _error = e.message;
+          _loading = false;
+        });
+      }
     } catch (e) {
       if (mounted) {
         setState(() {
-          _error = "Sign-in didn't finish. Try again.";
+          _error = "Apple sign-in could not be completed. Try again.";
           _loading = false;
         });
       }
     }
   }
 
+  /// Native Google Sign-In using GoogleSignIn SDK + Supabase signInWithIdToken
   Future<void> _signInWithGoogle() async {
     setState(() {
       _loading = true;
@@ -115,31 +190,68 @@ class _S05SignInSheetState extends State<S05SignInSheet> {
     });
 
     try {
-      try {
-        await SupabaseConfig.client.auth.signInWithOAuth(
-          OAuthProvider.google,
-          redirectTo: 'app.useplix://login-callback',
-        );
-      } catch (_) {
-        // Fallback demo sign-in
+      const webClientId = String.fromEnvironment('GOOGLE_WEB_CLIENT_ID', defaultValue: '');
+      const iosClientId = String.fromEnvironment('GOOGLE_IOS_CLIENT_ID', defaultValue: '');
+
+      final GoogleSignIn googleSignIn = GoogleSignIn(
+        clientId: iosClientId.isNotEmpty ? iosClientId : null,
+        serverClientId: webClientId.isNotEmpty ? webClientId : null,
+        scopes: ['email', 'profile'],
+      );
+
+      final GoogleSignInAccount? googleUser = await googleSignIn.signIn();
+      if (googleUser == null) {
+        // User cancelled native picker
+        if (mounted) setState(() => _loading = false);
+        return;
       }
-      await _handleSuccess();
+
+      final GoogleSignInAuthentication googleAuth = await googleUser.authentication;
+      final idToken = googleAuth.idToken;
+      final accessToken = googleAuth.accessToken;
+
+      if (idToken == null) {
+        throw const AuthException('No Google ID Token found from authentication.');
+      }
+
+      final AuthResponse response = await SupabaseConfig.client.auth.signInWithIdToken(
+        provider: OAuthProvider.google,
+        idToken: idToken,
+        accessToken: accessToken,
+      );
+
+      if (response.user != null) {
+        await _handleSuccess(response.user!);
+      }
+    } on AuthException catch (e) {
+      if (mounted) {
+        setState(() {
+          _error = e.message;
+          _loading = false;
+        });
+      }
     } catch (e) {
       if (mounted) {
         setState(() {
-          _error = "Sign-in didn't finish. Try again.";
+          _error = "Google sign-in could not be completed. Try again.";
           _loading = false;
         });
       }
     }
   }
 
-  Future<void> _signInWithEmail() async {
+  /// Submits Email and Password for either Sign In or Sign Up
+  Future<void> _submitEmail() async {
     final email = _emailController.text.trim();
     final pass = _passwordController.text;
 
     if (email.isEmpty || pass.isEmpty) {
       setState(() => _error = 'Please enter both email and password.');
+      return;
+    }
+
+    if (pass.length < 6) {
+      setState(() => _error = 'Password must be at least 6 characters.');
       return;
     }
 
@@ -149,19 +261,48 @@ class _S05SignInSheetState extends State<S05SignInSheet> {
     });
 
     try {
-      try {
-        await SupabaseConfig.client.auth.signInWithPassword(
+      if (_isSignUp) {
+        final AuthResponse res = await SupabaseConfig.client.auth.signUp(
           email: email,
           password: pass,
         );
-      } catch (_) {
-        // Simulated sign in
+        if (res.session == null && res.user != null) {
+          if (mounted) {
+            setState(() {
+              _loading = false;
+              _error = null;
+            });
+            ScaffoldMessenger.of(context).showSnackBar(
+              const SnackBar(
+                content: Text('Account created! Please check your email to confirm.'),
+                duration: Duration(seconds: 4),
+              ),
+            );
+          }
+          return;
+        } else if (res.user != null) {
+          await _handleSuccess(res.user!);
+        }
+      } else {
+        final AuthResponse res = await SupabaseConfig.client.auth.signInWithPassword(
+          email: email,
+          password: pass,
+        );
+        if (res.user != null) {
+          await _handleSuccess(res.user!);
+        }
       }
-      await _handleSuccess();
+    } on AuthException catch (e) {
+      if (mounted) {
+        setState(() {
+          _error = e.message;
+          _loading = false;
+        });
+      }
     } catch (e) {
       if (mounted) {
         setState(() {
-          _error = "Sign-in didn't finish. Try again.";
+          _error = "Authentication failed. Try again.";
           _loading = false;
         });
       }
@@ -236,17 +377,19 @@ class _S05SignInSheetState extends State<S05SignInSheet> {
                   children: [
                     Icon(PhosphorIconsRegular.warningCircle, color: px.error, size: 16),
                     const SizedBox(width: 6),
-                    Text(
-                      _error!,
-                      textAlign: TextAlign.center,
-                      style: PlixType.bodySmall.copyWith(color: px.error),
+                    Expanded(
+                      child: Text(
+                        _error!,
+                        textAlign: TextAlign.center,
+                        style: PlixType.bodySmall.copyWith(color: px.error),
+                      ),
                     ),
                   ],
                 ),
               ),
 
             if (!_showEmailForm) ...[
-              // Continue with Apple
+              // Continue with Apple (Native SDK)
               ElevatedButton.icon(
                 onPressed: _loading ? null : _signInWithApple,
                 icon: Icon(PhosphorIconsFill.appleLogo, color: px.ink, size: 20),
@@ -264,7 +407,7 @@ class _S05SignInSheetState extends State<S05SignInSheet> {
               ),
               const SizedBox(height: 10),
 
-              // Continue with Google
+              // Continue with Google (Native SDK)
               ElevatedButton.icon(
                 onPressed: _loading ? null : _signInWithGoogle,
                 icon: Icon(PhosphorIconsRegular.googleLogo, color: px.ink, size: 20),
@@ -323,7 +466,7 @@ class _S05SignInSheetState extends State<S05SignInSheet> {
                 obscureText: _obscurePassword,
                 decoration: InputDecoration(
                   labelText: 'Password',
-                  hintText: 'Your password',
+                  hintText: 'At least 6 characters',
                   filled: true,
                   fillColor: px.surfaceContainerLow,
                   border: OutlineInputBorder(
@@ -344,7 +487,7 @@ class _S05SignInSheetState extends State<S05SignInSheet> {
 
               // Submit email button
               ElevatedButton(
-                onPressed: _loading ? null : _signInWithEmail,
+                onPressed: _loading ? null : _submitEmail,
                 style: ElevatedButton.styleFrom(
                   backgroundColor: px.primary,
                   foregroundColor: Colors.white,
@@ -353,12 +496,39 @@ class _S05SignInSheetState extends State<S05SignInSheet> {
                 ),
                 child: _loading
                     ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2))
-                    : const Text('Sign in', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 16)),
+                    : Text(_isSignUp ? 'Create account' : 'Sign in', style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16)),
               ),
               const SizedBox(height: 8),
 
+              // Toggle between Sign In and Sign Up
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(
+                    _isSignUp ? 'Already have an account?' : "Don't have an account?",
+                    style: PlixType.bodySmall.copyWith(color: px.inkMuted),
+                  ),
+                  TextButton(
+                    onPressed: () => setState(() {
+                      _isSignUp = !_isSignUp;
+                      _error = null;
+                    }),
+                    child: Text(
+                      _isSignUp ? 'Sign in' : 'Create account',
+                      style: PlixType.bodySmall.copyWith(
+                        color: px.primary,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+
               TextButton(
-                onPressed: () => setState(() => _showEmailForm = false),
+                onPressed: () => setState(() {
+                  _showEmailForm = false;
+                  _error = null;
+                }),
                 child: Text('All sign-in options', style: TextStyle(color: px.inkMuted)),
               ),
             ],
