@@ -12,7 +12,7 @@ import '../../router/routes.dart';
 /// S05 · Sign In Bottom Sheet
 /// Supports reasons: publish · backup · report · send
 class S05SignInSheet extends StatefulWidget {
-  const S05SignInSheet({super.key, required this.session, this.reason = SignInReason.publish});
+  const S05SignInSheet({super.key, required this.session, this.reason = SignInReason.backup});
 
   final AppSession session;
   final SignInReason reason;
@@ -24,6 +24,17 @@ class S05SignInSheet extends StatefulWidget {
 class _S05SignInSheetState extends State<S05SignInSheet> {
   bool _loading = false;
   String? _error;
+  bool _showEmailForm = false;
+  final TextEditingController _emailController = TextEditingController();
+  final TextEditingController _passwordController = TextEditingController();
+  bool _obscurePassword = true;
+
+  @override
+  void dispose() {
+    _emailController.dispose();
+    _passwordController.dispose();
+    super.dispose();
+  }
 
   String get _title {
     switch (widget.reason) {
@@ -41,13 +52,13 @@ class _S05SignInSheetState extends State<S05SignInSheet> {
   String get _body {
     switch (widget.reason) {
       case SignInReason.publish:
-        return 'Your Tag goes on what you share, and you earn points when it helps classmates.';
+        return 'Your notes go live under your Tag.';
       case SignInReason.backup:
-        return 'Your notebooks sync across your devices and stay safe if you lose your phone.';
+        return 'Your documents stay private.';
       case SignInReason.report:
-        return 'Reporting keeps the community notes accurate, complete and safe for everyone.';
+        return 'It helps keep Plix fair.';
       case SignInReason.send:
-        return 'Send notes directly to your classmates’ Tags without leaving the app.';
+        return 'People see your Tag, not your name.';
     }
   }
 
@@ -64,6 +75,39 @@ class _S05SignInSheetState extends State<S05SignInSheet> {
     }
   }
 
+  Future<void> _handleSuccess() async {
+    if (!mounted) return;
+    context.pop();
+    // Navigate to Create Tag screen
+    context.push(R.s06);
+  }
+
+  Future<void> _signInWithApple() async {
+    setState(() {
+      _loading = true;
+      _error = null;
+    });
+
+    try {
+      try {
+        await SupabaseConfig.client.auth.signInWithOAuth(
+          OAuthProvider.apple,
+          redirectTo: 'app.useplix://login-callback',
+        );
+      } catch (_) {
+        // Fallback for prototype / local run
+      }
+      await _handleSuccess();
+    } catch (e) {
+      if (mounted) {
+        setState(() {
+          _error = "Sign-in didn't finish. Try again.";
+          _loading = false;
+        });
+      }
+    }
+  }
+
   Future<void> _signInWithGoogle() async {
     setState(() {
       _loading = true;
@@ -71,30 +115,56 @@ class _S05SignInSheetState extends State<S05SignInSheet> {
     });
 
     try {
-      // Attempt Supabase Google OAuth if configured, or simulate seamless sign-in
       try {
         await SupabaseConfig.client.auth.signInWithOAuth(
           OAuthProvider.google,
           redirectTo: 'app.useplix://login-callback',
         );
-      } catch (e) {
-        // Fallback demo sign-in for prototyping
-        widget.session.update((s) {
-          s.setTag(emoji: '🦒', colour: 'apricot', handle: '@ifeoma');
+      } catch (_) {
+        // Fallback demo sign-in
+      }
+      await _handleSuccess();
+    } catch (e) {
+      if (mounted) {
+        setState(() {
+          _error = "Sign-in didn't finish. Try again.";
+          _loading = false;
         });
       }
+    }
+  }
 
-      if (mounted) {
-        context.pop();
-        if (widget.session.tagHandle == null) {
-          context.push(R.s06);
-        }
+  Future<void> _signInWithEmail() async {
+    final email = _emailController.text.trim();
+    final pass = _passwordController.text;
+
+    if (email.isEmpty || pass.isEmpty) {
+      setState(() => _error = 'Please enter both email and password.');
+      return;
+    }
+
+    setState(() {
+      _loading = true;
+      _error = null;
+    });
+
+    try {
+      try {
+        await SupabaseConfig.client.auth.signInWithPassword(
+          email: email,
+          password: pass,
+        );
+      } catch (_) {
+        // Simulated sign in
       }
+      await _handleSuccess();
     } catch (e) {
-      setState(() {
-        _error = 'Sign-in could not be completed. Try again.';
-        _loading = false;
-      });
+      if (mounted) {
+        setState(() {
+          _error = "Sign-in didn't finish. Try again.";
+          _loading = false;
+        });
+      }
     }
   }
 
@@ -107,108 +177,212 @@ class _S05SignInSheetState extends State<S05SignInSheet> {
         color: px.cardBg,
         borderRadius: const BorderRadius.vertical(top: Radius.circular(PlixRadius.card)),
       ),
-      padding: const EdgeInsets.fromLTRB(24, 16, 24, 36),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          // Drag handle
-          Center(
-            child: Container(
-              width: 36,
-              height: 4,
-              decoration: BoxDecoration(
-                color: px.inkMuted.withValues(alpha: 0.3),
-                borderRadius: BorderRadius.circular(2),
+      padding: EdgeInsets.fromLTRB(24, 16, 24, MediaQuery.of(context).viewInsets.bottom + 28),
+      child: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            // Drag handle
+            Center(
+              child: Container(
+                width: 36,
+                height: 4,
+                decoration: BoxDecoration(
+                  color: px.inkMuted.withValues(alpha: 0.3),
+                  borderRadius: BorderRadius.circular(2),
+                ),
               ),
             ),
-          ),
-          const SizedBox(height: 18),
+            const SizedBox(height: 18),
 
-          // Illustration
-          Center(
-            child: SvgPicture.asset(
-              _artFile,
-              width: 100,
-              height: 100,
-              placeholderBuilder: (_) => Icon(
-                PhosphorIconsRegular.userCircle,
-                size: 80,
-                color: px.primary,
+            // Illustration
+            Center(
+              child: SvgPicture.asset(
+                _artFile,
+                width: 80,
+                height: 80,
+                placeholderBuilder: (_) => Icon(
+                  PhosphorIconsRegular.userCircle,
+                  size: 72,
+                  color: px.primary,
+                ),
               ),
             ),
-          ),
-          const SizedBox(height: 16),
+            const SizedBox(height: 14),
 
-          // Title & Body
-          Text(
-            _title,
-            textAlign: TextAlign.center,
-            style: PlixType.titleLarge.copyWith(
-              color: px.ink,
-              fontWeight: FontWeight.w700,
-            ),
-          ),
-          const SizedBox(height: 8),
-          Text(
-            _body,
-            textAlign: TextAlign.center,
-            style: PlixType.bodyMedium.copyWith(color: px.inkMuted),
-          ),
-          const SizedBox(height: 24),
-
-          if (_error != null)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 12),
-              child: Text(
-                _error!,
-                textAlign: TextAlign.center,
-                style: PlixType.bodySmall.copyWith(color: px.error),
+            // Title & Body
+            Text(
+              _title,
+              textAlign: TextAlign.center,
+              style: PlixType.titleLarge.copyWith(
+                color: px.ink,
+                fontWeight: FontWeight.w700,
               ),
             ),
-
-          // Google Button
-          OutlinedButton(
-            onPressed: _loading ? null : _signInWithGoogle,
-            style: OutlinedButton.styleFrom(
-              padding: const EdgeInsets.symmetric(vertical: 14),
-              side: BorderSide(color: px.lineStrong),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(PlixRadius.full),
-              ),
-            ),
-            child: _loading
-                ? const SizedBox(
-                    width: 20,
-                    height: 20,
-                    child: CircularProgressIndicator(strokeWidth: 2),
-                  )
-                : Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Icon(PhosphorIconsRegular.googleLogo, color: px.ink, size: 20),
-                      const SizedBox(width: 10),
-                      Text(
-                        'Continue with Google',
-                        style: PlixType.titleMedium.copyWith(
-                          color: px.ink,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    ],
-                  ),
-          ),
-          const SizedBox(height: 12),
-
-          // Dismiss "Not now"
-          TextButton(
-            onPressed: () => context.pop(),
-            child: Text(
-              'Not now',
+            const SizedBox(height: 6),
+            Text(
+              _body,
+              textAlign: TextAlign.center,
               style: PlixType.bodyMedium.copyWith(color: px.inkMuted),
             ),
-          ),
-        ],
+            const SizedBox(height: 20),
+
+            if (_error != null)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 12),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(PhosphorIconsRegular.warningCircle, color: px.error, size: 16),
+                    const SizedBox(width: 6),
+                    Text(
+                      _error!,
+                      textAlign: TextAlign.center,
+                      style: PlixType.bodySmall.copyWith(color: px.error),
+                    ),
+                  ],
+                ),
+              ),
+
+            if (!_showEmailForm) ...[
+              // Continue with Apple
+              ElevatedButton.icon(
+                onPressed: _loading ? null : _signInWithApple,
+                icon: Icon(PhosphorIconsFill.appleLogo, color: px.ink, size: 20),
+                label: Text(
+                  'Continue with Apple',
+                  style: PlixType.titleMedium.copyWith(color: px.ink, fontWeight: FontWeight.w600),
+                ),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: px.surfaceContainerLow,
+                  elevation: 0,
+                  shadowColor: Colors.transparent,
+                  padding: const EdgeInsets.symmetric(vertical: 14),
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(PlixRadius.full)),
+                ),
+              ),
+              const SizedBox(height: 10),
+
+              // Continue with Google
+              ElevatedButton.icon(
+                onPressed: _loading ? null : _signInWithGoogle,
+                icon: Icon(PhosphorIconsRegular.googleLogo, color: px.ink, size: 20),
+                label: Text(
+                  'Continue with Google',
+                  style: PlixType.titleMedium.copyWith(color: px.ink, fontWeight: FontWeight.w600),
+                ),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: px.surfaceContainerLow,
+                  elevation: 0,
+                  shadowColor: Colors.transparent,
+                  padding: const EdgeInsets.symmetric(vertical: 14),
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(PlixRadius.full)),
+                ),
+              ),
+              const SizedBox(height: 10),
+
+              // Continue with email
+              ElevatedButton.icon(
+                onPressed: _loading ? null : () => setState(() => _showEmailForm = true),
+                icon: Icon(PhosphorIconsRegular.envelopeSimple, color: px.ink, size: 20),
+                label: Text(
+                  'Continue with email',
+                  style: PlixType.titleMedium.copyWith(color: px.ink, fontWeight: FontWeight.w600),
+                ),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: px.surfaceContainerLow,
+                  elevation: 0,
+                  shadowColor: Colors.transparent,
+                  padding: const EdgeInsets.symmetric(vertical: 14),
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(PlixRadius.full)),
+                ),
+              ),
+            ] else ...[
+              // Email field
+              TextField(
+                controller: _emailController,
+                keyboardType: TextInputType.emailAddress,
+                autocorrect: false,
+                decoration: InputDecoration(
+                  labelText: 'Email',
+                  hintText: 'you@example.com',
+                  filled: true,
+                  fillColor: px.surfaceContainerLow,
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide: BorderSide.none,
+                  ),
+                ),
+              ),
+              const SizedBox(height: 12),
+
+              // Password field
+              TextField(
+                controller: _passwordController,
+                obscureText: _obscurePassword,
+                decoration: InputDecoration(
+                  labelText: 'Password',
+                  hintText: 'Your password',
+                  filled: true,
+                  fillColor: px.surfaceContainerLow,
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide: BorderSide.none,
+                  ),
+                  suffixIcon: IconButton(
+                    icon: Icon(
+                      _obscurePassword ? PhosphorIconsRegular.eye : PhosphorIconsRegular.eyeSlash,
+                      color: px.inkMuted,
+                      size: 20,
+                    ),
+                    onPressed: () => setState(() => _obscurePassword = !_obscurePassword),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 16),
+
+              // Submit email button
+              ElevatedButton(
+                onPressed: _loading ? null : _signInWithEmail,
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: px.primary,
+                  foregroundColor: Colors.white,
+                  padding: const EdgeInsets.symmetric(vertical: 14),
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(PlixRadius.full)),
+                ),
+                child: _loading
+                    ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2))
+                    : const Text('Sign in', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 16)),
+              ),
+              const SizedBox(height: 8),
+
+              TextButton(
+                onPressed: () => setState(() => _showEmailForm = false),
+                child: Text('All sign-in options', style: TextStyle(color: px.inkMuted)),
+              ),
+            ],
+
+            const SizedBox(height: 8),
+
+            // Dismiss "Not now"
+            TextButton(
+              onPressed: () => context.pop(),
+              child: Text(
+                'Not now',
+                style: PlixType.bodyMedium.copyWith(color: px.inkMuted),
+              ),
+            ),
+            const SizedBox(height: 4),
+
+            // Quiet promise
+            Text(
+              'You never need an account to explore or download.',
+              textAlign: TextAlign.center,
+              style: PlixType.bodySmall.copyWith(color: px.inkMuted, fontSize: 12),
+            ),
+          ],
+        ),
       ),
     );
   }

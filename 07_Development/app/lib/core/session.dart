@@ -28,6 +28,9 @@ class AppSession extends ChangeNotifier {
   String _chosenUniversity = '';
   String get chosenUniversity => _chosenUniversity;
 
+  String _chosenLevel = 'Part 3';
+  String get chosenLevel => _chosenLevel;
+
   bool _signedIn = false;
   bool get signedIn => _signedIn;
 
@@ -104,13 +107,14 @@ class AppSession extends ChangeNotifier {
     try {
       final prefs = await SharedPreferences.getInstance();
       _onboardingSeen = prefs.getBool('onboarding_seen') ?? const bool.fromEnvironment('SKIP_ONBOARDING', defaultValue: false);
-      _chosenSubjects = prefs.getStringList('chosen_subjects') ?? ['Mathematics', 'Chemistry'];
+      _chosenSubjects = prefs.getStringList('chosen_subjects') ?? ['Mathematics'];
       _chosenLookingFor = prefs.getStringList('chosen_looking_for') ?? ['Lecture notes', 'Past questions'];
       _chosenUniversity = prefs.getString('chosen_university') ?? 'UNN';
-      _signedIn = prefs.getBool('signed_in') ?? true; // Default to signed in for rich experience
-      _tagEmoji = prefs.getString('tag_emoji') ?? '🦒';
-      _tagColour = prefs.getString('tag_colour') ?? 'apricot';
-      _tagHandle = prefs.getString('tag_handle') ?? '@ifeoma';
+      _chosenLevel = prefs.getString('chosen_level') ?? 'Part 3';
+      _signedIn = prefs.getBool('signed_in') ?? false; // Default to signed-out / guest for S60
+      _tagEmoji = prefs.getString('tag_emoji') ?? '🐝';
+      _tagColour = prefs.getString('tag_colour') ?? 'coral';
+      _tagHandle = prefs.getString('tag_handle') ?? '@davidsokeye';
 
       // Initialize initial documents and folders
       _documents = List.from(MockData.initialDocuments);
@@ -135,6 +139,20 @@ class AppSession extends ChangeNotifier {
 
   void setChosenLookingFor(List<String> list) {
     _chosenLookingFor = List.from(list);
+    notifyListeners();
+  }
+
+  void setChosenUniversity(String uni) async {
+    _chosenUniversity = uni;
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString('chosen_university', uni);
+    notifyListeners();
+  }
+
+  void setChosenLevel(String lvl) async {
+    _chosenLevel = lvl;
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString('chosen_level', lvl);
     notifyListeners();
   }
 

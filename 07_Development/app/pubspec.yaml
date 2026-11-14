@@ -33,9 +33,12 @@ flutter:
     - assets/images/illustrations/
     - assets/images/illustrations/subjects/
     - assets/images/app_icons/
+    - assets/images/app_icons/v3-tag/png/
+    - assets/images/app_icons/v1-flat/png/
     - assets/images/crests/
     - assets/images/covers/
     - assets/images/logo/
+    - assets/images/logo/app-icon/
     - assets/images/logo/symbol/
     - assets/images/logo/lockup/
     - assets/data/
