@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
@@ -84,7 +85,7 @@ class _S50LeaderboardScreenState extends State<S50LeaderboardScreen> with Single
             left: 0,
             right: 0,
             top: 0,
-            bottom: MediaQuery.of(context).size.height * 0.32,
+            bottom: MediaQuery.of(context).size.height * 0.36,
             child: Container(
               color: const Color(0xFF240A28),
               child: Stack(
@@ -146,15 +147,18 @@ class _S50LeaderboardScreenState extends State<S50LeaderboardScreen> with Single
                               ],
                             ),
                           ),
-                          const SizedBox(height: 20),
+                          const SizedBox(height: 12),
 
-                          // 3D Animated Podium with Staggered Spring Bounce
+                          // 3D Animated Podium with Staggered Spring Bounce (elevated so body text is fully visible)
                           Expanded(
-                            child: AnimatedBuilder(
-                              animation: _animController,
-                              builder: (context, _) {
-                                return _buildAnimatedPodium(top1, top2, top3);
-                              },
+                            child: Padding(
+                              padding: const EdgeInsets.only(bottom: 24),
+                              child: AnimatedBuilder(
+                                animation: _animController,
+                                builder: (context, _) {
+                                  return _buildAnimatedPodium(top1, top2, top3);
+                                },
+                              ),
                             ),
                           ),
                         ],
@@ -170,11 +174,11 @@ class _S50LeaderboardScreenState extends State<S50LeaderboardScreen> with Single
           // Fills the whole viewport when dragged/scrolled up!
           DraggableScrollableSheet(
             controller: _sheetController,
-            initialChildSize: 0.42,
-            minChildSize: 0.40,
+            initialChildSize: 0.38,
+            minChildSize: 0.36,
             maxChildSize: 1.0,
             snap: true,
-            snapSizes: const [0.42, 1.0],
+            snapSizes: const [0.38, 1.0],
             builder: (context, scrollController) {
               return Container(
                 decoration: const BoxDecoration(
@@ -361,7 +365,7 @@ class _S50LeaderboardScreenState extends State<S50LeaderboardScreen> with Single
               child: _buildPodiumColumn(
                 item: top2,
                 rank: 2,
-                blockHeight: 145,
+                blockHeight: 110,
                 topColor: const Color(0xFF8E3B95),
                 faceColor: const Color(0xFF5E1B63),
                 topPolygon: _PolygonType.left,
@@ -376,7 +380,7 @@ class _S50LeaderboardScreenState extends State<S50LeaderboardScreen> with Single
               child: _buildPodiumColumn(
                 item: top1,
                 rank: 1,
-                blockHeight: 185,
+                blockHeight: 145,
                 topColor: const Color(0xFFB565BD),
                 faceColor: const Color(0xFF7A2580),
                 topPolygon: _PolygonType.center,
@@ -391,7 +395,7 @@ class _S50LeaderboardScreenState extends State<S50LeaderboardScreen> with Single
               child: _buildPodiumColumn(
                 item: top3,
                 rank: 3,
-                blockHeight: 115,
+                blockHeight: 85,
                 topColor: const Color(0xFF8E3B95),
                 faceColor: const Color(0xFF5E1B63),
                 topPolygon: _PolygonType.right,
@@ -425,6 +429,11 @@ class _S50LeaderboardScreenState extends State<S50LeaderboardScreen> with Single
     final avatarScale = 0.6 + 0.4 * avatarAnimValue;
     final avatarOpacity = avatarAnimValue.clamp(0.0, 1.0);
 
+    // Illustrated icon slant/tilt a bit to the left (counter-clockwise)
+    final tiltAngle = rank == 1
+        ? -9.0 * math.pi / 180
+        : (rank == 2 ? -7.5 * math.pi / 180 : -6.5 * math.pi / 180);
+
     return GestureDetector(
       onTap: () => _openProfile(person.handle),
       child: Column(
@@ -439,7 +448,11 @@ class _S50LeaderboardScreenState extends State<S50LeaderboardScreen> with Single
                 opacity: avatarOpacity,
                 child: Column(
                   children: [
-                    _buildAvatarSticker(person, size: rank == 1 ? 66 : 52),
+                    // Illustrated icon tilted slightly to the left
+                    Transform.rotate(
+                      angle: tiltAngle,
+                      child: _buildAvatarSticker(person, size: rank == 1 ? 66 : 52),
+                    ),
                     const SizedBox(height: 5),
                     const Text(
                       'Thank you,',
@@ -486,38 +499,43 @@ class _S50LeaderboardScreenState extends State<S50LeaderboardScreen> with Single
                   ),
                 ),
 
-                // Front Block Face
+                // Front Block Face (centered text so rank, uni, and helped are fully visible)
                 Container(
                   height: blockHeight,
                   width: double.infinity,
                   color: faceColor,
-                  padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 8),
+                  padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
                   child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       // Large Rank Numeral
                       Text(
                         '$rank',
                         style: TextStyle(
-                          fontSize: rank == 1 ? 44 : 34,
+                          fontSize: rank == 1 ? 38 : 30,
                           fontWeight: FontWeight.w900,
                           color: Colors.white,
                           height: 1.0,
                         ),
                       ),
-                      const SizedBox(height: 3),
+                      const SizedBox(height: 2),
                       Text(
                         uni,
                         textAlign: TextAlign.center,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
                           fontSize: 11,
                           fontWeight: FontWeight.w600,
                           color: Color(0xFFE8C8EE),
                         ),
                       ),
-                      const SizedBox(height: 2),
+                      const SizedBox(height: 1),
                       Text(
                         'Helped $helped students',
                         textAlign: TextAlign.center,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
                           fontSize: 10,
                           color: Color(0xFFE8C8EE),
