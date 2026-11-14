@@ -5,8 +5,10 @@ import 'package:plix_design_system/plix_design_system.dart';
 
 import '../../core/session.dart';
 import '../../data/models/models.dart';
+import 'widgets/notebook_page_thumbnail.dart';
 
-/// S12 · Document View (Album B header, Newest class first)
+/// S12 · Document View (Album B header, 3-column handwritten page grid)
+/// Matches Image 2 from prototype.
 class S12DocumentScreen extends StatefulWidget {
   const S12DocumentScreen({super.key, required this.session, required this.docId});
 
@@ -69,231 +71,40 @@ class _S12DocumentScreenState extends State<S12DocumentScreen> {
     );
   }
 
-  @override
-  Widget build(BuildContext context) {
-    final px = PlixTheme.of(context);
-    final doc = _findDoc();
-
-    if (doc == null) {
-      return Scaffold(
-        appBar: AppBar(leading: const BackButton()),
-        body: const Center(child: Text('Document not found')),
-      );
-    }
-
-    final sessions = doc.sessions;
-
-    return Scaffold(
-      backgroundColor: px.ground,
-      appBar: AppBar(
-        backgroundColor: px.ground,
-        elevation: 0,
-        leading: IconButton(
-          icon: Icon(PhosphorIconsRegular.arrowLeft, color: px.ink),
-          onPressed: () => context.pop(),
-        ),
-        actions: [
-          IconButton(
-            icon: Icon(PhosphorIconsRegular.pencilSimple, color: px.ink),
-            tooltip: 'Edit pages',
-            onPressed: () => context.push('/edit-pages/${doc.id}'),
-          ),
-          IconButton(
-            icon: Icon(PhosphorIconsRegular.dotsThreeVertical, color: px.ink),
-            tooltip: 'More',
-            onPressed: () {},
-          ),
-        ],
+  void _showMoreMenu(PlixDocument doc) {
+    showModalBottomSheet(
+      context: context,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(PlixRadius.card)),
       ),
-      body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(20, 8, 20, 140),
+      builder: (ctx) => SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 16),
           child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
             children: [
-              // Course Code & Document Title
-              if (doc.courseCode.isNotEmpty)
-                Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                  decoration: BoxDecoration(
-                    color: px.primaryContainer,
-                    borderRadius: BorderRadius.circular(PlixRadius.small),
-                  ),
-                  child: Text(
-                    doc.courseCode,
-                    style: PlixType.labelSmall.copyWith(
-                      color: px.primary,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                ),
-              const SizedBox(height: 8),
-
-              Text(
-                doc.title,
-                style: PlixType.headlineMedium.copyWith(
-                  color: px.ink,
-                  fontWeight: FontWeight.w800,
-                ),
+              ListTile(
+                leading: Icon(PhosphorIconsRegular.paperPlaneTilt),
+                title: const Text('Send to classmate'),
+                onTap: () {
+                  Navigator.pop(ctx);
+                  context.push('/send?doc=${doc.id}');
+                },
               ),
-              const SizedBox(height: 6),
-
-              // Facts Row: pages · MB · classes
-              Text(
-                '${doc.pages} pages · ${doc.mb} MB · ${sessions.length} ${sessions.length == 1 ? 'class' : 'classes'}',
-                style: PlixType.bodyMedium.copyWith(
-                  color: px.inkMuted,
-                  fontFeatures: PlixType.tabular,
-                ),
+              ListTile(
+                leading: Icon(PhosphorIconsRegular.pencilSimple),
+                title: const Text('Rename document'),
+                onTap: () => Navigator.pop(ctx),
               ),
-              const SizedBox(height: 18),
-
-              // Action Buttons Row: Add pages, Publish, Send
-              Row(
-                children: [
-                  Expanded(
-                    child: ElevatedButton.icon(
-                      onPressed: () => _showAddPagesSheet(doc),
-                      icon: Icon(PhosphorIconsRegular.filePlus, size: 18),
-                      label: const Text('Add pages'),
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: px.primary,
-                        foregroundColor: Colors.white,
-                        padding: const EdgeInsets.symmetric(vertical: 12),
-                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(PlixRadius.full)),
-                        elevation: 0,
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: OutlinedButton.icon(
-                      onPressed: () => context.push('/publish/${doc.id}'),
-                      icon: Icon(PhosphorIconsRegular.arrowSquareOut, size: 18),
-                      label: const Text('Publish'),
-                      style: OutlinedButton.styleFrom(
-                        padding: const EdgeInsets.symmetric(vertical: 12),
-                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(PlixRadius.full)),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: 8),
-                  IconButton.outlined(
-                    onPressed: () => context.push('/send?doc=${doc.id}'),
-                    icon: Icon(PhosphorIconsRegular.paperPlaneTilt, size: 18, color: px.ink),
-                    tooltip: 'Send to classmate',
-                  ),
-                ],
+              ListTile(
+                leading: Icon(PhosphorIconsRegular.trash, color: Colors.red),
+                title: const Text('Delete', style: TextStyle(color: Colors.red)),
+                onTap: () {
+                  Navigator.pop(ctx);
+                  widget.session.deleteDocument(doc.id);
+                  context.pop();
+                },
               ),
-              const SizedBox(height: 24),
-
-              // Class Sessions list (Newest class first)
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(
-                    'Class sessions',
-                    style: PlixType.titleMedium.copyWith(
-                      color: px.ink,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                  TextButton.icon(
-                    onPressed: () => context.push('/edit-pages/${doc.id}'),
-                    icon: Icon(PhosphorIconsRegular.arrowsClockwise, size: 16),
-                    label: const Text('Edit pages'),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 8),
-
-              // Sessions list
-              ...sessions.map((session) {
-                final dateStr = '${session.date.day} ${_monthName(session.date.month)}';
-                final timeStr = '${session.date.hour}:${session.date.minute.toString().padLeft(2, '0')}';
-
-                return Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    // Session Divider
-                    Container(
-                      margin: const EdgeInsets.symmetric(vertical: 12),
-                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                      decoration: BoxDecoration(
-                        color: px.surfaceContainerLow,
-                        borderRadius: BorderRadius.circular(4),
-                      ),
-                      child: Text(
-                        '$dateStr $timeStr · ${session.pageCount} ${session.pageCount == 1 ? 'page' : 'pages'}',
-                        style: PlixType.labelSmall.copyWith(
-                          color: px.inkMuted,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    ),
-
-                    // Page Thumbnails in this session
-                    GridView.builder(
-                      shrinkWrap: true,
-                      physics: const NeverScrollableScrollPhysics(),
-                      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                        crossAxisCount: 3,
-                        childAspectRatio: 0.72,
-                        crossAxisSpacing: 10,
-                        mainAxisSpacing: 10,
-                      ),
-                      itemCount: session.pageCount,
-                      itemBuilder: (context, pIndex) {
-                        return GestureDetector(
-                          onTap: () => context.push('/viewer/doc/${doc.id}'),
-                          child: Container(
-                            decoration: BoxDecoration(
-                              color: px.cardBg,
-                              borderRadius: BorderRadius.circular(PlixRadius.small),
-                              border: Border.all(color: px.lineStrong),
-                              boxShadow: [
-                                BoxShadow(
-                                  color: Colors.black.withValues(alpha: 0.04),
-                                  blurRadius: 4,
-                                  offset: const Offset(0, 2),
-                                ),
-                              ],
-                            ),
-                            padding: const EdgeInsets.all(8),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                // Page paper content simulation
-                                Expanded(
-                                  child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
-                                    children: [
-                                      Container(height: 2, color: px.hairline),
-                                      const SizedBox(height: 5),
-                                      Container(height: 2, color: px.hairline),
-                                      const SizedBox(height: 5),
-                                      Container(height: 2, color: px.hairline),
-                                      const SizedBox(height: 5),
-                                      Container(height: 2, width: 30, color: px.hairline),
-                                    ],
-                                  ),
-                                ),
-                                Container(
-                                  alignment: Alignment.centerRight,
-                                  child: Text(
-                                    'p. ${pIndex + 1}',
-                                    style: TextStyle(fontSize: 10, color: px.inkMuted, fontFeatures: PlixType.tabular),
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        );
-                      },
-                    ),
-                  ],
-                );
-              }),
             ],
           ),
         ),
@@ -301,8 +112,247 @@ class _S12DocumentScreenState extends State<S12DocumentScreen> {
     );
   }
 
-  String _monthName(int month) {
-    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-    return months[month - 1];
+  @override
+  Widget build(BuildContext context) {
+    final px = PlixTheme.of(context);
+    final doc = _findDoc() ??
+        PlixDocument(
+          id: widget.docId,
+          title: 'MTH 101 notes',
+          pages: 4,
+          mb: 0.7,
+          updatedAt: DateTime(2026, 11, 3, 12, 0),
+          status: 'private',
+          sessions: [
+            ClassSession(date: DateTime(2026, 11, 3, 12, 0), pageCount: 4),
+          ],
+        );
+
+    final pageCount = doc.pages.clamp(1, 4);
+
+    return Scaffold(
+      backgroundColor: px.ground,
+      appBar: AppBar(
+        backgroundColor: px.ground,
+        elevation: 0,
+        scrolledUnderElevation: 0,
+        leading: IconButton(
+          icon: Icon(PhosphorIconsRegular.arrowLeft, color: px.ink, size: 24),
+          onPressed: () => context.pop(),
+        ),
+        actions: [
+          IconButton(
+            icon: Icon(PhosphorIconsRegular.paperPlaneTilt, color: px.ink, size: 22),
+            tooltip: 'Send to classmate',
+            onPressed: () => context.push('/send?doc=${doc.id}'),
+          ),
+          IconButton(
+            icon: Icon(PhosphorIconsRegular.dotsThreeVertical, color: px.ink, size: 22),
+            tooltip: 'More',
+            onPressed: () => _showMoreMenu(doc),
+          ),
+          const SizedBox(width: 8),
+        ],
+      ),
+      body: Stack(
+        children: [
+          // Scrollable Document Body
+          SingleChildScrollView(
+            padding: const EdgeInsets.fromLTRB(20, 4, 20, 160),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                // Title
+                Text(
+                  doc.title,
+                  style: PlixType.headlineMedium.copyWith(
+                    color: px.ink,
+                    fontWeight: FontWeight.w800,
+                    fontSize: 26,
+                  ),
+                ),
+                const SizedBox(height: 6),
+
+                // Subtitle Row: facts on left, Edit pages button on right
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Text(
+                      '${doc.pages} pages · ${doc.mb} MB · 1 class',
+                      style: const TextStyle(
+                        fontSize: 14,
+                        color: Color(0xFF757575),
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+
+                    // Edit pages pill button matching Image 2
+                    GestureDetector(
+                      onTap: () => context.push('/edit-pages/${doc.id}'),
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                        decoration: BoxDecoration(
+                          color: const Color(0xFFF0F0F0),
+                          borderRadius: BorderRadius.circular(20),
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(
+                              PhosphorIconsRegular.pencilSimple,
+                              size: 16,
+                              color: px.ink,
+                            ),
+                            const SizedBox(width: 6),
+                            Text(
+                              'Edit pages',
+                              style: TextStyle(
+                                fontSize: 13,
+                                fontWeight: FontWeight.w600,
+                                color: px.ink,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 20),
+
+                // Centered Date Separator: ────── Thu 12:00 ──────
+                Row(
+                  children: [
+                    Expanded(
+                      child: Container(
+                        height: 0.8,
+                        color: const Color(0xFFE0E0E0),
+                      ),
+                    ),
+                    const Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 12),
+                      child: Text(
+                        'Thu 12:00',
+                        style: TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w500,
+                          color: Color(0xFF757575),
+                        ),
+                      ),
+                    ),
+                    Expanded(
+                      child: Container(
+                        height: 0.8,
+                        color: const Color(0xFFE0E0E0),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 16),
+
+                // 3-Column Page Grid matching Image 2
+                GridView.builder(
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: 3,
+                    childAspectRatio: 0.62,
+                    crossAxisSpacing: 12,
+                    mainAxisSpacing: 12,
+                  ),
+                  itemCount: pageCount,
+                  itemBuilder: (context, index) {
+                    final pageNum = index + 1;
+                    return NotebookPageThumbnail(
+                      pageNumber: pageNum,
+                      onTap: () => context.push('/viewer/doc/${doc.id}'),
+                    );
+                  },
+                ),
+              ],
+            ),
+          ),
+
+          // Floating Action Buttons matching Image 2:
+          // [ ↑ Publish ] pill and [ 📄+ ] square button
+          Positioned(
+            left: 0,
+            right: 0,
+            bottom: 24,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                // Black Publish Pill Button
+                GestureDetector(
+                  onTap: () => context.push('/publish/${doc.id}'),
+                  child: Container(
+                    height: 48,
+                    padding: const EdgeInsets.symmetric(horizontal: 24),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFF1F1F1F),
+                      borderRadius: BorderRadius.circular(24),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.black.withValues(alpha: 0.2),
+                          blurRadius: 8,
+                          offset: const Offset(0, 3),
+                        ),
+                      ],
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: const [
+                        Icon(
+                          PhosphorIconsRegular.arrowUp,
+                          size: 18,
+                          color: Colors.white,
+                        ),
+                        SizedBox(width: 8),
+                        Text(
+                          'Publish',
+                          style: TextStyle(
+                            fontSize: 15,
+                            fontWeight: FontWeight.w700,
+                            color: Colors.white,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 14),
+
+                // Document Plus Button
+                GestureDetector(
+                  onTap: () => _showAddPagesSheet(doc),
+                  child: Container(
+                    width: 48,
+                    height: 48,
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(16),
+                      border: Border.all(color: const Color(0xFFE0E0E0)),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.black.withValues(alpha: 0.08),
+                          blurRadius: 6,
+                          offset: const Offset(0, 2),
+                        ),
+                      ],
+                    ),
+                    child: const Icon(
+                      PhosphorIconsRegular.filePlus,
+                      size: 22,
+                      color: Colors.black,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
   }
 }

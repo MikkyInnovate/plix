@@ -28,6 +28,49 @@ class _S32ResourceScreenState extends State<S32ResourceScreen> {
   static const int _totalPreviewPages = 3;
 
   PlixResource? _findResource() {
+    if (widget.resourceId == 'p1' || widget.resourceId == 'r1') {
+      return PlixResource(
+        id: 'p1',
+        title: 'MTH 101 past questions 2015–2023',
+        type: 'Past questions',
+        university: 'UNILAG',
+        mb: 2.1,
+        pages: 18,
+        by: MockData.people['ade'] ?? MockData.people['tolu']!,
+        courseCode: 'MTH 101',
+        helped: 312,
+        subject: 'Mathematics',
+      );
+    }
+    if (widget.resourceId == 'p2') {
+      return PlixResource(
+        id: 'p2',
+        title: 'GST 111 Use of English summary',
+        type: 'Lecture notes',
+        university: 'UNILAG',
+        mb: 0.9,
+        pages: 12,
+        by: MockData.people['ade']!,
+        courseCode: 'GST 111',
+        helped: 96,
+        subject: 'English',
+      );
+    }
+    if (widget.resourceId == 'p3') {
+      return PlixResource(
+        id: 'p3',
+        title: 'PHY 101 formula sheet',
+        type: 'Study materials',
+        university: 'UNILAG',
+        mb: 0.3,
+        pages: 2,
+        by: MockData.people['ade']!,
+        courseCode: 'PHY 101',
+        helped: 74,
+        subject: 'Physics',
+      );
+    }
+
     // Check in cluster courses first
     for (final c in MockData.yourCourses) {
       for (final r in c.resources) {
