@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
@@ -7,10 +8,12 @@ import '../../data/mock_data.dart';
 import '../../data/models/models.dart';
 import '../../router/routes.dart';
 
-/// S50 · Top Contributors Leaderboard (Image 4 from prototype)
-/// Features the deep purple stage, spotlight beam, 3D animated podium steps
-/// that shoot out with rapid spring bounce (1 first, then 2, then 3),
-/// avatar drop & settle, and the white sheet with ranks 4 & 5.
+/// S50 · Top Contributors Leaderboard (Image 1, 2, 4, 7 from prototype)
+/// - Surrounding area of bottom app bar is pure white.
+/// - Tab toggle fills horizontal width, styled with white selected pill & greyish-white background.
+/// - 3D animated podium shoots out (1 first, then 2, then 3) with rapid spring bounce.
+/// - Bottom sheet is draggable/scrollable to fill the whole viewport (Image 7).
+/// - "Share your notes" thank-you wall banner is pinned/fixed above the bottom app bar.
 class S50LeaderboardScreen extends StatefulWidget {
   const S50LeaderboardScreen({super.key, required this.session});
 
@@ -23,6 +26,7 @@ class S50LeaderboardScreen extends StatefulWidget {
 class _S50LeaderboardScreenState extends State<S50LeaderboardScreen> with SingleTickerProviderStateMixin {
   int _activePeriod = 0; // 0 = This month, 1 = All time
   late final AnimationController _animController;
+  final DraggableScrollableController _sheetController = DraggableScrollableController();
 
   @override
   void initState() {
@@ -37,6 +41,7 @@ class _S50LeaderboardScreenState extends State<S50LeaderboardScreen> with Single
   @override
   void dispose() {
     _animController.dispose();
+    _sheetController.dispose();
     super.dispose();
   }
 
@@ -59,19 +64,21 @@ class _S50LeaderboardScreenState extends State<S50LeaderboardScreen> with Single
     final top1 = list.firstWhere((r) => r['rank'] == 1, orElse: () => list[0]);
     final top2 = list.firstWhere((r) => r['rank'] == 2, orElse: () => list[1]);
     final top3 = list.firstWhere((r) => r['rank'] == 3, orElse: () => list[2]);
-    final rank4 = list.firstWhere((r) => r['rank'] == 4, orElse: () => list[3]);
-    final rank5 = list.firstWhere((r) => r['rank'] == 5, orElse: () => list[4]);
+    final restRanks = list.where((r) => (r['rank'] as int) >= 4).toList();
 
     return Scaffold(
-      backgroundColor: const Color(0xFF240A28), // Deep purple Orchid 900
-      body: SafeArea(
-        bottom: false,
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.only(bottom: 110),
-          child: Column(
-            children: [
-              // 1. The Stage: Conical Spotlight Beam, App Bar, Segmented Period, & Animated 3D Podium
-              Stack(
+      backgroundColor: Colors.white, // Blends white around and behind bottom app bar
+      body: Stack(
+        children: [
+          // 1. Top Background: Deep Purple Stage (Orchid 900)
+          Positioned(
+            left: 0,
+            right: 0,
+            top: 0,
+            bottom: MediaQuery.of(context).size.height * 0.32,
+            child: Container(
+              color: const Color(0xFF240A28),
+              child: Stack(
                 children: [
                   // Conical Spotlight Beam
                   Positioned.fill(
@@ -80,165 +87,224 @@ class _S50LeaderboardScreenState extends State<S50LeaderboardScreen> with Single
                     ),
                   ),
 
-                  // Stage Content
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 16),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        const SizedBox(height: 12),
-                        // Title bar: Top contributors + ⓘ
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            const Text(
-                              'Top contributors',
-                              style: TextStyle(
-                                fontSize: 24,
-                                fontWeight: FontWeight.w800,
-                                color: Colors.white,
-                                letterSpacing: -0.5,
+                  // Stage Content: App Bar, Full-Width Toggle, & 3D Podium
+                  SafeArea(
+                    bottom: false,
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 16),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          const SizedBox(height: 8),
+                          // App Bar: Top contributors + ⓘ (navigates to S51)
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              const Text(
+                                'Top contributors',
+                                style: TextStyle(
+                                  fontSize: 24,
+                                  fontWeight: FontWeight.w800,
+                                  color: Colors.white,
+                                  letterSpacing: -0.5,
+                                ),
                               ),
-                            ),
-                            IconButton(
-                              icon: const Icon(
-                                PhosphorIconsRegular.info,
-                                color: Colors.white,
-                                size: 22,
+                              IconButton(
+                                icon: const Icon(
+                                  PhosphorIconsRegular.info,
+                                  color: Colors.white,
+                                  size: 22,
+                                ),
+                                tooltip: 'How points work',
+                                onPressed: () => context.push(R.s51),
                               ),
-                              tooltip: 'How points work',
-                              onPressed: () => context.push(R.s51),
-                            ),
-                          ],
-                        ),
-                        const SizedBox(height: 12),
+                            ],
+                          ),
+                          const SizedBox(height: 10),
 
-                        // Segmented Period Switch: [ This month ] | [ All time ]
-                        Center(
-                          child: Container(
-                            height: 44,
-                            padding: const EdgeInsets.all(4),
+                          // Full-Width Segmented Period Toggle (Image 2)
+                          Container(
+                            height: 46,
+                            padding: const EdgeInsets.all(3.5),
                             decoration: BoxDecoration(
-                              color: const Color(0xFF38123E),
+                              color: const Color(0xFFE8E8ED), // Greyish-white
                               borderRadius: BorderRadius.circular(24),
                             ),
                             child: Row(
-                              mainAxisSize: MainAxisSize.min,
                               children: [
-                                _buildPeriodPill(0, 'This month'),
-                                const SizedBox(width: 4),
-                                _buildPeriodPill(1, 'All time'),
+                                Expanded(child: _buildFullWidthPeriodPill(0, 'This month')),
+                                Expanded(child: _buildFullWidthPeriodPill(1, 'All time')),
                               ],
                             ),
                           ),
-                        ),
-                        const SizedBox(height: 24),
+                          const SizedBox(height: 20),
 
-                        // The 3D Animated Podium with Staggered Spring Bounce
-                        AnimatedBuilder(
-                          animation: _animController,
-                          builder: (context, _) {
-                            return _buildAnimatedPodium(top1, top2, top3);
-                          },
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-
-              // 2. The White Sheet with Ranks 4 & 5 matching Image 4
-              Container(
-                decoration: const BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
-                ),
-                padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
-                child: Column(
-                  children: [
-                    // Handle Bar
-                    Center(
-                      child: Container(
-                        width: 44,
-                        height: 4,
-                        decoration: BoxDecoration(
-                          color: const Color(0xFFE0E0E0),
-                          borderRadius: BorderRadius.circular(2),
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: 12),
-
-                    // Rank 4 Contributor Tile
-                    _buildRankRow(rank4, 4),
-                    const SizedBox(height: 8),
-
-                    // Rank 5 Contributor Tile
-                    _buildRankRow(rank5, 5),
-                    const SizedBox(height: 16),
-
-                    // Thank-You Wall Banner Card
-                    Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-                      decoration: BoxDecoration(
-                        color: const Color(0xFFF7F7F8),
-                        borderRadius: BorderRadius.circular(16),
-                      ),
-                      child: Row(
-                        children: [
-                          const Text('📚', style: TextStyle(fontSize: 24)),
-                          const SizedBox(width: 12),
-                          const Expanded(
-                            child: Text(
-                              'Share your notes to join the thank-you wall.',
-                              style: TextStyle(
-                                fontSize: 13,
-                                fontWeight: FontWeight.w600,
-                                color: Color(0xFF1F1F1F),
-                              ),
-                            ),
-                          ),
-                          GestureDetector(
-                            onTap: () => context.go(R.s10),
-                            child: const Text(
-                              'Go to Library',
-                              style: TextStyle(
-                                fontSize: 13,
-                                fontWeight: FontWeight.w700,
-                                color: Color(0xFF9A4B9F),
-                              ),
+                          // 3D Animated Podium with Staggered Spring Bounce
+                          Expanded(
+                            child: AnimatedBuilder(
+                              animation: _animController,
+                              builder: (context, _) {
+                                return _buildAnimatedPodium(top1, top2, top3);
+                              },
                             ),
                           ),
                         ],
                       ),
                     ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+
+          // 2. Expandable / Scrollable White Bottom Sheet (Image 1, 7)
+          // Fills the whole viewport when dragged/scrolled up!
+          DraggableScrollableSheet(
+            controller: _sheetController,
+            initialChildSize: 0.38,
+            minChildSize: 0.38,
+            maxChildSize: 1.0,
+            snap: true,
+            snapSizes: const [0.38, 1.0],
+            builder: (context, scrollController) {
+              return Container(
+                decoration: const BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Color(0x1F000000),
+                      blurRadius: 10,
+                      offset: Offset(0, -3),
+                    ),
                   ],
                 ),
-              ),
-            ],
+                child: Stack(
+                  children: [
+                    // Scrollable List of Ranks (4, 5, 6, 7, 8, 9, 10, 11...)
+                    ListView.builder(
+                      controller: scrollController,
+                      // Bottom padding keeps items from being obscured by sticky banner & bottom dock
+                      padding: const EdgeInsets.fromLTRB(16, 12, 16, 175),
+                      itemCount: restRanks.length + 1, // +1 for the handle bar
+                      itemBuilder: (context, index) {
+                        if (index == 0) {
+                          // Handle Bar
+                          return Center(
+                            child: Container(
+                              width: 44,
+                              height: 4.5,
+                              margin: const EdgeInsets.only(bottom: 14),
+                              decoration: BoxDecoration(
+                                color: const Color(0xFFDCDCDC),
+                                borderRadius: BorderRadius.circular(2),
+                              ),
+                            ),
+                          );
+                        }
+                        final item = restRanks[index - 1];
+                        final rank = item['rank'] as int;
+                        return Padding(
+                          padding: const EdgeInsets.only(bottom: 10),
+                          child: _buildRankRow(item, rank),
+                        );
+                      },
+                    ),
+
+                    // Fixed "Share your notes to join the thank-you wall" Banner (Image 1, 7)
+                    // Sticky above the bottom navigation app bar!
+                    Positioned(
+                      left: 16,
+                      right: 16,
+                      bottom: 90,
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 13),
+                        decoration: BoxDecoration(
+                          color: const Color(0xFFF7F7F8),
+                          borderRadius: BorderRadius.circular(16),
+                          border: Border.all(color: const Color(0xFFEEEEEE)),
+                          boxShadow: const [
+                            BoxShadow(
+                              color: Color(0x0A000000),
+                              blurRadius: 6,
+                              offset: Offset(0, 2),
+                            ),
+                          ],
+                        ),
+                        child: Row(
+                          children: [
+                            SvgPicture.asset(
+                              'assets/images/illustrations/s50-guest.svg',
+                              width: 36,
+                              height: 28,
+                              fit: BoxFit.contain,
+                            ),
+                            const SizedBox(width: 12),
+                            const Expanded(
+                              child: Text(
+                                'Share your notes to join the thank-you wall.',
+                                style: TextStyle(
+                                  fontSize: 13,
+                                  fontWeight: FontWeight.w600,
+                                  color: Color(0xFF1F1F1F),
+                                ),
+                              ),
+                            ),
+                            GestureDetector(
+                              onTap: () => context.go(R.s10),
+                              child: const Text(
+                                'Go to Library',
+                                style: TextStyle(
+                                  fontSize: 13,
+                                  fontWeight: FontWeight.w700,
+                                  color: Color(0xFF9A4B9F),
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              );
+            },
           ),
-        ),
+        ],
       ),
     );
   }
 
-  Widget _buildPeriodPill(int index, String label) {
+  /// Full-width period pill matching Image 2:
+  /// - Fills its horizontal axis
+  /// - White active pill with bold dark text
+  /// - Greyish-white unselected tab
+  Widget _buildFullWidthPeriodPill(int index, String label) {
     final isSelected = _activePeriod == index;
     return GestureDetector(
       onTap: () => _switchPeriod(index),
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 180),
-        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+        alignment: Alignment.center,
         decoration: BoxDecoration(
           color: isSelected ? Colors.white : Colors.transparent,
-          borderRadius: BorderRadius.circular(20),
+          borderRadius: BorderRadius.circular(21),
+          boxShadow: isSelected
+              ? const [
+                  BoxShadow(
+                    color: Color(0x14000000),
+                    blurRadius: 4,
+                    offset: Offset(0, 1.5),
+                  ),
+                ]
+              : null,
         ),
         child: Text(
           label,
           style: TextStyle(
             fontSize: 14,
             fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
-            color: isSelected ? Colors.black : const Color(0xFFD3B7D7),
+            color: isSelected ? const Color(0xFF1E1E1E) : const Color(0xFF555555),
           ),
         ),
       ),
@@ -255,8 +321,6 @@ class _S50LeaderboardScreenState extends State<S50LeaderboardScreen> with Single
     Map<String, dynamic> top2,
     Map<String, dynamic> top3,
   ) {
-    // Staggered shoot-out animations for blocks:
-    // 1 starts at 0.0, 2 at 0.08, 3 at 0.16
     final anim1 = CurvedAnimation(
       parent: _animController,
       curve: const Interval(0.0, 0.60, curve: Curves.easeOutBack),
@@ -270,59 +334,65 @@ class _S50LeaderboardScreenState extends State<S50LeaderboardScreen> with Single
       curve: const Interval(0.16, 0.76, curve: Curves.easeOutBack),
     );
 
-    // Avatar drop & settle animation: starts at 0.35
     final avatarAnim = CurvedAnimation(
       parent: _animController,
       curve: const Interval(0.35, 0.95, curve: Curves.easeOutBack),
     );
 
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.end,
-      children: [
-        // 2nd Place (Left)
-        Expanded(
-          child: _buildPodiumColumn(
-            item: top2,
-            rank: 2,
-            blockHeight: 150,
-            topColor: const Color(0xFF8E3B95),
-            faceColor: const Color(0xFF5E1B63),
-            topPolygon: _PolygonType.left,
-            blockAnimValue: anim2.value,
-            avatarAnimValue: avatarAnim.value,
-          ),
-        ),
-        const SizedBox(width: 4),
+    return FittedBox(
+      fit: BoxFit.scaleDown,
+      alignment: Alignment.bottomCenter,
+      child: SizedBox(
+        width: MediaQuery.of(context).size.width - 32,
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.end,
+          children: [
+            // 2nd Place (Left)
+            Expanded(
+              child: _buildPodiumColumn(
+                item: top2,
+                rank: 2,
+                blockHeight: 145,
+                topColor: const Color(0xFF8E3B95),
+                faceColor: const Color(0xFF5E1B63),
+                topPolygon: _PolygonType.left,
+                blockAnimValue: anim2.value,
+                avatarAnimValue: avatarAnim.value,
+              ),
+            ),
+            const SizedBox(width: 4),
 
-        // 1st Place (Center - Tallest)
-        Expanded(
-          child: _buildPodiumColumn(
-            item: top1,
-            rank: 1,
-            blockHeight: 190,
-            topColor: const Color(0xFFB565BD),
-            faceColor: const Color(0xFF7A2580),
-            topPolygon: _PolygonType.center,
-            blockAnimValue: anim1.value,
-            avatarAnimValue: avatarAnim.value,
-          ),
-        ),
-        const SizedBox(width: 4),
+            // 1st Place (Center - Tallest)
+            Expanded(
+              child: _buildPodiumColumn(
+                item: top1,
+                rank: 1,
+                blockHeight: 185,
+                topColor: const Color(0xFFB565BD),
+                faceColor: const Color(0xFF7A2580),
+                topPolygon: _PolygonType.center,
+                blockAnimValue: anim1.value,
+                avatarAnimValue: avatarAnim.value,
+              ),
+            ),
+            const SizedBox(width: 4),
 
-        // 3rd Place (Right - Shortest)
-        Expanded(
-          child: _buildPodiumColumn(
-            item: top3,
-            rank: 3,
-            blockHeight: 120,
-            topColor: const Color(0xFF8E3B95),
-            faceColor: const Color(0xFF5E1B63),
-            topPolygon: _PolygonType.right,
-            blockAnimValue: anim3.value,
-            avatarAnimValue: avatarAnim.value,
-          ),
+            // 3rd Place (Right - Shortest)
+            Expanded(
+              child: _buildPodiumColumn(
+                item: top3,
+                rank: 3,
+                blockHeight: 115,
+                topColor: const Color(0xFF8E3B95),
+                faceColor: const Color(0xFF5E1B63),
+                topPolygon: _PolygonType.right,
+                blockAnimValue: anim3.value,
+                avatarAnimValue: avatarAnim.value,
+              ),
+            ),
+          ],
         ),
-      ],
+      ),
     );
   }
 
@@ -341,9 +411,7 @@ class _S50LeaderboardScreenState extends State<S50LeaderboardScreen> with Single
     final pts = item['points'] as int;
     final helped = item['helped'] as int;
 
-    // Translation for block shoot-out from bottom
     final blockTranslateY = (1.0 - blockAnimValue) * 160.0;
-    // Avatar drop from above with bounce
     final avatarTranslateY = (1.0 - avatarAnimValue) * -35.0;
     final avatarScale = 0.6 + 0.4 * avatarAnimValue;
     final avatarOpacity = avatarAnimValue.clamp(0.0, 1.0);
@@ -362,9 +430,8 @@ class _S50LeaderboardScreenState extends State<S50LeaderboardScreen> with Single
                 opacity: avatarOpacity,
                 child: Column(
                   children: [
-                    // Avatar Sticker
-                    _buildAvatarSticker(person, size: rank == 1 ? 68 : 54),
-                    const SizedBox(height: 6),
+                    _buildAvatarSticker(person, size: rank == 1 ? 66 : 52),
+                    const SizedBox(height: 5),
                     const Text(
                       'Thank you,',
                       style: TextStyle(
@@ -389,7 +456,7 @@ class _S50LeaderboardScreenState extends State<S50LeaderboardScreen> with Single
                         color: Colors.white,
                       ),
                     ),
-                    const SizedBox(height: 8),
+                    const SizedBox(height: 6),
                   ],
                 ),
               ),
@@ -422,14 +489,13 @@ class _S50LeaderboardScreenState extends State<S50LeaderboardScreen> with Single
                       Text(
                         '$rank',
                         style: TextStyle(
-                          fontSize: rank == 1 ? 46 : 34,
+                          fontSize: rank == 1 ? 44 : 34,
                           fontWeight: FontWeight.w900,
                           color: Colors.white,
                           height: 1.0,
                         ),
                       ),
-                      const SizedBox(height: 4),
-                      // University
+                      const SizedBox(height: 3),
                       Text(
                         uni,
                         textAlign: TextAlign.center,
@@ -440,7 +506,6 @@ class _S50LeaderboardScreenState extends State<S50LeaderboardScreen> with Single
                         ),
                       ),
                       const SizedBox(height: 2),
-                      // Helped count
                       Text(
                         'Helped $helped students',
                         textAlign: TextAlign.center,
@@ -460,25 +525,24 @@ class _S50LeaderboardScreenState extends State<S50LeaderboardScreen> with Single
     );
   }
 
-  /// Builds sticker avatar with fruit/item emoji and styled background
   Widget _buildAvatarSticker(PlixProfile person, {required double size}) {
     Color bg;
     switch (person.colorId) {
       case 'coral':
       case 'apricot':
-        bg = const Color(0xFFF87171); // Soft coral
+        bg = const Color(0xFFF87171);
         break;
       case 'teal':
-        bg = const Color(0xFF2DD4BF); // Teal
+        bg = const Color(0xFF2DD4BF);
         break;
       case 'sand':
-        bg = const Color(0xFFD6C7A1); // Sand
+        bg = const Color(0xFFD6C7A1);
         break;
       case 'butter':
-        bg = const Color(0xFFFBBF24); // Butter
+        bg = const Color(0xFFFBBF24);
         break;
       case 'iris':
-        bg = const Color(0xFF818CF8); // Iris
+        bg = const Color(0xFF818CF8);
         break;
       default:
         bg = const Color(0xFFF87171);
@@ -491,11 +555,11 @@ class _S50LeaderboardScreenState extends State<S50LeaderboardScreen> with Single
         color: bg,
         borderRadius: BorderRadius.circular(size * 0.32),
         border: Border.all(color: Colors.white, width: 2.5),
-        boxShadow: [
+        boxShadow: const [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.2),
+            color: Color(0x33000000),
             blurRadius: 8,
-            offset: const Offset(0, 3),
+            offset: Offset(0, 3),
           ),
         ],
       ),
@@ -523,7 +587,6 @@ class _S50LeaderboardScreenState extends State<S50LeaderboardScreen> with Single
         ),
         child: Row(
           children: [
-            // Rank Number
             SizedBox(
               width: 28,
               child: Text(
@@ -537,11 +600,9 @@ class _S50LeaderboardScreenState extends State<S50LeaderboardScreen> with Single
             ),
             const SizedBox(width: 8),
 
-            // Contributor Avatar
             _buildAvatarSticker(person, size: 40),
             const SizedBox(width: 12),
 
-            // Contributor Info
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -577,7 +638,6 @@ class _S50LeaderboardScreenState extends State<S50LeaderboardScreen> with Single
               ),
             ),
 
-            // Points
             Text(
               '$pts pts',
               style: const TextStyle(
@@ -595,7 +655,6 @@ class _S50LeaderboardScreenState extends State<S50LeaderboardScreen> with Single
 
 enum _PolygonType { left, center, right }
 
-/// Painter for the angled 3D top face of the podium
 class _PodiumTopFacePainter extends CustomPainter {
   _PodiumTopFacePainter({required this.color, required this.type});
 
@@ -611,21 +670,18 @@ class _PodiumTopFacePainter extends CustomPainter {
     final path = Path();
     switch (type) {
       case _PolygonType.center:
-        // polygon(0 100%, 100% 100%, 90% 0, 10% 0)
         path.moveTo(0, size.height);
         path.lineTo(size.width, size.height);
         path.lineTo(size.width * 0.90, 0);
         path.lineTo(size.width * 0.10, 0);
         break;
       case _PolygonType.left:
-        // polygon(0 100%, 100% 100%, 100% 0, 12% 0)
         path.moveTo(0, size.height);
         path.lineTo(size.width, size.height);
         path.lineTo(size.width, 0);
         path.lineTo(size.width * 0.12, 0);
         break;
       case _PolygonType.right:
-        // polygon(0 100%, 100% 100%, 88% 0, 0 0)
         path.moveTo(0, size.height);
         path.lineTo(size.width, size.height);
         path.lineTo(size.width * 0.88, 0);
@@ -640,7 +696,6 @@ class _PodiumTopFacePainter extends CustomPainter {
   bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }
 
-/// Painter for the conical spotlight beam from top center
 class _SpotlightBeamPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
@@ -655,7 +710,6 @@ class _SpotlightBeamPainter extends CustomPainter {
       ).createShader(Rect.fromLTWH(0, 0, size.width, size.height))
       ..style = PaintingStyle.fill;
 
-    // polygon(44% 0, 56% 0, 100% 100%, 0 100%)
     final path = Path();
     path.moveTo(size.width * 0.44, 0);
     path.lineTo(size.width * 0.56, 0);

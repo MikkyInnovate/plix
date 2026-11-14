@@ -62,5 +62,5 @@ abstract final class R {
 /// Screen IDs where the floating Scan button shows (PRD §7 v0.6;
 /// FS Navigation). S12 shows it as "Add pages". Hidden on S17, S31, S32,
 /// Leaderboard and Me, and while a toast shows (feature code handles toasts).
-const scanVisibleOn = {'S10', 'S11', 'S12', 'S14', 'S15', 'S16', 'S30'};
+const scanVisibleOn = {'S10', 'S11', 'S14', 'S15', 'S16', 'S30'};
 const addPagesOn = {'S12'};

@@ -158,7 +158,7 @@ class _S12DocumentScreenState extends State<S12DocumentScreen> {
         children: [
           // Scrollable Document Body
           SingleChildScrollView(
-            padding: const EdgeInsets.fromLTRB(20, 4, 20, 160),
+            padding: const EdgeInsets.fromLTRB(20, 4, 20, 180),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -279,7 +279,7 @@ class _S12DocumentScreenState extends State<S12DocumentScreen> {
           Positioned(
             left: 0,
             right: 0,
-            bottom: 24,
+            bottom: 96,
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [

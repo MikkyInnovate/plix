@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:plix/core/session.dart';
 import 'package:plix/features/leaderboard/s50_leaderboard_screen.dart';
+import 'package:plix/features/leaderboard/s51_how_points_work_screen.dart';
 import 'package:plix/features/library/s10_library_screen.dart';
 import 'package:plix/features/library/s12_document_screen.dart';
 import 'package:plix/features/library/s13_edit_pages_screen.dart';
@@ -138,6 +139,34 @@ void main() {
 
       await tester.scrollUntilVisible(find.text('PHY 101 formula sheet'), 200);
       expect(find.text('PHY 101 formula sheet'), findsOneWidget);
+    });
+
+    testWidgets('S51HowPointsWorkScreen renders sequential animated meter and rule cards', (tester) async {
+      await tester.pumpWidget(
+        const MaterialApp(
+          home: S51HowPointsWorkScreen(),
+        ),
+      );
+
+      // Initial state
+      expect(find.text('How points work'), findsOneWidget);
+      expect(find.text('5 people = 1 point'), findsOneWidget);
+      expect(find.text('You earn a point when 5 people open something you shared.'), findsOneWidget);
+
+      // Step animation forward
+      await tester.pump(const Duration(milliseconds: 1000));
+      await tester.pump(const Duration(milliseconds: 1500));
+      await tester.pumpAndSettle();
+
+      // Cards
+      expect(find.text('How a point is earned'), findsOneWidget);
+      expect(find.text('Publish something that helped you'), findsOneWidget);
+      expect(find.text('It goes live'), findsOneWidget);
+      expect(find.text('5 different people open it'), findsOneWidget);
+
+      await tester.scrollUntilVisible(find.text('Fair play'), 200);
+      expect(find.text('Fair play'), findsOneWidget);
+      expect(find.text('Each person counts once'), findsOneWidget);
     });
   });
 }
