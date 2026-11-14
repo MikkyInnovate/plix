@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
@@ -750,8 +751,10 @@ class _S62SettingsScreenState extends State<S62SettingsScreen> {
 
 /// Bouncy Spring Appearance 3-way toggle capsule
 /// When selected, the active theme expands with a spring simulation to show
-/// both the icon and the text label, while inactive options contract to icon-only!
-class _AppearanceSpringCapsule extends StatelessWidget {
+/// both the icon and the text label, while inactive options contract to icon-only.
+/// Features a tactile pressed-down bounce and an elastic sliding pill that never
+/// interpolates shadow blur radius with overshoot curves (preventing assertion errors).
+class _AppearanceSpringCapsule extends StatefulWidget {
   const _AppearanceSpringCapsule({
     required this.currentMode,
     required this.onModeChanged,
@@ -761,14 +764,25 @@ class _AppearanceSpringCapsule extends StatelessWidget {
   final ValueChanged<String> onModeChanged;
 
   @override
+  State<_AppearanceSpringCapsule> createState() => _AppearanceSpringCapsuleState();
+}
+
+class _AppearanceSpringCapsuleState extends State<_AppearanceSpringCapsule> {
+  int? _pressedIndex;
+
+  static const _modes = [
+    {'key': 'light', 'label': 'Light', 'icon': PhosphorIconsRegular.sun, 'iconActive': PhosphorIconsFill.sun},
+    {'key': 'system', 'label': 'System', 'icon': PhosphorIconsRegular.circleHalf, 'iconActive': PhosphorIconsFill.circleHalf},
+    {'key': 'dark', 'label': 'Dark', 'icon': PhosphorIconsRegular.moon, 'iconActive': PhosphorIconsFill.moon},
+  ];
+
+  @override
   Widget build(BuildContext context) {
     final px = PlixTheme.of(context);
+    final isDark = Theme.of(context).brightness == Brightness.dark;
 
-    final modes = [
-      {'key': 'light', 'label': 'Light', 'icon': PhosphorIconsRegular.sun, 'iconActive': PhosphorIconsFill.sun},
-      {'key': 'system', 'label': 'System', 'icon': PhosphorIconsRegular.circleHalf, 'iconActive': PhosphorIconsFill.circleHalf},
-      {'key': 'dark', 'label': 'Dark', 'icon': PhosphorIconsRegular.moon, 'iconActive': PhosphorIconsFill.moon},
-    ];
+    int selectedIndex = _modes.indexWhere((m) => m['key'] == widget.currentMode);
+    if (selectedIndex < 0) selectedIndex = 1;
 
     return Container(
       height: 52,
@@ -778,59 +792,122 @@ class _AppearanceSpringCapsule extends StatelessWidget {
         borderRadius: BorderRadius.circular(26),
         border: Border.all(color: px.hairline),
       ),
-      child: Row(
-        children: modes.map((m) {
-          final isSelected = currentMode == m['key'];
-          return Expanded(
-            flex: isSelected ? 8 : 4,
-            child: GestureDetector(
-              onTap: () => onModeChanged(m['key'] as String),
-              child: AnimatedContainer(
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final totalWidth = constraints.maxWidth;
+          const slotWidth = 52.0;
+          final activeWidth = (totalWidth - (slotWidth * (_modes.length - 1))).clamp(slotWidth, totalWidth);
+          final thumbLeft = (selectedIndex * slotWidth).clamp(0.0, totalWidth - activeWidth);
+
+          return Stack(
+            children: [
+              // Sliding Active Card (Thumb) with Shadow - no blurRadius lerp to null, immune to overshoot crash!
+              AnimatedPositioned(
                 duration: const Duration(milliseconds: 350),
-                curve: Curves.easeOutBack, // Bouncy spring feel
-                height: 44,
-                decoration: BoxDecoration(
-                  color: isSelected ? px.cardBg : Colors.transparent,
-                  borderRadius: BorderRadius.circular(22),
-                  boxShadow: isSelected
-                      ? [
-                          BoxShadow(
-                            color: Colors.black.withValues(alpha: 0.08),
-                            blurRadius: 8,
-                            offset: const Offset(0, 2),
-                          ),
-                        ]
-                      : null,
-                ),
-                alignment: Alignment.center,
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Icon(
-                      isSelected ? (m['iconActive'] as IconData) : (m['icon'] as IconData),
-                      color: isSelected ? px.ink : px.inkMuted,
-                      size: 20,
-                    ),
-                    if (isSelected) ...[
-                      const SizedBox(width: 8),
-                      Flexible(
-                        child: Text(
-                          m['label'] as String,
-                          style: TextStyle(
-                            color: px.ink,
-                            fontWeight: FontWeight.w700,
-                            fontSize: 14,
-                          ),
-                          overflow: TextOverflow.ellipsis,
+                curve: Curves.easeOutBack,
+                left: thumbLeft,
+                top: 0,
+                bottom: 0,
+                width: activeWidth,
+                child: AnimatedScale(
+                  scale: _pressedIndex != null ? 0.96 : 1.0,
+                  duration: const Duration(milliseconds: 140),
+                  curve: _pressedIndex != null ? Curves.easeOutCubic : Curves.easeOutBack,
+                  child: Container(
+                    decoration: BoxDecoration(
+                      color: isDark ? const Color(0xFF2C2C2E) : Colors.white,
+                      borderRadius: BorderRadius.circular(22),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.black.withValues(alpha: isDark ? 0.25 : 0.08),
+                          blurRadius: 8,
+                          offset: const Offset(0, 2),
                         ),
-                      ),
-                    ],
-                  ],
+                      ],
+                    ),
+                  ),
                 ),
               ),
-            ),
+
+              // Interactive Option Items sitting over the sliding thumb
+              Row(
+                children: _modes.asMap().entries.map((entry) {
+                  final i = entry.key;
+                  final m = entry.value;
+                  final isSelected = i == selectedIndex;
+                  final isPressed = _pressedIndex == i;
+                  final width = isSelected ? activeWidth : slotWidth;
+
+                  return GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTapDown: (_) {
+                      setState(() => _pressedIndex = i);
+                      HapticFeedback.lightImpact();
+                    },
+                    onTapUp: (_) {
+                      setState(() => _pressedIndex = null);
+                      if (!isSelected) {
+                        HapticFeedback.selectionClick();
+                        widget.onModeChanged(m['key'] as String);
+                      }
+                    },
+                    onTapCancel: () {
+                      setState(() => _pressedIndex = null);
+                    },
+                    child: AnimatedContainer(
+                      duration: const Duration(milliseconds: 350),
+                      curve: Curves.easeOutBack,
+                      width: width,
+                      height: 44,
+                      alignment: Alignment.center,
+                      child: AnimatedScale(
+                        scale: isPressed ? 0.90 : 1.0,
+                        duration: const Duration(milliseconds: 140),
+                        curve: isPressed ? Curves.easeOutCubic : Curves.easeOutBack,
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(
+                              isSelected ? (m['iconActive'] as IconData) : (m['icon'] as IconData),
+                              color: isSelected ? px.ink : px.inkMuted,
+                              size: 20,
+                            ),
+                            ClipRect(
+                              child: AnimatedAlign(
+                                duration: const Duration(milliseconds: 320),
+                                curve: Curves.easeOutCubic,
+                                alignment: Alignment.centerLeft,
+                                widthFactor: isSelected ? 1.0 : 0.0,
+                                child: AnimatedOpacity(
+                                  duration: const Duration(milliseconds: 240),
+                                  opacity: isSelected ? 1.0 : 0.0,
+                                  child: Padding(
+                                    padding: const EdgeInsets.only(left: 8),
+                                    child: Text(
+                                      m['label'] as String,
+                                      style: TextStyle(
+                                        color: px.ink,
+                                        fontWeight: FontWeight.w700,
+                                        fontSize: 14,
+                                      ),
+                                      maxLines: 1,
+                                      overflow: TextOverflow.clip,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  );
+                }).toList(),
+              ),
+            ],
           );
-        }).toList(),
+        },
       ),
     );
   }
