@@ -243,23 +243,27 @@ class _S08LevelScreenState extends State<S08LevelScreen> {
             style: PlixType.titleSmall.copyWith(color: px.ink, fontWeight: FontWeight.w600),
           ),
           const SizedBox(height: 8),
-          Container(
-            height: 54,
-            decoration: BoxDecoration(
-              color: px.cardBg,
-              borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: px.hairline, width: 1.2),
-            ),
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            alignment: Alignment.centerLeft,
-            child: TextField(
-              controller: _customController,
-              autofocus: true,
-              style: PlixType.titleMedium.copyWith(color: px.ink, fontWeight: FontWeight.w600),
-              decoration: const InputDecoration(
-                hintText: 'For example, HND 1',
-                border: InputBorder.none,
-                isDense: true,
+          TextField(
+            controller: _customController,
+            autofocus: true,
+            style: PlixType.titleMedium.copyWith(color: px.ink, fontWeight: FontWeight.w600),
+            decoration: InputDecoration(
+              hintText: 'For example, HND 1',
+              hintStyle: PlixType.bodyMedium.copyWith(color: px.inkMuted),
+              filled: true,
+              fillColor: px.cardBg,
+              contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(12),
+                borderSide: BorderSide(color: px.hairline, width: 1.2),
+              ),
+              enabledBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(12),
+                borderSide: BorderSide(color: px.hairline, width: 1.2),
+              ),
+              focusedBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(12),
+                borderSide: BorderSide(color: px.ink, width: 1.4),
               ),
             ),
           ),
@@ -330,8 +334,8 @@ class _ArcDialStageState extends State<_ArcDialStage> with SingleTickerProviderS
 
   void _onPanUpdate(DragUpdateDetails details) {
     final dy = details.localPosition.dy - _dragStartY;
-    // Step sensitivity: ~50 pixels per item
-    final deltaIndex = dy / 55.0;
+    // Step sensitivity: dragging downwards brings upper items down
+    final deltaIndex = -dy / 55.0;
     final newValue = (_dragStartValue + deltaIndex).clamp(0.0, (widget.labels.length - 1).toDouble());
     setState(() => _currentValue = newValue);
 
@@ -349,16 +353,22 @@ class _ArcDialStageState extends State<_ArcDialStage> with SingleTickerProviderS
 
   @override
   Widget build(BuildContext context) {
+    final dark = Theme.of(context).brightness == Brightness.dark;
+
     return LayoutBuilder(
       builder: (context, constraints) {
         final w = constraints.maxWidth;
         final h = constraints.maxHeight;
 
-        // Arc geometry: center is offset to the right
-        // The arc sweeps near the right edge
-        final centerX = w + 40;
-        final centerY = h * 0.52;
-        final radius = w * 0.72;
+        // Dial geometry:
+        // The dial track and knob are positioned on the RIGHT side.
+        // Apex is at (w - 44), where the knob sits.
+        final apexX = w - 44.0;
+        final centerY = h * 0.48;
+        // A gentle radius of 240dp makes the arc curve smoothly down the right edge
+        const radius = 240.0;
+        final centerX = apexX + radius;
+        const strokeWidth = 42.0;
 
         return GestureDetector(
           onPanStart: _onPanStart,
@@ -367,24 +377,24 @@ class _ArcDialStageState extends State<_ArcDialStage> with SingleTickerProviderS
           behavior: HitTestBehavior.opaque,
           child: Stack(
             children: [
-              // Arc track
+              // Arc track on the right
               CustomPaint(
                 size: Size(w, h),
                 painter: _ArcTrackPainter(
                   centerX: centerX,
                   centerY: centerY,
                   radius: radius,
-                  strokeWidth: 62,
-                  color: const Color(0xFFF2F2F6),
+                  strokeWidth: strokeWidth,
+                  color: dark ? const Color(0xFF2C2C2E) : const Color(0xFFF2F2F6),
                 ),
               ),
 
-              // Labels positioned along the arc
+              // Labels on the left of the dial with clear 30dp padding
               for (int i = 0; i < widget.labels.length; i++)
-                _buildDialItem(i, centerX, centerY, radius),
+                _buildDialItem(i, centerX, centerY, radius, dark),
 
-              // Draggable Handle / Knob
-              _buildHandle(centerX, centerY, radius),
+              // Draggable Handle / Knob at apex on the right
+              _buildHandle(apexX, centerY),
             ],
           ),
         );
@@ -392,29 +402,37 @@ class _ArcDialStageState extends State<_ArcDialStage> with SingleTickerProviderS
     );
   }
 
-  Widget _buildDialItem(int i, double cx, double cy, double r) {
+  Widget _buildDialItem(int i, double cx, double cy, double r, bool dark) {
     final diff = i - _currentValue;
-    // Angle along the arc: step is ~0.26 radians per item
-    final angle = math.pi + (diff * 0.26);
+    // Step angle along the arc: 0.25 radians (~14.3 degrees) per item
+    final angle = math.pi + (diff * 0.25);
 
-    // Coordinate on arc (shifted slightly left of track for text readability)
-    final x = cx + (r - 42) * math.cos(angle);
-    final y = cy + (r - 42) * math.sin(angle);
+    // Track position at this angle
+    final trackX = cx + r * math.cos(angle);
+    final trackY = cy + r * math.sin(angle);
+
+    // Padding between text and dial:
+    // Knob / track extends ~24dp left of trackX.
+    // We add 30dp of clear padding, so the right edge of the text is at (trackX - 54).
+    final textRight = trackX - 54.0;
+    const textWidth = 240.0;
+    final left = textRight - textWidth;
+    final top = trackY - 24.0;
 
     final isSelected = diff.abs() < 0.45;
-    final scale = (1.0 - (diff.abs() * 0.16)).clamp(0.65, 1.25);
+    final scale = (1.0 - (diff.abs() * 0.15)).clamp(0.7, 1.25);
     final opacity = (1.0 - (diff.abs() * 0.28)).clamp(0.2, 1.0);
 
     return Positioned(
-      left: x - 90,
-      top: y - 22,
+      left: left,
+      top: top,
       child: GestureDetector(
         onTap: () {
           _animateTo(i.toDouble());
           widget.onChanged(i);
         },
         child: Container(
-          width: 140,
+          width: textWidth,
           alignment: Alignment.centerRight,
           child: Opacity(
             opacity: opacity,
@@ -424,9 +442,11 @@ class _ArcDialStageState extends State<_ArcDialStage> with SingleTickerProviderS
                 widget.labels[i],
                 textAlign: TextAlign.right,
                 style: TextStyle(
-                  fontSize: isSelected ? 30 : 17,
+                  fontSize: isSelected ? 30 : 16,
                   fontWeight: isSelected ? FontWeight.w800 : FontWeight.w600,
-                  color: isSelected ? const Color(0xFF1C1B1F) : const Color(0xFF7E7E86),
+                  color: isSelected
+                      ? (dark ? Colors.white : const Color(0xFF1C1B1F))
+                      : const Color(0xFF8E8E93),
                 ),
               ),
             ),
@@ -436,26 +456,21 @@ class _ArcDialStageState extends State<_ArcDialStage> with SingleTickerProviderS
     );
   }
 
-  Widget _buildHandle(double cx, double cy, double r) {
-    // Handle stays centered on the active point (or slides slightly during drag)
-    const handleAngle = math.pi; // Home position in the middle
-    final hx = cx + r * math.cos(handleAngle);
-    final hy = cy + r * math.sin(handleAngle);
-
+  Widget _buildHandle(double apexX, double centerY) {
     return Positioned(
-      left: hx - 26,
-      top: hy - 26,
+      left: apexX - 24,
+      top: centerY - 24,
       child: Container(
-        width: 52,
-        height: 52,
-        decoration: const BoxDecoration(
-          color: Color(0xFF1C1B1F),
+        width: 48,
+        height: 48,
+        decoration: BoxDecoration(
+          color: const Color(0xFF1C1B1F),
           shape: BoxShape.circle,
           boxShadow: [
             BoxShadow(
-              color: Colors.black26,
+              color: Colors.black.withValues(alpha: 0.18),
               blurRadius: 8,
-              offset: Offset(0, 3),
+              offset: const Offset(0, 3),
             ),
           ],
         ),
@@ -463,7 +478,7 @@ class _ArcDialStageState extends State<_ArcDialStage> with SingleTickerProviderS
         child: const Icon(
           PhosphorIconsRegular.dotsSixVertical,
           color: Colors.white,
-          size: 22,
+          size: 20,
         ),
       ),
     );
@@ -494,8 +509,10 @@ class _ArcTrackPainter extends CustomPainter {
       ..strokeCap = StrokeCap.round;
 
     final rect = Rect.fromCircle(center: Offset(centerX, centerY), radius: radius);
-    // Sweeps from ~-65 deg to +65 deg on the left of center
-    canvas.drawArc(rect, math.pi - 1.05, 2.1, false, paint);
+    // Sweeps symmetrically from top right to bottom right
+    // Apex is at angle = pi (180 deg)
+    // Span is +/- 0.72 radians (~41 deg each way)
+    canvas.drawArc(rect, math.pi - 0.72, 1.44, false, paint);
   }
 
   @override
@@ -506,3 +523,4 @@ class _ArcTrackPainter extends CustomPainter {
       oldDelegate.strokeWidth != strokeWidth ||
       oldDelegate.color != color;
 }
+

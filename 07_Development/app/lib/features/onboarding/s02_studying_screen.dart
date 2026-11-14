@@ -144,36 +144,34 @@ class _S02StudyingScreenState extends State<S02StudyingScreen> {
                   const SizedBox(height: 16),
 
                   // Search Field
-                  Container(
-                    height: 50,
-                    decoration: BoxDecoration(
-                      color: px.cardBg,
-                      borderRadius: BorderRadius.circular(12),
-                      border: Border.all(color: px.hairline, width: 1.2),
-                    ),
-                    padding: const EdgeInsets.symmetric(horizontal: 14),
-                    child: Row(
-                      children: [
-                        Icon(PhosphorIconsRegular.magnifyingGlass, color: px.inkMuted, size: 20),
-                        const SizedBox(width: 10),
-                        Expanded(
-                          child: TextField(
-                            controller: _searchController,
-                            style: PlixType.bodyMedium.copyWith(color: px.ink, fontWeight: FontWeight.w600),
-                            decoration: InputDecoration(
-                              hintText: 'Search courses',
-                              hintStyle: PlixType.bodyMedium.copyWith(color: px.inkMuted),
-                              border: InputBorder.none,
-                              isDense: true,
-                            ),
-                          ),
-                        ),
-                        if (_searchQuery.isNotEmpty)
-                          GestureDetector(
-                            onTap: () => _searchController.clear(),
-                            child: Icon(PhosphorIconsFill.xCircle, color: px.inkMuted, size: 18),
-                          ),
-                      ],
+                  TextField(
+                    controller: _searchController,
+                    style: PlixType.bodyMedium.copyWith(color: px.ink, fontWeight: FontWeight.w600),
+                    decoration: InputDecoration(
+                      hintText: 'Search courses',
+                      hintStyle: PlixType.bodyMedium.copyWith(color: px.inkMuted),
+                      prefixIcon: Icon(PhosphorIconsRegular.magnifyingGlass, color: px.inkMuted, size: 20),
+                      suffixIcon: _searchQuery.isNotEmpty
+                          ? GestureDetector(
+                              onTap: () => _searchController.clear(),
+                              child: Icon(PhosphorIconsFill.xCircle, color: px.inkMuted, size: 18),
+                            )
+                          : null,
+                      filled: true,
+                      fillColor: px.cardBg,
+                      contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12),
+                        borderSide: BorderSide(color: px.hairline, width: 1.2),
+                      ),
+                      enabledBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12),
+                        borderSide: BorderSide(color: px.hairline, width: 1.2),
+                      ),
+                      focusedBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12),
+                        borderSide: BorderSide(color: px.ink, width: 1.4),
+                      ),
                     ),
                   ),
                   const SizedBox(height: 16),
@@ -212,7 +210,7 @@ class _S02StudyingScreenState extends State<S02StudyingScreen> {
                       padding: const EdgeInsets.fromLTRB(16, 4, 16, 90),
                       gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                         crossAxisCount: 2,
-                        childAspectRatio: 1.25,
+                        childAspectRatio: 1.4,
                         crossAxisSpacing: 10,
                         mainAxisSpacing: 10,
                       ),
@@ -248,18 +246,19 @@ class _S02StudyingScreenState extends State<S02StudyingScreen> {
                               children: [
                                 Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
-                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                  mainAxisSize: MainAxisSize.min,
                                   children: [
                                     SvgPicture.asset(
                                       artPath,
-                                      width: 40,
-                                      height: 40,
+                                      width: 36,
+                                      height: 36,
                                       placeholderBuilder: (_) => Icon(
                                         PhosphorIconsRegular.bookOpen,
-                                        size: 32,
+                                        size: 30,
                                         color: isSelected ? Colors.white : px.primary,
                                       ),
                                     ),
+                                    const SizedBox(height: 10),
                                     Text(
                                       name,
                                       maxLines: 2,
