@@ -1,15 +1,19 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:plix_design_system/plix_design_system.dart';
 
 import '../../core/session.dart';
+import '../../data/models/models.dart';
 import '../../router/routes.dart';
 import 'widgets/bookshelf_view.dart';
 
-/// S10 · Library Screen (Image 1 from prototype)
-/// Features the Bookshelf with standing spines, bookends, shelf ledge,
-/// and the 4 pill tabs [Documents, Shared, Saved, Downloads].
+/// S10 · Library Screen
+/// Features the 4 pill tabs [Documents, Shared, Bookmarks, Downloads] with
+/// spring capsule switching, bookshelf arrangements, empty states,
+/// single search textfield under the tabs, and floating scanner FAB.
 class S10LibraryScreen extends StatefulWidget {
   const S10LibraryScreen({super.key, required this.session});
 
@@ -20,9 +24,37 @@ class S10LibraryScreen extends StatefulWidget {
 }
 
 class _S10LibraryScreenState extends State<S10LibraryScreen> {
-  int _activeTab = 0; // 0 = Documents, 1 = Shared, 2 = Saved, 3 = Downloads
+  int _activeTab = 0; // 0 = Documents, 1 = Shared, 2 = Bookmarks, 3 = Downloads
+  int? _pressedTab;
   bool _searching = false;
   final TextEditingController _searchController = TextEditingController();
+
+  static const _tabs = [
+    {
+      'key': 'documents',
+      'label': 'Documents',
+      'icon': PhosphorIconsRegular.fileText,
+      'iconActive': PhosphorIconsFill.fileText,
+    },
+    {
+      'key': 'shared',
+      'label': 'Shared',
+      'icon': PhosphorIconsRegular.users,
+      'iconActive': PhosphorIconsFill.users,
+    },
+    {
+      'key': 'bookmarks',
+      'label': 'Bookmarks',
+      'icon': PhosphorIconsRegular.bookmarkSimple,
+      'iconActive': PhosphorIconsFill.bookmarkSimple,
+    },
+    {
+      'key': 'downloads',
+      'label': 'Downloads',
+      'icon': PhosphorIconsRegular.downloadSimple,
+      'iconActive': PhosphorIconsFill.downloadSimple,
+    },
+  ];
 
   @override
   void dispose() {
@@ -67,168 +99,137 @@ class _S10LibraryScreenState extends State<S10LibraryScreen> {
   @override
   Widget build(BuildContext context) {
     final px = PlixTheme.of(context);
-    final allDocs = widget.session.documents;
+    final dark = Theme.of(context).brightness == Brightness.dark;
 
     return Scaffold(
       backgroundColor: px.ground,
       body: SafeArea(
         bottom: false,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+        child: Stack(
           children: [
-            // Top App Bar matching Image 1
-            Padding(
-              padding: const EdgeInsets.fromLTRB(20, 16, 16, 8),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(
-                    'Library',
-                    style: PlixType.headlineLarge.copyWith(
-                      color: px.ink,
-                      fontWeight: FontWeight.w800,
-                      fontSize: 28,
-                    ),
-                  ),
-                  Row(
-                    children: [
-                      IconButton(
-                        icon: Icon(
-                          _searching ? PhosphorIconsRegular.x : PhosphorIconsRegular.magnifyingGlass,
-                          color: px.ink,
-                          size: 24,
-                        ),
-                        onPressed: () {
-                          setState(() {
-                            _searching = !_searching;
-                            if (!_searching) {
-                              _searchController.clear();
-                            }
-                          });
-                        },
-                      ),
-                      IconButton(
-                        icon: Icon(
-                          PhosphorIconsRegular.arrowsDownUp,
-                          color: px.ink,
-                          size: 24,
-                        ),
-                        onPressed: _showSortMenu,
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-            ),
-
-            // Search Bar if toggled
-            if (_searching)
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 6),
-                child: Container(
-                  height: 42,
-                  decoration: BoxDecoration(
-                    color: px.surfaceContainerLow,
-                    borderRadius: BorderRadius.circular(PlixRadius.card),
-                    border: Border.all(color: px.searchBorder),
-                  ),
-                  padding: const EdgeInsets.symmetric(horizontal: 12),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                // Top App Bar
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 16, 16, 8),
                   child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Icon(PhosphorIconsRegular.magnifyingGlass, color: px.inkMuted, size: 18),
-                      const SizedBox(width: 8),
-                      Expanded(
-                        child: TextField(
-                          controller: _searchController,
-                          autofocus: true,
-                          style: PlixType.bodyMedium.copyWith(color: px.ink),
-                          decoration: const InputDecoration(
-                            hintText: 'Search documents',
-                            border: InputBorder.none,
-                            isDense: true,
-                          ),
+                      Text(
+                        'Library',
+                        style: PlixType.headlineLarge.copyWith(
+                          color: px.ink,
+                          fontWeight: FontWeight.w800,
+                          fontSize: 28,
                         ),
+                      ),
+                      Row(
+                        children: [
+                          IconButton(
+                            icon: Icon(
+                              _searching ? PhosphorIconsRegular.x : PhosphorIconsRegular.magnifyingGlass,
+                              color: px.ink,
+                              size: 24,
+                            ),
+                            onPressed: () {
+                              setState(() {
+                                _searching = !_searching;
+                                if (!_searching) {
+                                  _searchController.clear();
+                                }
+                              });
+                            },
+                          ),
+                          IconButton(
+                            icon: Icon(
+                              PhosphorIconsRegular.arrowsDownUp,
+                              color: px.ink,
+                              size: 24,
+                            ),
+                            onPressed: _showSortMenu,
+                          ),
+                        ],
                       ),
                     ],
                   ),
                 ),
-              ),
 
-            // 4 Pill Tabs in Grey Container matching Image 1:
-            // [📄 Documents] [👥 Shared] [🔖] [📥]
-            Padding(
-              padding: const EdgeInsets.fromLTRB(20, 4, 20, 16),
-              child: Container(
-                height: 44,
-                padding: const EdgeInsets.all(4),
-                decoration: BoxDecoration(
-                  color: const Color(0xFFEFEFF0),
-                  borderRadius: BorderRadius.circular(24),
+                // 4 Pill Tabs in Grey Container with Bouncy Spring switching
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 4, 20, 10),
+                  child: _buildSpringTabCapsule(px, dark),
                 ),
-                child: Row(
-                  children: [
-                    // Tab 0: Documents
-                    Expanded(
-                      flex: 4,
-                      child: _buildTabPill(
-                        index: 0,
-                        icon: PhosphorIconsRegular.fileText,
-                        label: 'Documents',
-                        selected: _activeTab == 0,
-                        onTap: () => setState(() => _activeTab = 0),
-                      ),
-                    ),
-                    const SizedBox(width: 4),
 
-                    // Tab 1: Shared
-                    Expanded(
-                      flex: 3,
-                      child: _buildTabPill(
-                        index: 1,
-                        icon: PhosphorIconsRegular.users,
-                        label: 'Shared',
-                        selected: _activeTab == 1,
-                        onTap: () => context.push(R.s16),
+                // Search Bar: positioned UNDER the tabs (Image 4), single textfield
+                if (_searching)
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(20, 2, 20, 12),
+                    child: TextField(
+                      controller: _searchController,
+                      autofocus: true,
+                      style: PlixType.bodyMedium.copyWith(color: px.ink),
+                      decoration: InputDecoration(
+                        hintText: 'Search documents',
+                        hintStyle: TextStyle(color: px.inkMuted, fontSize: 15),
+                        prefixIcon: Icon(
+                          PhosphorIconsRegular.magnifyingGlass,
+                          color: px.inkMuted,
+                          size: 20,
+                        ),
+                        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                        filled: true,
+                        fillColor: px.surfaceContainerLow,
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(22),
+                          borderSide: BorderSide(color: px.searchBorder, width: 1.0),
+                        ),
+                        enabledBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(22),
+                          borderSide: BorderSide(color: px.searchBorder, width: 1.0),
+                        ),
+                        focusedBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(22),
+                          borderSide: const BorderSide(color: Color(0xFF9C27B0), width: 1.5),
+                        ),
                       ),
                     ),
-                    const SizedBox(width: 4),
+                  ),
 
-                    // Tab 2: Saved (Bookmark icon)
-                    Expanded(
-                      flex: 2,
-                      child: _buildTabPill(
-                        index: 2,
-                        icon: PhosphorIconsRegular.bookmarkSimple,
-                        label: '',
-                        selected: _activeTab == 2,
-                        onTap: () => context.push(R.s14),
-                      ),
-                    ),
-                    const SizedBox(width: 4),
-
-                    // Tab 3: Downloads (Tray / Download icon)
-                    Expanded(
-                      flex: 2,
-                      child: _buildTabPill(
-                        index: 3,
-                        icon: PhosphorIconsRegular.tray,
-                        label: '',
-                        selected: _activeTab == 3,
-                        onTap: () => context.push(R.s15),
-                      ),
-                    ),
-                  ],
+                // Active Tab Content Area
+                Expanded(
+                  child: _buildActiveTabContent(px, dark),
                 ),
-              ),
+              ],
             ),
 
-            // Content Area: The Bookshelf View matching Image 1
-            Expanded(
-              child: BookshelfView(
-                documents: allDocs,
-                onOpenDocument: (doc) {
-                  context.push('/library/doc/${doc.id}');
-                },
+            // Floating Scan FAB on bottom right matching Images 1, 2, 3, 6
+            Positioned(
+              right: 20,
+              bottom: 96,
+              child: GestureDetector(
+                onTap: () => context.push(R.s20),
+                child: Container(
+                  width: 56,
+                  height: 56,
+                  decoration: BoxDecoration(
+                    color: dark ? const Color(0xFF2C2C2E) : Colors.white,
+                    shape: BoxShape.circle,
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withValues(alpha: dark ? 0.35 : 0.12),
+                        blurRadius: 12,
+                        offset: const Offset(0, 4),
+                      ),
+                    ],
+                  ),
+                  alignment: Alignment.center,
+                  child: Icon(
+                    PhosphorIconsRegular.cornersOut,
+                    color: px.ink,
+                    size: 26,
+                  ),
+                ),
               ),
             ),
           ],
@@ -237,53 +238,673 @@ class _S10LibraryScreenState extends State<S10LibraryScreen> {
     );
   }
 
-  Widget _buildTabPill({
-    required int index,
-    required IconData icon,
-    required String label,
-    required bool selected,
-    required VoidCallback onTap,
-  }) {
-    return GestureDetector(
-      onTap: onTap,
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 180),
-        decoration: BoxDecoration(
-          color: selected ? Colors.white : Colors.transparent,
-          borderRadius: BorderRadius.circular(20),
-          boxShadow: selected
-              ? [
-                  BoxShadow(
-                    color: Colors.black.withValues(alpha: 0.06),
-                    blurRadius: 4,
-                    offset: const Offset(0, 1.5),
+  /// Spring Capsule Tab Bar with Tactile Press Bounce and Sliding Thumb
+  Widget _buildSpringTabCapsule(PlixThemeData px, bool dark) {
+    return Container(
+      height: 48,
+      padding: const EdgeInsets.all(4),
+      decoration: BoxDecoration(
+        color: px.surfaceContainerLow,
+        borderRadius: BorderRadius.circular(24),
+        border: Border.all(color: px.hairline),
+      ),
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final totalWidth = constraints.maxWidth;
+          const slotWidth = 46.0;
+          final activeWidth = (totalWidth - (slotWidth * (_tabs.length - 1))).clamp(slotWidth, totalWidth);
+          final thumbLeft = (_activeTab * slotWidth).clamp(0.0, totalWidth - activeWidth);
+
+          return Stack(
+            children: [
+              // Sliding Active Pill Thumb with Shadow
+              AnimatedPositioned(
+                duration: const Duration(milliseconds: 350),
+                curve: Curves.easeOutBack,
+                left: thumbLeft,
+                top: 0,
+                bottom: 0,
+                width: activeWidth,
+                child: AnimatedScale(
+                  scale: _pressedTab != null ? 0.96 : 1.0,
+                  duration: const Duration(milliseconds: 140),
+                  curve: _pressedTab != null ? Curves.easeOutCubic : Curves.easeOutBack,
+                  child: Container(
+                    decoration: BoxDecoration(
+                      color: dark ? const Color(0xFF2C2C2E) : Colors.white,
+                      borderRadius: BorderRadius.circular(20),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.black.withValues(alpha: dark ? 0.25 : 0.08),
+                          blurRadius: 8,
+                          offset: const Offset(0, 2),
+                        ),
+                      ],
+                    ),
                   ),
-                ]
-              : null,
+                ),
+              ),
+
+              // Interactive Tab Buttons
+              Row(
+                children: _tabs.asMap().entries.map((entry) {
+                  final i = entry.key;
+                  final tab = entry.value;
+                  final isSelected = i == _activeTab;
+                  final isPressed = _pressedTab == i;
+                  final width = isSelected ? activeWidth : slotWidth;
+
+                  return GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTapDown: (_) {
+                      setState(() => _pressedTab = i);
+                      HapticFeedback.lightImpact();
+                    },
+                    onTapUp: (_) {
+                      setState(() => _pressedTab = null);
+                      if (!isSelected) {
+                        HapticFeedback.selectionClick();
+                        setState(() => _activeTab = i);
+                      }
+                    },
+                    onTapCancel: () {
+                      setState(() => _pressedTab = null);
+                    },
+                    child: AnimatedContainer(
+                      duration: const Duration(milliseconds: 350),
+                      curve: Curves.easeOutBack,
+                      width: width,
+                      height: 40,
+                      alignment: Alignment.center,
+                      child: AnimatedScale(
+                        scale: isPressed ? 0.90 : 1.0,
+                        duration: const Duration(milliseconds: 140),
+                        curve: isPressed ? Curves.easeOutCubic : Curves.easeOutBack,
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(
+                              isSelected ? (tab['iconActive'] as IconData) : (tab['icon'] as IconData),
+                              color: isSelected ? px.ink : px.inkMuted,
+                              size: 19,
+                            ),
+                            ClipRect(
+                              child: AnimatedAlign(
+                                duration: const Duration(milliseconds: 320),
+                                curve: Curves.easeOutCubic,
+                                alignment: Alignment.centerLeft,
+                                widthFactor: isSelected ? 1.0 : 0.0,
+                                child: AnimatedOpacity(
+                                  duration: const Duration(milliseconds: 240),
+                                  opacity: isSelected ? 1.0 : 0.0,
+                                  child: Padding(
+                                    padding: const EdgeInsets.only(left: 6),
+                                    child: Text(
+                                      tab['label'] as String,
+                                      style: TextStyle(
+                                        color: px.ink,
+                                        fontWeight: FontWeight.w700,
+                                        fontSize: 13,
+                                      ),
+                                      maxLines: 1,
+                                      overflow: TextOverflow.clip,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  );
+                }).toList(),
+              ),
+            ],
+          );
+        },
+      ),
+    );
+  }
+
+  /// Builds the content according to the active tab
+  Widget _buildActiveTabContent(PlixThemeData px, bool dark) {
+    switch (_activeTab) {
+      case 0:
+        return _buildDocumentsTab(px, dark);
+      case 1:
+        return _buildSharedTab(px, dark);
+      case 2:
+        return _buildBookmarksTab(px, dark);
+      case 3:
+        return _buildDownloadsTab(px, dark);
+      default:
+        return _buildDocumentsTab(px, dark);
+    }
+  }
+
+  // --------------------------------------------------------------------------
+  // TAB 0: DOCUMENTS
+  // --------------------------------------------------------------------------
+  Widget _buildDocumentsTab(PlixThemeData px, bool dark) {
+    final docs = widget.session.documents;
+
+    if (docs.isEmpty) {
+      return _buildEmptyState(
+        illustrationAsset: dark
+            ? 'assets/images/illustrations/s10-empty-library-dark.svg'
+            : 'assets/images/illustrations/s10-empty-library.svg',
+        title: 'No documents yet',
+        subtitle: 'Scan your notebook pages or import a PDF to start your shelf.',
+        px: px,
+      );
+    }
+
+    return BookshelfView(
+      documents: docs,
+      onOpenDocument: (doc) {
+        context.push('/library/doc/${doc.id}');
+      },
+    );
+  }
+
+  // --------------------------------------------------------------------------
+  // TAB 1: SHARED (Images 1 & 6)
+  // --------------------------------------------------------------------------
+  Widget _buildSharedTab(PlixThemeData px, bool dark) {
+    final isSignedIn = widget.session.signedIn;
+
+    // In logged-out state: there are no requests, shows Image 1 empty state
+    if (!isSignedIn) {
+      return _buildSharedEmptyState(px, dark);
+    }
+
+    // Signed-in state: show requests banner if any, shelf with shared books (Image 6)
+    final sharedDocs = [
+      PlixDocument(
+        id: 'shared_mth101',
+        title: 'MTH 101',
+        pages: 1,
+        mb: 0.1,
+        updatedAt: DateTime.now(),
+        status: 'private',
+      ),
+    ];
+
+    return BookshelfView(
+      documents: sharedDocs,
+      spineBadge: SpineBadgeType.dot, // Black dot at the top of spine (Image 6)
+      customSpineTitle: 'MTH 101',
+      customPageCount: 1,
+      topHeader: Padding(
+        padding: const EdgeInsets.fromLTRB(20, 6, 20, 6),
+        child: _buildRequestsBanner(px, dark),
+      ),
+      bottomWidget: Padding(
+        padding: const EdgeInsets.only(left: 24, top: 12),
+        child: Container(
+          width: 32,
+          height: 32,
+          decoration: BoxDecoration(
+            color: const Color(0xFFFFD54F),
+            borderRadius: BorderRadius.circular(8),
+          ),
+          alignment: Alignment.center,
+          child: const Text('🐝', style: TextStyle(fontSize: 18)),
         ),
-        alignment: Alignment.center,
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(
-              icon,
-              size: 16,
-              color: selected ? Colors.black : const Color(0xFF6B7280),
+      ),
+      onOpenDocument: (doc) {
+        context.push('/library/doc/${doc.id}');
+      },
+      emptyState: _buildSharedEmptyState(px, dark),
+    );
+  }
+
+  /// Requests banner matching Image 6: Mailbox icon, "Requests (1)", chevron
+  Widget _buildRequestsBanner(PlixThemeData px, bool dark) {
+    return GestureDetector(
+      onTap: () => context.push('/library/shared/requests'),
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+        decoration: BoxDecoration(
+          color: dark ? const Color(0xFF2C2C2E) : Colors.white,
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: px.hairline),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withValues(alpha: dark ? 0.2 : 0.04),
+              blurRadius: 6,
+              offset: const Offset(0, 2),
             ),
-            if (label.isNotEmpty) ...[
-              const SizedBox(width: 5),
+          ],
+        ),
+        child: Row(
+          children: [
+            // Mailbox sticker
+            SvgPicture.asset(
+              dark
+                  ? 'assets/images/covers/s16-requests-row-dark.svg'
+                  : 'assets/images/covers/s16-requests-row.svg',
+              width: 40,
+              height: 40,
+              placeholderBuilder: (_) => Container(
+                width: 40,
+                height: 40,
+                decoration: BoxDecoration(
+                  color: const Color(0xFF165B67),
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                alignment: Alignment.center,
+                child: const Icon(PhosphorIconsRegular.mailbox, color: Colors.white, size: 24),
+              ),
+            ),
+            const SizedBox(width: 12),
+
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Requests (1)',
+                    style: TextStyle(
+                      color: px.ink,
+                      fontWeight: FontWeight.w800,
+                      fontSize: 15,
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    '@wanjiru wants to send you a file',
+                    style: TextStyle(
+                      color: px.inkMuted,
+                      fontSize: 13,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+
+            Icon(
+              PhosphorIconsRegular.caretRight,
+              color: px.inkMuted,
+              size: 18,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  /// Shared Empty State matching Image 1: shelf with two bookends & open notebook sticker
+  Widget _buildSharedEmptyState(PlixThemeData px, bool dark) {
+    return Column(
+      children: [
+        const SizedBox(height: 24),
+        // Shelf with illustration between two bookends (Image 1)
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 40),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              // Left bookend
+              _buildShelfBookend(isReversed: false),
+              const SizedBox(width: 8),
+
+              // Center illustration: s16-empty-shared.svg
+              SvgPicture.asset(
+                dark
+                    ? 'assets/images/illustrations/s16-empty-shared-dark.svg'
+                    : 'assets/images/illustrations/s16-empty-shared.svg',
+                height: 120,
+              ),
+              const SizedBox(width: 8),
+
+              // Right bookend (reversed L-bracket)
+              _buildShelfBookend(isReversed: true),
+            ],
+          ),
+        ),
+
+        // Ledge
+        Container(
+          height: 8,
+          width: double.infinity,
+          decoration: BoxDecoration(
+            color: const Color(0xFFE4E4E4),
+            borderRadius: BorderRadius.circular(2),
+          ),
+        ),
+
+        const SizedBox(height: 28),
+
+        // Text matching Image 1
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 24),
+          child: Column(
+            children: [
               Text(
-                label,
+                'Files your friends send you land here.',
+                textAlign: TextAlign.center,
                 style: TextStyle(
-                  fontSize: 13,
-                  fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
-                  color: selected ? Colors.black : const Color(0xFF6B7280),
+                  color: px.ink,
+                  fontWeight: FontWeight.w800,
+                  fontSize: 18,
+                ),
+              ),
+              const SizedBox(height: 8),
+              Text(
+                'People send files to a Tag. You get yours the first time you publish or send.',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  color: px.inkMuted,
+                  fontSize: 14,
+                  height: 1.35,
                 ),
               ),
             ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  // --------------------------------------------------------------------------
+  // TAB 2: BOOKMARKS (Image 3)
+  // --------------------------------------------------------------------------
+  Widget _buildBookmarksTab(PlixThemeData px, bool dark) {
+    final bookmarkedDocs = [
+      PlixDocument(
+        id: 'bookmarked_mth101',
+        title: 'MTH 101 past...',
+        pages: 1,
+        mb: 0.1,
+        updatedAt: DateTime.now(),
+        status: 'private',
+      ),
+    ];
+
+    return BookshelfView(
+      documents: bookmarkedDocs,
+      spineBadge: SpineBadgeType.download, // Download icon at top (Image 3)
+      customSpineTitle: 'MTH 101 past...',
+      customPageCount: 1,
+      topHeader: Padding(
+        padding: const EdgeInsets.fromLTRB(24, 8, 24, 4),
+        child: Row(
+          children: [
+            Icon(
+              PhosphorIconsRegular.deviceMobile,
+              size: 16,
+              color: px.inkMuted,
+            ),
+            const SizedBox(width: 6),
+            Text(
+              'Saved on this phone',
+              style: TextStyle(
+                color: px.inkMuted,
+                fontSize: 13,
+                fontWeight: FontWeight.w500,
+              ),
+            ),
           ],
         ),
+      ),
+      onOpenDocument: (doc) {
+        context.push('/library/doc/${doc.id}');
+      },
+      emptyState: _buildEmptyState(
+        illustrationAsset: dark
+            ? 'assets/images/illustrations/s14-empty-saved-dark.svg'
+            : 'assets/images/illustrations/s14-empty-saved.svg',
+        title: 'No bookmarks yet',
+        subtitle: 'Bookmark notes from Explore to read them offline.',
+        px: px,
+      ),
+    );
+  }
+
+  // --------------------------------------------------------------------------
+  // TAB 3: DOWNLOADS (Image 2)
+  // --------------------------------------------------------------------------
+  Widget _buildDownloadsTab(PlixThemeData px, bool dark) {
+    final downloadedDocs = [
+      PlixDocument(
+        id: 'downloaded_mth101',
+        title: 'MTH 101 past Qs',
+        pages: 1,
+        mb: 2.1,
+        updatedAt: DateTime.now(),
+        status: 'private',
+      ),
+    ];
+
+    return BookshelfView(
+      documents: downloadedDocs,
+      customSpineTitle: 'MTH 101 past Qs',
+      customPageCount: 1,
+      topHeader: Padding(
+        padding: const EdgeInsets.fromLTRB(20, 6, 20, 10),
+        child: _buildPhoneStorageCard(px, dark),
+      ),
+      bottomWidget: Padding(
+        padding: const EdgeInsets.only(left: 20, top: 12),
+        child: IconButton(
+          icon: Icon(PhosphorIconsRegular.trash, color: px.inkMuted, size: 22),
+          onPressed: () {
+            ScaffoldMessenger.of(context).showSnackBar(
+              const SnackBar(content: Text('Downloads are managed on your device.')),
+            );
+          },
+        ),
+      ),
+      onOpenDocument: (doc) {
+        context.push('/library/doc/${doc.id}');
+      },
+      emptyState: _buildEmptyState(
+        illustrationAsset: dark
+            ? 'assets/images/illustrations/s15-empty-downloads-dark.svg'
+            : 'assets/images/illustrations/s15-empty-downloads.svg',
+        title: 'No downloads yet',
+        subtitle: 'Notes you download for offline reading will appear here.',
+        px: px,
+      ),
+    );
+  }
+
+  /// Phone storage progress meter card matching Image 2
+  Widget _buildPhoneStorageCard(PlixThemeData px, bool dark) {
+    return Container(
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: px.surfaceContainerLow,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: px.hairline),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                'Phone storage',
+                style: TextStyle(
+                  color: px.ink,
+                  fontWeight: FontWeight.w700,
+                  fontSize: 14,
+                ),
+              ),
+              Text(
+                '1.0 GB of 32 GB used',
+                style: TextStyle(
+                  color: px.inkMuted,
+                  fontSize: 13,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 10),
+
+          // Multi-segment progress bar
+          Container(
+            height: 10,
+            decoration: BoxDecoration(
+              color: dark ? const Color(0xFF3A3A3C) : const Color(0xFFE5E5EA),
+              borderRadius: BorderRadius.circular(5),
+            ),
+            child: Row(
+              children: [
+                // Downloads: 2.1 MB
+                Container(
+                  width: 14,
+                  decoration: BoxDecoration(
+                    color: dark ? Colors.white : const Color(0xFF1C1B1F),
+                    borderRadius: const BorderRadius.horizontal(left: Radius.circular(5)),
+                  ),
+                ),
+                // Other: 1.0 GB
+                Container(
+                  width: 28,
+                  color: const Color(0xFF8E8E93),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 10),
+
+          // Legend row
+          Wrap(
+            spacing: 14,
+            runSpacing: 4,
+            children: [
+              _buildLegendDot(dark ? Colors.white : const Color(0xFF1C1B1F), 'Downloads 2.1 MB', px),
+              _buildLegendDot(const Color(0xFF8E8E93), 'Other 1.0 GB', px),
+              _buildLegendDot(const Color(0xFFC7C7CC), 'Free 31 GB', px),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildLegendDot(Color color, String label, PlixThemeData px) {
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Container(
+          width: 7,
+          height: 7,
+          decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+        ),
+        const SizedBox(width: 5),
+        Text(
+          label,
+          style: TextStyle(color: px.inkMuted, fontSize: 12, fontWeight: FontWeight.w500),
+        ),
+      ],
+    );
+  }
+
+  /// General Empty State with Shelf Ledge & Bookends
+  Widget _buildEmptyState({
+    required String illustrationAsset,
+    required String title,
+    required String subtitle,
+    required PlixThemeData px,
+  }) {
+    return Column(
+      children: [
+        const SizedBox(height: 24),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 40),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              _buildShelfBookend(isReversed: false),
+              const SizedBox(width: 8),
+              SvgPicture.asset(illustrationAsset, height: 110),
+              const SizedBox(width: 8),
+              _buildShelfBookend(isReversed: true),
+            ],
+          ),
+        ),
+        Container(
+          height: 8,
+          width: double.infinity,
+          decoration: BoxDecoration(
+            color: const Color(0xFFE4E4E4),
+            borderRadius: BorderRadius.circular(2),
+          ),
+        ),
+        const SizedBox(height: 24),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 32),
+          child: Column(
+            children: [
+              Text(
+                title,
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  color: px.ink,
+                  fontWeight: FontWeight.w800,
+                  fontSize: 18,
+                ),
+              ),
+              const SizedBox(height: 8),
+              Text(
+                subtitle,
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  color: px.inkMuted,
+                  fontSize: 14,
+                  height: 1.35,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildShelfBookend({bool isReversed = false}) {
+    return SizedBox(
+      height: 90,
+      width: 24,
+      child: Stack(
+        children: [
+          Positioned(
+            left: isReversed ? null : 0,
+            right: isReversed ? 0 : null,
+            bottom: 0,
+            child: Container(
+              width: 6,
+              height: 80,
+              decoration: const BoxDecoration(
+                color: Color(0xFFBDBDBD),
+                borderRadius: BorderRadius.vertical(top: Radius.circular(2)),
+              ),
+            ),
+          ),
+          Positioned(
+            left: 0,
+            bottom: 0,
+            child: Container(
+              width: 22,
+              height: 6,
+              decoration: BoxDecoration(
+                color: const Color(0xFFBDBDBD),
+                borderRadius: BorderRadius.horizontal(
+                  left: isReversed ? const Radius.circular(2) : Radius.zero,
+                  right: isReversed ? Radius.zero : const Radius.circular(2),
+                ),
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }

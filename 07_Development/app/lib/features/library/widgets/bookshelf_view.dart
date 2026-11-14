@@ -5,6 +5,8 @@ import 'package:phosphor_flutter/phosphor_flutter.dart';
 import '../../../data/models/models.dart';
 import 'notebook_page_thumbnail.dart';
 
+enum SpineBadgeType { none, dot, download }
+
 /// Bookshelf with vertical standing spines, bookends, and realistic book-pull transition.
 /// Matches Image 1 from prototype.
 class BookshelfView extends StatefulWidget {
@@ -12,10 +14,22 @@ class BookshelfView extends StatefulWidget {
     super.key,
     required this.documents,
     required this.onOpenDocument,
+    this.topHeader,
+    this.bottomWidget,
+    this.spineBadge = SpineBadgeType.none,
+    this.customSpineTitle,
+    this.customPageCount,
+    this.emptyState,
   });
 
   final List<PlixDocument> documents;
   final void Function(PlixDocument doc) onOpenDocument;
+  final Widget? topHeader;
+  final Widget? bottomWidget;
+  final SpineBadgeType spineBadge;
+  final String? customSpineTitle;
+  final int? customPageCount;
+  final Widget? emptyState;
 
   @override
   State<BookshelfView> createState() => _BookshelfViewState();
@@ -60,6 +74,10 @@ class _BookshelfViewState extends State<BookshelfView> with SingleTickerProvider
 
   @override
   Widget build(BuildContext context) {
+    if (widget.documents.isEmpty && widget.emptyState != null) {
+      return widget.emptyState!;
+    }
+
     final docs = widget.documents;
     final primaryDoc = docs.isNotEmpty
         ? docs.first
@@ -79,56 +97,68 @@ class _BookshelfViewState extends State<BookshelfView> with SingleTickerProvider
       children: [
         // The Shelf & Spines
         Padding(
-          padding: const EdgeInsets.only(top: 16),
+          padding: const EdgeInsets.only(top: 8),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              if (widget.topHeader != null) widget.topHeader!,
+
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 24),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.end,
+                padding: const EdgeInsets.only(top: 12),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    // Vertical Book Spine (MTH 101)
-                    Builder(
-                      builder: (spineCtx) {
-                        return GestureDetector(
-                          onTap: () {
-                            final renderBox = spineCtx.findRenderObject() as RenderBox?;
-                            final pos = renderBox?.localToGlobal(Offset.zero) ?? const Offset(24, 180);
-                            _triggerBookPull(primaryDoc, pos);
-                          },
-                          child: Opacity(
-                            opacity: _animatingDoc?.id == primaryDoc.id ? 0.0 : 1.0,
-                            child: _buildBookSpine(primaryDoc),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 24),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.end,
+                        children: [
+                          // Vertical Book Spine (e.g. MTH 101)
+                          Builder(
+                            builder: (spineCtx) {
+                              return GestureDetector(
+                                onTap: () {
+                                  final renderBox = spineCtx.findRenderObject() as RenderBox?;
+                                  final pos = renderBox?.localToGlobal(Offset.zero) ?? const Offset(24, 180);
+                                  _triggerBookPull(primaryDoc, pos);
+                                },
+                                child: Opacity(
+                                  opacity: _animatingDoc?.id == primaryDoc.id ? 0.0 : 1.0,
+                                  child: _buildBookSpine(primaryDoc),
+                                ),
+                              );
+                            },
                           ),
-                        );
-                      },
+
+                          const SizedBox(width: 8),
+
+                          // Bookend (L-shaped metal bracket)
+                          _buildBookend(),
+                        ],
+                      ),
                     ),
 
-                    const SizedBox(width: 8),
-
-                    // Bookend (L-shaped metal/grey bracket matching Image 1)
-                    _buildBookend(),
+                    // Horizontal shelf ledge running full width (Image 1)
+                    Container(
+                      height: 8,
+                      width: double.infinity,
+                      decoration: BoxDecoration(
+                        color: const Color(0xFFE4E4E4),
+                        borderRadius: BorderRadius.circular(2),
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.black.withValues(alpha: 0.04),
+                            blurRadius: 2,
+                            offset: const Offset(0, 2),
+                          ),
+                        ],
+                      ),
+                    ),
                   ],
                 ),
               ),
 
-              // Horizontal shelf ledge running full width (Image 1)
-              Container(
-                height: 8,
-                width: double.infinity,
-                decoration: BoxDecoration(
-                  color: const Color(0xFFE4E4E4),
-                  borderRadius: BorderRadius.circular(2),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.black.withValues(alpha: 0.04),
-                      blurRadius: 2,
-                      offset: const Offset(0, 2),
-                    ),
-                  ],
-                ),
-              ),
+              if (widget.bottomWidget != null) widget.bottomWidget!,
             ],
           ),
         ),
@@ -145,9 +175,11 @@ class _BookshelfViewState extends State<BookshelfView> with SingleTickerProvider
     );
   }
 
-  /// Vertical book spine matching Image 1: coral red, rotated "MTH 101", page count "4".
+  /// Vertical book spine matching prototype: coral red, rotated title, page count.
   Widget _buildBookSpine(PlixDocument doc) {
     const spineColor = Color(0xFFE56A5E);
+    final title = widget.customSpineTitle ?? doc.title.split(' ').take(2).join(' ').toUpperCase();
+    final pages = widget.customPageCount ?? doc.pages;
 
     return Container(
       width: 34,
@@ -169,28 +201,55 @@ class _BookshelfViewState extends State<BookshelfView> with SingleTickerProvider
       child: Column(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          // Top spine details: "MTH 101"
+          // Top badge or dot
+          if (widget.spineBadge == SpineBadgeType.dot)
+            Padding(
+              padding: const EdgeInsets.only(top: 8),
+              child: Container(
+                width: 7,
+                height: 7,
+                decoration: const BoxDecoration(
+                  color: Colors.black,
+                  shape: BoxShape.circle,
+                ),
+              ),
+            )
+          else if (widget.spineBadge == SpineBadgeType.download)
+            const Padding(
+              padding: EdgeInsets.only(top: 7),
+              child: Icon(
+                PhosphorIconsRegular.trayArrowDown,
+                color: Colors.white,
+                size: 15,
+              ),
+            )
+          else
+            const SizedBox(height: 4),
+
+          // Spine title: rotated
           Padding(
-            padding: const EdgeInsets.only(top: 16),
+            padding: EdgeInsets.only(top: widget.spineBadge != SpineBadgeType.none ? 4 : 12),
             child: RotatedBox(
               quarterTurns: 1,
               child: Text(
-                doc.title.split(' ').take(2).join(' ').toUpperCase(), // "MTH 101"
+                title,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
                 style: const TextStyle(
                   color: Colors.white,
                   fontWeight: FontWeight.w800,
-                  fontSize: 13,
+                  fontSize: 12,
                   letterSpacing: 0.8,
                 ),
               ),
             ),
           ),
 
-          // Bottom spine details: Page count "4"
+          // Bottom spine details: Page count
           Padding(
             padding: const EdgeInsets.only(bottom: 12),
             child: Text(
-              '${doc.pages}',
+              '$pages',
               style: const TextStyle(
                 color: Colors.white,
                 fontWeight: FontWeight.w700,
@@ -203,8 +262,8 @@ class _BookshelfViewState extends State<BookshelfView> with SingleTickerProvider
     );
   }
 
-  /// L-shaped bookend matching Image 1
-  Widget _buildBookend() {
+  /// L-shaped bookend matching prototype
+  Widget _buildBookend({bool isReversed = false}) {
     return SizedBox(
       height: 110,
       width: 32,
@@ -212,7 +271,8 @@ class _BookshelfViewState extends State<BookshelfView> with SingleTickerProvider
         children: [
           // Vertical bar
           Positioned(
-            left: 0,
+            left: isReversed ? null : 0,
+            right: isReversed ? 0 : null,
             bottom: 0,
             child: Container(
               width: 7,
@@ -230,9 +290,12 @@ class _BookshelfViewState extends State<BookshelfView> with SingleTickerProvider
             child: Container(
               width: 28,
               height: 7,
-              decoration: const BoxDecoration(
-                color: Color(0xFFBDBDBD),
-                borderRadius: BorderRadius.horizontal(right: Radius.circular(3)),
+              decoration: BoxDecoration(
+                color: const Color(0xFFBDBDBD),
+                borderRadius: BorderRadius.horizontal(
+                  left: isReversed ? const Radius.circular(3) : Radius.zero,
+                  right: isReversed ? Radius.zero : const Radius.circular(3),
+                ),
               ),
             ),
           ),
@@ -295,7 +358,7 @@ class _BookshelfViewState extends State<BookshelfView> with SingleTickerProvider
                 transform: Matrix4.identity()
                   ..setEntry(3, 2, 0.002) // Perspective
                   ..rotateY(rotateY)
-                  ..scale(scale, scale, 1.0),
+                  ..scaleByDouble(scale, scale, 1.0, 1.0),
                 child: Container(
                   width: 170,
                   height: 230,
