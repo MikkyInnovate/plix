@@ -298,6 +298,7 @@ class _ArcDialStageState extends State<_ArcDialStage> with SingleTickerProviderS
   late AnimationController _springController;
   late Animation<double> _springAnim;
   double _currentValue = 2.0;
+  double _handleAngle = 0.0;
   double _dragStartY = 0.0;
   double _dragStartValue = 2.0;
 
@@ -305,7 +306,7 @@ class _ArcDialStageState extends State<_ArcDialStage> with SingleTickerProviderS
   void initState() {
     super.initState();
     _currentValue = widget.selectedIndex.toDouble();
-    _springController = AnimationController(vsync: this, duration: const Duration(milliseconds: 300));
+    _springController = AnimationController(vsync: this, duration: const Duration(milliseconds: 320));
   }
 
   @override
@@ -323,10 +324,17 @@ class _ArcDialStageState extends State<_ArcDialStage> with SingleTickerProviderS
   }
 
   void _animateTo(double target) {
-    _springAnim = Tween<double>(begin: _currentValue, end: target).animate(
+    final startVal = _currentValue;
+    final startAngle = _handleAngle;
+
+    _springAnim = Tween<double>(begin: 0.0, end: 1.0).animate(
       CurvedAnimation(parent: _springController, curve: Curves.easeOutBack),
     )..addListener(() {
-        setState(() => _currentValue = _springAnim.value);
+        final t = _springAnim.value;
+        setState(() {
+          _currentValue = startVal + (target - startVal) * t;
+          _handleAngle = startAngle * (1.0 - t);
+        });
       });
     _springController.forward(from: 0);
   }
@@ -342,18 +350,30 @@ class _ArcDialStageState extends State<_ArcDialStage> with SingleTickerProviderS
     // Step sensitivity: dragging downwards brings upper items down
     final deltaIndex = -dy / 60.0;
     final newValue = (_dragStartValue + deltaIndex).clamp(0.0, (widget.labels.length - 1).toDouble());
-    setState(() => _currentValue = newValue);
+
+    // Knot rides inside the dial track alongside the drag
+    // Moving finger down (dy > 0) moves the knot down (angle > 0)
+    // Moving finger up (dy < 0) moves the knot up (angle < 0)
+    final angle = (dy / 280.0 * 0.72).clamp(-0.55, 0.55);
+
+    setState(() {
+      _currentValue = newValue;
+      _handleAngle = angle;
+    });
 
     final rounded = newValue.round();
     if (rounded != widget.selectedIndex) {
+      HapticFeedback.selectionClick();
       widget.onChanged(rounded);
     }
   }
 
   void _onPanEnd(DragEndDetails details) {
-    final target = _currentValue.round().toDouble();
-    _animateTo(target);
-    widget.onChanged(target.toInt());
+    final vy = details.velocity.pixelsPerSecond.dy;
+    final fling = (-vy / 650.0).clamp(-2.0, 2.0);
+    final targetVal = (_currentValue + fling).round().clamp(0, widget.labels.length - 1);
+    _animateTo(targetVal.toDouble());
+    widget.onChanged(targetVal);
   }
 
   @override
@@ -398,8 +418,8 @@ class _ArcDialStageState extends State<_ArcDialStage> with SingleTickerProviderS
               for (int i = 0; i < widget.labels.length; i++)
                 _buildDialItem(i, centerX, centerY, radius, dark),
 
-              // Draggable Handle / Knob at apex on the right
-              _buildHandle(apexX, centerY),
+              // Draggable Handle / Knob moving inside the dial track
+              _buildHandle(centerX, centerY, radius),
             ],
           ),
         );
@@ -425,15 +445,21 @@ class _ArcDialStageState extends State<_ArcDialStage> with SingleTickerProviderS
     final left = textRight - textWidth;
     final top = trackY - 24.0;
 
-    final isSelected = diff.abs() < 0.45;
-    final scale = (1.0 - (diff.abs() * 0.14)).clamp(0.72, 1.25);
+    // Smooth Gaussian scale and opacity matching prototype dial.js:
+    final d2 = diff * diff;
+    final scale = (0.58 + 0.42 * math.exp(-1.4 * d2)).clamp(0.55, 1.05);
     final opacity = (1.0 - (diff.abs() * 0.26)).clamp(0.25, 1.0);
+    final activeColor = dark ? Colors.white : const Color(0xFF1C1B1F);
+    const inactiveColor = Color(0xFF8E8E93);
+    final textColor = Color.lerp(inactiveColor, activeColor, (1.0 - diff.abs() * 1.5).clamp(0.0, 1.0))!;
 
     return Positioned(
       left: left,
       top: top,
       child: GestureDetector(
         onTap: () {
+          final kick = (i - _currentValue).clamp(-1.0, 1.0) * 0.16;
+          _handleAngle = kick;
           _animateTo(i.toDouble());
           widget.onChanged(i);
         },
@@ -448,11 +474,9 @@ class _ArcDialStageState extends State<_ArcDialStage> with SingleTickerProviderS
                 widget.labels[i],
                 textAlign: TextAlign.right,
                 style: TextStyle(
-                  fontSize: isSelected ? 32 : 17,
-                  fontWeight: isSelected ? FontWeight.w800 : FontWeight.w600,
-                  color: isSelected
-                      ? (dark ? Colors.white : const Color(0xFF1C1B1F))
-                      : const Color(0xFF8E8E93),
+                  fontSize: 32,
+                  fontWeight: diff.abs() < 0.45 ? FontWeight.w800 : FontWeight.w600,
+                  color: textColor,
                 ),
               ),
             ),
@@ -462,10 +486,14 @@ class _ArcDialStageState extends State<_ArcDialStage> with SingleTickerProviderS
     );
   }
 
-  Widget _buildHandle(double apexX, double centerY) {
+  Widget _buildHandle(double cx, double cy, double r) {
+    // Coordinates of the knob riding inside the curved dial track
+    final hx = cx + r * math.cos(_handleAngle);
+    final hy = cy + r * math.sin(_handleAngle);
+
     return Positioned(
-      left: apexX - 26,
-      top: centerY - 26,
+      left: hx - 26,
+      top: hy - 26,
       child: Container(
         width: 52,
         height: 52,
@@ -474,7 +502,7 @@ class _ArcDialStageState extends State<_ArcDialStage> with SingleTickerProviderS
           shape: BoxShape.circle,
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withValues(alpha: 0.18),
+              color: Colors.black.withValues(alpha: 0.22),
               blurRadius: 8,
               offset: const Offset(0, 3),
             ),
