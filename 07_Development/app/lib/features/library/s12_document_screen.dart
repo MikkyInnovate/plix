@@ -130,6 +130,12 @@ class _S12DocumentScreenState extends State<S12DocumentScreen> {
 
     final pageCount = doc.pages.clamp(1, 4);
 
+    final viewPaddingBottom = MediaQuery.viewPaddingOf(context).bottom;
+    final gestureBand = viewPaddingBottom > 16.0 ? viewPaddingBottom : 16.0;
+    final navBarTop = gestureBand + 80.0;
+    final buttonsBottom = navBarTop + 14.0;
+    final scrollBottomPadding = buttonsBottom + 64.0;
+
     return Scaffold(
       backgroundColor: px.ground,
       appBar: AppBar(
@@ -158,7 +164,7 @@ class _S12DocumentScreenState extends State<S12DocumentScreen> {
         children: [
           // Scrollable Document Body
           SingleChildScrollView(
-            padding: const EdgeInsets.fromLTRB(20, 4, 20, 180),
+            padding: EdgeInsets.fromLTRB(20, 4, 20, scrollBottomPadding),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -279,7 +285,7 @@ class _S12DocumentScreenState extends State<S12DocumentScreen> {
           Positioned(
             left: 0,
             right: 0,
-            bottom: 96,
+            bottom: buttonsBottom,
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [

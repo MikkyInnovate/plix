@@ -66,6 +66,15 @@ class _S50LeaderboardScreenState extends State<S50LeaderboardScreen> with Single
     final top3 = list.firstWhere((r) => r['rank'] == 3, orElse: () => list[2]);
     final restRanks = list.where((r) => (r['rank'] as int) >= 4).toList();
 
+    // Calculate dynamic safe clearance above the floating Liquid Glass Navigation Dock:
+    // PlixNavDock has bottom padding: (gestureBand + 12.0) and capsule height: 68.0 dp.
+    // navBarTop = gestureBand + 80.0.
+    final viewPaddingBottom = MediaQuery.viewPaddingOf(context).bottom;
+    final gestureBand = viewPaddingBottom > 16.0 ? viewPaddingBottom : 16.0;
+    final navBarTop = gestureBand + 80.0;
+    final bannerBottom = navBarTop + 12.0;
+    final listBottomPadding = bannerBottom + 74.0;
+
     return Scaffold(
       backgroundColor: Colors.white, // Blends white around and behind bottom app bar
       body: Stack(
@@ -161,11 +170,11 @@ class _S50LeaderboardScreenState extends State<S50LeaderboardScreen> with Single
           // Fills the whole viewport when dragged/scrolled up!
           DraggableScrollableSheet(
             controller: _sheetController,
-            initialChildSize: 0.38,
-            minChildSize: 0.38,
+            initialChildSize: 0.42,
+            minChildSize: 0.40,
             maxChildSize: 1.0,
             snap: true,
-            snapSizes: const [0.38, 1.0],
+            snapSizes: const [0.42, 1.0],
             builder: (context, scrollController) {
               return Container(
                 decoration: const BoxDecoration(
@@ -185,7 +194,7 @@ class _S50LeaderboardScreenState extends State<S50LeaderboardScreen> with Single
                     ListView.builder(
                       controller: scrollController,
                       // Bottom padding keeps items from being obscured by sticky banner & bottom dock
-                      padding: const EdgeInsets.fromLTRB(16, 12, 16, 175),
+                      padding: EdgeInsets.fromLTRB(16, 12, 16, listBottomPadding),
                       itemCount: restRanks.length + 1, // +1 for the handle bar
                       itemBuilder: (context, index) {
                         if (index == 0) {
@@ -216,7 +225,7 @@ class _S50LeaderboardScreenState extends State<S50LeaderboardScreen> with Single
                     Positioned(
                       left: 16,
                       right: 16,
-                      bottom: 90,
+                      bottom: bannerBottom,
                       child: Container(
                         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 13),
                         decoration: BoxDecoration(
