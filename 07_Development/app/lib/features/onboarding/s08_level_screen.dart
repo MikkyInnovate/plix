@@ -361,14 +361,14 @@ class _ArcDialStageState extends State<_ArcDialStage> with SingleTickerProviderS
         final h = constraints.maxHeight;
 
         // Dial geometry:
-        // The dial track and knob are positioned on the RIGHT side.
-        // Apex is at (w - 44), where the knob sits.
-        final apexX = w - 44.0;
+        // The dial track and knob are positioned on the RIGHT side as an inverted C: ')'.
+        // Apex is at (w - 46), where the knob sits.
+        final apexX = w - 46.0;
         final centerY = h * 0.48;
-        // A gentle radius of 240dp makes the arc curve smoothly down the right edge
+        // Inverted C curves outward towards the right, with center on the left
         const radius = 240.0;
-        final centerX = apexX + radius;
-        const strokeWidth = 42.0;
+        final centerX = apexX - radius;
+        const strokeWidth = 46.0;
 
         return GestureDetector(
           onPanStart: _onPanStart,
@@ -377,7 +377,7 @@ class _ArcDialStageState extends State<_ArcDialStage> with SingleTickerProviderS
           behavior: HitTestBehavior.opaque,
           child: Stack(
             children: [
-              // Arc track on the right
+              // Arc track on the right (inverted C: ')')
               CustomPaint(
                 size: Size(w, h),
                 painter: _ArcTrackPainter(
@@ -389,7 +389,7 @@ class _ArcDialStageState extends State<_ArcDialStage> with SingleTickerProviderS
                 ),
               ),
 
-              // Labels on the left of the dial with clear 30dp padding
+              // Labels on the left of the dial with clear padding
               for (int i = 0; i < widget.labels.length; i++)
                 _buildDialItem(i, centerX, centerY, radius, dark),
 
@@ -404,24 +404,25 @@ class _ArcDialStageState extends State<_ArcDialStage> with SingleTickerProviderS
 
   Widget _buildDialItem(int i, double cx, double cy, double r, bool dark) {
     final diff = i - _currentValue;
-    // Step angle along the arc: 0.25 radians (~14.3 degrees) per item
-    final angle = math.pi + (diff * 0.25);
+    // Step angle along the arc: 0.23 radians (~13 degrees) per item
+    // Angle 0 is at the apex on the right. Negative angle is up, positive angle is down.
+    final angle = diff * 0.23;
 
-    // Track position at this angle
-    final trackX = cx + r * math.cos(angle);
+    // Track Y position at this angle
     final trackY = cy + r * math.sin(angle);
 
     // Padding between text and dial:
-    // Knob / track extends ~24dp left of trackX.
-    // We add 30dp of clear padding, so the right edge of the text is at (trackX - 54).
-    final textRight = trackX - 54.0;
-    const textWidth = 240.0;
+    // Inner edge of track/knob at this angle
+    final innerX = cx + (r - 24.0) * math.cos(angle);
+    // Clear 22dp padding between text and dial track
+    final textRight = innerX - 22.0;
+    const textWidth = 180.0;
     final left = textRight - textWidth;
     final top = trackY - 24.0;
 
     final isSelected = diff.abs() < 0.45;
     final scale = (1.0 - (diff.abs() * 0.15)).clamp(0.7, 1.25);
-    final opacity = (1.0 - (diff.abs() * 0.28)).clamp(0.2, 1.0);
+    final opacity = (1.0 - (diff.abs() * 0.28)).clamp(0.25, 1.0);
 
     return Positioned(
       left: left,
@@ -509,10 +510,10 @@ class _ArcTrackPainter extends CustomPainter {
       ..strokeCap = StrokeCap.round;
 
     final rect = Rect.fromCircle(center: Offset(centerX, centerY), radius: radius);
-    // Sweeps symmetrically from top right to bottom right
-    // Apex is at angle = pi (180 deg)
-    // Span is +/- 0.72 radians (~41 deg each way)
-    canvas.drawArc(rect, math.pi - 0.72, 1.44, false, paint);
+    // Inverted C: ')'
+    // Apex is at angle = 0 (rightmost point of circle).
+    // Sweep symmetrically from -0.72 radians (-41 deg) to +0.72 radians (+41 deg).
+    canvas.drawArc(rect, -0.72, 1.44, false, paint);
   }
 
   @override

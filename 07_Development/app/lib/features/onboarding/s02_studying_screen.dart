@@ -207,10 +207,10 @@ class _S02StudyingScreenState extends State<S02StudyingScreen> {
                       ),
                     )
                   : GridView.builder(
-                      padding: const EdgeInsets.fromLTRB(16, 4, 16, 90),
+                      padding: const EdgeInsets.fromLTRB(16, 4, 16, 80),
                       gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                         crossAxisCount: 2,
-                        childAspectRatio: 1.4,
+                        childAspectRatio: 1.62,
                         crossAxisSpacing: 10,
                         mainAxisSpacing: 10,
                       ),
@@ -241,7 +241,7 @@ class _S02StudyingScreenState extends State<S02StudyingScreen> {
                                     ]
                                   : null,
                             ),
-                            padding: const EdgeInsets.all(14),
+                            padding: const EdgeInsets.fromLTRB(14, 12, 14, 8),
                             child: Stack(
                               children: [
                                 Column(
@@ -258,7 +258,7 @@ class _S02StudyingScreenState extends State<S02StudyingScreen> {
                                         color: isSelected ? Colors.white : px.primary,
                                       ),
                                     ),
-                                    const SizedBox(height: 10),
+                                    const SizedBox(height: 8),
                                     Text(
                                       name,
                                       maxLines: 2,
