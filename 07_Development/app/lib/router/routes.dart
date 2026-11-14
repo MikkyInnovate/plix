@@ -11,6 +11,7 @@ abstract final class R {
   static const s02 = '/onboarding/studying'; // S02 Q1 (?edit=1 from Me)
   static const s03 = '/onboarding/looking-for'; // S03 Q2
   static const s04 = '/onboarding/university'; // S04 Q3
+  static const s08 = '/onboarding/level'; // S08 What level are you? (?edit=1)
   static const s05 = '/sign-in'; // S05 sheet (?reason=publish|backup|report|send)
   static const s06 = '/tag'; // S06 Create your Tag (?edit=1)
   static const s13 = '/edit-pages/:docId'; // S13 Edit pages

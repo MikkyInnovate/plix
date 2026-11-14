@@ -6,7 +6,6 @@ import 'package:plix_design_system/plix_design_system.dart';
 
 import '../../core/session.dart';
 import '../../router/routes.dart';
-import '../auth/s05_sign_in_sheet.dart';
 
 /// S62 · Settings Screen
 class S62SettingsScreen extends StatefulWidget {
@@ -112,6 +111,7 @@ class _S62SettingsScreenState extends State<S62SettingsScreen> {
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
+      useRootNavigator: true,
       backgroundColor: Colors.transparent,
       builder: (ctx) {
         final px = PlixTheme.of(ctx);
@@ -649,12 +649,7 @@ class _S62SettingsScreenState extends State<S62SettingsScreen> {
                   subtitle: const Text('Back up your notes and earn icons'),
                   trailing: Icon(PhosphorIconsRegular.caretRight, size: 16, color: px.inkMuted),
                   onTap: () {
-                    showModalBottomSheet(
-                      context: context,
-                      isScrollControlled: true,
-                      backgroundColor: Colors.transparent,
-                      builder: (ctx) => S05SignInSheet(session: widget.session, reason: SignInReason.backup),
-                    );
+                    context.push('${R.s05}?reason=backup');
                   },
                 ),
               ], px),

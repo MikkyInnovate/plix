@@ -5,11 +5,10 @@ import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:plix_design_system/plix_design_system.dart';
 
 import '../../core/session.dart';
-import '../../data/mock_data.dart';
 import '../../router/routes.dart';
 
 /// S02 · What are you studying?
-/// B+ "Grid with art", 2-column grid with authentic subject stickers.
+/// Grid with art, 10 popular cards, instant search, near-black selected card.
 class S02StudyingScreen extends StatefulWidget {
   const S02StudyingScreen({super.key, required this.session, this.isEdit = false});
 
@@ -24,6 +23,25 @@ class _S02StudyingScreenState extends State<S02StudyingScreen> {
   final TextEditingController _searchController = TextEditingController();
   final List<String> _selected = [];
   String _searchQuery = '';
+
+  static const List<Map<String, String>> _popularCourses = [
+    {'name': 'Computer Science', 'slug': 'computer-science'},
+    {'name': 'Medicine and Surgery', 'slug': 'medicine-and-surgery'},
+    {'name': 'Law', 'slug': 'law'},
+    {'name': 'Economics', 'slug': 'economics'},
+    {'name': 'Accounting', 'slug': 'accounting'},
+    {'name': 'Nursing', 'slug': 'nursing'},
+    {'name': 'Pharmacy', 'slug': 'pharmacy'},
+    {'name': 'Biochemistry', 'slug': 'biochemistry'},
+    {'name': 'Mass Communication', 'slug': 'mass-communication'},
+    {'name': 'Mechanical Engineering', 'slug': 'mechanical-engineering'},
+    {'name': 'Electrical Engineering', 'slug': 'electrical-engineering'},
+    {'name': 'Civil Engineering', 'slug': 'civil-engineering'},
+    {'name': 'Architecture', 'slug': 'architecture'},
+    {'name': 'Microbiology', 'slug': 'microbiology'},
+    {'name': 'Political Science', 'slug': 'political-science'},
+    {'name': 'Philosophy', 'slug': 'philosophy'},
+  ];
 
   @override
   void initState() {
@@ -56,7 +74,7 @@ class _S02StudyingScreenState extends State<S02StudyingScreen> {
     });
   }
 
-  void _onContinue() {
+  void _onSave() {
     widget.session.setChosenSubjects(_selected.isNotEmpty ? _selected : ['Computer Science']);
     if (widget.isEdit) {
       context.pop();
@@ -74,12 +92,10 @@ class _S02StudyingScreenState extends State<S02StudyingScreen> {
     final px = PlixTheme.of(context);
     final dark = Theme.of(context).brightness == Brightness.dark;
 
-    final filteredSubjects = MockData.popularSubjects.where((s) {
+    final filtered = _popularCourses.where((c) {
       if (_searchQuery.isEmpty) return true;
-      return s['name']!.toLowerCase().contains(_searchQuery.toLowerCase());
+      return c['name']!.toLowerCase().contains(_searchQuery.toLowerCase());
     }).toList();
-
-    final isMaxReached = _selected.length >= 3;
 
     return Scaffold(
       backgroundColor: px.ground,
@@ -88,63 +104,64 @@ class _S02StudyingScreenState extends State<S02StudyingScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            // Top App Bar / Back row for edit
-            if (widget.isEdit)
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                child: Row(
-                  children: [
-                    IconButton(
-                      icon: Icon(PhosphorIconsRegular.arrowLeft, color: px.ink),
-                      onPressed: () => context.pop(),
-                    ),
-                    const SizedBox(width: 8),
-                    Text('Interests', style: PlixType.titleLarge.copyWith(color: px.ink)),
-                  ],
-                ),
-              )
-            else
-              const SizedBox(height: 16),
-
-            // Question Header
+            // Top App Bar
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20),
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+              child: Row(
+                children: [
+                  IconButton(
+                    icon: Icon(PhosphorIconsRegular.arrowLeft, color: px.ink),
+                    onPressed: () => context.pop(),
+                  ),
+                  const SizedBox(width: 4),
+                  Text(
+                    'Interests',
+                    style: PlixType.titleMedium.copyWith(color: px.ink, fontWeight: FontWeight.w700),
+                  ),
+                ],
+              ),
+            ),
+
+            // Header Section
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
                     'What are you studying?',
-                    style: PlixType.headlineMedium.copyWith(
+                    style: PlixType.headlineLarge.copyWith(
                       color: px.ink,
-                      fontWeight: FontWeight.w700,
+                      fontWeight: FontWeight.w800,
+                      fontSize: 28,
                     ),
                   ),
                   const SizedBox(height: 6),
                   Text(
-                    'Picks your freshers shelf and tunes search. You can pick up to 3.',
-                    style: PlixType.bodyMedium.copyWith(color: px.inkMuted),
+                    'Pick your course. We’ll show matching notes first.',
+                    style: PlixType.bodyMedium.copyWith(color: px.inkMuted, fontSize: 14),
                   ),
                   const SizedBox(height: 16),
 
                   // Search Field
                   Container(
-                    height: 48,
+                    height: 50,
                     decoration: BoxDecoration(
                       color: px.cardBg,
-                      borderRadius: BorderRadius.circular(PlixRadius.card),
-                      border: Border.all(color: px.searchBorder, width: 1),
+                      borderRadius: BorderRadius.circular(12),
+                      border: Border.all(color: px.hairline, width: 1.2),
                     ),
-                    padding: const EdgeInsets.symmetric(horizontal: 12),
+                    padding: const EdgeInsets.symmetric(horizontal: 14),
                     child: Row(
                       children: [
                         Icon(PhosphorIconsRegular.magnifyingGlass, color: px.inkMuted, size: 20),
-                        const SizedBox(width: 8),
+                        const SizedBox(width: 10),
                         Expanded(
                           child: TextField(
                             controller: _searchController,
-                            style: PlixType.bodyMedium.copyWith(color: px.ink),
+                            style: PlixType.bodyMedium.copyWith(color: px.ink, fontWeight: FontWeight.w600),
                             decoration: InputDecoration(
-                              hintText: 'Search subjects',
+                              hintText: 'Search courses',
                               hintStyle: PlixType.bodyMedium.copyWith(color: px.inkMuted),
                               border: InputBorder.none,
                               isDense: true,
@@ -159,40 +176,25 @@ class _S02StudyingScreenState extends State<S02StudyingScreen> {
                       ],
                     ),
                   ),
-                  const SizedBox(height: 14),
+                  const SizedBox(height: 16),
 
-                  // Sub-header: Popular / That's 3 / Results
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text(
-                        _searchQuery.isNotEmpty
-                            ? 'Results for “$_searchQuery”'
-                            : isMaxReached
-                                ? 'That’s 3. Remove one to pick another.'
-                                : 'Popular',
-                        style: PlixType.labelMedium.copyWith(
-                          color: isMaxReached ? px.primary : px.inkMuted,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                      Text(
-                        '${_selected.length} of 3',
-                        style: PlixType.labelMedium.copyWith(
-                          color: px.inkMuted,
-                          fontFeatures: PlixType.tabular,
-                        ),
-                      ),
-                    ],
+                  // Section Title: "Popular"
+                  Text(
+                    _searchQuery.isNotEmpty ? 'Results' : 'Popular',
+                    style: TextStyle(
+                      color: px.inkMuted,
+                      fontWeight: FontWeight.w700,
+                      fontSize: 13,
+                    ),
                   ),
+                  const SizedBox(height: 8),
                 ],
               ),
             ),
-            const SizedBox(height: 10),
 
-            // Subject Cards Grid
+            // Grid of Course Cards
             Expanded(
-              child: filteredSubjects.isEmpty
+              child: filtered.isEmpty
                   ? Center(
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
@@ -200,57 +202,48 @@ class _S02StudyingScreenState extends State<S02StudyingScreen> {
                           Icon(PhosphorIconsRegular.magnifyingGlass, size: 36, color: px.inkMuted),
                           const SizedBox(height: 12),
                           Text(
-                            'No subject matches “$_searchQuery”',
+                            'No course matches “$_searchQuery”',
                             style: PlixType.titleMedium.copyWith(color: px.ink),
-                          ),
-                          const SizedBox(height: 4),
-                          Text(
-                            'Try a shorter word or pick a close field.',
-                            style: PlixType.bodyMedium.copyWith(color: px.inkMuted),
                           ),
                         ],
                       ),
                     )
                   : GridView.builder(
-                      padding: const EdgeInsets.fromLTRB(16, 4, 16, 100),
+                      padding: const EdgeInsets.fromLTRB(16, 4, 16, 90),
                       gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                         crossAxisCount: 2,
                         childAspectRatio: 1.25,
                         crossAxisSpacing: 10,
                         mainAxisSpacing: 10,
                       ),
-                      itemCount: filteredSubjects.length,
+                      itemCount: filtered.length,
                       itemBuilder: (context, index) {
-                        final subject = filteredSubjects[index];
-                        final name = subject['name']!;
-                        final slug = subject['slug']!;
+                        final course = filtered[index];
+                        final name = course['name']!;
+                        final slug = course['slug']!;
                         final isSelected = _selected.contains(name);
-                        final isDisabled = !isSelected && isMaxReached;
 
                         final artPath = 'assets/images/illustrations/subjects/$slug${dark ? "-dark" : ""}.svg';
 
                         return GestureDetector(
-                          onTap: isDisabled ? null : () => _toggleSubject(name),
+                          onTap: () => _toggleSubject(name),
                           child: AnimatedContainer(
                             duration: const Duration(milliseconds: 180),
                             decoration: BoxDecoration(
-                              color: px.cardBg,
-                              borderRadius: BorderRadius.circular(PlixRadius.card),
-                              border: Border.all(
-                                color: isSelected ? px.primary : px.lineStrong,
-                                width: isSelected ? 2.0 : 1.0,
-                              ),
+                              color: isSelected ? const Color(0xFF1C1B1F) : px.surfaceContainerLow,
+                              borderRadius: BorderRadius.circular(16),
+                              border: isSelected ? null : Border.all(color: px.hairline),
                               boxShadow: isSelected
                                   ? [
                                       BoxShadow(
-                                        color: px.primary.withValues(alpha: 0.12),
+                                        color: Colors.black.withValues(alpha: 0.15),
                                         blurRadius: 8,
-                                        offset: const Offset(0, 2),
+                                        offset: const Offset(0, 3),
                                       ),
                                     ]
                                   : null,
                             ),
-                            padding: const EdgeInsets.all(12),
+                            padding: const EdgeInsets.all(14),
                             child: Stack(
                               children: [
                                 Column(
@@ -259,32 +252,34 @@ class _S02StudyingScreenState extends State<S02StudyingScreen> {
                                   children: [
                                     SvgPicture.asset(
                                       artPath,
-                                      width: 44,
-                                      height: 44,
+                                      width: 40,
+                                      height: 40,
                                       placeholderBuilder: (_) => Icon(
                                         PhosphorIconsRegular.bookOpen,
-                                        size: 36,
-                                        color: px.primary,
+                                        size: 32,
+                                        color: isSelected ? Colors.white : px.primary,
                                       ),
                                     ),
                                     Text(
                                       name,
                                       maxLines: 2,
                                       overflow: TextOverflow.ellipsis,
-                                      style: PlixType.titleSmall.copyWith(
-                                        color: isDisabled ? px.inkMuted.withValues(alpha: 0.5) : px.ink,
-                                        fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
+                                      style: TextStyle(
+                                        color: isSelected ? Colors.white : px.ink,
+                                        fontWeight: FontWeight.w700,
+                                        fontSize: 14,
+                                        height: 1.2,
                                       ),
                                     ),
                                   ],
                                 ),
                                 if (isSelected)
-                                  Positioned(
+                                  const Positioned(
                                     top: 0,
                                     right: 0,
                                     child: Icon(
                                       PhosphorIconsFill.checkCircle,
-                                      color: px.primary,
+                                      color: Colors.white,
                                       size: 20,
                                     ),
                                   ),
@@ -296,42 +291,29 @@ class _S02StudyingScreenState extends State<S02StudyingScreen> {
                     ),
             ),
 
-            // Bottom action bar (Skip & Continue)
+            // Bottom Bar: Save Button
             Container(
-              padding: const EdgeInsets.fromLTRB(20, 12, 20, 32),
-              decoration: BoxDecoration(
-                color: px.ground,
-                border: Border(top: BorderSide(color: px.hairline, width: 0.5)),
-              ),
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
               child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                mainAxisAlignment: widget.isEdit ? MainAxisAlignment.end : MainAxisAlignment.spaceBetween,
                 children: [
                   if (!widget.isEdit)
                     TextButton(
                       onPressed: _onSkip,
-                      child: Text(
-                        'Skip',
-                        style: PlixType.titleMedium.copyWith(color: px.inkMuted),
-                      ),
-                    )
-                  else
-                    const SizedBox.shrink(),
+                      child: Text('Skip', style: TextStyle(color: px.inkMuted, fontSize: 15)),
+                    ),
                   ElevatedButton(
-                    onPressed: _selected.isNotEmpty ? _onContinue : null,
+                    onPressed: _selected.isNotEmpty ? _onSave : null,
                     style: ElevatedButton.styleFrom(
                       backgroundColor: px.primary,
                       foregroundColor: Colors.white,
-                      disabledBackgroundColor: px.surfaceContainerLow,
-                      disabledForegroundColor: px.inkMuted,
-                      padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 14),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(PlixRadius.full),
-                      ),
                       elevation: 0,
+                      padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 14),
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(PlixRadius.full)),
                     ),
                     child: Text(
                       widget.isEdit ? 'Save' : 'Continue',
-                      style: PlixType.titleMedium.copyWith(fontWeight: FontWeight.w600),
+                      style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15),
                     ),
                   ),
                 ],

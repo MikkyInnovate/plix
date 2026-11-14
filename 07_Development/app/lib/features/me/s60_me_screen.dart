@@ -7,71 +7,12 @@ import 'package:plix_design_system/plix_design_system.dart';
 import '../../core/session.dart';
 import '../../data/models/models.dart';
 import '../../router/routes.dart';
-import '../auth/s05_sign_in_sheet.dart';
 
 /// S60 · Me Screen
 class S60MeScreen extends StatelessWidget {
   const S60MeScreen({super.key, required this.session});
 
   final AppSession session;
-
-  void _showLevelPicker(BuildContext context) {
-    final levels = ['Part 1', 'Part 2', 'Part 3', 'Part 4', 'Part 5', 'Postgraduate'];
-    showModalBottomSheet(
-      context: context,
-      backgroundColor: Colors.transparent,
-      builder: (ctx) {
-        final px = PlixTheme.of(ctx);
-        return Container(
-          decoration: BoxDecoration(
-            color: px.cardBg,
-            borderRadius: const BorderRadius.vertical(top: Radius.circular(PlixRadius.card)),
-          ),
-          padding: const EdgeInsets.fromLTRB(20, 16, 20, 32),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Center(
-                child: Container(
-                  width: 36,
-                  height: 4,
-                  decoration: BoxDecoration(
-                    color: px.inkMuted.withValues(alpha: 0.3),
-                    borderRadius: BorderRadius.circular(2),
-                  ),
-                ),
-              ),
-              const SizedBox(height: 16),
-              Text(
-                'Select Level',
-                style: PlixType.titleLarge.copyWith(fontWeight: FontWeight.w700, color: px.ink),
-                textAlign: TextAlign.center,
-              ),
-              const SizedBox(height: 12),
-              ...levels.map((lvl) {
-                final isSelected = session.chosenLevel == lvl;
-                return ListTile(
-                  title: Text(
-                    lvl,
-                    style: TextStyle(
-                      fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
-                      color: isSelected ? px.primary : px.ink,
-                    ),
-                  ),
-                  trailing: isSelected ? Icon(PhosphorIconsBold.check, color: px.primary) : null,
-                  onTap: () {
-                    session.setChosenLevel(lvl);
-                    Navigator.pop(ctx);
-                  },
-                );
-              }),
-            ],
-          ),
-        );
-      },
-    );
-  }
 
   void _showMoreMenu(BuildContext context, PlixDocument doc) {
     showModalBottomSheet(
@@ -231,12 +172,7 @@ class S60MeScreen extends StatelessWidget {
                       // Black "Sign in" pill button
                       ElevatedButton(
                         onPressed: () {
-                          showModalBottomSheet(
-                            context: context,
-                            isScrollControlled: true,
-                            backgroundColor: Colors.transparent,
-                            builder: (ctx) => S05SignInSheet(session: session, reason: SignInReason.backup),
-                          );
+                          context.push('${R.s05}?reason=backup');
                         },
                         style: ElevatedButton.styleFrom(
                           backgroundColor: const Color(0xFF1C1B1F),
@@ -384,7 +320,7 @@ class S60MeScreen extends StatelessWidget {
                             border: Border.all(color: px.hairline),
                           ),
                           child: InkWell(
-                            onTap: () => _showLevelPicker(context),
+                            onTap: () => context.push('/onboarding/level?edit=1'),
                             borderRadius: BorderRadius.circular(16),
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
@@ -604,7 +540,7 @@ class S60MeScreen extends StatelessWidget {
                             border: Border.all(color: px.hairline),
                           ),
                           child: InkWell(
-                            onTap: () => _showLevelPicker(context),
+                            onTap: () => context.push('/onboarding/level?edit=1'),
                             borderRadius: BorderRadius.circular(16),
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,

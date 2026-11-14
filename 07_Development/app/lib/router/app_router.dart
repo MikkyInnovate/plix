@@ -31,6 +31,7 @@ import '../features/me/s63_delete_account_screen.dart';
 import '../features/onboarding/s02_studying_screen.dart';
 import '../features/onboarding/s03_looking_for_screen.dart';
 import '../features/onboarding/s04_university_screen.dart';
+import '../features/onboarding/s08_level_screen.dart';
 import '../features/publish/s40_publish_sheet.dart';
 import '../features/publish/s41_published_screen.dart';
 import '../features/send/s42_send_sheet.dart';
@@ -144,6 +145,14 @@ GoRouter buildRouter(AppSession session) {
         R.s04,
         'S04',
         (context, state) => S04UniversityScreen(
+          session: session,
+          isEdit: state.uri.queryParameters['edit'] == '1',
+        ),
+      ),
+      task(
+        R.s08,
+        'S08',
+        (context, state) => S08LevelScreen(
           session: session,
           isEdit: state.uri.queryParameters['edit'] == '1',
         ),

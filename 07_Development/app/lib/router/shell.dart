@@ -36,7 +36,7 @@ class PlixShell extends StatelessWidget {
   Widget build(BuildContext context) {
     final id = topScreenId ?? '';
     final showScan = scanVisibleOn.contains(id);
-    final hideNav = id == 'S32';
+    final hideNav = id == 'S32' || id == 'S05';
 
     final currentIndex = shell.currentIndex.clamp(0, PlixNavTab.values.length - 1);
     final activeTab = PlixNavTab.values[currentIndex];
