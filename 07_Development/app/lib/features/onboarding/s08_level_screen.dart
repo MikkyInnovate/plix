@@ -335,7 +335,7 @@ class _ArcDialStageState extends State<_ArcDialStage> with SingleTickerProviderS
   void _onPanUpdate(DragUpdateDetails details) {
     final dy = details.localPosition.dy - _dragStartY;
     // Step sensitivity: dragging downwards brings upper items down
-    final deltaIndex = -dy / 55.0;
+    final deltaIndex = -dy / 60.0;
     final newValue = (_dragStartValue + deltaIndex).clamp(0.0, (widget.labels.length - 1).toDouble());
     setState(() => _currentValue = newValue);
 
@@ -361,14 +361,14 @@ class _ArcDialStageState extends State<_ArcDialStage> with SingleTickerProviderS
         final h = constraints.maxHeight;
 
         // Dial geometry:
-        // The dial track and knob are positioned on the RIGHT side as an inverted C: ')'.
-        // Apex is at (w - 46), where the knob sits.
-        final apexX = w - 46.0;
+        // Expanded inverted C dial ')' that stretches toward the top toggle and bottom text
+        // Apex is at (w - 42), where the knob sits on the right.
+        final apexX = w - 42.0;
         final centerY = h * 0.48;
-        // Inverted C curves outward towards the right, with center on the left
-        const radius = 240.0;
+        // Larger radius (300dp) and wider stroke for an expansive, tactile dial
+        const radius = 300.0;
         final centerX = apexX - radius;
-        const strokeWidth = 46.0;
+        const strokeWidth = 52.0;
 
         return GestureDetector(
           onPanStart: _onPanStart,
@@ -404,25 +404,25 @@ class _ArcDialStageState extends State<_ArcDialStage> with SingleTickerProviderS
 
   Widget _buildDialItem(int i, double cx, double cy, double r, bool dark) {
     final diff = i - _currentValue;
-    // Step angle along the arc: 0.23 radians (~13 degrees) per item
+    // Step angle along the arc: 0.25 radians (~14.3 degrees) per item
     // Angle 0 is at the apex on the right. Negative angle is up, positive angle is down.
-    final angle = diff * 0.23;
+    final angle = diff * 0.25;
 
     // Track Y position at this angle
     final trackY = cy + r * math.sin(angle);
 
     // Padding between text and dial:
-    // Inner edge of track/knob at this angle
-    final innerX = cx + (r - 24.0) * math.cos(angle);
+    // Inner edge of track at this angle (strokeWidth = 52 -> radius - 26)
+    final innerX = cx + (r - 26.0) * math.cos(angle);
     // Clear 22dp padding between text and dial track
     final textRight = innerX - 22.0;
-    const textWidth = 180.0;
+    const textWidth = 200.0;
     final left = textRight - textWidth;
     final top = trackY - 24.0;
 
     final isSelected = diff.abs() < 0.45;
-    final scale = (1.0 - (diff.abs() * 0.15)).clamp(0.7, 1.25);
-    final opacity = (1.0 - (diff.abs() * 0.28)).clamp(0.25, 1.0);
+    final scale = (1.0 - (diff.abs() * 0.14)).clamp(0.72, 1.25);
+    final opacity = (1.0 - (diff.abs() * 0.26)).clamp(0.25, 1.0);
 
     return Positioned(
       left: left,
@@ -443,7 +443,7 @@ class _ArcDialStageState extends State<_ArcDialStage> with SingleTickerProviderS
                 widget.labels[i],
                 textAlign: TextAlign.right,
                 style: TextStyle(
-                  fontSize: isSelected ? 30 : 16,
+                  fontSize: isSelected ? 32 : 17,
                   fontWeight: isSelected ? FontWeight.w800 : FontWeight.w600,
                   color: isSelected
                       ? (dark ? Colors.white : const Color(0xFF1C1B1F))
@@ -459,11 +459,11 @@ class _ArcDialStageState extends State<_ArcDialStage> with SingleTickerProviderS
 
   Widget _buildHandle(double apexX, double centerY) {
     return Positioned(
-      left: apexX - 24,
-      top: centerY - 24,
+      left: apexX - 26,
+      top: centerY - 26,
       child: Container(
-        width: 48,
-        height: 48,
+        width: 52,
+        height: 52,
         decoration: BoxDecoration(
           color: const Color(0xFF1C1B1F),
           shape: BoxShape.circle,
@@ -479,7 +479,7 @@ class _ArcDialStageState extends State<_ArcDialStage> with SingleTickerProviderS
         child: const Icon(
           PhosphorIconsRegular.dotsSixVertical,
           color: Colors.white,
-          size: 20,
+          size: 22,
         ),
       ),
     );
@@ -510,10 +510,9 @@ class _ArcTrackPainter extends CustomPainter {
       ..strokeCap = StrokeCap.round;
 
     final rect = Rect.fromCircle(center: Offset(centerX, centerY), radius: radius);
-    // Inverted C: ')'
-    // Apex is at angle = 0 (rightmost point of circle).
-    // Sweep symmetrically from -0.72 radians (-41 deg) to +0.72 radians (+41 deg).
-    canvas.drawArc(rect, -0.72, 1.44, false, paint);
+    // Inverted C: ')' stretching towards the top toggle and bottom text
+    // Sweep symmetrically from -0.92 to +0.92 radians (~52.7 deg each way, 105 deg total)
+    canvas.drawArc(rect, -0.92, 1.84, false, paint);
   }
 
   @override
