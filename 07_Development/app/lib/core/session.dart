@@ -269,11 +269,26 @@ class AppSession extends ChangeNotifier {
   }
 
   void toggleDownloadResource(PlixResource res) {
-    final index = _downloadedResources.indexWhere((r) => r.id == res.id);
+    final index = _downloadedResources.indexWhere((r) => r.id == res.id || r.title == res.title);
     if (index != -1) {
       _downloadedResources.removeAt(index);
     } else {
       _downloadedResources.insert(0, res.copyWith(isDownloaded: true));
+      if (!_documents.any((d) => d.id == res.id || d.title == res.title)) {
+        _documents.add(
+          PlixDocument(
+            id: res.id,
+            title: res.title,
+            pages: res.pages,
+            mb: res.mb,
+            updatedAt: DateTime.now(),
+            status: 'private',
+            sessions: [
+              ClassSession(date: DateTime.now(), pageCount: res.pages),
+            ],
+          ),
+        );
+      }
     }
     notifyListeners();
   }

@@ -7,7 +7,6 @@ import 'package:plix_design_system/plix_design_system.dart';
 
 import '../../core/session.dart';
 import '../../data/models/models.dart';
-import '../../router/routes.dart';
 import 'widgets/bookshelf_view.dart';
 
 /// S10 · Library Screen
@@ -105,132 +104,98 @@ class _S10LibraryScreenState extends State<S10LibraryScreen> {
       backgroundColor: px.ground,
       body: SafeArea(
         bottom: false,
-        child: Stack(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                // Top App Bar
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(20, 16, 16, 8),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text(
-                        'Library',
-                        style: PlixType.headlineLarge.copyWith(
-                          color: px.ink,
-                          fontWeight: FontWeight.w800,
-                          fontSize: 28,
-                        ),
-                      ),
-                      Row(
-                        children: [
-                          IconButton(
-                            icon: Icon(
-                              _searching ? PhosphorIconsRegular.x : PhosphorIconsRegular.magnifyingGlass,
-                              color: px.ink,
-                              size: 24,
-                            ),
-                            onPressed: () {
-                              setState(() {
-                                _searching = !_searching;
-                                if (!_searching) {
-                                  _searchController.clear();
-                                }
-                              });
-                            },
-                          ),
-                          IconButton(
-                            icon: Icon(
-                              PhosphorIconsRegular.arrowsDownUp,
-                              color: px.ink,
-                              size: 24,
-                            ),
-                            onPressed: _showSortMenu,
-                          ),
-                        ],
-                      ),
-                    ],
-                  ),
-                ),
-
-                // 4 Pill Tabs in Grey Container with Bouncy Spring switching
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(20, 4, 20, 10),
-                  child: _buildSpringTabCapsule(px, dark),
-                ),
-
-                // Search Bar: positioned UNDER the tabs (Image 4), single textfield
-                if (_searching)
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(20, 2, 20, 12),
-                    child: TextField(
-                      controller: _searchController,
-                      autofocus: true,
-                      style: PlixType.bodyMedium.copyWith(color: px.ink),
-                      decoration: InputDecoration(
-                        hintText: 'Search documents',
-                        hintStyle: TextStyle(color: px.inkMuted, fontSize: 15),
-                        prefixIcon: Icon(
-                          PhosphorIconsRegular.magnifyingGlass,
-                          color: px.inkMuted,
-                          size: 20,
-                        ),
-                        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-                        filled: true,
-                        fillColor: px.surfaceContainerLow,
-                        border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(22),
-                          borderSide: BorderSide(color: px.searchBorder, width: 1.0),
-                        ),
-                        enabledBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(22),
-                          borderSide: BorderSide(color: px.searchBorder, width: 1.0),
-                        ),
-                        focusedBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(22),
-                          borderSide: const BorderSide(color: Color(0xFF9C27B0), width: 1.5),
-                        ),
-                      ),
+            // Top App Bar
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 16, 16, 8),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    'Library',
+                    style: PlixType.headlineLarge.copyWith(
+                      color: px.ink,
+                      fontWeight: FontWeight.w800,
+                      fontSize: 28,
                     ),
                   ),
-
-                // Active Tab Content Area
-                Expanded(
-                  child: _buildActiveTabContent(px, dark),
-                ),
-              ],
-            ),
-
-            // Floating Scan FAB on bottom right matching Images 1, 2, 3, 6
-            Positioned(
-              right: 20,
-              bottom: 96,
-              child: GestureDetector(
-                onTap: () => context.push(R.s20),
-                child: Container(
-                  width: 56,
-                  height: 56,
-                  decoration: BoxDecoration(
-                    color: dark ? const Color(0xFF2C2C2E) : Colors.white,
-                    shape: BoxShape.circle,
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black.withValues(alpha: dark ? 0.35 : 0.12),
-                        blurRadius: 12,
-                        offset: const Offset(0, 4),
+                  Row(
+                    children: [
+                      IconButton(
+                        icon: Icon(
+                          _searching ? PhosphorIconsRegular.x : PhosphorIconsRegular.magnifyingGlass,
+                          color: px.ink,
+                          size: 24,
+                        ),
+                        onPressed: () {
+                          setState(() {
+                            _searching = !_searching;
+                            if (!_searching) {
+                              _searchController.clear();
+                            }
+                          });
+                        },
+                      ),
+                      IconButton(
+                        icon: Icon(
+                          PhosphorIconsRegular.arrowsDownUp,
+                          color: px.ink,
+                          size: 24,
+                        ),
+                        onPressed: _showSortMenu,
                       ),
                     ],
                   ),
-                  alignment: Alignment.center,
-                  child: Icon(
-                    PhosphorIconsRegular.cornersOut,
-                    color: px.ink,
-                    size: 26,
+                ],
+              ),
+            ),
+
+            // 4 Pill Tabs in Grey Container with Bouncy Spring switching
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 4, 20, 10),
+              child: _buildSpringTabCapsule(px, dark),
+            ),
+
+            // Search Bar: positioned UNDER the tabs (Image 4), single textfield
+            if (_searching)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(20, 2, 20, 12),
+                child: TextField(
+                  controller: _searchController,
+                  autofocus: true,
+                  style: PlixType.bodyMedium.copyWith(color: px.ink),
+                  decoration: InputDecoration(
+                    hintText: 'Search documents',
+                    hintStyle: TextStyle(color: px.inkMuted, fontSize: 15),
+                    prefixIcon: Icon(
+                      PhosphorIconsRegular.magnifyingGlass,
+                      color: px.inkMuted,
+                      size: 20,
+                    ),
+                    contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                    filled: true,
+                    fillColor: px.surfaceContainerLow,
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(22),
+                      borderSide: BorderSide(color: px.searchBorder, width: 1.0),
+                    ),
+                    enabledBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(22),
+                      borderSide: BorderSide(color: px.searchBorder, width: 1.0),
+                    ),
+                    focusedBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(22),
+                      borderSide: const BorderSide(color: Color(0xFF9C27B0), width: 1.5),
+                    ),
                   ),
                 ),
               ),
+
+            // Active Tab Content Area
+            Expanded(
+              child: _buildActiveTabContent(px, dark),
             ),
           ],
         ),
@@ -420,6 +385,10 @@ class _S10LibraryScreenState extends State<S10LibraryScreen> {
       return _buildSharedEmptyState(px, dark);
     }
 
+    final isDownloaded = widget.session.downloadedResources.any(
+      (r) => r.id == 'shared_mth101' || r.id == 's1' || r.title.contains('MTH 101'),
+    );
+
     // Signed-in state: show requests banner if any, shelf with shared books (Image 6)
     final sharedDocs = [
       PlixDocument(
@@ -434,7 +403,7 @@ class _S10LibraryScreenState extends State<S10LibraryScreen> {
 
     return BookshelfView(
       documents: sharedDocs,
-      spineBadge: SpineBadgeType.dot, // Black dot at the top of spine (Image 6)
+      spineBadge: isDownloaded ? SpineBadgeType.none : SpineBadgeType.dot, // Black dot at the top of spine (Image 6)
       customSpineTitle: 'MTH 101',
       customPageCount: 1,
       topHeader: Padding(
@@ -455,7 +424,12 @@ class _S10LibraryScreenState extends State<S10LibraryScreen> {
         ),
       ),
       onOpenDocument: (doc) {
-        context.push('/library/doc/${doc.id}');
+        if (!isDownloaded) {
+          // A shared book that hasn't been downloaded asks you to download/save
+          context.push('/explore/r/shared_mth101');
+        } else {
+          context.push('/library/doc/${doc.id}');
+        }
       },
       emptyState: _buildSharedEmptyState(px, dark),
     );
@@ -614,6 +588,10 @@ class _S10LibraryScreenState extends State<S10LibraryScreen> {
   // TAB 2: BOOKMARKS (Image 3)
   // --------------------------------------------------------------------------
   Widget _buildBookmarksTab(PlixThemeData px, bool dark) {
+    final isDownloaded = widget.session.downloadedResources.any(
+      (r) => r.id == 'bookmarked_mth101' || r.id == 'p1' || r.title.contains('MTH 101'),
+    );
+
     final bookmarkedDocs = [
       PlixDocument(
         id: 'bookmarked_mth101',
@@ -627,7 +605,7 @@ class _S10LibraryScreenState extends State<S10LibraryScreen> {
 
     return BookshelfView(
       documents: bookmarkedDocs,
-      spineBadge: SpineBadgeType.download, // Download icon at top (Image 3)
+      spineBadge: isDownloaded ? SpineBadgeType.none : SpineBadgeType.download, // Download icon at top (Image 3)
       customSpineTitle: 'MTH 101 past...',
       customPageCount: 1,
       topHeader: Padding(
@@ -652,7 +630,12 @@ class _S10LibraryScreenState extends State<S10LibraryScreen> {
         ),
       ),
       onOpenDocument: (doc) {
-        context.push('/library/doc/${doc.id}');
+        if (!isDownloaded) {
+          // A bookmark that hasn't been downloaded asks you to download/save
+          context.push('/explore/r/bookmarked_mth101');
+        } else {
+          context.push('/library/doc/${doc.id}');
+        }
       },
       emptyState: _buildEmptyState(
         illustrationAsset: dark

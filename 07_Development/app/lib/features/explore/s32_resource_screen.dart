@@ -28,9 +28,23 @@ class _S32ResourceScreenState extends State<S32ResourceScreen> {
   static const int _totalPreviewPages = 3;
 
   PlixResource? _findResource() {
-    if (widget.resourceId == 'p1' || widget.resourceId == 'r1') {
+    if (widget.resourceId == 'shared_mth101' || widget.resourceId == 's1') {
       return PlixResource(
-        id: 'p1',
+        id: 'shared_mth101',
+        title: 'MTH 101',
+        type: 'Lecture notes',
+        university: 'University of Nairobi',
+        mb: 0.1,
+        pages: 1,
+        by: MockData.people['wanjiru']!,
+        courseCode: 'MTH 101',
+        helped: 80,
+        subject: 'Mathematics',
+      );
+    }
+    if (widget.resourceId == 'bookmarked_mth101' || widget.resourceId == 'p1' || widget.resourceId == 'r1') {
+      return PlixResource(
+        id: widget.resourceId == 'bookmarked_mth101' ? 'bookmarked_mth101' : 'p1',
         title: 'MTH 101 past questions 2015–2023',
         type: 'Past questions',
         university: 'UNILAG',
