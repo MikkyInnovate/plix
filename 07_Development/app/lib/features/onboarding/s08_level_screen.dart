@@ -88,7 +88,7 @@ class _S08LevelScreenState extends State<S08LevelScreen> {
                   ),
                   const SizedBox(width: 4),
                   Text(
-                    'Level',
+                    'Interests',
                     style: PlixType.titleMedium.copyWith(color: px.ink, fontWeight: FontWeight.w700),
                   ),
                 ],
@@ -118,12 +118,12 @@ class _S08LevelScreenState extends State<S08LevelScreen> {
 
                   // Segmented Switch [ Level | Part ]
                   Container(
-                    height: 40,
-                    width: 140,
-                    padding: const EdgeInsets.all(3),
+                    height: 48,
+                    width: 176,
+                    padding: const EdgeInsets.all(4),
                     decoration: BoxDecoration(
-                      color: px.surfaceContainerLow,
-                      borderRadius: BorderRadius.circular(20),
+                      color: const Color(0xFFF2F2F6),
+                      borderRadius: BorderRadius.circular(24),
                     ),
                     child: Row(
                       children: [
@@ -204,14 +204,15 @@ class _S08LevelScreenState extends State<S08LevelScreen> {
             setState(() => _scheme = value);
           }
         },
-        child: Container(
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 180),
           decoration: BoxDecoration(
-            color: isSelected ? px.cardBg : Colors.transparent,
-            borderRadius: BorderRadius.circular(17),
+            color: isSelected ? const Color(0xFF1C1B1F) : Colors.transparent,
+            borderRadius: BorderRadius.circular(20),
             boxShadow: isSelected
                 ? [
                     BoxShadow(
-                      color: Colors.black.withValues(alpha: 0.08),
+                      color: Colors.black.withValues(alpha: 0.12),
                       blurRadius: 4,
                       offset: const Offset(0, 1),
                     ),
@@ -222,9 +223,9 @@ class _S08LevelScreenState extends State<S08LevelScreen> {
           child: Text(
             title,
             style: TextStyle(
-              fontSize: 13,
-              fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
-              color: isSelected ? px.ink : px.inkMuted,
+              fontSize: 14,
+              fontWeight: isSelected ? FontWeight.w700 : FontWeight.w600,
+              color: isSelected ? Colors.white : const Color(0xFF1C1B1F),
             ),
           ),
         ),
@@ -243,27 +244,31 @@ class _S08LevelScreenState extends State<S08LevelScreen> {
             style: PlixType.titleSmall.copyWith(color: px.ink, fontWeight: FontWeight.w600),
           ),
           const SizedBox(height: 8),
-          TextField(
-            controller: _customController,
-            autofocus: true,
-            style: PlixType.titleMedium.copyWith(color: px.ink, fontWeight: FontWeight.w600),
-            decoration: InputDecoration(
-              hintText: 'For example, HND 1',
-              hintStyle: PlixType.bodyMedium.copyWith(color: px.inkMuted),
-              filled: true,
-              fillColor: px.cardBg,
-              contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(12),
-                borderSide: BorderSide(color: px.hairline, width: 1.2),
-              ),
-              enabledBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(12),
-                borderSide: BorderSide(color: px.hairline, width: 1.2),
-              ),
-              focusedBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(12),
-                borderSide: BorderSide(color: px.ink, width: 1.4),
+          SizedBox(
+            width: 220,
+            child: TextField(
+              controller: _customController,
+              autofocus: true,
+              textAlign: TextAlign.start,
+              style: PlixType.titleMedium.copyWith(color: px.ink, fontWeight: FontWeight.w600),
+              decoration: InputDecoration(
+                hintText: 'For example, HND 1',
+                hintStyle: PlixType.bodyMedium.copyWith(color: px.inkMuted),
+                filled: true,
+                fillColor: px.cardBg,
+                contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12),
+                  borderSide: BorderSide(color: px.hairline, width: 1.2),
+                ),
+                enabledBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12),
+                  borderSide: BorderSide(color: px.hairline, width: 1.2),
+                ),
+                focusedBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12),
+                  borderSide: BorderSide(color: px.ink, width: 1.4),
+                ),
               ),
             ),
           ),
