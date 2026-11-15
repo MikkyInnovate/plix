@@ -28,6 +28,7 @@ class S05SignInSheet extends StatefulWidget {
 
 class _S05SignInSheetState extends State<S05SignInSheet> {
   bool _loading = false;
+  String? _loadingProvider; // 'apple', 'google', 'email'
   String? _error;
   bool _showEmailForm = false;
   bool _isSignUp = false;
@@ -136,6 +137,7 @@ class _S05SignInSheetState extends State<S05SignInSheet> {
   Future<void> _signInWithApple() async {
     setState(() {
       _loading = true;
+      _loadingProvider = 'apple';
       _error = null;
     });
 
@@ -165,18 +167,39 @@ class _S05SignInSheetState extends State<S05SignInSheet> {
       if (response.user != null) {
         await _handleSuccess(response.user!);
       }
+    } on SignInWithAppleAuthorizationException catch (e) {
+      if (e.code == AuthorizationErrorCode.canceled) {
+        if (mounted) {
+          setState(() {
+            _loading = false;
+            _loadingProvider = null;
+          });
+        }
+        return;
+      }
+      debugPrint('Apple sign-in authorization error: ${e.code} - ${e.message}');
+      if (mounted) {
+        setState(() {
+          _error = e.message.isNotEmpty ? e.message : 'Apple authorization failed (${e.code.name}).';
+          _loading = false;
+          _loadingProvider = null;
+        });
+      }
     } on AuthException catch (e) {
       if (mounted) {
         setState(() {
           _error = e.message;
           _loading = false;
+          _loadingProvider = null;
         });
       }
     } catch (e) {
+      debugPrint('Apple sign-in error: $e');
       if (mounted) {
         setState(() {
-          _error = "Apple sign-in could not be completed. Try again.";
+          _error = e.toString().replaceFirst('Exception: ', '');
           _loading = false;
+          _loadingProvider = null;
         });
       }
     }
@@ -186,6 +209,7 @@ class _S05SignInSheetState extends State<S05SignInSheet> {
   Future<void> _signInWithGoogle() async {
     setState(() {
       _loading = true;
+      _loadingProvider = 'google';
       _error = null;
     });
 
@@ -203,7 +227,12 @@ class _S05SignInSheetState extends State<S05SignInSheet> {
       final GoogleSignInAccount? googleUser = await googleSignIn.signIn();
       if (googleUser == null) {
         // User cancelled native picker
-        if (mounted) setState(() => _loading = false);
+        if (mounted) {
+          setState(() {
+            _loading = false;
+            _loadingProvider = null;
+          });
+        }
         return;
       }
 
@@ -229,13 +258,16 @@ class _S05SignInSheetState extends State<S05SignInSheet> {
         setState(() {
           _error = e.message;
           _loading = false;
+          _loadingProvider = null;
         });
       }
     } catch (e) {
+      debugPrint('Google sign-in error: $e');
       if (mounted) {
         setState(() {
           _error = "Google sign-in could not be completed. Try again.";
           _loading = false;
+          _loadingProvider = null;
         });
       }
     }
@@ -258,6 +290,7 @@ class _S05SignInSheetState extends State<S05SignInSheet> {
 
     setState(() {
       _loading = true;
+      _loadingProvider = 'email';
       _error = null;
     });
 
@@ -271,6 +304,7 @@ class _S05SignInSheetState extends State<S05SignInSheet> {
           if (mounted) {
             setState(() {
               _loading = false;
+              _loadingProvider = null;
               _error = null;
             });
             ScaffoldMessenger.of(context).showSnackBar(
@@ -298,6 +332,7 @@ class _S05SignInSheetState extends State<S05SignInSheet> {
         setState(() {
           _error = e.message;
           _loading = false;
+          _loadingProvider = null;
         });
       }
     } catch (e) {
@@ -305,6 +340,7 @@ class _S05SignInSheetState extends State<S05SignInSheet> {
         setState(() {
           _error = "Authentication failed. Try again.";
           _loading = false;
+          _loadingProvider = null;
         });
       }
     }
@@ -314,29 +350,22 @@ class _S05SignInSheetState extends State<S05SignInSheet> {
   Widget build(BuildContext context) {
     final px = PlixTheme.of(context);
 
+    final isAppleLoading = _loading && _loadingProvider == 'apple';
+    final isGoogleLoading = _loading && _loadingProvider == 'google';
+    final isEmailLoading = _loading && _loadingProvider == 'email';
+
     return Container(
       decoration: BoxDecoration(
         color: px.cardBg,
         borderRadius: const BorderRadius.vertical(top: Radius.circular(PlixRadius.card)),
       ),
-      padding: EdgeInsets.fromLTRB(24, 16, 24, MediaQuery.of(context).viewInsets.bottom + 28),
+      padding: EdgeInsets.fromLTRB(24, 8, 24, MediaQuery.of(context).viewInsets.bottom + 28),
       child: SingleChildScrollView(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            // Drag handle
-            Center(
-              child: Container(
-                width: 36,
-                height: 4,
-                decoration: BoxDecoration(
-                  color: px.inkMuted.withValues(alpha: 0.3),
-                  borderRadius: BorderRadius.circular(2),
-                ),
-              ),
-            ),
-            const SizedBox(height: 18),
+            const SizedBox(height: 8),
 
             // Illustration
             Center(
@@ -393,9 +422,15 @@ class _S05SignInSheetState extends State<S05SignInSheet> {
               // Continue with Apple (Native SDK)
               ElevatedButton.icon(
                 onPressed: _loading ? null : _signInWithApple,
-                icon: Icon(PhosphorIconsFill.appleLogo, color: px.ink, size: 20),
+                icon: isAppleLoading
+                    ? SizedBox(
+                        width: 18,
+                        height: 18,
+                        child: CircularProgressIndicator(strokeWidth: 2, color: px.ink),
+                      )
+                    : Icon(PhosphorIconsFill.appleLogo, color: px.ink, size: 20),
                 label: Text(
-                  'Continue with Apple',
+                  isAppleLoading ? 'Connecting to Apple...' : 'Continue with Apple',
                   style: PlixType.titleMedium.copyWith(color: px.ink, fontWeight: FontWeight.w600),
                 ),
                 style: ElevatedButton.styleFrom(
@@ -411,9 +446,15 @@ class _S05SignInSheetState extends State<S05SignInSheet> {
               // Continue with Google (Native SDK)
               ElevatedButton.icon(
                 onPressed: _loading ? null : _signInWithGoogle,
-                icon: Icon(PhosphorIconsRegular.googleLogo, color: px.ink, size: 20),
+                icon: isGoogleLoading
+                    ? SizedBox(
+                        width: 18,
+                        height: 18,
+                        child: CircularProgressIndicator(strokeWidth: 2, color: px.ink),
+                      )
+                    : Icon(PhosphorIconsRegular.googleLogo, color: px.ink, size: 20),
                 label: Text(
-                  'Continue with Google',
+                  isGoogleLoading ? 'Connecting to Google...' : 'Continue with Google',
                   style: PlixType.titleMedium.copyWith(color: px.ink, fontWeight: FontWeight.w600),
                 ),
                 style: ElevatedButton.styleFrom(
@@ -442,6 +483,26 @@ class _S05SignInSheetState extends State<S05SignInSheet> {
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(PlixRadius.full)),
                 ),
               ),
+
+              if (_loading)
+                Padding(
+                  padding: const EdgeInsets.only(top: 14),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      SizedBox(
+                        width: 14,
+                        height: 14,
+                        child: CircularProgressIndicator(strokeWidth: 2, color: px.inkMuted),
+                      ),
+                      const SizedBox(width: 8),
+                      Text(
+                        'Authenticating with Plix...',
+                        style: PlixType.bodySmall.copyWith(color: px.inkMuted),
+                      ),
+                    ],
+                  ),
+                ),
             ] else ...[
               // Email field
               TextField(
