@@ -68,26 +68,47 @@ class SupabaseService {
     }
   }
 
-  /// Updates user Tag in Supabase.
+  /// Updates user Tag in Supabase across both auth.users user_metadata (always accessible)
+  /// and public.profiles table (for community & discovery).
   static Future<void> updateProfileTag({
     required String handle,
     required String emoji,
     required String color,
   }) async {
+    final cleanHandle = handle.replaceFirst('@', '').trim();
+    final user = client.auth.currentUser;
+    if (user == null) return;
+
+    // 1. Always update Supabase Auth User Metadata (not blocked by table permissions)
     try {
-      final user = client.auth.currentUser;
-      if (user != null) {
-        await client.from('profiles').upsert({
-          'id': user.id,
-          'handle': handle,
-          'emoji': emoji,
-          'avatar_colour': color,
-        });
+      await client.auth.updateUser(
+        UserAttributes(
+          data: {
+            'handle': cleanHandle,
+            'emoji': emoji,
+            'avatar_colour': color,
+          },
+        ),
+      );
+    } catch (e) {
+      if (kDebugMode) {
+        print('Supabase updateUser user_metadata exception: $e');
       }
+    }
+
+    // 2. Also upsert into public.profiles for community queries
+    try {
+      await client.from('profiles').upsert({
+        'id': user.id,
+        'handle': cleanHandle,
+        'emoji': emoji,
+        'avatar_colour': color,
+      });
     } catch (e) {
       if (kDebugMode) {
         print('Supabase updateProfileTag exception: $e');
       }
+      rethrow;
     }
   }
 }

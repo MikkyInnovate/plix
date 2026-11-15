@@ -140,14 +140,30 @@ class AppSession extends ChangeNotifier {
                   .select()
                   .eq('id', user.id)
                   .maybeSingle();
-              if (profile != null) {
-                _tagHandle = profile['handle'] ?? _tagHandle;
+              if (profile != null && profile['handle'] != null) {
+                final raw = profile['handle'] as String;
+                _tagHandle = raw.startsWith('@') ? raw : '@$raw';
                 _tagEmoji = profile['emoji'] ?? _tagEmoji;
                 _tagColour = profile['avatar_colour'] ?? _tagColour;
                 _chosenUniversity = profile['university'] ?? _chosenUniversity;
                 _chosenLevel = profile['level'] ?? _chosenLevel;
+              } else if (user.userMetadata != null && user.userMetadata!['handle'] != null) {
+                final raw = user.userMetadata!['handle'] as String;
+                _tagHandle = raw.startsWith('@') ? raw : '@$raw';
+                _tagEmoji = user.userMetadata!['emoji'] ?? _tagEmoji;
+                _tagColour = user.userMetadata!['avatar_colour'] ?? _tagColour;
               }
-            } catch (_) {}
+            } catch (_) {
+              try {
+                final user = sbSession.user;
+                if (user.userMetadata != null && user.userMetadata!['handle'] != null) {
+                  final raw = user.userMetadata!['handle'] as String;
+                  _tagHandle = raw.startsWith('@') ? raw : '@$raw';
+                  _tagEmoji = user.userMetadata!['emoji'] ?? _tagEmoji;
+                  _tagColour = user.userMetadata!['avatar_colour'] ?? _tagColour;
+                }
+              } catch (_) {}
+            }
             notifyListeners();
           } else if (event == AuthChangeEvent.signedOut) {
             _signedIn = false;

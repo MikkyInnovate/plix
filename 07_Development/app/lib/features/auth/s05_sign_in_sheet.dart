@@ -88,42 +88,64 @@ class _S05SignInSheetState extends State<S05SignInSheet> {
     }
   }
 
-  /// Reconciles the authenticated user with their canonical profile row.
+  /// Reconciles the authenticated user with their canonical profile row or auth metadata.
   /// If the user already has a Tag/profile, restores it directly without creating a duplicate.
   Future<void> _handleSuccess(User user) async {
     if (!mounted) return;
+
+    // 1. Try public.profiles first
     try {
       final profile = await SupabaseConfig.client
           .from('profiles')
-          .select('handle, emoji, avatar_colour, university, level')
+          .select('handle, emoji, avatar_colour')
           .eq('id', user.id)
           .maybeSingle();
 
       if (profile != null &&
           profile['handle'] != null &&
           (profile['handle'] as String).trim().isNotEmpty) {
-        // Reconciled existing user: restore Tag & preferences without duplicate onboarding
+        final raw = profile['handle'] as String;
+        final handle = raw.startsWith('@') ? raw : '@$raw';
         widget.session.setTag(
-          handle: profile['handle'],
+          handle: handle,
           emoji: profile['emoji'] ?? '🐝',
           colour: profile['avatar_colour'] ?? 'coral',
         );
-        if (profile['university'] != null) {
-          widget.session.setChosenUniversity(profile['university']);
-        }
-        if (profile['level'] != null) {
-          widget.session.setChosenLevel(profile['level']);
-        }
         if (mounted) {
           context.pop();
           ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text('Welcome back, ${profile['handle']}!')),
+            SnackBar(content: Text('Welcome back, $handle!')),
           );
         }
         return;
       }
     } catch (e) {
       debugPrint('Profile reconciliation check notice: $e');
+    }
+
+    // 2. Fallback to Supabase Auth user_metadata (immune to table permission errors)
+    try {
+      final meta = user.userMetadata;
+      if (meta != null &&
+          meta['handle'] != null &&
+          (meta['handle'] as String).trim().isNotEmpty) {
+        final raw = meta['handle'] as String;
+        final handle = raw.startsWith('@') ? raw : '@$raw';
+        widget.session.setTag(
+          handle: handle,
+          emoji: meta['emoji'] ?? '🐝',
+          colour: meta['avatar_colour'] ?? 'coral',
+        );
+        if (mounted) {
+          context.pop();
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text('Welcome back, $handle!')),
+          );
+        }
+        return;
+      }
+    } catch (e) {
+      debugPrint('User metadata reconciliation notice: $e');
     }
 
     if (mounted) {
