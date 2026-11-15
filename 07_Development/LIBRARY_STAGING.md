@@ -1,0 +1,32 @@
+# Seed data in R2: what's there and what to build
+
+Bucket: `plix-library` (Cloudflare R2, Mikky's account, private, no public URL). All files are on R2. Supabase is the database only.
+
+## 1. Course catalogue (ready to load)
+- Location: `plix-library/catalogue/2026-11-15/`, containing `load.sql`, `institutions.csv`, `faculties.csv`, `departments.csv`, `programmes.csv`, `catalogue_courses.csv` and `README.md`.
+- Covers 237 universities, 8,591 departments and 274,921 course rows.
+- Schema: `supabase/migrations/20261115000100_catalogue_structure.sql`. Test: `supabase/tests/011_catalogue_structure_test.sql`.
+- Steps and caveats: `supabase/HANDOFF-catalogue-db.md`. It has been tested on PGlite only, so run it against a Supabase branch first.
+- Before launch, remove the demo institutions in `seed.sql`.
+
+## 2. Library files (staging, NOT public yet)
+Everything is under `plix-library/staging/`. Every file has `permission: pending`, and nothing may be shown to students until its source says yes.
+
+| Source | Files | Key prefix | Manifest |
+|---|---|---|---|
+| EDEMSA OAU past questions | 116 | `staging/oau/<course>/past-questions/` (+ `unsorted/`) | `09_Launch/Seed_Library/oau_sources/edemsa_manifest.csv` |
+| OAU Food Science past questions | 5 | `staging/oau/fst-*/past-questions/` | `oau_sources/fst_manifest.csv` |
+| SlideConnect bot (OAU 100 level) | 170 | `staging/oau/<course>/{lecture-slides,lecture-videos,past-questions}/` | `oau_sources/slideconnect_manifest.csv` |
+| UNILAG NAPHER-SD Drive (Human Kinetics & Health Ed) | 1,342 (2.5 GB): 399 past questions, 875 lecture notes, 68 study materials; 691 unsorted photos/files | `staging/unilag/<course>/{past-questions,lecture-notes,study-materials}/` | `09_Launch/Seed_Library/unilag_sources/napher_manifest.csv` |
+
+Every manifest has these columns: `r2_key, sha256, bytes, university, faculty, department, course_codes, course_title, level, semester, session, type, source_name, source_url, permission, notes`.
+
+## 3. What the app needs (developer)
+1. **Switch migration 0500 and `record_open` from Supabase Storage to R2.** Serve files through short-lived server-signed R2 links, and never expose the bucket.
+2. **Add a `resources` import:** one row per manifest line, joined to `catalogue_courses` on `code_norm` plus institution, carrying `permission`. Only `permission = 'granted'` rows are visible. Courses with no granted files show "Coming soon".
+3. **On publish, copy the object** from `staging/...` to `resources/by-hash/<sha256>.<ext>` (see `09_Launch/Seed_Library/STORAGE_AND_SECTIONS.md`) and flip `permission` to granted.
+4. The app has three sections: past questions, lecture notes, study materials. `lecture_slides` / `lecture_videos` map to lecture notes. Lecturer slides need the source's written OK before going public.
+5. Credit line on each file: "Shared by <source_name>", with a link to `source_url`.
+6. Same-day takedown: removing a manifest row or setting `permission = 'revoked'` must hide the file.
+
+Keys: an R2 token scoped to `plix-library` (Object Read & Write) goes in the server `.env` only. Ask Mikky for it via the password manager, never WhatsApp.
