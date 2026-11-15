@@ -9,7 +9,6 @@ import '../../core/services/catalogue_service.dart';
 import '../../core/session.dart';
 import '../../data/models/models.dart';
 import '../../router/routes.dart';
-import 'widgets/academic_picker_sheet.dart';
 import 'widgets/course_cluster_card.dart';
 import 'widgets/plix_material_card.dart';
 
@@ -37,6 +36,7 @@ class _S30ExploreScreenState extends State<S30ExploreScreen> {
   String? _selectedCourseCode;
   bool _showAllCourses = false;
   String _lastDeptId = '';
+  String _lastDept = '';
   String _lastLevel = '';
 
   @override
@@ -55,6 +55,7 @@ class _S30ExploreScreenState extends State<S30ExploreScreen> {
 
   void _onSessionChanged() {
     if (widget.session.chosenDepartmentId != _lastDeptId ||
+        widget.session.chosenDepartment != _lastDept ||
         widget.session.chosenLevel != _lastLevel) {
       _loadLiveCatalogue();
     }
@@ -62,12 +63,14 @@ class _S30ExploreScreenState extends State<S30ExploreScreen> {
 
   Future<void> _loadLiveCatalogue() async {
     _lastDeptId = widget.session.chosenDepartmentId;
+    _lastDept = widget.session.chosenDepartment;
     _lastLevel = widget.session.chosenLevel;
     setState(() => _loadingCourses = true);
 
     try {
       final catalogueCourses = await CatalogueService.instance.getCourses(
         departmentId: widget.session.chosenDepartmentId,
+        departmentName: widget.session.chosenDepartment,
         level: widget.session.chosenLevel,
         institutionId: widget.session.chosenInstitutionId,
       );
@@ -143,10 +146,6 @@ class _S30ExploreScreenState extends State<S30ExploreScreen> {
     context.push('/explore/r/${resource.id}');
   }
 
-  void _openAcademicPicker() {
-    AcademicPickerSheet.show(context, widget.session);
-  }
-
   @override
   Widget build(BuildContext context) {
     final px = PlixTheme.of(context);
@@ -168,64 +167,14 @@ class _S30ExploreScreenState extends State<S30ExploreScreen> {
             // Top App Bar Title: "Explore"
             SliverToBoxAdapter(
               child: Padding(
-                padding: const EdgeInsets.fromLTRB(20, 16, 20, 0),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(
-                      'Explore',
-                      style: PlixType.headlineLarge.copyWith(
-                        color: px.ink,
-                        fontWeight: FontWeight.w800,
-                        fontSize: 32,
-                        letterSpacing: -0.8,
-                      ),
-                    ),
-                    IconButton(
-                      icon: const Icon(PhosphorIconsRegular.slidersHorizontal, size: 22),
-                      onPressed: _openAcademicPicker,
-                      tooltip: 'Change University / Department / Level',
-                    ),
-                  ],
-                ),
-              ),
-            ),
-
-            // Academic Context Badge: University · Department · Level
-            SliverToBoxAdapter(
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(20, 8, 20, 12),
-                child: GestureDetector(
-                  onTap: _openAcademicPicker,
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-                    decoration: BoxDecoration(
-                      color: dark ? const Color(0xFF242424) : const Color(0xFFF0F0F0),
-                      borderRadius: BorderRadius.circular(16),
-                      border: Border.all(
-                        color: dark ? Colors.white12 : Colors.black.withValues(alpha: 0.06),
-                      ),
-                    ),
-                    child: Row(
-                      children: [
-                        const Icon(PhosphorIconsFill.graduationCap, size: 18, color: Color(0xFFA13C98)),
-                        const SizedBox(width: 8),
-                        Expanded(
-                          child: Text(
-                            '${widget.session.chosenDepartment} · ${widget.session.chosenLevel}',
-                            style: TextStyle(
-                              fontSize: 13,
-                              fontWeight: FontWeight.w600,
-                              color: px.ink,
-                            ),
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                        ),
-                        const SizedBox(width: 4),
-                        Icon(PhosphorIconsRegular.caretDown, size: 14, color: px.inkMuted),
-                      ],
-                    ),
+                padding: const EdgeInsets.fromLTRB(20, 16, 20, 12),
+                child: Text(
+                  'Explore',
+                  style: PlixType.headlineLarge.copyWith(
+                    color: px.ink,
+                    fontWeight: FontWeight.w800,
+                    fontSize: 32,
+                    letterSpacing: -0.8,
                   ),
                 ),
               ),
@@ -559,19 +508,9 @@ class _S30ExploreScreenState extends State<S30ExploreScreen> {
             ),
             const SizedBox(height: 6),
             Text(
-              'Pick a different department or level to view courses.',
+              'You can update your course or university anytime in the Me tab.',
               textAlign: TextAlign.center,
               style: PlixType.bodySmall.copyWith(color: px.inkMuted),
-            ),
-            const SizedBox(height: 14),
-            ElevatedButton(
-              onPressed: _openAcademicPicker,
-              style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFFA13C98),
-                foregroundColor: Colors.white,
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-              ),
-              child: const Text('Change Department / Level'),
             ),
           ],
         ),

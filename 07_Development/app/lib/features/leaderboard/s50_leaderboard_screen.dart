@@ -111,46 +111,10 @@ class _S50LeaderboardScreenState extends State<S50LeaderboardScreen> with Single
   @override
   Widget build(BuildContext context) {
     final list = _liveLeaderboard;
-    final fallbackTop1 = {
-      'person': widget.session.points > 0
-          ? widget.session.userProfile
-          : const PlixProfile(handle: '@you', emoji: '🌟', colorId: 'butter'),
-      'university': widget.session.chosenUniversity.isNotEmpty
-          ? widget.session.chosenUniversity
-          : 'Plix Community',
-      'points': widget.session.points,
-      'helped': widget.session.helpedCount,
-      'rank': 1,
-    };
-    final fallbackTop2 = {
-      'person': const PlixProfile(handle: '@contributor', emoji: '🐝', colorId: 'coral'),
-      'university': widget.session.chosenUniversity.isNotEmpty
-          ? widget.session.chosenUniversity
-          : 'Plix Community',
-      'points': 0,
-      'helped': 0,
-      'rank': 2,
-    };
-    final fallbackTop3 = {
-      'person': const PlixProfile(handle: '@student', emoji: '📚', colorId: 'teal'),
-      'university': widget.session.chosenUniversity.isNotEmpty
-          ? widget.session.chosenUniversity
-          : 'Plix Community',
-      'points': 0,
-      'helped': 0,
-      'rank': 3,
-    };
-
-    final top1 = list.isNotEmpty
-        ? list.firstWhere((r) => r['rank'] == 1, orElse: () => list[0])
-        : fallbackTop1;
-    final top2 = list.length >= 2
-        ? list.firstWhere((r) => r['rank'] == 2, orElse: () => list[1])
-        : fallbackTop2;
-    final top3 = list.length >= 3
-        ? list.firstWhere((r) => r['rank'] == 3, orElse: () => list[2])
-        : fallbackTop3;
-    final restRanks = list.where((r) => (r['rank'] as int) >= 4).toList();
+    final top1 = list.isNotEmpty ? list[0] : null;
+    final top2 = list.length >= 2 ? list[1] : null;
+    final top3 = list.length >= 3 ? list[2] : null;
+    final restRanks = list.length >= 4 ? list.sublist(3) : <Map<String, dynamic>>[];
 
     // Calculate dynamic safe clearance above the floating Liquid Glass Navigation Dock:
     // PlixNavDock has bottom padding: (gestureBand + 12.0) and capsule height: 68.0 dp.
@@ -234,16 +198,18 @@ class _S50LeaderboardScreenState extends State<S50LeaderboardScreen> with Single
                           ),
                           const SizedBox(height: 12),
 
-                          // 3D Animated Podium with Staggered Spring Bounce (elevated so body text is fully visible)
+                          // 3D Animated Podium or Clean Zero-State
                           Expanded(
                             child: Padding(
                               padding: const EdgeInsets.only(bottom: 24),
-                              child: AnimatedBuilder(
-                                animation: _animController,
-                                builder: (context, _) {
-                                  return _buildAnimatedPodium(top1, top2, top3);
-                                },
-                              ),
+                              child: list.isEmpty
+                                  ? _buildEmptyLeaderboardState()
+                                  : AnimatedBuilder(
+                                      animation: _animController,
+                                      builder: (context, _) {
+                                        return _buildAnimatedPodium(top1, top2, top3);
+                                      },
+                                    ),
                             ),
                           ),
                         ],
@@ -284,7 +250,7 @@ class _S50LeaderboardScreenState extends State<S50LeaderboardScreen> with Single
                       controller: scrollController,
                       // Bottom padding keeps items from being obscured by sticky banner & bottom dock
                       padding: EdgeInsets.fromLTRB(16, 12, 16, listBottomPadding),
-                      itemCount: restRanks.length + 1, // +1 for the handle bar
+                      itemCount: restRanks.isEmpty ? 2 : restRanks.length + 1, // +1 for the handle bar
                       itemBuilder: (context, index) {
                         if (index == 0) {
                           // Handle Bar
@@ -296,6 +262,22 @@ class _S50LeaderboardScreenState extends State<S50LeaderboardScreen> with Single
                               decoration: BoxDecoration(
                                 color: const Color(0xFFDCDCDC),
                                 borderRadius: BorderRadius.circular(2),
+                              ),
+                            ),
+                          );
+                        }
+                        if (restRanks.isEmpty) {
+                          return Padding(
+                            padding: const EdgeInsets.symmetric(vertical: 24, horizontal: 16),
+                            child: Center(
+                              child: Text(
+                                'Be the first to share notes and join the thank-you wall!',
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                  color: Colors.grey.shade500,
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w500,
+                                ),
                               ),
                             ),
                           );
@@ -409,15 +391,61 @@ class _S50LeaderboardScreenState extends State<S50LeaderboardScreen> with Single
     );
   }
 
+  Widget _buildEmptyLeaderboardState() {
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 24),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Container(
+              width: 64,
+              height: 64,
+              decoration: BoxDecoration(
+                color: Colors.white.withValues(alpha: 0.12),
+                shape: BoxShape.circle,
+              ),
+              child: const Icon(
+                PhosphorIconsFill.trophy,
+                color: Color(0xFFFFD54F),
+                size: 32,
+              ),
+            ),
+            const SizedBox(height: 14),
+            const Text(
+              'No contributors yet',
+              style: TextStyle(
+                color: Colors.white,
+                fontSize: 18,
+                fontWeight: FontWeight.w700,
+                letterSpacing: -0.3,
+              ),
+            ),
+            const SizedBox(height: 6),
+            Text(
+              'Share your notes and study materials to earn points and claim the #1 spot on the podium!',
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                color: Colors.white.withValues(alpha: 0.75),
+                fontSize: 13,
+                height: 1.4,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
   /// Builds the 3-column podium with rapid staggered spring bounce:
   /// - 1 shoots out first
   /// - 2 shoots out second
   /// - 3 shoots out third
   /// with visible bounce (Curves.easeOutBack), then avatars drop and settle!
   Widget _buildAnimatedPodium(
-    Map<String, dynamic> top1,
-    Map<String, dynamic> top2,
-    Map<String, dynamic> top3,
+    Map<String, dynamic>? top1,
+    Map<String, dynamic>? top2,
+    Map<String, dynamic>? top3,
   ) {
     final anim1 = CurvedAnimation(
       parent: _animController,
@@ -447,46 +475,52 @@ class _S50LeaderboardScreenState extends State<S50LeaderboardScreen> with Single
           children: [
             // 2nd Place (Left)
             Expanded(
-              child: _buildPodiumColumn(
-                item: top2,
-                rank: 2,
-                blockHeight: 110,
-                topColor: const Color(0xFF8E3B95),
-                faceColor: const Color(0xFF5E1B63),
-                topPolygon: _PolygonType.left,
-                blockAnimValue: anim2.value,
-                avatarAnimValue: avatarAnim.value,
-              ),
+              child: top2 != null
+                  ? _buildPodiumColumn(
+                      item: top2,
+                      rank: 2,
+                      blockHeight: 110,
+                      topColor: const Color(0xFF8E3B95),
+                      faceColor: const Color(0xFF5E1B63),
+                      topPolygon: _PolygonType.left,
+                      blockAnimValue: anim2.value,
+                      avatarAnimValue: avatarAnim.value,
+                    )
+                  : const SizedBox.shrink(),
             ),
             const SizedBox(width: 4),
 
             // 1st Place (Center - Tallest)
             Expanded(
-              child: _buildPodiumColumn(
-                item: top1,
-                rank: 1,
-                blockHeight: 145,
-                topColor: const Color(0xFFB565BD),
-                faceColor: const Color(0xFF7A2580),
-                topPolygon: _PolygonType.center,
-                blockAnimValue: anim1.value,
-                avatarAnimValue: avatarAnim.value,
-              ),
+              child: top1 != null
+                  ? _buildPodiumColumn(
+                      item: top1,
+                      rank: 1,
+                      blockHeight: 145,
+                      topColor: const Color(0xFFB565BD),
+                      faceColor: const Color(0xFF7A2580),
+                      topPolygon: _PolygonType.center,
+                      blockAnimValue: anim1.value,
+                      avatarAnimValue: avatarAnim.value,
+                    )
+                  : const SizedBox.shrink(),
             ),
             const SizedBox(width: 4),
 
             // 3rd Place (Right - Shortest)
             Expanded(
-              child: _buildPodiumColumn(
-                item: top3,
-                rank: 3,
-                blockHeight: 85,
-                topColor: const Color(0xFF8E3B95),
-                faceColor: const Color(0xFF5E1B63),
-                topPolygon: _PolygonType.right,
-                blockAnimValue: anim3.value,
-                avatarAnimValue: avatarAnim.value,
-              ),
+              child: top3 != null
+                  ? _buildPodiumColumn(
+                      item: top3,
+                      rank: 3,
+                      blockHeight: 85,
+                      topColor: const Color(0xFF8E3B95),
+                      faceColor: const Color(0xFF5E1B63),
+                      topPolygon: _PolygonType.right,
+                      blockAnimValue: anim3.value,
+                      avatarAnimValue: avatarAnim.value,
+                    )
+                  : const SizedBox.shrink(),
             ),
           ],
         ),

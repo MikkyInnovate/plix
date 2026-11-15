@@ -126,6 +126,7 @@ class CatalogueService {
   /// Normalises level ("Part 3" -> "300", "Part 1" -> "100", etc.)
   Future<List<PlixCatalogueCourse>> getCourses({
     required String departmentId,
+    String? departmentName,
     required String level,
     String? institutionId,
   }) async {
@@ -134,13 +135,33 @@ class CatalogueService {
     // 1. Try Supabase live catalogue_courses table
     List<PlixCatalogueCourse> courses = [];
     try {
-      final res = await SupabaseConfig.client
+      var query = SupabaseConfig.client
           .from('catalogue_courses')
-          .select('id, institution_id, department_id, programme_id, level, semester, code_display, title, units, status')
-          .eq('department_id', departmentId)
-          .eq('level', normLevel)
-          .order('code_display');
+          .select('id, institution_id, department_id, programme_id, level, semester, code_display, title, units, status');
+
+      if (departmentId.isNotEmpty) {
+        query = query.eq('department_id', departmentId);
+      }
+      if (normLevel.isNotEmpty) {
+        query = query.eq('level', normLevel);
+      }
+      final res = await query.order('code_display');
       courses = (res as List).map((r) => PlixCatalogueCourse.fromJson(r as Map<String, dynamic>)).toList();
+
+      if (courses.isEmpty && departmentName != null && departmentName.isNotEmpty) {
+        final prefix = _deptToPrefix(departmentName);
+        if (prefix.isNotEmpty) {
+          var altQuery = SupabaseConfig.client
+              .from('catalogue_courses')
+              .select('id, institution_id, department_id, programme_id, level, semester, code_display, title, units, status')
+              .ilike('code_display', '$prefix%');
+          if (normLevel.isNotEmpty) {
+            altQuery = altQuery.eq('level', normLevel);
+          }
+          final altRes = await altQuery.order('code_display').limit(20);
+          courses = (altRes as List).map((r) => PlixCatalogueCourse.fromJson(r as Map<String, dynamic>)).toList();
+        }
+      }
     } catch (e) {
       if (kDebugMode) print('Supabase catalogue_courses fetch notice: $e');
     }
@@ -158,10 +179,26 @@ class CatalogueService {
         }
       }
       courses = _cachedCourses!.where((c) {
-        final matchDept = c.departmentId == departmentId;
-        final matchLevel = c.level == normLevel;
+        final matchDept = departmentId.isNotEmpty && c.departmentId == departmentId;
+        final matchLevel = normLevel.isEmpty || c.level == normLevel;
         return matchDept && matchLevel;
       }).toList();
+
+      // If empty by departmentId, try matching by department name or code prefix
+      if (courses.isEmpty && departmentName != null && departmentName.isNotEmpty) {
+        courses = _cachedCourses!.where((c) {
+          final matchLevel = normLevel.isEmpty || c.level == normLevel;
+          final matchPrefix = _matchesDept(c.code, departmentName);
+          return matchPrefix && matchLevel;
+        }).toList();
+
+        // If still empty for this specific level, allow all courses for that department
+        if (courses.isEmpty) {
+          courses = _cachedCourses!.where((c) {
+            return _matchesDept(c.code, departmentName);
+          }).toList();
+        }
+      }
     }
 
     // 3. For each course, check live resources with permission = 'granted' and status = 'live'
@@ -224,6 +261,48 @@ class CatalogueService {
     return cleaned;
   }
 
+  static String _deptToPrefix(String deptName) {
+    final lower = deptName.toLowerCase();
+    if (lower.contains('computer') || lower.contains('software')) return 'CSC';
+    if (lower.contains('electrical') || lower.contains('electronic')) return 'EEE';
+    if (lower.contains('math')) return 'MTH';
+    if (lower.contains('physic')) return 'PHY';
+    if (lower.contains('chem')) return 'CHM';
+    if (lower.contains('microbiology')) return 'MCB';
+    if (lower.contains('biochem')) return 'BCH';
+    if (lower.contains('economic')) return 'ECN';
+    if (lower.contains('account')) return 'ACC';
+    if (lower.contains('law')) return 'LAW';
+    if (lower.contains('nurs')) return 'NSC';
+    if (lower.contains('pharm')) return 'PHM';
+    if (lower.contains('mechanical')) return 'MEE';
+    if (lower.contains('civil')) return 'CVE';
+    if (lower.contains('arch')) return 'ARC';
+    return '';
+  }
+
+  static bool _matchesDept(String code, String deptName) {
+    final lower = deptName.toLowerCase();
+    final cleanCode = code.toUpperCase();
+    if (lower.contains('computer') && (cleanCode.startsWith('CSC') || cleanCode.startsWith('CPT'))) return true;
+    if (lower.contains('electrical') && (cleanCode.startsWith('EEE') || cleanCode.startsWith('ELE'))) return true;
+    if (lower.contains('math') && cleanCode.startsWith('MTH')) return true;
+    if (lower.contains('physic') && cleanCode.startsWith('PHY')) return true;
+    if (lower.contains('chem') && cleanCode.startsWith('CHM')) return true;
+    if (lower.contains('microbiology') && cleanCode.startsWith('MCB')) return true;
+    if (lower.contains('biochem') && cleanCode.startsWith('BCH')) return true;
+    if (lower.contains('economic') && cleanCode.startsWith('ECN')) return true;
+    if (lower.contains('account') && cleanCode.startsWith('ACC')) return true;
+    if (lower.contains('law') && (cleanCode.startsWith('LAW') || cleanCode.startsWith('PUL') || cleanCode.startsWith('JIL'))) return true;
+    if (lower.contains('med') && (cleanCode.startsWith('MED') || cleanCode.startsWith('ANA') || cleanCode.startsWith('PHS'))) return true;
+    if (lower.contains('nurs') && cleanCode.startsWith('NSC')) return true;
+    if (lower.contains('pharm') && (cleanCode.startsWith('PHM') || cleanCode.startsWith('PCL'))) return true;
+    if (lower.contains('mechanical') && cleanCode.startsWith('MEE')) return true;
+    if (lower.contains('civil') && cleanCode.startsWith('CVE')) return true;
+    if (lower.contains('arch') && cleanCode.startsWith('ARC')) return true;
+    return false;
+  }
+
   static String _inferShort(String name) {
     if (name.contains('Obafemi Awolowo')) return 'OAU';
     if (name.contains('University of Lagos')) return 'UNILAG';
@@ -239,3 +318,4 @@ class CatalogueService {
     return '';
   }
 }
+

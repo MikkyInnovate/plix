@@ -104,10 +104,8 @@ void main() {
       expect(find.text('Top contributors'), findsOneWidget);
       expect(find.text('This month'), findsOneWidget);
       expect(find.text('All time'), findsOneWidget);
-      // Podium ranks
-      expect(find.text('1'), findsWidgets);
-      expect(find.text('2'), findsWidgets);
-      expect(find.text('3'), findsWidgets);
+      // Live zero-state when no contributors in DB yet (no mock data)
+      expect(find.text('No contributors yet'), findsOneWidget);
       expect(find.text('Share your notes to join the thank-you wall.'), findsOneWidget);
     });
 

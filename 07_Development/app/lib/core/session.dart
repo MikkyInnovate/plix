@@ -20,7 +20,7 @@ class AppSession extends ChangeNotifier {
   bool _onboardingSeen = const bool.fromEnvironment('SKIP_ONBOARDING', defaultValue: false);
   bool get onboardingSeen => _onboardingSeen;
 
-  List<String> _chosenSubjects = [];
+  List<String> _chosenSubjects = ['Computer Science'];
   List<String> get chosenSubjects => _chosenSubjects;
 
   List<String> _chosenLookingFor = [];
@@ -38,10 +38,10 @@ class AppSession extends ChangeNotifier {
   String _chosenFacultyId = 'b092a05d-4c74-5235-ba94-c900aaa9523e';
   String get chosenFacultyId => _chosenFacultyId;
 
-  String _chosenDepartment = 'Electronic and Electrical Engineering';
+  String _chosenDepartment = 'Computer Science';
   String get chosenDepartment => _chosenDepartment;
 
-  String _chosenDepartmentId = '749d4dcc-3ede-5501-86ec-284289627802';
+  String _chosenDepartmentId = '8703a63c-09a8-5a24-971b-0747a2d9d05a';
   String get chosenDepartmentId => _chosenDepartmentId;
 
   String _chosenLevel = 'Part 3';
@@ -123,14 +123,14 @@ class AppSession extends ChangeNotifier {
     try {
       final prefs = await SharedPreferences.getInstance();
       _onboardingSeen = prefs.getBool('onboarding_seen') ?? const bool.fromEnvironment('SKIP_ONBOARDING', defaultValue: false);
-      _chosenSubjects = prefs.getStringList('chosen_subjects') ?? ['Electrical Engineering'];
+      _chosenSubjects = prefs.getStringList('chosen_subjects') ?? ['Computer Science'];
       _chosenLookingFor = prefs.getStringList('chosen_looking_for') ?? ['Lecture notes', 'Past questions'];
       _chosenUniversity = prefs.getString('chosen_university') ?? 'Obafemi Awolowo University';
       _chosenInstitutionId = prefs.getString('chosen_institution_id') ?? '1866e60a-bbaa-545f-b905-d0d32c651d45';
       _chosenFaculty = prefs.getString('chosen_faculty') ?? 'Faculty of Technology';
       _chosenFacultyId = prefs.getString('chosen_faculty_id') ?? 'b092a05d-4c74-5235-ba94-c900aaa9523e';
-      _chosenDepartment = prefs.getString('chosen_department') ?? 'Electronic and Electrical Engineering';
-      _chosenDepartmentId = prefs.getString('chosen_department_id') ?? '749d4dcc-3ede-5501-86ec-284289627802';
+      _chosenDepartment = prefs.getString('chosen_department') ?? 'Computer Science';
+      _chosenDepartmentId = prefs.getString('chosen_department_id') ?? '8703a63c-09a8-5a24-971b-0747a2d9d05a';
       _chosenLevel = prefs.getString('chosen_level') ?? 'Part 3';
       _signedIn = prefs.getBool('signed_in') ?? false; // Default to signed-out / guest for S60
       _tagEmoji = prefs.getString('tag_emoji') ?? '🐝';
@@ -164,8 +164,14 @@ class AppSession extends ChangeNotifier {
                 _tagHandle = raw.startsWith('@') ? raw : '@$raw';
                 _tagEmoji = profile['emoji'] ?? _tagEmoji;
                 _tagColour = profile['avatar_colour'] ?? _tagColour;
-                _chosenUniversity = profile['university'] ?? _chosenUniversity;
-                _chosenLevel = profile['level'] ?? _chosenLevel;
+                final uni = profile['university'] as String?;
+                if (uni != null && uni.isNotEmpty && uni != 'UNN') {
+                  _chosenUniversity = uni;
+                }
+                final lvl = profile['level'] as String?;
+                if (lvl != null && lvl.isNotEmpty) {
+                  _chosenLevel = lvl;
+                }
               } else if (user.userMetadata != null && user.userMetadata!['handle'] != null) {
                 final raw = user.userMetadata!['handle'] as String;
                 _tagHandle = raw.startsWith('@') ? raw : '@$raw';
@@ -199,8 +205,16 @@ class AppSession extends ChangeNotifier {
     }
   }
 
-  void setChosenSubjects(List<String> list) {
+  void setChosenSubjects(List<String> list) async {
     _chosenSubjects = List.from(list);
+    if (list.isNotEmpty) {
+      _chosenDepartment = list.first;
+    }
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setStringList('chosen_subjects', _chosenSubjects);
+    if (list.isNotEmpty) {
+      await prefs.setString('chosen_department', _chosenDepartment);
+    }
     notifyListeners();
   }
 
