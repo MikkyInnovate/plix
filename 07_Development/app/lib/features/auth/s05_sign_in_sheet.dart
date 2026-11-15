@@ -180,11 +180,36 @@ class _S05SignInSheetState extends State<S05SignInSheet> {
         throw const AuthException('No Apple ID Token returned.');
       }
 
-      final AuthResponse response = await SupabaseConfig.client.auth.signInWithIdToken(
-        provider: OAuthProvider.apple,
-        idToken: idToken,
-        nonce: rawNonce,
-      );
+      String? nonceToPass;
+      try {
+        final parts = idToken.split('.');
+        if (parts.length >= 2) {
+          final payload = jsonDecode(utf8.decode(base64Url.decode(base64Url.normalize(parts[1])))) as Map<String, dynamic>;
+          if (payload.containsKey('nonce') && payload['nonce'] != null) {
+            nonceToPass = rawNonce;
+          }
+        }
+      } catch (_) {}
+
+      AuthResponse response;
+      try {
+        response = await SupabaseConfig.client.auth.signInWithIdToken(
+          provider: OAuthProvider.apple,
+          idToken: idToken,
+          nonce: nonceToPass,
+        );
+      } catch (e) {
+        if (e.toString().contains('nonce')) {
+          // Retry with inverse nonce configuration if Supabase expects the other
+          response = await SupabaseConfig.client.auth.signInWithIdToken(
+            provider: OAuthProvider.apple,
+            idToken: idToken,
+            nonce: nonceToPass == null ? rawNonce : null,
+          );
+        } else {
+          rethrow;
+        }
+      }
 
       if (response.user != null) {
         await _handleSuccess(response.user!);

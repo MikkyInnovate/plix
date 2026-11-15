@@ -173,10 +173,13 @@ class _CourseClusterCardState extends State<CourseClusterCard>
         const SizedBox(height: 8),
         Center(
           child: SvgPicture.asset(
-            widget.item.stickerAsset,
+            widget.item.stickerAsset.isNotEmpty
+                ? widget.item.stickerAsset
+                : 'assets/images/illustrations/subjects/computer-science.svg',
             width: 82,
             height: 70,
             fit: BoxFit.contain,
+            placeholderBuilder: (_) => const SizedBox.shrink(),
           ),
         ),
         const Spacer(),
@@ -259,10 +262,13 @@ class _CourseClusterCardState extends State<CourseClusterCard>
           ),
         ),
         SvgPicture.asset(
-          widget.item.stickerAsset,
+          widget.item.stickerAsset.isNotEmpty
+              ? widget.item.stickerAsset
+              : 'assets/images/illustrations/subjects/computer-science.svg',
           width: 44,
           height: 44,
           fit: BoxFit.contain,
+          placeholderBuilder: (_) => const SizedBox.shrink(),
         ),
       ],
     );

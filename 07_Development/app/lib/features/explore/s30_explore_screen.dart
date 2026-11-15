@@ -34,7 +34,6 @@ class _S30ExploreScreenState extends State<S30ExploreScreen> {
   List<PlixResource> _newResources = [];
 
   String? _selectedCourseCode;
-  bool _showAllCourses = false;
   String _lastDeptId = '';
   String _lastDept = '';
   String _lastLevel = '';
@@ -257,20 +256,20 @@ class _S30ExploreScreenState extends State<S30ExploreScreen> {
                         ],
                       ),
                     ),
-                    if (_courses.length > 3)
-                      TextButton(
-                        onPressed: () {
-                          setState(() => _showAllCourses = !_showAllCourses);
-                        },
-                        style: TextButton.styleFrom(
-                          foregroundColor: px.ink,
-                          padding: const EdgeInsets.symmetric(horizontal: 8),
-                        ),
-                        child: Text(
-                          _showAllCourses ? 'Show less' : 'See all',
-                          style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 14),
-                        ),
+                    TextButton(
+                      onPressed: () {
+                        final query = _selectedCourseCode ?? widget.session.chosenDepartment;
+                        context.push('${R.s31}?q=${Uri.encodeComponent(query)}');
+                      },
+                      style: TextButton.styleFrom(
+                        foregroundColor: px.ink,
+                        padding: const EdgeInsets.symmetric(horizontal: 8),
                       ),
+                      child: const Text(
+                        'See all',
+                        style: TextStyle(fontWeight: FontWeight.w700, fontSize: 14),
+                      ),
+                    ),
                   ],
                 ),
               ),
@@ -405,86 +404,51 @@ class _S30ExploreScreenState extends State<S30ExploreScreen> {
     final c1 = _courses[0];
     final c2 = _courses.length > 1 ? _courses[1] : null;
     final c3 = _courses.length > 2 ? _courses[2] : null;
-    final rest = _courses.length > 3 ? _courses.sublist(3) : <CourseClusterItem>[];
 
-    return Column(
-      children: [
-        // Primary 3-course layout
-        SizedBox(
-          height: 236,
-          child: Row(
-            children: [
-              // Left Tall Card
-              Expanded(
-                child: CourseClusterCard(
-                  item: c1,
-                  isTall: true,
-                  height: 236,
-                  isSelected: _selectedCourseCode == c1.code,
-                  onTap: () => _onToggleCourse(c1.code),
-                ),
-              ),
-              if (c2 != null) ...[
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Column(
-                    children: [
-                      Expanded(
-                        child: CourseClusterCard(
-                          item: c2,
-                          height: 112,
-                          isSelected: _selectedCourseCode == c2.code,
-                          onTap: () => _onToggleCourse(c2.code),
-                        ),
-                      ),
-                      if (c3 != null) ...[
-                        const SizedBox(height: 12),
-                        Expanded(
-                          child: CourseClusterCard(
-                            item: c3,
-                            height: 112,
-                            isSelected: _selectedCourseCode == c3.code,
-                            onTap: () => _onToggleCourse(c3.code),
-                          ),
-                        ),
-                      ],
-                    ],
-                  ),
-                ),
-              ],
-            ],
-          ),
-        ),
-
-        // Extended courses when "See all" is expanded
-        AnimatedCrossFade(
-          duration: const Duration(milliseconds: 300),
-          crossFadeState: _showAllCourses && rest.isNotEmpty
-              ? CrossFadeState.showSecond
-              : CrossFadeState.showFirst,
-          firstChild: const SizedBox.shrink(),
-          secondChild: Padding(
-            padding: const EdgeInsets.only(top: 12),
-            child: Wrap(
-              spacing: 12,
-              runSpacing: 12,
-              children: rest.map((item) {
-                final width = (MediaQuery.of(context).size.width - 52) / 2;
-                return SizedBox(
-                  width: width,
-                  height: 112,
-                  child: CourseClusterCard(
-                    item: item,
-                    height: 112,
-                    isSelected: _selectedCourseCode == item.code,
-                    onTap: () => _onToggleCourse(item.code),
-                  ),
-                );
-              }).toList(),
+    return SizedBox(
+      height: 236,
+      child: Row(
+        children: [
+          // Left Tall Card
+          Expanded(
+            child: CourseClusterCard(
+              item: c1,
+              isTall: true,
+              height: 236,
+              isSelected: _selectedCourseCode == c1.code,
+              onTap: () => _onToggleCourse(c1.code),
             ),
           ),
-        ),
-      ],
+          if (c2 != null) ...[
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                children: [
+                  Expanded(
+                    child: CourseClusterCard(
+                      item: c2,
+                      height: 112,
+                      isSelected: _selectedCourseCode == c2.code,
+                      onTap: () => _onToggleCourse(c2.code),
+                    ),
+                  ),
+                  if (c3 != null) ...[
+                    const SizedBox(height: 12),
+                    Expanded(
+                      child: CourseClusterCard(
+                        item: c3,
+                        height: 112,
+                        isSelected: _selectedCourseCode == c3.code,
+                        onTap: () => _onToggleCourse(c3.code),
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+          ],
+        ],
+      ),
     );
   }
 

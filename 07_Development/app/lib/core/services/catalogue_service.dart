@@ -201,10 +201,27 @@ class CatalogueService {
       }
     }
 
-    // 3. For each course, check live resources with permission = 'granted' and status = 'live'
+    // 3. Deduplicate by normalised course code so identical courses across programmes don't duplicate
+    final Map<String, PlixCatalogueCourse> distinctMap = {};
+    for (final c in courses) {
+      final norm = c.code.toUpperCase().replaceAll(RegExp(r'[\s\-]'), '');
+      if (norm.isEmpty) continue;
+      if (!distinctMap.containsKey(norm)) {
+        distinctMap[norm] = c;
+      } else {
+        final existing = distinctMap[norm]!;
+        if (existing.title.trim().isEmpty && c.title.trim().isNotEmpty) {
+          distinctMap[norm] = c;
+        }
+      }
+    }
+    final distinctCourses = distinctMap.values.toList();
+    distinctCourses.sort((a, b) => a.code.compareTo(b.code));
+
+    // 4. For each distinct course, check live resources with permission = 'granted' and status = 'live'
     // Courses with no granted files have resourcesCount = 0 and will show "Coming soon"
     final List<PlixCatalogueCourse> enriched = [];
-    for (final c in courses) {
+    for (final c in distinctCourses) {
       try {
         final cleanCode = c.code.replaceAll(' ', '').toUpperCase();
         final res = await SupabaseConfig.client

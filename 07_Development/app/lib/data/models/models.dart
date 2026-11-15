@@ -427,22 +427,61 @@ class PlixCatalogueCourse {
 
   static String _pickSticker(String code) {
     final norm = code.toUpperCase().replaceAll(' ', '');
-    if (norm.startsWith('CSC') || norm.startsWith('CPE') || norm.startsWith('EEE') || norm.startsWith('SEN')) {
-      return 'assets/images/illustrations/subjects/tech.svg';
+    if (norm.startsWith('CSC') || norm.startsWith('CPT') || norm.startsWith('SEN') || norm.startsWith('IFT') || norm.startsWith('DTS') || norm.startsWith('CYB')) {
+      return 'assets/images/illustrations/subjects/computer-science.svg';
     }
-    if (norm.startsWith('STA') || norm.startsWith('MTH')) {
-      return 'assets/images/illustrations/subjects/stats.svg';
+    if (norm.startsWith('CPE')) {
+      return 'assets/images/illustrations/subjects/computer-engineering.svg';
     }
-    if (norm.startsWith('ECO') || norm.startsWith('ACC') || norm.startsWith('BUS')) {
-      return 'assets/images/illustrations/subjects/econ.svg';
+    if (norm.startsWith('EEE') || norm.startsWith('ELE')) {
+      return 'assets/images/illustrations/subjects/electrical-engineering.svg';
     }
-    if (norm.startsWith('CHM') || norm.startsWith('BCH')) {
-      return 'assets/images/illustrations/subjects/chem.svg';
+    if (norm.startsWith('STA')) {
+      return 'assets/images/illustrations/subjects/statistics.svg';
     }
-    if (norm.startsWith('MCB') || norm.startsWith('BIO') || norm.startsWith('ZOO')) {
-      return 'assets/images/illustrations/subjects/microbio.svg';
+    if (norm.startsWith('MTH')) {
+      return 'assets/images/illustrations/subjects/mathematics.svg';
     }
-    return 'assets/images/illustrations/subjects/book.svg';
+    if (norm.startsWith('PHY')) {
+      return 'assets/images/illustrations/subjects/physics.svg';
+    }
+    if (norm.startsWith('CHM')) {
+      return 'assets/images/illustrations/subjects/chemistry.svg';
+    }
+    if (norm.startsWith('BCH')) {
+      return 'assets/images/illustrations/subjects/biochemistry.svg';
+    }
+    if (norm.startsWith('MCB') || norm.startsWith('BIO') || norm.startsWith('ZOO') || norm.startsWith('BOT')) {
+      return 'assets/images/illustrations/subjects/microbiology.svg';
+    }
+    if (norm.startsWith('ECO') || norm.startsWith('ECN')) {
+      return 'assets/images/illustrations/subjects/economics.svg';
+    }
+    if (norm.startsWith('ACC')) {
+      return 'assets/images/illustrations/subjects/accounting.svg';
+    }
+    if (norm.startsWith('LAW') || norm.startsWith('PUL') || norm.startsWith('JIL')) {
+      return 'assets/images/illustrations/subjects/law.svg';
+    }
+    if (norm.startsWith('MED') || norm.startsWith('ANA') || norm.startsWith('PHS')) {
+      return 'assets/images/illustrations/subjects/medicine-and-surgery.svg';
+    }
+    if (norm.startsWith('PHM') || norm.startsWith('PCL')) {
+      return 'assets/images/illustrations/subjects/pharmacy.svg';
+    }
+    if (norm.startsWith('NSC')) {
+      return 'assets/images/illustrations/subjects/nursing.svg';
+    }
+    if (norm.startsWith('MEE')) {
+      return 'assets/images/illustrations/subjects/mechanical-engineering.svg';
+    }
+    if (norm.startsWith('CVE')) {
+      return 'assets/images/illustrations/subjects/civil-engineering.svg';
+    }
+    if (norm.startsWith('ARC')) {
+      return 'assets/images/illustrations/subjects/architecture.svg';
+    }
+    return 'assets/images/illustrations/subjects/computer-science.svg';
   }
 }
 
