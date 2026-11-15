@@ -14,7 +14,7 @@ Owner: Mikky. All Plix files live here (decision 2026-11-15, see Decision_Log). 
 
 ## Not done yet
 - [x] API token `plix-library-app` created 2026-11-15 (Mikky; keys in his password manager): R2 → Manage API tokens → Create → **Object Read & Write**, **Apply to specific buckets only: plix-library**. Secret is shown once: save to the password manager. Never in git, chat, WhatsApp or the app.
-- [ ] Give the developer the keys through the password manager; they go into server-side secrets only.
+- [x] Token re-created 2026-11-15 as an Account API token `plix-library-app` (Object Read & Write, plix-library only, Forever); the old all-buckets token and the read-only "R2 Account Token" were removed from use. Keys are in Mikky's Apple Passwords. Sent to the developer through a one-time link on 2026-11-15, along with the PR handover message.
 - [ ] CORS: only needed for browser uploads/downloads (web share page, admin). Set once the web domains are known.
 - [ ] Update migration 0500 + `record_open` to sign R2 URLs (developer).
 
