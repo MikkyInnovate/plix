@@ -28,3 +28,10 @@ google-services.json
 !/03_Brand_Identity/brand/assets/09-web-store/
 /03_Brand_Identity/brand/assets/09-web-store/*
 !/03_Brand_Identity/brand/assets/09-web-store/09-01-og-image/
+
+# Dart & Flutter
+**/.dart_tool/
+**/.flutter-plugins-dependencies
+**/.pub-cache/
+**/.pub/
+**/build/

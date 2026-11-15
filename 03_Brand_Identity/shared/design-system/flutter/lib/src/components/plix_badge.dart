@@ -3,7 +3,6 @@
 // sets the colours, sizes and offset; counts are tabular and cap at 99+.
 import 'package:flutter/material.dart';
 
-import '../generated/plix_components.g.dart';
 import 'plix_format.dart';
 
 class PlixNavBadge extends StatelessWidget {

@@ -11,6 +11,7 @@ abstract final class R {
   static const s02 = '/onboarding/studying'; // S02 Q1 (?edit=1 from Me)
   static const s03 = '/onboarding/looking-for'; // S03 Q2
   static const s04 = '/onboarding/university'; // S04 Q3
+  static const s08 = '/onboarding/level'; // S08 What level are you? (?edit=1)
   static const s05 = '/sign-in'; // S05 sheet (?reason=publish|backup|report|send)
   static const s06 = '/tag'; // S06 Create your Tag (?edit=1)
   static const s13 = '/edit-pages/:docId'; // S13 Edit pages
@@ -49,6 +50,7 @@ abstract final class R {
   static const s60 = '/me'; // S60 Me
   static const s62 = '/me/settings'; // S62 Settings
   static const s61Me = '/me/profile/:profileId'; // S61
+  static const a00 = '/me/admin'; // A00 Admin menu
   static const a01 = '/me/admin/review'; // A01 Review queue (admins)
   static const a02 = '/me/admin/reports'; // A02 Reports + takedowns + People
   static const a03 = '/me/admin/points'; // A03 Points audit
@@ -61,5 +63,5 @@ abstract final class R {
 /// Screen IDs where the floating Scan button shows (PRD §7 v0.6;
 /// FS Navigation). S12 shows it as "Add pages". Hidden on S17, S31, S32,
 /// Leaderboard and Me, and while a toast shows (feature code handles toasts).
-const scanVisibleOn = {'S10', 'S11', 'S12', 'S14', 'S15', 'S16', 'S30'};
+const scanVisibleOn = {'S10', 'S11', 'S14', 'S15', 'S16', 'S30'};
 const addPagesOn = {'S12'};

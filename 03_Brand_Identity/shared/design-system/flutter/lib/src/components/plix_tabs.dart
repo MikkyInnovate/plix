@@ -51,7 +51,7 @@ class PlixTabLabel extends StatelessWidget {
                 widthFactor: 1,
                 heightFactor: 1,
                 child: Text(
-                  PlixFormat.count(count),
+                  PlixFormat.count(count!),
                   style: PlixType.labelSmall.copyWith(fontFeatures: PlixType.tabular, color: selected ? cs.onPrimaryContainer : px.ink),
                 ),
               ),

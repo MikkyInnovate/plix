@@ -1,2 +1,9 @@
 env/*.json
 !env/*.example.json
+.dart_tool/
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+build/
+.DS_Store
+*.iml

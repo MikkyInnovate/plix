@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plix alternate icons</title>
+<link rel="icon" href="../../03_Brand_Identity/shared/brand/logo/favicon/favicon.svg" type="image/svg+xml">
+<!-- Same brand-document template as 03_Brand_Identity/brand/guide/logo.html: Bricolage Grotesque 800 + Plus Jakarta Sans -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --brand:#1A151A; --accent:#B04FA8; --paper:#F7F5EF; --rule:#d9d9de; --desk:#0b0b0d; --muted:#5F585E; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--desk); font: 400 15px/1.5 "Plus Jakarta Sans", system-ui, sans-serif; color: var(--brand); -webkit-font-smoothing: antialiased; }
+  img { display: block; max-width: 100%; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+  .bar { position: sticky; top: 0; z-index: 10; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; padding: 12px 16px; background: rgba(11,11,13,.82); backdrop-filter: blur(14px); }
+  .bar a { color: #d4d4d8; text-decoration: none; font-size: 13px; font-weight: 500; padding: 8px 13px; border-radius: 999px; }
+  .bar a:hover, .bar a:focus-visible { background: rgba(255,255,255,.1); color: #fff; outline: none; }
+  .bar a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  .bar .sep { width: 1px; height: 18px; background: rgba(255,255,255,.15); margin: 0 4px; }
+
+  .sheet { width: min(1440px, calc(100vw - 48px)); aspect-ratio: 1440 / 860; margin: 28px auto; background: #fff; border-radius: 28px; padding: 3% 4.4% 4%;
+    display: grid; grid-template-rows: auto 1fr; box-shadow: 0 40px 90px -40px rgba(0,0,0,.8); overflow: hidden; scroll-margin-top: 70px; }
+  .run { display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; padding-bottom: 14px; border-bottom: 1px solid var(--rule);
+    font: 500 clamp(12px, 1.25vw, 18px)/1 "Plus Jakarta Sans", sans-serif; text-transform: uppercase; letter-spacing: -.01em; }
+  .run span:nth-child(2) { text-align: center; }
+  .run span:nth-child(3) { text-align: right; }
+  .body { display: grid; grid-template-columns: 1fr 1fr; gap: 4%; padding-top: 5.5%; min-height: 0; }
+  h1 { margin: 0; font: 800 clamp(40px, 6vw, 96px)/.9 "Bricolage Grotesque", sans-serif; text-transform: uppercase; letter-spacing: -.045em; }
+  .lede { margin: 26px 0 0; max-width: 36ch; font-size: clamp(12px, 1.05vw, 15px); color: #4b4f68; }
+  .left { display: flex; flex-direction: column; min-height: 0; }
+  .right { display: grid; grid-template-rows: auto 1fr; gap: 5%; min-height: 0; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 6%; font: 500 clamp(10px, .95vw, 14px)/1.25 "Plus Jakarta Sans", sans-serif; text-transform: uppercase; }
+  .cols h4 { margin: 0 0 10px; font: inherit; }
+  .cols ul { margin: 0 0 16px; padding: 0; list-style: none; display: grid; gap: 7px; }
+  .cols li { position: relative; padding-left: 12px; }
+  .cols li::before { content: ""; position: absolute; left: 0; top: .42em; width: 4px; height: 4px; background: var(--accent); }
+  .panel { position: relative; border-radius: 4px; overflow: hidden; min-height: 0; }
+  .exp { margin-top: auto; display: flex; gap: 8px; flex-wrap: wrap; padding-top: 20px; }
+  .exp a { display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 999px; font: 600 13px/1 "Plus Jakarta Sans", sans-serif; text-decoration: none; color: var(--brand); box-shadow: inset 0 0 0 1px var(--rule); }
+  .exp a.primary { background: var(--brand); color: #fff; box-shadow: none; }
+  .exp a:hover { box-shadow: inset 0 0 0 1px var(--brand); }
+  .exp a.primary:hover { background: #000; }
+  .exp a:focus-visible, .tile a:focus-visible, .cover-grid a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .exp svg { width: 14px; height: 14px; }
+  .cap { font: 500 10px/1.3 "Plus Jakarta Sans", sans-serif; text-transform: uppercase; color: #6b6470; }
+
+  /* cover: the one big image is the cast, three finishes stacked */
+  .cover-grid { display: grid; grid-template-rows: repeat(2, 1fr); gap: 6px; }
+  .cover-grid a { display: grid; grid-template-columns: repeat(6, 1fr); align-items: center; gap: 4%; padding: 0 5%; border-radius: 4px; text-decoration: none; }
+  .cover-grid img { width: 100%; border-radius: 24%; }
+  .g1 { background: #FFE0FA; } .g2 { background: #B04FA8; } .g3 { background: #1A151A; }
+
+  /* cast table */
+  .p-cast { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: 1fr 1fr; gap: 6px; }
+  .p-cast figure { margin: 0; background: var(--paper); border-radius: 4px; padding: 7% 8% 6%; display: grid; grid-template-rows: auto 1fr; gap: 8px; min-height: 0; }
+  .p-cast .trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6%; }
+  .p-cast .trio img { border-radius: 24%; }
+  .p-cast .trio { grid-auto-flow: column; justify-content: start; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .p-cast figcaption { font: 400 clamp(10px, .82vw, 12.5px)/1.35 "Plus Jakarta Sans", sans-serif; align-self: end; }
+  .p-cast figcaption b { display: block; font: 800 clamp(15px, 1.4vw, 21px)/1 "Bricolage Grotesque", sans-serif; text-transform: uppercase; letter-spacing: -.02em; margin-bottom: 4px; }
+  .p-cast figcaption i { font-style: normal; display: block; margin-top: 5px; font-weight: 600; color: var(--brand); }
+
+  /* version sheet: 3 x 2 icons, then the home-screen row */
+  .p-ver { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 6px; }
+  .p-ver .tiles { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; background: var(--paper); border-radius: 4px; padding: 3.5% 3%; align-content: center; }
+  .tile a { display: grid; gap: 6px; text-decoration: none; color: inherit; border-radius: 6px; }
+  .tile img { border-radius: 24%; width: 100%; }
+  .tile span { text-align: center; }
+  .p-ver .home { position: relative; border-radius: 4px; overflow: hidden; background: linear-gradient(#ECE8EB 50%, #110C11 50%); }
+  .p-ver .home img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+
+  /* compare */
+  .p-cmp { display: grid; grid-template-rows: 1fr auto; gap: 6px; }
+  .p-cmp > div { background: var(--paper); border-radius: 4px; display: grid; place-items: center; padding: 2%; min-height: 0; }
+  .p-cmp img { max-height: 100%; width: auto; }
+  .p-cmp .small { grid-template-columns: 1fr 1fr; gap: 12px; align-items: center; padding: 10px 14px; }
+  .p-cmp .small img { image-rendering: auto; max-width: 100%; }
+  table.score { width: 100%; border-collapse: collapse; font: 500 clamp(10px, .85vw, 12.5px)/1.3 "Plus Jakarta Sans", sans-serif; }
+  table.score th, table.score td { text-align: left; padding: 5px 4px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  table.score th { text-transform: uppercase; font-weight: 600; font-size: .9em; }
+  table.score td.n { font-variant-numeric: tabular-nums; font-weight: 600; }
+
+  /* recommendation */
+  .p-rec { display: grid; grid-template-columns: 1.1fr 1fr; gap: 6px; }
+  .p-rec > div { border-radius: 4px; min-height: 0; }
+  .p-rec .hero { background: #1A151A; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10%; padding: 12% 12%; align-content: center; }
+  .p-rec .hero img { border-radius: 24%; }
+  .p-rec .notes { background: var(--paper); padding: 7% 8%; font-size: clamp(11px, .9vw, 13.5px); overflow: auto; }
+  .p-rec .notes h3 { margin: 0 0 6px; font: 800 clamp(16px, 1.5vw, 22px)/1 "Bricolage Grotesque", sans-serif; text-transform: uppercase; letter-spacing: -.02em; }
+  .p-rec .notes p { margin: 0 0 12px; }
+
+  .picked { display: inline-block; align-self: flex-start; margin: 0 0 14px; padding: 6px 11px; border-radius: 999px; background: var(--brand); color: #fff; font: 600 12px/1 "Plus Jakarta Sans", sans-serif; text-transform: uppercase; letter-spacing: .02em; }
+  /* kept set */
+  .kept-img { position: relative; margin-top: 18px; background: var(--paper); flex: 1 1 0; min-height: 0; }
+  .kept-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+  .ladder { background: var(--paper); padding: 1.5% 4%; overflow: auto; }
+  table.lad td, table.lad th { padding: 1px 4px; vertical-align: middle; line-height: 1.2; }
+  table.lad img { width: 24px; border-radius: 24%; }
+  @media (max-width: 900px) { .kept-img { flex: none; aspect-ratio: 1712 / 774; } }
+  table.lad th span { font-weight: 400; color: var(--muted); text-transform: none; }
+  table.lad tr.v1 th, table.lad tr.v1 td:last-child { color: var(--accent); font-weight: 700; }
+  @media (max-width: 900px) {
+    .sheet { aspect-ratio: auto; width: calc(100vw - 24px); margin: 14px auto; border-radius: 20px; padding: 18px; }
+    .body { grid-template-columns: 1fr; gap: 24px; padding-top: 24px; }
+    .cols { grid-template-columns: 1fr; gap: 0; }
+    .right { gap: 22px; }
+    .cover-grid { height: auto; grid-template-rows: none; }
+    .cover-grid a { padding: 12px; gap: 3%; }
+    .p-cast { grid-template-columns: 1fr 1fr; grid-template-rows: none; }
+    .p-ver { grid-template-rows: none; }
+    .p-ver .home { aspect-ratio: 1056 / 444; }
+    .p-ver .tiles { grid-template-columns: repeat(3, 1fr); row-gap: 14px; }
+    .p-cmp img { width: 100%; height: auto; }
+    .p-cmp .small { grid-template-columns: 1fr; }
+    .p-rec { grid-template-columns: 1fr; }
+    .run { font-size: 11px; }
+  }
+  @media (max-width: 480px) { .p-cast { grid-template-columns: 1fr; } }
+  @page { size: 1440px 860px; margin: 0; }
+  @media print {
+    html, body { background: #fff; }
+    .bar, .exp { display: none !important; }
+    .sheet { width: 1440px; height: 860px; aspect-ratio: auto; margin: 0; border-radius: 0; box-shadow: none; break-after: page; }
+  }
+</style>
+</head>
+<body>
+<nav class="bar" aria-label="Sections"><a href="#cover">Overview</a><a href="#cast">Cast + earn</a><a href="#v1">V1 Flat</a><a href="#v3">V3 Tag</a><a href="#compare">Compare</a><a href="#kept">Kept set</a><a href="#pick">Recommendation</a><span class="sep" aria-hidden="true"></span><a href="compare.jpg" download>compare.jpg</a></nav>
+
+<section class="sheet" id="cover">
+  <div class="run"><span>Brand system document</span><span>01</span><span>Plix · S62</span></div>
+  <div class="body">
+    <div class="left"><h1>Alternate<br>icons</h1><p class="lede">Earned app icons, each one the Tag sticker with a face and a mood. Two finishes of the same cast, flat sticker and bold Tag. Mikky kept 11, cut the gloss finish, and picked six to ship in v1, all earned. The main launcher icon never changes; these are what you can switch to in Settings › App icon once you’ve earned them.</p>
+      <div class="exp"><a class="primary" href="#pick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10m-4-4 4 4-4 4"/></svg>Jump to the pick</a><a href="compare.jpg">All 11 at 192 px</a><a href="compare-48.jpg">At 48 px</a></div></div>
+    <div class="right">
+      <div class="cols"><div><h4>The sticker is the character.</h4><h4>Built from</h4><ul><li>Logo B geometry: r 26, 45° peel, 4.5 gap</li><li>The peel becomes fringe, ear or slump</li><li>Blep’s tongue is the logo’s p</li></ul></div><div><h4>Rules</h4><ul><li>Earned, never sold, never taken back</li><li>Running totals only, no streaks</li><li>Token colours only, no animals</li></ul><h4>Reference</h4><ul><li>Pin 637189047324760157, Dribbble, creator not verified</li></ul></div></div>
+      <div class="panel cover-grid">
+        <a href="#v1" class="g1" aria-label="Version 1, flat sticker buddies"><img src="v1-flat/png/01-peek-512.png" alt=""><img src="v1-flat/png/02-blep-512.png" alt=""><img src="v1-flat/png/03-wink-512.png" alt=""><img src="v1-flat/png/04-dogear-512.png" alt=""><img src="v1-flat/png/05-chill-512.png" alt=""><img src="v1-flat/png/06-aww-512.png" alt=""></a>
+        <a href="#v3" class="g3" aria-label="Version 3, bold Tag colours"><img src="v3-tag/png/01-peek-512.png" alt=""><img src="v3-tag/png/02-blep-512.png" alt=""><img src="v3-tag/png/04-dogear-512.png" alt=""><img src="v3-tag/png/05-chill-512.png" alt=""><img src="v3-tag/png/06-aww-512.png" alt=""></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sheet" id="cast">
+  <div class="run"><span>Brand system document</span><span>02</span><span>Plix · S62</span></div>
+  <div class="body">
+    <div class="left"><h1>Cast +<br>earn</h1><p class="lede">Each face is earned by a running total that only goes up, so an icon can never be taken back. The ladder rewards three kinds of people: those who publish, those who share, and those who just scan for themselves.</p>
+      <div class="cols" style="margin-top:28px"><div><h4>Rejected</h4><ul><li>“Top 10”: rank can fall, and it rewards a handful of people at the top</li><li>Days in a row: that’s a streak</li></ul></div><div><h4>Open</h4><ul><li>PRD FR-PRF-06 says 1–2 earned icons. Six needs Mikky’s OK</li><li>Copy says “earned”, never “unlock”</li></ul></div></div></div>
+    <div class="right" style="grid-template-rows:1fr">
+      <div class="panel p-cast">
+        <figure><div class="trio"><img src="v1-flat/png/01-peek-512.png" alt="Peek, flat"><img src="v3-tag/png/01-peek-512.png" alt="Peek, Tag"></div><figcaption><b>Peek</b>Shy first post: the peel flips over one eye like a fringe.<i>First resource published</i></figcaption></figure>
+        <figure><div class="trio"><img src="v1-flat/png/02-blep-512.png" alt="Blep, flat"><img src="v3-tag/png/02-blep-512.png" alt="Blep, Tag"></div><figcaption><b>Blep</b>Its tongue is the logo’s p turned on its side, so it reads as :p.<i>Helped 5 students</i></figcaption></figure>
+        <figure><div class="trio"><img src="v1-flat/png/03-wink-512.png" alt="Wink, flat"></div><figcaption><b>Wink</b>Psst, passed it on. The wink is the send.<i>Sent 10 files to handles</i></figcaption></figure>
+        <figure><div class="trio"><img src="v1-flat/png/04-dogear-512.png" alt="Dog-ear, flat"><img src="v3-tag/png/04-dogear-512.png" alt="Dog-ear, Tag"></div><figcaption><b>Dog-ear</b>Well-used notes get dog-eared, so the folded corner is its ear.<i>10 resources published</i></figcaption></figure>
+        <figure><div class="trio"><img src="v1-flat/png/05-chill-512.png" alt="Chill, flat"><img src="v3-tag/png/05-chill-512.png" alt="Chill, Tag"></div><figcaption><b>Chill</b>Done a lot and unbothered about it. The bigger peel slumps.<i>100 pages scanned</i></figcaption></figure>
+        <figure><div class="trio"><img src="v1-flat/png/06-aww-512.png" alt="Aww, flat"><img src="v3-tag/png/06-aww-512.png" alt="Aww, Tag"></div><figcaption><b>Aww</b>The big one: pure gratitude. It’s the PRD’s own example.<i>Helped 100 students</i></figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VERSION SHEETS -->
+<section class="sheet" id="v1">
+  <div class="run"><span>Brand system document</span><span>03</span><span>V1 · Flat</span></div>
+  <div class="body">
+    <div class="left"><h1>Flat<br>sticker<br>buddies</h1><p class="lede">This is exactly the Sticker book illustration style: a Tag-colour sticker, a white die-cut edge and a flat Orchid 300 shadow on an Orchid 100 backing. No gradients. It matches every empty state and celebration in the app.</p>
+      <div class="exp"><a class="primary" href="downloads/plix-alt-icons-v1-flat.zip" download><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v8m-3.5-3.5L8 10l3.5-3.5M3 13h10"/></svg>SVG + PNG (ZIP)</a></div></div>
+    <div class="right">
+      <div class="cols"><div><h4>Most on-system.</h4><h4>Build</h4><ul><li>Fit to a 30 dp radius, 3 dp cut edge</li><li>Ground: Orchid 100</li><li>Stickers: Aqua, Butter, Coral, Sky, Sand, Apricot</li></ul></div><div><h4>Read at 48 px</h4><ul><li>Good on dark wallpapers</li><li>Softest on light ones: a pale ground</li></ul><h4>Tests</h4><ul><li>Click an icon for its mask test</li></ul></div></div>
+      <div class="panel p-ver">
+        <div class="tiles">
+          <div class="tile"><a href="v1-flat/png/01-peek-masks.png"><img src="v1-flat/png/01-peek-512.png" alt="Peek"><span class="cap">Peek</span></a></div>
+          <div class="tile"><a href="v1-flat/png/02-blep-masks.png"><img src="v1-flat/png/02-blep-512.png" alt="Blep"><span class="cap">Blep</span></a></div>
+          <div class="tile"><a href="v1-flat/png/03-wink-masks.png"><img src="v1-flat/png/03-wink-512.png" alt="Wink"><span class="cap">Wink</span></a></div>
+          <div class="tile"><a href="v1-flat/png/04-dogear-masks.png"><img src="v1-flat/png/04-dogear-512.png" alt="Dog-ear"><span class="cap">Dog-ear</span></a></div>
+          <div class="tile"><a href="v1-flat/png/05-chill-masks.png"><img src="v1-flat/png/05-chill-512.png" alt="Chill"><span class="cap">Chill</span></a></div>
+          <div class="tile"><a href="v1-flat/png/06-aww-masks.png"><img src="v1-flat/png/06-aww-512.png" alt="Aww"><span class="cap">Aww</span></a></div>
+        </div>
+        <div class="home"><img src="v1-flat/home-row.png" alt="Home-screen rows, light and dark: the main Plix icon followed by the six flat alternates"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="sheet" id="v3">
+  <div class="run"><span>Brand system document</span><span>04</span><span>V3 · Tag</span></div>
+  <div class="body">
+    <div class="left"><h1>Bold<br>Tag<br>colours</h1><p class="lede">One Tag colour fills the whole icon. The sticker is ink (white on the dark Tags), and the face is knocked out of it, just as the logo knocks out its p. That gives three colours, Tag, ink and white, and the punchiest read at 48 px.</p>
+      <div class="exp"><a class="primary" href="downloads/plix-alt-icons-v3-tag.zip" download><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v8m-3.5-3.5L8 10l3.5-3.5M3 13h10"/></svg>SVG + PNG (ZIP)</a></div></div>
+    <div class="right">
+      <div class="cols"><div><h4>Strongest small.</h4><h4>Build</h4><ul><li>Fit to a 32.5 dp radius, full safe zone</li><li>Aqua, Coral, Butter, Sand, Teal, Apricot</li><li>White sticker on Teal, Night, Cocoa</li><li>Cut by Mikky: Wink</li></ul></div><div><h4>Doubles as</h4><ul><li>“Your Tag colour”: any face × 10 grounds</li><li>Iris, Sky, Night skipped beside Orchid</li></ul><h4>Tests</h4><ul><li>Click an icon for its mask test</li></ul></div></div>
+      <div class="panel p-ver">
+        <div class="tiles">
+          <div class="tile"><a href="v3-tag/png/01-peek-masks.png"><img src="v3-tag/png/01-peek-512.png" alt="Peek"><span class="cap">Peek</span></a></div>
+          <div class="tile"><a href="v3-tag/png/02-blep-masks.png"><img src="v3-tag/png/02-blep-512.png" alt="Blep"><span class="cap">Blep</span></a></div>
+          <div class="tile"><a href="v3-tag/png/04-dogear-masks.png"><img src="v3-tag/png/04-dogear-512.png" alt="Dog-ear"><span class="cap">Dog-ear</span></a></div>
+          <div class="tile"><a href="v3-tag/png/05-chill-masks.png"><img src="v3-tag/png/05-chill-512.png" alt="Chill"><span class="cap">Chill</span></a></div>
+          <div class="tile"><a href="v3-tag/png/06-aww-masks.png"><img src="v3-tag/png/06-aww-512.png" alt="Aww"><span class="cap">Aww</span></a></div>
+        </div>
+        <div class="home"><img src="v3-tag/home-row.png" alt="Home-screen rows, light and dark: the main Plix icon followed by the six Tag-colour alternates"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sheet" id="compare">
+  <div class="run"><span>Brand system document</span><span>05</span><span>Side by side</span></div>
+  <div class="body">
+    <div class="left"><h1>Side<br>by side</h1><p class="lede">The kept 11 next to the real main icon. The gap is V3 Wink, which Mikky cut. The soft-gloss finish was cut entirely; its files are in <code>_cut/</code>. Self-scored out of 10 against the pin’s craft.</p>
+      <table class="score" style="margin-top:22px">
+        <thead><tr><th></th><th>Personality</th><th>One read</th><th>48 px</th><th>On brand</th></tr></thead>
+        <tbody>
+          <tr><th>V1 Flat</th><td class="n">8</td><td class="n">8</td><td class="n">7</td><td class="n">9</td></tr>
+          <tr><th>V3 Tag</th><td class="n">8</td><td class="n">9</td><td class="n">9</td><td class="n">8</td></tr>
+        </tbody>
+      </table>
+      <p class="cap" style="margin-top:10px">Self-scored after 3 rounds. Weakest single icon: Peek (the fold has to read as a fringe).</p>
+    </div>
+    <div class="right" style="grid-template-rows:1fr">
+      <div class="panel p-cmp">
+        <div><img src="compare.jpg" alt="The 11 kept alternates at 192 px in two rows, each row led by the main Plix icon"></div>
+        <div class="small"><img src="compare-48.jpg" alt="The 11 kept alternates at 48 px on light and dark grounds"><p class="cap" style="margin:0">At 48 px on light and dark grounds: V3 holds up best, and V1 goes soft on light wallpapers.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sheet" id="kept">
+  <div class="run"><span>Brand system document</span><span>06</span><span>Kept set</span></div>
+  <div class="body">
+    <div class="left"><h1>Kept<br>set</h1><p class="lede">The 11 Mikky kept, with the main icon, on a home screen in light and dark. All of them are earned. There are four running totals: on each one the <b>Tag</b> face comes first (the boldest read) and the <b>Flat</b> face is the next rung. Nothing is ever taken back.</p>
+      <div class="panel kept-img"><img src="kept-set.png" alt="Main Plix icon and the 11 kept alternates in a 4 by 3 home-screen grid, on light and dark wallpapers. A dot marks the six that ship in v1"></div>
+      <p class="cap" style="margin-top:8px">The dot marks the 6 that ship in v1. Thresholds as proposed and approved. Revisit them against real totals after launch.</p></div>
+    <div class="right" style="grid-template-rows:1fr">
+      <div class="panel ladder"><table class="score lad"><thead><tr><th></th><th>Icon</th><th>At</th><th>Running total</th><th>Ships</th></tr></thead><tbody><tr class=v1><td><img src="v3-tag/png/01-peek-512.png" alt=""></td><th>Peek <span>Tag</span></th><td class="n">1</td><td>resources published</td><td>v1</td></tr><tr><td><img src="v1-flat/png/01-peek-512.png" alt=""></td><th>Peek <span>Flat</span></th><td class="n">3</td><td>resources published</td><td>Later</td></tr><tr class=v1><td><img src="v3-tag/png/04-dogear-512.png" alt=""></td><th>Dog-ear <span>Tag</span></th><td class="n">10</td><td>resources published</td><td>v1</td></tr><tr><td><img src="v1-flat/png/04-dogear-512.png" alt=""></td><th>Dog-ear <span>Flat</span></th><td class="n">25</td><td>resources published</td><td>Later</td></tr><tr class=v1><td><img src="v3-tag/png/02-blep-512.png" alt=""></td><th>Blep <span>Tag</span></th><td class="n">5</td><td>students helped</td><td>v1</td></tr><tr><td><img src="v1-flat/png/02-blep-512.png" alt=""></td><th>Blep <span>Flat</span></th><td class="n">25</td><td>students helped</td><td>Later</td></tr><tr class=v1><td><img src="v3-tag/png/06-aww-512.png" alt=""></td><th>Aww <span>Tag</span></th><td class="n">100</td><td>students helped</td><td>v1</td></tr><tr><td><img src="v1-flat/png/06-aww-512.png" alt=""></td><th>Aww <span>Flat</span></th><td class="n">250</td><td>students helped</td><td>Later</td></tr><tr class=v1><td><img src="v1-flat/png/03-wink-512.png" alt=""></td><th>Wink <span>Flat</span></th><td class="n">5</td><td>files sent to handles</td><td>v1</td></tr><tr class=v1><td><img src="v3-tag/png/05-chill-512.png" alt=""></td><th>Chill <span>Tag</span></th><td class="n">100</td><td>pages scanned</td><td>v1</td></tr><tr><td><img src="v1-flat/png/05-chill-512.png" alt=""></td><th>Chill <span>Flat</span></th><td class="n">500</td><td>pages scanned</td><td>Later</td></tr></tbody></table></div>
+    </div>
+  </div>
+</section>
+
+<section class="sheet" id="pick">
+  <div class="run"><span>Brand system document</span><span>07</span><span>Ship six</span></div>
+  <div class="body">
+    <div class="left"><p class="picked">Picked by Mikky · 2026-11-04</p><h1>Ship<br>six</h1><p class="lede">V1 ships the first rung of every ladder, all earned: five Tag faces and Flat Wink. The other five are Flat rungs that come later, so there’s always a next face to earn. PRD FR-PRF-06 is updated to match.</p>
+      <div class="cols" style="margin-top:28px"><div><h4>v1 (6)</h4><ul><li>Peek Tag · 1 published</li><li>Blep Tag · helped 5</li><li>Wink Flat · 5 sent</li><li>Dog-ear Tag · 10 published</li><li>Chill Tag · 100 pages</li><li>Aww Tag · helped 100</li></ul></div><div><h4>Later (5)</h4><ul><li>Peek Flat · 3 published</li><li>Dog-ear Flat · 25 published</li><li>Blep Flat · helped 25</li><li>Aww Flat · helped 250</li><li>Chill Flat · 500 pages</li></ul></div></div></div>
+    <div class="right" style="grid-template-rows:1fr">
+      <div class="panel p-rec">
+        <div class="hero"><img src="v3-tag/png/02-blep-512.png" alt="Blep, Tag"><img src="v1-flat/png/03-wink-512.png" alt="Wink, Flat"><img src="v3-tag/png/06-aww-512.png" alt="Aww, Tag"><img src="v3-tag/png/04-dogear-512.png" alt="Dog-ear, Tag"><img src="v3-tag/png/05-chill-512.png" alt="Chill, Tag"><img src="v3-tag/png/01-peek-512.png" alt="Peek, Tag"></div>
+        <div class="notes">
+          <h3>Push it further</h3>
+          <p><b>Wear your Tag.</b> Later, any earned Tag-finish face could come in your own Tag colour, from one template. It makes the icon about the person.</p>
+          <h3>Decided</h3>
+          <p>Six earned icons in v1 (FR-PRF-06 updated), thresholds as proposed, and no gloss finish at all.</p>
+          <h3>Before it ships</h3>
+          <p>Test it on a real launcher (Pixel and One UI masks). V1 and V3 are plain flat fills, so they convert cleanly to VectorDrawable. The themed (monochrome) layer stays the shared logo one.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</body>
+</html>

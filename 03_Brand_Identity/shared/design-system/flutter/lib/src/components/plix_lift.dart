@@ -45,7 +45,7 @@ class _PlixLiftState extends State<PlixLift> {
     Matrix4 m = Matrix4.identity();
     if (!reduce) {
       if (_down) {
-        m = Matrix4.translationValues(0, PlixPress.translateY, 0)..scale(PlixPress.scaleX, PlixPress.scaleY, 1);
+        m = Matrix4.translationValues(0, PlixPress.translateY, 0)..scaleByDouble(PlixPress.scaleX, PlixPress.scaleY, 1, 1);
       } else if (_hover) {
         m = Matrix4.translationValues(0, PlixPress.hoverTranslateY, 0);
       }

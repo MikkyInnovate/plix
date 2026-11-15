@@ -449,7 +449,20 @@ class PlixTheme extends ThemeExtension<PlixTheme> {
       selectedBorder: Color.lerp(selectedBorder, other.selectedBorder, t)!,
     );
   }
+
+  // Convenience aliases for screens and components
+  Color get ground => background;
+  Color get canvas => surfaceContainerLow;
+  Color get cardBg => surface;
+  Color get primary => brand;
+  Color get onPrimary => onBrand;
+  Color get primaryContainer => surfaceContainer;
+  Color get hairline => line;
+  Color get error => const Color(0xFFBA1A1A);
+  Color get searchBorder => fieldBorder;
 }
+
+typedef PlixThemeData = PlixTheme;
 
 /// Button styles the theme can't express: FilledButton.tonal shares filledButtonTheme (so it would inherit the
 /// primary fill and the rim), and Material has no danger button. Use them with FilledButton.tonal / FilledButton.
