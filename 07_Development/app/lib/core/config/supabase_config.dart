@@ -14,6 +14,16 @@ abstract final class SupabaseConfig {
     defaultValue: 'sb_publishable_domFKa3HVnKVwzRr5J5SGA_ACGNpTfX',
   );
 
+  static const String googleWebClientId = String.fromEnvironment(
+    'GOOGLE_WEB_CLIENT_ID',
+    defaultValue: '1078178007294-ihasld6og65b0sa08jlpd92tr6qda277.apps.googleusercontent.com',
+  );
+
+  static const String googleIosClientId = String.fromEnvironment(
+    'GOOGLE_IOS_CLIENT_ID',
+    defaultValue: '1078178007294-tb4kj8n9edmtgvu1leoas6gpn5cc5n1b.apps.googleusercontent.com',
+  );
+
   static SupabaseClient get client => Supabase.instance.client;
 
   /// Initializes Supabase safely with fallback handling.

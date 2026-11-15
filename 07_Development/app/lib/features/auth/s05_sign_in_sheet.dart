@@ -190,12 +190,13 @@ class _S05SignInSheetState extends State<S05SignInSheet> {
     });
 
     try {
-      const webClientId = String.fromEnvironment('GOOGLE_WEB_CLIENT_ID', defaultValue: '');
-      const iosClientId = String.fromEnvironment('GOOGLE_IOS_CLIENT_ID', defaultValue: '');
-
+      // With GIDClientID and GIDServerClientID configured in Info.plist (iOS)
+      // and Android SHA-1 + package name configured in Google Cloud Console,
+      // no platform checks are needed in Dart initialization:
+      // iOS automatically picks up its client ID from Info.plist, and serverClientId
+      // provides the audience for Supabase to verify the Google ID token.
       final GoogleSignIn googleSignIn = GoogleSignIn(
-        clientId: iosClientId.isNotEmpty ? iosClientId : null,
-        serverClientId: webClientId.isNotEmpty ? webClientId : null,
+        serverClientId: SupabaseConfig.googleWebClientId,
         scopes: ['email', 'profile'],
       );
 
