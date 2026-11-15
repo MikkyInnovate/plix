@@ -202,10 +202,13 @@ class _CourseClusterCardState extends State<CourseClusterCard>
         ),
         const SizedBox(height: 2),
         Text(
-          '${widget.item.resourcesCount} resources',
+          widget.item.resourcesCount > 0
+              ? '${widget.item.resourcesCount} resources'
+              : 'Coming soon',
           style: TextStyle(
             fontSize: 13,
             color: countColor,
+            fontWeight: widget.item.resourcesCount > 0 ? FontWeight.normal : FontWeight.w600,
           ),
         ),
       ],
@@ -243,10 +246,13 @@ class _CourseClusterCardState extends State<CourseClusterCard>
               ),
               const SizedBox(height: 2),
               Text(
-                '${widget.item.resourcesCount} resources',
+                widget.item.resourcesCount > 0
+                    ? '${widget.item.resourcesCount} resources'
+                    : 'Coming soon',
                 style: TextStyle(
                   fontSize: 12,
                   color: countColor,
+                  fontWeight: widget.item.resourcesCount > 0 ? FontWeight.normal : FontWeight.w600,
                 ),
               ),
             ],

@@ -3,7 +3,6 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
-import '../../data/mock_data.dart';
 import '../../data/models/models.dart';
 
 /// S51 · How points work (Images 3, 4, 5, 6 from prototype)
@@ -26,12 +25,12 @@ class _S51HowPointsWorkScreenState extends State<S51HowPointsWorkScreen> with Si
   @override
   void initState() {
     super.initState();
-    _openers = [
-      MockData.people['tolu'] ?? const PlixProfile(handle: '@tolu', emoji: '🐝', colorId: 'butter'),
-      MockData.people['ade'] ?? const PlixProfile(handle: '@ade', emoji: '🍊', colorId: 'coral'),
-      MockData.people['kemi'] ?? const PlixProfile(handle: '@kemi', emoji: '🧪', colorId: 'teal'),
-      MockData.people['chidi'] ?? const PlixProfile(handle: '@chidi', emoji: '🐢', colorId: 'aqua'),
-      MockData.people['wanjiru'] ?? const PlixProfile(handle: '@wanjiru', emoji: '🎻', colorId: 'iris'),
+    _openers = const [
+      PlixProfile(handle: '@tolu', emoji: '🐝', colorId: 'butter'),
+      PlixProfile(handle: '@ade', emoji: '🍊', colorId: 'coral'),
+      PlixProfile(handle: '@kemi', emoji: '🧪', colorId: 'teal'),
+      PlixProfile(handle: '@chidi', emoji: '🐢', colorId: 'aqua'),
+      PlixProfile(handle: '@wanjiru', emoji: '🎻', colorId: 'iris'),
     ];
 
     _meterAnim = AnimationController(

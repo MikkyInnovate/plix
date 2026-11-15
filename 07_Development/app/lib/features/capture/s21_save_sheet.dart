@@ -174,20 +174,22 @@ class _S21SaveSheetState extends State<S21SaveSheet> {
                 border: Border.all(color: px.hairline),
                 borderRadius: BorderRadius.circular(PlixRadius.small),
               ),
-              child: ListView.builder(
-                shrinkWrap: true,
-                itemCount: docs.length,
-                itemBuilder: (context, index) {
-                  final d = docs[index];
-                  return RadioListTile<String>(
-                    title: Text(d.title),
-                    subtitle: Text('${d.pages} pages currently'),
-                    value: d.id,
-                    groupValue: _selectedExistingDocId,
-                    onChanged: (val) => setState(() => _selectedExistingDocId = val),
-                    activeColor: px.primary,
-                  );
-                },
+              child: RadioGroup<String>(
+                groupValue: _selectedExistingDocId,
+                onChanged: (val) => setState(() => _selectedExistingDocId = val),
+                child: ListView.builder(
+                  shrinkWrap: true,
+                  itemCount: docs.length,
+                  itemBuilder: (context, index) {
+                    final d = docs[index];
+                    return RadioListTile<String>(
+                      title: Text(d.title),
+                      subtitle: Text('${d.pages} pages currently'),
+                      value: d.id,
+                      activeColor: px.primary,
+                    );
+                  },
+                ),
               ),
             ),
           ],

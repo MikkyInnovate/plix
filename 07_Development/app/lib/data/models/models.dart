@@ -293,8 +293,12 @@ class PlixUniversity {
     required this.city,
     required this.country,
     this.aliases = const [],
+    this.id = '',
+    this.slug = '',
   });
 
+  final String id;
+  final String slug;
   final String name;
   final String short;
   final String city;
@@ -303,6 +307,143 @@ class PlixUniversity {
 
   String get displayName => short.isNotEmpty ? '$name ($short)' : name;
   String get subtitle => [short.isNotEmpty ? short : null, city, country].whereType<String>().join(' · ');
+}
+
+/// A faculty or college inside an institution.
+@immutable
+class PlixFaculty {
+  const PlixFaculty({
+    required this.id,
+    required this.institutionId,
+    required this.name,
+  });
+
+  final String id;
+  final String institutionId;
+  final String name;
+
+  factory PlixFaculty.fromJson(Map<String, dynamic> json) => PlixFaculty(
+    id: json['id'] as String? ?? '',
+    institutionId: json['institution_id'] as String? ?? '',
+    name: json['name'] as String? ?? '',
+  );
+
+  Map<String, dynamic> toJson() => {
+    'id': id,
+    'institution_id': institutionId,
+    'name': name,
+  };
+}
+
+/// A department inside an institution/faculty.
+@immutable
+class PlixDepartment {
+  const PlixDepartment({
+    required this.id,
+    required this.institutionId,
+    required this.facultyId,
+    required this.name,
+    this.hasCourses = false,
+  });
+
+  final String id;
+  final String institutionId;
+  final String facultyId;
+  final String name;
+  final bool hasCourses;
+
+  factory PlixDepartment.fromJson(Map<String, dynamic> json) => PlixDepartment(
+    id: json['id'] as String? ?? '',
+    institutionId: json['institution_id'] as String? ?? '',
+    facultyId: json['faculty_id'] as String? ?? '',
+    name: json['name'] as String? ?? '',
+    hasCourses: json['has_courses'] as bool? ?? false,
+  );
+
+  Map<String, dynamic> toJson() => {
+    'id': id,
+    'institution_id': institutionId,
+    'faculty_id': facultyId,
+    'name': name,
+    'has_courses': hasCourses,
+  };
+}
+
+/// A course from the university course catalogue.
+@immutable
+class PlixCatalogueCourse {
+  const PlixCatalogueCourse({
+    required this.id,
+    required this.institutionId,
+    required this.departmentId,
+    this.programmeId,
+    required this.level,
+    this.semester,
+    required this.code,
+    required this.title,
+    this.units,
+    this.status,
+    this.resourcesCount = 0,
+    this.resources = const [],
+  });
+
+  final String id;
+  final String institutionId;
+  final String departmentId;
+  final String? programmeId;
+  final String level; // e.g. "100", "200", "300", "400", "500"
+  final String? semester; // e.g. "1", "2"
+  final String code; // e.g. "CSC 301"
+  final String title; // e.g. "Data Structures"
+  final String? units;
+  final String? status;
+  final int resourcesCount;
+  final List<PlixResource> resources;
+
+  bool get hasFiles => resourcesCount > 0;
+
+  factory PlixCatalogueCourse.fromJson(Map<String, dynamic> json) => PlixCatalogueCourse(
+    id: json['id'] as String? ?? '',
+    institutionId: json['institution_id'] as String? ?? '',
+    departmentId: json['department_id'] as String? ?? '',
+    programmeId: json['programme_id'] as String?,
+    level: json['level'] as String? ?? '',
+    semester: json['semester']?.toString(),
+    code: json['code'] as String? ?? json['code_display'] as String? ?? '',
+    title: json['title'] as String? ?? '',
+    units: json['units']?.toString(),
+    status: json['status'] as String?,
+  );
+
+  CourseClusterItem toClusterItem() {
+    return CourseClusterItem(
+      code: code,
+      title: title,
+      resourcesCount: resourcesCount,
+      stickerAsset: _pickSticker(code),
+      resources: resources,
+    );
+  }
+
+  static String _pickSticker(String code) {
+    final norm = code.toUpperCase().replaceAll(' ', '');
+    if (norm.startsWith('CSC') || norm.startsWith('CPE') || norm.startsWith('EEE') || norm.startsWith('SEN')) {
+      return 'assets/images/illustrations/subjects/tech.svg';
+    }
+    if (norm.startsWith('STA') || norm.startsWith('MTH')) {
+      return 'assets/images/illustrations/subjects/stats.svg';
+    }
+    if (norm.startsWith('ECO') || norm.startsWith('ACC') || norm.startsWith('BUS')) {
+      return 'assets/images/illustrations/subjects/econ.svg';
+    }
+    if (norm.startsWith('CHM') || norm.startsWith('BCH')) {
+      return 'assets/images/illustrations/subjects/chem.svg';
+    }
+    if (norm.startsWith('MCB') || norm.startsWith('BIO') || norm.startsWith('ZOO')) {
+      return 'assets/images/illustrations/subjects/microbio.svg';
+    }
+    return 'assets/images/illustrations/subjects/book.svg';
+  }
 }
 
 /// A folder in Library.

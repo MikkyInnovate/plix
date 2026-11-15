@@ -1,19 +1,21 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:plix_design_system/plix_design_system.dart';
 
+import '../../core/config/supabase_config.dart';
 import '../../core/session.dart';
-import '../../data/mock_data.dart';
 import '../../data/models/models.dart';
 import 'widgets/plix_material_card.dart';
 
-/// S31 · Search Results (matching Image 5 from prototype).
+/// S31 · Search Results.
+/// Searches live granted resources and catalogue courses matching the query.
 class S31ResultsScreen extends StatefulWidget {
   const S31ResultsScreen({
     super.key,
     required this.session,
-    this.initialQuery = 'MTH 101',
+    this.initialQuery = '',
   });
 
   final AppSession session;
@@ -30,22 +32,73 @@ class _S31ResultsScreenState extends State<S31ResultsScreen> {
   String? _selectedCourse;
   String? _selectedYear;
 
+  List<PlixResource> _liveResults = [];
+  bool _loading = false;
+
   @override
   void initState() {
     super.initState();
     _query = widget.initialQuery;
     _controller = TextEditingController(text: _query);
     _controller.addListener(() {
-      setState(() {
-        _query = _controller.text.trim();
-      });
+      final text = _controller.text.trim();
+      if (text != _query) {
+        setState(() => _query = text);
+        _performSearch();
+      }
     });
+    _performSearch();
   }
 
   @override
   void dispose() {
     _controller.dispose();
     super.dispose();
+  }
+
+  Future<void> _performSearch() async {
+    setState(() => _loading = true);
+    try {
+      var query = SupabaseConfig.client
+          .from('resources')
+          .select('id, title, type, course_code_display, page_count, size_bytes, thumb_path, published_at')
+          .eq('status', 'live')
+          .eq('permission', 'granted');
+
+      if (_query.isNotEmpty) {
+        query = query.ilike('title', '%$_query%');
+      }
+
+      final res = await query.limit(20);
+      final list = (res as List).map((row) {
+        final r = row as Map<String, dynamic>;
+        return PlixResource(
+          id: r['id'] as String? ?? '',
+          title: r['title'] as String? ?? 'Study Document',
+          type: r['type'] as String? ?? 'past_questions',
+          university: widget.session.chosenUniversity,
+          mb: ((r['size_bytes'] as int? ?? 1048576) / (1024 * 1024)),
+          pages: r['page_count'] as int? ?? 1,
+          by: const PlixProfile(handle: '@plix', emoji: '📚', colorId: 'iris'),
+          courseCode: r['course_code_display'] as String? ?? '',
+          status: 'live',
+        );
+      }).toList();
+
+      if (mounted) {
+        setState(() {
+          _liveResults = list;
+          _loading = false;
+        });
+      }
+    } catch (_) {
+      if (mounted) {
+        setState(() {
+          _liveResults = [];
+          _loading = false;
+        });
+      }
+    }
   }
 
   void _showFilterMenu(String title, List<String> options, String? selected, ValueChanged<String?> onSelect) {
@@ -95,87 +148,6 @@ class _S31ResultsScreenState extends State<S31ResultsScreen> {
   Widget build(BuildContext context) {
     final px = PlixTheme.of(context);
 
-    // Search results tailored for MTH 101 per Image 5
-    final List<PlixResource> directResults = [
-      PlixResource(
-        id: 'mth101-summary',
-        title: 'MTH 101 sets and logic summary',
-        type: 'Study materials',
-        university: 'UNILAG',
-        mb: 1.2,
-        pages: 4,
-        by: MockData.people['ade']!,
-        courseCode: 'MTH 101',
-        helped: 312,
-        subject: 'Mathematics',
-      ),
-    ];
-
-    final List<PlixResource> otherSchoolResults = [
-      PlixResource(
-        id: 'r1',
-        title: 'MTH 101 past questions 2015–2023',
-        type: 'Past questions',
-        university: 'UNILAG',
-        mb: 2.1,
-        pages: 18,
-        by: MockData.people['tolu']!,
-        courseCode: 'MTH 101',
-        helped: 312,
-        subject: 'Mathematics',
-      ),
-      PlixResource(
-        id: 'mth101-notes',
-        title: 'MTH 101 lecture notes, weeks 1–6',
-        type: 'Lecture notes',
-        university: 'University of Ghana',
-        mb: 3.4,
-        pages: 34,
-        by: MockData.people['kwame']!,
-        courseCode: 'MTH 101',
-        helped: 120,
-        subject: 'Mathematics',
-      ),
-      PlixResource(
-        id: 'r14',
-        title: 'MTH 101 tutorial sheet 3 solutions',
-        type: 'Lecture notes',
-        university: 'UNILAG',
-        mb: 0.8,
-        pages: 6,
-        by: MockData.people['tolu']!,
-        courseCode: 'MTH 101',
-        helped: 84,
-        subject: 'Mathematics',
-      ),
-      PlixResource(
-        id: 'mth101-pq2',
-        title: 'MTH 101 past questions 2019–2023',
-        type: 'Past questions',
-        university: 'OAU',
-        mb: 1.8,
-        pages: 15,
-        by: MockData.people['kemi']!,
-        courseCode: 'MTH 101',
-        helped: 190,
-        subject: 'Mathematics',
-      ),
-      PlixResource(
-        id: 'r6',
-        title: 'MTH 102 calculus worked examples',
-        type: 'Lecture notes',
-        university: 'University of Ghana',
-        mb: 3.0,
-        pages: 26,
-        by: MockData.people['kwame']!,
-        courseCode: 'MTH 102',
-        helped: 155,
-        subject: 'Mathematics',
-      ),
-    ];
-
-    final totalCount = directResults.length + otherSchoolResults.length;
-
     return Scaffold(
       backgroundColor: px.ground,
       appBar: AppBar(
@@ -194,7 +166,7 @@ class _S31ResultsScreenState extends State<S31ResultsScreen> {
           padding: const EdgeInsets.symmetric(horizontal: 14),
           child: Row(
             children: [
-              Icon(PhosphorIconsRegular.magnifyingGlass, color: const Color(0xFF767676), size: 20),
+              const Icon(PhosphorIconsRegular.magnifyingGlass, color: Color(0xFF767676), size: 20),
               const SizedBox(width: 10),
               Expanded(
                 child: TextField(
@@ -219,61 +191,68 @@ class _S31ResultsScreenState extends State<S31ResultsScreen> {
       ),
       body: SafeArea(
         bottom: false,
-        child: ListView(
-          padding: const EdgeInsets.fromLTRB(20, 8, 20, 140),
-          children: [
-            // Filter pills row: Type ⌵, Course ⌵, Year ⌵
-            Row(
-              children: [
-                _buildFilterPill('Type', _selectedType, ['Lecture notes', 'Past questions', 'Study materials'], (v) => setState(() => _selectedType = v)),
-                const SizedBox(width: 8),
-                _buildFilterPill('Course', _selectedCourse, ['MTH 101', 'STA 301', 'CSC 301', 'ECO 301'], (v) => setState(() => _selectedCourse = v)),
-                const SizedBox(width: 8),
-                _buildFilterPill('Year', _selectedYear, ['2026', '2025', '2024', '2023'], (v) => setState(() => _selectedYear = v)),
-              ],
-            ),
-            const SizedBox(height: 14),
+        child: _loading
+            ? const Center(child: CircularProgressIndicator())
+            : ListView(
+                padding: const EdgeInsets.fromLTRB(20, 8, 20, 140),
+                children: [
+                  // Filter pills row: Type ⌵, Course ⌵, Year ⌵
+                  Row(
+                    children: [
+                      _buildFilterPill('Type', _selectedType, ['Lecture notes', 'Past questions', 'Study materials'], (v) => setState(() => _selectedType = v)),
+                      const SizedBox(width: 8),
+                      _buildFilterPill('Course', _selectedCourse, ['MTH 101', 'STA 301', 'CSC 301', 'EEE 301'], (v) => setState(() => _selectedCourse = v)),
+                      const SizedBox(width: 8),
+                      _buildFilterPill('Year', _selectedYear, ['2026', '2025', '2024', '2023'], (v) => setState(() => _selectedYear = v)),
+                    ],
+                  ),
+                  const SizedBox(height: 14),
 
-            // Results count: "6 results"
-            Text(
-              '$totalCount results',
-              style: TextStyle(
-                fontSize: 14,
-                fontWeight: FontWeight.w600,
-                color: px.inkMuted,
-              ),
-            ),
-            const SizedBox(height: 14),
+                  Text(
+                    '${_liveResults.length} results',
+                    style: TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w600,
+                      color: px.inkMuted,
+                    ),
+                  ),
+                  const SizedBox(height: 14),
 
-            // Top results
-            ...directResults.map(
-              (res) => PlixMaterialCard(
-                resource: res,
-                onTap: () => context.push('/explore/r/${res.id}'),
+                  if (_liveResults.isEmpty)
+                    Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 40),
+                      child: Center(
+                        child: Column(
+                          children: [
+                            SvgPicture.asset(
+                              'assets/images/illustrations/s03-looking-for.svg',
+                              width: 110,
+                              height: 110,
+                            ),
+                            const SizedBox(height: 16),
+                            Text(
+                              _query.isNotEmpty ? 'No results found for "$_query"' : 'No public files yet',
+                              style: TextStyle(fontWeight: FontWeight.w700, fontSize: 16, color: px.ink),
+                            ),
+                            const SizedBox(height: 6),
+                            Text(
+                              'Files from verified sources will appear here as soon as permissions are granted.',
+                              textAlign: TextAlign.center,
+                              style: TextStyle(fontSize: 13, color: px.inkMuted),
+                            ),
+                          ],
+                        ),
+                      ),
+                    )
+                  else
+                    ..._liveResults.map(
+                      (res) => PlixMaterialCard(
+                        resource: res,
+                        onTap: () => context.push('/explore/r/${res.id}'),
+                      ),
+                    ),
+                ],
               ),
-            ),
-
-            const SizedBox(height: 12),
-            // "From other schools" header
-            Text(
-              'From other schools',
-              style: TextStyle(
-                fontSize: 15,
-                fontWeight: FontWeight.w600,
-                color: px.inkMuted,
-              ),
-            ),
-            const SizedBox(height: 14),
-
-            // From other schools items
-            ...otherSchoolResults.map(
-              (res) => PlixMaterialCard(
-                resource: res,
-                onTap: () => context.push('/explore/r/${res.id}'),
-              ),
-            ),
-          ],
-        ),
       ),
     );
   }
@@ -305,7 +284,7 @@ class _S31ResultsScreenState extends State<S31ResultsScreen> {
             Text(
               displayText,
               style: TextStyle(
-                fontSize: 14,
+                fontSize: 13,
                 fontWeight: isFiltered ? FontWeight.w700 : FontWeight.w500,
                 color: isFiltered ? const Color(0xFFB04FA8) : const Color(0xFF1A1A1A),
               ),
@@ -314,7 +293,7 @@ class _S31ResultsScreenState extends State<S31ResultsScreen> {
             Icon(
               PhosphorIconsRegular.caretDown,
               size: 14,
-              color: isFiltered ? const Color(0xFFB04FA8) : const Color(0xFF5C5C5C),
+              color: isFiltered ? const Color(0xFFB04FA8) : const Color(0xFF767676),
             ),
           ],
         ),

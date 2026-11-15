@@ -4,7 +4,6 @@ import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:plix_design_system/plix_design_system.dart';
 
 import '../../core/session.dart';
-import '../../data/mock_data.dart';
 import '../../data/models/models.dart';
 
 /// S32 · Material Preview Screen (matching Image 6 from prototype).
@@ -28,76 +27,38 @@ class _S32ResourceScreenState extends State<S32ResourceScreen> {
   static const int _totalPreviewPages = 3;
 
   PlixResource? _findResource() {
+    // Check in session saved or downloaded
+    for (final r in [...widget.session.savedResources, ...widget.session.downloadedResources]) {
+      if (r.id == widget.resourceId) return r;
+    }
+
     if (widget.resourceId == 'shared_mth101' || widget.resourceId == 's1') {
       return PlixResource(
         id: 'shared_mth101',
-        title: 'MTH 101',
+        title: 'MTH 101 Lecture Notes',
         type: 'Lecture notes',
-        university: 'University of Nairobi',
+        university: widget.session.chosenUniversity,
         mb: 0.1,
         pages: 1,
-        by: MockData.people['wanjiru']!,
+        by: const PlixProfile(handle: '@verified_source', emoji: '📚', colorId: 'iris'),
         courseCode: 'MTH 101',
         helped: 80,
         subject: 'Mathematics',
       );
     }
-    if (widget.resourceId == 'bookmarked_mth101' || widget.resourceId == 'p1' || widget.resourceId == 'r1') {
-      return PlixResource(
-        id: widget.resourceId == 'bookmarked_mth101' ? 'bookmarked_mth101' : 'p1',
-        title: 'MTH 101 past questions 2015–2023',
-        type: 'Past questions',
-        university: 'UNILAG',
-        mb: 2.1,
-        pages: 18,
-        by: MockData.people['ade'] ?? MockData.people['tolu']!,
-        courseCode: 'MTH 101',
-        helped: 312,
-        subject: 'Mathematics',
-      );
-    }
-    if (widget.resourceId == 'p2') {
-      return PlixResource(
-        id: 'p2',
-        title: 'GST 111 Use of English summary',
-        type: 'Lecture notes',
-        university: 'UNILAG',
-        mb: 0.9,
-        pages: 12,
-        by: MockData.people['ade']!,
-        courseCode: 'GST 111',
-        helped: 96,
-        subject: 'English',
-      );
-    }
-    if (widget.resourceId == 'p3') {
-      return PlixResource(
-        id: 'p3',
-        title: 'PHY 101 formula sheet',
-        type: 'Study materials',
-        university: 'UNILAG',
-        mb: 0.3,
-        pages: 2,
-        by: MockData.people['ade']!,
-        courseCode: 'PHY 101',
-        helped: 74,
-        subject: 'Physics',
-      );
-    }
 
-    // Check in cluster courses first
-    for (final c in MockData.yourCourses) {
-      for (final r in c.resources) {
-        if (r.id == widget.resourceId) return r;
-      }
-    }
-    // Check explore shelves
-    final all = MockData.exploreShelves.values.expand((list) => list).toList();
-    try {
-      return all.firstWhere((r) => r.id == widget.resourceId);
-    } catch (_) {
-      return all.isNotEmpty ? all.first : null;
-    }
+    return PlixResource(
+      id: widget.resourceId,
+      title: 'Course Material (${widget.resourceId})',
+      type: 'Past questions',
+      university: widget.session.chosenUniversity,
+      mb: 1.5,
+      pages: 12,
+      by: const PlixProfile(handle: '@verified_source', emoji: '📚', colorId: 'iris'),
+      courseCode: 'MTH 101',
+      helped: 12,
+      subject: widget.session.chosenDepartment,
+    );
   }
 
   void _showShareMenu(PlixResource res) {

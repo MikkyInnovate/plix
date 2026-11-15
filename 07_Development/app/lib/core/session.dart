@@ -3,7 +3,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'config/supabase_config.dart';
-import '../data/mock_data.dart';
 import '../data/models/models.dart';
 
 /// Why the sign-in sheet (S05) is showing. FR-ONB-06: publish, back up,
@@ -27,8 +26,23 @@ class AppSession extends ChangeNotifier {
   List<String> _chosenLookingFor = [];
   List<String> get chosenLookingFor => _chosenLookingFor;
 
-  String _chosenUniversity = '';
+  String _chosenUniversity = 'Obafemi Awolowo University';
   String get chosenUniversity => _chosenUniversity;
+
+  String _chosenInstitutionId = '1866e60a-bbaa-545f-b905-d0d32c651d45';
+  String get chosenInstitutionId => _chosenInstitutionId;
+
+  String _chosenFaculty = 'Faculty of Technology';
+  String get chosenFaculty => _chosenFaculty;
+
+  String _chosenFacultyId = 'b092a05d-4c74-5235-ba94-c900aaa9523e';
+  String get chosenFacultyId => _chosenFacultyId;
+
+  String _chosenDepartment = 'Electronic and Electrical Engineering';
+  String get chosenDepartment => _chosenDepartment;
+
+  String _chosenDepartmentId = '749d4dcc-3ede-5501-86ec-284289627802';
+  String get chosenDepartmentId => _chosenDepartmentId;
 
   String _chosenLevel = 'Part 3';
   String get chosenLevel => _chosenLevel;
@@ -71,20 +85,20 @@ class AppSession extends ChangeNotifier {
   List<PlixSharedItem> _sharedItems = [];
   List<PlixSharedItem> get sharedItems => _sharedItems;
 
-  int _libraryBadge = 3;
+  int _libraryBadge = 0;
   int get libraryBadge => _libraryBadge;
 
   bool _hasStatusChange = false;
   bool get hasStatusChange => _hasStatusChange;
 
-  int _points = 7;
+  int _points = 0;
   int get points => _points;
   void addPoints(int delta) {
     _points += delta;
     notifyListeners();
   }
 
-  int _helpedCount = 35;
+  int _helpedCount = 0;
   int get helpedCount => _helpedCount;
   void incrementHelped() {
     _helpedCount++;
@@ -98,10 +112,10 @@ class AppSession extends ChangeNotifier {
         handle: _tagHandle ?? '@student',
         emoji: _tagEmoji ?? '🦒',
         colorId: _tagColour ?? 'apricot',
-        university: _chosenUniversity.isNotEmpty ? _chosenUniversity : 'UNN',
+        university: _chosenUniversity.isNotEmpty ? _chosenUniversity : 'Obafemi Awolowo University',
         points: _points,
         helpedCount: _helpedCount,
-        downloadsCount: _downloadedResources.length + 12,
+        downloadsCount: _downloadedResources.length,
         subjects: _chosenSubjects,
       );
 
@@ -109,22 +123,27 @@ class AppSession extends ChangeNotifier {
     try {
       final prefs = await SharedPreferences.getInstance();
       _onboardingSeen = prefs.getBool('onboarding_seen') ?? const bool.fromEnvironment('SKIP_ONBOARDING', defaultValue: false);
-      _chosenSubjects = prefs.getStringList('chosen_subjects') ?? ['Mathematics'];
+      _chosenSubjects = prefs.getStringList('chosen_subjects') ?? ['Electrical Engineering'];
       _chosenLookingFor = prefs.getStringList('chosen_looking_for') ?? ['Lecture notes', 'Past questions'];
-      _chosenUniversity = prefs.getString('chosen_university') ?? 'UNN';
+      _chosenUniversity = prefs.getString('chosen_university') ?? 'Obafemi Awolowo University';
+      _chosenInstitutionId = prefs.getString('chosen_institution_id') ?? '1866e60a-bbaa-545f-b905-d0d32c651d45';
+      _chosenFaculty = prefs.getString('chosen_faculty') ?? 'Faculty of Technology';
+      _chosenFacultyId = prefs.getString('chosen_faculty_id') ?? 'b092a05d-4c74-5235-ba94-c900aaa9523e';
+      _chosenDepartment = prefs.getString('chosen_department') ?? 'Electronic and Electrical Engineering';
+      _chosenDepartmentId = prefs.getString('chosen_department_id') ?? '749d4dcc-3ede-5501-86ec-284289627802';
       _chosenLevel = prefs.getString('chosen_level') ?? 'Part 3';
       _signedIn = prefs.getBool('signed_in') ?? false; // Default to signed-out / guest for S60
       _tagEmoji = prefs.getString('tag_emoji') ?? '🐝';
       _tagColour = prefs.getString('tag_colour') ?? 'coral';
       _tagHandle = prefs.getString('tag_handle') ?? '@davidsokeye';
 
-      // Initialize initial documents and folders
-      _documents = List.from(MockData.initialDocuments);
-      _folders = List.from(MockData.initialFolders);
-      _savedResources = List.from(MockData.savedResources);
-      _downloadedResources = List.from(MockData.downloadedResources);
-      _sharedItems = List.from(MockData.sharedItems);
-      _earnedIcons = List.from(MockData.earnedIcons);
+      // Live user data (initialized empty, populated from user actions / local storage)
+      _documents = [];
+      _folders = [];
+      _savedResources = [];
+      _downloadedResources = [];
+      _sharedItems = [];
+      _earnedIcons = [];
 
       // Listen to live Supabase Auth state changes (OAuth callbacks, token refreshes, sign in / sign out)
       try {
@@ -190,10 +209,57 @@ class AppSession extends ChangeNotifier {
     notifyListeners();
   }
 
-  void setChosenUniversity(String uni) async {
+  void setChosenUniversity(String uni, {String? institutionId}) async {
     _chosenUniversity = uni;
+    if (institutionId != null) _chosenInstitutionId = institutionId;
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString('chosen_university', uni);
+    if (institutionId != null) await prefs.setString('chosen_institution_id', institutionId);
+    notifyListeners();
+  }
+
+  void setChosenFaculty(String faculty, {String? facultyId}) async {
+    _chosenFaculty = faculty;
+    if (facultyId != null) _chosenFacultyId = facultyId;
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString('chosen_faculty', faculty);
+    if (facultyId != null) await prefs.setString('chosen_faculty_id', facultyId);
+    notifyListeners();
+  }
+
+  void setChosenDepartment(String department, {String? departmentId}) async {
+    _chosenDepartment = department;
+    if (departmentId != null) _chosenDepartmentId = departmentId;
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString('chosen_department', department);
+    if (departmentId != null) await prefs.setString('chosen_department_id', departmentId);
+    notifyListeners();
+  }
+
+  void setAcademicSelection({
+    required String university,
+    required String institutionId,
+    required String faculty,
+    required String facultyId,
+    required String department,
+    required String departmentId,
+    required String level,
+  }) async {
+    _chosenUniversity = university;
+    _chosenInstitutionId = institutionId;
+    _chosenFaculty = faculty;
+    _chosenFacultyId = facultyId;
+    _chosenDepartment = department;
+    _chosenDepartmentId = departmentId;
+    _chosenLevel = level;
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString('chosen_university', university);
+    await prefs.setString('chosen_institution_id', institutionId);
+    await prefs.setString('chosen_faculty', faculty);
+    await prefs.setString('chosen_faculty_id', facultyId);
+    await prefs.setString('chosen_department', department);
+    await prefs.setString('chosen_department_id', departmentId);
+    await prefs.setString('chosen_level', level);
     notifyListeners();
   }
 

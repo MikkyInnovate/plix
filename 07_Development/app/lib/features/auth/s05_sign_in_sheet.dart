@@ -374,7 +374,6 @@ class _S05SignInSheetState extends State<S05SignInSheet> {
 
     final isAppleLoading = _loading && _loadingProvider == 'apple';
     final isGoogleLoading = _loading && _loadingProvider == 'google';
-    final isEmailLoading = _loading && _loadingProvider == 'email';
 
     return Container(
       decoration: BoxDecoration(

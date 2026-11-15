@@ -5,9 +5,9 @@ import 'package:go_router/go_router.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import '../../core/session.dart';
-import '../../data/mock_data.dart';
 import '../../data/models/models.dart';
 import '../../router/routes.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 /// S50 · Top Contributors Leaderboard (Image 1, 2, 4, 7 from prototype)
 /// - Surrounding area of bottom app bar is pure white.
@@ -29,6 +29,8 @@ class _S50LeaderboardScreenState extends State<S50LeaderboardScreen> with Single
   late final AnimationController _animController;
   final DraggableScrollableController _sheetController = DraggableScrollableController();
 
+  List<Map<String, dynamic>> _liveLeaderboard = [];
+
   @override
   void initState() {
     super.initState();
@@ -37,6 +39,53 @@ class _S50LeaderboardScreenState extends State<S50LeaderboardScreen> with Single
       duration: const Duration(milliseconds: 650),
     );
     _animController.forward(from: 0.0);
+    _loadLiveLeaderboard();
+  }
+
+  Future<void> _loadLiveLeaderboard() async {
+    try {
+      final res = await Supabase.instance.client
+          .from('profiles')
+          .select()
+          .order('points', ascending: false)
+          .limit(50);
+
+      final items = <Map<String, dynamic>>[];
+      int rank = 1;
+      for (final row in (res as List)) {
+        final map = row as Map<String, dynamic>;
+        final handle = (map['tag'] ?? map['handle'] ?? '@contributor').toString();
+        final emoji = (map['emoji'] ?? '🐝').toString();
+        final colorId = (map['colour_id'] ?? map['color_id'] ?? 'butter').toString();
+        final uni = (map['university'] ?? '').toString();
+        final points = (map['points'] as num?)?.toInt() ?? 0;
+        final helped = (map['helped_count'] as num?)?.toInt() ?? 0;
+
+        items.add({
+          'person': PlixProfile(
+            handle: handle.startsWith('@') ? handle : '@$handle',
+            emoji: emoji,
+            colorId: colorId,
+            university: uni,
+            points: points,
+            helpedCount: helped,
+          ),
+          'university': uni,
+          'points': points,
+          'helped': helped,
+          'rank': rank++,
+        });
+      }
+
+      if (mounted) {
+        setState(() {
+          _liveLeaderboard = items;
+        });
+        _animController.forward(from: 0.0);
+      }
+    } catch (_) {
+      // Fallback
+    }
   }
 
   @override
@@ -61,10 +110,46 @@ class _S50LeaderboardScreenState extends State<S50LeaderboardScreen> with Single
 
   @override
   Widget build(BuildContext context) {
-    final list = _activePeriod == 0 ? MockData.monthLeaderboard : MockData.allTimeLeaderboard;
-    final top1 = list.firstWhere((r) => r['rank'] == 1, orElse: () => list[0]);
-    final top2 = list.firstWhere((r) => r['rank'] == 2, orElse: () => list[1]);
-    final top3 = list.firstWhere((r) => r['rank'] == 3, orElse: () => list[2]);
+    final list = _liveLeaderboard;
+    final fallbackTop1 = {
+      'person': widget.session.points > 0
+          ? widget.session.userProfile
+          : const PlixProfile(handle: '@you', emoji: '🌟', colorId: 'butter'),
+      'university': widget.session.chosenUniversity.isNotEmpty
+          ? widget.session.chosenUniversity
+          : 'Plix Community',
+      'points': widget.session.points,
+      'helped': widget.session.helpedCount,
+      'rank': 1,
+    };
+    final fallbackTop2 = {
+      'person': const PlixProfile(handle: '@contributor', emoji: '🐝', colorId: 'coral'),
+      'university': widget.session.chosenUniversity.isNotEmpty
+          ? widget.session.chosenUniversity
+          : 'Plix Community',
+      'points': 0,
+      'helped': 0,
+      'rank': 2,
+    };
+    final fallbackTop3 = {
+      'person': const PlixProfile(handle: '@student', emoji: '📚', colorId: 'teal'),
+      'university': widget.session.chosenUniversity.isNotEmpty
+          ? widget.session.chosenUniversity
+          : 'Plix Community',
+      'points': 0,
+      'helped': 0,
+      'rank': 3,
+    };
+
+    final top1 = list.isNotEmpty
+        ? list.firstWhere((r) => r['rank'] == 1, orElse: () => list[0])
+        : fallbackTop1;
+    final top2 = list.length >= 2
+        ? list.firstWhere((r) => r['rank'] == 2, orElse: () => list[1])
+        : fallbackTop2;
+    final top3 = list.length >= 3
+        ? list.firstWhere((r) => r['rank'] == 3, orElse: () => list[2])
+        : fallbackTop3;
     final restRanks = list.where((r) => (r['rank'] as int) >= 4).toList();
 
     // Calculate dynamic safe clearance above the floating Liquid Glass Navigation Dock:
