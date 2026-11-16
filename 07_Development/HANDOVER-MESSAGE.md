@@ -5,7 +5,7 @@ Start with: 07_Development/LIBRARY_STAGING.md
 
 What's in Cloudflare R2 (bucket: plix-library):
 - catalogue/2026-11-15/: the course catalogue (237 unis, 274,921 courses), load.sql + CSVs. Schema migration and test are in the PR.
-- staging/: 1,633 study files (OAU + UNILAG), each logged in a manifest CSV with course, level, type and source.
+- staging/: 2,549 study files (OAU + UNILAG + UI), each logged in a manifest CSV with course, level, type and source.
 
 Important:
 1. Nothing in staging/ goes public yet. Every file is "permission pending". Only show rows with permission = granted; other courses show "Coming soon".

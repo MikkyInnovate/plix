@@ -18,6 +18,9 @@ Everything is under `plix-library/staging/`. Every file has `permission: pending
 | OAU Food Science past questions | 5 | `staging/oau/fst-*/past-questions/` | `oau_sources/fst_manifest.csv` |
 | SlideConnect bot (OAU 100 level) | 170 | `staging/oau/<course>/{lecture-slides,lecture-videos,past-questions}/` | `oau_sources/slideconnect_manifest.csv` |
 | UNILAG NAPHER-SD Drive (Human Kinetics & Health Ed) | 1,342 (2.5 GB): 399 past questions, 875 lecture notes, 68 study materials; 691 unsorted photos/files | `staging/unilag/<course>/{past-questions,lecture-notes,study-materials}/` | `09_Launch/Seed_Library/unilag_sources/napher_manifest.csv` |
+| UI (Ibadan) student Drives: EEE 500L (674), Human Kinetics (126), Philosophy NAPS e-library (116) | 916 (5.3 GB): 161 past questions, 420 lecture notes, 308 readings, 17 textbooks, 10 admin; 265 have no course code (`unsorted/`) | `staging/ui/<course>/{past-questions,lecture-notes,readings,textbooks,admin}/` | `09_Launch/Seed_Library/ui_sources/ui_manifest.csv` (skips: `ui_failed.csv`) |
+
+**UI note:** rows typed `textbooks` or `readings` are published books or articles. They need the publisher's OK and must never go public on the student's say-so alone.
 
 Every manifest has these columns: `r2_key, sha256, bytes, university, faculty, department, course_codes, course_title, level, semester, session, type, source_name, source_url, permission, notes`.
 
