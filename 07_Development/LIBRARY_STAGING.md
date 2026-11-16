@@ -19,6 +19,7 @@ Everything is under `plix-library/staging/`. Every file has `permission: pending
 | SlideConnect bot (OAU 100 level) | 170 | `staging/oau/<course>/{lecture-slides,lecture-videos,past-questions}/` | `oau_sources/slideconnect_manifest.csv` |
 | UNILAG NAPHER-SD Drive (Human Kinetics & Health Ed) | 1,342 (2.5 GB): 399 past questions, 875 lecture notes, 68 study materials; 691 unsorted photos/files | `staging/unilag/<course>/{past-questions,lecture-notes,study-materials}/` | `09_Launch/Seed_Library/unilag_sources/napher_manifest.csv` |
 | UI (Ibadan) student Drives: EEE 500L (674), Human Kinetics (126), Philosophy NAPS e-library (116) | 916 (5.3 GB): 161 past questions, 420 lecture notes, 308 readings, 17 textbooks, 10 admin; 265 have no course code (`unsorted/`) | `staging/ui/<course>/{past-questions,lecture-notes,readings,textbooks,admin}/` | `09_Launch/Seed_Library/ui_sources/ui_manifest.csv` (skips: `ui_failed.csv`) |
+| OAU student class Drives (10): Medicine, Chem Eng, Accounting/Bus Admin, Microbiology, Intl Relations, Ind Chem P2+P4, Maths, Human Nutrition, Law P1 | 9,418 (46.5 GB): 7,360 lecture notes, 1,742 past questions, 246 textbooks, 70 study materials | `staging/oau/<course>/{lecture-notes,past-questions,textbooks,study-materials}/` (no code: `unsorted-<dept>/`) | `09_Launch/Seed_Library/oau_sources/drives_manifest.csv` (sources: `DRIVES.md`) |
 
 **UI note:** rows typed `textbooks` or `readings` are published books or articles. They need the publisher's OK and must never go public on the student's say-so alone.
 
