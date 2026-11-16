@@ -74,24 +74,15 @@ class _BookshelfViewState extends State<BookshelfView> with SingleTickerProvider
 
   @override
   Widget build(BuildContext context) {
-    if (widget.documents.isEmpty && widget.emptyState != null) {
-      return widget.emptyState!;
+    if (widget.documents.isEmpty) {
+      if (widget.emptyState != null) {
+        return widget.emptyState!;
+      }
+      return const SizedBox.shrink();
     }
 
     final docs = widget.documents;
-    final primaryDoc = docs.isNotEmpty
-        ? docs.first
-        : PlixDocument(
-            id: 'mth101',
-            title: 'MTH 101 notes',
-            pages: 4,
-            mb: 0.7,
-            updatedAt: DateTime(2026, 11, 3, 12, 0),
-            status: 'private',
-            sessions: [
-              ClassSession(date: DateTime(2026, 11, 3, 12, 0), pageCount: 4),
-            ],
-          );
+    final primaryDoc = docs.first;
 
     return Stack(
       children: [

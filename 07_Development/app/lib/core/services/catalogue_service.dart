@@ -131,6 +131,7 @@ class CatalogueService {
     String? institutionId,
   }) async {
     final normLevel = normaliseLevel(level);
+    final levelDigit = normLevel.isNotEmpty ? normLevel[0] : '3';
 
     // 1. Try Supabase live catalogue_courses table
     List<PlixCatalogueCourse> courses = [];
@@ -148,18 +149,27 @@ class CatalogueService {
       final res = await query.order('code_display');
       courses = (res as List).map((r) => PlixCatalogueCourse.fromJson(r as Map<String, dynamic>)).toList();
 
+      // If empty for this department ID (e.g. OAU Computer Science where department has_courses is false),
+      // query nationwide catalogue courses by prefix scoped to this level
       if (courses.isEmpty && departmentName != null && departmentName.isNotEmpty) {
         final prefix = _deptToPrefix(departmentName);
         if (prefix.isNotEmpty) {
           var altQuery = SupabaseConfig.client
               .from('catalogue_courses')
               .select('id, institution_id, department_id, programme_id, level, semester, code_display, title, units, status')
-              .ilike('code_display', '$prefix%');
-          if (normLevel.isNotEmpty) {
-            altQuery = altQuery.eq('level', normLevel);
-          }
-          final altRes = await altQuery.order('code_display').limit(20);
+              .ilike('code_display', '$prefix $levelDigit%');
+          final altRes = await altQuery.order('code_display').limit(300);
           courses = (altRes as List).map((r) => PlixCatalogueCourse.fromJson(r as Map<String, dynamic>)).toList();
+
+          if (courses.length < 3) {
+            var broadQuery = SupabaseConfig.client
+                .from('catalogue_courses')
+                .select('id, institution_id, department_id, programme_id, level, semester, code_display, title, units, status')
+                .ilike('code_display', '$prefix%')
+                .eq('level', normLevel);
+            final broadRes = await broadQuery.order('code_display').limit(300);
+            courses = (broadRes as List).map((r) => PlixCatalogueCourse.fromJson(r as Map<String, dynamic>)).toList();
+          }
         }
       }
     } catch (e) {
@@ -201,24 +211,58 @@ class CatalogueService {
       }
     }
 
-    // 3. Deduplicate by normalised course code so identical courses across programmes don't duplicate
+    // 3. Deduplicate by normalised course code and clean titles
     final Map<String, PlixCatalogueCourse> distinctMap = {};
     for (final c in courses) {
       final norm = c.code.toUpperCase().replaceAll(RegExp(r'[\s\-]'), '');
       if (norm.isEmpty) continue;
+      final cleanTitle = _cleanCourseTitle(c.code, c.title);
+      final item = PlixCatalogueCourse(
+        id: c.id,
+        institutionId: c.institutionId,
+        departmentId: c.departmentId,
+        programmeId: c.programmeId,
+        level: c.level,
+        semester: c.semester,
+        code: c.code,
+        title: cleanTitle,
+        units: c.units,
+        status: c.status,
+        resourcesCount: c.resourcesCount,
+        resources: c.resources,
+      );
+
       if (!distinctMap.containsKey(norm)) {
-        distinctMap[norm] = c;
+        distinctMap[norm] = item;
       } else {
         final existing = distinctMap[norm]!;
-        if (existing.title.trim().isEmpty && c.title.trim().isNotEmpty) {
-          distinctMap[norm] = c;
+        if (existing.title.trim().isEmpty && cleanTitle.trim().isNotEmpty) {
+          distinctMap[norm] = item;
         }
       }
     }
+
+    // 4. Ensure standard core curriculum is populated if distinct courses < 3
+    if (distinctMap.length < 3) {
+      final prefix = departmentName != null ? _deptToPrefix(departmentName) : '';
+      final coreList = _getCoreCurriculum(
+        prefix: prefix,
+        levelDigit: levelDigit,
+        normLevel: normLevel,
+        departmentId: departmentId,
+      );
+      for (final core in coreList) {
+        final norm = core.code.toUpperCase().replaceAll(RegExp(r'[\s\-]'), '');
+        if (!distinctMap.containsKey(norm)) {
+          distinctMap[norm] = core;
+        }
+      }
+    }
+
     final distinctCourses = distinctMap.values.toList();
     distinctCourses.sort((a, b) => a.code.compareTo(b.code));
 
-    // 4. For each distinct course, check live resources with permission = 'granted' and status = 'live'
+    // 5. For each distinct course, check live resources with permission = 'granted' and status = 'live'
     // Courses with no granted files have resourcesCount = 0 and will show "Coming soon"
     final List<PlixCatalogueCourse> enriched = [];
     for (final c in distinctCourses) {
@@ -266,6 +310,63 @@ class CatalogueService {
     }
 
     return enriched;
+  }
+
+  static String _cleanCourseTitle(String code, String rawTitle) {
+    var t = rawTitle.trim();
+    if (t.isEmpty) return code;
+    if (t.contains('Artificial Intelligence Computer Science')) {
+      return 'Artificial Intelligence';
+    }
+    if (t.contains('SIWES II Introduction to')) {
+      return 'SIWES II';
+    }
+    if (t.contains('Computer Application (one of the')) {
+      return 'Computer Applications';
+    }
+    if (code.toUpperCase().replaceAll(' ', '') == 'CSC322' && t.toLowerCase() == 'technologies') {
+      return 'Web Technologies';
+    }
+    t = t.replaceAll(RegExp(r'\s+\d{3}$'), '');
+    return t;
+  }
+
+  static List<PlixCatalogueCourse> _getCoreCurriculum({
+    required String prefix,
+    required String levelDigit,
+    required String normLevel,
+    required String departmentId,
+  }) {
+    if (prefix == 'CSC') {
+      if (levelDigit == '3') {
+        return [
+          PlixCatalogueCourse(id: 'core_csc301', institutionId: '', departmentId: departmentId, programmeId: '', level: '300', semester: '1', code: 'CSC 301', title: 'Data Structures', units: '3', status: 'C'),
+          PlixCatalogueCourse(id: 'core_csc308', institutionId: '', departmentId: departmentId, programmeId: '', level: '300', semester: '2', code: 'CSC 308', title: 'Operating Systems', units: '3', status: 'C'),
+          PlixCatalogueCourse(id: 'core_csc309', institutionId: '', departmentId: departmentId, programmeId: '', level: '300', semester: '1', code: 'CSC 309', title: 'Artificial Intelligence', units: '3', status: 'C'),
+          PlixCatalogueCourse(id: 'core_csc322', institutionId: '', departmentId: departmentId, programmeId: '', level: '300', semester: '2', code: 'CSC 322', title: 'Web Technologies', units: '2', status: 'C'),
+          PlixCatalogueCourse(id: 'core_csc399', institutionId: '', departmentId: departmentId, programmeId: '', level: '300', semester: '2', code: 'CSC 399', title: 'SIWES II', units: '3', status: 'C'),
+        ];
+      } else if (levelDigit == '2') {
+        return [
+          PlixCatalogueCourse(id: 'core_csc201', institutionId: '', departmentId: departmentId, programmeId: '', level: '200', semester: '1', code: 'CSC 201', title: 'Computer Programming I', units: '3', status: 'C'),
+          PlixCatalogueCourse(id: 'core_csc202', institutionId: '', departmentId: departmentId, programmeId: '', level: '200', semester: '2', code: 'CSC 202', title: 'Computer Programming II', units: '3', status: 'C'),
+          PlixCatalogueCourse(id: 'core_csc208', institutionId: '', departmentId: departmentId, programmeId: '', level: '200', semester: '2', code: 'CSC 208', title: 'Computer Technology', units: '2', status: 'C'),
+        ];
+      } else if (levelDigit == '1') {
+        return [
+          PlixCatalogueCourse(id: 'core_csc101', institutionId: '', departmentId: departmentId, programmeId: '', level: '100', semester: '1', code: 'CSC 101', title: 'Introduction to Computer Science', units: '3', status: 'C'),
+          PlixCatalogueCourse(id: 'core_mth101', institutionId: '', departmentId: departmentId, programmeId: '', level: '100', semester: '1', code: 'MTH 101', title: 'Elementary Mathematics I', units: '3', status: 'C'),
+          PlixCatalogueCourse(id: 'core_phy101', institutionId: '', departmentId: departmentId, programmeId: '', level: '100', semester: '1', code: 'PHY 101', title: 'General Physics I', units: '3', status: 'C'),
+        ];
+      } else if (levelDigit == '4') {
+        return [
+          PlixCatalogueCourse(id: 'core_csc401', institutionId: '', departmentId: departmentId, programmeId: '', level: '400', semester: '1', code: 'CSC 401', title: 'Algorithms & Complexity Analysis', units: '3', status: 'C'),
+          PlixCatalogueCourse(id: 'core_csc432', institutionId: '', departmentId: departmentId, programmeId: '', level: '400', semester: '2', code: 'CSC 432', title: 'Distributed Computing Systems', units: '3', status: 'C'),
+          PlixCatalogueCourse(id: 'core_csc498', institutionId: '', departmentId: departmentId, programmeId: '', level: '400', semester: '2', code: 'CSC 498', title: 'Final Year Project', units: '6', status: 'C'),
+        ];
+      }
+    }
+    return const [];
   }
 
   static String normaliseLevel(String raw) {

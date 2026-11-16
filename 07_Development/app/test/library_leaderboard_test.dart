@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:plix/core/session.dart';
+import 'package:plix/data/models/models.dart';
 import 'package:plix/features/leaderboard/s50_leaderboard_screen.dart';
 import 'package:plix/features/leaderboard/s51_how_points_work_screen.dart';
 import 'package:plix/features/library/s10_library_screen.dart';
@@ -30,7 +31,16 @@ void main() {
         MaterialApp(
           home: Scaffold(
             body: BookshelfView(
-              documents: const [],
+              documents: [
+                PlixDocument(
+                  id: 'doc1',
+                  title: 'MTH 101',
+                  pages: 4,
+                  mb: 0.7,
+                  updatedAt: DateTime(2026, 11, 3),
+                  status: 'private',
+                ),
+              ],
               onOpenDocument: (_) {},
             ),
           ),
