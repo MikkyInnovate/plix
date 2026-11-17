@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:plix_design_system/plix_design_system.dart';
 
+import '../../core/config/supabase_config.dart';
 import '../../core/session.dart';
 import '../../data/models/models.dart';
 
@@ -25,8 +26,48 @@ class _S32ResourceScreenState extends State<S32ResourceScreen> {
   final PageController _pageController = PageController();
   int _currentPage = 0;
   static const int _totalPreviewPages = 3;
+  PlixResource? _liveResource;
+
+  @override
+  void initState() {
+    super.initState();
+    _fetchLiveResource();
+  }
+
+  Future<void> _fetchLiveResource() async {
+    for (final r in [...widget.session.savedResources, ...widget.session.downloadedResources]) {
+      if (r.id == widget.resourceId) {
+        setState(() => _liveResource = r);
+        return;
+      }
+    }
+    try {
+      final res = await SupabaseConfig.client
+          .from('resources')
+          .select('id, title, type, course_code_display, page_count, size_bytes, thumb_path, published_at')
+          .eq('id', widget.resourceId)
+          .maybeSingle();
+      if (res != null && mounted) {
+        final m = res;
+        setState(() {
+          _liveResource = PlixResource(
+            id: m['id'] as String? ?? widget.resourceId,
+            title: m['title'] as String? ?? 'Study Material',
+            type: m['type'] as String? ?? 'lecture_notes',
+            university: widget.session.chosenUniversity,
+            mb: ((m['size_bytes'] as int? ?? 1048576) / (1024 * 1024)),
+            pages: m['page_count'] as int? ?? 1,
+            by: const PlixProfile(handle: '@plix', emoji: '📚', colorId: 'iris'),
+            courseCode: m['course_code_display'] as String? ?? '',
+            status: 'live',
+          );
+        });
+      }
+    } catch (_) {}
+  }
 
   PlixResource? _findResource() {
+    if (_liveResource != null) return _liveResource;
     // Check in session saved or downloaded
     for (final r in [...widget.session.savedResources, ...widget.session.downloadedResources]) {
       if (r.id == widget.resourceId) return r;
