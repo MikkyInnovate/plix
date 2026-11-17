@@ -245,6 +245,26 @@ class PlixResource {
   final bool isDownloaded;
   final String status;
 
+  /// Clean, human-readable file size formatted to prevent layout overflow.
+  String get formattedSize {
+    if (mb <= 0) return '0 MB';
+    if (mb < 0.1) {
+      final kb = (mb * 1024).round();
+      return '$kb KB';
+    }
+    return '${mb.toStringAsFixed(1)} MB';
+  }
+
+  /// Clean, title-cased resource type.
+  String get formattedType {
+    final t = type.toLowerCase();
+    if (t.contains('past') || t.contains('question')) return 'Past questions';
+    if (t.contains('note') || t.contains('slide') || t.contains('video')) return 'Lecture notes';
+    if (t.contains('study') || t.contains('material') || t.contains('summary') || t.contains('tutorial')) return 'Study materials';
+    if (t.contains('textbook') || t.contains('book')) return 'Textbook';
+    return type.isNotEmpty ? type[0].toUpperCase() + type.substring(1) : 'Material';
+  }
+
   PlixResource copyWith({
     String? id,
     String? title,

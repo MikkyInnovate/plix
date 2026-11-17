@@ -135,7 +135,7 @@ class S15DownloadsScreen extends StatelessWidget {
                                         ),
                                         const SizedBox(height: 2),
                                         Text(
-                                          '${res.mb} MB · ${res.pages} pages · Offline ready',
+                                          '${res.formattedSize} · ${res.pages} ${res.pages == 1 ? "page" : "pages"} · Offline ready',
                                           style: PlixType.bodySmall.copyWith(color: px.inkMuted),
                                         ),
                                       ],

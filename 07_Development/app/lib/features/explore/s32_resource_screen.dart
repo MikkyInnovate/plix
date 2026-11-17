@@ -55,7 +55,7 @@ class _S32ResourceScreenState extends State<S32ResourceScreen> {
             title: m['title'] as String? ?? 'Study Material',
             type: m['type'] as String? ?? 'lecture_notes',
             university: widget.session.chosenUniversity,
-            mb: ((m['size_bytes'] as int? ?? 1048576) / (1024 * 1024)),
+            mb: double.parse(((m['size_bytes'] as int? ?? 1048576) / (1024 * 1024)).toStringAsFixed(2)),
             pages: m['page_count'] as int? ?? 1,
             by: const PlixProfile(handle: '@plix', emoji: '📚', colorId: 'iris'),
             courseCode: m['course_code_display'] as String? ?? '',
@@ -461,18 +461,23 @@ class _S32ResourceScreenState extends State<S32ResourceScreen> {
                           size: 20,
                           color: Colors.white,
                         ),
-                        label: Text(
-                          isDownloaded ? 'Downloaded' : 'Download · ${res.mb} MB',
-                          style: const TextStyle(
-                            fontSize: 15,
-                            fontWeight: FontWeight.w700,
-                            color: Colors.white,
+                        label: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Text(
+                            isDownloaded ? 'Downloaded' : 'Download · ${res.formattedSize}',
+                            maxLines: 1,
+                            style: const TextStyle(
+                              fontSize: 15,
+                              fontWeight: FontWeight.w700,
+                              color: Colors.white,
+                            ),
                           ),
                         ),
                         style: ElevatedButton.styleFrom(
                           backgroundColor: const Color(0xFF1F1F1F),
                           foregroundColor: Colors.white,
                           elevation: 0,
+                          padding: const EdgeInsets.symmetric(horizontal: 14),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(999),
                           ),

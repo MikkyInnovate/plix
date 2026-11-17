@@ -34,6 +34,7 @@ class _S30ExploreScreenState extends State<S30ExploreScreen> {
   List<PlixResource> _newResources = [];
 
   String? _selectedCourseCode;
+  String _lastInstId = '';
   String _lastDeptId = '';
   String _lastDept = '';
   String _lastLevel = '';
@@ -42,7 +43,6 @@ class _S30ExploreScreenState extends State<S30ExploreScreen> {
   void initState() {
     super.initState();
     _loadLiveCatalogue();
-    _loadLiveShelves();
     widget.session.addListener(_onSessionChanged);
   }
 
@@ -53,7 +53,8 @@ class _S30ExploreScreenState extends State<S30ExploreScreen> {
   }
 
   void _onSessionChanged() {
-    if (widget.session.chosenDepartmentId != _lastDeptId ||
+    if (widget.session.chosenInstitutionId != _lastInstId ||
+        widget.session.chosenDepartmentId != _lastDeptId ||
         widget.session.chosenDepartment != _lastDept ||
         widget.session.chosenLevel != _lastLevel) {
       _loadLiveCatalogue();
@@ -61,6 +62,7 @@ class _S30ExploreScreenState extends State<S30ExploreScreen> {
   }
 
   Future<void> _loadLiveCatalogue() async {
+    _lastInstId = widget.session.chosenInstitutionId;
     _lastDeptId = widget.session.chosenDepartmentId;
     _lastDept = widget.session.chosenDepartment;
     _lastLevel = widget.session.chosenLevel;
@@ -92,42 +94,104 @@ class _S30ExploreScreenState extends State<S30ExploreScreen> {
         setState(() => _loadingCourses = false);
       }
     }
+
+    // Load live shelves tailored to the student's selected university and courses
+    await _loadLiveShelves();
   }
 
   Future<void> _loadLiveShelves() async {
+    final instId = widget.session.chosenInstitutionId;
+    if (instId.isEmpty) return;
+
     try {
+      // Query live granted resources strictly for the student's chosen university
       final res = await SupabaseConfig.client
           .from('resources')
-          .select('id, title, type, course_code_display, page_count, size_bytes, thumb_path, published_at')
+          .select('id, title, type, course_code_display, level, page_count, size_bytes, thumb_path, published_at')
           .eq('status', 'live')
           .eq('permission', 'granted')
+          .eq('institution_id', instId)
           .order('published_at', ascending: false)
-          .limit(10);
+          .limit(40);
 
-      final liveList = (res as List).map((row) {
+      final rawList = (res as List).map((row) {
         final r = row as Map<String, dynamic>;
+        final rawType = r['type'] as String? ?? 'lecture_notes';
+        final sizeBytes = r['size_bytes'] as int? ?? 1048576;
+        final rawTitle = r['title'] as String? ?? 'Study Document';
+        final courseCode = r['course_code_display'] as String? ?? '';
+        final level = r['level'] as String? ?? '100';
+
         return PlixResource(
           id: r['id'] as String? ?? '',
-          title: r['title'] as String? ?? 'Study Document',
-          type: r['type'] as String? ?? 'past_questions',
+          title: rawTitle,
+          type: rawType,
           university: widget.session.chosenUniversity,
-          mb: ((r['size_bytes'] as int? ?? 1048576) / (1024 * 1024)),
+          mb: double.parse((sizeBytes / (1024 * 1024)).toStringAsFixed(2)),
           pages: r['page_count'] as int? ?? 1,
           by: const PlixProfile(handle: '@plix', emoji: '📚', colorId: 'iris'),
-          courseCode: r['course_code_display'] as String? ?? '',
+          courseCode: courseCode,
+          level: level,
           status: 'live',
         );
+      }).where((res) {
+        // Exclude unsorted or unknown items
+        final c = res.courseCode.toUpperCase();
+        final t = res.title.toUpperCase();
+        return !c.contains('UNSORTED') && !t.contains('UNSORTED') && !t.contains('UNKNOWN') && c.isNotEmpty;
       }).toList();
+
+      if (rawList.isEmpty) {
+        if (mounted) {
+          setState(() {
+            _forYouResources = [];
+            _popularResources = [];
+            _newResources = [];
+          });
+        }
+        return;
+      }
+
+      // Identify student's active course codes and level digit
+      final userCourseCodes = _courses.map((c) => c.code.replaceAll(' ', '').toUpperCase()).toSet();
+      final userLevel = widget.session.chosenLevel.replaceAll(RegExp(r'[^0-9]'), '');
+
+      // "For you": prioritize resources that belong to student's courses or level at their university
+      final matchingCourses = rawList.where((r) {
+        final norm = r.courseCode.replaceAll(' ', '').toUpperCase();
+        return userCourseCodes.contains(norm);
+      }).toList();
+
+      final matchingLevel = rawList.where((r) {
+        final norm = r.courseCode.replaceAll(' ', '').toUpperCase();
+        if (userCourseCodes.contains(norm)) return false;
+        return userLevel.isNotEmpty && r.level.startsWith(userLevel[0]);
+      }).toList();
+
+      final otherUniResources = rawList.where((r) {
+        final norm = r.courseCode.replaceAll(' ', '').toUpperCase();
+        final levelMatch = userLevel.isNotEmpty && r.level.startsWith(userLevel[0]);
+        return !userCourseCodes.contains(norm) && !levelMatch;
+      }).toList();
+
+      final forYou = [...matchingCourses, ...matchingLevel, ...otherUniResources].take(10).toList();
+
+      // "Popular this week": top materials from the student's university
+      final popular = List<PlixResource>.from(rawList);
+      final popularList = popular.take(10).toList();
+
+      // "New": most recently published materials at student's university
+      final newList = rawList.take(10).toList();
 
       if (mounted) {
         setState(() {
-          _forYouResources = liveList;
-          _popularResources = liveList;
-          _newResources = liveList;
+          _forYouResources = forYou;
+          _popularResources = popularList;
+          _newResources = newList;
         });
       }
     } catch (_) {
-      // Offline or table not ready: live shelves stay empty (no mock data)
+      // Offline or query failed: live shelves stay empty (no mock data)
     }
   }
 

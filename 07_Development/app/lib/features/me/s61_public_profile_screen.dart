@@ -317,7 +317,7 @@ class S61PublicProfileScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: 3),
                   Text(
-                    '${res.type} · ${res.mb} MB · ${res.pages} pages',
+                    '${res.formattedType} · ${res.formattedSize} · ${res.pages} ${res.pages == 1 ? "page" : "pages"}',
                     style: const TextStyle(
                       fontSize: 12,
                       color: Color(0xFF757575),

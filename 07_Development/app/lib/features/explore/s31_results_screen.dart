@@ -155,7 +155,7 @@ class _S31ResultsScreenState extends State<S31ResultsScreen> {
           title: r['title'] as String? ?? 'Study Document',
           type: r['type'] as String? ?? 'past_questions',
           university: instId == widget.session.chosenInstitutionId ? widget.session.chosenUniversity : 'Other Institution',
-          mb: ((r['size_bytes'] as int? ?? 1048576) / (1024 * 1024)),
+          mb: double.parse(((r['size_bytes'] as int? ?? 1048576) / (1024 * 1024)).toStringAsFixed(2)),
           pages: r['page_count'] as int? ?? 1,
           by: const PlixProfile(handle: '@plix', emoji: '📚', colorId: 'iris'),
           courseCode: r['course_code_display'] as String? ?? '',

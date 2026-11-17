@@ -155,6 +155,33 @@ class _S05SignInSheetState extends State<S05SignInSheet> {
     }
   }
 
+  /// Extracts the nonce claim from an OpenID Connect JWT ID token if present.
+  String? _extractJwtNonce(String jwt) {
+    try {
+      final parts = jwt.split('.');
+      if (parts.length >= 2) {
+        String payload = parts[1];
+        switch (payload.length % 4) {
+          case 2:
+            payload += '==';
+            break;
+          case 3:
+            payload += '=';
+            break;
+        }
+        final decoded = utf8.decode(base64Url.decode(payload));
+        final map = jsonDecode(decoded);
+        if (map is Map<String, dynamic> && map.containsKey('nonce')) {
+          final n = map['nonce'];
+          if (n is String && n.isNotEmpty) return n;
+        }
+      }
+    } catch (e) {
+      debugPrint('Error extracting JWT nonce: $e');
+    }
+    return null;
+  }
+
   /// Native Apple Sign-In using Sign in with Apple SDK + Supabase signInWithIdToken
   Future<void> _signInWithApple() async {
     setState(() {
@@ -180,31 +207,22 @@ class _S05SignInSheetState extends State<S05SignInSheet> {
         throw const AuthException('No Apple ID Token returned.');
       }
 
-      String? nonceToPass;
-      try {
-        final parts = idToken.split('.');
-        if (parts.length >= 2) {
-          final payload = jsonDecode(utf8.decode(base64Url.decode(base64Url.normalize(parts[1])))) as Map<String, dynamic>;
-          if (payload.containsKey('nonce') && payload['nonce'] != null) {
-            nonceToPass = rawNonce;
-          }
-        }
-      } catch (_) {}
+      final hasNonceInToken = _extractJwtNonce(idToken) != null;
 
       AuthResponse response;
       try {
         response = await SupabaseConfig.client.auth.signInWithIdToken(
           provider: OAuthProvider.apple,
           idToken: idToken,
-          nonce: nonceToPass,
+          nonce: hasNonceInToken ? rawNonce : null,
         );
       } catch (e) {
-        if (e.toString().contains('nonce')) {
-          // Retry with inverse nonce configuration if Supabase expects the other
+        if (e.toString().toLowerCase().contains('nonce')) {
+          // Retry with alternate nonce configuration if Supabase server expects the other
           response = await SupabaseConfig.client.auth.signInWithIdToken(
             provider: OAuthProvider.apple,
             idToken: idToken,
-            nonce: nonceToPass == null ? rawNonce : null,
+            nonce: hasNonceInToken ? null : rawNonce,
           );
         } else {
           rethrow;
@@ -291,11 +309,29 @@ class _S05SignInSheetState extends State<S05SignInSheet> {
         throw const AuthException('No Google ID Token found from authentication.');
       }
 
-      final AuthResponse response = await SupabaseConfig.client.auth.signInWithIdToken(
-        provider: OAuthProvider.google,
-        idToken: idToken,
-        accessToken: accessToken,
-      );
+      final extractedNonce = _extractJwtNonce(idToken);
+
+      AuthResponse response;
+      try {
+        response = await SupabaseConfig.client.auth.signInWithIdToken(
+          provider: OAuthProvider.google,
+          idToken: idToken,
+          accessToken: accessToken,
+          nonce: extractedNonce,
+        );
+      } catch (e) {
+        if (e.toString().toLowerCase().contains('nonce')) {
+          // Retry with alternate nonce configuration if Supabase server expects the other
+          response = await SupabaseConfig.client.auth.signInWithIdToken(
+            provider: OAuthProvider.google,
+            idToken: idToken,
+            accessToken: accessToken,
+            nonce: extractedNonce == null ? '' : null,
+          );
+        } else {
+          rethrow;
+        }
+      }
 
       if (response.user != null) {
         await _handleSuccess(response.user!);
@@ -411,7 +447,17 @@ class _S05SignInSheetState extends State<S05SignInSheet> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const SizedBox(height: 8),
+            Center(
+              child: Container(
+                width: 36,
+                height: 4,
+                margin: const EdgeInsets.only(top: 4, bottom: 16),
+                decoration: BoxDecoration(
+                  color: px.lineStrong,
+                  borderRadius: BorderRadius.circular(2),
+                ),
+              ),
+            ),
 
             // Illustration
             Center(

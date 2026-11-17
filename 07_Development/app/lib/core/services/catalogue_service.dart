@@ -281,7 +281,7 @@ class CatalogueService {
             title: m['title'] as String? ?? c.title,
             type: m['type'] as String? ?? 'past_questions',
             university: '',
-            mb: ((m['size_bytes'] as int? ?? 1048576) / (1024 * 1024)),
+            mb: double.parse(((m['size_bytes'] as int? ?? 1048576) / (1024 * 1024)).toStringAsFixed(2)),
             pages: m['page_count'] as int? ?? 1,
             by: const PlixProfile(handle: '@plix', emoji: '📚', colorId: 'iris'),
             courseCode: c.code,
