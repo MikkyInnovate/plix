@@ -29,6 +29,9 @@ Public Google Drive folders shared by OAU students. Logged here **before** anyth
 | 23 | Biochemistry, Part 3 | https://drive.google.com/drive/folders/1fcCgKb85fCMrbFwkyo-GpLZAJ_HbeppY | ? (ask Mikky) | 346 (copy inside the general folder) | done | pending |
 | 24 | Biochemistry, Part 4 | https://drive.google.com/drive/folders/1mkzwJMWb8D0K56ymQsgR9R1msUAzbtfR | ? (ask Mikky) | 234 (copy inside the general folder) | done | pending |
 | 25 | Biochemistry, general folder | https://drive.google.com/drive/folders/1dLZ70A4Y-a3Jwh5xrbMWqPN_hfBexw6j | ? (ask Mikky) | 1,352 files (Parts 1–4, 2019–2024 sessions) | done | pending |
+| 26 | Botany, Part 2 | https://drive.google.com/drive/folders/1N568LeaqbYwaXsx0nupsVVBM7Dn4wSZh | ? (ask Mikky) | 144 files (1st + 2nd semester) → `botany_p2_drive_tree.json` | done | pending |
+| 27 | Botany, Part 3 | https://drive.google.com/drive/folders/1AlFfKni2vTRAb-zOl17CLP132CjAwDxD | ? (ask Mikky) | 100 files (1st + 2nd semester) → `botany_p3_drive_tree.json` | done | pending |
+| 28 | Botany, Part 4 | https://drive.google.com/drive/folders/1qPC6oE_iHp-8Y-YURJ9-yL4dLPz3xnAt | ? (ask Mikky) | 41 files (1st semester) → `botany_p4_drive_tree.json` | done | pending |
 
 ## Flags before pulling
 - **Textbooks (Mikky, 2026-11-16): include them.** Pull every textbook from every Drive (Accounting `3)Textbooks`, `4)ICAN STUDY PACKS`, and any textbook in the others) and tag it `textbooks` so it lands in its own Textbooks group. They're published, copyrighted material, so they stay `pending` in staging until there's a licence or publisher OK.
@@ -80,3 +83,5 @@ Types are guessed from file and folder names. A cleanup pass is still needed: Ch
 - 2026-11-17: Mikky sent 16H3T2D1… as 'Material Science'. It's the same link as Drive #4, already pulled. Its course codes are CHE 3,907 and LAB 509, with no MSE, so it's Chemical Engineering. Not pulled again.
 - 2026-11-17: Mikky says Chemical Engineering and Materials Science take similar courses, so this one Drive serves both departments. In the app, link these files to both departments rather than duplicating them.
 - 2026-11-17: Batch 2 DONE. New in R2: EEE 1,588 (12.5 GB), Biochemistry 887 (6.7 GB), Agric Eng 617 (3.6 GB), Botany 231 (1.1 GB), Engineering Physics 160 (1.3 GB). The rest of the 4,574 were duplicates of files already pulled, or junk. **OAU total in staging: 12,906 files / 71.7 GB.** EEE Part 2 is still locked.
+- 2026-11-17: Mikky sent OAU Botany Parts 1–4 (4 links). Part 1 (1gTQQ7D9…) is Drive #19, already pulled, so it isn't pulled again. Parts 2–4 logged as #26–28 before mapping.
+- 2026-11-17: Botany Parts 2–4 DONE: 239 new files in R2 `staging/oau/` (the rest of the 285 were exact duplicates of files already pulled). Botany total: 470 files / 2.9 GB (318 notes, 41 past questions, 101 textbooks, 10 study materials). **OAU total in staging: 13,145 unique files / 73.5 GB.**
