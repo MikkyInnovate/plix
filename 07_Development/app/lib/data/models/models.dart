@@ -478,7 +478,7 @@ class PlixCatalogueCourse {
     if (norm.startsWith('LAW') || norm.startsWith('PUL') || norm.startsWith('JIL')) {
       return 'assets/images/illustrations/subjects/law.svg';
     }
-    if (norm.startsWith('MED') || norm.startsWith('ANA') || norm.startsWith('PHS')) {
+    if (norm.startsWith('MED') || norm.startsWith('ANA') || norm.startsWith('PHS') || norm.startsWith('CLI') || norm.startsWith('EPH') || norm.startsWith('MOB')) {
       return 'assets/images/illustrations/subjects/medicine-and-surgery.svg';
     }
     if (norm.startsWith('PHM') || norm.startsWith('PCL')) {

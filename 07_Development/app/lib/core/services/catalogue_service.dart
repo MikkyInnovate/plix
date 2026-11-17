@@ -374,21 +374,24 @@ class CatalogueService {
         ];
       } else if (levelDigit == '2') {
         return [
+          PlixCatalogueCourse(id: 'core_cli210', institutionId: '', departmentId: departmentId, programmeId: '', level: '200', semester: '1', code: 'CLI 210', title: 'Gross Anatomy & Embryology', units: '5', status: 'C'),
+          PlixCatalogueCourse(id: 'core_cli213', institutionId: '', departmentId: departmentId, programmeId: '', level: '200', semester: '1', code: 'CLI 213', title: 'Histology & Cell Biology', units: '4', status: 'C'),
           PlixCatalogueCourse(id: 'core_med201', institutionId: '', departmentId: departmentId, programmeId: '', level: '200', semester: '1', code: 'MED 201', title: 'Gross Anatomy I', units: '4', status: 'C'),
-          PlixCatalogueCourse(id: 'core_med203', institutionId: '', departmentId: departmentId, programmeId: '', level: '200', semester: '1', code: 'MED 203', title: 'Medical Biochemistry I', units: '4', status: 'C'),
-          PlixCatalogueCourse(id: 'core_med205', institutionId: '', departmentId: departmentId, programmeId: '', level: '200', semester: '2', code: 'MED 205', title: 'Human Physiology I', units: '4', status: 'C'),
+          PlixCatalogueCourse(id: 'core_bch201', institutionId: '', departmentId: departmentId, programmeId: '', level: '200', semester: '2', code: 'BCH 201', title: 'Medical Biochemistry I', units: '4', status: 'C'),
+          PlixCatalogueCourse(id: 'core_eph201', institutionId: '', departmentId: departmentId, programmeId: '', level: '200', semester: '2', code: 'EPH 201', title: 'Epidemiology & Community Health', units: '3', status: 'C'),
         ];
       } else if (levelDigit == '3') {
         return [
-          PlixCatalogueCourse(id: 'core_med301', institutionId: '', departmentId: departmentId, programmeId: '', level: '300', semester: '1', code: 'MED 301', title: 'Neuroanatomy & Histology', units: '4', status: 'C'),
-          PlixCatalogueCourse(id: 'core_med303', institutionId: '', departmentId: departmentId, programmeId: '', level: '300', semester: '2', code: 'MED 303', title: 'Systemic Physiology', units: '4', status: 'C'),
-          PlixCatalogueCourse(id: 'core_med305', institutionId: '', departmentId: departmentId, programmeId: '', level: '300', semester: '2', code: 'MED 305', title: 'Clinical Biochemistry', units: '4', status: 'C'),
+          PlixCatalogueCourse(id: 'core_cli310', institutionId: '', departmentId: departmentId, programmeId: '', level: '300', semester: '1', code: 'CLI 310', title: 'Systemic Anatomy & Neuroanatomy', units: '5', status: 'C'),
+          PlixCatalogueCourse(id: 'core_cli320', institutionId: '', departmentId: departmentId, programmeId: '', level: '300', semester: '1', code: 'CLI 320', title: 'Human Physiology & Endocrinology', units: '4', status: 'C'),
+          PlixCatalogueCourse(id: 'core_cli330', institutionId: '', departmentId: departmentId, programmeId: '', level: '300', semester: '2', code: 'CLI 330', title: 'Pathology & Morbid Anatomy', units: '5', status: 'C'),
+          PlixCatalogueCourse(id: 'core_eph303', institutionId: '', departmentId: departmentId, programmeId: '', level: '300', semester: '2', code: 'EPH 303', title: 'Biostatistics & Public Health', units: '3', status: 'C'),
         ];
       } else if (levelDigit == '4') {
         return [
-          PlixCatalogueCourse(id: 'core_med401', institutionId: '', departmentId: departmentId, programmeId: '', level: '400', semester: '1', code: 'MED 401', title: 'General Pathology', units: '5', status: 'C'),
-          PlixCatalogueCourse(id: 'core_med403', institutionId: '', departmentId: departmentId, programmeId: '', level: '400', semester: '1', code: 'MED 403', title: 'Medical Microbiology', units: '4', status: 'C'),
-          PlixCatalogueCourse(id: 'core_med405', institutionId: '', departmentId: departmentId, programmeId: '', level: '400', semester: '2', code: 'MED 405', title: 'Clinical Pharmacology', units: '4', status: 'C'),
+          PlixCatalogueCourse(id: 'core_cli400', institutionId: '', departmentId: departmentId, programmeId: '', level: '400', semester: '1', code: 'CLI 400', title: 'Clinical Pharmacology', units: '5', status: 'C'),
+          PlixCatalogueCourse(id: 'core_cli430', institutionId: '', departmentId: departmentId, programmeId: '', level: '400', semester: '1', code: 'CLI 430', title: 'Medical Microbiology & Parasitology', units: '4', status: 'C'),
+          PlixCatalogueCourse(id: 'core_mob401', institutionId: '', departmentId: departmentId, programmeId: '', level: '400', semester: '2', code: 'MOB 401', title: 'Morbid Anatomy & Histopathology', units: '4', status: 'C'),
         ];
       } else if (levelDigit == '5') {
         return [
@@ -704,7 +707,7 @@ class CatalogueService {
     if (lower.contains('microbiology') && cleanCode.startsWith('MCB')) return true;
     if (lower.contains('biochem') && cleanCode.startsWith('BCH')) return true;
     if (lower.contains('nutrition') && (cleanCode.startsWith('NUT') || cleanCode.startsWith('NTD'))) return true;
-    if (lower.contains('med') && (cleanCode.startsWith('MED') || cleanCode.startsWith('ANA') || cleanCode.startsWith('PHS') || cleanCode.startsWith('MBB'))) return true;
+    if (lower.contains('med') && (cleanCode.startsWith('MED') || cleanCode.startsWith('ANA') || cleanCode.startsWith('PHS') || cleanCode.startsWith('MBB') || cleanCode.startsWith('CLI') || cleanCode.startsWith('EPH') || cleanCode.startsWith('MOB'))) return true;
     if (lower.contains('internat') && (cleanCode.startsWith('IRS') || cleanCode.startsWith('INR'))) return true;
     if (lower.contains('account') && cleanCode.startsWith('ACC')) return true;
     if ((lower.contains('business') || lower.contains('admin') || lower.contains('manage')) && cleanCode.startsWith('BUS')) return true;
