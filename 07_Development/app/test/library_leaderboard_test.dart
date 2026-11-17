@@ -211,5 +211,37 @@ void main() {
       expect(find.text('CLI 310: New Neuroanatomy course'), findsOneWidget);
       expect(find.text('2 documents · 1.4 MB'), findsOneWidget);
     });
+
+    testWidgets('S10LibraryScreen reacts immediately to new downloads without tab switching', (tester) async {
+      final session = AppSession();
+
+      await tester.pumpWidget(
+        MaterialApp(
+          home: S10LibraryScreen(session: session),
+        ),
+      );
+
+      // Initially empty documents tab
+      expect(find.text('No documents yet'), findsOneWidget);
+
+      // Download a new resource while on the documents tab
+      final newRes = PlixResource(
+        id: 'new_res_101',
+        title: 'CSC 399: Report',
+        type: 'Lecture notes',
+        university: 'Obafemi Awolowo University',
+        mb: 0.8,
+        pages: 5,
+        by: const PlixProfile(handle: '@verified_source', emoji: '📚', colorId: 'iris'),
+        courseCode: 'CSC 399',
+      );
+      session.toggleDownloadResource(newRes);
+
+      // S10 re-renders immediately upon session notification
+      await tester.pump();
+
+      expect(find.text('CSC 399'), findsWidgets);
+      expect(find.text('No documents yet'), findsNothing);
+    });
   });
 }

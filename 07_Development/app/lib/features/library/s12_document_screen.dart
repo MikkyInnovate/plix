@@ -20,6 +20,31 @@ class S12DocumentScreen extends StatefulWidget {
 }
 
 class _S12DocumentScreenState extends State<S12DocumentScreen> {
+  @override
+  void initState() {
+    super.initState();
+    widget.session.addListener(_onSessionChanged);
+  }
+
+  @override
+  void didUpdateWidget(S12DocumentScreen oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.session != widget.session) {
+      oldWidget.session.removeListener(_onSessionChanged);
+      widget.session.addListener(_onSessionChanged);
+    }
+  }
+
+  @override
+  void dispose() {
+    widget.session.removeListener(_onSessionChanged);
+    super.dispose();
+  }
+
+  void _onSessionChanged() {
+    if (mounted) setState(() {});
+  }
+
   PlixDocument? _findDoc() {
     try {
       return widget.session.documents.firstWhere((d) => d.id == widget.docId);
