@@ -131,9 +131,9 @@ class _S12DocumentScreenState extends State<S12DocumentScreen> {
     final pageCount = doc.pages.clamp(1, 4);
 
     final viewPaddingBottom = MediaQuery.viewPaddingOf(context).bottom;
-    final gestureBand = viewPaddingBottom > 16.0 ? viewPaddingBottom : 16.0;
-    final navBarTop = gestureBand + 80.0;
-    final buttonsBottom = navBarTop + 14.0;
+    final gestureBand = viewPaddingBottom > 0 ? viewPaddingBottom : 16.0;
+    // Position directly above the bottom navigation bar
+    final buttonsBottom = gestureBand + 76.0;
     final scrollBottomPadding = buttonsBottom + 64.0;
 
     return Scaffold(
@@ -144,7 +144,13 @@ class _S12DocumentScreenState extends State<S12DocumentScreen> {
         scrolledUnderElevation: 0,
         leading: IconButton(
           icon: Icon(PhosphorIconsRegular.arrowLeft, color: px.ink, size: 24),
-          onPressed: () => context.pop(),
+          onPressed: () {
+            if (context.canPop()) {
+              context.pop();
+            } else {
+              context.go('/library');
+            }
+          },
         ),
         actions: [
           IconButton(

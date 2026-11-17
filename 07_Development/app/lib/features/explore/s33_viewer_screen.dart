@@ -1,4 +1,7 @@
+import 'dart:convert';
 import 'dart:io';
+import 'dart:typed_data';
+import 'package:archive/archive.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_pdfview/flutter_pdfview.dart';
 import 'package:go_router/go_router.dart';
@@ -10,9 +13,22 @@ import '../../core/services/material_download_service.dart';
 import '../../core/session.dart';
 import '../../data/models/models.dart';
 
+/// Parsed presentation slide from PPTX or DOCX study material
+class PresentationSlide {
+  const PresentationSlide({
+    required this.slideNumber,
+    required this.title,
+    required this.bulletPoints,
+  });
+
+  final int slideNumber;
+  final String title;
+  final List<String> bulletPoints;
+}
+
 /// S33 · Document & Study Material Viewer
 /// Renders real PDFs natively using PDFView with zoom, swipe, page jumping,
-/// and sharing. Supports documents downloaded from R2 or stored locally.
+/// and interactive presentation slide deck viewing for PPTX/DOCX materials.
 class S33ViewerScreen extends StatefulWidget {
   const S33ViewerScreen({super.key, required this.session, required this.kind, required this.id});
 
@@ -34,11 +50,19 @@ class _S33ViewerScreenState extends State<S33ViewerScreen> {
   bool _isPdf = true;
   String _displayTitle = 'Study Material';
   PDFViewController? _pdfViewController;
+  PageController? _presentationPageController;
+  List<PresentationSlide> _presentationSlides = [];
 
   @override
   void initState() {
     super.initState();
     _loadMaterial();
+  }
+
+  @override
+  void dispose() {
+    _presentationPageController?.dispose();
+    super.dispose();
   }
 
   Future<bool> _checkIfPdf(File file) async {
@@ -51,6 +75,147 @@ class _S33ViewerScreenState extends State<S33ViewerScreen> {
           headerBytes[3] == 0x46;   // F
     } catch (_) {
       return false;
+    }
+  }
+
+  List<PresentationSlide> _extractSlidesFromArchive(Uint8List bytes) {
+    try {
+      final archive = ZipDecoder().decodeBytes(bytes);
+
+      // 1. Check PPTX slides
+      final slideFiles = archive.files
+          .where((f) => f.name.startsWith('ppt/slides/slide') && f.name.endsWith('.xml'))
+          .toList();
+
+      if (slideFiles.isNotEmpty) {
+        slideFiles.sort((a, b) {
+          final numA = int.tryParse(RegExp(r'slide(\d+)\.xml').firstMatch(a.name)?.group(1) ?? '0') ?? 0;
+          final numB = int.tryParse(RegExp(r'slide(\d+)\.xml').firstMatch(b.name)?.group(1) ?? '0') ?? 0;
+          return numA.compareTo(numB);
+        });
+
+        final slides = <PresentationSlide>[];
+        final textRegex = RegExp(r'<a:t[^>]*>(.*?)</a:t>');
+        final pRegex = RegExp(r'<a:p[^>]*>.*?</a:p>', dotAll: true);
+
+        for (int i = 0; i < slideFiles.length; i++) {
+          final file = slideFiles[i];
+          final contentStr = utf8.decode(file.content as List<int>, allowMalformed: true);
+          final paragraphs = <String>[];
+
+          for (final pMatch in pRegex.allMatches(contentStr)) {
+            final pXml = pMatch.group(0) ?? '';
+            final textSegments = textRegex
+                .allMatches(pXml)
+                .map((m) => m.group(1) ?? '')
+                .where((s) => s.trim().isNotEmpty)
+                .join(' ');
+            if (textSegments.trim().isNotEmpty) {
+              paragraphs.add(textSegments.trim());
+            }
+          }
+
+          String slideTitle = '';
+          List<String> bullets = [];
+          if (paragraphs.isNotEmpty) {
+            slideTitle = paragraphs.first;
+            bullets = paragraphs.skip(1).toList();
+          } else {
+            slideTitle = 'Slide ${i + 1}';
+          }
+
+          slides.add(PresentationSlide(
+            slideNumber: i + 1,
+            title: slideTitle,
+            bulletPoints: bullets,
+          ));
+        }
+        return slides;
+      }
+
+      // 2. Check DOCX document
+      final docFile = archive.files.firstWhere(
+        (f) => f.name == 'word/document.xml',
+        orElse: () => ArchiveFile('', 0, []),
+      );
+      if (docFile.content.isNotEmpty) {
+        final contentStr = utf8.decode(docFile.content as List<int>, allowMalformed: true);
+        final pRegex = RegExp(r'<w:p[^>]*>.*?</w:p>', dotAll: true);
+        final textRegex = RegExp(r'<w:t[^>]*>(.*?)</w:t>');
+
+        final paragraphs = <String>[];
+        for (final pMatch in pRegex.allMatches(contentStr)) {
+          final pXml = pMatch.group(0) ?? '';
+          final textSegments = textRegex
+              .allMatches(pXml)
+              .map((m) => m.group(1) ?? '')
+              .where((s) => s.trim().isNotEmpty)
+              .join('');
+          if (textSegments.trim().isNotEmpty) {
+            paragraphs.add(textSegments.trim());
+          }
+        }
+
+        final pages = <PresentationSlide>[];
+        const perPage = 6;
+        for (int i = 0; i < paragraphs.length; i += perPage) {
+          final chunk = paragraphs.skip(i).take(perPage).toList();
+          pages.add(PresentationSlide(
+            slideNumber: pages.length + 1,
+            title: chunk.first,
+            bulletPoints: chunk.skip(1).toList(),
+          ));
+        }
+        return pages;
+      }
+    } catch (e) {
+      debugPrint('Error parsing presentation archive: $e');
+    }
+    return [];
+  }
+
+  Future<void> _handleFileLoaded(File file) async {
+    final isPdf = await _checkIfPdf(file);
+    if (isPdf) {
+      if (mounted) {
+        setState(() {
+          _localFile = file;
+          _isPdf = true;
+          _isLoading = false;
+        });
+      }
+      return;
+    }
+
+    // Check if ZIP archive (Office PPTX / DOCX presentation)
+    final bytes = await file.readAsBytes();
+    if (bytes.length >= 4 &&
+        bytes[0] == 0x50 && // P
+        bytes[1] == 0x4B && // K
+        bytes[2] == 0x03 &&
+        bytes[3] == 0x04) {
+      final slides = _extractSlidesFromArchive(bytes);
+      if (slides.isNotEmpty) {
+        if (mounted) {
+          setState(() {
+            _localFile = file;
+            _isPdf = false;
+            _presentationSlides = slides;
+            _totalPages = slides.length;
+            _currentPage = 1;
+            _isLoading = false;
+          });
+        }
+        return;
+      }
+    }
+
+    if (mounted) {
+      setState(() {
+        _localFile = file;
+        _isPdf = false;
+        _isLoading = false;
+      });
     }
   }
 
@@ -98,28 +263,14 @@ class _S33ViewerScreenState extends State<S33ViewerScreen> {
 
     // 2. Fast-path: use known local file if available
     if (existingFile != null) {
-      final isPdf = await _checkIfPdf(existingFile);
-      if (mounted) {
-        setState(() {
-          _localFile = existingFile;
-          _isPdf = isPdf;
-          _isLoading = false;
-        });
-      }
+      await _handleFileLoaded(existingFile);
       return;
     }
 
     // 3. Fast-path: check locally cached downloaded files
     final cached = await MaterialDownloadService.getCachedFile(targetId);
     if (cached != null && cached.existsSync() && cached.lengthSync() > 0) {
-      final isPdf = await _checkIfPdf(cached);
-      if (mounted) {
-        setState(() {
-          _localFile = cached;
-          _isPdf = isPdf;
-          _isLoading = false;
-        });
-      }
+      await _handleFileLoaded(cached);
       return;
     }
 
@@ -136,15 +287,7 @@ class _S33ViewerScreenState extends State<S33ViewerScreen> {
         throw Exception('The requested study material could not be downloaded.');
       }
 
-      final isPdf = await _checkIfPdf(file);
-
-      if (mounted) {
-        setState(() {
-          _localFile = file;
-          _isPdf = isPdf;
-          _isLoading = false;
-        });
-      }
+      await _handleFileLoaded(file);
     } catch (e) {
       debugPrint('Error loading material in S33: $e');
       if (mounted) {
@@ -156,10 +299,38 @@ class _S33ViewerScreenState extends State<S33ViewerScreen> {
     }
   }
 
+  Future<void> _safeShare() async {
+    if (_localFile == null) return;
+    try {
+      await Share.shareXFiles(
+        [XFile(_localFile!.path)],
+        text: _displayTitle,
+      );
+    } catch (e) {
+      debugPrint('Share exception: $e');
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Please perform a full restart (flutter run) to activate sharing.'),
+            duration: Duration(seconds: 3),
+          ),
+        );
+      }
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final px = PlixTheme.of(context);
     final dark = Theme.of(context).brightness == Brightness.dark;
+
+    final headerText = _isLoading
+        ? 'Downloading...'
+        : (_isPdf
+            ? 'Page $_currentPage of $_totalPages'
+            : (_presentationSlides.isNotEmpty
+                ? 'Slide $_currentPage of $_totalPages'
+                : _displayTitle));
 
     return Scaffold(
       backgroundColor: dark ? const Color(0xFF161416) : const Color(0xFFF2EFF2),
@@ -171,11 +342,7 @@ class _S33ViewerScreenState extends State<S33ViewerScreen> {
           onPressed: () => context.pop(),
         ),
         title: Text(
-          _isLoading
-              ? 'Loading material...'
-              : (_isPdf
-                  ? 'Page $_currentPage of $_totalPages'
-                  : _displayTitle),
+          headerText,
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
           style: PlixType.titleMedium.copyWith(color: px.ink, fontFeatures: PlixType.tabular),
@@ -190,14 +357,7 @@ class _S33ViewerScreenState extends State<S33ViewerScreen> {
             ),
           IconButton(
             icon: Icon(PhosphorIconsRegular.shareNetwork, color: px.ink),
-            onPressed: _localFile == null
-                ? null
-                : () {
-                    Share.shareXFiles(
-                      [XFile(_localFile!.path)],
-                      text: _displayTitle,
-                    );
-                  },
+            onPressed: _localFile == null ? null : _safeShare,
           ),
         ],
       ),
@@ -231,8 +391,8 @@ class _S33ViewerScreenState extends State<S33ViewerScreen> {
               const SizedBox(height: 6),
               Text(
                 _progress > 0
-                    ? 'Downloading from Plix Library (${(_progress * 100).toInt()}%)...'
-                    : 'Connecting to Cloudflare R2...',
+                    ? 'Downloading (${(_progress * 100).toInt()}%)...'
+                    : 'Downloading...',
                 style: PlixType.bodySmall.copyWith(color: px.inkMuted),
               ),
             ],
@@ -322,7 +482,12 @@ class _S33ViewerScreenState extends State<S33ViewerScreen> {
       );
     }
 
-    // 2. Non-PDF office document (e.g. PPTX / DOCX): provide clear document viewer & native opener
+    // 2. Presentation Slide Deck (PPTX/DOCX)
+    if (_presentationSlides.isNotEmpty) {
+      return _buildPresentationViewer(px, dark);
+    }
+
+    // 3. Fallback Document Card
     final fileSizeMb = (_localFile!.lengthSync() / (1024 * 1024)).toStringAsFixed(2);
     return Center(
       child: Padding(
@@ -360,19 +525,14 @@ class _S33ViewerScreenState extends State<S33ViewerScreen> {
               ),
               const SizedBox(height: 6),
               Text(
-                'Office Presentation / Document · $fileSizeMb MB',
+                'Study Document · $fileSizeMb MB',
                 style: PlixType.bodyMedium.copyWith(color: px.inkMuted),
               ),
               const SizedBox(height: 24),
               ElevatedButton.icon(
-                onPressed: () {
-                  Share.shareXFiles(
-                    [XFile(_localFile!.path)],
-                    text: _displayTitle,
-                  );
-                },
+                onPressed: _safeShare,
                 icon: const Icon(PhosphorIconsRegular.shareNetwork, size: 18),
-                label: const Text('Open in Document Reader / Share'),
+                label: const Text('Share / Export Document'),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: const Color(0xFF1F1F1F),
                   foregroundColor: Colors.white,
@@ -384,6 +544,175 @@ class _S33ViewerScreenState extends State<S33ViewerScreen> {
           ),
         ),
       ),
+    );
+  }
+
+  Widget _buildPresentationViewer(PlixThemeData px, bool dark) {
+    return Column(
+      children: [
+        // Slide carousel
+        Expanded(
+          child: PageView.builder(
+            controller: _presentationPageController ??= PageController(),
+            itemCount: _presentationSlides.length,
+            onPageChanged: (index) {
+              setState(() => _currentPage = index + 1);
+            },
+            itemBuilder: (context, index) {
+              final slide = _presentationSlides[index];
+              return Padding(
+                padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+                child: Container(
+                  width: double.infinity,
+                  decoration: BoxDecoration(
+                    color: dark ? const Color(0xFF242024) : Colors.white,
+                    borderRadius: BorderRadius.circular(16),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withValues(alpha: 0.08),
+                        blurRadius: 12,
+                        offset: const Offset(0, 3),
+                      ),
+                    ],
+                  ),
+                  child: SingleChildScrollView(
+                    padding: const EdgeInsets.all(22),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        // Slide badge & icon
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Container(
+                              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                              decoration: BoxDecoration(
+                                color: px.primary.withValues(alpha: 0.1),
+                                borderRadius: BorderRadius.circular(8),
+                              ),
+                              child: Text(
+                                'Slide ${slide.slideNumber} of ${_presentationSlides.length}',
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w700,
+                                  color: px.primary,
+                                ),
+                              ),
+                            ),
+                            Icon(PhosphorIconsRegular.presentation, size: 20, color: px.inkMuted),
+                          ],
+                        ),
+                        const SizedBox(height: 16),
+
+                        // Slide Title
+                        Text(
+                          slide.title,
+                          style: TextStyle(
+                            fontSize: 19,
+                            fontWeight: FontWeight.w800,
+                            color: px.ink,
+                            letterSpacing: -0.3,
+                            height: 1.3,
+                          ),
+                        ),
+                        const SizedBox(height: 12),
+                        const Divider(thickness: 1, height: 1),
+                        const SizedBox(height: 16),
+
+                        // Bullet Points
+                        if (slide.bulletPoints.isEmpty)
+                          Padding(
+                            padding: const EdgeInsets.symmetric(vertical: 24),
+                            child: Center(
+                              child: Text(
+                                'Lecture Slide Content',
+                                style: TextStyle(
+                                  fontSize: 13,
+                                  fontStyle: FontStyle.italic,
+                                  color: px.inkMuted,
+                                ),
+                              ),
+                            ),
+                          )
+                        else
+                          for (final bullet in slide.bulletPoints)
+                            Padding(
+                              padding: const EdgeInsets.only(bottom: 12),
+                              child: Row(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Container(
+                                    margin: const EdgeInsets.only(top: 7, right: 10),
+                                    width: 6,
+                                    height: 6,
+                                    decoration: BoxDecoration(
+                                      color: px.primary,
+                                      shape: BoxShape.circle,
+                                    ),
+                                  ),
+                                  Expanded(
+                                    child: Text(
+                                      bullet,
+                                      style: TextStyle(
+                                        fontSize: 14.5,
+                                        height: 1.45,
+                                        color: px.ink,
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                      ],
+                    ),
+                  ),
+                ),
+              );
+            },
+          ),
+        ),
+
+        // Bottom Navigation Bar with Previous, Dots, Next
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+          color: dark ? const Color(0xFF1F1C1F) : Colors.white,
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              IconButton(
+                icon: const Icon(PhosphorIconsRegular.caretLeft),
+                onPressed: _currentPage > 1
+                    ? () {
+                        _presentationPageController?.previousPage(
+                          duration: const Duration(milliseconds: 250),
+                          curve: Curves.easeInOut,
+                        );
+                      }
+                    : null,
+              ),
+              Text(
+                'Slide $_currentPage of ${_presentationSlides.length}',
+                style: PlixType.bodyMedium.copyWith(
+                  fontWeight: FontWeight.w600,
+                  color: px.ink,
+                  fontFeatures: PlixType.tabular,
+                ),
+              ),
+              IconButton(
+                icon: const Icon(PhosphorIconsRegular.caretRight),
+                onPressed: _currentPage < _presentationSlides.length
+                    ? () {
+                        _presentationPageController?.nextPage(
+                          duration: const Duration(milliseconds: 250),
+                          curve: Curves.easeInOut,
+                        );
+                      }
+                    : null,
+              ),
+            ],
+          ),
+        ),
+      ],
     );
   }
 }

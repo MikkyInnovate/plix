@@ -369,7 +369,7 @@ class _S10LibraryScreenState extends State<S10LibraryScreen> {
     return BookshelfView(
       documents: docs,
       onOpenDocument: (doc) {
-        context.push('/library/doc/${doc.id}');
+        context.go('/library/doc/${doc.id}');
       },
     );
   }
@@ -422,7 +422,7 @@ class _S10LibraryScreenState extends State<S10LibraryScreen> {
             )
           : null,
       onOpenDocument: (doc) {
-        context.push('/library/doc/${doc.id}');
+        context.go('/library/doc/${doc.id}');
       },
       emptyState: _buildSharedEmptyState(px, dark),
     );
@@ -639,7 +639,7 @@ class _S10LibraryScreenState extends State<S10LibraryScreen> {
         if (!isDownloaded) {
           context.push('/explore/r/${doc.id}');
         } else {
-          context.push('/library/doc/${doc.id}');
+          context.go('/library/doc/${doc.id}');
         }
       },
       emptyState: _buildEmptyState(
@@ -699,7 +699,7 @@ class _S10LibraryScreenState extends State<S10LibraryScreen> {
         ),
       ),
       onOpenDocument: (doc) {
-        context.push('/library/doc/${doc.id}');
+        context.go('/library/doc/${doc.id}');
       },
       emptyState: _buildEmptyState(
         illustrationAsset: dark

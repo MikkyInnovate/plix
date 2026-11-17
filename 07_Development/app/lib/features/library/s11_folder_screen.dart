@@ -216,7 +216,7 @@ class _S11FolderScreenState extends State<S11FolderScreen> {
                     (context, index) {
                       final doc = docs[index];
                       return GestureDetector(
-                        onTap: () => context.push('/library/doc/${doc.id}'),
+                        onTap: () => context.go('/library/doc/${doc.id}'),
                         child: Container(
                           decoration: BoxDecoration(
                             color: px.cardBg,
