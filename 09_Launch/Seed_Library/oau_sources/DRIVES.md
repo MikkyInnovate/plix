@@ -7,7 +7,7 @@ Public Google Drive folders shared by OAU students. Logged here **before** anyth
 | 1 | Medicine (MBChB) | https://drive.google.com/drive/folders/1NUBWnhornSW_PaHpOVzgikiC7FZeTFYm | ? (ask Mikky) | 4,718 files (Part 1 ~1,700, Part 2 ~2,640, Part 3 ~390: Magna Medicos, Unicus Medicus PCL, Unconquerable Memories, CLI course folders, past questions); 10 subfolders locked → `medicine_drive_tree.json` | done | pending |
 | 2 | Human Nutrition (and Dietetics) | https://drive.google.com/drive/folders/15I77WHfDR4jx5dk1uOboRvCVIbagph-7 | ? (ask Mikky) | 221 files (`Part 2` 187, `PART 3` 34) → `nutrition_drive_tree.json` | done | pending |
 | 3 | Accounting (+ Business Admin) | https://drive.google.com/drive/folders/1uKNDZWkLFfoBROAdtpsqXxoMoZGyYH7_ | ? (ask Mikky) | 1,394 files (B.Sc Accounting Parts 1–4: 1,092; B.Sc Business Admin 241; Textbooks 22; ICAN study packs 20; Old PQs 8); 1 subfolder locked → `accounting_drive_tree.json` | done | pending |
-| 4 | Chemical Engineering | https://drive.google.com/drive/folders/16H3T2D1lgdz0rlD0w6xvy9ed_Y0vldF2 | ? (ask Mikky) | 3,248 files (Part 5 ~2,300, mostly CHE 504 and CHE 503/504 experiments; Parts 2–3 ~490) → `cheme_drive_tree.json` | done | pending |
+| 4 | Chemical Engineering (also serves **Materials Science**: shared courses, Mikky 2026-11-17) | https://drive.google.com/drive/folders/16H3T2D1lgdz0rlD0w6xvy9ed_Y0vldF2 | ? (ask Mikky) | 3,248 files (Part 5 ~2,300, mostly CHE 504 and CHE 503/504 experiments; Parts 2–3 ~490) → `cheme_drive_tree.json` | done | pending |
 | 5 | Microbiology (class Drive: notes, lecture materials, past questions) | https://drive.google.com/drive/folders/1FCOjNJbNKv-pFzYO4Q5u8rSLpqzzVm2h | ? (ask Mikky) | 784 files (Parts 1–3 slides and sessions, special electives) → `microbiology_drive_tree.json` | done | pending |
 | 6 | International Relations (**all levels**: Mikky first asked for Parts 3–4 only, then for all of it on 2026-11-16) | https://drive.google.com/drive/folders/1NhWMjs4g7X3lZf3BrqD_frJ2MSOa9ae1 | ? (ask Mikky) | 854 files mapped (`ir_drive_tree.json`); pulling 436 from `300 Level` + `400 Level` (`ir_p34_drive_tree.json`) | done | pending |
 | 7 | Law, Part 1, First Semester | https://drive.google.com/drive/folders/1zpckhC1I5MbaBV3jV8OgFcGmoHwPgVZc | ? (ask Mikky) | 22 files → `law_p1_s1_drive_tree.json` | done | pending |
@@ -15,6 +15,20 @@ Public Google Drive folders shared by OAU students. Logged here **before** anyth
 | 9 | Mathematics | https://drive.google.com/drive/folders/11d1gA5zjHV6A9aQWXYeNHgK_22be-UEO | ? (ask Mikky) | 317 files (Parts 1–4, both semesters) → `maths_drive_tree.json` | done | pending |
 | 10 | Industrial Chemistry, Part 2, First Semester | https://drive.google.com/drive/folders/1UyuIfLvbItp3FPdlBfYSnoOwBfs2z32L | ? (ask Mikky) | 21 files (CHM 201, CHM 203, MTH 201, PHY 205: slides, compiled notes, exams, tests) → `indchem_p2_s1_drive_tree.json` | done | pending |
 | 11 | Industrial Chemistry, Part 4 | https://drive.google.com/drive/folders/1pt-GBh9SnFf2g2gHvcLM6cpg_5DQMMQf | ? (ask Mikky) | 447 files (ICH 401–413, CHM 304/406/408, TPD 503, Part 4 pure chemistry; 35 videos) → `indchem_p4_drive_tree.json` | done | pending |
+| 12 | Engineering Physics (Dept. of Physics & Engineering Physics; identified from course codes: EPH 59, PHY 100, MTH 23) | https://drive.google.com/drive/folders/1vt0PPlQFIW4NOta3ubMxvoAZSgvF5lRO | ? (ask Mikky) | 181 files (Parts 1–4) → `drive12_drive_tree.json` | done | pending |
+| 13 | Electrical & Electronic Engineering, Part 1 | https://drive.google.com/drive/folders/1GiLujFryS_Pph7uzRbRXmvLPD9JAUg5p | ? (ask Mikky) | 3 files (all textbooks) | done | pending |
+| 14 | Electrical & Electronic Engineering, Part 2 | https://drive.google.com/drive/folders/1BoX7EqG2ISkgxYYvDearb1EW9jHegsSq | ? (ask Mikky) | **locked**: owner must share it publicly | skipped (locked) | pending |
+| 15 | Electrical & Electronic Engineering, Part 3 | https://drive.google.com/drive/folders/1ROZPAHI34VGcDnhEwpY8VqTVMoSjAsD6 | ? (ask Mikky) | 804 files | done | pending |
+| 16 | Electrical & Electronic Engineering, Part 4 (link a) | https://drive.google.com/drive/folders/1Fo0tn_AHkgrPu09BenGvieadr1evEkgB | ? (ask Mikky) | 607 files (EEE 401–411) | done | pending |
+| 17 | Electrical & Electronic Engineering, Part 4 (link b) | https://drive.google.com/drive/folders/18mbxyB8tzRdyPvgCt7Cr7b_2IOKp4NFP | ? (ask Mikky) | 107 files | done | pending |
+| 18 | Electrical & Electronic Engineering, Part 5 | https://drive.google.com/drive/folders/1mUfriIqd6lEy0CB7h9ymrs_aX_gRdt3R | ? (ask Mikky) | 498 files | done | pending |
+| 19 | Botany, Part 1 | https://drive.google.com/drive/folders/1gTQQ7D9WmFFJwvJkvh7BxX6IwrAo6XqS | ? (ask Mikky) | 389 files (Harmattan + Rain '24) | done | pending |
+| 20 | Agricultural Engineering | https://drive.google.com/drive/folders/1ven5Yn7k7K5aMsst2QOzzR0sEXr2K7r4 | ? (ask Mikky) | 681 files (Parts 1–4; AEE 467, MTH 226, MEE 132, TPD 123) → `agriceng_drive_tree.json` | done | pending |
+| 21 | Biochemistry, Part 1 | https://drive.google.com/drive/folders/1dYUDacf4Hd3oAX9ewPn1skn3xOsKEMnP | ? (ask Mikky) | 428 (copy inside the general folder, so it isn't pulled separately) | done | pending |
+| 22 | Biochemistry, Part 2 | https://drive.google.com/drive/folders/1yCyH0pFQhwG6ybffnNkCnBbe4wSfX2x2 | ? (ask Mikky) | 339 (copy inside the general folder) | done | pending |
+| 23 | Biochemistry, Part 3 | https://drive.google.com/drive/folders/1fcCgKb85fCMrbFwkyo-GpLZAJ_HbeppY | ? (ask Mikky) | 346 (copy inside the general folder) | done | pending |
+| 24 | Biochemistry, Part 4 | https://drive.google.com/drive/folders/1mkzwJMWb8D0K56ymQsgR9R1msUAzbtfR | ? (ask Mikky) | 234 (copy inside the general folder) | done | pending |
+| 25 | Biochemistry, general folder | https://drive.google.com/drive/folders/1dLZ70A4Y-a3Jwh5xrbMWqPN_hfBexw6j | ? (ask Mikky) | 1,352 files (Parts 1–4, 2019–2024 sessions) | done | pending |
 
 ## Flags before pulling
 - **Textbooks (Mikky, 2026-11-16): include them.** Pull every textbook from every Drive (Accounting `3)Textbooks`, `4)ICAN STUDY PACKS`, and any textbook in the others) and tag it `textbooks` so it lands in its own Textbooks group. They're published, copyrighted material, so they stay `pending` in staging until there's a licence or publisher OK.
@@ -58,3 +72,11 @@ Types are guessed from file and folder names. A cleanup pass is still needed: Ch
 - 2026-11-16: Mikky asked for all of International Relations (Parts 1–4 + French), not only Parts 3–4. The rest is being pulled.
 - 2026-11-16: Main pull done: 9,075 unique files, 46 GB. The remaining International Relations levels are being pulled.
 - 2026-11-16: International Relations finished (777 files across all levels). OAU Drives total: 9,418 files, 46.5 GB.
+- 2026-11-17: Mikky sent OAU Drive #12 without naming the department. Logged, and the department is being worked out from its contents.
+- 2026-11-17: Mikky added OAU Electrical & Electronic Engineering (6 links, Parts 1–5, two for Part 4) and Botany Part 1. Logged before mapping.
+- 2026-11-17: Mikky added OAU Agricultural Engineering.
+- 2026-11-17: Mikky added OAU Biochemistry (Parts 1–4 + a general folder).
+- 2026-11-17: Batch 2 pull started: Engineering Physics, Electrical Engineering (Part 2 is locked), Botany P1, Agricultural Engineering, Biochemistry (general folder only) → 4,574 files, 261 videos queued last. Log: /tmp/plix_oau_batch2.log.
+- 2026-11-17: Mikky sent 16H3T2D1… as 'Material Science'. It's the same link as Drive #4, already pulled. Its course codes are CHE 3,907 and LAB 509, with no MSE, so it's Chemical Engineering. Not pulled again.
+- 2026-11-17: Mikky says Chemical Engineering and Materials Science take similar courses, so this one Drive serves both departments. In the app, link these files to both departments rather than duplicating them.
+- 2026-11-17: Batch 2 DONE. New in R2: EEE 1,588 (12.5 GB), Biochemistry 887 (6.7 GB), Agric Eng 617 (3.6 GB), Botany 231 (1.1 GB), Engineering Physics 160 (1.3 GB). The rest of the 4,574 were duplicates of files already pulled, or junk. **OAU total in staging: 12,906 files / 71.7 GB.** EEE Part 2 is still locked.

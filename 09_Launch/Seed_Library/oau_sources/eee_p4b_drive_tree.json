@@ -1,0 +1,537 @@
+[
+{
+"path": "CVE401 / cve pq.pdf",
+"kind": "file",
+"id": "1-SdeXTLM9cgQ48vugVL-raqDSlC2kD2y"
+},
+{
+"path": "EEE403 / IMG_20210219_210013.jpg",
+"kind": "file",
+"id": "1IaZrgqUvOVZb5uVIGSx3mp_kkFerWg7l"
+},
+{
+"path": "EEE403 / IMG_20210219_210037.jpg",
+"kind": "file",
+"id": "1u1Tqv4APlxzcnbDqXVIsRgPxPB6UvyoP"
+},
+{
+"path": "EEE403 / WhatsApp Image 2021-03-29 at 09.32.54 (1).jpeg",
+"kind": "file",
+"id": "14nadmchKKzzaltN2DmJkbIslBumWdJPt"
+},
+{
+"path": "EEE403 / WhatsApp Image 2021-03-29 at 09.32.54 (2).jpeg",
+"kind": "file",
+"id": "1W_rq4OvFujc5V3qNxh6BH23m3Ck1jphT"
+},
+{
+"path": "EEE403 / WhatsApp Image 2021-03-29 at 09.32.55 (1).jpeg",
+"kind": "file",
+"id": "19eWBYCcBMUBEcp_vaIKXOfDNlS-ItO6_"
+},
+{
+"path": "EEE403 / WhatsApp Image 2021-03-29 at 09.32.55 (2).jpeg",
+"kind": "file",
+"id": "1NH1J84PNdWm_emmb8i9AWUcN2P3jPXkn"
+},
+{
+"path": "EEE403 / WhatsApp Image 2021-03-29 at 09.32.56 (1).jpeg",
+"kind": "file",
+"id": "1eAfdRLRycV8I4YnfoVQwzck2LT-0j6K6"
+},
+{
+"path": "EEE403 / WhatsApp Image 2021-03-29 at 09.32.56 (2).jpeg",
+"kind": "file",
+"id": "1E7ZUmdOV1QAHW4cWhWnZesOI3x2fADWF"
+},
+{
+"path": "EEE403 / WhatsApp Image 2021-03-29 at 09.32.58.jpeg",
+"kind": "file",
+"id": "1YtW0CCz_x_9GPwbWpx6ZOU7hiqlVyskC"
+},
+{
+"path": "EEE405 / IMG_20210219_205750.jpg",
+"kind": "file",
+"id": "14qXgL45C3LCX7Gj6gbOWeC2WJ5RI8tg5"
+},
+{
+"path": "EEE405 / IMG_20210219_205809.jpg",
+"kind": "file",
+"id": "1vcX5JBfYtsBhIbaQ63NQYtAQhj3yPkNd"
+},
+{
+"path": "EEE405 / IMG_20210219_205830.jpg",
+"kind": "file",
+"id": "1FHBlqcW5-JSWbYe_DxNF2AqwkQl6nMQF"
+},
+{
+"path": "EEE405 / IMG_20210219_205912.jpg",
+"kind": "file",
+"id": "1MiM91ax1lR1i9fKNtzjXoKZkQ3njv22Q"
+},
+{
+"path": "EEE405 / IMG_20210219_205934.jpg",
+"kind": "file",
+"id": "1xAVCLxRV9qvbm6GjniIFgTFOmVkuV3AI"
+},
+{
+"path": "EEE405 / IMG_20210330_143228_499.jpg",
+"kind": "file",
+"id": "1SCbetUkAOrjjN4VMU7v5CHuqbai8TEEh"
+},
+{
+"path": "EEE405 / IMG_20210330_143442_069.jpg",
+"kind": "file",
+"id": "1lcldgx_FY_H10PIgjS-Wr-Et_FgSpEDT"
+},
+{
+"path": "EEE405 / IMG_20210330_143455_369.jpg",
+"kind": "file",
+"id": "1osWNhyLUaHVjHVnQQ4Dc6AOqCM-EobHN"
+},
+{
+"path": "EEE405 / IMG_20210330_143534_332.jpg",
+"kind": "file",
+"id": "1bc18XqUdFjEpcKFawTioEBsYVEJcwUEJ"
+},
+{
+"path": "EEE405 / IMG_20210330_143555_440.jpg",
+"kind": "file",
+"id": "1Jhq05XGd3Qdb14Lt1qZw-FLiFwQR8oEA"
+},
+{
+"path": "EEE405 / IMG_20210330_143647_280.jpg",
+"kind": "file",
+"id": "1V4ohJPdBoIxIIAzqbpX9show3kGhGWAN"
+},
+{
+"path": "EEE405 / IMG_20210330_143704_201.jpg",
+"kind": "file",
+"id": "1v3VMSJqW6ENt_gRZPtlnx4W8Uot7iU9G"
+},
+{
+"path": "EEE405 / IMG_20210330_143823_655.jpg",
+"kind": "file",
+"id": "1CrJHPgDnXEsH7wP0899LJg1MBQBF9Ld2"
+},
+{
+"path": "EEE405 / IMG_20210330_143832_505.jpg",
+"kind": "file",
+"id": "1yJei_UpzIRdEx69nidp96AZK9MAwCw32"
+},
+{
+"path": "EEE405 / IMG_20210330_143843_315.jpg",
+"kind": "file",
+"id": "1XLpxrTnt6dC6ZDgvhJl7B8NPRvm9D9Ca"
+},
+{
+"path": "EEE405 / IMG_20210330_143900_331.jpg",
+"kind": "file",
+"id": "1pBJ5yu66_uQ4uCFMH9TvgrRL3bggKqli"
+},
+{
+"path": "EEE405 / IMG_20210330_143909_403.jpg",
+"kind": "file",
+"id": "1D9eRayVSsaQ6cWAAOD_4BYDaazOYwkAm"
+},
+{
+"path": "EEE405 / IMG_20210330_143936_434.jpg",
+"kind": "file",
+"id": "1lYcZhpAh-jzSk2i9JVcC6Px_L1_dMy9J"
+},
+{
+"path": "EEE405 / IMG_20210330_144016_922.jpg",
+"kind": "file",
+"id": "1mpKhaEMvCDdZR7i-ASZaipC9ojp5U_TI"
+},
+{
+"path": "EEE405 / IMG_20210330_144028_200.jpg",
+"kind": "file",
+"id": "19IGlhfM-mvG_marvl-WdAWt0fNtpXhLu"
+},
+{
+"path": "EEE405 / IMG_20210330_144038_340.jpg",
+"kind": "file",
+"id": "1nBicBtDLAa06ZqkbiBbXbYBwMSQ5juXP"
+},
+{
+"path": "EEE405 / IMG_20210330_144048_926.jpg",
+"kind": "file",
+"id": "1zKoQR95Ae02lk0JBmBml7eRO7B73r10N"
+},
+{
+"path": "EEE405 / IMG_20210330_144059_356.jpg",
+"kind": "file",
+"id": "1Cbrl7XO9ekLMjCnrHvihNep33lsnM437"
+},
+{
+"path": "EEE405 / IMG_20210330_144108_628.jpg",
+"kind": "file",
+"id": "1i543JnB7GmejwY_O29zmQ3pyDXw06XRl"
+},
+{
+"path": "EEE407 / 407TestSolution.pdf",
+"kind": "file",
+"id": "1u37cJwfAZogi1pEON_GEVWvNVcFXcNMy"
+},
+{
+"path": "EEE407 / combinedExam.pdf",
+"kind": "file",
+"id": "1mNNcP_mEuUTY6DHELzAu39v2xaW5uc7N"
+},
+{
+"path": "EEE407 / Exam.pdf",
+"kind": "file",
+"id": "1Kp8vlRZxO22R1KhlCn5EsxmbxW4mo2zk"
+},
+{
+"path": "EEE407 / IMG_20210219_205557.jpg",
+"kind": "file",
+"id": "1ttarCOIYEOc09M2FAptVqze6lS9JTjd_"
+},
+{
+"path": "EEE407 / IMG_20210219_205625.jpg",
+"kind": "file",
+"id": "1xKPLcu9cCiuHMKc2DYxKB-4mFq5iCfZq"
+},
+{
+"path": "EEE407 / IMG_20210219_205644.jpg",
+"kind": "file",
+"id": "1LeEZtzTKnOSixFf6KpuyYUR236_Ka1fz"
+},
+{
+"path": "EEE407 / IMG_20210219_205704.jpg",
+"kind": "file",
+"id": "11we33ePVXgDRsXTehDlvkdAiSbtSCdiU"
+},
+{
+"path": "EEE407 / IMG_20210330_142747_471.jpg",
+"kind": "file",
+"id": "1VXvzs5q4XcFGrwlKHCgR3YaxOSo3gaHw"
+},
+{
+"path": "EEE407 / Question Exam.pdf",
+"kind": "file",
+"id": "1B1t48a5CTHmYMu17m8uFwWH1YtaK2joM"
+},
+{
+"path": "EEE409 / IMG_20210219_210120.jpg",
+"kind": "file",
+"id": "1ZIBLMKKSDGrf39K5ax7Hb6W3_SQWITr1"
+},
+{
+"path": "EEE409 / IMG_20210219_210134.jpg",
+"kind": "file",
+"id": "1bM0VuBuEU2SekAYVHTXKcoBgwBrCEYg0"
+},
+{
+"path": "EEE409 / IMG_20210219_210148.jpg",
+"kind": "file",
+"id": "1ndr4qXuoQpN7mWLf7QksSL9Anxwr3lF_"
+},
+{
+"path": "EEE409 / IMG_20210219_210229.jpg",
+"kind": "file",
+"id": "1h6EO7PJJvfSQh23_fgXV5WPKYo3nrVcv"
+},
+{
+"path": "EEE409 / IMG_20210219_210233.jpg",
+"kind": "file",
+"id": "1-f4Q9RPoGFG1y_h_MkLTRAfJtbS5PRZE"
+},
+{
+"path": "EEE409 / IMG_20210330_144913_275.jpg",
+"kind": "file",
+"id": "1rt3e5aRcKoxVvt1tQmZ0nssxTiVzU-Cu"
+},
+{
+"path": "EEE409 / IMG_20210330_144922_169.jpg",
+"kind": "file",
+"id": "1MkHrwf0gF1KMCv81yG4Y1F4zqRUsBKbY"
+},
+{
+"path": "EEE409 / IMG_20210330_144934_194.jpg",
+"kind": "file",
+"id": "1UrszWJmifYvN3Dk-VX-2gwd1ByhCACvQ"
+},
+{
+"path": "EEE409 / IMG_20210330_144939_788.jpg",
+"kind": "file",
+"id": "1aT60dMANdY4z-sWLv39d48BoIXzKz6Tb"
+},
+{
+"path": "EEE409 / IMG_20210330_144949_330.jpg",
+"kind": "file",
+"id": "1niGCyxwr9CArnivljD7V9ipU3qnyxUhD"
+},
+{
+"path": "EEE409 / IMG_20210330_145010_297.jpg",
+"kind": "file",
+"id": "10OjvjCQiLxYb_ett1TkT5RZINb1gOYLk"
+},
+{
+"path": "EEE409 / IMG_20210330_145026_698.jpg",
+"kind": "file",
+"id": "1kEI-mFQ3bsD-bm9nICuLi3UDaCM9IDMH"
+},
+{
+"path": "EEE409 / IMG_20210330_145037_044.jpg",
+"kind": "file",
+"id": "1a53HQrSdjoQhi79tOWwPaLgCSIrjiR5-"
+},
+{
+"path": "EEE411 / 20162017  EEE 411 MID-SEMESTER TEST-1.docx",
+"kind": "file",
+"id": "12EeOHEWC-EmclDEPut3ONnfeuMOml44a"
+},
+{
+"path": "EEE411 / 20172018 Tutorial Questions.docx",
+"kind": "file",
+"id": "1BrPuagwFo_D1Wop6FaF9mjEUL5YaWoj-"
+},
+{
+"path": "EEE411 / 411past questions-1.pdf",
+"kind": "file",
+"id": "1A9Y6W0Ek7oRqt4OPAJKY4ppXP9iJc6Sh"
+},
+{
+"path": "EEE411 / IMG_20210219_210050.jpg",
+"kind": "file",
+"id": "1ZCap_A3txys3tgfjrpJMhoB69GQ31bEg"
+},
+{
+"path": "EEE411 / IMG_20210219_210249.jpg",
+"kind": "file",
+"id": "1FN81vn5XVGa5xURZRQiuMB2REjwmMENk"
+},
+{
+"path": "EEE411 / IMG_20210219_210308.jpg",
+"kind": "file",
+"id": "18Vz3ZgcrTok5eTs39IeSn-maMeQDTVnJ"
+},
+{
+"path": "EEE411 / IMG_20210219_210313.jpg",
+"kind": "file",
+"id": "1AdzRUzdOe0BeA7gNKPtkv8I6IjUTMcMq"
+},
+{
+"path": "EEE411 / IMG_20210219_210313.jpg",
+"kind": "file",
+"id": "1Rg1h9xgY458ZwGlznOR5i_rcoYh2aGzv"
+},
+{
+"path": "EEE411 / IMG_20210219_210323.jpg",
+"kind": "file",
+"id": "1g9YYMzQDpbHfj0tL7Tzx0B4bM9PbMAnZ"
+},
+{
+"path": "EEE411 / IMG_20210330_144143_822.jpg",
+"kind": "file",
+"id": "1u6w0sIUJF1S4ZIfObM-6a0oyuk3O2JL7"
+},
+{
+"path": "EEE411 / IMG_20210330_144156_035.jpg",
+"kind": "file",
+"id": "1Ym1E_F53-MVuJWaZhyoAeXRbF-i-D8t6"
+},
+{
+"path": "EEE411 / IMG_20210330_144156_035.jpg",
+"kind": "file",
+"id": "1x9H1tx3Uwn3106g5T5e0aOGvFHIJRIiM"
+},
+{
+"path": "EEE411 / IMG_20210330_144206_864.jpg",
+"kind": "file",
+"id": "1-Nywyunj0i1LX1FP5agZsCJW_GEQQ-AH"
+},
+{
+"path": "EEE411 / IMG_20210330_144216_464.jpg",
+"kind": "file",
+"id": "1P3FhPMjohLotRCieyuFzWVA4lp7PHkDY"
+},
+{
+"path": "EEE411 / IMG_20210330_144226_089.jpg",
+"kind": "file",
+"id": "12l-kB8bcgMRSsXzVH_Hs6GKJW-IZ7m0G"
+},
+{
+"path": "EEE411 / IMG_20210330_144226_089.jpg",
+"kind": "file",
+"id": "1bXLReqPUha_h-m52EGGq14Vxo6UCuZm9"
+},
+{
+"path": "EEE411 / IMG_20210330_144231_764.jpg",
+"kind": "file",
+"id": "1wz7MWekIRZVRxKpoxZsxpdIsHu5z0TqK"
+},
+{
+"path": "EEE411 / IMG_20210330_144252_963.jpg",
+"kind": "file",
+"id": "14GLyOmBMmw7OlXWuh1dRHHpJIDSCvyV4"
+},
+{
+"path": "EEE411 / IMG_20210330_144258_689.jpg",
+"kind": "file",
+"id": "1HDBzqpGgFt20_891qNdDM7F-ms09ocsX"
+},
+{
+"path": "EEE411 / IMG_20210330_144409_341.jpg",
+"kind": "file",
+"id": "1mJ2Y29eq-1pOoyH8A-kpIGTDV8YZq5Jm"
+},
+{
+"path": "EEE411 / IMG_20210330_144439_436.jpg",
+"kind": "file",
+"id": "19DX1ypm1S51kVAnZLyy0w3A98YAo27CA"
+},
+{
+"path": "EEE411 / IMG_20210330_144448_625.jpg",
+"kind": "file",
+"id": "1HkIe_a6ikibvy1-z5a-ayVybzTj6dsfR"
+},
+{
+"path": "EEE411 / IMG_20210330_144457_603.jpg",
+"kind": "file",
+"id": "1z41Nc9xkG42SjO3HSatSanxloR6r5x_9"
+},
+{
+"path": "EEE411 / IMG_20210330_144510_028.jpg",
+"kind": "file",
+"id": "1fmNLKYKh-oUAwoAY4xAwYpn-cWsUn50f"
+},
+{
+"path": "EEE411 / IMG_20210330_144510_028.jpg",
+"kind": "file",
+"id": "1nHGU2WMZHMsfWqXnCqM0UNJvNDtVHHny"
+},
+{
+"path": "EEE411 / IMG_20210330_144541_939.jpg",
+"kind": "file",
+"id": "1G9zV-FXLAZn5vHPIvnuVQO-JReH5IysH"
+},
+{
+"path": "EEE411 / IMG_20210330_144604_107.jpg",
+"kind": "file",
+"id": "1tcP3-uJY1n9MCEqpoBmOiZ5a2z9ZCjJE"
+},
+{
+"path": "EEE411 / IMG_20210330_144625_394.jpg",
+"kind": "file",
+"id": "1dYGu7Aqjo_-Z5BTw-31rD9TD2UGqjHpO"
+},
+{
+"path": "EEE411 / IMG_20210330_144635_226.jpg",
+"kind": "file",
+"id": "1cw4oSolXwjdAG31ncxvJr7tDv---lMDK"
+},
+{
+"path": "EEE411 / IMG_20210330_144642_143.jpg",
+"kind": "file",
+"id": "1pqSL4TBT5RF3t2vtMydmEJ5nYavlY8w2"
+},
+{
+"path": "EEE411 / IMG_20210330_144652_132.jpg",
+"kind": "file",
+"id": "1eqB2OpDRZEvhzeRxXDvqdAFvAMnLN7U4"
+},
+{
+"path": "EEE411 / IMG_20210330_144652_132.jpg",
+"kind": "file",
+"id": "1K43yDUOgBqq3-fAZ9giv-hL2MWfW3t_S"
+},
+{
+"path": "EEE411 / IMG_20210330_144700_128.jpg",
+"kind": "file",
+"id": "1IpHVfUZPIQngtF62T21L_mYg5RMR3gRY"
+},
+{
+"path": "EEE411 / IMG_20210330_144700_128.jpg",
+"kind": "file",
+"id": "1BO4aUaPtiSTKIykoYuXT4CqEi_ssjBY5"
+},
+{
+"path": "EEE411 / IMG_20210330_144712_933.jpg",
+"kind": "file",
+"id": "1nAFWIQljzKxph4sj3XhFmu7fRomarvcL"
+},
+{
+"path": "EEE411 / IMG_20210330_144712_933.jpg",
+"kind": "file",
+"id": "1AuS2JgEzHafw0gy-rz7puzBRg6P-uz8W"
+},
+{
+"path": "EEE411 / IMG_20210330_144726_712.jpg",
+"kind": "file",
+"id": "18TNfpVH4oVZAt_P2fTkeuCa74Bj5WjLx"
+},
+{
+"path": "EEE411 / IMG_20210330_144726_712.jpg",
+"kind": "file",
+"id": "15J059Y0xnYrmoDVTyn69ZchYl1SQqJ2k"
+},
+{
+"path": "EEE411 / IMG_20210330_144736_875.jpg",
+"kind": "file",
+"id": "13Q3mdwDXJUzsR73ue47qXMBXZTXsIASJ"
+},
+{
+"path": "EEE411 / IMG_20210330_144736_875.jpg",
+"kind": "file",
+"id": "1g99fHwQ79fc8r1sTYret5Ipx5BCKzry1"
+},
+{
+"path": "EEE411 / IMG_20210330_144742_760.jpg",
+"kind": "file",
+"id": "1od8eDztJdHbUAeENmeVxFKqucVIKBhgq"
+},
+{
+"path": "EEE411 / IMG_20210330_144742_760.jpg",
+"kind": "file",
+"id": "1Kzlzyo9gXK0HelU-By6xhkxuFJzrFQ6m"
+},
+{
+"path": "EEE411 / IMG_20210330_144758_795.jpg",
+"kind": "file",
+"id": "13o7EA1427yKBuReKjYE6buB2NJdnx-Z-"
+},
+{
+"path": "EEE411 / IMG_20210330_144758_795.jpg",
+"kind": "file",
+"id": "1K5l0-SyGRbwohAjHV6GJWE9AhuzxmON3"
+},
+{
+"path": "EEE411 / IMG_20210330_144805_947.jpg",
+"kind": "file",
+"id": "1q_U1aLNnLeZSY0egXR4UFJqWuF4UeFmc"
+},
+{
+"path": "EEE411 / IMG_20210330_144805_947.jpg",
+"kind": "file",
+"id": "1E3GPztfmorhaMHxL84vHCcqXXMkc7T4y"
+},
+{
+"path": "EEE411 / IMG_20210330_144808_480.jpg",
+"kind": "file",
+"id": "1SazgXaDGHpSHkMHn6ULn-1eUul7zIwlH"
+},
+{
+"path": "EEE411 / IMG_20210330_144808_480.jpg",
+"kind": "file",
+"id": "1VBAzzY4166e1q1NukIcYFV185Fo4ZzPJ"
+},
+{
+"path": "TPD501 / TPD 501 PQ & SOLN_Dr Ogundari-1.pdf",
+"kind": "file",
+"id": "1-R7hBglmknuCC6phetJ3m_EpuFw1FlTn"
+},
+{
+"path": "TPD501 / TPD 501 PQ & SOLN_Dr Ogundari.pdf",
+"kind": "file",
+"id": "1-F-5KdTPVVOkau-u81mJh9zYv6zoWqsR"
+},
+{
+"path": "TPD501 / TPD501_PastQuestion 001.pdf",
+"kind": "file",
+"id": "1-FZYZqEo_WkcCDVbIikJdKwra7N8txJR"
+}
+]
