@@ -101,21 +101,53 @@ class _S32ResourceScreenState extends State<S32ResourceScreen> {
     try {
       final res = await SupabaseConfig.client
           .from('resources')
-          .select('id, title, type, course_code_display, page_count, size_bytes, thumb_path, published_at')
+          .select('id, title, type, course_code_display, page_count, size_bytes')
           .eq('id', widget.resourceId)
           .maybeSingle();
       if (res != null && mounted) {
         final m = res;
+        final sizeBytes = m['size_bytes'] as int? ?? 1048576;
+        final title = m['title'] as String? ?? 'Study Material';
+        final rawCourse = m['course_code_display'] as String? ?? '';
+        final courseCode = rawCourse.isNotEmpty
+            ? rawCourse
+            : (RegExp(r'\b([A-Z]{3}\s*\d{3})\b', caseSensitive: false).firstMatch(title)?.group(1)?.toUpperCase() ?? '');
         setState(() {
           _liveResource = PlixResource(
             id: m['id'] as String? ?? widget.resourceId,
-            title: m['title'] as String? ?? 'Study Material',
+            title: title,
             type: m['type'] as String? ?? 'lecture_notes',
             university: widget.session.chosenUniversity,
-            mb: double.parse(((m['size_bytes'] as int? ?? 1048576) / (1024 * 1024)).toStringAsFixed(2)),
+            mb: double.parse((sizeBytes / (1024 * 1024)).toStringAsFixed(2)),
             pages: m['page_count'] as int? ?? 1,
             by: const PlixProfile(handle: '@plix', emoji: '📚', colorId: 'iris'),
-            courseCode: m['course_code_display'] as String? ?? '',
+            courseCode: courseCode,
+            status: 'live',
+          );
+        });
+        return;
+      }
+    } catch (e) {
+      debugPrint('Error fetching resource from Supabase: $e');
+    }
+
+    // Try Supabase RPC get_resource_url for metadata
+    try {
+      final info = await MaterialDownloadService.getDownloadInfo(widget.resourceId);
+      if (info != null && mounted) {
+        final sizeBytes = info['size_bytes'] as int? ?? 1048576;
+        final title = info['title'] as String? ?? 'Study Material';
+        final rawCourse = RegExp(r'\b([A-Z]{3}\s*\d{3})\b', caseSensitive: false).firstMatch(title)?.group(1) ?? '';
+        setState(() {
+          _liveResource = PlixResource(
+            id: widget.resourceId,
+            title: title,
+            type: info['type'] as String? ?? 'lecture_notes',
+            university: widget.session.chosenUniversity,
+            mb: double.parse((sizeBytes / (1024 * 1024)).toStringAsFixed(2)),
+            pages: info['page_count'] as int? ?? 1,
+            by: const PlixProfile(handle: '@plix', emoji: '📚', colorId: 'iris'),
+            courseCode: rawCourse.toUpperCase(),
             status: 'live',
           );
         });
@@ -129,34 +161,7 @@ class _S32ResourceScreenState extends State<S32ResourceScreen> {
     for (final r in [...widget.session.savedResources, ...widget.session.downloadedResources]) {
       if (r.id == widget.resourceId) return r;
     }
-
-    if (widget.resourceId == 'shared_mth101' || widget.resourceId == 's1') {
-      return PlixResource(
-        id: 'shared_mth101',
-        title: 'MTH 101 Lecture Notes',
-        type: 'Lecture notes',
-        university: widget.session.chosenUniversity,
-        mb: 0.1,
-        pages: 1,
-        by: const PlixProfile(handle: '@verified_source', emoji: '📚', colorId: 'iris'),
-        courseCode: 'MTH 101',
-        helped: 80,
-        subject: 'Mathematics',
-      );
-    }
-
-    return PlixResource(
-      id: widget.resourceId,
-      title: 'Course Material (${widget.resourceId})',
-      type: 'Past questions',
-      university: widget.session.chosenUniversity,
-      mb: 1.5,
-      pages: 12,
-      by: const PlixProfile(handle: '@verified_source', emoji: '📚', colorId: 'iris'),
-      courseCode: 'MTH 101',
-      helped: 12,
-      subject: widget.session.chosenDepartment,
-    );
+    return null;
   }
 
   void _showShareMenu(PlixResource res) {
@@ -230,8 +235,16 @@ class _S32ResourceScreenState extends State<S32ResourceScreen> {
 
     if (res == null) {
       return Scaffold(
-        appBar: AppBar(leading: const BackButton()),
-        body: const Center(child: Text('Resource not found')),
+        backgroundColor: px.ground,
+        appBar: AppBar(
+          backgroundColor: px.ground,
+          elevation: 0,
+          leading: IconButton(
+            icon: Icon(PhosphorIconsRegular.arrowLeft, color: px.ink),
+            onPressed: () => context.pop(),
+          ),
+        ),
+        body: const Center(child: CircularProgressIndicator()),
       );
     }
 

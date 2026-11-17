@@ -5,6 +5,7 @@ import 'package:plix/data/models/models.dart';
 import 'package:plix/features/leaderboard/s50_leaderboard_screen.dart';
 import 'package:plix/features/leaderboard/s51_how_points_work_screen.dart';
 import 'package:plix/features/library/s10_library_screen.dart';
+import 'package:plix/features/library/s11_folder_screen.dart';
 import 'package:plix/features/library/s12_document_screen.dart';
 import 'package:plix/features/library/s13_edit_pages_screen.dart';
 import 'package:plix/features/library/widgets/bookshelf_view.dart';
@@ -159,6 +160,56 @@ void main() {
       await tester.scrollUntilVisible(find.text('Fair play'), 200);
       expect(find.text('Fair play'), findsOneWidget);
       expect(find.text('Each person counts once'), findsOneWidget);
+    });
+
+    testWidgets('Bookshelf and Course Clustering: multiple downloads of same course cluster cleanly', (tester) async {
+      final session = AppSession();
+
+      final res1 = PlixResource(
+        id: 'cli_310_doc1',
+        title: 'CLI 310: 20',
+        type: 'Lecture notes',
+        university: 'Obafemi Awolowo University',
+        mb: 0.46,
+        pages: 1,
+        by: const PlixProfile(handle: '@verified_source', emoji: '📚', colorId: 'iris'),
+        courseCode: 'CLI 310',
+      );
+
+      final res2 = PlixResource(
+        id: 'cli_310_doc2',
+        title: 'CLI 310: New Neuroanatomy course',
+        type: 'Lecture notes',
+        university: 'Obafemi Awolowo University',
+        mb: 0.94,
+        pages: 12,
+        by: const PlixProfile(handle: '@verified_source', emoji: '📚', colorId: 'iris'),
+        courseCode: 'CLI 310',
+      );
+
+      session.toggleDownloadResource(res1);
+      session.toggleDownloadResource(res2);
+
+      // Verify session retains both downloaded items
+      expect(session.downloadedResources.length, 2);
+      expect(session.downloadedResources.any((r) => r.id == 'cli_310_doc1'), isTrue);
+      expect(session.downloadedResources.any((r) => r.id == 'cli_310_doc2'), isTrue);
+
+      // Verify documents list retains both with courseCode
+      expect(session.documents.length, 2);
+      expect(session.documents.every((d) => d.courseCode == 'CLI 310'), isTrue);
+
+      // Render S11FolderScreen for CLI 310 and verify both materials appear
+      await tester.pumpWidget(
+        MaterialApp(
+          home: S11FolderScreen(session: session, folderId: 'CLI 310'),
+        ),
+      );
+
+      expect(find.text('CLI 310'), findsWidgets);
+      expect(find.text('CLI 310: 20'), findsOneWidget);
+      expect(find.text('CLI 310: New Neuroanatomy course'), findsOneWidget);
+      expect(find.text('2 documents · 1.4 MB'), findsOneWidget);
     });
   });
 }

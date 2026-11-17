@@ -23,9 +23,60 @@ class _S12DocumentScreenState extends State<S12DocumentScreen> {
   PlixDocument? _findDoc() {
     try {
       return widget.session.documents.firstWhere((d) => d.id == widget.docId);
-    } catch (_) {
-      return widget.session.documents.isNotEmpty ? widget.session.documents.first : null;
+    } catch (_) {}
+
+    try {
+      final res = widget.session.downloadedResources.firstWhere((r) => r.id == widget.docId);
+      final rawCourse = res.courseCode.isNotEmpty
+          ? res.courseCode
+          : (RegExp(r'\b([A-Z]{3}\s*\d{3})\b', caseSensitive: false).firstMatch(res.title)?.group(1) ?? '');
+      final course = rawCourse.replaceAll(RegExp(r'\s+'), ' ').toUpperCase();
+      return PlixDocument(
+        id: res.id,
+        title: res.title,
+        pages: res.pages,
+        mb: res.mb,
+        updatedAt: DateTime.now(),
+        status: 'private',
+        courseCode: course,
+        folder: course.isNotEmpty ? course : null,
+      );
+    } catch (_) {}
+
+    try {
+      final res = widget.session.savedResources.firstWhere((r) => r.id == widget.docId);
+      final rawCourse = res.courseCode.isNotEmpty
+          ? res.courseCode
+          : (RegExp(r'\b([A-Z]{3}\s*\d{3})\b', caseSensitive: false).firstMatch(res.title)?.group(1) ?? '');
+      final course = rawCourse.replaceAll(RegExp(r'\s+'), ' ').toUpperCase();
+      return PlixDocument(
+        id: res.id,
+        title: res.title,
+        pages: res.pages,
+        mb: res.mb,
+        updatedAt: DateTime.now(),
+        status: 'private',
+        courseCode: course,
+        folder: course.isNotEmpty ? course : null,
+      );
+    } catch (_) {}
+
+    if (widget.docId == 'mth101') {
+      return PlixDocument(
+        id: 'mth101',
+        title: 'MTH 101 notes',
+        pages: 4,
+        mb: 0.7,
+        updatedAt: DateTime(2026, 11, 3, 12, 0),
+        status: 'private',
+        courseCode: 'MTH 101',
+        sessions: [
+          ClassSession(date: DateTime(2026, 11, 3, 12, 0), pageCount: 4),
+        ],
+      );
     }
+
+    return null;
   }
 
   void _showAddPagesSheet(PlixDocument doc) {
@@ -115,18 +166,22 @@ class _S12DocumentScreenState extends State<S12DocumentScreen> {
   @override
   Widget build(BuildContext context) {
     final px = PlixTheme.of(context);
-    final doc = _findDoc() ??
-        PlixDocument(
-          id: widget.docId,
-          title: 'MTH 101 notes',
-          pages: 4,
-          mb: 0.7,
-          updatedAt: DateTime(2026, 11, 3, 12, 0),
-          status: 'private',
-          sessions: [
-            ClassSession(date: DateTime(2026, 11, 3, 12, 0), pageCount: 4),
-          ],
-        );
+    final doc = _findDoc();
+
+    if (doc == null) {
+      return Scaffold(
+        backgroundColor: px.ground,
+        appBar: AppBar(
+          backgroundColor: px.ground,
+          elevation: 0,
+          leading: IconButton(
+            icon: Icon(PhosphorIconsRegular.arrowLeft, color: px.ink),
+            onPressed: () => context.pop(),
+          ),
+        ),
+        body: const Center(child: Text('Document not found')),
+      );
+    }
 
     final pageCount = doc.pages.clamp(1, 4);
 

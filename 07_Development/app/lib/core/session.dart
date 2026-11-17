@@ -400,12 +400,17 @@ class AppSession extends ChangeNotifier {
   }
 
   void toggleDownloadResource(PlixResource res, {String? localPath}) {
-    final index = _downloadedResources.indexWhere((r) => r.id == res.id || r.title == res.title);
+    final index = _downloadedResources.indexWhere((r) => r.id == res.id);
     if (index != -1) {
       _downloadedResources.removeAt(index);
+      _documents.removeWhere((d) => d.id == res.id);
     } else {
       _downloadedResources.insert(0, res.copyWith(isDownloaded: true));
-      if (!_documents.any((d) => d.id == res.id || d.title == res.title)) {
+      final rawCourse = res.courseCode.isNotEmpty
+          ? res.courseCode.trim()
+          : (RegExp(r'\b([A-Z]{3}\s*\d{3})\b', caseSensitive: false).firstMatch(res.title)?.group(1) ?? '');
+      final course = rawCourse.replaceAll(RegExp(r'\s+'), ' ').toUpperCase();
+      if (!_documents.any((d) => d.id == res.id)) {
         _documents.add(
           PlixDocument(
             id: res.id,
@@ -415,7 +420,8 @@ class AppSession extends ChangeNotifier {
             updatedAt: DateTime.now(),
             status: 'private',
             subject: res.subject,
-            courseCode: res.courseCode,
+            courseCode: course,
+            folder: course.isNotEmpty ? course : null,
             pageImages: localPath != null ? [localPath] : const [],
             sessions: [
               ClassSession(date: DateTime.now(), pageCount: res.pages),
