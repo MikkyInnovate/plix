@@ -200,6 +200,7 @@ GoRouter buildRouter(AppSession session) {
           session: session,
           kind: state.pathParameters['kind']!,
           id: state.pathParameters['id']!,
+          initialPage: int.tryParse(state.uri.queryParameters['page'] ?? '1') ?? 1,
         ),
       ),
       task(R.s63, 'S63', (context, state) => S63DeleteAccountScreen(session: session)),

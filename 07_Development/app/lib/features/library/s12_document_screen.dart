@@ -208,7 +208,7 @@ class _S12DocumentScreenState extends State<S12DocumentScreen> {
       );
     }
 
-    final pageCount = doc.pages.clamp(1, 4);
+    final pageCount = doc.pages > 0 ? doc.pages.clamp(1, 40) : 1;
 
     final viewPaddingBottom = MediaQuery.viewPaddingOf(context).bottom;
     final gestureBand = viewPaddingBottom > 0 ? viewPaddingBottom : 16.0;
@@ -360,7 +360,7 @@ class _S12DocumentScreenState extends State<S12DocumentScreen> {
                       pageNumber: pageNum,
                       title: doc.title,
                       subtitle: doc.courseCode,
-                      onTap: () => context.push('/viewer/doc/${doc.id}'),
+                      onTap: () => context.push('/viewer/doc/${doc.id}?page=$pageNum'),
                     );
                   },
                 ),
