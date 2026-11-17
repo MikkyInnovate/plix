@@ -1,8 +1,9 @@
 import 'dart:convert';
 import 'dart:io';
-import 'dart:typed_data';
 import 'package:archive/archive.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_pdfview/flutter_pdfview.dart';
 import 'package:go_router/go_router.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
@@ -48,6 +49,7 @@ class _S33ViewerScreenState extends State<S33ViewerScreen> {
   String? _error;
   File? _localFile;
   bool _isPdf = true;
+  bool _isNativePdfSupported = true;
   String _displayTitle = 'Study Material';
   PDFViewController? _pdfViewController;
   PageController? _presentationPageController;
@@ -63,6 +65,42 @@ class _S33ViewerScreenState extends State<S33ViewerScreen> {
   void dispose() {
     _presentationPageController?.dispose();
     super.dispose();
+  }
+
+  /// Probes if the native PDFView platform view factory ('plugins.endigo.io/pdfview')
+  /// is registered in the running native app. When a developer hot-reloads without a full
+  /// 'flutter run' rebuild, native plugins are not registered and throw unregistered_view_type.
+  Future<bool> _probePdfViewAvailability() async {
+    if (kIsWeb) return false;
+    if (defaultTargetPlatform == TargetPlatform.iOS || defaultTargetPlatform == TargetPlatform.android) {
+      try {
+        const probeViewId = 888888;
+        await SystemChannels.platform_views.invokeMethod<void>(
+          'create',
+          <String, dynamic>{
+            'id': probeViewId,
+            'viewType': 'plugins.endigo.io/pdfview',
+          },
+        );
+        try {
+          await SystemChannels.platform_views.invokeMethod<void>(
+            'dispose',
+            <String, dynamic>{'id': probeViewId},
+          );
+        } catch (_) {}
+        return true;
+      } on PlatformException catch (e) {
+        if (e.code == 'unregistered_view_type' || e.message?.contains('unregistered type') == true) {
+          debugPrint('flutter_pdfview is not registered in the running native binary: ${e.message}');
+          return false;
+        }
+        return true;
+      } catch (e) {
+        debugPrint('Platform probe exception: $e');
+        return true;
+      }
+    }
+    return false;
   }
 
   Future<bool> _checkIfPdf(File file) async {
@@ -177,10 +215,12 @@ class _S33ViewerScreenState extends State<S33ViewerScreen> {
   Future<void> _handleFileLoaded(File file) async {
     final isPdf = await _checkIfPdf(file);
     if (isPdf) {
+      final nativeAvailable = await _probePdfViewAvailability();
       if (mounted) {
         setState(() {
           _localFile = file;
           _isPdf = true;
+          _isNativePdfSupported = nativeAvailable;
           _isLoading = false;
         });
       }
@@ -326,7 +366,7 @@ class _S33ViewerScreenState extends State<S33ViewerScreen> {
 
     final headerText = _isLoading
         ? 'Downloading...'
-        : (_isPdf
+        : ((_isPdf && _isNativePdfSupported)
             ? 'Page $_currentPage of $_totalPages'
             : (_presentationSlides.isNotEmpty
                 ? 'Slide $_currentPage of $_totalPages'
@@ -441,8 +481,8 @@ class _S33ViewerScreenState extends State<S33ViewerScreen> {
       return const SizedBox.shrink();
     }
 
-    // 1. Genuine PDF: render natively with PDFView
-    if (_isPdf) {
+    // 1. Genuine PDF with registered native platform view: render natively with PDFView
+    if (_isPdf && _isNativePdfSupported) {
       return PDFView(
         filePath: _localFile!.path,
         enableSwipe: true,
@@ -475,19 +515,233 @@ class _S33ViewerScreenState extends State<S33ViewerScreen> {
           debugPrint('PDFView render error: $err');
           if (mounted) {
             setState(() {
-              _isPdf = false;
+              _isNativePdfSupported = false;
             });
           }
         },
       );
     }
 
-    // 2. Presentation Slide Deck (PPTX/DOCX)
+    // 2. Genuine PDF when native plugin is not yet registered (needs full 'flutter run' restart)
+    if (_isPdf && !_isNativePdfSupported) {
+      return _buildPdfFallbackViewer(px, dark);
+    }
+
+    // 3. Presentation Slide Deck (PPTX/DOCX)
     if (_presentationSlides.isNotEmpty) {
       return _buildPresentationViewer(px, dark);
     }
 
-    // 3. Fallback Document Card
+    // 4. Fallback Document Card
+    return _buildNonPdfCard(px, dark);
+  }
+
+  List<String> _extractTextLinesFromPdf(File file) {
+    try {
+      final bytes = file.readAsBytesSync();
+      final str = latin1.decode(bytes, allowInvalid: true);
+      final lines = <String>[];
+      final regex = RegExp(r'\(([^)]{3,160})\)\s*(?:Tj|TJ|T\*)');
+      for (final match in regex.allMatches(str)) {
+        final text = match.group(1)?.trim();
+        if (text != null && text.length > 2 && !text.startsWith('%')) {
+          lines.add(text);
+          if (lines.length >= 30) break;
+        }
+      }
+      return lines;
+    } catch (_) {
+      return [];
+    }
+  }
+
+  Widget _buildPdfFallbackViewer(PlixThemeData px, bool dark) {
+    final fileSizeMb = (_localFile!.lengthSync() / (1024 * 1024)).toStringAsFixed(2);
+    final textPreview = _extractTextLinesFromPdf(_localFile!);
+
+    return Center(
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
+        child: Container(
+          padding: const EdgeInsets.all(24),
+          decoration: BoxDecoration(
+            color: dark ? const Color(0xFF242024) : Colors.white,
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(color: px.hairline),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withValues(alpha: 0.08),
+                blurRadius: 16,
+                offset: const Offset(0, 4),
+              ),
+            ],
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Container(
+                width: 64,
+                height: 64,
+                decoration: BoxDecoration(
+                  color: px.primary.withValues(alpha: 0.1),
+                  shape: BoxShape.circle,
+                ),
+                child: Icon(PhosphorIconsRegular.filePdf, size: 32, color: px.primary),
+              ),
+              const SizedBox(height: 16),
+              Text(
+                _displayTitle,
+                textAlign: TextAlign.center,
+                style: PlixType.titleLarge.copyWith(color: px.ink, fontWeight: FontWeight.w700),
+              ),
+              const SizedBox(height: 6),
+              Text(
+                'PDF Document · $fileSizeMb MB · Offline ready',
+                style: PlixType.bodyMedium.copyWith(color: px.inkMuted),
+              ),
+              const SizedBox(height: 18),
+
+              // Full restart hint banner
+              Container(
+                padding: const EdgeInsets.all(14),
+                decoration: BoxDecoration(
+                  color: dark ? const Color(0xFF2C2522) : const Color(0xFFFFF8E1),
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(
+                    color: dark ? const Color(0xFF5D4037) : const Color(0xFFFFE082),
+                  ),
+                ),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Icon(
+                      PhosphorIconsRegular.info,
+                      size: 20,
+                      color: dark ? const Color(0xFFFFB74D) : const Color(0xFFF57F17),
+                    ),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'Full app restart required for in-app PDF rendering',
+                            style: TextStyle(
+                              fontSize: 13,
+                              fontWeight: FontWeight.w700,
+                              color: dark ? const Color(0xFFFFD54F) : const Color(0xFFE65100),
+                            ),
+                          ),
+                          const SizedBox(height: 4),
+                          Text(
+                            "A new native plugin ('flutter_pdfview') was added. Please stop the app and run 'flutter run' in your terminal so CocoaPods can compile the native iOS view.",
+                            style: TextStyle(
+                              fontSize: 12,
+                              height: 1.4,
+                              color: dark ? Colors.white70 : const Color(0xFF5D4037),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 20),
+
+              // Action buttons
+              Row(
+                children: [
+                  Expanded(
+                    child: OutlinedButton.icon(
+                      onPressed: () async {
+                        setState(() => _isLoading = true);
+                        final available = await _probePdfViewAvailability();
+                        setState(() {
+                          _isNativePdfSupported = available;
+                          _isLoading = false;
+                        });
+                        if (!available && mounted) {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            const SnackBar(
+                              content: Text("Native view still requires 'flutter run' restart."),
+                              duration: Duration(seconds: 3),
+                            ),
+                          );
+                        }
+                      },
+                      icon: const Icon(PhosphorIconsRegular.arrowsClockwise, size: 16),
+                      label: const Text('Retry Native'),
+                      style: OutlinedButton.styleFrom(
+                        padding: const EdgeInsets.symmetric(vertical: 14),
+                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(PlixRadius.full)),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: ElevatedButton.icon(
+                      onPressed: _safeShare,
+                      icon: const Icon(PhosphorIconsRegular.shareNetwork, size: 16),
+                      label: const Text('Open / Share'),
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: const Color(0xFF1F1F1F),
+                        foregroundColor: Colors.white,
+                        padding: const EdgeInsets.symmetric(vertical: 14),
+                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(PlixRadius.full)),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+
+              if (textPreview.isNotEmpty) ...[
+                const SizedBox(height: 20),
+                const Divider(),
+                const SizedBox(height: 10),
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: Text(
+                    'Document Text Preview',
+                    style: TextStyle(
+                      fontWeight: FontWeight.w700,
+                      fontSize: 14,
+                      color: px.ink,
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.all(12),
+                  decoration: BoxDecoration(
+                    color: px.surfaceContainerLow,
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      for (final line in textPreview.take(15))
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: 4),
+                          child: Text(
+                            line,
+                            style: TextStyle(fontSize: 12.5, color: px.ink, height: 1.3),
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+              ],
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildNonPdfCard(PlixThemeData px, bool dark) {
     final fileSizeMb = (_localFile!.lengthSync() / (1024 * 1024)).toStringAsFixed(2);
     return Center(
       child: Padding(
