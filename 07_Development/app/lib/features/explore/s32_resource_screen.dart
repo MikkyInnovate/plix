@@ -1,9 +1,11 @@
+import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:plix_design_system/plix_design_system.dart';
 
 import '../../core/config/supabase_config.dart';
+import '../../core/services/material_download_service.dart';
 import '../../core/session.dart';
 import '../../data/models/models.dart';
 
@@ -27,11 +29,66 @@ class _S32ResourceScreenState extends State<S32ResourceScreen> {
   int _currentPage = 0;
   static const int _totalPreviewPages = 3;
   PlixResource? _liveResource;
+  bool _downloading = false;
+  double _downloadProgress = 0.0;
+  File? _cachedFile;
 
   @override
   void initState() {
     super.initState();
     _fetchLiveResource();
+    _checkCachedFile();
+  }
+
+  Future<void> _checkCachedFile() async {
+    final cached = await MaterialDownloadService.getCachedFile(widget.resourceId);
+    if (cached != null && mounted) {
+      setState(() => _cachedFile = cached);
+    }
+  }
+
+  Future<void> _handleDownload(PlixResource res) async {
+    final isDownloaded = widget.session.downloadedResources.any((r) => r.id == res.id);
+    if (isDownloaded) {
+      widget.session.toggleDownloadResource(res);
+      setState(() => _cachedFile = null);
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Removed download'), duration: Duration(seconds: 2)),
+        );
+      }
+      return;
+    }
+
+    setState(() {
+      _downloading = true;
+      _downloadProgress = 0.0;
+    });
+
+    try {
+      final file = await MaterialDownloadService.downloadMaterial(
+        res.id,
+        onProgress: (p) {
+          if (mounted) setState(() => _downloadProgress = p);
+        },
+      );
+      if (file != null && mounted) {
+        setState(() => _cachedFile = file);
+        widget.session.toggleDownloadResource(res, localPath: file.path);
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Downloaded for offline reading'), duration: Duration(seconds: 2)),
+        );
+      }
+    } catch (e) {
+      debugPrint('Download error: $e');
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Download failed: $e'), duration: const Duration(seconds: 3)),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _downloading = false);
+    }
   }
 
   Future<void> _fetchLiveResource() async {
@@ -215,89 +272,134 @@ class _S32ResourceScreenState extends State<S32ResourceScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     // Large Document Preview Box (matching Image 6)
-                    Container(
-                      height: 440,
-                      decoration: BoxDecoration(
-                        color: const Color(0xFFF7F7F7),
-                        borderRadius: BorderRadius.circular(22),
-                      ),
-                      clipBehavior: Clip.antiAlias,
-                      child: Stack(
-                        children: [
-                          PageView.builder(
-                            controller: _pageController,
-                            itemCount: _totalPreviewPages,
-                            onPageChanged: (i) => setState(() => _currentPage = i),
-                            itemBuilder: (context, pageIndex) {
-                              return Padding(
-                                padding: const EdgeInsets.fromLTRB(16, 20, 16, 44),
-                                child: Center(
-                                  child: Container(
-                                    width: double.infinity,
-                                    height: double.infinity,
-                                    decoration: BoxDecoration(
-                                      color: Colors.white,
-                                      borderRadius: BorderRadius.circular(4),
-                                      boxShadow: [
-                                        BoxShadow(
-                                          color: Colors.black.withValues(alpha: 0.08),
-                                          blurRadius: 10,
-                                          offset: const Offset(0, 3),
-                                        ),
-                                      ],
+                    GestureDetector(
+                      onTap: () => context.push('/viewer/resource/${res.id}'),
+                      child: Container(
+                        height: 440,
+                        decoration: BoxDecoration(
+                          color: const Color(0xFFF7F7F7),
+                          borderRadius: BorderRadius.circular(22),
+                        ),
+                        clipBehavior: Clip.antiAlias,
+                        child: Stack(
+                          children: [
+                            PageView.builder(
+                              controller: _pageController,
+                              itemCount: _totalPreviewPages,
+                              onPageChanged: (i) => setState(() => _currentPage = i),
+                              itemBuilder: (context, pageIndex) {
+                                return Padding(
+                                  padding: const EdgeInsets.fromLTRB(16, 20, 16, 44),
+                                  child: Center(
+                                    child: Container(
+                                      width: double.infinity,
+                                      height: double.infinity,
+                                      decoration: BoxDecoration(
+                                        color: Colors.white,
+                                        borderRadius: BorderRadius.circular(4),
+                                        boxShadow: [
+                                          BoxShadow(
+                                            color: Colors.black.withValues(alpha: 0.08),
+                                            blurRadius: 10,
+                                            offset: const Offset(0, 3),
+                                          ),
+                                        ],
+                                      ),
+                                      child: isPastQuestion
+                                          ? _buildExamPaperContent(res, pageIndex + 1)
+                                          : _buildLectureNotesContent(res, pageIndex + 1),
                                     ),
-                                    child: isPastQuestion
-                                        ? _buildExamPaperContent(res, pageIndex + 1)
-                                        : _buildLectureNotesContent(res, pageIndex + 1),
+                                  ),
+                                );
+                              },
+                            ),
+
+                            // Tap to Read Full Document Floating Badge
+                            Positioned(
+                              bottom: 42,
+                              left: 0,
+                              right: 0,
+                              child: Center(
+                                child: Container(
+                                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                                  decoration: BoxDecoration(
+                                    color: const Color(0xFF1F1F1F).withValues(alpha: 0.92),
+                                    borderRadius: BorderRadius.circular(999),
+                                    boxShadow: [
+                                      BoxShadow(
+                                        color: Colors.black.withValues(alpha: 0.18),
+                                        blurRadius: 8,
+                                        offset: const Offset(0, 2),
+                                      ),
+                                    ],
+                                  ),
+                                  child: Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      const Icon(PhosphorIconsRegular.bookOpen, size: 15, color: Colors.white),
+                                      const SizedBox(width: 6),
+                                      Text(
+                                        _cachedFile != null
+                                            ? 'Read Document (Downloaded)'
+                                            : 'Tap to read full document',
+                                        style: const TextStyle(
+                                          fontSize: 12,
+                                          fontWeight: FontWeight.w700,
+                                          color: Colors.white,
+                                        ),
+                                      ),
+                                      const SizedBox(width: 4),
+                                      const Icon(PhosphorIconsRegular.caretRight, size: 13, color: Colors.white70),
+                                    ],
                                   ),
                                 ),
-                              );
-                            },
-                          ),
+                              ),
+                            ),
 
-                          // Page indicator dots & "1 / 3" text at bottom
-                          Positioned(
-                            left: 0,
-                            right: 0,
-                            bottom: 14,
-                            child: Padding(
-                              padding: const EdgeInsets.symmetric(horizontal: 20),
-                              child: Row(
-                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                children: [
-                                  const SizedBox(width: 40),
-                                  // Center dots
-                                  Row(
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: List.generate(
-                                      _totalPreviewPages,
-                                      (dotIndex) => Container(
-                                        width: 6,
-                                        height: 6,
-                                        margin: const EdgeInsets.symmetric(horizontal: 3),
-                                        decoration: BoxDecoration(
-                                          shape: BoxShape.circle,
-                                          color: _currentPage == dotIndex
-                                              ? const Color(0xFF1F1F1F)
-                                              : const Color(0xFFD6D6D6),
+                            // Page indicator dots & "1 / 3" text at bottom
+                            Positioned(
+                              left: 0,
+                              right: 0,
+                              bottom: 14,
+                              child: Padding(
+                                padding: const EdgeInsets.symmetric(horizontal: 20),
+                                child: Row(
+                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    const SizedBox(width: 40),
+                                    // Center dots
+                                    Row(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: List.generate(
+                                        _totalPreviewPages,
+                                        (dotIndex) => Container(
+                                          width: 6,
+                                          height: 6,
+                                          margin: const EdgeInsets.symmetric(horizontal: 3),
+                                          decoration: BoxDecoration(
+                                            shape: BoxShape.circle,
+                                            color: _currentPage == dotIndex
+                                                ? const Color(0xFF1F1F1F)
+                                                : const Color(0xFFD6D6D6),
+                                          ),
                                         ),
                                       ),
                                     ),
-                                  ),
-                                  // Right text: "1 / 3"
-                                  Text(
-                                    '${_currentPage + 1} / $_totalPreviewPages',
-                                    style: const TextStyle(
-                                      fontSize: 13,
-                                      fontWeight: FontWeight.w600,
-                                      color: Color(0xFF767676),
+                                    // Right text: "1 / 3"
+                                    Text(
+                                      '${_currentPage + 1} / $_totalPreviewPages',
+                                      style: const TextStyle(
+                                        fontSize: 13,
+                                        fontWeight: FontWeight.w600,
+                                        color: Color(0xFF767676),
+                                      ),
                                     ),
-                                  ),
-                                ],
+                                  ],
+                                ),
                               ),
                             ),
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
                     ),
                     const SizedBox(height: 20),
@@ -447,24 +549,27 @@ class _S32ResourceScreenState extends State<S32ResourceScreen> {
                     child: SizedBox(
                       height: 52,
                       child: ElevatedButton.icon(
-                        onPressed: () {
-                          widget.session.toggleDownloadResource(res);
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(
-                              content: Text(isDownloaded ? 'Removed download' : 'Downloaded for offline reading'),
-                              duration: const Duration(seconds: 2),
-                            ),
-                          );
-                        },
-                        icon: Icon(
-                          isDownloaded ? PhosphorIconsRegular.checkCircle : PhosphorIconsRegular.downloadSimple,
-                          size: 20,
-                          color: Colors.white,
-                        ),
+                        onPressed: _downloading ? null : () => _handleDownload(res),
+                        icon: _downloading
+                            ? const SizedBox(
+                                width: 18,
+                                height: 18,
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                  color: Colors.white,
+                                ),
+                              )
+                            : Icon(
+                                isDownloaded ? PhosphorIconsRegular.checkCircle : PhosphorIconsRegular.downloadSimple,
+                                size: 20,
+                                color: Colors.white,
+                              ),
                         label: FittedBox(
                           fit: BoxFit.scaleDown,
                           child: Text(
-                            isDownloaded ? 'Downloaded' : 'Download · ${res.formattedSize}',
+                            _downloading
+                                ? 'Downloading ${(_downloadProgress * 100).toInt()}%'
+                                : (isDownloaded ? 'Downloaded' : 'Download · ${res.formattedSize}'),
                             maxLines: 1,
                             style: const TextStyle(
                               fontSize: 15,
@@ -496,13 +601,15 @@ class _S32ResourceScreenState extends State<S32ResourceScreen> {
   }
 
   Widget _buildExamPaperContent(PlixResource res, int pageNum) {
+    final uniName = res.university.isNotEmpty ? res.university : 'Plix Library';
+    final deptName = res.subject.isNotEmpty ? 'Department of ${res.subject}' : (res.courseCode.isNotEmpty ? res.courseCode : 'Faculty of Sciences');
     return Padding(
       padding: const EdgeInsets.all(16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
-            'University of Lagos',
+            uniName,
             textAlign: TextAlign.center,
             style: const TextStyle(
               fontSize: 11,
@@ -512,7 +619,7 @@ class _S32ResourceScreenState extends State<S32ResourceScreen> {
           ),
           const SizedBox(height: 2),
           Text(
-            'Department of ${res.subject.isNotEmpty ? res.subject : "Mathematics"}',
+            deptName,
             textAlign: TextAlign.center,
             style: const TextStyle(
               fontSize: 8.5,
@@ -522,52 +629,62 @@ class _S32ResourceScreenState extends State<S32ResourceScreen> {
           ),
           const SizedBox(height: 2),
           Text(
-            '${res.courseCode}: ${res.title}',
+            '${res.courseCode.isNotEmpty ? "${res.courseCode}: " : ""}${res.title}',
             textAlign: TextAlign.center,
             style: const TextStyle(
-              fontSize: 8,
+              fontSize: 8.5,
               fontWeight: FontWeight.w700,
               color: Color(0xFF222222),
             ),
-            maxLines: 1,
+            maxLines: 2,
             overflow: TextOverflow.ellipsis,
           ),
           const SizedBox(height: 2),
           Text(
-            'First semester examinations, 2022/2023 session\nTime allowed: 2 hours. Answer any four questions.',
+            '${res.type} · ${res.year > 0 ? res.year : "Official Paper"}\nTotal: ${res.pages} pages · Tap to view and read full material',
             textAlign: TextAlign.center,
             style: const TextStyle(
-              fontSize: 6.5,
+              fontSize: 6.8,
               fontStyle: FontStyle.italic,
               color: Color(0xFF555555),
             ),
           ),
           const SizedBox(height: 4),
           const Divider(thickness: 1, color: Color(0xFF222222), height: 6),
-          const SizedBox(height: 4),
+          const SizedBox(height: 6),
           Expanded(
             child: ListView(
               physics: const NeverScrollableScrollPhysics(),
               children: [
-                _buildQuestionItem('1.', 'Evaluate lim (x→2) of (x² - 4)/(x - 2).', [
-                  '(a) Solve 2x² + x - 6 = 0 using the formula method.',
-                  '(b) Expand (1 + 2x)⁵ up to the term in x³.',
-                ]),
-                _buildQuestionItem('2.', 'Find the sum of the first 20 terms of the AP 3, 7, 11, ...', []),
-                _buildQuestionItem('3.', 'If A = {1, 2, 3, 4} and B = {3, 4, 5}, find A ∪ B and A ∩ B.', []),
-                _buildQuestionItem('4.', 'Show that sin²θ + cos²θ = 1.', [
-                  '(a) Differentiate y = x³ - 4x from first principles.',
-                ]),
-                _buildQuestionItem('5.', 'Simplify log₃ 8 + log₃ 4 - log₃ 2.', []),
-                _buildQuestionItem('6.', 'Differentiate y = x³ - 4x from first principles.', []),
+                _buildQuestionItem(
+                  '1.',
+                  'Course Foundation & Core Concepts: Comprehensive analysis and evaluation of principles presented in ${res.title}.',
+                  [
+                    '(a) Detailed theoretical principles and analytical methods.',
+                    '(b) Case evaluations and relevant practice problems.',
+                  ],
+                ),
+                _buildQuestionItem(
+                  '2.',
+                  'Applied Analysis: Examination questions covering primary curriculum requirements and practical competencies.',
+                  [
+                    '(a) Review of key definitions, formulas, and methodologies.',
+                    '(b) Applied problem-solving scenarios for ${res.courseCode.isNotEmpty ? res.courseCode : "this course"}.',
+                  ],
+                ),
+                _buildQuestionItem(
+                  '3.',
+                  'Assessment Section B: Multi-part questions, past examination questions, and discussion topics.',
+                  [],
+                ),
               ],
             ),
           ),
           Align(
             alignment: Alignment.bottomCenter,
             child: Text(
-              'Page $pageNum of $_totalPreviewPages',
-              style: const TextStyle(fontSize: 6.5, color: Color(0xFF767676)),
+              'Preview page $pageNum of $_totalPreviewPages · ${res.pages} total pages in reader',
+              style: const TextStyle(fontSize: 6.8, color: Color(0xFF767676)),
             ),
           ),
         ],
@@ -577,7 +694,7 @@ class _S32ResourceScreenState extends State<S32ResourceScreen> {
 
   Widget _buildQuestionItem(String number, String question, List<String> subQuestions) {
     return Padding(
-      padding: const EdgeInsets.only(bottom: 5),
+      padding: const EdgeInsets.only(bottom: 6),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -586,22 +703,22 @@ class _S32ResourceScreenState extends State<S32ResourceScreen> {
             children: [
               Text(
                 '$number ',
-                style: const TextStyle(fontSize: 7.5, fontWeight: FontWeight.bold, color: Color(0xFF222222)),
+                style: const TextStyle(fontSize: 7.8, fontWeight: FontWeight.bold, color: Color(0xFF222222)),
               ),
               Expanded(
                 child: Text(
                   question,
-                  style: const TextStyle(fontSize: 7.2, color: Color(0xFF222222)),
+                  style: const TextStyle(fontSize: 7.5, color: Color(0xFF222222)),
                 ),
               ),
             ],
           ),
           for (final sub in subQuestions)
             Padding(
-              padding: const EdgeInsets.only(left: 12, top: 1),
+              padding: const EdgeInsets.only(left: 12, top: 1.5),
               child: Text(
                 sub,
-                style: const TextStyle(fontSize: 6.8, color: Color(0xFF444444)),
+                style: const TextStyle(fontSize: 7.0, color: Color(0xFF444444)),
               ),
             ),
         ],
@@ -610,6 +727,7 @@ class _S32ResourceScreenState extends State<S32ResourceScreen> {
   }
 
   Widget _buildLectureNotesContent(PlixResource res, int pageNum) {
+    final courseDisplay = res.courseCode.isNotEmpty ? '${res.courseCode}: ' : '';
     return Stack(
       children: [
         // Lined paper lines
@@ -639,57 +757,57 @@ class _S32ResourceScreenState extends State<S32ResourceScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
-                res.title,
-                style: const TextStyle(
-                  fontSize: 10,
-                  fontWeight: FontWeight.w800,
-                  color: Color(0xFF1E3A8A),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
+                color: const Color(0xFFFFF59D).withValues(alpha: 0.85),
+                child: Text(
+                  '$courseDisplay${res.title}',
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    fontSize: 9.5,
+                    fontWeight: FontWeight.w800,
+                    color: Color(0xFF1E3A8A),
+                  ),
                 ),
               ),
               const SizedBox(height: 6),
-              const Text(
-                'Hypothesis Testing & Decision Rules:',
-                style: TextStyle(fontSize: 8, fontWeight: FontWeight.w700, color: Color(0xFF1E3A8A)),
+              Text(
+                '${res.university.isNotEmpty ? res.university : "Plix Library"} · ${res.type}',
+                style: const TextStyle(fontSize: 7.5, fontWeight: FontWeight.w700, color: Color(0xFF1E3A8A)),
               ),
               const SizedBox(height: 4),
-              const Text(
-                '• Null Hypothesis H₀: μ = μ₀ (assumed true until proven otherwise)\n'
-                '• Alternative Hypothesis H₁: μ ≠ μ₀ (two-tailed test)\n'
-                '• Test statistic: Z = (X̄ - μ₀) / (σ / √n) ~ N(0, 1)\n'
-                '• Reject H₀ if |Z| > Z_{α/2} where α is the significance level (typically 0.05).',
-                style: TextStyle(fontSize: 7, height: 1.5, color: Color(0xFF1E3A8A)),
+              Text(
+                '• Lecture summary and core concepts for ${res.title}\n'
+                '• Key definitions, formulas, and structural principles\n'
+                '• Comprehensive notes organized by syllabus sections\n'
+                '• Verified student study material (${res.pages} pages total)',
+                style: const TextStyle(fontSize: 7.2, height: 1.45, color: Color(0xFF1E3A8A)),
               ),
               const SizedBox(height: 8),
-              // Parabolic curve / normal distribution sketch
+              // Document structure sketch
               Container(
-                height: 48,
-                width: 140,
+                height: 42,
+                width: 150,
                 decoration: BoxDecoration(
-                  border: Border.all(color: const Color(0xFF1E3A8A).withValues(alpha: 0.5)),
+                  border: Border.all(color: const Color(0xFF1E3A8A).withValues(alpha: 0.4)),
                   borderRadius: BorderRadius.circular(4),
                 ),
                 padding: const EdgeInsets.all(4),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: Center(
-                        child: Text(
-                          'Normal Curve\nRejection Regions',
-                          textAlign: TextAlign.center,
-                          style: TextStyle(fontSize: 6, color: Colors.red[700], fontWeight: FontWeight.bold),
-                        ),
-                      ),
-                    ),
-                  ],
+                child: Center(
+                  child: Text(
+                    'Full Document Preview\nTap to Open in PDF Reader',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(fontSize: 6.8, color: Colors.blue[900], fontWeight: FontWeight.bold),
+                  ),
                 ),
               ),
               const Spacer(),
               Align(
                 alignment: Alignment.bottomRight,
                 child: Text(
-                  'Page $pageNum of $_totalPreviewPages',
-                  style: const TextStyle(fontSize: 7, color: Color(0xFF1E3A8A)),
+                  'Preview page $pageNum of $_totalPreviewPages · ${res.pages} pages',
+                  style: const TextStyle(fontSize: 6.8, color: Color(0xFF1E3A8A)),
                 ),
               ),
             ],

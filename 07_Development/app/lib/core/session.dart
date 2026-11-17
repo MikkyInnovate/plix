@@ -399,7 +399,7 @@ class AppSession extends ChangeNotifier {
     notifyListeners();
   }
 
-  void toggleDownloadResource(PlixResource res) {
+  void toggleDownloadResource(PlixResource res, {String? localPath}) {
     final index = _downloadedResources.indexWhere((r) => r.id == res.id || r.title == res.title);
     if (index != -1) {
       _downloadedResources.removeAt(index);
@@ -414,6 +414,9 @@ class AppSession extends ChangeNotifier {
             mb: res.mb,
             updatedAt: DateTime.now(),
             status: 'private',
+            subject: res.subject,
+            courseCode: res.courseCode,
+            pageImages: localPath != null ? [localPath] : const [],
             sessions: [
               ClassSession(date: DateTime.now(), pageCount: res.pages),
             ],

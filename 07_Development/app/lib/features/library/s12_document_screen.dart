@@ -272,6 +272,8 @@ class _S12DocumentScreenState extends State<S12DocumentScreen> {
                     final pageNum = index + 1;
                     return NotebookPageThumbnail(
                       pageNumber: pageNum,
+                      title: doc.title,
+                      subtitle: doc.courseCode,
                       onTap: () => context.push('/viewer/doc/${doc.id}'),
                     );
                   },

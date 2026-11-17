@@ -74,7 +74,7 @@ void main() {
         ),
       );
 
-      expect(find.text('MTH 101 notes'), findsOneWidget);
+      expect(find.text('MTH 101 notes'), findsWidgets);
       expect(find.text('Edit pages'), findsOneWidget);
       expect(find.text('Publish'), findsOneWidget);
       expect(find.text('Thu 12:00'), findsOneWidget);
