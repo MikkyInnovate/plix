@@ -439,6 +439,21 @@ class PlixCatalogueCourse {
     if (norm.startsWith('STA')) {
       return 'assets/images/illustrations/subjects/statistics.svg';
     }
+    if (norm.startsWith('CHE') || norm.startsWith('CHG')) {
+      return 'assets/images/illustrations/subjects/chemical-engineering.svg';
+    }
+    if (norm.startsWith('ICH')) {
+      return 'assets/images/illustrations/subjects/industrial-chemistry.svg';
+    }
+    if (norm.startsWith('BUS') || norm.startsWith('MAN')) {
+      return 'assets/images/illustrations/subjects/business-administration.svg';
+    }
+    if (norm.startsWith('IRS') || norm.startsWith('INR')) {
+      return 'assets/images/illustrations/subjects/history-and-international-studies.svg';
+    }
+    if (norm.startsWith('NUT') || norm.startsWith('NTD')) {
+      return 'assets/images/illustrations/subjects/home-economics.svg';
+    }
     if (norm.startsWith('MTH')) {
       return 'assets/images/illustrations/subjects/mathematics.svg';
     }
