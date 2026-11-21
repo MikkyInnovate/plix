@@ -60,6 +60,8 @@ class PlixScanButtonState extends State<PlixScanButton> with SingleTickerProvide
   late final Animation<double> _rotationAnimation;
   late final Animation<double> _uploadAnimation;
   late final Animation<double> _captureAnimation;
+  late final Animation<double> _uploadFadeAnimation;
+  late final Animation<double> _captureFadeAnimation;
 
   bool _isExpanded = false;
   bool _pressed = false;
@@ -98,6 +100,19 @@ class PlixScanButtonState extends State<PlixScanButton> with SingleTickerProvide
       parent: _controller,
       curve: const Interval(0.15, 1.0, curve: Curves.easeOutBack),
       reverseCurve: const Interval(0.0, 0.8, curve: Curves.easeIn),
+    );
+
+    // Dedicated fade animations strictly within [0.0, 1.0] to prevent curve assertion on overshoot
+    _captureFadeAnimation = CurvedAnimation(
+      parent: _controller,
+      curve: const Interval(0.0, 0.45, curve: Curves.easeOut),
+      reverseCurve: const Interval(0.3, 1.0, curve: Curves.easeIn),
+    );
+
+    _uploadFadeAnimation = CurvedAnimation(
+      parent: _controller,
+      curve: const Interval(0.15, 0.6, curve: Curves.easeOut),
+      reverseCurve: const Interval(0.1, 0.8, curve: Curves.easeIn),
     );
 
     _controller.addStatusListener((status) {
@@ -272,7 +287,8 @@ class PlixScanButtonState extends State<PlixScanButton> with SingleTickerProvide
                 _buildActionPill(
                   icon: PhosphorIconsBold.uploadSimple,
                   label: 'Upload material',
-                  animation: _uploadAnimation,
+                  scaleAnimation: _uploadAnimation,
+                  fadeAnimation: _uploadFadeAnimation,
                   onTap: () {
                     collapse();
                     widget.onUploadPressed?.call();
@@ -283,7 +299,8 @@ class PlixScanButtonState extends State<PlixScanButton> with SingleTickerProvide
                 _buildActionPill(
                   icon: PhosphorIconsBold.camera,
                   label: 'Capture material',
-                  animation: _captureAnimation,
+                  scaleAnimation: _captureAnimation,
+                  fadeAnimation: _captureFadeAnimation,
                   onTap: () {
                     collapse();
                     widget.onCapturePressed?.call();
@@ -303,23 +320,21 @@ class PlixScanButtonState extends State<PlixScanButton> with SingleTickerProvide
   Widget _buildActionPill({
     required IconData icon,
     required String label,
-    required Animation<double> animation,
+    required Animation<double> scaleAnimation,
+    required Animation<double> fadeAnimation,
     required VoidCallback onTap,
     required bool solid,
   }) {
     return ScaleTransition(
-      scale: animation,
+      scale: scaleAnimation,
       alignment: Alignment.bottomRight,
       child: SlideTransition(
         position: Tween<Offset>(
           begin: const Offset(0.0, 0.4),
           end: Offset.zero,
-        ).animate(animation),
+        ).animate(scaleAnimation),
         child: FadeTransition(
-          opacity: CurvedAnimation(
-            parent: animation,
-            curve: const Interval(0.0, 0.6, curve: Curves.easeOut),
-          ),
+          opacity: fadeAnimation,
           child: _ActionPillButton(
             icon: icon,
             label: label,
