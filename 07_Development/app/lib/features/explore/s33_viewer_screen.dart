@@ -379,26 +379,95 @@ class _S33ViewerScreenState extends State<S33ViewerScreen> {
         ),
         actions: [
           if (_isPdf && !_isLoading && _localFile != null)
-            IconButton(
-              icon: Icon(
-                _useNativePdf ? PhosphorIconsRegular.bookOpen : PhosphorIconsRegular.filePdf,
-                color: px.ink,
-              ),
-              tooltip: _useNativePdf ? 'Switch to Reader view' : 'Switch to Native PDF view',
-              onPressed: () {
-                setState(() {
-                  _useNativePdf = !_useNativePdf;
-                });
-              },
-            ),
+            _buildModeSwitcher(px, dark),
           IconButton(
             icon: Icon(PhosphorIconsRegular.shareNetwork, color: px.ink),
             tooltip: 'Share document',
             onPressed: _localFile == null ? null : _safeShare,
           ),
+          const SizedBox(width: 4),
         ],
       ),
       body: _buildBody(px, dark),
+    );
+  }
+
+  Widget _buildModeSwitcher(PlixThemeData px, bool dark) {
+    return Container(
+      height: 32,
+      margin: const EdgeInsets.symmetric(vertical: 11, horizontal: 4),
+      padding: const EdgeInsets.all(2),
+      decoration: BoxDecoration(
+        color: dark ? const Color(0xFF2C282C) : const Color(0xFFEBE7EB),
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          GestureDetector(
+            onTap: () {
+              if (!_useNativePdf) setState(() => _useNativePdf = true);
+            },
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+              decoration: BoxDecoration(
+                color: _useNativePdf
+                    ? (dark ? const Color(0xFF453F45) : Colors.white)
+                    : Colors.transparent,
+                borderRadius: BorderRadius.circular(14),
+                boxShadow: _useNativePdf
+                    ? [BoxShadow(color: Colors.black.withValues(alpha: 0.1), blurRadius: 4, offset: const Offset(0, 1))]
+                    : null,
+              ),
+              child: Row(
+                children: [
+                  Icon(PhosphorIconsRegular.filePdf, size: 14, color: _useNativePdf ? px.primary : px.inkMuted),
+                  const SizedBox(width: 4),
+                  Text(
+                    'Original PDF',
+                    style: TextStyle(
+                      fontSize: 11.5,
+                      fontWeight: _useNativePdf ? FontWeight.w700 : FontWeight.w500,
+                      color: _useNativePdf ? px.ink : px.inkMuted,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          GestureDetector(
+            onTap: () {
+              if (_useNativePdf) setState(() => _useNativePdf = false);
+            },
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+              decoration: BoxDecoration(
+                color: !_useNativePdf
+                    ? (dark ? const Color(0xFF453F45) : Colors.white)
+                    : Colors.transparent,
+                borderRadius: BorderRadius.circular(14),
+                boxShadow: !_useNativePdf
+                    ? [BoxShadow(color: Colors.black.withValues(alpha: 0.1), blurRadius: 4, offset: const Offset(0, 1))]
+                    : null,
+              ),
+              child: Row(
+                children: [
+                  Icon(PhosphorIconsRegular.textT, size: 14, color: !_useNativePdf ? px.primary : px.inkMuted),
+                  const SizedBox(width: 4),
+                  Text(
+                    'Study Notes',
+                    style: TextStyle(
+                      fontSize: 11.5,
+                      fontWeight: !_useNativePdf ? FontWeight.w700 : FontWeight.w500,
+                      color: !_useNativePdf ? px.ink : px.inkMuted,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
     );
   }
 
@@ -574,7 +643,7 @@ class _S33ViewerScreenState extends State<S33ViewerScreen> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          // Page number indicator badge
+                          // Page number indicator badge & Switch to original PDF pill
                           Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
@@ -593,7 +662,32 @@ class _S33ViewerScreenState extends State<S33ViewerScreen> {
                                   ),
                                 ),
                               ),
-                              Icon(PhosphorIconsRegular.filePdf, size: 20, color: px.inkMuted),
+                              GestureDetector(
+                                onTap: () => setState(() => _useNativePdf = true),
+                                child: Container(
+                                  padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
+                                  decoration: BoxDecoration(
+                                    color: px.primary.withValues(alpha: 0.08),
+                                    borderRadius: BorderRadius.circular(8),
+                                    border: Border.all(color: px.primary.withValues(alpha: 0.2)),
+                                  ),
+                                  child: Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      Icon(PhosphorIconsRegular.filePdf, size: 14, color: px.primary),
+                                      const SizedBox(width: 4),
+                                      Text(
+                                        'View original slide',
+                                        style: TextStyle(
+                                          fontSize: 11.5,
+                                          fontWeight: FontWeight.w700,
+                                          color: px.primary,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
                             ],
                           ),
                           const SizedBox(height: 16),
@@ -615,7 +709,7 @@ class _S33ViewerScreenState extends State<S33ViewerScreen> {
                             Text(
                               page.title,
                               style: TextStyle(
-                                fontSize: 18,
+                                fontSize: 19,
                                 fontWeight: FontWeight.w800,
                                 color: px.ink,
                                 letterSpacing: -0.3,
@@ -647,15 +741,32 @@ class _S33ViewerScreenState extends State<S33ViewerScreen> {
                           else
                             for (final p in page.paragraphs)
                               Padding(
-                                padding: const EdgeInsets.only(bottom: 12),
-                                child: Text(
-                                  p,
-                                  style: TextStyle(
-                                    fontSize: 14.5,
-                                    height: 1.5,
-                                    color: px.ink,
-                                    fontWeight: FontWeight.w400,
-                                  ),
+                                padding: const EdgeInsets.only(bottom: 14),
+                                child: Row(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Container(
+                                      margin: const EdgeInsets.only(top: 8, right: 10),
+                                      width: 6,
+                                      height: 6,
+                                      decoration: BoxDecoration(
+                                        color: px.primary,
+                                        shape: BoxShape.circle,
+                                      ),
+                                    ),
+                                    Expanded(
+                                      child: Text(
+                                        p,
+                                        style: TextStyle(
+                                          fontSize: 15,
+                                          height: 1.55,
+                                          color: px.ink,
+                                          fontWeight: FontWeight.w400,
+                                          letterSpacing: 0.1,
+                                        ),
+                                      ),
+                                    ),
+                                  ],
                                 ),
                               ),
                         ],

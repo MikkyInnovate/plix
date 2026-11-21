@@ -85,7 +85,7 @@ class PdfDocumentParser {
       }
     }
 
-    // 3. Construct pages
+    // 3. Construct pages with smart sentence & paragraph structuring
     final pages = <PdfPageContent>[];
     final totalCount = textPages.length > imagePages.length
         ? textPages.length
@@ -96,20 +96,12 @@ class PdfDocumentParser {
       final lines = i < textPages.length ? textPages[i] : <String>[];
       final img = i < imagePages.length ? imagePages[i] : null;
 
-      String pageTitle = '';
-      List<String> paragraphs = [];
-
-      if (lines.isNotEmpty) {
-        pageTitle = lines.first;
-        paragraphs = lines.skip(1).toList();
-      } else {
-        pageTitle = 'Page $pageNum';
-      }
+      final structured = structurePageContent(lines, pageNum);
 
       pages.add(PdfPageContent(
         pageNumber: pageNum,
-        title: pageTitle,
-        paragraphs: paragraphs,
+        title: structured.title,
+        paragraphs: structured.paragraphs,
         imageBytes: img,
       ));
     }
@@ -122,16 +114,149 @@ class PdfDocumentParser {
         final count = (fallbackLines.length / perPage).ceil().clamp(1, 20);
         for (int i = 0; i < count; i++) {
           final chunk = fallbackLines.skip(i * perPage).take(perPage).toList();
+          final structured = structurePageContent(chunk, i + 1);
           pages.add(PdfPageContent(
             pageNumber: i + 1,
-            title: chunk.first,
-            paragraphs: chunk.skip(1).toList(),
+            title: structured.title,
+            paragraphs: structured.paragraphs,
           ));
         }
       }
     }
 
     return pages;
+  }
+
+  /// Structures raw tokens from a page into a clean title and coherent, flowing paragraphs.
+  static ({String title, List<String> paragraphs}) structurePageContent(List<String> rawTokens, int pageNum) {
+    if (rawTokens.isEmpty) {
+      return (title: 'Page $pageNum', paragraphs: <String>[]);
+    }
+
+    final cleanedTokens = rawTokens
+        .map((t) => _unescapePdfString(t).trim())
+        .where((t) => t.isNotEmpty && !_isControlOrGarbage(t))
+        .toList();
+
+    if (cleanedTokens.isEmpty) {
+      return (title: 'Page $pageNum', paragraphs: <String>[]);
+    }
+
+    // Prepositions, conjunctions, and auxiliary words that indicate a clause continues
+    const continuationWords = <String>{
+      'each', 'of', 'in', 'to', 'for', 'with', 'on', 'at', 'by', 'from',
+      'and', 'or', 'the', 'a', 'an', 'containing', 'between', 'into',
+      'through', 'during', 'before', 'after', 'above', 'below', 'under',
+      'is', 'are', 'was', 'were', 'be', 'been', 'being', 'have', 'has', 'had',
+      'that', 'which', 'who', 'whose', 'whom', 'where', 'when', 'while', 'as',
+    };
+
+    final blocks = <String>[];
+    StringBuffer current = StringBuffer();
+
+    for (int i = 0; i < cleanedTokens.length; i++) {
+      final token = cleanedTokens[i];
+
+      if (current.isEmpty) {
+        current.write(token);
+        continue;
+      }
+
+      final currentStr = current.toString().trim();
+      final lastWordMatch = RegExp(r'(\b[a-zA-Z]+)[^a-zA-Z]*$').firstMatch(currentStr);
+      final lastWord = lastWordMatch != null ? lastWordMatch.group(1)!.toLowerCase() : '';
+
+      final endsWithTerminal = currentStr.endsWith('.') ||
+          currentStr.endsWith('!') ||
+          currentStr.endsWith('?') ||
+          currentStr.endsWith(':');
+
+      final endsWithContinuation = continuationWords.contains(lastWord) ||
+          currentStr.endsWith(',') ||
+          currentStr.endsWith(';') ||
+          currentStr.endsWith('-') ||
+          currentStr.endsWith('(') ||
+          currentStr.endsWith('[');
+
+      final startsWithCapital = token.isNotEmpty &&
+          token[0].toUpperCase() == token[0] &&
+          token[0].toLowerCase() != token[0];
+
+      final isBullet = token.startsWith('•') ||
+          token.startsWith('- ') ||
+          token.startsWith('* ') ||
+          RegExp(r'^\d+[\.\)]').hasMatch(token);
+
+      final isParentheticalSubtitle = token.startsWith('(') && currentStr.length < 40 && !currentStr.endsWith('.');
+
+      // If current is short all-caps (e.g. "THE") and next is also all-caps (e.g. "SCROTUM"), keep as heading
+      final isAllCapsContinuation = currentStr.length < 35 &&
+          currentStr == currentStr.toUpperCase() &&
+          token == token.toUpperCase() &&
+          !endsWithTerminal;
+
+      bool shouldStartNewParagraph = false;
+      if (isBullet) {
+        shouldStartNewParagraph = true;
+      } else if (isParentheticalSubtitle || isAllCapsContinuation) {
+        shouldStartNewParagraph = false;
+      } else if (endsWithTerminal && startsWithCapital) {
+        shouldStartNewParagraph = true;
+      } else if (!endsWithContinuation && startsWithCapital) {
+        shouldStartNewParagraph = true;
+      }
+
+      if (shouldStartNewParagraph) {
+        blocks.add(currentStr);
+        current = StringBuffer(token);
+      } else {
+        // Continuing the current thought / sentence
+        if (token.startsWith(',') ||
+            token.startsWith('.') ||
+            token.startsWith(';') ||
+            token.startsWith(':') ||
+            token.startsWith('!') ||
+            token.startsWith('?') ||
+            token.startsWith(')') ||
+            token.startsWith(']') ||
+            token.startsWith("'s")) {
+          current.write(token);
+        } else if (currentStr.endsWith('(') || currentStr.endsWith('[')) {
+          current.write(token);
+        } else if (currentStr.endsWith('-')) {
+          // Hyphenated word break at line wrap
+          final s = currentStr.substring(0, currentStr.length - 1);
+          current = StringBuffer('$s$token');
+        } else {
+          current.write(' $token');
+        }
+      }
+    }
+
+    if (current.isNotEmpty) {
+      blocks.add(current.toString().trim());
+    }
+
+    if (blocks.isEmpty) {
+      return (title: 'Page $pageNum', paragraphs: <String>[]);
+    }
+
+    // 2. Determine title and paragraphs
+    String pageTitle;
+    List<String> paragraphs;
+
+    final firstBlock = blocks.first;
+    final isShortTitle = firstBlock.length < 65 && !firstBlock.endsWith('.');
+
+    if (isShortTitle) {
+      pageTitle = firstBlock;
+      paragraphs = blocks.skip(1).toList();
+    } else {
+      pageTitle = 'Page $pageNum';
+      paragraphs = blocks;
+    }
+
+    return (title: pageTitle, paragraphs: paragraphs);
   }
 
   /// Extracts stream chunks from PDF binary with their dictionary attributes.
@@ -184,8 +309,12 @@ class PdfDocumentParser {
     final lines = <String>[];
     final str = latin1.decode(bytes, allowInvalid: true);
 
-    // Matches both Tj and TJ in sequential order of appearance in the stream
-    final tokenRegex = RegExp(r'(?:\[(.*?)\]\s*TJ|\(([^)]*)\)\s*(?:Tj|\x27|\x22)|<([0-9a-fA-F]+)>\s*Tj)', dotAll: true);
+    // Matches both Tj and TJ in sequential order of appearance in the stream.
+    // Handles escaped parentheses properly so \( or \) does not prematurely break the string.
+    final tokenRegex = RegExp(
+      r'(?:\[(.*?)\]\s*TJ|\(((?:[^\\)]|\\.)*)\)\s*(?:Tj|\x27|\x22)|<([0-9a-fA-F]+)>\s*Tj)',
+      dotAll: true,
+    );
 
     for (final match in tokenRegex.allMatches(str)) {
       final tjArray = match.group(1);
@@ -194,7 +323,7 @@ class PdfDocumentParser {
 
       if (tjArray != null) {
         final buf = StringBuffer();
-        final innerRegex = RegExp(r'(?:\((.*?)\)|(-?\d+(?:\.\d+)?))');
+        final innerRegex = RegExp(r'(?:\(((?:[^\\)]|\\.)*)\)|(-?\d+(?:\.\d+)?))');
         for (final innerMatch in innerRegex.allMatches(tjArray)) {
           final text = innerMatch.group(1);
           final spacing = innerMatch.group(2);
@@ -230,13 +359,20 @@ class PdfDocumentParser {
 
   /// Unescapes PDF string characters: \), \(, \\, \n, \r, \t, etc.
   static String _unescapePdfString(String input) {
-    return input
+    var s = input
         .replaceAll(r'\(', '(')
         .replaceAll(r'\)', ')')
         .replaceAll(r'\\', r'\')
-        .replaceAll(r'\n', '\n')
+        .replaceAll(r'\"', '"')
+        .replaceAll(r"\'", "'")
+        .replaceAll(r'\n', ' ')
         .replaceAll(r'\r', '')
         .replaceAll(r'\t', ' ');
+    // Remove any trailing backslashes before a closing paren: e.g. (scrotal sac\) -> (scrotal sac)
+    s = s.replaceAll(RegExp(r'\\+\)'), ')');
+    // Remove any trailing stray backslashes
+    s = s.replaceAll(RegExp(r'\\+$'), '');
+    return s;
   }
 
   /// Decodes ASCII hex string (<48656C6C6F>)
@@ -261,7 +397,6 @@ class PdfDocumentParser {
     }
     return unprintable > text.length * 0.3;
   }
-
 
   /// Fallback string extraction for PDFs with non-standard stream structures
   static List<String> _fallbackStringExtraction(Uint8List bytes) {

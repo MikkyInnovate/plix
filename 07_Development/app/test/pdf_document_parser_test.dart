@@ -64,5 +64,34 @@ endobj
       expect(pages.first.title, contains('Clinical Neuroanatomy 310'));
       expect(pages.first.paragraphs.any((p) => p.contains('Cerebral Hemispheres')), isTrue);
     });
+
+    test('Reassembles fragmented PDF tokens into clean sentences and paragraphs', () {
+      final tokens = [
+        'THE',
+        'SCROTUM',
+        r'(scrotal sac\)',
+        'It is formed of pigmented skin.',
+        'It has two compartments, each',
+        'containing one',
+        'testis',
+        ', one',
+        'epididymis',
+        'and the testicular end of the',
+        'spermatic',
+        'cord',
+        'It is a thin layer',
+      ];
+
+      final structured = PdfDocumentParser.structurePageContent(tokens, 4);
+
+      expect(structured.title, equals('THE SCROTUM (scrotal sac)'));
+      expect(structured.paragraphs, hasLength(3));
+      expect(structured.paragraphs[0], equals('It is formed of pigmented skin.'));
+      expect(
+        structured.paragraphs[1],
+        equals('It has two compartments, each containing one testis, one epididymis and the testicular end of the spermatic cord'),
+      );
+      expect(structured.paragraphs[2], equals('It is a thin layer'));
+    });
   });
 }
