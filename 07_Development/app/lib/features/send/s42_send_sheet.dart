@@ -22,12 +22,7 @@ class _S42SendSheetState extends State<S42SendSheet> {
   final TextEditingController _noteController = TextEditingController();
   String? _selectedHandle;
 
-  final List<String> _recents = const [
-    '@ade',
-    '@tolu',
-    '@kemi',
-    '@chidi',
-  ];
+  final List<String> _recents = const [];
 
   @override
   void dispose() {
@@ -95,31 +90,32 @@ class _S42SendSheetState extends State<S42SendSheet> {
           ),
           const SizedBox(height: 18),
 
-          // Recent classmate tags
-          Text('Recent', style: PlixType.titleSmall.copyWith(color: px.inkMuted)),
-          const SizedBox(height: 8),
-          Wrap(
-            spacing: 8,
-            children: _recents.map((h) {
-              final isSelected = _selectedHandle == h;
-              return ChoiceChip(
-                label: Text(h),
-                selected: isSelected,
-                onSelected: (selected) {
-                  setState(() {
-                    _selectedHandle = selected ? h : null;
-                    if (selected) _handleController.text = h.replaceAll('@', '');
-                  });
-                },
-                selectedColor: px.primaryContainer,
-                labelStyle: TextStyle(
-                  color: isSelected ? px.primary : px.ink,
-                  fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
-                ),
-              );
-            }).toList(),
-          ),
-          const SizedBox(height: 16),
+          if (_recents.isNotEmpty) ...[
+            Text('Recent', style: PlixType.titleSmall.copyWith(color: px.inkMuted)),
+            const SizedBox(height: 8),
+            Wrap(
+              spacing: 8,
+              children: _recents.map((h) {
+                final isSelected = _selectedHandle == h;
+                return ChoiceChip(
+                  label: Text(h),
+                  selected: isSelected,
+                  onSelected: (selected) {
+                    setState(() {
+                      _selectedHandle = selected ? h : null;
+                      if (selected) _handleController.text = h.replaceAll('@', '');
+                    });
+                  },
+                  selectedColor: px.primaryContainer,
+                  labelStyle: TextStyle(
+                    color: isSelected ? px.primary : px.ink,
+                    fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
+                  ),
+                );
+              }).toList(),
+            ),
+            const SizedBox(height: 16),
+          ],
 
           // Handle input
           Text('Classmate handle', style: PlixType.titleSmall.copyWith(color: px.inkMuted)),

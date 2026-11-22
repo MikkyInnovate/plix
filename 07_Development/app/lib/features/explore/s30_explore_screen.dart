@@ -4,14 +4,18 @@ import 'package:go_router/go_router.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:plix_design_system/plix_design_system.dart';
 
+import '../../core/config/supabase_config.dart';
+import '../../core/services/catalogue_service.dart';
 import '../../core/session.dart';
-import '../../data/mock_data.dart';
 import '../../data/models/models.dart';
 import '../../router/routes.dart';
 import 'widgets/course_cluster_card.dart';
 import 'widgets/plix_material_card.dart';
 
-/// S30 · Explore Home Screen (matching prototype Images 1, 2, 3, 4).
+/// S30 · Explore Home Screen.
+/// Loads live courses from the course catalogue based on the student's chosen
+/// University → Faculty → Department → Level.
+/// Courses without public files show "Coming soon".
 class S30ExploreScreen extends StatefulWidget {
   const S30ExploreScreen({super.key, required this.session});
 
@@ -22,14 +26,179 @@ class S30ExploreScreen extends StatefulWidget {
 }
 
 class _S30ExploreScreenState extends State<S30ExploreScreen> {
-  // Currently selected course code from the cluster (null if none selected)
-  String? _selectedCourseCode = 'STA 301'; // Default selected to showcase the sub-courses per Image 1
-  bool _showAllCourses = false;
+  List<CourseClusterItem> _courses = [];
+  bool _loadingCourses = true;
+
+  List<PlixResource> _forYouResources = [];
+  List<PlixResource> _popularResources = [];
+  List<PlixResource> _newResources = [];
+
+  String? _selectedCourseCode;
+  String _lastInstId = '';
+  String _lastDeptId = '';
+  String _lastDept = '';
+  String _lastLevel = '';
+
+  @override
+  void initState() {
+    super.initState();
+    _loadLiveCatalogue();
+    widget.session.addListener(_onSessionChanged);
+  }
+
+  @override
+  void dispose() {
+    widget.session.removeListener(_onSessionChanged);
+    super.dispose();
+  }
+
+  void _onSessionChanged() {
+    if (widget.session.chosenInstitutionId != _lastInstId ||
+        widget.session.chosenDepartmentId != _lastDeptId ||
+        widget.session.chosenDepartment != _lastDept ||
+        widget.session.chosenLevel != _lastLevel) {
+      _loadLiveCatalogue();
+    }
+  }
+
+  Future<void> _loadLiveCatalogue() async {
+    _lastInstId = widget.session.chosenInstitutionId;
+    _lastDeptId = widget.session.chosenDepartmentId;
+    _lastDept = widget.session.chosenDepartment;
+    _lastLevel = widget.session.chosenLevel;
+    setState(() => _loadingCourses = true);
+
+    try {
+      final catalogueCourses = await CatalogueService.instance.getCourses(
+        departmentId: widget.session.chosenDepartmentId,
+        departmentName: widget.session.chosenDepartment,
+        level: widget.session.chosenLevel,
+        institutionId: widget.session.chosenInstitutionId,
+      );
+
+      final items = catalogueCourses.map((c) => c.toClusterItem()).toList();
+
+      if (mounted) {
+        setState(() {
+          _courses = items;
+          _loadingCourses = false;
+          if (_courses.isNotEmpty) {
+            _selectedCourseCode = _courses.first.code;
+          } else {
+            _selectedCourseCode = null;
+          }
+        });
+      }
+    } catch (_) {
+      if (mounted) {
+        setState(() => _loadingCourses = false);
+      }
+    }
+
+    // Load live shelves tailored to the student's selected university and courses
+    await _loadLiveShelves();
+  }
+
+  Future<void> _loadLiveShelves() async {
+    final instId = widget.session.chosenInstitutionId;
+    if (instId.isEmpty) return;
+
+    try {
+      // Query live granted resources strictly for the student's chosen university
+      final res = await SupabaseConfig.client
+          .from('resources')
+          .select('id, title, type, course_code_display, level, page_count, size_bytes, thumb_path, published_at')
+          .eq('status', 'live')
+          .eq('permission', 'granted')
+          .eq('institution_id', instId)
+          .order('published_at', ascending: false)
+          .limit(40);
+
+      final rawList = (res as List).map((row) {
+        final r = row as Map<String, dynamic>;
+        final rawType = r['type'] as String? ?? 'lecture_notes';
+        final sizeBytes = r['size_bytes'] as int? ?? 1048576;
+        final rawTitle = r['title'] as String? ?? 'Study Document';
+        final courseCode = r['course_code_display'] as String? ?? '';
+        final level = r['level'] as String? ?? '100';
+
+        return PlixResource(
+          id: r['id'] as String? ?? '',
+          title: rawTitle,
+          type: rawType,
+          university: widget.session.chosenUniversity,
+          mb: double.parse((sizeBytes / (1024 * 1024)).toStringAsFixed(2)),
+          pages: r['page_count'] as int? ?? 1,
+          by: const PlixProfile(handle: '@plix', emoji: '📚', colorId: 'iris'),
+          courseCode: courseCode,
+          level: level,
+          status: 'live',
+        );
+      }).where((res) {
+        // Exclude unsorted or unknown items
+        final c = res.courseCode.toUpperCase();
+        final t = res.title.toUpperCase();
+        return !c.contains('UNSORTED') && !t.contains('UNSORTED') && !t.contains('UNKNOWN') && c.isNotEmpty;
+      }).toList();
+
+      if (rawList.isEmpty) {
+        if (mounted) {
+          setState(() {
+            _forYouResources = [];
+            _popularResources = [];
+            _newResources = [];
+          });
+        }
+        return;
+      }
+
+      // Identify student's active course codes and level digit
+      final userCourseCodes = _courses.map((c) => c.code.replaceAll(' ', '').toUpperCase()).toSet();
+      final userLevel = widget.session.chosenLevel.replaceAll(RegExp(r'[^0-9]'), '');
+
+      // "For you": prioritize resources that belong to student's courses or level at their university
+      final matchingCourses = rawList.where((r) {
+        final norm = r.courseCode.replaceAll(' ', '').toUpperCase();
+        return userCourseCodes.contains(norm);
+      }).toList();
+
+      final matchingLevel = rawList.where((r) {
+        final norm = r.courseCode.replaceAll(' ', '').toUpperCase();
+        if (userCourseCodes.contains(norm)) return false;
+        return userLevel.isNotEmpty && r.level.startsWith(userLevel[0]);
+      }).toList();
+
+      final otherUniResources = rawList.where((r) {
+        final norm = r.courseCode.replaceAll(' ', '').toUpperCase();
+        final levelMatch = userLevel.isNotEmpty && r.level.startsWith(userLevel[0]);
+        return !userCourseCodes.contains(norm) && !levelMatch;
+      }).toList();
+
+      final forYou = [...matchingCourses, ...matchingLevel, ...otherUniResources].take(10).toList();
+
+      // "Popular this week": top materials from the student's university
+      final popular = List<PlixResource>.from(rawList);
+      final popularList = popular.take(10).toList();
+
+      // "New": most recently published materials at student's university
+      final newList = rawList.take(10).toList();
+
+      if (mounted) {
+        setState(() {
+          _forYouResources = forYou;
+          _popularResources = popularList;
+          _newResources = newList;
+        });
+      }
+    } catch (_) {
+      // Offline or query failed: live shelves stay empty (no mock data)
+    }
+  }
 
   void _onToggleCourse(String code) {
     setState(() {
       if (_selectedCourseCode == code) {
-        _selectedCourseCode = null; // Toggle off if clicked again
+        _selectedCourseCode = null;
       } else {
         _selectedCourseCode = code;
       }
@@ -45,23 +214,12 @@ class _S30ExploreScreenState extends State<S30ExploreScreen> {
     final px = PlixTheme.of(context);
     final dark = Theme.of(context).brightness == Brightness.dark;
 
-    final courses = MockData.yourCourses;
-    final csc = courses.firstWhere((c) => c.code == 'CSC 301');
-    final sta = courses.firstWhere((c) => c.code == 'STA 301');
-    final eco = courses.firstWhere((c) => c.code == 'ECO 301');
-    final mcb = courses.firstWhere((c) => c.code == 'MCB 301');
-    final chm = courses.firstWhere((c) => c.code == 'CHM 301');
-
     final selectedCourse = _selectedCourseCode != null
-        ? courses.cast<CourseClusterItem?>().firstWhere(
+        ? _courses.cast<CourseClusterItem?>().firstWhere(
             (c) => c?.code == _selectedCourseCode,
             orElse: () => null,
           )
         : null;
-
-    final forYouResources = MockData.exploreShelves['foryou'] ?? [];
-    final popularResources = MockData.exploreShelves['popular'] ?? [];
-    final newResources = MockData.exploreShelves['newest'] ?? [];
 
     return Scaffold(
       backgroundColor: px.ground,
@@ -69,10 +227,10 @@ class _S30ExploreScreenState extends State<S30ExploreScreen> {
         bottom: false,
         child: CustomScrollView(
           slivers: [
-            // Top App Bar Title: "Explore" (matching Images 1, 2, 3, 4)
+            // Top App Bar Title: "Explore"
             SliverToBoxAdapter(
               child: Padding(
-                padding: const EdgeInsets.fromLTRB(20, 16, 20, 0),
+                padding: const EdgeInsets.fromLTRB(20, 16, 20, 12),
                 child: Text(
                   'Explore',
                   style: PlixType.headlineLarge.copyWith(
@@ -88,7 +246,7 @@ class _S30ExploreScreenState extends State<S30ExploreScreen> {
             // Search Bar: "Course code or topic"
             SliverToBoxAdapter(
               child: Padding(
-                padding: const EdgeInsets.fromLTRB(20, 14, 20, 18),
+                padding: const EdgeInsets.fromLTRB(20, 4, 20, 18),
                 child: GestureDetector(
                   onTap: () => context.push(R.s31),
                   child: Container(
@@ -103,17 +261,17 @@ class _S30ExploreScreenState extends State<S30ExploreScreen> {
                     padding: const EdgeInsets.symmetric(horizontal: 16),
                     child: Row(
                       children: [
-                        Icon(
+                        const Icon(
                           PhosphorIconsRegular.magnifyingGlass,
-                          color: const Color(0xFF767676),
+                          color: Color(0xFF767676),
                           size: 22,
                         ),
                         const SizedBox(width: 12),
-                        Text(
+                        const Text(
                           'Course code or topic',
                           style: TextStyle(
                             fontSize: 16,
-                            color: const Color(0xFF767676),
+                            color: Color(0xFF767676),
                             fontWeight: FontWeight.w400,
                           ),
                         ),
@@ -124,13 +282,12 @@ class _S30ExploreScreenState extends State<S30ExploreScreen> {
               ),
             ),
 
-            // Section Header: "Your courses" with books illustration
+            // Section Header: "Your courses"
             SliverToBoxAdapter(
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(20, 4, 20, 12),
                 child: Row(
                   children: [
-                    // Books illustration sticker
                     SvgPicture.asset(
                       'assets/images/illustrations/books-shelf-sticker.svg',
                       width: 52,
@@ -152,26 +309,29 @@ class _S30ExploreScreenState extends State<S30ExploreScreen> {
                           ),
                           const SizedBox(height: 2),
                           Text(
-                            'Part 3 courses, shared by students',
+                            '${widget.session.chosenLevel} courses · ${widget.session.chosenUniversity}',
                             style: PlixType.bodySmall.copyWith(
                               color: px.inkMuted,
                               fontSize: 13,
                             ),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
                           ),
                         ],
                       ),
                     ),
                     TextButton(
                       onPressed: () {
-                        setState(() => _showAllCourses = !_showAllCourses);
+                        final query = _selectedCourseCode ?? widget.session.chosenDepartment;
+                        context.push('${R.s31}?q=${Uri.encodeComponent(query)}');
                       },
                       style: TextButton.styleFrom(
                         foregroundColor: px.ink,
                         padding: const EdgeInsets.symmetric(horizontal: 8),
                       ),
-                      child: Text(
-                        _showAllCourses ? 'Show less' : 'See all',
-                        style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 14),
+                      child: const Text(
+                        'See all',
+                        style: TextStyle(fontWeight: FontWeight.w700, fontSize: 14),
                       ),
                     ),
                   ],
@@ -179,92 +339,19 @@ class _S30ExploreScreenState extends State<S30ExploreScreen> {
               ),
             ),
 
-            // The Course Cluster (Images 1, 4)
+            // The Course Cluster
             SliverToBoxAdapter(
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 20),
-                child: Column(
-                  children: [
-                    // Main 3-course cluster (CSC tall left, STA/ECO stacked right)
-                    SizedBox(
-                      height: 236,
-                      child: Row(
-                        children: [
-                          // Left Tall Card: CSC 301
-                          Expanded(
-                            child: CourseClusterCard(
-                              item: csc,
-                              isTall: true,
-                              height: 236,
-                              isSelected: _selectedCourseCode == csc.code,
-                              onTap: () => _onToggleCourse(csc.code),
-                            ),
-                          ),
-                          const SizedBox(width: 12),
-
-                          // Right Column: STA 301 (top) & ECO 301 (bottom)
-                          Expanded(
-                            child: Column(
-                              children: [
-                                Expanded(
-                                  child: CourseClusterCard(
-                                    item: sta,
-                                    height: 112,
-                                    isSelected: _selectedCourseCode == sta.code,
-                                    onTap: () => _onToggleCourse(sta.code),
-                                  ),
-                                ),
-                                const SizedBox(height: 12),
-                                Expanded(
-                                  child: CourseClusterCard(
-                                    item: eco,
-                                    height: 112,
-                                    isSelected: _selectedCourseCode == eco.code,
-                                    onTap: () => _onToggleCourse(eco.code),
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-
-                    // Additional courses when "See all" is expanded (Image 4)
-                    AnimatedCrossFade(
-                      duration: const Duration(milliseconds: 300),
-                      crossFadeState: _showAllCourses
-                          ? CrossFadeState.showSecond
-                          : CrossFadeState.showFirst,
-                      firstChild: const SizedBox.shrink(),
-                      secondChild: Padding(
-                        padding: const EdgeInsets.only(top: 12),
-                        child: Row(
-                          children: [
-                            Expanded(
-                              child: CourseClusterCard(
-                                item: mcb,
-                                height: 112,
-                                isSelected: _selectedCourseCode == mcb.code,
-                                onTap: () => _onToggleCourse(mcb.code),
-                              ),
-                            ),
-                            const SizedBox(width: 12),
-                            Expanded(
-                              child: CourseClusterCard(
-                                item: chm,
-                                height: 112,
-                                isSelected: _selectedCourseCode == chm.code,
-                                onTap: () => _onToggleCourse(chm.code),
-                              ),
-                            ),
-                          ],
+              child: _loadingCourses
+                  ? const Padding(
+                      padding: EdgeInsets.symmetric(vertical: 40),
+                      child: Center(child: CircularProgressIndicator()),
+                    )
+                  : _courses.isEmpty
+                      ? _buildEmptyCoursesState(px)
+                      : Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 20),
+                          child: _buildCourseCluster(),
                         ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
             ),
 
             // Sub-courses transition (under selected course)
@@ -279,7 +366,6 @@ class _S30ExploreScreenState extends State<S30ExploreScreen> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            // Header: Course code + resources count (Image 1)
                             Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
@@ -293,23 +379,51 @@ class _S30ExploreScreenState extends State<S30ExploreScreen> {
                                   ),
                                 ),
                                 Text(
-                                  '${selectedCourse.resources.length} resources',
+                                  selectedCourse.resourcesCount > 0
+                                      ? '${selectedCourse.resources.length} resources'
+                                      : 'Coming soon',
                                   style: PlixType.bodyMedium.copyWith(
                                     color: px.inkMuted,
                                     fontSize: 14,
+                                    fontWeight: selectedCourse.resourcesCount > 0 ? FontWeight.normal : FontWeight.w600,
                                   ),
                                 ),
                               ],
                             ),
                             const SizedBox(height: 14),
 
-                            // Material cards list
-                            ...selectedCourse.resources.map(
-                              (res) => PlixMaterialCard(
-                                resource: res,
-                                onTap: () => _onSelectMaterial(res),
+                            if (selectedCourse.resources.isEmpty)
+                              Container(
+                                padding: const EdgeInsets.all(20),
+                                decoration: BoxDecoration(
+                                  color: dark ? const Color(0xFF262626) : const Color(0xFFF9F9F9),
+                                  borderRadius: BorderRadius.circular(16),
+                                  border: Border.all(color: dark ? Colors.white12 : Colors.black12),
+                                ),
+                                child: Column(
+                                  children: [
+                                    const Icon(PhosphorIconsRegular.clockAfternoon, size: 36, color: Color(0xFFA13C98)),
+                                    const SizedBox(height: 8),
+                                    Text(
+                                      'Coming soon',
+                                      style: TextStyle(fontWeight: FontWeight.w700, fontSize: 16, color: px.ink),
+                                    ),
+                                    const SizedBox(height: 4),
+                                    Text(
+                                      'No public study materials published yet for ${selectedCourse.code}. Be the first to upload and share!',
+                                      textAlign: TextAlign.center,
+                                      style: TextStyle(fontSize: 13, color: px.inkMuted),
+                                    ),
+                                  ],
+                                ),
+                              )
+                            else
+                              ...selectedCourse.resources.map(
+                                (res) => PlixMaterialCard(
+                                  resource: res,
+                                  onTap: () => _onSelectMaterial(res),
+                                ),
                               ),
-                            ),
                           ],
                         ),
                       )
@@ -317,24 +431,24 @@ class _S30ExploreScreenState extends State<S30ExploreScreen> {
               ),
             ),
 
-            // Section: "For you" (Images 3, 4)
+            // Section: "For you"
             _buildShelfSection(
               title: 'For you',
-              resources: forYouResources,
+              resources: _forYouResources,
               px: px,
             ),
 
-            // Section: "Popular this week" (Images 2, 3)
+            // Section: "Popular this week"
             _buildShelfSection(
               title: 'Popular this week',
-              resources: popularResources,
+              resources: _popularResources,
               px: px,
             ),
 
-            // Section: "New" (Image 2)
+            // Section: "New"
             _buildShelfSection(
               title: 'New',
-              resources: newResources,
+              resources: _newResources,
               px: px,
             ),
 
@@ -348,18 +462,103 @@ class _S30ExploreScreenState extends State<S30ExploreScreen> {
     );
   }
 
+  Widget _buildCourseCluster() {
+    if (_courses.isEmpty) return const SizedBox.shrink();
+
+    final c1 = _courses[0];
+    final c2 = _courses.length > 1 ? _courses[1] : null;
+    final c3 = _courses.length > 2 ? _courses[2] : null;
+
+    return SizedBox(
+      height: 236,
+      child: Row(
+        children: [
+          // Left Tall Card
+          Expanded(
+            child: CourseClusterCard(
+              item: c1,
+              isTall: true,
+              height: 236,
+              isSelected: _selectedCourseCode == c1.code,
+              onTap: () => _onToggleCourse(c1.code),
+            ),
+          ),
+          if (c2 != null) ...[
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                children: [
+                  Expanded(
+                    child: CourseClusterCard(
+                      item: c2,
+                      height: 112,
+                      isSelected: _selectedCourseCode == c2.code,
+                      onTap: () => _onToggleCourse(c2.code),
+                    ),
+                  ),
+                  if (c3 != null) ...[
+                    const SizedBox(height: 12),
+                    Expanded(
+                      child: CourseClusterCard(
+                        item: c3,
+                        height: 112,
+                        isSelected: _selectedCourseCode == c3.code,
+                        onTap: () => _onToggleCourse(c3.code),
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+
+  Widget _buildEmptyCoursesState(PlixThemeData px) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
+      child: Container(
+        padding: const EdgeInsets.all(24),
+        decoration: BoxDecoration(
+          color: const Color(0xFFF8F8F8),
+          borderRadius: BorderRadius.circular(20),
+          border: Border.all(color: Colors.black.withValues(alpha: 0.05)),
+        ),
+        child: Column(
+          children: [
+            const Icon(PhosphorIconsRegular.bookOpen, size: 40, color: Color(0xFFA13C98)),
+            const SizedBox(height: 12),
+            Text(
+              'No courses found for this level',
+              style: PlixType.titleMedium.copyWith(fontWeight: FontWeight.w700),
+            ),
+            const SizedBox(height: 6),
+            Text(
+              'You can update your course or university anytime in the Me tab.',
+              textAlign: TextAlign.center,
+              style: PlixType.bodySmall.copyWith(color: px.inkMuted),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
   Widget _buildShelfSection({
     required String title,
     required List<PlixResource> resources,
     required PlixThemeData px,
   }) {
+    if (resources.isEmpty) return const SliverToBoxAdapter();
+
     return SliverToBoxAdapter(
       child: Padding(
         padding: const EdgeInsets.fromLTRB(20, 24, 20, 0),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Shelf title + See all
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
@@ -386,8 +585,6 @@ class _S30ExploreScreenState extends State<S30ExploreScreen> {
               ],
             ),
             const SizedBox(height: 12),
-
-            // List of materials in vertical sequence (Images 2, 3)
             ...resources.map(
               (res) => PlixMaterialCard(
                 resource: res,

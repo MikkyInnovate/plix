@@ -73,7 +73,7 @@ class PlixMaterialCard extends StatelessWidget {
                           ),
                           const SizedBox(width: 5),
                           Text(
-                            '${resource.type} · ${resource.pages} pages',
+                            '${resource.formattedType} · ${resource.pages} ${resource.pages == 1 ? "page" : "pages"}',
                             style: PlixType.bodySmall.copyWith(
                               color: px.inkMuted,
                               fontSize: 13,

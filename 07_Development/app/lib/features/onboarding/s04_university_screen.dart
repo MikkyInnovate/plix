@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:plix_design_system/plix_design_system.dart';
 
+import '../../core/services/catalogue_service.dart';
 import '../../core/session.dart';
 import '../../data/models/models.dart';
 import '../../router/routes.dart';
@@ -80,6 +81,26 @@ class _S04UniversityScreenState extends State<S04UniversityScreen> {
   }
 
   Future<void> _loadUniversities() async {
+    final liveUnis = await CatalogueService.instance.getInstitutions();
+    if (liveUnis.isNotEmpty && mounted) {
+      setState(() {
+        _allUnis = List.from(liveUnis);
+        final current = widget.session.chosenUniversity;
+        if (current.isNotEmpty) {
+          _selectedUni = _allUnis.firstWhere(
+            (u) => u.name == current || u.short == current || (u.id.isNotEmpty && u.id == widget.session.chosenInstitutionId),
+            orElse: () => _allUnis.first,
+          );
+        } else {
+          _selectedUni = _allUnis.firstWhere(
+            (u) => u.name.contains('Obafemi Awolowo'),
+            orElse: () => _allUnis.first,
+          );
+        }
+      });
+      return;
+    }
+
     try {
       final jsonString = await rootBundle.loadString('assets/data/universities.json');
       final List<dynamic> list = jsonDecode(jsonString) as List<dynamic>;
@@ -115,27 +136,11 @@ class _S04UniversityScreenState extends State<S04UniversityScreen> {
       // Fallback
       setState(() {
         _allUnis = [
-          const PlixUniversity(name: 'Addis Ababa University', short: 'AAU', city: 'Addis Ababa', country: 'Ethiopia'),
-          const PlixUniversity(name: 'Ahmadu Bello University, Zaria', short: 'ABU', city: 'Zaria', country: 'Nigeria'),
-          const PlixUniversity(name: 'Ain Shams University', short: 'ASU', city: 'Cairo', country: 'Egypt'),
-          const PlixUniversity(name: 'Ashesi University', short: 'Ashesi', city: 'Berekuso', country: 'Ghana'),
-          const PlixUniversity(name: 'Babcock University', short: 'Babcock', city: 'Ilishan-Remo', country: 'Nigeria'),
-          const PlixUniversity(name: 'University of Benin', short: 'UNIBEN', city: 'Benin City', country: 'Nigeria'),
-          const PlixUniversity(name: 'Cairo University', short: 'Cairo', city: 'Giza', country: 'Egypt'),
-          const PlixUniversity(name: 'University of Cape Coast', short: 'UCC', city: 'Cape Coast', country: 'Ghana'),
-          const PlixUniversity(name: 'Nnamdi Azikiwe University', short: 'UNIZIK', city: 'Awka', country: 'Nigeria'),
-          const PlixUniversity(name: 'Obafemi Awolowo University, Ile-Ife', short: 'OAU', city: 'Ile-Ife', country: 'Nigeria'),
-          const PlixUniversity(name: 'Peking University', short: 'PKU', city: 'Beijing', country: 'China'),
-          const PlixUniversity(name: 'University of Port Harcourt', short: 'UNIPORT', city: 'Port Harcourt', country: 'Nigeria'),
-          const PlixUniversity(name: 'University of Pretoria', short: 'UP', city: 'Pretoria', country: 'South Africa'),
-          const PlixUniversity(name: 'University of Rwanda', short: 'UR', city: 'Kigali', country: 'Rwanda'),
-          const PlixUniversity(name: 'Stellenbosch University', short: 'SU', city: 'Stellenbosch', country: 'South Africa'),
-          const PlixUniversity(name: 'Strathmore University', short: 'Strathmore', city: 'Nairobi', country: 'Kenya'),
-          const PlixUniversity(name: 'University of Toronto', short: 'U of T', city: 'Toronto', country: 'Canada'),
-          const PlixUniversity(name: 'University of Lagos', short: 'UNILAG', city: 'Lagos', country: 'Nigeria'),
-          const PlixUniversity(name: 'University of Nigeria, Nsukka', short: 'UNN', city: 'Nsukka', country: 'Nigeria'),
+          const PlixUniversity(name: 'Obafemi Awolowo University', short: 'OAU', city: 'Ile-Ife', country: 'Nigeria', id: '1866e60a-bbaa-545f-b905-d0d32c651d45'),
+          const PlixUniversity(name: 'University of Lagos', short: 'UNILAG', city: 'Lagos', country: 'Nigeria', id: '059da3a0-315e-5169-9855-26e663b0e5db'),
+          const PlixUniversity(name: 'University of Ibadan', short: 'UI', city: 'Ibadan', country: 'Nigeria'),
         ];
-        _selectedUni = _allUnis.firstWhere((u) => u.short == 'OAU', orElse: () => _allUnis.first);
+        _selectedUni = _allUnis.first;
       });
     }
   }
@@ -162,8 +167,10 @@ class _S04UniversityScreenState extends State<S04UniversityScreen> {
   }
 
   void _onSave() {
-    final picked = _selectedUni?.name ?? 'Obafemi Awolowo University, Ile-Ife';
-    widget.session.setChosenUniversity(picked);
+    final picked = _selectedUni ?? (_allUnis.isNotEmpty ? _allUnis.first : null);
+    if (picked != null) {
+      widget.session.setChosenUniversity(picked.name, institutionId: picked.id.isNotEmpty ? picked.id : null);
+    }
     if (widget.isEdit) {
       context.pop();
     } else {

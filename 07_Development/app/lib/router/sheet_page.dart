@@ -18,7 +18,9 @@ class SheetPage<T> extends Page<T> {
       settings: this,
       isScrollControlled: fullHeight,
       useSafeArea: true,
-      showDragHandle: true,
+      showDragHandle: false,
+      backgroundColor: Colors.transparent,
+      elevation: 0,
       builder: (context) => child,
     );
   }

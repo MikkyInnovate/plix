@@ -79,17 +79,21 @@ class _S34ReportSheetState extends State<S34ReportSheet> {
           ),
           const SizedBox(height: 16),
 
-          ..._reasons.map((r) {
-            return RadioListTile<String>(
-              title: Text(r, style: PlixType.bodyMedium),
-              value: r,
-              groupValue: _selectedReason,
-              onChanged: (val) => setState(() => _selectedReason = val),
-              activeColor: px.primary,
-              dense: true,
-              contentPadding: EdgeInsets.zero,
-            );
-          }),
+          RadioGroup<String>(
+            groupValue: _selectedReason,
+            onChanged: (val) => setState(() => _selectedReason = val ?? _reasons.first),
+            child: Column(
+              children: _reasons.map((r) {
+                return RadioListTile<String>(
+                  title: Text(r, style: PlixType.bodyMedium),
+                  value: r,
+                  activeColor: px.primary,
+                  dense: true,
+                  contentPadding: EdgeInsets.zero,
+                );
+              }).toList(),
+            ),
+          ),
           const SizedBox(height: 12),
 
           TextField(

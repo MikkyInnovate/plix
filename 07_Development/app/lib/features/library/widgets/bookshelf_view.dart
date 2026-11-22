@@ -40,6 +40,17 @@ class _BookshelfViewState extends State<BookshelfView> with SingleTickerProvider
   PlixDocument? _animatingDoc;
   Offset _animStartOffset = Offset.zero;
 
+  static const List<Color> _spineColors = [
+    Color(0xFFE56A5E), // Coral red (prototype default)
+    Color(0xFF3B82F6), // Blue
+    Color(0xFF10B981), // Emerald
+    Color(0xFF8B5CF6), // Purple
+    Color(0xFFF59E0B), // Amber / Ochre
+    Color(0xFFEC4899), // Pink
+    Color(0xFF06B6D4), // Cyan
+    Color(0xFF6366F1), // Indigo
+  ];
+
   @override
   void initState() {
     super.initState();
@@ -74,24 +85,14 @@ class _BookshelfViewState extends State<BookshelfView> with SingleTickerProvider
 
   @override
   Widget build(BuildContext context) {
-    if (widget.documents.isEmpty && widget.emptyState != null) {
-      return widget.emptyState!;
+    if (widget.documents.isEmpty) {
+      if (widget.emptyState != null) {
+        return widget.emptyState!;
+      }
+      return const SizedBox.shrink();
     }
 
     final docs = widget.documents;
-    final primaryDoc = docs.isNotEmpty
-        ? docs.first
-        : PlixDocument(
-            id: 'mth101',
-            title: 'MTH 101 notes',
-            pages: 4,
-            mb: 0.7,
-            updatedAt: DateTime(2026, 11, 3, 12, 0),
-            status: 'private',
-            sessions: [
-              ClassSession(date: DateTime(2026, 11, 3, 12, 0), pageCount: 4),
-            ],
-          );
 
     return Stack(
       children: [
@@ -110,31 +111,36 @@ class _BookshelfViewState extends State<BookshelfView> with SingleTickerProvider
                   children: [
                     Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 24),
-                      child: Row(
-                        crossAxisAlignment: CrossAxisAlignment.end,
-                        children: [
-                          // Vertical Book Spine (e.g. MTH 101)
-                          Builder(
-                            builder: (spineCtx) {
-                              return GestureDetector(
-                                onTap: () {
-                                  final renderBox = spineCtx.findRenderObject() as RenderBox?;
-                                  final pos = renderBox?.localToGlobal(Offset.zero) ?? const Offset(24, 180);
-                                  _triggerBookPull(primaryDoc, pos);
+                      child: SingleChildScrollView(
+                        scrollDirection: Axis.horizontal,
+                        clipBehavior: Clip.none,
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.end,
+                          children: [
+                            for (int i = 0; i < docs.length; i++) ...[
+                              Builder(
+                                builder: (spineCtx) {
+                                  final doc = docs[i];
+                                  return GestureDetector(
+                                    onTap: () {
+                                      final renderBox = spineCtx.findRenderObject() as RenderBox?;
+                                      final pos = renderBox?.localToGlobal(Offset.zero) ?? const Offset(24, 180);
+                                      _triggerBookPull(doc, pos);
+                                    },
+                                    child: Opacity(
+                                      opacity: _animatingDoc?.id == doc.id ? 0.0 : 1.0,
+                                      child: _buildBookSpine(doc, index: i),
+                                    ),
+                                  );
                                 },
-                                child: Opacity(
-                                  opacity: _animatingDoc?.id == primaryDoc.id ? 0.0 : 1.0,
-                                  child: _buildBookSpine(primaryDoc),
-                                ),
-                              );
-                            },
-                          ),
+                              ),
+                              const SizedBox(width: 8),
+                            ],
 
-                          const SizedBox(width: 8),
-
-                          // Bookend (L-shaped metal bracket)
-                          _buildBookend(),
-                        ],
+                            // Bookend (L-shaped metal bracket)
+                            _buildBookend(),
+                          ],
+                        ),
                       ),
                     ),
 
@@ -175,10 +181,20 @@ class _BookshelfViewState extends State<BookshelfView> with SingleTickerProvider
     );
   }
 
-  /// Vertical book spine matching prototype: coral red, rotated title, page count.
-  Widget _buildBookSpine(PlixDocument doc) {
-    const spineColor = Color(0xFFE56A5E);
-    final title = widget.customSpineTitle ?? doc.title.split(' ').take(2).join(' ').toUpperCase();
+  /// Vertical book spine matching prototype: colorful palette, rotated title, page count.
+  Widget _buildBookSpine(PlixDocument doc, {int index = 0}) {
+    final spineColor = _spineColors[index % _spineColors.length];
+    final String title;
+    if (widget.customSpineTitle != null) {
+      title = widget.customSpineTitle!;
+    } else if (doc.courseCode.isNotEmpty) {
+      title = doc.courseCode.toUpperCase();
+    } else {
+      final match = RegExp(r'\b([A-Z]{2,4}\s*\d{2,4}[A-Z]?)\b', caseSensitive: false).firstMatch(doc.title);
+      title = match != null
+          ? match.group(1)!.replaceAll(RegExp(r'\s+'), ' ').toUpperCase()
+          : doc.title.split(RegExp(r'[:\-–—\s]+')).take(2).join(' ').toUpperCase();
+    }
     final pages = widget.customPageCount ?? doc.pages;
 
     return Container(
@@ -336,6 +352,9 @@ class _BookshelfViewState extends State<BookshelfView> with SingleTickerProvider
     // First page expansion opacity & clip
     final pageExpandProgress = CurvedAnimation(parent: _animController, curve: const Interval(0.45, 1.0, curve: Curves.easeInOutCubic)).value;
 
+    final docIndex = widget.documents.indexWhere((d) => d.id == doc.id);
+    final bookColor = docIndex >= 0 ? _spineColors[docIndex % _spineColors.length] : const Color(0xFFE56A5E);
+
     return Positioned.fill(
       child: Stack(
         children: [
@@ -363,7 +382,7 @@ class _BookshelfViewState extends State<BookshelfView> with SingleTickerProvider
                   width: 170,
                   height: 230,
                   decoration: BoxDecoration(
-                    color: const Color(0xFFE56A5E),
+                    color: bookColor,
                     borderRadius: BorderRadius.circular(8),
                     boxShadow: [
                       BoxShadow(
@@ -438,7 +457,11 @@ class _BookshelfViewState extends State<BookshelfView> with SingleTickerProvider
                   ),
                   child: ClipRRect(
                     borderRadius: BorderRadius.circular((1.0 - pageExpandProgress) * 12),
-                    child: const NotebookPageThumbnail(pageNumber: 1),
+                    child: NotebookPageThumbnail(
+                      pageNumber: 1,
+                      title: doc.title,
+                      subtitle: doc.courseCode,
+                    ),
                   ),
                 ),
               ),

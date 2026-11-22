@@ -5,9 +5,9 @@ import 'package:go_router/go_router.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import '../../core/session.dart';
-import '../../data/mock_data.dart';
 import '../../data/models/models.dart';
 import '../../router/routes.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 /// S50 · Top Contributors Leaderboard (Image 1, 2, 4, 7 from prototype)
 /// - Surrounding area of bottom app bar is pure white.
@@ -29,6 +29,8 @@ class _S50LeaderboardScreenState extends State<S50LeaderboardScreen> with Single
   late final AnimationController _animController;
   final DraggableScrollableController _sheetController = DraggableScrollableController();
 
+  List<Map<String, dynamic>> _liveLeaderboard = [];
+
   @override
   void initState() {
     super.initState();
@@ -37,6 +39,53 @@ class _S50LeaderboardScreenState extends State<S50LeaderboardScreen> with Single
       duration: const Duration(milliseconds: 650),
     );
     _animController.forward(from: 0.0);
+    _loadLiveLeaderboard();
+  }
+
+  Future<void> _loadLiveLeaderboard() async {
+    try {
+      final res = await Supabase.instance.client
+          .from('profiles')
+          .select()
+          .order('points', ascending: false)
+          .limit(50);
+
+      final items = <Map<String, dynamic>>[];
+      int rank = 1;
+      for (final row in (res as List)) {
+        final map = row as Map<String, dynamic>;
+        final handle = (map['tag'] ?? map['handle'] ?? '@contributor').toString();
+        final emoji = (map['emoji'] ?? '🐝').toString();
+        final colorId = (map['colour_id'] ?? map['color_id'] ?? 'butter').toString();
+        final uni = (map['university'] ?? '').toString();
+        final points = (map['points'] as num?)?.toInt() ?? 0;
+        final helped = (map['helped_count'] as num?)?.toInt() ?? 0;
+
+        items.add({
+          'person': PlixProfile(
+            handle: handle.startsWith('@') ? handle : '@$handle',
+            emoji: emoji,
+            colorId: colorId,
+            university: uni,
+            points: points,
+            helpedCount: helped,
+          ),
+          'university': uni,
+          'points': points,
+          'helped': helped,
+          'rank': rank++,
+        });
+      }
+
+      if (mounted) {
+        setState(() {
+          _liveLeaderboard = items;
+        });
+        _animController.forward(from: 0.0);
+      }
+    } catch (_) {
+      // Fallback
+    }
   }
 
   @override
@@ -61,11 +110,11 @@ class _S50LeaderboardScreenState extends State<S50LeaderboardScreen> with Single
 
   @override
   Widget build(BuildContext context) {
-    final list = _activePeriod == 0 ? MockData.monthLeaderboard : MockData.allTimeLeaderboard;
-    final top1 = list.firstWhere((r) => r['rank'] == 1, orElse: () => list[0]);
-    final top2 = list.firstWhere((r) => r['rank'] == 2, orElse: () => list[1]);
-    final top3 = list.firstWhere((r) => r['rank'] == 3, orElse: () => list[2]);
-    final restRanks = list.where((r) => (r['rank'] as int) >= 4).toList();
+    final list = _liveLeaderboard;
+    final top1 = list.isNotEmpty ? list[0] : null;
+    final top2 = list.length >= 2 ? list[1] : null;
+    final top3 = list.length >= 3 ? list[2] : null;
+    final restRanks = list.length >= 4 ? list.sublist(3) : <Map<String, dynamic>>[];
 
     // Calculate dynamic safe clearance above the floating Liquid Glass Navigation Dock:
     // PlixNavDock has bottom padding: (gestureBand + 12.0) and capsule height: 68.0 dp.
@@ -149,16 +198,18 @@ class _S50LeaderboardScreenState extends State<S50LeaderboardScreen> with Single
                           ),
                           const SizedBox(height: 12),
 
-                          // 3D Animated Podium with Staggered Spring Bounce (elevated so body text is fully visible)
+                          // 3D Animated Podium or Clean Zero-State
                           Expanded(
                             child: Padding(
                               padding: const EdgeInsets.only(bottom: 24),
-                              child: AnimatedBuilder(
-                                animation: _animController,
-                                builder: (context, _) {
-                                  return _buildAnimatedPodium(top1, top2, top3);
-                                },
-                              ),
+                              child: list.isEmpty
+                                  ? _buildEmptyLeaderboardState()
+                                  : AnimatedBuilder(
+                                      animation: _animController,
+                                      builder: (context, _) {
+                                        return _buildAnimatedPodium(top1, top2, top3);
+                                      },
+                                    ),
                             ),
                           ),
                         ],
@@ -199,7 +250,7 @@ class _S50LeaderboardScreenState extends State<S50LeaderboardScreen> with Single
                       controller: scrollController,
                       // Bottom padding keeps items from being obscured by sticky banner & bottom dock
                       padding: EdgeInsets.fromLTRB(16, 12, 16, listBottomPadding),
-                      itemCount: restRanks.length + 1, // +1 for the handle bar
+                      itemCount: restRanks.isEmpty ? 2 : restRanks.length + 1, // +1 for the handle bar
                       itemBuilder: (context, index) {
                         if (index == 0) {
                           // Handle Bar
@@ -211,6 +262,22 @@ class _S50LeaderboardScreenState extends State<S50LeaderboardScreen> with Single
                               decoration: BoxDecoration(
                                 color: const Color(0xFFDCDCDC),
                                 borderRadius: BorderRadius.circular(2),
+                              ),
+                            ),
+                          );
+                        }
+                        if (restRanks.isEmpty) {
+                          return Padding(
+                            padding: const EdgeInsets.symmetric(vertical: 24, horizontal: 16),
+                            child: Center(
+                              child: Text(
+                                'Be the first to share notes and join the thank-you wall!',
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                  color: Colors.grey.shade500,
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w500,
+                                ),
                               ),
                             ),
                           );
@@ -324,15 +391,61 @@ class _S50LeaderboardScreenState extends State<S50LeaderboardScreen> with Single
     );
   }
 
+  Widget _buildEmptyLeaderboardState() {
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 24),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Container(
+              width: 64,
+              height: 64,
+              decoration: BoxDecoration(
+                color: Colors.white.withValues(alpha: 0.12),
+                shape: BoxShape.circle,
+              ),
+              child: const Icon(
+                PhosphorIconsFill.trophy,
+                color: Color(0xFFFFD54F),
+                size: 32,
+              ),
+            ),
+            const SizedBox(height: 14),
+            const Text(
+              'No contributors yet',
+              style: TextStyle(
+                color: Colors.white,
+                fontSize: 18,
+                fontWeight: FontWeight.w700,
+                letterSpacing: -0.3,
+              ),
+            ),
+            const SizedBox(height: 6),
+            Text(
+              'Share your notes and study materials to earn points and claim the #1 spot on the podium!',
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                color: Colors.white.withValues(alpha: 0.75),
+                fontSize: 13,
+                height: 1.4,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
   /// Builds the 3-column podium with rapid staggered spring bounce:
   /// - 1 shoots out first
   /// - 2 shoots out second
   /// - 3 shoots out third
   /// with visible bounce (Curves.easeOutBack), then avatars drop and settle!
   Widget _buildAnimatedPodium(
-    Map<String, dynamic> top1,
-    Map<String, dynamic> top2,
-    Map<String, dynamic> top3,
+    Map<String, dynamic>? top1,
+    Map<String, dynamic>? top2,
+    Map<String, dynamic>? top3,
   ) {
     final anim1 = CurvedAnimation(
       parent: _animController,
@@ -362,46 +475,52 @@ class _S50LeaderboardScreenState extends State<S50LeaderboardScreen> with Single
           children: [
             // 2nd Place (Left)
             Expanded(
-              child: _buildPodiumColumn(
-                item: top2,
-                rank: 2,
-                blockHeight: 110,
-                topColor: const Color(0xFF8E3B95),
-                faceColor: const Color(0xFF5E1B63),
-                topPolygon: _PolygonType.left,
-                blockAnimValue: anim2.value,
-                avatarAnimValue: avatarAnim.value,
-              ),
+              child: top2 != null
+                  ? _buildPodiumColumn(
+                      item: top2,
+                      rank: 2,
+                      blockHeight: 110,
+                      topColor: const Color(0xFF8E3B95),
+                      faceColor: const Color(0xFF5E1B63),
+                      topPolygon: _PolygonType.left,
+                      blockAnimValue: anim2.value,
+                      avatarAnimValue: avatarAnim.value,
+                    )
+                  : const SizedBox.shrink(),
             ),
             const SizedBox(width: 4),
 
             // 1st Place (Center - Tallest)
             Expanded(
-              child: _buildPodiumColumn(
-                item: top1,
-                rank: 1,
-                blockHeight: 145,
-                topColor: const Color(0xFFB565BD),
-                faceColor: const Color(0xFF7A2580),
-                topPolygon: _PolygonType.center,
-                blockAnimValue: anim1.value,
-                avatarAnimValue: avatarAnim.value,
-              ),
+              child: top1 != null
+                  ? _buildPodiumColumn(
+                      item: top1,
+                      rank: 1,
+                      blockHeight: 145,
+                      topColor: const Color(0xFFB565BD),
+                      faceColor: const Color(0xFF7A2580),
+                      topPolygon: _PolygonType.center,
+                      blockAnimValue: anim1.value,
+                      avatarAnimValue: avatarAnim.value,
+                    )
+                  : const SizedBox.shrink(),
             ),
             const SizedBox(width: 4),
 
             // 3rd Place (Right - Shortest)
             Expanded(
-              child: _buildPodiumColumn(
-                item: top3,
-                rank: 3,
-                blockHeight: 85,
-                topColor: const Color(0xFF8E3B95),
-                faceColor: const Color(0xFF5E1B63),
-                topPolygon: _PolygonType.right,
-                blockAnimValue: anim3.value,
-                avatarAnimValue: avatarAnim.value,
-              ),
+              child: top3 != null
+                  ? _buildPodiumColumn(
+                      item: top3,
+                      rank: 3,
+                      blockHeight: 85,
+                      topColor: const Color(0xFF8E3B95),
+                      faceColor: const Color(0xFF5E1B63),
+                      topPolygon: _PolygonType.right,
+                      blockAnimValue: anim3.value,
+                      avatarAnimValue: avatarAnim.value,
+                    )
+                  : const SizedBox.shrink(),
             ),
           ],
         ),

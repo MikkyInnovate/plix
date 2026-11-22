@@ -4,7 +4,6 @@ import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:plix_design_system/plix_design_system.dart';
 
 import '../../core/session.dart';
-import '../../data/mock_data.dart';
 import '../../data/models/models.dart';
 import '../explore/widgets/plix_document_thumbnail.dart';
 
@@ -20,86 +19,35 @@ class S61PublicProfileScreen extends StatelessWidget {
 
   PlixProfile _resolveProfile() {
     final cleanId = profileId.replaceAll('@', '');
-    if (cleanId == 'ifeoma' || cleanId == 'me') {
+    final myCleanHandle = session.userProfile.handle.replaceAll('@', '');
+    final myCleanTag = (session.tagHandle ?? '').replaceAll('@', '');
+    if (cleanId == myCleanHandle || cleanId == myCleanTag || cleanId == 'me') {
       return session.userProfile;
     }
-    return MockData.people[cleanId] ??
-        PlixProfile(
-          handle: '@$cleanId',
-          emoji: '🍊',
-          colorId: 'coral',
-          university: 'UNILAG',
-          points: 42,
-          helpedCount: 312,
-          downloadsCount: 1204,
-        );
+    return PlixProfile(
+      handle: '@$cleanId',
+      emoji: '🐝',
+      colorId: 'butter',
+      university: session.chosenUniversity,
+      points: 0,
+      helpedCount: 0,
+      downloadsCount: 0,
+    );
   }
 
   List<PlixResource> _getProfileResources(PlixProfile profile) {
-    // Specifically matching @ade's resources from Image 5 and data-s3.js
-    if (profile.handle.contains('ade')) {
-      return [
-        PlixResource(
-          id: 'p1',
-          title: 'MTH 101 past questions 2015–2023',
-          type: 'Past questions',
-          university: 'UNILAG',
-          mb: 2.1,
-          pages: 18,
-          by: profile,
-          courseCode: 'MTH 101',
-          helped: 312,
-          subject: 'Mathematics',
-        ),
-        PlixResource(
-          id: 'p2',
-          title: 'GST 111 Use of English summary',
-          type: 'Lecture notes',
-          university: 'UNILAG',
-          mb: 0.9,
-          pages: 12,
-          by: profile,
-          courseCode: 'GST 111',
-          helped: 96,
-          subject: 'English',
-        ),
-        PlixResource(
-          id: 'p3',
-          title: 'PHY 101 formula sheet',
-          type: 'Study materials',
-          university: 'UNILAG',
-          mb: 0.3,
-          pages: 2,
-          by: profile,
-          courseCode: 'PHY 101',
-          helped: 74,
-          subject: 'Physics',
-        ),
-      ];
+    final targetHandle = profile.handle.replaceAll('@', '');
+    final matchingResources = <PlixResource>[];
+
+    for (final r in [...session.savedResources, ...session.downloadedResources]) {
+      if (r.by.handle.replaceAll('@', '') == targetHandle) {
+        if (!matchingResources.any((item) => item.id == r.id)) {
+          matchingResources.add(r);
+        }
+      }
     }
 
-    // Fallback for other profiles
-    final allResources = MockData.exploreShelves.values.expand((list) => list).toList();
-    final matches = allResources
-        .where((r) => r.by.handle.replaceAll('@', '') == profile.handle.replaceAll('@', ''))
-        .toList();
-
-    if (matches.isNotEmpty) return matches;
-
-    return [
-      PlixResource(
-        id: 'res-default-1',
-        title: '${profile.handle} notes and summaries',
-        type: 'Lecture notes',
-        university: profile.university,
-        mb: 1.5,
-        pages: 14,
-        by: profile,
-        courseCode: 'MTH 101',
-        helped: profile.helpedCount,
-        subject: 'Mathematics',
-      ),
-    ];
+    return matchingResources;
   }
 
   @override
@@ -369,7 +317,7 @@ class S61PublicProfileScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: 3),
                   Text(
-                    '${res.type} · ${res.mb} MB · ${res.pages} pages',
+                    '${res.formattedType} · ${res.formattedSize} · ${res.pages} ${res.pages == 1 ? "page" : "pages"}',
                     style: const TextStyle(
                       fontSize: 12,
                       color: Color(0xFF757575),

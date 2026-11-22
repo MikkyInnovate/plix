@@ -69,20 +69,23 @@ class S60MeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final px = PlixTheme.of(context);
+    return ListenableBuilder(
+      listenable: session,
+      builder: (context, _) {
+        final px = PlixTheme.of(context);
 
-    final isGuest = !session.signedIn;
-    final emoji = session.tagEmoji ?? '🐝';
-    final colour = session.tagColour ?? 'coral';
-    final handle = session.tagHandle ?? '@davidsokeye';
-    final university = session.chosenUniversity.isNotEmpty ? session.chosenUniversity : 'UNN';
-    final level = session.chosenLevel;
-    final course = session.chosenSubjects.isNotEmpty ? session.chosenSubjects.first : 'Mathematics';
+        final isGuest = !session.signedIn;
+        final emoji = session.tagEmoji ?? '🐝';
+        final colour = session.tagColour ?? 'coral';
+        final handle = session.tagHandle ?? '@davidsokeye';
+        final university = session.chosenUniversity.isNotEmpty ? session.chosenUniversity : 'UNN';
+        final level = session.chosenLevel;
+        final course = session.chosenSubjects.isNotEmpty ? session.chosenSubjects.first : 'Mathematics';
 
-    // Published documents
-    final myPubs = session.documents.where((d) => d.status != null).toList();
+        // Published documents
+        final myPubs = session.documents.where((d) => d.status != null).toList();
 
-    return Scaffold(
+        return Scaffold(
       backgroundColor: px.ground,
       body: SafeArea(
         bottom: false,
@@ -253,101 +256,110 @@ class S60MeScreen extends StatelessWidget {
               SliverToBoxAdapter(
                 child: Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-                  child: Row(
-                    children: [
-                      // University (Not set with + button)
-                      Expanded(
-                        child: Container(
-                          height: 94,
-                          padding: const EdgeInsets.all(14),
-                          decoration: BoxDecoration(
-                            color: px.surfaceContainerLow,
-                            borderRadius: BorderRadius.circular(16),
-                            border: Border.all(color: px.hairline),
-                          ),
-                          child: InkWell(
-                            onTap: () => context.push('/onboarding/university?edit=1'),
-                            borderRadius: BorderRadius.circular(16),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                Row(
+                  child: IntrinsicHeight(
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        // University (Not set with + button)
+                        Expanded(
+                          child: Container(
+                            decoration: BoxDecoration(
+                              color: px.surfaceContainerLow,
+                              borderRadius: BorderRadius.circular(16),
+                              border: Border.all(color: px.hairline),
+                            ),
+                            child: InkWell(
+                              onTap: () => context.push('/onboarding/university?edit=1'),
+                              borderRadius: BorderRadius.circular(16),
+                              child: Padding(
+                                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
                                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                   children: [
-                                    Text('University', style: PlixType.labelSmall.copyWith(color: px.inkMuted, fontSize: 12)),
-                                    SvgPicture.asset(
-                                      'assets/images/illustrations/subjects/public-administration.svg',
-                                      width: 24,
-                                      height: 24,
-                                      placeholderBuilder: (_) => Icon(PhosphorIconsRegular.buildings, size: 20, color: px.inkMuted),
+                                    Row(
+                                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                      children: [
+                                        Text('University', style: PlixType.labelSmall.copyWith(color: px.inkMuted, fontSize: 12)),
+                                        SvgPicture.asset(
+                                          'assets/images/illustrations/subjects/public-administration.svg',
+                                          width: 22,
+                                          height: 22,
+                                          placeholderBuilder: (_) => Icon(PhosphorIconsRegular.buildings, size: 20, color: px.inkMuted),
+                                        ),
+                                      ],
+                                    ),
+                                    const SizedBox(height: 8),
+                                    Row(
+                                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                      children: [
+                                        Text(
+                                          'Not set',
+                                          style: PlixType.bodyMedium.copyWith(color: px.inkMuted, fontSize: 15),
+                                        ),
+                                        Container(
+                                          width: 24,
+                                          height: 24,
+                                          decoration: const BoxDecoration(
+                                            color: Color(0xFF1C1B1F),
+                                            shape: BoxShape.circle,
+                                          ),
+                                          alignment: Alignment.center,
+                                          child: const Icon(PhosphorIconsBold.plus, color: Colors.white, size: 13),
+                                        ),
+                                      ],
                                     ),
                                   ],
                                 ),
-                                Row(
+                              ),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 10),
+                        // Level (Part 3)
+                        Expanded(
+                          child: Container(
+                            decoration: BoxDecoration(
+                              color: px.surfaceContainerLow,
+                              borderRadius: BorderRadius.circular(16),
+                              border: Border.all(color: px.hairline),
+                            ),
+                            child: InkWell(
+                              onTap: () => context.push('/onboarding/level?edit=1'),
+                              borderRadius: BorderRadius.circular(16),
+                              child: Padding(
+                                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
                                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                   children: [
+                                    Row(
+                                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                      children: [
+                                        Text('Level', style: PlixType.labelSmall.copyWith(color: px.inkMuted, fontSize: 12)),
+                                        SvgPicture.asset(
+                                          'assets/images/illustrations/s30-finish-picks.svg',
+                                          width: 22,
+                                          height: 22,
+                                          placeholderBuilder: (_) => Icon(PhosphorIconsRegular.bookmarkSimple, size: 20, color: px.inkMuted),
+                                        ),
+                                      ],
+                                    ),
+                                    const SizedBox(height: 8),
                                     Text(
-                                      'Not set',
-                                      style: PlixType.bodyMedium.copyWith(color: px.inkMuted, fontSize: 16),
-                                    ),
-                                    Container(
-                                      width: 26,
-                                      height: 26,
-                                      decoration: const BoxDecoration(
-                                        color: Color(0xFF1C1B1F),
-                                        shape: BoxShape.circle,
-                                      ),
-                                      alignment: Alignment.center,
-                                      child: const Icon(PhosphorIconsBold.plus, color: Colors.white, size: 14),
+                                      level,
+                                      maxLines: 2,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: PlixType.titleMedium.copyWith(color: px.ink, fontWeight: FontWeight.w700, fontSize: 16),
                                     ),
                                   ],
                                 ),
-                              ],
+                              ),
                             ),
                           ),
                         ),
-                      ),
-                      const SizedBox(width: 10),
-                      // Level (Part 3)
-                      Expanded(
-                        child: Container(
-                          height: 94,
-                          padding: const EdgeInsets.all(14),
-                          decoration: BoxDecoration(
-                            color: px.surfaceContainerLow,
-                            borderRadius: BorderRadius.circular(16),
-                            border: Border.all(color: px.hairline),
-                          ),
-                          child: InkWell(
-                            onTap: () => context.push('/onboarding/level?edit=1'),
-                            borderRadius: BorderRadius.circular(16),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                Row(
-                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                  children: [
-                                    Text('Level', style: PlixType.labelSmall.copyWith(color: px.inkMuted, fontSize: 12)),
-                                    SvgPicture.asset(
-                                      'assets/images/illustrations/s30-finish-picks.svg',
-                                      width: 22,
-                                      height: 22,
-                                      placeholderBuilder: (_) => Icon(PhosphorIconsRegular.bookmarkSimple, size: 20, color: px.inkMuted),
-                                    ),
-                                  ],
-                                ),
-                                Text(
-                                  level,
-                                  style: PlixType.titleMedium.copyWith(color: px.ink, fontWeight: FontWeight.w700, fontSize: 17),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
               ),
@@ -488,86 +500,97 @@ class S60MeScreen extends StatelessWidget {
               SliverToBoxAdapter(
                 child: Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-                  child: Row(
-                    children: [
-                      // University (Set to UNN)
-                      Expanded(
-                        child: Container(
-                          height: 94,
-                          padding: const EdgeInsets.all(14),
-                          decoration: BoxDecoration(
-                            color: px.surfaceContainerLow,
-                            borderRadius: BorderRadius.circular(16),
-                            border: Border.all(color: px.hairline),
-                          ),
-                          child: InkWell(
-                            onTap: () => context.push('/onboarding/university?edit=1'),
-                            borderRadius: BorderRadius.circular(16),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                Row(
+                  child: IntrinsicHeight(
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        // University (Set to chosen university)
+                        Expanded(
+                          child: Container(
+                            decoration: BoxDecoration(
+                              color: px.surfaceContainerLow,
+                              borderRadius: BorderRadius.circular(16),
+                              border: Border.all(color: px.hairline),
+                            ),
+                            child: InkWell(
+                              onTap: () => context.push('/onboarding/university?edit=1'),
+                              borderRadius: BorderRadius.circular(16),
+                              child: Padding(
+                                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
                                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                   children: [
-                                    Text('University', style: PlixType.labelSmall.copyWith(color: px.inkMuted, fontSize: 12)),
-                                    SvgPicture.asset(
-                                      'assets/images/illustrations/subjects/public-administration.svg',
-                                      width: 24,
-                                      height: 24,
-                                      placeholderBuilder: (_) => Icon(PhosphorIconsRegular.buildings, size: 20, color: px.inkMuted),
+                                    Row(
+                                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                      children: [
+                                        Text('University', style: PlixType.labelSmall.copyWith(color: px.inkMuted, fontSize: 12)),
+                                        SvgPicture.asset(
+                                          'assets/images/illustrations/subjects/public-administration.svg',
+                                          width: 22,
+                                          height: 22,
+                                          placeholderBuilder: (_) => Icon(PhosphorIconsRegular.buildings, size: 20, color: px.inkMuted),
+                                        ),
+                                      ],
+                                    ),
+                                    const SizedBox(height: 8),
+                                    Text(
+                                      university,
+                                      maxLines: 2,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: PlixType.titleMedium.copyWith(color: px.ink, fontWeight: FontWeight.w700, fontSize: 15),
                                     ),
                                   ],
                                 ),
-                                Text(
-                                  university,
-                                  style: PlixType.titleMedium.copyWith(color: px.ink, fontWeight: FontWeight.w700, fontSize: 17),
-                                ),
-                              ],
+                              ),
                             ),
                           ),
                         ),
-                      ),
-                      const SizedBox(width: 10),
-                      // Level
-                      Expanded(
-                        child: Container(
-                          height: 94,
-                          padding: const EdgeInsets.all(14),
-                          decoration: BoxDecoration(
-                            color: px.surfaceContainerLow,
-                            borderRadius: BorderRadius.circular(16),
-                            border: Border.all(color: px.hairline),
-                          ),
-                          child: InkWell(
-                            onTap: () => context.push('/onboarding/level?edit=1'),
-                            borderRadius: BorderRadius.circular(16),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                Row(
+                        const SizedBox(width: 10),
+                        // Level
+                        Expanded(
+                          child: Container(
+                            decoration: BoxDecoration(
+                              color: px.surfaceContainerLow,
+                              borderRadius: BorderRadius.circular(16),
+                              border: Border.all(color: px.hairline),
+                            ),
+                            child: InkWell(
+                              onTap: () => context.push('/onboarding/level?edit=1'),
+                              borderRadius: BorderRadius.circular(16),
+                              child: Padding(
+                                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
                                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                   children: [
-                                    Text('Level', style: PlixType.labelSmall.copyWith(color: px.inkMuted, fontSize: 12)),
-                                    SvgPicture.asset(
-                                      'assets/images/illustrations/s30-finish-picks.svg',
-                                      width: 22,
-                                      height: 22,
-                                      placeholderBuilder: (_) => Icon(PhosphorIconsRegular.bookmarkSimple, size: 20, color: px.inkMuted),
+                                    Row(
+                                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                      children: [
+                                        Text('Level', style: PlixType.labelSmall.copyWith(color: px.inkMuted, fontSize: 12)),
+                                        SvgPicture.asset(
+                                          'assets/images/illustrations/s30-finish-picks.svg',
+                                          width: 22,
+                                          height: 22,
+                                          placeholderBuilder: (_) => Icon(PhosphorIconsRegular.bookmarkSimple, size: 20, color: px.inkMuted),
+                                        ),
+                                      ],
+                                    ),
+                                    const SizedBox(height: 8),
+                                    Text(
+                                      level,
+                                      maxLines: 2,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: PlixType.titleMedium.copyWith(color: px.ink, fontWeight: FontWeight.w700, fontSize: 16),
                                     ),
                                   ],
                                 ),
-                                Text(
-                                  level,
-                                  style: PlixType.titleMedium.copyWith(color: px.ink, fontWeight: FontWeight.w700, fontSize: 17),
-                                ),
-                              ],
+                              ),
                             ),
                           ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
               ),
@@ -682,66 +705,70 @@ class S60MeScreen extends StatelessWidget {
                     delegate: SliverChildBuilderDelegate(
                       (context, index) {
                         final p = myPubs[index];
-                        return Container(
-                          margin: const EdgeInsets.only(bottom: 10),
-                          padding: const EdgeInsets.all(12),
-                          decoration: BoxDecoration(
-                            color: px.surfaceContainerLow,
-                            borderRadius: BorderRadius.circular(16),
-                            border: Border.all(color: px.hairline),
-                          ),
-                          child: Row(
-                            children: [
-                              // Doc thumbnail
-                              Container(
-                                width: 44,
-                                height: 54,
-                                decoration: BoxDecoration(
-                                  color: px.primary.withValues(alpha: 0.1),
-                                  borderRadius: BorderRadius.circular(6),
-                                  border: Border.all(color: px.hairline),
+                        return InkWell(
+                          onTap: () => context.push('/library/doc/${p.id}'),
+                          borderRadius: BorderRadius.circular(16),
+                          child: Container(
+                            margin: const EdgeInsets.only(bottom: 10),
+                            padding: const EdgeInsets.all(12),
+                            decoration: BoxDecoration(
+                              color: px.surfaceContainerLow,
+                              borderRadius: BorderRadius.circular(16),
+                              border: Border.all(color: px.hairline),
+                            ),
+                            child: Row(
+                              children: [
+                                // Doc thumbnail
+                                Container(
+                                  width: 44,
+                                  height: 54,
+                                  decoration: BoxDecoration(
+                                    color: px.primary.withValues(alpha: 0.1),
+                                    borderRadius: BorderRadius.circular(6),
+                                    border: Border.all(color: px.hairline),
+                                  ),
+                                  alignment: Alignment.center,
+                                  child: Text(
+                                    p.courseCode.isNotEmpty ? p.courseCode : 'DOC',
+                                    style: TextStyle(fontSize: 9, fontWeight: FontWeight.w700, color: px.primary),
+                                  ),
                                 ),
-                                alignment: Alignment.center,
-                                child: Text(
-                                  p.courseCode.isNotEmpty ? p.courseCode : 'DOC',
-                                  style: TextStyle(fontSize: 9, fontWeight: FontWeight.w700, color: px.primary),
-                                ),
-                              ),
-                              const SizedBox(width: 12),
-                              Expanded(
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(
-                                      p.title,
-                                      style: PlixType.titleSmall.copyWith(color: px.ink, fontWeight: FontWeight.w700),
-                                    ),
-                                    const SizedBox(height: 3),
-                                    Text(
-                                      '${p.pages} pages · ${p.mb} MB',
-                                      style: PlixType.bodySmall.copyWith(color: px.inkMuted),
-                                    ),
-                                    const SizedBox(height: 4),
-                                    Row(
-                                      children: [
-                                        _buildStatusBadge(p.status ?? 'live', px),
-                                        if (p.status == 'live') ...[
-                                          const SizedBox(width: 8),
-                                          Text(
-                                            'Helped 35 students',
-                                            style: TextStyle(color: px.inkMuted, fontSize: 11),
-                                          ),
+                                const SizedBox(width: 12),
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        p.title,
+                                        style: PlixType.titleSmall.copyWith(color: px.ink, fontWeight: FontWeight.w700),
+                                      ),
+                                      const SizedBox(height: 3),
+                                      Text(
+                                        '${p.pages} pages · ${p.mb} MB',
+                                        style: PlixType.bodySmall.copyWith(color: px.inkMuted),
+                                      ),
+                                      const SizedBox(height: 4),
+                                      Row(
+                                        children: [
+                                          _buildStatusBadge(p.status ?? 'live', px),
+                                          if (p.status == 'live') ...[
+                                            const SizedBox(width: 8),
+                                            Text(
+                                              'Helped 35 students',
+                                              style: TextStyle(color: px.inkMuted, fontSize: 11),
+                                            ),
+                                          ],
                                         ],
-                                      ],
-                                    ),
-                                  ],
+                                      ),
+                                    ],
+                                  ),
                                 ),
-                              ),
-                              IconButton(
-                                icon: Icon(PhosphorIconsRegular.dotsThreeVertical, color: px.inkMuted),
-                                onPressed: () => _showMoreMenu(context, p),
-                              ),
-                            ],
+                                IconButton(
+                                  icon: Icon(PhosphorIconsRegular.dotsThreeVertical, color: px.inkMuted),
+                                  onPressed: () => _showMoreMenu(context, p),
+                                ),
+                              ],
+                            ),
                           ),
                         );
                       },
@@ -756,6 +783,8 @@ class S60MeScreen extends StatelessWidget {
           ],
         ),
       ),
+    );
+      },
     );
   }
 

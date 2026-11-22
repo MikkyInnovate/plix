@@ -301,7 +301,7 @@ class PlixNavDock extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.end,
         children: [
-          SizedBox.square(dimension: PlixC.navCapsuleScanSize, child: scan),
+          scan ?? const SizedBox.square(dimension: PlixC.navCapsuleScanSize),
           const SizedBox(height: PlixC.navCapsuleScanLift),
           bar,
         ],

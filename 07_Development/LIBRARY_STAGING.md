@@ -17,6 +17,7 @@ Everything is under `plix-library/staging/`. Every file has `permission: pending
 | EDEMSA OAU past questions | 116 | `staging/oau/<course>/past-questions/` (+ `unsorted/`) | `09_Launch/Seed_Library/oau_sources/edemsa_manifest.csv` |
 | OAU Food Science past questions | 5 | `staging/oau/fst-*/past-questions/` | `oau_sources/fst_manifest.csv` |
 | SlideConnect bot (OAU 100 level) | 170 | `staging/oau/<course>/{lecture-slides,lecture-videos,past-questions}/` | `oau_sources/slideconnect_manifest.csv` |
+| OAU 9 Departments Batch (Medicine, Chem Eng, Accounting/Bus Admin, Int'l Relations, Microbiology, Industrial Chem, Maths, Human Nutrition, Law Part 1) | 9,418 (46.5 GB): 7,360 lecture notes, 1,742 past questions, 246 textbooks (private), 70 study materials | `staging/oau/<dept>/<level>/<course>/` | `09_Launch/Seed_Library/oau_sources/oau_9depts_batch_manifest.csv` |
 | UNILAG NAPHER-SD Drive (Human Kinetics & Health Ed) | 1,342 (2.5 GB): 399 past questions, 875 lecture notes, 68 study materials; 691 unsorted photos/files | `staging/unilag/<course>/{past-questions,lecture-notes,study-materials}/` | `09_Launch/Seed_Library/unilag_sources/napher_manifest.csv` |
 
 Every manifest has these columns: `r2_key, sha256, bytes, university, faculty, department, course_codes, course_title, level, semester, session, type, source_name, source_url, permission, notes`.

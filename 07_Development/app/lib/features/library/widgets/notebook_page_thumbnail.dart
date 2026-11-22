@@ -10,11 +10,15 @@ class NotebookPageThumbnail extends StatelessWidget {
     required this.pageNumber,
     this.isSelected = false,
     this.onTap,
+    this.title,
+    this.subtitle,
   });
 
   final int pageNumber;
   final bool isSelected;
   final VoidCallback? onTap;
+  final String? title;
+  final String? subtitle;
 
   @override
   Widget build(BuildContext context) {
@@ -117,6 +121,9 @@ class NotebookPageThumbnail extends StatelessWidget {
   }
 
   Widget _buildPageContent(int page) {
+    if (title != null && title!.isNotEmpty) {
+      return _buildDynamicPageContent(page, title!, subtitle);
+    }
     switch (page) {
       case 1:
         return _buildPage1Content();
@@ -128,6 +135,70 @@ class NotebookPageThumbnail extends StatelessWidget {
       default:
         return _buildPage4Content();
     }
+  }
+
+  Widget _buildDynamicPageContent(int page, String displayTitle, String? sub) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        // Title Highlight
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 1),
+          color: const Color(0xFFFFF59D).withValues(alpha: 0.85), // Yellow highlight
+          child: Text(
+            displayTitle,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: const TextStyle(
+              fontSize: 5.5,
+              fontWeight: FontWeight.w700,
+              color: Color(0xFF0F3666),
+              height: 1.1,
+            ),
+          ),
+        ),
+        const SizedBox(height: 3),
+        if (sub != null && sub.isNotEmpty) ...[
+          Text(
+            sub,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: const TextStyle(
+              fontSize: 4.5,
+              fontWeight: FontWeight.w600,
+              color: Color(0xFF1E3A8A),
+              height: 1.1,
+            ),
+          ),
+          const SizedBox(height: 2),
+        ],
+        // Realistic student note line sketches
+        for (int i = 0; i < 4; i++)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 4),
+            child: Container(
+              height: 1.8,
+              width: i == 3 ? 45 : (i == 1 ? 65 : 80),
+              decoration: BoxDecoration(
+                color: const Color(0xFF1E3A8A).withValues(alpha: 0.35),
+                borderRadius: BorderRadius.circular(1),
+              ),
+            ),
+          ),
+        const Spacer(),
+        Align(
+          alignment: Alignment.bottomRight,
+          child: Text(
+            'p. $page',
+            style: const TextStyle(
+              fontSize: 4.5,
+              fontWeight: FontWeight.w500,
+              color: Color(0xFF757575),
+            ),
+          ),
+        ),
+      ],
+    );
   }
 
   // Page 1: Limits & Continuity + Venn Diagram

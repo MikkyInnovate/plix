@@ -173,10 +173,13 @@ class _CourseClusterCardState extends State<CourseClusterCard>
         const SizedBox(height: 8),
         Center(
           child: SvgPicture.asset(
-            widget.item.stickerAsset,
+            widget.item.stickerAsset.isNotEmpty
+                ? widget.item.stickerAsset
+                : 'assets/images/illustrations/subjects/computer-science.svg',
             width: 82,
             height: 70,
             fit: BoxFit.contain,
+            placeholderBuilder: (_) => const SizedBox.shrink(),
           ),
         ),
         const Spacer(),
@@ -202,10 +205,13 @@ class _CourseClusterCardState extends State<CourseClusterCard>
         ),
         const SizedBox(height: 2),
         Text(
-          '${widget.item.resourcesCount} resources',
+          widget.item.resourcesCount > 0
+              ? '${widget.item.resourcesCount} resources'
+              : 'Coming soon',
           style: TextStyle(
             fontSize: 13,
             color: countColor,
+            fontWeight: widget.item.resourcesCount > 0 ? FontWeight.normal : FontWeight.w600,
           ),
         ),
       ],
@@ -243,20 +249,26 @@ class _CourseClusterCardState extends State<CourseClusterCard>
               ),
               const SizedBox(height: 2),
               Text(
-                '${widget.item.resourcesCount} resources',
+                widget.item.resourcesCount > 0
+                    ? '${widget.item.resourcesCount} resources'
+                    : 'Coming soon',
                 style: TextStyle(
                   fontSize: 12,
                   color: countColor,
+                  fontWeight: widget.item.resourcesCount > 0 ? FontWeight.normal : FontWeight.w600,
                 ),
               ),
             ],
           ),
         ),
         SvgPicture.asset(
-          widget.item.stickerAsset,
+          widget.item.stickerAsset.isNotEmpty
+              ? widget.item.stickerAsset
+              : 'assets/images/illustrations/subjects/computer-science.svg',
           width: 44,
           height: 44,
           fit: BoxFit.contain,
+          placeholderBuilder: (_) => const SizedBox.shrink(),
         ),
       ],
     );

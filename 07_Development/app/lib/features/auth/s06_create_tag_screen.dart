@@ -21,6 +21,7 @@ class _S06CreateTagScreenState extends State<S06CreateTagScreen> {
   late TextEditingController _handleController;
   late String _selectedEmoji;
   late PlixTagColor _selectedColor;
+  bool _saving = false;
 
   static const List<String> _allEmojis = [
     '🍉', '☕', '🌶️', '🥑', '🍩', '🍕', '📚', '✏️', '📐', '🔬', '🧪', '🎧', '💡', '🗂️', '🌙', '🍁', '🌻', '🌵', '🌸', '🌊',
@@ -57,6 +58,8 @@ class _S06CreateTagScreenState extends State<S06CreateTagScreen> {
     if (raw.isEmpty) return;
 
     final handle = '@$raw';
+    setState(() => _saving = true);
+
     widget.session.setTag(
       emoji: _selectedEmoji,
       colour: _selectedColor.id,
@@ -69,7 +72,11 @@ class _S06CreateTagScreenState extends State<S06CreateTagScreen> {
         emoji: _selectedEmoji,
         color: _selectedColor.id,
       );
-    } catch (_) {}
+    } catch (e) {
+      debugPrint('Tag save DB notice: $e');
+    } finally {
+      if (mounted) setState(() => _saving = false);
+    }
 
     if (mounted) {
       context.pop();
@@ -170,41 +177,43 @@ class _S06CreateTagScreenState extends State<S06CreateTagScreen> {
                       style: PlixType.titleSmall.copyWith(color: px.ink, fontWeight: FontWeight.w700),
                     ),
                     const SizedBox(height: 8),
-                    Container(
-                      height: 54,
-                      decoration: BoxDecoration(
-                        color: px.cardBg,
-                        borderRadius: BorderRadius.circular(12),
-                        border: Border.all(color: px.hairline, width: 1.2),
+                    TextField(
+                      controller: _handleController,
+                      style: PlixType.titleMedium.copyWith(
+                        color: px.ink,
+                        fontWeight: FontWeight.w600,
+                        fontSize: 16,
                       ),
-                      padding: const EdgeInsets.symmetric(horizontal: 14),
-                      child: Row(
-                        children: [
-                          Text(
-                            '@ ',
+                      decoration: InputDecoration(
+                        filled: true,
+                        fillColor: px.cardBg,
+                        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                        prefixIcon: Padding(
+                          padding: const EdgeInsets.only(left: 16, right: 6),
+                          child: Text(
+                            '@',
                             style: PlixType.titleMedium.copyWith(
                               color: px.inkMuted,
                               fontWeight: FontWeight.w600,
                               fontSize: 16,
                             ),
                           ),
-                          Expanded(
-                            child: TextField(
-                              controller: _handleController,
-                              style: PlixType.titleMedium.copyWith(
-                                color: px.ink,
-                                fontWeight: FontWeight.w600,
-                                fontSize: 16,
-                              ),
-                              decoration: const InputDecoration(
-                                border: InputBorder.none,
-                                isDense: true,
-                                contentPadding: EdgeInsets.zero,
-                                hintText: 'handle',
-                              ),
-                            ),
-                          ),
-                        ],
+                        ),
+                        prefixIconConstraints: const BoxConstraints(minWidth: 0, minHeight: 0),
+                        hintText: 'handle',
+                        hintStyle: PlixType.titleMedium.copyWith(color: px.inkMuted, fontSize: 16),
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(16),
+                          borderSide: BorderSide(color: px.hairline, width: 1.2),
+                        ),
+                        enabledBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(16),
+                          borderSide: BorderSide(color: px.hairline, width: 1.2),
+                        ),
+                        focusedBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(16),
+                          borderSide: BorderSide(color: px.ink, width: 1.5),
+                        ),
                       ),
                     ),
                     const SizedBox(height: 6),
@@ -309,7 +318,7 @@ class _S06CreateTagScreenState extends State<S06CreateTagScreen> {
                 mainAxisAlignment: MainAxisAlignment.end,
                 children: [
                   ElevatedButton(
-                    onPressed: rawHandle.isNotEmpty ? _onSave : null,
+                    onPressed: (rawHandle.isNotEmpty && !_saving) ? _onSave : null,
                     style: ElevatedButton.styleFrom(
                       backgroundColor: px.primary,
                       foregroundColor: Colors.white,
@@ -317,10 +326,16 @@ class _S06CreateTagScreenState extends State<S06CreateTagScreen> {
                       padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 14),
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(PlixRadius.full)),
                     ),
-                    child: Text(
-                      widget.isEdit ? 'Save' : 'Done',
-                      style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16),
-                    ),
+                    child: _saving
+                        ? const SizedBox(
+                            width: 18,
+                            height: 18,
+                            child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
+                          )
+                        : Text(
+                            widget.isEdit ? 'Save' : 'Done',
+                            style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16),
+                          ),
                   ),
                 ],
               ),

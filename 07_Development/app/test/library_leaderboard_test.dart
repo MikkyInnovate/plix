@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:plix/core/session.dart';
+import 'package:plix/data/models/models.dart';
 import 'package:plix/features/leaderboard/s50_leaderboard_screen.dart';
 import 'package:plix/features/leaderboard/s51_how_points_work_screen.dart';
 import 'package:plix/features/library/s10_library_screen.dart';
+import 'package:plix/features/library/s11_folder_screen.dart';
 import 'package:plix/features/library/s12_document_screen.dart';
 import 'package:plix/features/library/s13_edit_pages_screen.dart';
 import 'package:plix/features/library/widgets/bookshelf_view.dart';
@@ -30,7 +32,16 @@ void main() {
         MaterialApp(
           home: Scaffold(
             body: BookshelfView(
-              documents: const [],
+              documents: [
+                PlixDocument(
+                  id: 'doc1',
+                  title: 'MTH 101',
+                  pages: 4,
+                  mb: 0.7,
+                  updatedAt: DateTime(2026, 11, 3),
+                  status: 'private',
+                ),
+              ],
               onOpenDocument: (_) {},
             ),
           ),
@@ -64,7 +75,7 @@ void main() {
         ),
       );
 
-      expect(find.text('MTH 101 notes'), findsOneWidget);
+      expect(find.text('MTH 101 notes'), findsWidgets);
       expect(find.text('Edit pages'), findsOneWidget);
       expect(find.text('Publish'), findsOneWidget);
       expect(find.text('Thu 12:00'), findsOneWidget);
@@ -104,21 +115,12 @@ void main() {
       expect(find.text('Top contributors'), findsOneWidget);
       expect(find.text('This month'), findsOneWidget);
       expect(find.text('All time'), findsOneWidget);
-      // Podium ranks
-      expect(find.text('1'), findsWidgets);
-      expect(find.text('2'), findsWidgets);
-      expect(find.text('3'), findsWidgets);
-      // Contributors
-      expect(find.text('@ade'), findsOneWidget);
-      expect(find.text('@kemi'), findsOneWidget);
-      expect(find.text('@femi'), findsOneWidget);
-      // Sheet ranks
-      expect(find.text('4'), findsWidgets);
-      expect(find.text('5'), findsWidgets);
+      // Live zero-state when no contributors in DB yet (no mock data)
+      expect(find.text('No contributors yet'), findsOneWidget);
       expect(find.text('Share your notes to join the thank-you wall.'), findsOneWidget);
     });
 
-    testWidgets('S61PublicProfileScreen renders @ade stats and shared resources', (tester) async {
+    testWidgets('S61PublicProfileScreen renders profile header and sections', (tester) async {
       final session = AppSession();
 
       await tester.pumpWidget(
@@ -128,17 +130,8 @@ void main() {
       );
 
       expect(find.text('@ade'), findsOneWidget);
-      expect(find.text('UNILAG'), findsOneWidget);
       expect(find.text('Contributor'), findsOneWidget);
-      expect(find.text('#1'), findsOneWidget);
-      expect(find.text('42'), findsOneWidget);
-      expect(find.text('312'), findsWidgets);
-      expect(find.text('1,204'), findsOneWidget);
       expect(find.text('Shared resources'), findsOneWidget);
-      expect(find.text('MTH 101 past questions 2015–2023'), findsOneWidget);
-
-      await tester.scrollUntilVisible(find.text('PHY 101 formula sheet'), 200);
-      expect(find.text('PHY 101 formula sheet'), findsOneWidget);
     });
 
     testWidgets('S51HowPointsWorkScreen renders sequential animated meter and rule cards', (tester) async {
@@ -167,6 +160,88 @@ void main() {
       await tester.scrollUntilVisible(find.text('Fair play'), 200);
       expect(find.text('Fair play'), findsOneWidget);
       expect(find.text('Each person counts once'), findsOneWidget);
+    });
+
+    testWidgets('Bookshelf and Course Clustering: multiple downloads of same course cluster cleanly', (tester) async {
+      final session = AppSession();
+
+      final res1 = PlixResource(
+        id: 'cli_310_doc1',
+        title: 'CLI 310: 20',
+        type: 'Lecture notes',
+        university: 'Obafemi Awolowo University',
+        mb: 0.46,
+        pages: 1,
+        by: const PlixProfile(handle: '@verified_source', emoji: '📚', colorId: 'iris'),
+        courseCode: 'CLI 310',
+      );
+
+      final res2 = PlixResource(
+        id: 'cli_310_doc2',
+        title: 'CLI 310: New Neuroanatomy course',
+        type: 'Lecture notes',
+        university: 'Obafemi Awolowo University',
+        mb: 0.94,
+        pages: 12,
+        by: const PlixProfile(handle: '@verified_source', emoji: '📚', colorId: 'iris'),
+        courseCode: 'CLI 310',
+      );
+
+      session.toggleDownloadResource(res1);
+      session.toggleDownloadResource(res2);
+
+      // Verify session retains both downloaded items
+      expect(session.downloadedResources.length, 2);
+      expect(session.downloadedResources.any((r) => r.id == 'cli_310_doc1'), isTrue);
+      expect(session.downloadedResources.any((r) => r.id == 'cli_310_doc2'), isTrue);
+
+      // Verify documents list retains both with courseCode
+      expect(session.documents.length, 2);
+      expect(session.documents.every((d) => d.courseCode == 'CLI 310'), isTrue);
+
+      // Render S11FolderScreen for CLI 310 and verify both materials appear
+      await tester.pumpWidget(
+        MaterialApp(
+          home: S11FolderScreen(session: session, folderId: 'CLI 310'),
+        ),
+      );
+
+      expect(find.text('CLI 310'), findsWidgets);
+      expect(find.text('CLI 310: 20'), findsOneWidget);
+      expect(find.text('CLI 310: New Neuroanatomy course'), findsOneWidget);
+      expect(find.text('2 documents · 1.4 MB'), findsOneWidget);
+    });
+
+    testWidgets('S10LibraryScreen reacts immediately to new downloads without tab switching', (tester) async {
+      final session = AppSession();
+
+      await tester.pumpWidget(
+        MaterialApp(
+          home: S10LibraryScreen(session: session),
+        ),
+      );
+
+      // Initially empty documents tab
+      expect(find.text('No documents yet'), findsOneWidget);
+
+      // Download a new resource while on the documents tab
+      final newRes = PlixResource(
+        id: 'new_res_101',
+        title: 'CSC 399: Report',
+        type: 'Lecture notes',
+        university: 'Obafemi Awolowo University',
+        mb: 0.8,
+        pages: 5,
+        by: const PlixProfile(handle: '@verified_source', emoji: '📚', colorId: 'iris'),
+        courseCode: 'CSC 399',
+      );
+      session.toggleDownloadResource(newRes);
+
+      // S10 re-renders immediately upon session notification
+      await tester.pump();
+
+      expect(find.text('CSC 399'), findsWidgets);
+      expect(find.text('No documents yet'), findsNothing);
     });
   });
 }

@@ -23,6 +23,31 @@ class S11FolderScreen extends StatefulWidget {
 }
 
 class _S11FolderScreenState extends State<S11FolderScreen> {
+  @override
+  void initState() {
+    super.initState();
+    widget.session.addListener(_onSessionChanged);
+  }
+
+  @override
+  void didUpdateWidget(S11FolderScreen oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.session != widget.session) {
+      oldWidget.session.removeListener(_onSessionChanged);
+      widget.session.addListener(_onSessionChanged);
+    }
+  }
+
+  @override
+  void dispose() {
+    widget.session.removeListener(_onSessionChanged);
+    super.dispose();
+  }
+
+  void _onSessionChanged() {
+    if (mounted) setState(() {});
+  }
+
   PlixFolder? _findFolder() {
     try {
       return widget.session.folders.firstWhere(
@@ -131,8 +156,48 @@ class _S11FolderScreenState extends State<S11FolderScreen> {
     final dark = Theme.of(context).brightness == Brightness.dark;
 
     final folder = _findFolder();
-    final folderName = folder?.name ?? widget.folderId;
-    final docs = widget.session.documents.where((d) => d.folder == folderName).toList();
+    final rawName = folder?.name ?? widget.folderId;
+    final folderName = Uri.decodeComponent(rawName);
+
+    // Aggregate matching documents from session.documents and session.downloadedResources
+    final docs = <PlixDocument>[];
+    final seenIds = <String>{};
+
+    for (final d in widget.session.documents) {
+      final matchesFolder = d.folder != null && d.folder!.trim().toLowerCase() == folderName.trim().toLowerCase();
+      final matchesCourse = d.courseCode.isNotEmpty && d.courseCode.trim().toLowerCase() == folderName.trim().toLowerCase();
+      final matchesTitle = d.title.toLowerCase().contains(folderName.toLowerCase());
+      if (matchesFolder || matchesCourse || matchesTitle) {
+        if (seenIds.add(d.id)) {
+          docs.add(d);
+        }
+      }
+    }
+
+    for (final r in widget.session.downloadedResources) {
+      final rawCourse = r.courseCode.isNotEmpty
+          ? r.courseCode
+          : (RegExp(r'\b([A-Z]{3}\s*\d{3})\b', caseSensitive: false).firstMatch(r.title)?.group(1) ?? '');
+      final matchesCourse = rawCourse.isNotEmpty && rawCourse.trim().toLowerCase() == folderName.trim().toLowerCase();
+      final matchesTitle = r.title.toLowerCase().contains(folderName.toLowerCase());
+      if (matchesCourse || matchesTitle) {
+        if (seenIds.add(r.id)) {
+          docs.add(
+            PlixDocument(
+              id: r.id,
+              title: r.title,
+              pages: r.pages,
+              mb: r.mb,
+              updatedAt: DateTime.now(),
+              status: 'private',
+              courseCode: rawCourse.toUpperCase(),
+              folder: folderName,
+            ),
+          );
+        }
+      }
+    }
+
     final totalMb = docs.fold<double>(0.0, (sum, d) => sum + d.mb);
 
     return Scaffold(

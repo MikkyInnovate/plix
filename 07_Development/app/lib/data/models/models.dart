@@ -119,6 +119,7 @@ class PlixDocument {
     this.helped = 0,
     this.subject = '',
     this.courseCode = '',
+    this.level,
     this.pageImages = const [],
   });
 
@@ -134,6 +135,7 @@ class PlixDocument {
   final int helped;
   final String subject;
   final String courseCode;
+  final String? level;
   final List<String> pageImages; // asset or file paths
 
   PlixDocument copyWith({
@@ -149,6 +151,7 @@ class PlixDocument {
     int? helped,
     String? subject,
     String? courseCode,
+    String? level,
     List<String>? pageImages,
   }) {
     return PlixDocument(
@@ -164,6 +167,7 @@ class PlixDocument {
       helped: helped ?? this.helped,
       subject: subject ?? this.subject,
       courseCode: courseCode ?? this.courseCode,
+      level: level ?? this.level,
       pageImages: pageImages ?? this.pageImages,
     );
   }
@@ -181,6 +185,7 @@ class PlixDocument {
     'helped': helped,
     'subject': subject,
     'courseCode': courseCode,
+    'level': level,
     'pageImages': pageImages,
   };
 
@@ -201,7 +206,8 @@ class PlixDocument {
       helped: (json['helped'] as num?)?.toInt() ?? 0,
       subject: json['subject'] as String? ?? '',
       courseCode: json['courseCode'] as String? ?? '',
-      pageImages: (json['pageImages'] as List<dynamic>?)?.map((e) => e.toString()).toList() ?? const [],
+      level: json['level'] as String?,
+      pageImages: (json['pageImages'] as List<dynamic>?)?.cast<String>() ?? const [],
     );
   }
 }
@@ -244,6 +250,26 @@ class PlixResource {
   final bool isSaved;
   final bool isDownloaded;
   final String status;
+
+  /// Clean, human-readable file size formatted to prevent layout overflow.
+  String get formattedSize {
+    if (mb <= 0) return '0 MB';
+    if (mb < 0.1) {
+      final kb = (mb * 1024).round();
+      return '$kb KB';
+    }
+    return '${mb.toStringAsFixed(1)} MB';
+  }
+
+  /// Clean, title-cased resource type.
+  String get formattedType {
+    final t = type.toLowerCase();
+    if (t.contains('past') || t.contains('question')) return 'Past questions';
+    if (t.contains('note') || t.contains('slide') || t.contains('video')) return 'Lecture notes';
+    if (t.contains('study') || t.contains('material') || t.contains('summary') || t.contains('tutorial')) return 'Study materials';
+    if (t.contains('textbook') || t.contains('book')) return 'Textbook';
+    return type.isNotEmpty ? type[0].toUpperCase() + type.substring(1) : 'Material';
+  }
 
   PlixResource copyWith({
     String? id,
@@ -293,8 +319,12 @@ class PlixUniversity {
     required this.city,
     required this.country,
     this.aliases = const [],
+    this.id = '',
+    this.slug = '',
   });
 
+  final String id;
+  final String slug;
   final String name;
   final String short;
   final String city;
@@ -303,6 +333,197 @@ class PlixUniversity {
 
   String get displayName => short.isNotEmpty ? '$name ($short)' : name;
   String get subtitle => [short.isNotEmpty ? short : null, city, country].whereType<String>().join(' · ');
+}
+
+/// A faculty or college inside an institution.
+@immutable
+class PlixFaculty {
+  const PlixFaculty({
+    required this.id,
+    required this.institutionId,
+    required this.name,
+  });
+
+  final String id;
+  final String institutionId;
+  final String name;
+
+  factory PlixFaculty.fromJson(Map<String, dynamic> json) => PlixFaculty(
+    id: json['id'] as String? ?? '',
+    institutionId: json['institution_id'] as String? ?? '',
+    name: json['name'] as String? ?? '',
+  );
+
+  Map<String, dynamic> toJson() => {
+    'id': id,
+    'institution_id': institutionId,
+    'name': name,
+  };
+}
+
+/// A department inside an institution/faculty.
+@immutable
+class PlixDepartment {
+  const PlixDepartment({
+    required this.id,
+    required this.institutionId,
+    required this.facultyId,
+    required this.name,
+    this.hasCourses = false,
+  });
+
+  final String id;
+  final String institutionId;
+  final String facultyId;
+  final String name;
+  final bool hasCourses;
+
+  factory PlixDepartment.fromJson(Map<String, dynamic> json) => PlixDepartment(
+    id: json['id'] as String? ?? '',
+    institutionId: json['institution_id'] as String? ?? '',
+    facultyId: json['faculty_id'] as String? ?? '',
+    name: json['name'] as String? ?? '',
+    hasCourses: json['has_courses'] as bool? ?? false,
+  );
+
+  Map<String, dynamic> toJson() => {
+    'id': id,
+    'institution_id': institutionId,
+    'faculty_id': facultyId,
+    'name': name,
+    'has_courses': hasCourses,
+  };
+}
+
+/// A course from the university course catalogue.
+@immutable
+class PlixCatalogueCourse {
+  const PlixCatalogueCourse({
+    required this.id,
+    required this.institutionId,
+    required this.departmentId,
+    this.programmeId,
+    required this.level,
+    this.semester,
+    required this.code,
+    required this.title,
+    this.units,
+    this.status,
+    this.resourcesCount = 0,
+    this.resources = const [],
+  });
+
+  final String id;
+  final String institutionId;
+  final String departmentId;
+  final String? programmeId;
+  final String level; // e.g. "100", "200", "300", "400", "500"
+  final String? semester; // e.g. "1", "2"
+  final String code; // e.g. "CSC 301"
+  final String title; // e.g. "Data Structures"
+  final String? units;
+  final String? status;
+  final int resourcesCount;
+  final List<PlixResource> resources;
+
+  bool get hasFiles => resourcesCount > 0;
+
+  factory PlixCatalogueCourse.fromJson(Map<String, dynamic> json) => PlixCatalogueCourse(
+    id: json['id'] as String? ?? '',
+    institutionId: json['institution_id'] as String? ?? '',
+    departmentId: json['department_id'] as String? ?? '',
+    programmeId: json['programme_id'] as String?,
+    level: json['level'] as String? ?? '',
+    semester: json['semester']?.toString(),
+    code: json['code'] as String? ?? json['code_display'] as String? ?? '',
+    title: json['title'] as String? ?? '',
+    units: json['units']?.toString(),
+    status: json['status'] as String?,
+  );
+
+  CourseClusterItem toClusterItem() {
+    return CourseClusterItem(
+      code: code,
+      title: title,
+      resourcesCount: resourcesCount,
+      stickerAsset: _pickSticker(code),
+      resources: resources,
+    );
+  }
+
+  static String _pickSticker(String code) {
+    final norm = code.toUpperCase().replaceAll(' ', '');
+    if (norm.startsWith('CSC') || norm.startsWith('CPT') || norm.startsWith('SEN') || norm.startsWith('IFT') || norm.startsWith('DTS') || norm.startsWith('CYB')) {
+      return 'assets/images/illustrations/subjects/computer-science.svg';
+    }
+    if (norm.startsWith('CPE')) {
+      return 'assets/images/illustrations/subjects/computer-engineering.svg';
+    }
+    if (norm.startsWith('EEE') || norm.startsWith('ELE')) {
+      return 'assets/images/illustrations/subjects/electrical-engineering.svg';
+    }
+    if (norm.startsWith('STA')) {
+      return 'assets/images/illustrations/subjects/statistics.svg';
+    }
+    if (norm.startsWith('CHE') || norm.startsWith('CHG')) {
+      return 'assets/images/illustrations/subjects/chemical-engineering.svg';
+    }
+    if (norm.startsWith('ICH')) {
+      return 'assets/images/illustrations/subjects/industrial-chemistry.svg';
+    }
+    if (norm.startsWith('BUS') || norm.startsWith('MAN')) {
+      return 'assets/images/illustrations/subjects/business-administration.svg';
+    }
+    if (norm.startsWith('IRS') || norm.startsWith('INR')) {
+      return 'assets/images/illustrations/subjects/history-and-international-studies.svg';
+    }
+    if (norm.startsWith('NUT') || norm.startsWith('NTD')) {
+      return 'assets/images/illustrations/subjects/home-economics.svg';
+    }
+    if (norm.startsWith('MTH')) {
+      return 'assets/images/illustrations/subjects/mathematics.svg';
+    }
+    if (norm.startsWith('PHY')) {
+      return 'assets/images/illustrations/subjects/physics.svg';
+    }
+    if (norm.startsWith('CHM')) {
+      return 'assets/images/illustrations/subjects/chemistry.svg';
+    }
+    if (norm.startsWith('BCH')) {
+      return 'assets/images/illustrations/subjects/biochemistry.svg';
+    }
+    if (norm.startsWith('MCB') || norm.startsWith('BIO') || norm.startsWith('ZOO') || norm.startsWith('BOT')) {
+      return 'assets/images/illustrations/subjects/microbiology.svg';
+    }
+    if (norm.startsWith('ECO') || norm.startsWith('ECN')) {
+      return 'assets/images/illustrations/subjects/economics.svg';
+    }
+    if (norm.startsWith('ACC')) {
+      return 'assets/images/illustrations/subjects/accounting.svg';
+    }
+    if (norm.startsWith('LAW') || norm.startsWith('PUL') || norm.startsWith('JIL')) {
+      return 'assets/images/illustrations/subjects/law.svg';
+    }
+    if (norm.startsWith('MED') || norm.startsWith('ANA') || norm.startsWith('PHS') || norm.startsWith('CLI') || norm.startsWith('EPH') || norm.startsWith('MOB')) {
+      return 'assets/images/illustrations/subjects/medicine-and-surgery.svg';
+    }
+    if (norm.startsWith('PHM') || norm.startsWith('PCL')) {
+      return 'assets/images/illustrations/subjects/pharmacy.svg';
+    }
+    if (norm.startsWith('NSC')) {
+      return 'assets/images/illustrations/subjects/nursing.svg';
+    }
+    if (norm.startsWith('MEE')) {
+      return 'assets/images/illustrations/subjects/mechanical-engineering.svg';
+    }
+    if (norm.startsWith('CVE')) {
+      return 'assets/images/illustrations/subjects/civil-engineering.svg';
+    }
+    if (norm.startsWith('ARC')) {
+      return 'assets/images/illustrations/subjects/architecture.svg';
+    }
+    return 'assets/images/illustrations/subjects/computer-science.svg';
+  }
 }
 
 /// A folder in Library.

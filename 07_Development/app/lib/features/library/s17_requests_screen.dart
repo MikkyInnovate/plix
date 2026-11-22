@@ -26,31 +26,21 @@ class _S17RequestsScreenState extends State<S17RequestsScreen> {
   @override
   void initState() {
     super.initState();
-    // Default requests matching Image 7 and accounting for notes
-    _requests = [
-      {
-        'id': 'req_wanjiru',
-        'handle': '@wanjiru',
-        'emoji': '🎻',
-        'tagColor': const Color(0xFF8E44AD),
-        'title': 'SMA 101 past questions 2018–2024',
-        'mb': 0.1,
-        'pages': 1,
-        'time': '1 h ago',
-        'note': null, // No note, matching Image 7
-      },
-      {
-        'id': 'req_ade',
-        'handle': '@ade',
-        'emoji': '🍊',
-        'tagColor': const Color(0xFFE56A5E),
-        'title': 'CHM 101 tutorial sheet 2',
-        'mb': 1.2,
-        'pages': 4,
-        'time': '3 h ago',
-        'note': 'Here are the tutorial solutions from Friday’s practical class!',
-      },
-    ];
+    // Initialize from live session shared requests (zero mock data)
+    final reqs = widget.session.sharedItems.where((i) => i.isRequest).toList();
+    _requests = reqs.map((i) {
+      return {
+        'id': i.id,
+        'handle': i.sender.handle,
+        'emoji': i.sender.emoji,
+        'tagColor': PlixTagColors.byId(i.sender.colorId),
+        'title': i.title,
+        'mb': i.mb,
+        'pages': i.pages,
+        'time': 'Recently',
+        'note': i.note,
+      };
+    }).toList();
   }
 
   void _accept(int index) {

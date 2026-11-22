@@ -56,9 +56,29 @@ class _S10LibraryScreenState extends State<S10LibraryScreen> {
   ];
 
   @override
+  void initState() {
+    super.initState();
+    widget.session.addListener(_onSessionChanged);
+  }
+
+  @override
+  void didUpdateWidget(S10LibraryScreen oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.session != widget.session) {
+      oldWidget.session.removeListener(_onSessionChanged);
+      widget.session.addListener(_onSessionChanged);
+    }
+  }
+
+  @override
   void dispose() {
+    widget.session.removeListener(_onSessionChanged);
     _searchController.dispose();
     super.dispose();
+  }
+
+  void _onSessionChanged() {
+    if (mounted) setState(() {});
   }
 
   void _showSortMenu() {
@@ -366,10 +386,55 @@ class _S10LibraryScreenState extends State<S10LibraryScreen> {
       );
     }
 
+    // Cluster documents dynamically by course code or folder
+    final Map<String, List<PlixDocument>> clusters = {};
+    for (final doc in docs) {
+      final String code;
+      if (doc.courseCode.isNotEmpty) {
+        code = doc.courseCode.toUpperCase();
+      } else if (doc.folder != null && doc.folder!.isNotEmpty) {
+        code = doc.folder!.toUpperCase();
+      } else {
+        final match = RegExp(r'\b([A-Z]{2,4}\s*\d{2,4}[A-Z]?)\b', caseSensitive: false).firstMatch(doc.title);
+        code = match != null ? match.group(1)!.replaceAll(RegExp(r'\s+'), ' ').toUpperCase() : doc.title;
+      }
+      clusters.putIfAbsent(code, () => []).add(doc);
+    }
+
+    final shelfBinders = <PlixDocument>[];
+    for (final entry in clusters.entries) {
+      final code = entry.key;
+      final clusterDocs = entry.value;
+      if (clusterDocs.length == 1) {
+        shelfBinders.add(clusterDocs.first.copyWith(courseCode: code));
+      } else {
+        final totalMb = clusterDocs.fold<double>(0.0, (sum, d) => sum + d.mb);
+        shelfBinders.add(
+          PlixDocument(
+            id: 'cluster_$code',
+            title: code,
+            courseCode: code,
+            pages: clusterDocs.length,
+            mb: double.parse(totalMb.toStringAsFixed(1)),
+            updatedAt: clusterDocs.first.updatedAt,
+            status: 'private',
+            folder: code,
+          ),
+        );
+      }
+    }
+
     return BookshelfView(
-      documents: docs,
-      onOpenDocument: (doc) {
-        context.push('/library/doc/${doc.id}');
+      documents: shelfBinders,
+      onOpenDocument: (binder) {
+        final cluster = clusters[binder.courseCode];
+        if (cluster != null && cluster.length > 1) {
+          context.push('/library/folder/${Uri.encodeComponent(binder.courseCode)}');
+        } else if (cluster != null && cluster.isNotEmpty) {
+          context.push('/library/doc/${cluster.first.id}');
+        } else {
+          context.push('/library/doc/${binder.id}');
+        }
       },
     );
   }
@@ -380,63 +445,62 @@ class _S10LibraryScreenState extends State<S10LibraryScreen> {
   Widget _buildSharedTab(PlixThemeData px, bool dark) {
     final isSignedIn = widget.session.signedIn;
 
-    // In logged-out state: there are no requests, shows Image 1 empty state
     if (!isSignedIn) {
       return _buildSharedEmptyState(px, dark);
     }
 
-    final isDownloaded = widget.session.downloadedResources.any(
-      (r) => r.id == 'shared_mth101' || r.id == 's1' || r.title.contains('MTH 101'),
-    );
+    final sharedItems = widget.session.sharedItems;
+    final requests = sharedItems.where((i) => i.isRequest).toList();
+    final sharedDocs = sharedItems
+        .where((i) => !i.isRequest)
+        .map((i) => PlixDocument(
+              id: i.id,
+              title: i.title,
+              pages: i.pages,
+              mb: i.mb,
+              updatedAt: i.date,
+              status: 'private',
+            ))
+        .toList();
 
-    // Signed-in state: show requests banner if any, shelf with shared books (Image 6)
-    final sharedDocs = [
-      PlixDocument(
-        id: 'shared_mth101',
-        title: 'MTH 101',
-        pages: 1,
-        mb: 0.1,
-        updatedAt: DateTime.now(),
-        status: 'private',
-      ),
-    ];
+    if (sharedDocs.isEmpty) {
+      if (requests.isNotEmpty) {
+        return Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 6, 20, 6),
+              child: _buildRequestsBanner(px, dark, requests),
+            ),
+            Expanded(child: _buildSharedEmptyState(px, dark)),
+          ],
+        );
+      }
+      return _buildSharedEmptyState(px, dark);
+    }
 
     return BookshelfView(
       documents: sharedDocs,
-      spineBadge: isDownloaded ? SpineBadgeType.none : SpineBadgeType.dot, // Black dot at the top of spine (Image 6)
-      customSpineTitle: 'MTH 101',
-      customPageCount: 1,
-      topHeader: Padding(
-        padding: const EdgeInsets.fromLTRB(20, 6, 20, 6),
-        child: _buildRequestsBanner(px, dark),
-      ),
-      bottomWidget: Padding(
-        padding: const EdgeInsets.only(left: 24, top: 12),
-        child: Container(
-          width: 32,
-          height: 32,
-          decoration: BoxDecoration(
-            color: const Color(0xFFFFD54F),
-            borderRadius: BorderRadius.circular(8),
-          ),
-          alignment: Alignment.center,
-          child: const Text('🐝', style: TextStyle(fontSize: 18)),
-        ),
-      ),
+      topHeader: requests.isNotEmpty
+          ? Padding(
+              padding: const EdgeInsets.fromLTRB(20, 6, 20, 6),
+              child: _buildRequestsBanner(px, dark, requests),
+            )
+          : null,
       onOpenDocument: (doc) {
-        if (!isDownloaded) {
-          // A shared book that hasn't been downloaded asks you to download/save
-          context.push('/explore/r/shared_mth101');
-        } else {
-          context.push('/library/doc/${doc.id}');
-        }
+        context.go('/library/doc/${doc.id}');
       },
       emptyState: _buildSharedEmptyState(px, dark),
     );
   }
 
-  /// Requests banner matching Image 6: Mailbox icon, "Requests (1)", chevron
-  Widget _buildRequestsBanner(PlixThemeData px, bool dark) {
+  /// Requests banner matching Image 6: Mailbox icon, requests count, chevron
+  Widget _buildRequestsBanner(PlixThemeData px, bool dark, List<PlixSharedItem> requests) {
+    final count = requests.length;
+    final firstSender = requests.isNotEmpty ? requests.first.sender.handle : '';
+    final subtitle = requests.length == 1
+        ? '$firstSender wants to send you a file'
+        : '$firstSender and ${count - 1} others want to send you files';
+
     return GestureDetector(
       onTap: () => context.push('/library/shared/requests'),
       child: Container(
@@ -480,7 +544,7 @@ class _S10LibraryScreenState extends State<S10LibraryScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Requests (1)',
+                    'Requests ($count)',
                     style: TextStyle(
                       color: px.ink,
                       fontWeight: FontWeight.w800,
@@ -489,7 +553,7 @@ class _S10LibraryScreenState extends State<S10LibraryScreen> {
                   ),
                   const SizedBox(height: 2),
                   Text(
-                    '@wanjiru wants to send you a file',
+                    subtitle,
                     style: TextStyle(
                       color: px.inkMuted,
                       fontSize: 13,
@@ -588,26 +652,32 @@ class _S10LibraryScreenState extends State<S10LibraryScreen> {
   // TAB 2: BOOKMARKS (Image 3)
   // --------------------------------------------------------------------------
   Widget _buildBookmarksTab(PlixThemeData px, bool dark) {
-    final isDownloaded = widget.session.downloadedResources.any(
-      (r) => r.id == 'bookmarked_mth101' || r.id == 'p1' || r.title.contains('MTH 101'),
-    );
+    final saved = widget.session.savedResources;
 
-    final bookmarkedDocs = [
-      PlixDocument(
-        id: 'bookmarked_mth101',
-        title: 'MTH 101 past...',
-        pages: 1,
-        mb: 0.1,
-        updatedAt: DateTime.now(),
-        status: 'private',
-      ),
-    ];
+    if (saved.isEmpty) {
+      return _buildEmptyState(
+        illustrationAsset: dark
+            ? 'assets/images/illustrations/s14-empty-saved-dark.svg'
+            : 'assets/images/illustrations/s14-empty-saved.svg',
+        title: 'No bookmarks yet',
+        subtitle: 'Bookmark notes from Explore to read them offline.',
+        px: px,
+      );
+    }
+
+    final bookmarkedDocs = saved
+        .map((r) => PlixDocument(
+              id: r.id,
+              title: r.title,
+              pages: r.pages,
+              mb: r.mb,
+              updatedAt: DateTime.now(),
+              status: 'private',
+            ))
+        .toList();
 
     return BookshelfView(
       documents: bookmarkedDocs,
-      spineBadge: isDownloaded ? SpineBadgeType.none : SpineBadgeType.download, // Download icon at top (Image 3)
-      customSpineTitle: 'MTH 101 past...',
-      customPageCount: 1,
       topHeader: Padding(
         padding: const EdgeInsets.fromLTRB(24, 8, 24, 4),
         child: Row(
@@ -630,11 +700,11 @@ class _S10LibraryScreenState extends State<S10LibraryScreen> {
         ),
       ),
       onOpenDocument: (doc) {
+        final isDownloaded = widget.session.downloadedResources.any((r) => r.id == doc.id);
         if (!isDownloaded) {
-          // A bookmark that hasn't been downloaded asks you to download/save
-          context.push('/explore/r/bookmarked_mth101');
+          context.push('/explore/r/${doc.id}');
         } else {
-          context.push('/library/doc/${doc.id}');
+          context.go('/library/doc/${doc.id}');
         }
       },
       emptyState: _buildEmptyState(
@@ -652,38 +722,204 @@ class _S10LibraryScreenState extends State<S10LibraryScreen> {
   // TAB 3: DOWNLOADS (Image 2)
   // --------------------------------------------------------------------------
   Widget _buildDownloadsTab(PlixThemeData px, bool dark) {
-    final downloadedDocs = [
-      PlixDocument(
-        id: 'downloaded_mth101',
-        title: 'MTH 101 past Qs',
-        pages: 1,
-        mb: 2.1,
-        updatedAt: DateTime.now(),
-        status: 'private',
-      ),
-    ];
+    final downloaded = widget.session.downloadedResources;
+
+    if (downloaded.isEmpty) {
+      return _buildEmptyState(
+        illustrationAsset: dark
+            ? 'assets/images/illustrations/s15-empty-downloads-dark.svg'
+            : 'assets/images/illustrations/s15-empty-downloads.svg',
+        title: 'No downloads yet',
+        subtitle: 'Notes you download for offline reading will appear here.',
+        px: px,
+      );
+    }
+
+    // Cluster downloads dynamically by course
+    final Map<String, List<PlixResource>> clusters = {};
+    for (final res in downloaded) {
+      final String code;
+      if (res.courseCode.isNotEmpty) {
+        code = res.courseCode.toUpperCase();
+      } else {
+        final match = RegExp(r'\b([A-Z]{2,4}\s*\d{2,4}[A-Z]?)\b', caseSensitive: false).firstMatch(res.title);
+        code = match != null
+            ? match.group(1)!.replaceAll(RegExp(r'\s+'), ' ').toUpperCase()
+            : (res.subject.isNotEmpty ? res.subject.toUpperCase() : 'GENERAL');
+      }
+      clusters.putIfAbsent(code, () => []).add(res);
+    }
+
+    final shelfBinders = <PlixDocument>[];
+    for (final entry in clusters.entries) {
+      final code = entry.key;
+      final clusterItems = entry.value;
+      final totalPages = clusterItems.fold<int>(0, (sum, r) => sum + r.pages);
+      final totalMb = clusterItems.fold<double>(0.0, (sum, r) => sum + r.mb);
+      shelfBinders.add(
+        PlixDocument(
+          id: 'dl_cluster_$code',
+          title: code,
+          courseCode: code,
+          pages: clusterItems.length > 1 ? clusterItems.length : totalPages,
+          mb: double.parse(totalMb.toStringAsFixed(1)),
+          updatedAt: DateTime.now(),
+          status: 'private',
+          folder: code,
+        ),
+      );
+    }
 
     return BookshelfView(
-      documents: downloadedDocs,
-      customSpineTitle: 'MTH 101 past Qs',
-      customPageCount: 1,
+      documents: shelfBinders,
       topHeader: Padding(
         padding: const EdgeInsets.fromLTRB(20, 6, 20, 10),
-        child: _buildPhoneStorageCard(px, dark),
+        child: _buildPhoneStorageCard(px, dark, downloaded),
       ),
       bottomWidget: Padding(
-        padding: const EdgeInsets.only(left: 20, top: 12),
-        child: IconButton(
-          icon: Icon(PhosphorIconsRegular.trash, color: px.inkMuted, size: 22),
-          onPressed: () {
-            ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(content: Text('Downloads are managed on your device.')),
-            );
-          },
+        padding: const EdgeInsets.fromLTRB(20, 16, 20, 40),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  'Downloaded Materials (${downloaded.length})',
+                  style: TextStyle(
+                    color: px.ink,
+                    fontSize: 16,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                Text(
+                  '${clusters.length} ${clusters.length == 1 ? "course" : "courses"}',
+                  style: TextStyle(
+                    color: px.inkMuted,
+                    fontSize: 13,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            for (final entry in clusters.entries) ...[
+              Container(
+                margin: const EdgeInsets.only(bottom: 14),
+                decoration: BoxDecoration(
+                  color: px.cardBg,
+                  borderRadius: BorderRadius.circular(14),
+                  border: Border.all(color: px.hairline),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                      decoration: BoxDecoration(
+                        color: px.surfaceContainerLow,
+                        borderRadius: const BorderRadius.vertical(top: Radius.circular(13)),
+                      ),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Row(
+                            children: [
+                              Icon(PhosphorIconsRegular.folderSimple, size: 16, color: px.primary),
+                              const SizedBox(width: 8),
+                              Text(
+                                entry.key,
+                                style: TextStyle(
+                                  color: px.ink,
+                                  fontWeight: FontWeight.w700,
+                                  fontSize: 13.5,
+                                ),
+                              ),
+                            ],
+                          ),
+                          Text(
+                            '${entry.value.length} ${entry.value.length == 1 ? "file" : "files"}',
+                            style: TextStyle(
+                              color: px.inkMuted,
+                              fontSize: 12,
+                              fontWeight: FontWeight.w500,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    for (int i = 0; i < entry.value.length; i++) ...[
+                      if (i > 0) Divider(height: 1, thickness: 0.8, color: px.hairline),
+                      InkWell(
+                        onTap: () => context.push('/viewer/resource/${entry.value[i].id}'),
+                        borderRadius: i == entry.value.length - 1
+                            ? const BorderRadius.vertical(bottom: Radius.circular(13))
+                            : BorderRadius.zero,
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+                          child: Row(
+                            children: [
+                              Container(
+                                width: 38,
+                                height: 38,
+                                decoration: BoxDecoration(
+                                  color: px.primary.withValues(alpha: 0.08),
+                                  borderRadius: BorderRadius.circular(8),
+                                ),
+                                child: Icon(PhosphorIconsRegular.filePdf, size: 20, color: px.primary),
+                              ),
+                              const SizedBox(width: 12),
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      entry.value[i].title,
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: TextStyle(
+                                        color: px.ink,
+                                        fontWeight: FontWeight.w600,
+                                        fontSize: 14,
+                                      ),
+                                    ),
+                                    const SizedBox(height: 2),
+                                    Text(
+                                      '${entry.value[i].formattedType} · ${entry.value[i].formattedSize} · ${entry.value[i].pages} pages',
+                                      style: TextStyle(
+                                        color: px.inkMuted,
+                                        fontSize: 12,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              IconButton(
+                                icon: Icon(PhosphorIconsRegular.trash, size: 18, color: px.inkMuted),
+                                onPressed: () => widget.session.toggleDownloadResource(entry.value[i]),
+                                tooltip: 'Delete download',
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+            ],
+          ],
         ),
       ),
-      onOpenDocument: (doc) {
-        context.push('/library/doc/${doc.id}');
+      onOpenDocument: (binder) {
+        final cluster = clusters[binder.courseCode];
+        if (cluster != null && cluster.length > 1) {
+          context.push('/library/folder/${Uri.encodeComponent(binder.courseCode)}');
+        } else if (cluster != null && cluster.isNotEmpty) {
+          context.push('/viewer/resource/${cluster.first.id}');
+        } else {
+          context.push('/library/doc/${binder.id}');
+        }
       },
       emptyState: _buildEmptyState(
         illustrationAsset: dark
@@ -697,7 +933,15 @@ class _S10LibraryScreenState extends State<S10LibraryScreen> {
   }
 
   /// Phone storage progress meter card matching Image 2
-  Widget _buildPhoneStorageCard(PlixThemeData px, bool dark) {
+  Widget _buildPhoneStorageCard(PlixThemeData px, bool dark, List<PlixResource> downloaded) {
+    final totalMb = downloaded.fold<double>(0.0, (acc, r) => acc + r.mb);
+    final storageLabel = totalMb < 1024
+        ? '${totalMb.toStringAsFixed(1)} MB of 32 GB used'
+        : '${(totalMb / 1024).toStringAsFixed(2)} GB of 32 GB used';
+    final downloadLabel = totalMb < 1024
+        ? 'Downloads ${totalMb.toStringAsFixed(1)} MB'
+        : 'Downloads ${(totalMb / 1024).toStringAsFixed(2)} GB';
+
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
@@ -720,7 +964,7 @@ class _S10LibraryScreenState extends State<S10LibraryScreen> {
                 ),
               ),
               Text(
-                '1.0 GB of 32 GB used',
+                storageLabel,
                 style: TextStyle(
                   color: px.inkMuted,
                   fontSize: 13,
@@ -739,15 +983,15 @@ class _S10LibraryScreenState extends State<S10LibraryScreen> {
             ),
             child: Row(
               children: [
-                // Downloads: 2.1 MB
+                // Downloads
                 Container(
-                  width: 14,
+                  width: totalMb > 0 ? (totalMb / 32000 * 300).clamp(6.0, 260.0) : 0.0,
                   decoration: BoxDecoration(
                     color: dark ? Colors.white : const Color(0xFF1C1B1F),
                     borderRadius: const BorderRadius.horizontal(left: Radius.circular(5)),
                   ),
                 ),
-                // Other: 1.0 GB
+                // Other
                 Container(
                   width: 28,
                   color: const Color(0xFF8E8E93),
@@ -762,7 +1006,7 @@ class _S10LibraryScreenState extends State<S10LibraryScreen> {
             spacing: 14,
             runSpacing: 4,
             children: [
-              _buildLegendDot(dark ? Colors.white : const Color(0xFF1C1B1F), 'Downloads 2.1 MB', px),
+              _buildLegendDot(dark ? Colors.white : const Color(0xFF1C1B1F), downloadLabel, px),
               _buildLegendDot(const Color(0xFF8E8E93), 'Other 1.0 GB', px),
               _buildLegendDot(const Color(0xFFC7C7CC), 'Free 31 GB', px),
             ],

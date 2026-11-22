@@ -20,12 +20,88 @@ class S12DocumentScreen extends StatefulWidget {
 }
 
 class _S12DocumentScreenState extends State<S12DocumentScreen> {
+  @override
+  void initState() {
+    super.initState();
+    widget.session.addListener(_onSessionChanged);
+  }
+
+  @override
+  void didUpdateWidget(S12DocumentScreen oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.session != widget.session) {
+      oldWidget.session.removeListener(_onSessionChanged);
+      widget.session.addListener(_onSessionChanged);
+    }
+  }
+
+  @override
+  void dispose() {
+    widget.session.removeListener(_onSessionChanged);
+    super.dispose();
+  }
+
+  void _onSessionChanged() {
+    if (mounted) setState(() {});
+  }
+
   PlixDocument? _findDoc() {
     try {
       return widget.session.documents.firstWhere((d) => d.id == widget.docId);
-    } catch (_) {
-      return widget.session.documents.isNotEmpty ? widget.session.documents.first : null;
+    } catch (_) {}
+
+    try {
+      final res = widget.session.downloadedResources.firstWhere((r) => r.id == widget.docId);
+      final rawCourse = res.courseCode.isNotEmpty
+          ? res.courseCode
+          : (RegExp(r'\b([A-Z]{3}\s*\d{3})\b', caseSensitive: false).firstMatch(res.title)?.group(1) ?? '');
+      final course = rawCourse.replaceAll(RegExp(r'\s+'), ' ').toUpperCase();
+      return PlixDocument(
+        id: res.id,
+        title: res.title,
+        pages: res.pages,
+        mb: res.mb,
+        updatedAt: DateTime.now(),
+        status: 'private',
+        courseCode: course,
+        folder: course.isNotEmpty ? course : null,
+      );
+    } catch (_) {}
+
+    try {
+      final res = widget.session.savedResources.firstWhere((r) => r.id == widget.docId);
+      final rawCourse = res.courseCode.isNotEmpty
+          ? res.courseCode
+          : (RegExp(r'\b([A-Z]{3}\s*\d{3})\b', caseSensitive: false).firstMatch(res.title)?.group(1) ?? '');
+      final course = rawCourse.replaceAll(RegExp(r'\s+'), ' ').toUpperCase();
+      return PlixDocument(
+        id: res.id,
+        title: res.title,
+        pages: res.pages,
+        mb: res.mb,
+        updatedAt: DateTime.now(),
+        status: 'private',
+        courseCode: course,
+        folder: course.isNotEmpty ? course : null,
+      );
+    } catch (_) {}
+
+    if (widget.docId == 'mth101') {
+      return PlixDocument(
+        id: 'mth101',
+        title: 'MTH 101 notes',
+        pages: 4,
+        mb: 0.7,
+        updatedAt: DateTime(2026, 11, 3, 12, 0),
+        status: 'private',
+        courseCode: 'MTH 101',
+        sessions: [
+          ClassSession(date: DateTime(2026, 11, 3, 12, 0), pageCount: 4),
+        ],
+      );
     }
+
+    return null;
   }
 
   void _showAddPagesSheet(PlixDocument doc) {
@@ -115,25 +191,29 @@ class _S12DocumentScreenState extends State<S12DocumentScreen> {
   @override
   Widget build(BuildContext context) {
     final px = PlixTheme.of(context);
-    final doc = _findDoc() ??
-        PlixDocument(
-          id: widget.docId,
-          title: 'MTH 101 notes',
-          pages: 4,
-          mb: 0.7,
-          updatedAt: DateTime(2026, 11, 3, 12, 0),
-          status: 'private',
-          sessions: [
-            ClassSession(date: DateTime(2026, 11, 3, 12, 0), pageCount: 4),
-          ],
-        );
+    final doc = _findDoc();
 
-    final pageCount = doc.pages.clamp(1, 4);
+    if (doc == null) {
+      return Scaffold(
+        backgroundColor: px.ground,
+        appBar: AppBar(
+          backgroundColor: px.ground,
+          elevation: 0,
+          leading: IconButton(
+            icon: Icon(PhosphorIconsRegular.arrowLeft, color: px.ink),
+            onPressed: () => context.pop(),
+          ),
+        ),
+        body: const Center(child: Text('Document not found')),
+      );
+    }
+
+    final pageCount = doc.pages > 0 ? doc.pages.clamp(1, 40) : 1;
 
     final viewPaddingBottom = MediaQuery.viewPaddingOf(context).bottom;
-    final gestureBand = viewPaddingBottom > 16.0 ? viewPaddingBottom : 16.0;
-    final navBarTop = gestureBand + 80.0;
-    final buttonsBottom = navBarTop + 14.0;
+    final gestureBand = viewPaddingBottom > 0 ? viewPaddingBottom : 16.0;
+    // Position directly above the bottom navigation bar
+    final buttonsBottom = gestureBand + 76.0;
     final scrollBottomPadding = buttonsBottom + 64.0;
 
     return Scaffold(
@@ -144,7 +224,13 @@ class _S12DocumentScreenState extends State<S12DocumentScreen> {
         scrolledUnderElevation: 0,
         leading: IconButton(
           icon: Icon(PhosphorIconsRegular.arrowLeft, color: px.ink, size: 24),
-          onPressed: () => context.pop(),
+          onPressed: () {
+            if (context.canPop()) {
+              context.pop();
+            } else {
+              context.go('/library');
+            }
+          },
         ),
         actions: [
           IconButton(
@@ -272,7 +358,9 @@ class _S12DocumentScreenState extends State<S12DocumentScreen> {
                     final pageNum = index + 1;
                     return NotebookPageThumbnail(
                       pageNumber: pageNum,
-                      onTap: () => context.push('/viewer/doc/${doc.id}'),
+                      title: doc.title,
+                      subtitle: doc.courseCode,
+                      onTap: () => context.push('/viewer/doc/${doc.id}?page=$pageNum'),
                     );
                   },
                 ),

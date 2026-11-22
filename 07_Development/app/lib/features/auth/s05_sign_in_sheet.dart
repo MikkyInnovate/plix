@@ -28,6 +28,7 @@ class S05SignInSheet extends StatefulWidget {
 
 class _S05SignInSheetState extends State<S05SignInSheet> {
   bool _loading = false;
+  String? _loadingProvider; // 'apple', 'google', 'email'
   String? _error;
   bool _showEmailForm = false;
   bool _isSignUp = false;
@@ -87,42 +88,64 @@ class _S05SignInSheetState extends State<S05SignInSheet> {
     }
   }
 
-  /// Reconciles the authenticated user with their canonical profile row.
+  /// Reconciles the authenticated user with their canonical profile row or auth metadata.
   /// If the user already has a Tag/profile, restores it directly without creating a duplicate.
   Future<void> _handleSuccess(User user) async {
     if (!mounted) return;
+
+    // 1. Try public.profiles first
     try {
       final profile = await SupabaseConfig.client
           .from('profiles')
-          .select('handle, emoji, avatar_colour, university, level')
+          .select('handle, emoji, avatar_colour')
           .eq('id', user.id)
           .maybeSingle();
 
       if (profile != null &&
           profile['handle'] != null &&
           (profile['handle'] as String).trim().isNotEmpty) {
-        // Reconciled existing user: restore Tag & preferences without duplicate onboarding
+        final raw = profile['handle'] as String;
+        final handle = raw.startsWith('@') ? raw : '@$raw';
         widget.session.setTag(
-          handle: profile['handle'],
+          handle: handle,
           emoji: profile['emoji'] ?? '🐝',
           colour: profile['avatar_colour'] ?? 'coral',
         );
-        if (profile['university'] != null) {
-          widget.session.setChosenUniversity(profile['university']);
-        }
-        if (profile['level'] != null) {
-          widget.session.setChosenLevel(profile['level']);
-        }
         if (mounted) {
           context.pop();
           ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text('Welcome back, ${profile['handle']}!')),
+            SnackBar(content: Text('Welcome back, $handle!')),
           );
         }
         return;
       }
     } catch (e) {
       debugPrint('Profile reconciliation check notice: $e');
+    }
+
+    // 2. Fallback to Supabase Auth user_metadata (immune to table permission errors)
+    try {
+      final meta = user.userMetadata;
+      if (meta != null &&
+          meta['handle'] != null &&
+          (meta['handle'] as String).trim().isNotEmpty) {
+        final raw = meta['handle'] as String;
+        final handle = raw.startsWith('@') ? raw : '@$raw';
+        widget.session.setTag(
+          handle: handle,
+          emoji: meta['emoji'] ?? '🐝',
+          colour: meta['avatar_colour'] ?? 'coral',
+        );
+        if (mounted) {
+          context.pop();
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text('Welcome back, $handle!')),
+          );
+        }
+        return;
+      }
+    } catch (e) {
+      debugPrint('User metadata reconciliation notice: $e');
     }
 
     if (mounted) {
@@ -132,10 +155,38 @@ class _S05SignInSheetState extends State<S05SignInSheet> {
     }
   }
 
+  /// Extracts the nonce claim from an OpenID Connect JWT ID token if present.
+  String? _extractJwtNonce(String jwt) {
+    try {
+      final parts = jwt.split('.');
+      if (parts.length >= 2) {
+        String payload = parts[1];
+        switch (payload.length % 4) {
+          case 2:
+            payload += '==';
+            break;
+          case 3:
+            payload += '=';
+            break;
+        }
+        final decoded = utf8.decode(base64Url.decode(payload));
+        final map = jsonDecode(decoded);
+        if (map is Map<String, dynamic> && map.containsKey('nonce')) {
+          final n = map['nonce'];
+          if (n is String && n.isNotEmpty) return n;
+        }
+      }
+    } catch (e) {
+      debugPrint('Error extracting JWT nonce: $e');
+    }
+    return null;
+  }
+
   /// Native Apple Sign-In using Sign in with Apple SDK + Supabase signInWithIdToken
   Future<void> _signInWithApple() async {
     setState(() {
       _loading = true;
+      _loadingProvider = 'apple';
       _error = null;
     });
 
@@ -156,27 +207,64 @@ class _S05SignInSheetState extends State<S05SignInSheet> {
         throw const AuthException('No Apple ID Token returned.');
       }
 
-      final AuthResponse response = await SupabaseConfig.client.auth.signInWithIdToken(
-        provider: OAuthProvider.apple,
-        idToken: idToken,
-        nonce: rawNonce,
-      );
+      final hasNonceInToken = _extractJwtNonce(idToken) != null;
+
+      AuthResponse response;
+      try {
+        response = await SupabaseConfig.client.auth.signInWithIdToken(
+          provider: OAuthProvider.apple,
+          idToken: idToken,
+          nonce: hasNonceInToken ? rawNonce : null,
+        );
+      } catch (e) {
+        if (e.toString().toLowerCase().contains('nonce')) {
+          // Retry with alternate nonce configuration if Supabase server expects the other
+          response = await SupabaseConfig.client.auth.signInWithIdToken(
+            provider: OAuthProvider.apple,
+            idToken: idToken,
+            nonce: hasNonceInToken ? null : rawNonce,
+          );
+        } else {
+          rethrow;
+        }
+      }
 
       if (response.user != null) {
         await _handleSuccess(response.user!);
+      }
+    } on SignInWithAppleAuthorizationException catch (e) {
+      if (e.code == AuthorizationErrorCode.canceled) {
+        if (mounted) {
+          setState(() {
+            _loading = false;
+            _loadingProvider = null;
+          });
+        }
+        return;
+      }
+      debugPrint('Apple sign-in authorization error: ${e.code} - ${e.message}');
+      if (mounted) {
+        setState(() {
+          _error = e.message.isNotEmpty ? e.message : 'Apple authorization failed (${e.code.name}).';
+          _loading = false;
+          _loadingProvider = null;
+        });
       }
     } on AuthException catch (e) {
       if (mounted) {
         setState(() {
           _error = e.message;
           _loading = false;
+          _loadingProvider = null;
         });
       }
     } catch (e) {
+      debugPrint('Apple sign-in error: $e');
       if (mounted) {
         setState(() {
-          _error = "Apple sign-in could not be completed. Try again.";
+          _error = e.toString().replaceFirst('Exception: ', '');
           _loading = false;
+          _loadingProvider = null;
         });
       }
     }
@@ -186,6 +274,7 @@ class _S05SignInSheetState extends State<S05SignInSheet> {
   Future<void> _signInWithGoogle() async {
     setState(() {
       _loading = true;
+      _loadingProvider = 'google';
       _error = null;
     });
 
@@ -203,7 +292,12 @@ class _S05SignInSheetState extends State<S05SignInSheet> {
       final GoogleSignInAccount? googleUser = await googleSignIn.signIn();
       if (googleUser == null) {
         // User cancelled native picker
-        if (mounted) setState(() => _loading = false);
+        if (mounted) {
+          setState(() {
+            _loading = false;
+            _loadingProvider = null;
+          });
+        }
         return;
       }
 
@@ -215,11 +309,29 @@ class _S05SignInSheetState extends State<S05SignInSheet> {
         throw const AuthException('No Google ID Token found from authentication.');
       }
 
-      final AuthResponse response = await SupabaseConfig.client.auth.signInWithIdToken(
-        provider: OAuthProvider.google,
-        idToken: idToken,
-        accessToken: accessToken,
-      );
+      final extractedNonce = _extractJwtNonce(idToken);
+
+      AuthResponse response;
+      try {
+        response = await SupabaseConfig.client.auth.signInWithIdToken(
+          provider: OAuthProvider.google,
+          idToken: idToken,
+          accessToken: accessToken,
+          nonce: extractedNonce,
+        );
+      } catch (e) {
+        if (e.toString().toLowerCase().contains('nonce')) {
+          // Retry with alternate nonce configuration if Supabase server expects the other
+          response = await SupabaseConfig.client.auth.signInWithIdToken(
+            provider: OAuthProvider.google,
+            idToken: idToken,
+            accessToken: accessToken,
+            nonce: extractedNonce == null ? '' : null,
+          );
+        } else {
+          rethrow;
+        }
+      }
 
       if (response.user != null) {
         await _handleSuccess(response.user!);
@@ -229,13 +341,16 @@ class _S05SignInSheetState extends State<S05SignInSheet> {
         setState(() {
           _error = e.message;
           _loading = false;
+          _loadingProvider = null;
         });
       }
     } catch (e) {
+      debugPrint('Google sign-in error: $e');
       if (mounted) {
         setState(() {
           _error = "Google sign-in could not be completed. Try again.";
           _loading = false;
+          _loadingProvider = null;
         });
       }
     }
@@ -258,6 +373,7 @@ class _S05SignInSheetState extends State<S05SignInSheet> {
 
     setState(() {
       _loading = true;
+      _loadingProvider = 'email';
       _error = null;
     });
 
@@ -271,6 +387,7 @@ class _S05SignInSheetState extends State<S05SignInSheet> {
           if (mounted) {
             setState(() {
               _loading = false;
+              _loadingProvider = null;
               _error = null;
             });
             ScaffoldMessenger.of(context).showSnackBar(
@@ -298,6 +415,7 @@ class _S05SignInSheetState extends State<S05SignInSheet> {
         setState(() {
           _error = e.message;
           _loading = false;
+          _loadingProvider = null;
         });
       }
     } catch (e) {
@@ -305,6 +423,7 @@ class _S05SignInSheetState extends State<S05SignInSheet> {
         setState(() {
           _error = "Authentication failed. Try again.";
           _loading = false;
+          _loadingProvider = null;
         });
       }
     }
@@ -314,29 +433,31 @@ class _S05SignInSheetState extends State<S05SignInSheet> {
   Widget build(BuildContext context) {
     final px = PlixTheme.of(context);
 
+    final isAppleLoading = _loading && _loadingProvider == 'apple';
+    final isGoogleLoading = _loading && _loadingProvider == 'google';
+
     return Container(
       decoration: BoxDecoration(
         color: px.cardBg,
         borderRadius: const BorderRadius.vertical(top: Radius.circular(PlixRadius.card)),
       ),
-      padding: EdgeInsets.fromLTRB(24, 16, 24, MediaQuery.of(context).viewInsets.bottom + 28),
+      padding: EdgeInsets.fromLTRB(24, 8, 24, MediaQuery.of(context).viewInsets.bottom + 28),
       child: SingleChildScrollView(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            // Drag handle
             Center(
               child: Container(
                 width: 36,
                 height: 4,
+                margin: const EdgeInsets.only(top: 4, bottom: 16),
                 decoration: BoxDecoration(
-                  color: px.inkMuted.withValues(alpha: 0.3),
+                  color: px.lineStrong,
                   borderRadius: BorderRadius.circular(2),
                 ),
               ),
             ),
-            const SizedBox(height: 18),
 
             // Illustration
             Center(
@@ -393,9 +514,15 @@ class _S05SignInSheetState extends State<S05SignInSheet> {
               // Continue with Apple (Native SDK)
               ElevatedButton.icon(
                 onPressed: _loading ? null : _signInWithApple,
-                icon: Icon(PhosphorIconsFill.appleLogo, color: px.ink, size: 20),
+                icon: isAppleLoading
+                    ? SizedBox(
+                        width: 18,
+                        height: 18,
+                        child: CircularProgressIndicator(strokeWidth: 2, color: px.ink),
+                      )
+                    : Icon(PhosphorIconsFill.appleLogo, color: px.ink, size: 20),
                 label: Text(
-                  'Continue with Apple',
+                  isAppleLoading ? 'Connecting to Apple...' : 'Continue with Apple',
                   style: PlixType.titleMedium.copyWith(color: px.ink, fontWeight: FontWeight.w600),
                 ),
                 style: ElevatedButton.styleFrom(
@@ -411,9 +538,15 @@ class _S05SignInSheetState extends State<S05SignInSheet> {
               // Continue with Google (Native SDK)
               ElevatedButton.icon(
                 onPressed: _loading ? null : _signInWithGoogle,
-                icon: Icon(PhosphorIconsRegular.googleLogo, color: px.ink, size: 20),
+                icon: isGoogleLoading
+                    ? SizedBox(
+                        width: 18,
+                        height: 18,
+                        child: CircularProgressIndicator(strokeWidth: 2, color: px.ink),
+                      )
+                    : Icon(PhosphorIconsRegular.googleLogo, color: px.ink, size: 20),
                 label: Text(
-                  'Continue with Google',
+                  isGoogleLoading ? 'Connecting to Google...' : 'Continue with Google',
                   style: PlixType.titleMedium.copyWith(color: px.ink, fontWeight: FontWeight.w600),
                 ),
                 style: ElevatedButton.styleFrom(
@@ -442,6 +575,26 @@ class _S05SignInSheetState extends State<S05SignInSheet> {
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(PlixRadius.full)),
                 ),
               ),
+
+              if (_loading)
+                Padding(
+                  padding: const EdgeInsets.only(top: 14),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      SizedBox(
+                        width: 14,
+                        height: 14,
+                        child: CircularProgressIndicator(strokeWidth: 2, color: px.inkMuted),
+                      ),
+                      const SizedBox(width: 8),
+                      Text(
+                        'Authenticating with Plix...',
+                        style: PlixType.bodySmall.copyWith(color: px.inkMuted),
+                      ),
+                    ],
+                  ),
+                ),
             ] else ...[
               // Email field
               TextField(
