@@ -43,8 +43,7 @@ class _S22ImportScreenState extends State<S22ImportScreen> {
           }
         } else {
           if (mounted) {
-            context.pop();
-            context.push(
+            context.pushReplacement(
               Uri(
                 path: '/save',
                 queryParameters: {
@@ -61,8 +60,7 @@ class _S22ImportScreenState extends State<S22ImportScreen> {
     } catch (_) {
       // Simulate file selection if picking was cancelled/unsupported in test/mock
       if (mounted) {
-        context.pop();
-        context.push(
+        context.pushReplacement(
           Uri(
             path: '/save',
             queryParameters: {

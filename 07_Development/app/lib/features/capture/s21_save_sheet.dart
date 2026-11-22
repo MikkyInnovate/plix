@@ -142,33 +142,27 @@ class _S21SaveSheetState extends State<S21SaveSheet> {
 
       widget.session.addDocument(newDoc);
       try {
-        context.pop();
+        context.go('/library/doc/$docId');
       } catch (_) {
-        if (Navigator.of(context).canPop()) {
+        if (context.mounted && Navigator.of(context).canPop()) {
           Navigator.of(context).pop();
         }
       }
-      try {
-        context.push('/library/doc/$docId');
-      } catch (_) {}
     } else {
       if (_selectedExistingDocId != null) {
         widget.session.addPagesToDocument(_selectedExistingDocId!, widget.pageCount);
         try {
-          context.pop();
+          context.go('/library/doc/$_selectedExistingDocId');
         } catch (_) {
-          if (Navigator.of(context).canPop()) {
+          if (context.mounted && Navigator.of(context).canPop()) {
             Navigator.of(context).pop();
           }
         }
-        try {
-          context.push('/library/doc/$_selectedExistingDocId');
-        } catch (_) {}
       } else {
         try {
           context.pop();
         } catch (_) {
-          if (Navigator.of(context).canPop()) {
+          if (context.mounted && Navigator.of(context).canPop()) {
             Navigator.of(context).pop();
           }
         }

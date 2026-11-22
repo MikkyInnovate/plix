@@ -34,8 +34,7 @@ class _S20ScannerScreenState extends State<S20ScannerScreen> {
         SnackBar(content: Text('Added $_pageCount pages to notebook!')),
       );
     } else {
-      context.pop();
-      context.push('/save?pages=$_pageCount');
+      context.pushReplacement('/save?pages=$_pageCount');
     }
   }
 
