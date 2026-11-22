@@ -212,8 +212,15 @@ GoRouter buildRouter(AppSession session) {
         'S21',
         (context, state) => S21SaveSheet(
           session: session,
-          pageCount: int.tryParse(state.uri.queryParameters['pages'] ?? '3') ?? 3,
+          pageCount: int.tryParse(state.uri.queryParameters['pages'] ?? '4') ?? 4,
+          initialTitle: state.uri.queryParameters['title'],
+          initialMb: double.tryParse(state.uri.queryParameters['mb'] ?? '0.46'),
+          initialCourse: state.uri.queryParameters['course'],
+          initialFolder: state.uri.queryParameters['folder'],
+          initialLevel: state.uri.queryParameters['level'],
+          targetDocId: state.uri.queryParameters['target'],
         ),
+        fullHeight: true,
       ),
       task(
         R.s22,

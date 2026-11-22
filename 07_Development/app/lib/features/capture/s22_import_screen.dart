@@ -5,7 +5,6 @@ import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:plix_design_system/plix_design_system.dart';
 
 import '../../core/session.dart';
-import '../../data/models/models.dart';
 
 /// S22 · Import PDF from files
 class S22ImportScreen extends StatefulWidget {
@@ -43,37 +42,37 @@ class _S22ImportScreenState extends State<S22ImportScreen> {
             );
           }
         } else {
-          final newDoc = PlixDocument(
-            id: 'import_${DateTime.now().millisecondsSinceEpoch}',
-            title: name.isNotEmpty ? name : 'Imported Notes',
-            pages: 8,
-            mb: sizeMb > 0 ? sizeMb : 1.2,
-            updatedAt: DateTime.now(),
-            sessions: [
-              ClassSession(date: DateTime.now(), pageCount: 8),
-            ],
-          );
-          widget.session.addDocument(newDoc);
           if (mounted) {
             context.pop();
-            context.push('/library/doc/${newDoc.id}');
+            context.push(
+              Uri(
+                path: '/save',
+                queryParameters: {
+                  'pages': '4',
+                  'title': name.isNotEmpty ? name : 'Imported Notes',
+                  'mb': (sizeMb > 0 ? sizeMb : 0.46).toString(),
+                  if (widget.session.chosenLevel.isNotEmpty) 'level': widget.session.chosenLevel,
+                },
+              ).toString(),
+            );
           }
         }
       }
     } catch (_) {
-      // Simulate successful import if picking was cancelled
+      // Simulate file selection if picking was cancelled/unsupported in test/mock
       if (mounted) {
-        final newDoc = PlixDocument(
-          id: 'import_demo',
-          title: 'Imported Lecture Handout',
-          pages: 12,
-          mb: 2.1,
-          updatedAt: DateTime.now(),
-          sessions: [ClassSession(date: DateTime.now(), pageCount: 12)],
-        );
-        widget.session.addDocument(newDoc);
         context.pop();
-        context.push('/library/doc/${newDoc.id}');
+        context.push(
+          Uri(
+            path: '/save',
+            queryParameters: {
+              'pages': '4',
+              'title': 'Imported Lecture Handout',
+              'mb': '0.46',
+              if (widget.session.chosenLevel.isNotEmpty) 'level': widget.session.chosenLevel,
+            },
+          ).toString(),
+        );
       }
     } finally {
       if (mounted) setState(() => _importing = false);

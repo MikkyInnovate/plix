@@ -119,6 +119,7 @@ class PlixDocument {
     this.helped = 0,
     this.subject = '',
     this.courseCode = '',
+    this.level,
     this.pageImages = const [],
   });
 
@@ -134,6 +135,7 @@ class PlixDocument {
   final int helped;
   final String subject;
   final String courseCode;
+  final String? level;
   final List<String> pageImages; // asset or file paths
 
   PlixDocument copyWith({
@@ -149,6 +151,7 @@ class PlixDocument {
     int? helped,
     String? subject,
     String? courseCode,
+    String? level,
     List<String>? pageImages,
   }) {
     return PlixDocument(
@@ -164,6 +167,7 @@ class PlixDocument {
       helped: helped ?? this.helped,
       subject: subject ?? this.subject,
       courseCode: courseCode ?? this.courseCode,
+      level: level ?? this.level,
       pageImages: pageImages ?? this.pageImages,
     );
   }
@@ -181,6 +185,7 @@ class PlixDocument {
     'helped': helped,
     'subject': subject,
     'courseCode': courseCode,
+    'level': level,
     'pageImages': pageImages,
   };
 
@@ -201,7 +206,8 @@ class PlixDocument {
       helped: (json['helped'] as num?)?.toInt() ?? 0,
       subject: json['subject'] as String? ?? '',
       courseCode: json['courseCode'] as String? ?? '',
-      pageImages: (json['pageImages'] as List<dynamic>?)?.map((e) => e.toString()).toList() ?? const [],
+      level: json['level'] as String?,
+      pageImages: (json['pageImages'] as List<dynamic>?)?.cast<String>() ?? const [],
     );
   }
 }
