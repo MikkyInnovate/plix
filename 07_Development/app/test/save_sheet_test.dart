@@ -25,9 +25,6 @@ void main() {
 
     await tester.pumpAndSettle();
 
-    // Verify page fan badge "4 / 4"
-    expect(find.text('4 / 4'), findsOneWidget);
-
     // Verify Title and Subtitle
     expect(find.text('Notes, Thu 5 Nov'), findsOneWidget);
     expect(find.text('4 pages'), findsOneWidget);

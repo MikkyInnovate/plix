@@ -493,33 +493,51 @@ class _S21SaveSheetState extends State<S21SaveSheet> {
                     const Divider(height: 1, thickness: 0.6),
 
                     // Row 3: Course
-                    _buildSettingsRow(
-                      label: 'Course',
-                      trailing: SizedBox(
-                        width: 170,
-                        child: TextField(
-                          controller: _courseController,
-                          focusNode: _courseFocusNode,
-                          textAlign: TextAlign.end,
-                          style: TextStyle(
-                            fontSize: 16,
-                            fontWeight: FontWeight.w600,
-                            color: px.ink,
-                          ),
-                          decoration: InputDecoration(
-                            hintText: 'Enter course name',
-                            hintStyle: TextStyle(
-                              color: px.inkMuted.withValues(alpha: 0.6),
-                              fontWeight: FontWeight.normal,
-                              fontSize: 15,
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                      child: Row(
+                        children: [
+                          const Text(
+                            'Course',
+                            style: TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.w500,
                             ),
-                            border: InputBorder.none,
-                            isDense: true,
-                            contentPadding: EdgeInsets.zero,
                           ),
-                        ),
+                          const SizedBox(width: 16),
+                          Expanded(
+                            child: TextField(
+                              controller: _courseController,
+                              focusNode: _courseFocusNode,
+                              textAlign: TextAlign.end,
+                              style: TextStyle(
+                                fontSize: 16,
+                                fontWeight: FontWeight.w600,
+                                color: px.ink,
+                              ),
+                              cursorColor: px.ink,
+                              decoration: InputDecoration(
+                                hintText: 'Enter course name',
+                                hintStyle: TextStyle(
+                                  color: px.inkMuted.withValues(alpha: 0.6),
+                                  fontWeight: FontWeight.normal,
+                                  fontSize: 15,
+                                ),
+                                border: InputBorder.none,
+                                enabledBorder: InputBorder.none,
+                                focusedBorder: InputBorder.none,
+                                disabledBorder: InputBorder.none,
+                                errorBorder: InputBorder.none,
+                                focusedErrorBorder: InputBorder.none,
+                                filled: false,
+                                fillColor: Colors.transparent,
+                                isDense: true,
+                                contentPadding: EdgeInsets.zero,
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
-                      onTap: () => _courseFocusNode.requestFocus(),
                     ),
                     const Divider(height: 1, thickness: 0.6),
 
@@ -746,7 +764,7 @@ class _S21SaveSheetState extends State<S21SaveSheet> {
 
   Widget _buildPageFanPreview(PlixThemeData px) {
     return SizedBox(
-      height: 185,
+      height: 180,
       child: Stack(
         alignment: Alignment.center,
         clipBehavior: Clip.none,
@@ -773,34 +791,6 @@ class _S21SaveSheetState extends State<S21SaveSheet> {
           Transform.translate(
             offset: const Offset(0, 0),
             child: _buildNotebookPageCard(px, isCenter: true),
-          ),
-
-          // Badge at bottom center of the page fan: "4 / 4"
-          Positioned(
-            bottom: 2,
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4.5),
-              decoration: BoxDecoration(
-                color: const Color(0xFF1E1E1E),
-                borderRadius: BorderRadius.circular(12),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withValues(alpha: 0.25),
-                    blurRadius: 6,
-                    offset: const Offset(0, 2),
-                  ),
-                ],
-              ),
-              child: Text(
-                '${widget.pageCount} / ${widget.pageCount}',
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontWeight: FontWeight.bold,
-                  fontSize: 13,
-                  letterSpacing: 0.5,
-                ),
-              ),
-            ),
           ),
         ],
       ),
@@ -833,77 +823,41 @@ class _S21SaveSheetState extends State<S21SaveSheet> {
             child: Container(width: 1, color: const Color(0xFFF28B82)),
           ),
 
-          // Notebook lines & handwritten-style math preview
+          // Generic lined paper with simulated text content
           Padding(
-            padding: const EdgeInsets.fromLTRB(18, 10, 8, 8),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(
-                      _courseController.text.isNotEmpty ? _courseController.text : 'MTH 101',
-                      style: const TextStyle(fontSize: 7.5, fontWeight: FontWeight.bold, color: Colors.black87),
-                    ),
-                    const Text('5/11/26', style: TextStyle(fontSize: 6.5, color: Colors.grey)),
-                  ],
-                ),
-                const SizedBox(height: 2),
-                const Text(
-                  'Quadratic equations',
-                  style: TextStyle(fontSize: 8.5, fontWeight: FontWeight.bold, color: Colors.black87),
-                ),
-                const SizedBox(height: 4),
-
-                // Lined paper rows with diagram preview
-                for (int i = 0; i < 4; i++) ...[
-                  Container(height: 0.8, color: const Color(0xFFE0ECFF)),
-                  const SizedBox(height: 6),
-                ],
-
-                // Venn Diagram / Math curves
-                Center(
-                  child: Container(
-                    height: 28,
-                    width: 60,
+            padding: const EdgeInsets.fromLTRB(20, 14, 12, 10),
+            child: ClipRect(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  // Top generic title highlight / bar
+                  Container(
+                    height: 6,
+                    width: 58,
                     decoration: BoxDecoration(
-                      border: Border.all(color: const Color(0xFF3B82F6), width: 0.8),
-                      borderRadius: BorderRadius.circular(14),
-                    ),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Container(
-                          width: 22,
-                          height: 22,
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            border: Border.all(color: const Color(0xFF3B82F6), width: 0.8),
-                          ),
-                        ),
-                        Transform.translate(
-                          offset: const Offset(-6, 0),
-                          child: Container(
-                            width: 22,
-                            height: 22,
-                            decoration: BoxDecoration(
-                              shape: BoxShape.circle,
-                              border: Border.all(color: const Color(0xFF3B82F6), width: 0.8),
-                            ),
-                          ),
-                        ),
-                      ],
+                      color: const Color(0xFFCBD5E1),
+                      borderRadius: BorderRadius.circular(3),
                     ),
                   ),
-                ),
-                const SizedBox(height: 4),
+                  const SizedBox(height: 10),
 
-                for (int i = 0; i < 3; i++) ...[
-                  Container(height: 0.8, color: const Color(0xFFE0ECFF)),
-                  const SizedBox(height: 6),
+                  // Simulated written lines on ruled paper
+                  for (final w in [92.0, 104.0, 80.0, 96.0, 84.0, 98.0, 68.0]) ...[
+                    Container(
+                      height: 4,
+                      width: w,
+                      decoration: BoxDecoration(
+                        color: const Color(0xFF94A3B8).withValues(alpha: 0.35),
+                        borderRadius: BorderRadius.circular(2),
+                      ),
+                    ),
+                    const SizedBox(height: 5),
+                    Container(height: 0.6, color: const Color(0xFFE2ECFF)),
+                    const SizedBox(height: 5),
+                  ],
                 ],
-              ],
+              ),
             ),
           ),
         ],
