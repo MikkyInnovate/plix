@@ -219,6 +219,7 @@ GoRouter buildRouter(AppSession session) {
           initialFolder: state.uri.queryParameters['folder'],
           initialLevel: state.uri.queryParameters['level'],
           targetDocId: state.uri.queryParameters['target'],
+          filePath: state.uri.queryParameters['file'],
         ),
         fullHeight: true,
       ),

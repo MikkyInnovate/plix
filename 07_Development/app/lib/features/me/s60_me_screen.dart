@@ -705,66 +705,70 @@ class S60MeScreen extends StatelessWidget {
                     delegate: SliverChildBuilderDelegate(
                       (context, index) {
                         final p = myPubs[index];
-                        return Container(
-                          margin: const EdgeInsets.only(bottom: 10),
-                          padding: const EdgeInsets.all(12),
-                          decoration: BoxDecoration(
-                            color: px.surfaceContainerLow,
-                            borderRadius: BorderRadius.circular(16),
-                            border: Border.all(color: px.hairline),
-                          ),
-                          child: Row(
-                            children: [
-                              // Doc thumbnail
-                              Container(
-                                width: 44,
-                                height: 54,
-                                decoration: BoxDecoration(
-                                  color: px.primary.withValues(alpha: 0.1),
-                                  borderRadius: BorderRadius.circular(6),
-                                  border: Border.all(color: px.hairline),
+                        return InkWell(
+                          onTap: () => context.push('/library/doc/${p.id}'),
+                          borderRadius: BorderRadius.circular(16),
+                          child: Container(
+                            margin: const EdgeInsets.only(bottom: 10),
+                            padding: const EdgeInsets.all(12),
+                            decoration: BoxDecoration(
+                              color: px.surfaceContainerLow,
+                              borderRadius: BorderRadius.circular(16),
+                              border: Border.all(color: px.hairline),
+                            ),
+                            child: Row(
+                              children: [
+                                // Doc thumbnail
+                                Container(
+                                  width: 44,
+                                  height: 54,
+                                  decoration: BoxDecoration(
+                                    color: px.primary.withValues(alpha: 0.1),
+                                    borderRadius: BorderRadius.circular(6),
+                                    border: Border.all(color: px.hairline),
+                                  ),
+                                  alignment: Alignment.center,
+                                  child: Text(
+                                    p.courseCode.isNotEmpty ? p.courseCode : 'DOC',
+                                    style: TextStyle(fontSize: 9, fontWeight: FontWeight.w700, color: px.primary),
+                                  ),
                                 ),
-                                alignment: Alignment.center,
-                                child: Text(
-                                  p.courseCode.isNotEmpty ? p.courseCode : 'DOC',
-                                  style: TextStyle(fontSize: 9, fontWeight: FontWeight.w700, color: px.primary),
-                                ),
-                              ),
-                              const SizedBox(width: 12),
-                              Expanded(
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(
-                                      p.title,
-                                      style: PlixType.titleSmall.copyWith(color: px.ink, fontWeight: FontWeight.w700),
-                                    ),
-                                    const SizedBox(height: 3),
-                                    Text(
-                                      '${p.pages} pages · ${p.mb} MB',
-                                      style: PlixType.bodySmall.copyWith(color: px.inkMuted),
-                                    ),
-                                    const SizedBox(height: 4),
-                                    Row(
-                                      children: [
-                                        _buildStatusBadge(p.status ?? 'live', px),
-                                        if (p.status == 'live') ...[
-                                          const SizedBox(width: 8),
-                                          Text(
-                                            'Helped 35 students',
-                                            style: TextStyle(color: px.inkMuted, fontSize: 11),
-                                          ),
+                                const SizedBox(width: 12),
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        p.title,
+                                        style: PlixType.titleSmall.copyWith(color: px.ink, fontWeight: FontWeight.w700),
+                                      ),
+                                      const SizedBox(height: 3),
+                                      Text(
+                                        '${p.pages} pages · ${p.mb} MB',
+                                        style: PlixType.bodySmall.copyWith(color: px.inkMuted),
+                                      ),
+                                      const SizedBox(height: 4),
+                                      Row(
+                                        children: [
+                                          _buildStatusBadge(p.status ?? 'live', px),
+                                          if (p.status == 'live') ...[
+                                            const SizedBox(width: 8),
+                                            Text(
+                                              'Helped 35 students',
+                                              style: TextStyle(color: px.inkMuted, fontSize: 11),
+                                            ),
+                                          ],
                                         ],
-                                      ],
-                                    ),
-                                  ],
+                                      ),
+                                    ],
+                                  ),
                                 ),
-                              ),
-                              IconButton(
-                                icon: Icon(PhosphorIconsRegular.dotsThreeVertical, color: px.inkMuted),
-                                onPressed: () => _showMoreMenu(context, p),
-                              ),
-                            ],
+                                IconButton(
+                                  icon: Icon(PhosphorIconsRegular.dotsThreeVertical, color: px.inkMuted),
+                                  onPressed: () => _showMoreMenu(context, p),
+                                ),
+                              ],
+                            ),
                           ),
                         );
                       },

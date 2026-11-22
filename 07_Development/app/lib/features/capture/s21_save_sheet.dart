@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:plix_design_system/plix_design_system.dart';
 
+import '../../core/services/supabase_service.dart';
 import '../../core/session.dart';
 import '../../data/models/models.dart';
 
@@ -20,6 +21,7 @@ class S21SaveSheet extends StatefulWidget {
     this.initialFolder,
     this.initialLevel,
     this.targetDocId,
+    this.filePath,
   });
 
   final AppSession session;
@@ -30,6 +32,7 @@ class S21SaveSheet extends StatefulWidget {
   final String? initialFolder;
   final String? initialLevel;
   final String? targetDocId;
+  final String? filePath;
 
   @override
   State<S21SaveSheet> createState() => _S21SaveSheetState();
@@ -135,14 +138,27 @@ class _S21SaveSheetState extends State<S21SaveSheet> {
         level: _selectedLevel,
         folder: folderName,
         subject: course,
+        status: 'live',
+        pageImages: widget.filePath != null ? [widget.filePath!] : [],
         sessions: [
           ClassSession(date: DateTime.now(), pageCount: widget.pageCount),
         ],
       );
 
       widget.session.addDocument(newDoc);
+
+      // Map / publish resource to Supabase
+      SupabaseService.publishResource(
+        title: title,
+        type: 'Lecture notes',
+        courseCode: course.isNotEmpty ? course : 'NOTE',
+        university: widget.session.chosenUniversity.isNotEmpty ? widget.session.chosenUniversity : 'UNILAG',
+        pageCount: widget.pageCount,
+      );
+
+      // Do not open in the library; navigate directly to the success state (S41PublishedScreen)
       try {
-        context.go('/library/doc/$docId');
+        context.pushReplacement('/published/$docId');
       } catch (_) {
         if (context.mounted && Navigator.of(context).canPop()) {
           Navigator.of(context).pop();
@@ -152,7 +168,7 @@ class _S21SaveSheetState extends State<S21SaveSheet> {
       if (_selectedExistingDocId != null) {
         widget.session.addPagesToDocument(_selectedExistingDocId!, widget.pageCount);
         try {
-          context.go('/library/doc/$_selectedExistingDocId');
+          context.pushReplacement('/published/$_selectedExistingDocId');
         } catch (_) {
           if (context.mounted && Navigator.of(context).canPop()) {
             Navigator.of(context).pop();

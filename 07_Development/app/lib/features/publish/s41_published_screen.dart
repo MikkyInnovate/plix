@@ -116,8 +116,13 @@ class S41PublishedScreen extends StatelessWidget {
 
               const Spacer(),
 
-              ElevatedButton(
-                onPressed: () => context.go(R.s10),
+              ElevatedButton.icon(
+                onPressed: () => context.go(R.s60),
+                icon: const Icon(PhosphorIconsRegular.user, size: 20),
+                label: Text(
+                  'View in My publications',
+                  style: PlixType.titleMedium.copyWith(fontWeight: FontWeight.bold, color: Colors.white),
+                ),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: px.primary,
                   foregroundColor: Colors.white,
@@ -125,7 +130,14 @@ class S41PublishedScreen extends StatelessWidget {
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(PlixRadius.full)),
                   elevation: 0,
                 ),
-                child: Text('Done', style: PlixType.titleMedium.copyWith(fontWeight: FontWeight.bold)),
+              ),
+              const SizedBox(height: 10),
+              TextButton(
+                onPressed: () => context.go(R.s10),
+                child: Text(
+                  'Done',
+                  style: TextStyle(color: px.inkMuted, fontWeight: FontWeight.w600, fontSize: 15),
+                ),
               ),
             ],
           ),

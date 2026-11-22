@@ -25,8 +25,18 @@ class MaterialDownloadService {
     return null;
   }
 
+  static bool _isValidUuid(String str) {
+    return RegExp(
+      r'^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$',
+    ).hasMatch(str);
+  }
+
   /// Fetches presigned signed R2 download URL and metadata from Supabase.
   static Future<Map<String, dynamic>?> getDownloadInfo(String resourceId) async {
+    if (!_isValidUuid(resourceId)) {
+      debugPrint('MaterialDownloadService: resourceId "$resourceId" is not a UUID, skipping Supabase RPC');
+      return null;
+    }
     try {
       final res = await SupabaseConfig.client.rpc(
         'get_resource_url',

@@ -51,6 +51,7 @@ class _S22ImportScreenState extends State<S22ImportScreen> {
                   'title': name.isNotEmpty ? name : 'Imported Notes',
                   'mb': (sizeMb > 0 ? sizeMb : 0.46).toString(),
                   if (widget.session.chosenLevel.isNotEmpty) 'level': widget.session.chosenLevel,
+                  if (file.path != null) 'file': file.path!,
                 },
               ).toString(),
             );

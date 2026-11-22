@@ -290,14 +290,29 @@ class _S33ViewerScreenState extends State<S33ViewerScreen> {
       return;
     }
 
-    // 2. Fast-path: check locally cached downloaded files
+    // 2. If this is a local notebook document, render directly without remote cache check
+    if (widget.kind == 'doc') {
+      try {
+        final doc = widget.session.documents.firstWhere((d) => d.id == targetId);
+        _totalPages = doc.pages > 0 ? doc.pages : 1;
+      } catch (_) {}
+      if (mounted) {
+        setState(() {
+          _isLoading = false;
+          _isPdf = false;
+        });
+      }
+      return;
+    }
+
+    // 3. Fast-path: check locally cached downloaded files (for Explore resources)
     final cached = await MaterialDownloadService.getCachedFile(targetId);
     if (cached != null && cached.existsSync() && cached.lengthSync() > 0) {
       await _handleFileLoaded(cached);
       return;
     }
 
-    // 3. Download from Cloudflare R2 via Supabase RPC
+    // 4. Download from Cloudflare R2 via Supabase RPC
     try {
       final file = await MaterialDownloadService.downloadMaterial(
         targetId,
@@ -544,6 +559,9 @@ class _S33ViewerScreenState extends State<S33ViewerScreen> {
     }
 
     if (_localFile == null) {
+      if (widget.kind == 'doc') {
+        return _buildNotebookDocViewer(px, dark);
+      }
       return const SizedBox.shrink();
     }
 
@@ -1062,6 +1080,169 @@ class _S33ViewerScreenState extends State<S33ViewerScreen> {
           ),
         ),
       ),
+    );
+  }
+
+  Widget _buildNotebookDocViewer(PlixThemeData px, bool dark) {
+    PlixDocument? doc;
+    try {
+      doc = widget.session.documents.firstWhere((d) => d.id == widget.id);
+    } catch (_) {}
+
+    final pagesCount = doc?.pages ?? _totalPages;
+    final courseCode = doc?.courseCode ?? 'NOTE';
+
+    return Column(
+      children: [
+        Expanded(
+          child: PageView.builder(
+            controller: _pageController ??= PageController(initialPage: _currentPage > 0 ? _currentPage - 1 : 0),
+            itemCount: pagesCount,
+            onPageChanged: (idx) {
+              setState(() => _currentPage = idx + 1);
+            },
+            itemBuilder: (context, index) {
+              final pageNum = index + 1;
+              return Padding(
+                padding: const EdgeInsets.fromLTRB(20, 16, 20, 16),
+                child: Container(
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(16),
+                    border: Border.all(color: const Color(0xFFE5E5E8), width: 1),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withValues(alpha: 0.06),
+                        blurRadius: 16,
+                        offset: const Offset(0, 4),
+                      ),
+                    ],
+                  ),
+                  child: Stack(
+                    children: [
+                      // Red margin line on left
+                      Positioned(
+                        left: 36,
+                        top: 0,
+                        bottom: 0,
+                        child: Container(width: 1.5, color: const Color(0xFFF28B82)),
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(48, 24, 24, 20),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Text(
+                                  courseCode,
+                                  style: const TextStyle(
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.bold,
+                                    color: Color(0xFF1E1E1E),
+                                  ),
+                                ),
+                                Text(
+                                  'Page $pageNum of $pagesCount',
+                                  style: TextStyle(
+                                    fontSize: 12,
+                                    color: Colors.grey.shade600,
+                                    fontWeight: FontWeight.w500,
+                                  ),
+                                ),
+                              ],
+                            ),
+                            const SizedBox(height: 6),
+                            Text(
+                              _displayTitle,
+                              style: const TextStyle(
+                                fontSize: 18,
+                                fontWeight: FontWeight.bold,
+                                color: Color(0xFF1E1E1E),
+                              ),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                            const SizedBox(height: 16),
+                            // Ruled lines simulating handwritten notes
+                            Expanded(
+                              child: LayoutBuilder(
+                                builder: (context, constraints) {
+                                  final numLines = (constraints.maxHeight / 26).floor();
+                                  return Column(
+                                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                                    children: [
+                                      for (int i = 0; i < numLines; i++) ...[
+                                        const SizedBox(height: 20),
+                                        Container(
+                                          height: 0.7,
+                                          color: const Color(0xFFDDE6F5),
+                                        ),
+                                      ],
+                                    ],
+                                  );
+                                },
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              );
+            },
+          ),
+        ),
+
+        // Bottom Page Selector
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+          decoration: BoxDecoration(
+            color: dark ? const Color(0xFF1F1C1F) : Colors.white,
+            border: Border(top: BorderSide(color: px.hairline)),
+          ),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              IconButton(
+                icon: const Icon(PhosphorIconsRegular.caretLeft),
+                color: px.ink,
+                onPressed: _currentPage > 1
+                    ? () {
+                        _pageController?.previousPage(
+                          duration: const Duration(milliseconds: 250),
+                          curve: Curves.easeInOut,
+                        );
+                      }
+                    : null,
+              ),
+              Text(
+                'Page $_currentPage of $pagesCount',
+                style: TextStyle(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w700,
+                  color: px.ink,
+                  fontFeatures: PlixType.tabular,
+                ),
+              ),
+              IconButton(
+                icon: const Icon(PhosphorIconsRegular.caretRight),
+                color: px.ink,
+                onPressed: _currentPage < pagesCount
+                    ? () {
+                        _pageController?.nextPage(
+                          duration: const Duration(milliseconds: 250),
+                          curve: Curves.easeInOut,
+                        );
+                      }
+                    : null,
+              ),
+            ],
+          ),
+        ),
+      ],
     );
   }
 }
