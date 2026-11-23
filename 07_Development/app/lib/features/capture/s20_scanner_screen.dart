@@ -3,186 +3,98 @@ import 'package:go_router/go_router.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:plix_design_system/plix_design_system.dart';
 
+import '../../core/services/capture_service.dart';
+import '../../core/services/scanner_service.dart';
 import '../../core/session.dart';
+import 'widgets/capture_state_view.dart';
 
-/// S20 · Scanner Screen (Stand-in · the ML Kit scanner is system UI)
-/// Strictly matches prototype proto.js / proto.css lines 105-121
+/// S20 · Scanner (FR-DOC-01, AC-DOC-01, AC-DOC-01b).
+/// The scanner is system UI (ML Kit on Android, VisionKit on iOS); Plix doesn't
+/// draw it. This route opens it at once and only shows Plix's own parts:
+/// the camera-off state (fallback scanner, permission denied) and "no scanner".
+/// A scan goes to S21 (with the target fixed when it came from S12 Add pages).
 class S20ScannerScreen extends StatefulWidget {
-  const S20ScannerScreen({super.key, required this.session, this.targetDocId});
+  const S20ScannerScreen({super.key, required this.session, this.targetDocId, this.capture = const CaptureService()});
 
   final AppSession session;
   final String? targetDocId;
+  final CaptureService capture;
 
   @override
   State<S20ScannerScreen> createState() => _S20ScannerScreenState();
 }
 
 class _S20ScannerScreenState extends State<S20ScannerScreen> {
-  bool _isSnap = false;
-  final int _pageCount = 4;
+  ScanOutcome? _failure;
 
-  Future<void> _handleCapture() async {
-    setState(() => _isSnap = true);
-    await Future.delayed(const Duration(milliseconds: 140));
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) => _scan());
+  }
+
+  Future<void> _scan() async {
+    setState(() => _failure = null);
+    final (outcome, draft) = await widget.capture.scan();
     if (!mounted) return;
-    setState(() => _isSnap = false);
-
-    if (widget.targetDocId != null) {
-      widget.session.addPagesToDocument(widget.targetDocId!, _pageCount);
-      context.pop();
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Added $_pageCount pages to notebook!')),
-      );
-    } else {
-      context.pushReplacement('/save?pages=$_pageCount');
+    switch (outcome) {
+      case ScanOutcome.scanned:
+        widget.session.pendingCapture = draft;
+        final target = widget.targetDocId;
+        context.pushReplacement(target != null ? '/save?target=$target' : '/save');
+      case ScanOutcome.cancelled:
+        context.pop(); // "Cancel → back, nothing saved"
+      case ScanOutcome.cameraDenied:
+      case ScanOutcome.unavailable:
+        setState(() => _failure = outcome);
     }
+  }
+
+  void _import() {
+    final target = widget.targetDocId;
+    context.pushReplacement(target != null ? '/import?target=$target' : '/import');
   }
 
   @override
   Widget build(BuildContext context) {
-    final screenWidth = MediaQuery.of(context).size.width;
-    final pageCardWidth = screenWidth * 0.62;
+    final px = PlixTheme.of(context);
+    final failure = _failure;
 
+    if (failure == null) {
+      // Behind the system scanner while it opens and closes.
+      return const Scaffold(
+        backgroundColor: PlixPalette.grey900,
+        body: Center(child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2.5)),
+      );
+    }
+
+    final denied = failure == ScanOutcome.cameraDenied;
     return Scaffold(
-      backgroundColor: PlixPalette.grey900,
+      backgroundColor: px.ground,
+      appBar: AppBar(
+        backgroundColor: px.ground,
+        elevation: 0,
+        leading: IconButton(
+          icon: Icon(PhosphorIconsRegular.x, color: px.ink),
+          tooltip: 'Close scanner',
+          onPressed: () => context.pop(),
+        ),
+      ),
       body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
-          child: Column(
-            children: [
-              // Top Bar: Stand-in Label Chip + Close Button
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
-                    decoration: BoxDecoration(
-                      color: Colors.white.withValues(alpha: 0.14),
-                      borderRadius: BorderRadius.circular(999),
-                    ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Icon(
-                          PhosphorIconsRegular.info,
-                          size: 16,
-                          color: Colors.white,
-                        ),
-                        const SizedBox(width: 8),
-                        const Text(
-                          'Stand-in · the ML Kit scanner is system UI',
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontSize: 12,
-                            fontWeight: FontWeight.w500,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  IconButton(
-                    icon: const Icon(Icons.close, color: Colors.white, size: 24),
-                    onPressed: () => context.pop(),
-                    tooltip: 'Close scanner',
-                  ),
-                ],
-              ),
-
-              // Viewport: A4 card + hint
-              Expanded(
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    AnimatedScale(
-                      scale: _isSnap ? 0.97 : 1.0,
-                      duration: const Duration(milliseconds: 140),
-                      curve: Curves.easeInOut,
-                      child: Container(
-                        width: pageCardWidth,
-                        height: pageCardWidth * 1.414,
-                        decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.circular(12),
-                          boxShadow: [
-                            const BoxShadow(
-                              color: Colors.white,
-                              spreadRadius: 2,
-                            ),
-                            BoxShadow(
-                              color: Colors.white.withValues(alpha: 0.18),
-                              spreadRadius: 12,
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: 24),
-                    Text(
-                      'The real scanner finds the page edges, captures and crops.\nHere, one tap stands in for it.',
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                        color: Colors.white.withValues(alpha: 0.72),
-                        fontSize: 14,
-                        height: 1.4,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-
-              // Bottom Actions: Capture Button + Cancel Button
-              Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  SizedBox(
-                    height: 56,
-                    child: ElevatedButton(
-                      onPressed: _handleCapture,
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: PlixPalette.orchid500,
-                        foregroundColor: Colors.white,
-                        elevation: 0,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(28),
-                        ),
-                      ),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Icon(PhosphorIconsRegular.cornersOut, size: 20, color: Colors.white),
-                          const SizedBox(width: 8),
-                          Text(
-                            'Capture $_pageCount ${_pageCount == 1 ? "page" : "pages"}',
-                            style: const TextStyle(
-                              fontSize: 18,
-                              fontWeight: FontWeight.bold,
-                              color: Colors.white,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 12),
-                  TextButton(
-                    onPressed: () => context.pop(),
-                    style: TextButton.styleFrom(
-                      foregroundColor: Colors.white,
-                      padding: const EdgeInsets.symmetric(vertical: 12),
-                    ),
-                    child: const Text(
-                      'Cancel',
-                      style: TextStyle(
-                        fontSize: 16,
-                        color: Colors.white,
-                        fontWeight: FontWeight.w500,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ],
+        child: Center(
+          child: SingleChildScrollView(
+            child: CaptureStateView(
+              art: denied ? 's20-camera-denied' : 's20-no-scanner',
+              title: denied ? 'The camera is off for Plix' : 'Scanning isn’t available on this phone',
+              text: denied
+                  ? 'Import a PDF instead. Nothing was lost. You can turn the camera on in Settings.'
+                  : 'Import a PDF instead.',
+              primaryLabel: 'Import',
+              primaryIcon: PhosphorIconsRegular.fileArrowDown,
+              onPrimary: _import,
+              secondaryLabel: denied ? 'Try again' : 'Not now',
+              onSecondary: denied ? _scan : () => context.pop(),
+            ),
           ),
         ),
       ),

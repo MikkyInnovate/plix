@@ -77,3 +77,6 @@ PRD is v0.7 (see the top of `02_PRD/Product_Requirements.md`). New in the protot
 PRD v0.8 (same day) adds Pass it on (`FR-PAS`, P1), specified only (S72 isn't designed). Ask for notes was built and then removed the same day (archived in `06_Mobile_App/Prototypes/versions/removed-ask-for-notes/`).
 
 Screens signed off 2026-11-10. Handover to the Flutter developer: private GitHub repo, read `START_HERE.md` first. The prototype is at https://plix-prototype.pages.dev on Cloudflare Pages, behind a password held by Mikky.
+
+## Update 2026-11-23
+Phase 07 is underway with the developer. Upload is now real (branch `feat/file-upload`): ML Kit/VisionKit scanning, import with the 50 MB / damaged / 300-page / password checks, PDFs that persist on the phone, and publishing through R2 (`upload_url` → `publish_resource`). Decision: saving never publishes. Live-database drift and the steps to deploy are in `07_Development/HANDOFF-upload.md`.

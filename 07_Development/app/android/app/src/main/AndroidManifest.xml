@@ -1,4 +1,10 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Release builds need this too (debug/ adds it only for development). -->
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <!-- Only the fallback scanner uses the camera, and asks at that moment (AC-DOC-01b).
+         The ML Kit scanner needs no permission. required=false keeps camera-less devices eligible. -->
+    <uses-permission android:name="android.permission.CAMERA"/>
+    <uses-feature android:name="android.hardware.camera" android:required="false"/>
     <application
         android:label="plix"
         android:name="${applicationName}"

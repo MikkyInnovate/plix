@@ -3,6 +3,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'config/supabase_config.dart';
+import 'services/capture_draft.dart';
+import 'services/document_files.dart';
+import 'services/library_store.dart';
 import '../data/models/models.dart';
 
 /// Why the sign-in sheet (S05) is showing. FR-ONB-06: publish, back up,
@@ -76,6 +79,12 @@ class AppSession extends ChangeNotifier {
   List<PlixFolder> _folders = [];
   List<PlixFolder> get folders => _folders;
 
+  /// A scan or import waiting for the Save sheet (S20/S22 → S21).
+  CaptureDraft? pendingCapture;
+
+  /// Documents and folders live on the phone (FR-DOC-06, local-first).
+  void _persistLibrary() => LibraryStore.save(_documents, _folders);
+
   List<PlixResource> _savedResources = [];
   List<PlixResource> get savedResources => _savedResources;
 
@@ -137,9 +146,10 @@ class AppSession extends ChangeNotifier {
       _tagColour = prefs.getString('tag_colour') ?? 'coral';
       _tagHandle = prefs.getString('tag_handle') ?? '@davidsokeye';
 
-      // Live user data (initialized empty, populated from user actions / local storage)
-      _documents = [];
-      _folders = [];
+      // The person's own documents and folders come back from the phone.
+      final (docs, folders) = await LibraryStore.load();
+      _documents = docs;
+      _folders = folders;
       _savedResources = [];
       _downloadedResources = [];
       _sharedItems = [];
@@ -334,6 +344,18 @@ class AppSession extends ChangeNotifier {
 
   void addDocument(PlixDocument doc) {
     _documents.insert(0, doc);
+    _persistLibrary();
+    notifyListeners();
+  }
+
+  /// Replaces a document after its PDF changed (pages added, S21).
+  void updateDocument(PlixDocument doc) {
+    final index = _documents.indexWhere((d) => d.id == doc.id);
+    if (index == -1) return;
+    _documents[index] = doc;
+    // Most recently edited first, so S21 preselects it next time (AC-DOC-02).
+    _documents.insert(0, _documents.removeAt(index));
+    _persistLibrary();
     notifyListeners();
   }
 
@@ -360,6 +382,7 @@ class AppSession extends ChangeNotifier {
     final index = _documents.indexWhere((d) => d.id == docId);
     if (index != -1) {
       _documents[index] = _documents[index].copyWith(title: newTitle);
+      _persistLibrary();
       notifyListeners();
     }
   }
@@ -368,23 +391,35 @@ class AppSession extends ChangeNotifier {
     final index = _documents.indexWhere((d) => d.id == docId);
     if (index != -1) {
       _documents[index] = _documents[index].copyWith(folder: folderName);
+      _persistLibrary();
       notifyListeners();
     }
   }
 
   void deleteDocument(String docId) {
+    final removed = _documents.where((d) => d.id == docId).toList();
     _documents.removeWhere((d) => d.id == docId);
+    if (removed.any(LibraryStore.isOwn)) DocumentFiles.deleteDoc(docId);
+    _persistLibrary();
     notifyListeners();
   }
 
-  void publishDocument(String docId, {required String type, required String courseCode}) {
+  /// After publish_resource: 'live' or 'review' (FR-PUB-08 shows the status).
+  void publishDocument(
+    String docId, {
+    required String type,
+    required String courseCode,
+    String status = 'live',
+    String? resourceId,
+  }) {
     final index = _documents.indexWhere((d) => d.id == docId);
     if (index != -1) {
       _documents[index] = _documents[index].copyWith(
-        status: 'live',
-        courseCode: courseCode,
+        status: status,
+        courseCode: courseCode.isNotEmpty ? courseCode : null,
       );
       _hasStatusChange = true;
+      _persistLibrary();
       notifyListeners();
     }
   }
@@ -436,6 +471,7 @@ class AppSession extends ChangeNotifier {
   void addFolder(String name) {
     final id = name.toLowerCase().replaceAll(RegExp(r'\s+'), '_');
     _folders.add(PlixFolder(id: id, name: name, count: 0));
+    _persistLibrary();
     notifyListeners();
   }
 
@@ -449,6 +485,7 @@ class AppSession extends ChangeNotifier {
           _documents[i] = _documents[i].copyWith(folder: newName);
         }
       }
+      _persistLibrary();
       notifyListeners();
     }
   }
@@ -461,6 +498,7 @@ class AppSession extends ChangeNotifier {
         _documents[i] = _documents[i].copyWith(folder: null);
       }
     }
+    _persistLibrary();
     notifyListeners();
   }
 
