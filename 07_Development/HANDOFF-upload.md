@@ -59,4 +59,5 @@ S40 → snapshot → upload_url (signed PUT) → R2 staging/<uid>/<uuid>.pdf →
 - "Share to Plix" (Android share sheet into S22, E-sharein) is not wired.
 - T1 "Move…" (AC-DOC-02b) and the "Waiting to publish" offline queue (AC-PUB-10) are not built. Offline publish says so and loses nothing.
 - Undo after adding scanned pages restores the PDF exactly, but leaves the new page JPEGs in `pages/` (harmless; cleared when the document is deleted).
+- **Release size:** pdfrx ships a ~4 MB PDFium WASM module (`pdfrx/assets/`) that only the web build uses. It counts against the 30 MB install target, so strip it from release builds (pdfrx's `remove_wasm_modules` script) before the first store build.
 - The Library's `deleteFolder` doesn't actually move documents to the root (`copyWith(folder: null)` keeps the old value). This bug was already there before this change.
