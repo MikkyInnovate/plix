@@ -1,5 +1,5 @@
 // Project hub: a local, black-and-white documentation dashboard for everything a project's agents produce.
-// Usage: node hub/server.mjs   (reads hub/hub.config.json)  →  http://localhost:<port>
+// Usage: node hub/server.mjs   (reads hub/hub.config.json; HUB_CONFIG=<file> picks another config)  →  http://localhost:<port>
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -9,7 +9,7 @@ import crypto from 'node:crypto';
 
 const HUB = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.dirname(HUB);                                   // project folder
-const CONFIG = JSON.parse(fs.readFileSync(path.join(HUB, 'hub.config.json'), 'utf8'));
+const CONFIG = JSON.parse(fs.readFileSync(path.resolve(HUB, process.env.HUB_CONFIG || 'hub.config.json'), 'utf8'));  // HUB_CONFIG=landing.config.json runs a focused hub
 const PORT = Number(process.env.PORT || CONFIG.port || 10001);
 // extra roots, e.g. { "@": "../../03 - Client Redesigns" } lets a section read "@/Research/x.md"
 const ROOTS = Object.fromEntries(Object.entries(CONFIG.roots || {}).map(([k, v]) => [k, path.resolve(ROOT, v)]));

@@ -1,0 +1,312 @@
+{
+  "title": "Plix landing",
+  "port": 10014,
+  "logo": "03_Brand_Identity/Logo/concepts/svg/b-favicon.svg",
+  "favicon": "03_Brand_Identity/Logo/concepts/svg/b-favicon.svg",
+  "sections": [
+    {
+      "id": "sl-build",
+      "group": "Standard lab",
+      "title": "The build",
+      "label": "Review: the one version",
+      "lede": "Built to the approved section map. Barlow Condensed caps, Plix colours, Sweet Tape chapters. Click through it live.",
+      "page": "09_Launch/Marketing_Assets/landing/standard-lab/build/index.html",
+      "docs": [
+        "09_Launch/Marketing_Assets/landing/standard-lab/build/README.md",
+        "09_Launch/Marketing_Assets/landing/standard-lab/build/HANDOFF.md"
+      ],
+      "dir": "09_Launch/Marketing_Assets/landing/standard-lab/build/shots"
+    },
+    {
+      "id": "sl-compare",
+      "group": "Standard lab",
+      "title": "Ours vs the references",
+      "label": "Side by side",
+      "lede": "Each section next to the Sweet Tape, Loopsii or Adam Perlis section it is built from.",
+      "dir": "09_Launch/Marketing_Assets/landing/standard-lab/build/shots/compare"
+    },
+    {
+      "id": "sl-faq",
+      "group": "Standard lab",
+      "title": "FAQ copy",
+      "label": "FAQ (draft)",
+      "lede": "Ten questions and answers for the new FAQ section, each traced to the PRD, Terms or Privacy.",
+      "docs": [
+        "09_Launch/Marketing_Assets/landing/standard-lab/FAQ.md"
+      ]
+    },
+    {
+      "id": "sl-legal",
+      "group": "Standard lab",
+      "title": "Legal pages",
+      "label": "Terms · Privacy · Takedown",
+      "lede": "The footer pages, in the new style. Draft content from the app screens.",
+      "page": "09_Launch/Marketing_Assets/landing/standard-lab/build/legal/terms.html"
+    },
+    {
+      "id": "sl-workflow",
+      "group": "Standard lab",
+      "title": "Standard lab",
+      "label": "Workflow",
+      "lede": "One version built to your three references: Sweet Tape, Loopsii (colour) and Adam Perlis.",
+      "docs": [
+        "09_Launch/Marketing_Assets/landing/standard-lab/WORKFLOW.md"
+      ]
+    },
+    {
+      "id": "sl-map",
+      "group": "Standard lab",
+      "title": "Section map",
+      "label": "Gate S: section map",
+      "lede": "For each Plix section: which reference section we bring in, what we take, and how it becomes Plix.",
+      "docs": [
+        "09_Launch/Marketing_Assets/landing/standard-lab/teardown/SECTION_MAP.md",
+        "09_Launch/Marketing_Assets/landing/standard-lab/teardown/PALETTE.md"
+      ]
+    },
+    {
+      "id": "sl-type",
+      "group": "Standard lab",
+      "title": "Display font",
+      "label": "Big headline font",
+      "lede": "The fonts the three sites use, and three free display fonts set with real Plix lines. Recommended: Barlow Condensed 900.",
+      "docs": [
+        "09_Launch/Marketing_Assets/landing/standard-lab/teardown/TYPE.md"
+      ],
+      "dir": "09_Launch/Marketing_Assets/landing/standard-lab/teardown/type-specimens"
+    },
+    {
+      "id": "sl-sweet",
+      "group": "Standard lab",
+      "title": "Sweet Tape teardown",
+      "label": "Sweet Tape",
+      "lede": "Every section, in order, with motion clips.",
+      "docs": [
+        "09_Launch/Marketing_Assets/landing/standard-lab/teardown/sweet-tape/README.md"
+      ],
+      "dir": "09_Launch/Marketing_Assets/landing/standard-lab/teardown/sweet-tape"
+    },
+    {
+      "id": "sl-loopsii",
+      "group": "Standard lab",
+      "title": "Loopsii teardown",
+      "label": "Loopsii (colour)",
+      "lede": "Every section, in order, with motion clips and the colour system.",
+      "docs": [
+        "09_Launch/Marketing_Assets/landing/standard-lab/teardown/loopsii/README.md"
+      ],
+      "dir": "09_Launch/Marketing_Assets/landing/standard-lab/teardown/loopsii"
+    },
+    {
+      "id": "sl-adam",
+      "group": "Standard lab",
+      "title": "Adam Perlis teardown",
+      "label": "Adam Perlis",
+      "lede": "Every section, in order, with motion clips.",
+      "docs": [
+        "09_Launch/Marketing_Assets/landing/standard-lab/teardown/adam-perlis/README.md"
+      ],
+      "dir": "09_Launch/Marketing_Assets/landing/standard-lab/teardown/adam-perlis"
+    },
+    {
+      "id": "dl-workflow",
+      "group": "Direction lab",
+      "title": "Direction lab",
+      "label": "Workflow and brief",
+      "lede": "Round 2: storytelling sites, 50 section references, 40 motion references, then 3 directions built as real pages for you to review.",
+      "docs": [
+        "09_Launch/Marketing_Assets/landing/direction-lab/WORKFLOW.md",
+        "09_Launch/Marketing_Assets/landing/direction-lab/BRIEF.md",
+        "09_Launch/Marketing_Assets/landing/direction-lab/SOURCES.md"
+      ]
+    },
+    {
+      "id": "dl-stories",
+      "group": "Direction lab",
+      "title": "D1: Storytelling sites",
+      "label": "D1 · 5 storytelling sites",
+      "lede": "Five award-winning sites where the scroll tells a story, each torn down section by section.",
+      "docs": [
+        "09_Launch/Marketing_Assets/landing/direction-lab/d1-stories/README.md",
+        "09_Launch/Marketing_Assets/landing/direction-lab/d1-stories/HANDOFF.md"
+      ],
+      "dir": "09_Launch/Marketing_Assets/landing/direction-lab/d1-stories"
+    },
+    {
+      "id": "dl-sections",
+      "group": "Direction lab",
+      "title": "D2: Section inspiration",
+      "label": "D2 · 50 section shots",
+      "lede": "Fifty references across all 8 sections, from nav to footer.",
+      "docs": [
+        "09_Launch/Marketing_Assets/landing/direction-lab/d2-sections/README.md",
+        "09_Launch/Marketing_Assets/landing/direction-lab/d2-sections/_sources.md",
+        "09_Launch/Marketing_Assets/landing/direction-lab/d2-sections/HANDOFF.md"
+      ],
+      "dir": "09_Launch/Marketing_Assets/landing/direction-lab/d2-sections"
+    },
+    {
+      "id": "dl-motion",
+      "group": "Direction lab",
+      "title": "D3: Motion and interaction",
+      "label": "D3 · 40 motion clips",
+      "lede": "Forty motion and interaction references, at least four per section, with what moves and why.",
+      "docs": [
+        "09_Launch/Marketing_Assets/landing/direction-lab/d3-motion/README.md",
+        "09_Launch/Marketing_Assets/landing/direction-lab/d3-motion/_sources.md",
+        "09_Launch/Marketing_Assets/landing/direction-lab/d3-motion/HANDOFF.md"
+      ],
+      "dir": "09_Launch/Marketing_Assets/landing/direction-lab/d3-motion"
+    },
+    {
+      "id": "dl-directions",
+      "group": "Direction lab",
+      "title": "D4: Directions",
+      "label": "D4 · Directions, built",
+      "lede": "The curator sorts D1 to D3 into directions; one builder per direction makes each a working page. Gate E: you pick.",
+      "docs": [
+        "09_Launch/Marketing_Assets/landing/direction-lab/d4-directions/DIRECTIONS.md",
+        "09_Launch/Marketing_Assets/landing/direction-lab/d4-directions/HANDOFF.md"
+      ]
+    },
+    {
+      "id": "dl-c",
+      "group": "Direction lab",
+      "title": "C: Your Tag (built)",
+      "label": "C · Your Tag, built",
+      "lede": "Make your Tag in the hero; it lands on the thank-you, the wall, the ticket and the footer. Live page, shots at 375/768/1280 and the signature clip.",
+      "page": "09_Launch/Marketing_Assets/landing/direction-lab/d4-directions/c-your-tag/index.html",
+      "docs": [
+        "09_Launch/Marketing_Assets/landing/direction-lab/d4-directions/c-your-tag/README.md",
+        "09_Launch/Marketing_Assets/landing/direction-lab/d4-directions/c-your-tag/HANDOFF.md"
+      ],
+      "dir": "09_Launch/Marketing_Assets/landing/direction-lab/d4-directions/c-your-tag/shots"
+    },
+    {
+      "id": "dl-a",
+      "group": "Direction lab",
+      "title": "A: Big Verbs (built)",
+      "label": "A · Big Verbs, built",
+      "lede": "Scan. Stack. Share. as posters; the handwritten page passes through the letters. Live page, shots at 375/768/1280 and the signature clip.",
+      "page": "09_Launch/Marketing_Assets/landing/direction-lab/d4-directions/a-big-verbs/index.html",
+      "docs": [
+        "09_Launch/Marketing_Assets/landing/direction-lab/d4-directions/a-big-verbs/README.md",
+        "09_Launch/Marketing_Assets/landing/direction-lab/d4-directions/a-big-verbs/HANDOFF.md"
+      ],
+      "dir": "09_Launch/Marketing_Assets/landing/direction-lab/d4-directions/a-big-verbs/shots"
+    },
+    {
+      "id": "dl-b",
+      "group": "Direction lab",
+      "title": "B: The PDF (built)",
+      "label": "B · The PDF, built",
+      "lede": "The page counts itself 1 → 18: a rail, a giant page number and Thursday pages appended. Live page, shots and the signature clip.",
+      "page": "09_Launch/Marketing_Assets/landing/direction-lab/d4-directions/b-the-pdf/index.html",
+      "docs": [
+        "09_Launch/Marketing_Assets/landing/direction-lab/d4-directions/b-the-pdf/README.md",
+        "09_Launch/Marketing_Assets/landing/direction-lab/d4-directions/b-the-pdf/HANDOFF.md"
+      ],
+      "dir": "09_Launch/Marketing_Assets/landing/direction-lab/d4-directions/b-the-pdf/shots"
+    },
+    {
+      "id": "pick",
+      "group": "Now",
+      "title": "Pick a version",
+      "label": "Gate B: V1 vs V2",
+      "lede": "Both versions side by side, with live links. Pick one and the hero headline.",
+      "docs": [
+        "09_Launch/Marketing_Assets/landing/PICK.md"
+      ]
+    },
+    {
+      "id": "footer-lab",
+      "group": "Now",
+      "title": "Footer lab",
+      "label": "Footer: the last page",
+      "lede": "A new V1 footer from the Mojo reference: a torn notebook page bites into the giant wordmark.",
+      "docs": [
+        "09_Launch/Marketing_Assets/landing/footer-lab/README.md"
+      ]
+    },
+    {
+      "id": "now",
+      "group": "Now",
+      "title": "Where we are",
+      "label": "Status and next step",
+      "lede": "The landing page pipeline: who owns each step, what they deliver, and what's waiting on Mikky.",
+      "docs": [
+        "09_Launch/Marketing_Assets/landing/WORKFLOW.md"
+      ]
+    },
+    {
+      "id": "brief",
+      "group": "Now",
+      "title": "Brief",
+      "label": "Brief",
+      "lede": "What the page is for, the one idea, and the page outline.",
+      "docs": [
+        "09_Launch/Marketing_Assets/landing/README.md"
+      ]
+    },
+    {
+      "id": "build-brief",
+      "group": "Now",
+      "title": "Build brief",
+      "label": "Build brief (V1 + V2)",
+      "lede": "The shared rules both build agents follow: inputs, the notebook moment, tests and deliverables.",
+      "docs": [
+        "09_Launch/Marketing_Assets/landing/BUILD_BRIEF.md"
+      ]
+    },
+    {
+      "id": "board",
+      "group": "Inspiration",
+      "title": "Inspiration board",
+      "label": "Board (46 shots)",
+      "lede": "Desktop references grouped by hero, nav, footer, scroll and sections, with the shortlist of 10.",
+      "docs": [
+        "09_Launch/Marketing_Assets/landing/inspiration/README.md"
+      ]
+    },
+    {
+      "id": "archive",
+      "group": "Inspiration",
+      "title": "Website archive",
+      "label": "Archive (46 sites)",
+      "lede": "Live, checked sites close to what we're building, by category. Reuse any time.",
+      "docs": [
+        "09_Launch/Marketing_Assets/landing/archive.md"
+      ]
+    },
+    {
+      "id": "credits",
+      "group": "Inspiration",
+      "title": "Credits",
+      "label": "Credits",
+      "lede": "Every screenshot with its source URL and credit.",
+      "docs": [
+        "09_Launch/Marketing_Assets/landing/inspiration/_sources.md"
+      ]
+    },
+    {
+      "id": "copy",
+      "group": "Copy",
+      "title": "Page copy",
+      "label": "Copy (L3)",
+      "lede": "Every line on the page, section by section. Approved voice-deck lines word for word; new lines marked DRAFT.",
+      "docs": [
+        "09_Launch/Marketing_Assets/landing/copy.md"
+      ]
+    },
+    {
+      "id": "review",
+      "group": "Copy",
+      "title": "Review (L5)",
+      "label": "Review (L5)",
+      "lede": "What the UX reviewer checked and fixed on V1, and what is still open.",
+      "docs": [
+        "09_Launch/Marketing_Assets/landing/REVIEW.md"
+      ]
+    }
+  ]
+}

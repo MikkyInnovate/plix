@@ -25,6 +25,78 @@
       ]
     },
     {
+      "id": "seed-library",
+      "group": "Overview",
+      "title": "Seed library",
+      "label": "Seed library workflow",
+      "lede": "How Plix fills its library before launch: five universities, Haiku agents to find courses and materials, safe downloads only, then handed to the dev for R2.",
+      "docs": [
+        "09_Launch/Seed_Library/WORKFLOW.md"
+      ]
+    },
+    {
+      "id": "seed-final",
+      "group": "Overview",
+      "title": "Catalogue: final files",
+      "label": "Load files for the dev",
+      "lede": "75 universities, 4,475 departments, 152,778 courses, each tagged by quality.",
+      "docs": [
+        "09_Launch/Seed_Library/final/README.md",
+        "09_Launch/Seed_Library/final/QUALITY.md"
+      ]
+    },
+    {
+      "id": "seed-structure",
+      "group": "Overview",
+      "title": "University map",
+      "label": "Faculties, departments, courses",
+      "lede": "Round 1 of 50 Haiku agents: faculties, departments and courses per level for OAU, UNILAG, UI, UNN and ABU. 13,858 course rows, 466 departments.",
+      "docs": [
+        "09_Launch/Seed_Library/structure/SUMMARY.md",
+        "09_Launch/Seed_Library/structure/BRIEF.md"
+      ]
+    },
+    {
+      "id": "seed-structure2",
+      "group": "Overview",
+      "title": "University map: round 2",
+      "label": "20 more universities",
+      "lede": "Step 1 for 20 more universities: 1,517 departments across 267 faculties. 4 sites blocked automated access.",
+      "docs": [
+        "09_Launch/Seed_Library/structure2/SUMMARY.md"
+      ]
+    },
+    {
+      "id": "seed-structure3",
+      "group": "Overview",
+      "title": "University map: round 3",
+      "label": "20 more universities",
+      "lede": "Batch 3: 15 of 20 mapped, with courses auto-attached from the verified NUC list. 5 sites blocked.",
+      "docs": [
+        "09_Launch/Seed_Library/structure3/SUMMARY.md"
+      ]
+    },
+    {
+      "id": "seed-structure4",
+      "group": "Overview",
+      "title": "University map: round 4",
+      "label": "20 more universities",
+      "lede": "Batch 4: 13 federal and 7 state universities, all mapped, with courses auto-attached.",
+      "docs": [
+        "09_Launch/Seed_Library/structure4/SUMMARY.md"
+      ]
+    },
+    {
+      "id": "seed-structure5",
+      "group": "Overview",
+      "title": "University map: round 5",
+      "label": "20 more universities",
+      "lede": "Batch 5: NOUN, Makurdi and 18 state universities. 17 mapped, 3 blocked.",
+      "docs": [
+        "09_Launch/Seed_Library/structure5/SUMMARY.md"
+      ]
+    },
+    {
       "id": "handoff",
       "group": "Overview",
       "title": "Handoff",
