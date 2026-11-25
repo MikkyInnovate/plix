@@ -1,0 +1,604 @@
+[
+ {
+  "slug": "biu",
+  "name": "Benson Idahosa University, Benin City",
+  "type": "Private",
+  "site": "https://www.biu.edu.ng/",
+  "year": "2002"
+ },
+ {
+  "slug": "pau",
+  "name": "Pan-Atlantic University, Lagos",
+  "type": "Private",
+  "site": "https://www.pau.edu.ng",
+  "year": "2002"
+ },
+ {
+  "slug": "aun",
+  "name": "American University of Nigeria, Yola",
+  "type": "Private",
+  "site": "https://www.aun.edu.ng",
+  "year": "2003"
+ },
+ {
+  "slug": "acu",
+  "name": "Ajayi Crowther University, Ibadan",
+  "type": "Private",
+  "site": "https://www.acu.edu.ng",
+  "year": "2005"
+ },
+ {
+  "slug": "alhikmah",
+  "name": "Al-Hikmah University, Ilorin",
+  "type": "Private",
+  "site": "https://www.alhikmah.edu.ng",
+  "year": "2005"
+ },
+ {
+  "slug": "auk",
+  "name": "Al-Qalam University, Katsina",
+  "type": "Private",
+  "site": "https://www.auk.edu.ng",
+  "year": "2005"
+ },
+ {
+  "slug": "bellsuniversity",
+  "name": "Bells University of Technology, Otta",
+  "type": "Private",
+  "site": "https://www.bellsuniversity.edu.ng/",
+  "year": "2005"
+ },
+ {
+  "slug": "binghamuni",
+  "name": "Bingham University, New Karu",
+  "type": "Private",
+  "site": "https://www.binghamuni.edu.ng",
+  "year": "2005"
+ },
+ {
+  "slug": "caritasuni",
+  "name": "Caritas University, Enugu",
+  "type": "Private",
+  "site": "https://www.caritasuni.edu.ng/",
+  "year": "2005"
+ },
+ {
+  "slug": "crawforduniversity",
+  "name": "Crawford University Igbesa",
+  "type": "Private",
+  "site": "https://www.crawforduniversity.edu.ng",
+  "year": "2005"
+ },
+ {
+  "slug": "crescentuniversity",
+  "name": "Crescent University",
+  "type": "Private",
+  "site": "https://www.crescent-university.edu.ng",
+  "year": "2005"
+ },
+ {
+  "slug": "kwararafauniversity",
+  "name": "Kwararafa University, Wukari",
+  "type": "Private",
+  "site": "https://www.kwararafauniversity.edu.ng",
+  "year": "2005"
+ },
+ {
+  "slug": "lcu",
+  "name": "Lead City University, Ibadan",
+  "type": "Private",
+  "site": "https://www.lcu.edu.ng",
+  "year": "2005"
+ },
+ {
+  "slug": "novenauniversity",
+  "name": "Novena University, Ogume",
+  "type": "Private",
+  "site": "https://www.novenauniversity.edu.ng",
+  "year": "2005"
+ },
+ {
+  "slug": "run",
+  "name": "Redeemer's University, Ede",
+  "type": "Private",
+  "site": "https://www.run.edu.ng",
+  "year": "2005"
+ },
+ {
+  "slug": "rnu",
+  "name": "Renaissance University, Enugu",
+  "type": "Private",
+  "site": "https://www.rnu.edu.ng",
+  "year": "2005"
+ },
+ {
+  "slug": "unimkar",
+  "name": "University of Mkar, Mkar",
+  "type": "Private",
+  "site": "https://www.unimkar.edu.ng",
+  "year": "2005"
+ },
+ {
+  "slug": "achievers",
+  "name": "Achievers University, Owo",
+  "type": "Private",
+  "site": "https://www.achievers.edu.ng",
+  "year": "2007"
+ },
+ {
+  "slug": "calebuniversity",
+  "name": "Caleb University, Lagos",
+  "type": "Private",
+  "site": "https://www.calebuniversity.edu.ng",
+  "year": "2007"
+ },
+ {
+  "slug": "fuo",
+  "name": "Fountain Unveristy, Oshogbo",
+  "type": "Private",
+  "site": "https://www.fuo.edu.ng",
+  "year": "2007"
+ },
+ {
+  "slug": "aust",
+  "name": "African University of Science and Technology, Abuja",
+  "type": "Private",
+  "site": "http://aust.edu.ng/",
+  "year": "2007"
+ },
+ {
+  "slug": "obonguniversity",
+  "name": "Obong University, Obong Ntak",
+  "type": "Private",
+  "site": "https://www.obonguniversity.net",
+  "year": "2007"
+ },
+ {
+  "slug": "salemuniversity",
+  "name": "Salem University, Lokoja",
+  "type": "Private",
+  "site": "https://www.salemuniversity.edu.ng",
+  "year": "2007"
+ },
+ {
+  "slug": "tansianuniversity",
+  "name": "Tansian University, Umunya",
+  "type": "Private",
+  "site": "https://tansianuniversity.edu.ng/",
+  "year": "2007"
+ },
+ {
+  "slug": "veritas",
+  "name": "Veritas University, Abuja",
+  "type": "Private",
+  "site": "https://www.veritas.edu.ng",
+  "year": "2007"
+ },
+ {
+  "slug": "wesleyuni",
+  "name": "Wesley University Ondo",
+  "type": "Private",
+  "site": "https://www.wesleyuni.edu.ng",
+  "year": "2007"
+ },
+ {
+  "slug": "wdu",
+  "name": "Western Delta University, Oghara Delta State",
+  "type": "Private",
+  "site": "https://wdu.edu.ng",
+  "year": "2007"
+ },
+ {
+  "slug": "abuad",
+  "name": "Afe Babalola University, Ado-Ekiti - Ekiti State",
+  "type": "Private",
+  "site": "https://www.abuad.edu.ng",
+  "year": "2009"
+ },
+ {
+  "slug": "gouni",
+  "name": "Godfrey Okoye University, Ugwuomu-Nike - Enugu State",
+  "type": "Private",
+  "site": "https://www.gouni.edu.ng",
+  "year": "2009"
+ },
+ {
+  "slug": "nileuniversity",
+  "name": "Nile University of Nigeria, Abuja",
+  "type": "Private",
+  "site": "https://www.nileuniversity.edu.ng/",
+  "year": "2009"
+ },
+ {
+  "slug": "oduduwauniversity",
+  "name": "Oduduwa University, Ipetumodu - Osun State",
+  "type": "Private",
+  "site": "https://www.oduduwauniversity.edu.ng",
+  "year": "2009"
+ },
+ {
+  "slug": "pauluniversity",
+  "name": "Paul University, Awka - Anambra State",
+  "type": "Private",
+  "site": "https://www.pauluniversity.edu.ng",
+  "year": "2009"
+ },
+ {
+  "slug": "rhemauniversity",
+  "name": "Rhema University, Obeama-Asa - Rivers State",
+  "type": "Private",
+  "site": "https://www.rhemauniversity.edu.ng",
+  "year": "2009"
+ },
+ {
+  "slug": "wellspringuniversity",
+  "name": "Wellspring University, Evbuobanosa - Edo State",
+  "type": "Private",
+  "site": "https://www.wellspringuniversity.net",
+  "year": "2009"
+ },
+ {
+  "slug": "adelekeuniversity",
+  "name": "Adeleke University, Ede",
+  "type": "Private",
+  "site": "https://www.adelekeuniversity.edu.ng",
+  "year": "2011"
+ },
+ {
+  "slug": "bazeuniversity",
+  "name": "Baze University",
+  "type": "Private",
+  "site": "https://www.bazeuniversity.edu.ng",
+  "year": "2011"
+ },
+ {
+  "slug": "lmu",
+  "name": "Landmark University, Omu-Aran.",
+  "type": "Private",
+  "site": "https://www.lmu.edu.ng",
+  "year": "2011"
+ },
+ {
+  "slug": "sau",
+  "name": "Glorious Vision University, Ogwa, Edo State.",
+  "type": "Private",
+  "site": "https://www.sau.edu.ng",
+  "year": "2011"
+ },
+ {
+  "slug": "elizadeuniversity",
+  "name": "Elizade University, Ilara-Mokin",
+  "type": "Private",
+  "site": "https://www.elizadeuniversity.edu.ng",
+  "year": "2012"
+ },
+ {
+  "slug": "evangeluniversity",
+  "name": "Evangel University, Akaeze",
+  "type": "Private",
+  "site": "https://www.evangeluniversity.edu.ng",
+  "year": "2012"
+ },
+ {
+  "slug": "gregoryuniversity",
+  "name": "Gregory University, Uturu",
+  "type": "Private",
+  "site": "https://www.gregoryuniversity.com",
+  "year": "2012"
+ },
+ {
+  "slug": "mcu",
+  "name": "Mcpherson University, Seriki Sotayo, Ajebo",
+  "type": "Private",
+  "site": "https://www.mcu.edu.ng",
+  "year": "2012"
+ },
+ {
+  "slug": "southwesternuniversi",
+  "name": "Southwestern University, Oku Owa",
+  "type": "Private",
+  "site": "https://www.southwesternuniversity.edu.ng",
+  "year": "2012"
+ },
+ {
+  "slug": "augustineuniversity",
+  "name": "Augustine University",
+  "type": "Private",
+  "site": "https://www.augustineuniversity.edu.ng/",
+  "year": "2015"
+ },
+ {
+  "slug": "chrislanduniversity",
+  "name": "Chrisland University",
+  "type": "Private",
+  "site": "https://www.chrislanduniversity.edu.ng",
+  "year": "2015"
+ },
+ {
+  "slug": "edwinclarkuniversity",
+  "name": "Edwin Clark University, Kaigbodo",
+  "type": "Private",
+  "site": "https://www.edwinclarkuniversity.edu.ng/",
+  "year": "2015"
+ },
+ {
+  "slug": "hallmark",
+  "name": "Hallmark University, Ijebi Itele, Ogun",
+  "type": "Private",
+  "site": "https://www.hallmark.edu.ng",
+  "year": "2015"
+ },
+ {
+  "slug": "hezekiah",
+  "name": "Hezekiah University, Umudi",
+  "type": "Private",
+  "site": "https://hezekiah.edu.ng/",
+  "year": "2015"
+ },
+ {
+  "slug": "kingsuniversity",
+  "name": "Kings University, Ode Omu",
+  "type": "Private",
+  "site": "https://www.kingsuniversity.edu.ng/",
+  "year": "2015"
+ },
+ {
+  "slug": "mciu",
+  "name": "Micheal & Cecilia Ibru University",
+  "type": "Private",
+  "site": "https://mciu.edu.ng/",
+  "year": "2015"
+ },
+ {
+  "slug": "mtu",
+  "name": "Mountain Top University",
+  "type": "Private",
+  "site": "https://www.mtu.edu.ng",
+  "year": "2015"
+ },
+ {
+  "slug": "ritmanuniversity",
+  "name": "Ritman University, Ikot Ekpene, Akwa Ibom",
+  "type": "Private",
+  "site": "https://www.ritmanuniversity.edu.ng",
+  "year": "2015"
+ },
+ {
+  "slug": "summituniversity",
+  "name": "Summit University, Offa",
+  "type": "Private",
+  "site": "https://www.summituniversity.edu.ng",
+  "year": "2015"
+ },
+ {
+  "slug": "christopheruniversit",
+  "name": "Christopher University Mowe",
+  "type": "Private",
+  "site": "https://www.christopheruniversity.edu.ng/",
+  "year": "2015"
+ },
+ {
+  "slug": "koladaisiuniversity",
+  "name": "Kola Daisi University Ibadan, Oyo State",
+  "type": "Private",
+  "site": "https://www.koladaisiuniversity.edu.ng/",
+  "year": "2016"
+ },
+ {
+  "slug": "aul",
+  "name": "Anchor University Ayobo Lagos State",
+  "type": "Private",
+  "site": "https://www.aul.edu.ng/",
+  "year": "2016"
+ },
+ {
+  "slug": "legacyuniversity",
+  "name": "Legacy University, Okija Anambra State",
+  "type": "Private",
+  "site": "https://www.legacyuniversity.edu.ng/",
+  "year": "2016"
+ },
+ {
+  "slug": "arthurjarvisuniversi",
+  "name": "Arthur Javis University Akpoyubo Cross river State",
+  "type": "Private",
+  "site": "https://www.arthurjarvisuniversity.edu.ng/",
+  "year": "2016"
+ },
+ {
+  "slug": "crownhilluniversity",
+  "name": "Ojaja University Eiyenkorin, Kwara State",
+  "type": "Private",
+  "site": "https://www.crownhilluniversity.edu.ng/",
+  "year": "2016"
+ },
+ {
+  "slug": "ccu",
+  "name": "Coal City University Enugu State",
+  "type": "Private",
+  "site": "https://www.ccu.edu.ng/",
+  "year": "2016"
+ },
+ {
+  "slug": "clifforduni",
+  "name": "Clifford University Owerrinta Abia State",
+  "type": "Private",
+  "site": "https://www.clifforduni.edu.ng/",
+  "year": "2016"
+ },
+ {
+  "slug": "spiritanuniversity",
+  "name": "Spiritan University, Nneochi Abia State",
+  "type": "Private",
+  "site": "https://www.spiritanuniversity.edu.ng",
+  "year": "2017"
+ },
+ {
+  "slug": "pcu",
+  "name": "Precious Cornerstone University, Oyo",
+  "type": "Private",
+  "site": "https://www.pcu.edu.ng",
+  "year": "2017"
+ },
+ {
+  "slug": "pums",
+  "name": "PAMO University of Medical Sciences, Portharcourt",
+  "type": "Private",
+  "site": "https://www.pums.edu.ng",
+  "year": "2017"
+ },
+ {
+  "slug": "atibauniversityo",
+  "name": "Atiba University Oyo",
+  "type": "Private",
+  "site": "",
+  "year": "2017"
+ },
+ {
+  "slug": "ekounivmed",
+  "name": "Eko University of Medical and Health Sciences Ijanikin, Lagos",
+  "type": "Private",
+  "site": "https://www.ekounivmed.edu.ng",
+  "year": "2017"
+ },
+ {
+  "slug": "sun",
+  "name": "Skyline University, Kano",
+  "type": "Private",
+  "site": "https://www.sun.edu.ng",
+  "year": "2018"
+ },
+ {
+  "slug": "gfu",
+  "name": "Greenfield University, Kaduna",
+  "type": "Private",
+  "site": "https://www.gfu.edu.ng",
+  "year": "2019"
+ },
+ {
+  "slug": "dominionuniversity",
+  "name": "Dominion University Ibadan, Oyo State",
+  "type": "Private",
+  "site": "https://www.dominionuniversity.edu.ng/",
+  "year": "2019"
+ },
+ {
+  "slug": "trinityuniversity",
+  "name": "Trinity University Ogun State",
+  "type": "Private",
+  "site": "https://www.trinityuniversity.edu.ng/",
+  "year": "2019"
+ },
+ {
+  "slug": "westlanduniversi",
+  "name": "Westland University Iwo, Osun State",
+  "type": "Private",
+  "site": "",
+  "year": "2019"
+ },
+ {
+  "slug": "tau",
+  "name": "Thomas Adewumi University, Oko-Irese, Kwara State",
+  "type": "Private",
+  "site": "https://www.tau.edu.ng/",
+  "year": "2021"
+ },
+ {
+  "slug": "havillauniversity",
+  "name": "Havilla University, Nde-Ikom, Cross River State",
+  "type": "Private",
+  "site": "https://havillauniversity.edu.ng/",
+  "year": "2021"
+ },
+ {
+  "slug": "jhu",
+  "name": "James Hope University, Lagos, Lagos State",
+  "type": "Private",
+  "site": "https://www.jhu.edu.ng",
+  "year": "2021"
+ },
+ {
+  "slug": "maaun",
+  "name": "Maryam Abacha American University of Nigeria, Kano State",
+  "type": "Private",
+  "site": "https://www.maaun.edu.ng/",
+  "year": "2021"
+ },
+ {
+  "slug": "ccuk",
+  "name": "Capital City University, Kano State",
+  "type": "Private",
+  "site": "https://www.ccuk.edu.ng/",
+  "year": "2021"
+ },
+ {
+  "slug": "miu",
+  "name": "Mewar International University, Masaka, Nasarawa State",
+  "type": "Private",
+  "site": "https://www.miu.edu.ng/",
+  "year": "2021"
+ },
+ {
+  "slug": "pru",
+  "name": "North Eastern University, Gombe",
+  "type": "Private",
+  "site": "https://pru.edu.ng/",
+  "year": "2022"
+ },
+ {
+  "slug": "nbu",
+  "name": "Nigerian British University, Asa, Abia State",
+  "type": "Private",
+  "site": "https://nbu.edu.ng/",
+  "year": "2022"
+ },
+ {
+  "slug": "nwus",
+  "name": "NorthWest University Sokoto State",
+  "type": "Private",
+  "site": "https://nwus.edu.ng/",
+  "year": "2022"
+ },
+ {
+  "slug": "fbiu",
+  "name": "Franco British International University, Kaduna State",
+  "type": "Private",
+  "site": "https://fbiu.edu.ng/",
+  "year": "2023"
+ },
+ {
+  "slug": "wigweuniversity",
+  "name": "Wigwe University, Isiokpo Rivers State",
+  "type": "Private",
+  "site": "https://www.wigweuniversity.edu.ng/",
+  "year": "2023"
+ },
+ {
+  "slug": "hust",
+  "name": "Hillside University of Science and Technology, Okemisi, Ekiti State",
+  "type": "Private",
+  "site": "https://www.hust.edu.ng",
+  "year": "2023"
+ },
+ {
+  "slug": "miva",
+  "name": "Miva Open University, Abuja FCT",
+  "type": "Private",
+  "site": "https://miva.university/",
+  "year": "2023"
+ },
+ {
+  "slug": "eranova",
+  "name": "Eranova University, Abuja",
+  "type": "Private",
+  "site": "https://eranova.edu.ng/",
+  "year": "2025"
+ },
+ {
+  "slug": "cityuniversity",
+  "name": "City University Abuja",
+  "type": "Private",
+  "site": "https://www.cityuniversity.edu.ng/",
+  "year": "2026"
+ }
+]
