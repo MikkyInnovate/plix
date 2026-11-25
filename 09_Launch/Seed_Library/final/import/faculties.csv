@@ -1,0 +1,1673 @@
+id,institution_id,name
+53b58cb6-df54-5b0f-959c-473eb677c829,bd625f76-9f15-51eb-81d1-cc7898aefab5,Faculty of Education
+2209f72b-fe65-5a79-8184-982f975d7b1c,bd625f76-9f15-51eb-81d1-cc7898aefab5,Faculty of Sustainable Agriculture and Biotechnology
+5ac51067-3f89-55a9-9842-736622ab088a,5c55d5a9-cb2e-5284-ae12-7ad36de559ce,College of Health Sciences
+eb766ea5-8b9b-58c9-bb89-675eaa28ab69,5c55d5a9-cb2e-5284-ae12-7ad36de559ce,Faculty of Agriculture
+121fc9cf-d0a6-5f38-a8d1-2406b2e59e23,5c55d5a9-cb2e-5284-ae12-7ad36de559ce,Faculty of Education
+b8b8fce6-3cd1-52d4-b3ca-d0249eae0a23,5c55d5a9-cb2e-5284-ae12-7ad36de559ce,Faculty of Engineering
+94944e9f-39bd-5e85-b675-2d59ec12d951,5c55d5a9-cb2e-5284-ae12-7ad36de559ce,Faculty of Environmental Sciences
+4b010550-250a-5057-852e-90bd58f71933,5c55d5a9-cb2e-5284-ae12-7ad36de559ce,Faculty of Life Sciences
+27e5d9db-bf7c-5cdb-9e2a-84922596946c,5c55d5a9-cb2e-5284-ae12-7ad36de559ce,Faculty of Physical Sciences
+f2393f78-3d2a-515a-890b-50c7d9980bef,044278c4-8936-5687-bae1-96b781414300,Agriculture
+c12f288b-fe50-52a3-9a2e-ea0d222ebdac,044278c4-8936-5687-bae1-96b781414300,Basic Medical Sciences
+e85320ad-fd24-54db-b541-d67dd398d485,044278c4-8936-5687-bae1-96b781414300,Biology Sciences
+078c1160-1122-5644-b6b6-0e2cf952eca2,044278c4-8936-5687-bae1-96b781414300,Computing and Cybernetic Sciences
+c65d2f9a-2924-5fae-ac77-7b32c1184c69,044278c4-8936-5687-bae1-96b781414300,Economics and Management Sciences
+70048d21-8cd9-5544-9d46-3b4eb24ad9c7,044278c4-8936-5687-bae1-96b781414300,Education
+e9f1e3d0-d9c9-598a-92a7-feaa0a2c1ebc,044278c4-8936-5687-bae1-96b781414300,Engineering
+88bbba57-e5df-5945-b363-5dcef7e9bc46,044278c4-8936-5687-bae1-96b781414300,Environmental Studies
+814f682c-9f80-5859-9ab2-dbeeea57c4b9,044278c4-8936-5687-bae1-96b781414300,Health Sciences
+4018b23c-15b4-5e3e-a1fd-e4867360bee4,044278c4-8936-5687-bae1-96b781414300,Humanities
+23a11f12-cd25-5bf6-b452-47afe3274fb9,044278c4-8936-5687-bae1-96b781414300,Law
+190839ef-27ff-55b5-9a35-399fe0380987,044278c4-8936-5687-bae1-96b781414300,Medicine
+f255432b-8246-5990-b061-9585193e9692,044278c4-8936-5687-bae1-96b781414300,Physical Science
+322443d0-c2c2-521d-8f85-0a2839c24813,044278c4-8936-5687-bae1-96b781414300,Social Sciences
+ad8c7059-3dfb-557f-bac1-3664992f4e88,456702f1-7e08-5b41-ac78-36e3dee04f7e,Engineering & Technology
+d85707d7-9397-50c2-bd6e-3966328b0fc4,456702f1-7e08-5b41-ac78-36e3dee04f7e,Environmental & Management Sciences
+6bf2e2ed-200a-5d07-9298-e2f27630da25,456702f1-7e08-5b41-ac78-36e3dee04f7e,Natural and Applied Sciences
+d0fa76f4-0deb-5a52-83fd-c63593fd69fa,7d00c27f-1a1b-556a-9d46-e0812f8b37f0,College of Medical Sciences
+dd3f1d1d-f427-5ecd-bd3f-e187b88487d1,7d00c27f-1a1b-556a-9d46-e0812f8b37f0,Computing
+4fa47e81-5752-531a-8051-5dda5508c43f,7d00c27f-1a1b-556a-9d46-e0812f8b37f0,Faculty of Agriculture & Agricultural Technology
+ad2561eb-01b7-5574-a9bd-314b89c5b3b2,7d00c27f-1a1b-556a-9d46-e0812f8b37f0,Faculty of Allied Health Sciences
+3e451931-5cfc-5edf-8a48-19c13fd2cc73,7d00c27f-1a1b-556a-9d46-e0812f8b37f0,Faculty of Basic Clinical Sciences
+4114315d-73cc-513a-90c9-24703ca1d264,7d00c27f-1a1b-556a-9d46-e0812f8b37f0,Faculty of Clinical Sciences
+3152a671-84bb-5384-a658-02607b4c9d8f,7d00c27f-1a1b-556a-9d46-e0812f8b37f0,Faculty of Engineering & Engineering Technology
+7da4785e-1585-5ee6-bff3-69339263525c,7d00c27f-1a1b-556a-9d46-e0812f8b37f0,Faculty of Environmental Technology
+c7338729-2591-5149-8730-fedf3350605a,7d00c27f-1a1b-556a-9d46-e0812f8b37f0,Faculty of Management Sciences
+81194b1c-0069-588f-acb0-11bafbdb7052,7d00c27f-1a1b-556a-9d46-e0812f8b37f0,Faculty of Science
+ee733a23-d208-5618-8669-0c16e76e30f0,7d00c27f-1a1b-556a-9d46-e0812f8b37f0,Faculty of Technology Education
+6d360357-d5dd-5785-a099-e70b9a919d9d,7d00c27f-1a1b-556a-9d46-e0812f8b37f0,Veterinary Medicine
+741c0c14-03a4-51cc-82bf-85bb53be5b56,c07ea21a-8e69-5282-b639-115dad2f4ea0,College of Medicine
+bec2644e-a34d-5b0e-b5e1-b96b1f574b37,c07ea21a-8e69-5282-b639-115dad2f4ea0,Faculty of Basic Medical Sciences
+ed9783aa-4fe2-5e1f-8d19-44d7749099f8,c07ea21a-8e69-5282-b639-115dad2f4ea0,Faculty of Education
+d1492596-1050-509c-988a-1c57a6e42e9a,c07ea21a-8e69-5282-b639-115dad2f4ea0,Faculty of Engineering & Technology
+a74036e6-e8c9-55ec-8d50-1291c7e36321,c07ea21a-8e69-5282-b639-115dad2f4ea0,Faculty of Law
+144818dc-6dba-5ce6-816c-edc11b553dfc,c07ea21a-8e69-5282-b639-115dad2f4ea0,Faculty of Medical Laboratory Science
+05b2b742-5b86-504f-ab89-d15b113d8d3b,c07ea21a-8e69-5282-b639-115dad2f4ea0,Faculty of Natural & Applied Sciences
+b5f59a82-90b0-5277-af6c-794dfed89639,c07ea21a-8e69-5282-b639-115dad2f4ea0,Faculty of Nursing Science
+a2008cbc-c067-5f77-9ef2-e8f373730ceb,c07ea21a-8e69-5282-b639-115dad2f4ea0,Faculty of Pharmaceutical Sciences
+88bab95b-06b4-567e-9a0a-bb92eda7b895,c07ea21a-8e69-5282-b639-115dad2f4ea0,Faculty of Social & Management Sciences
+82825f48-de02-5240-9a80-df0d38cea004,7051fc0a-891a-5790-89ba-54929a40634f,Faculty of Administration and Management Sciences
+f73850d4-cdfd-51ff-be17-a42566c2f24d,7051fc0a-891a-5790-89ba-54929a40634f,Faculty of Agriculture
+73c4245f-b4cd-5e84-93e3-cb38335e9b05,7051fc0a-891a-5790-89ba-54929a40634f,Faculty of Arts
+35cf3c4e-423a-5f20-a6ec-2c1403dd51b6,7051fc0a-891a-5790-89ba-54929a40634f,Faculty of Education
+d800ed87-1cd8-5e2f-9425-ddf7c044ca8d,7051fc0a-891a-5790-89ba-54929a40634f,Faculty of Environmental Sciences
+fa138b8b-ff62-5ea7-938b-f8826a94859a,7051fc0a-891a-5790-89ba-54929a40634f,Faculty of Law
+751015a1-a55e-5369-8518-eeafe7c14875,7051fc0a-891a-5790-89ba-54929a40634f,Faculty of Science and Computing
+9c6de253-fd39-5d81-a455-94f005b238f5,7051fc0a-891a-5790-89ba-54929a40634f,Faculty of Social Science Communication and Media Studies
+1433cc29-c980-5c4b-95a6-f2d1ce88fc56,09dbaa61-4787-5464-82db-dc5ce345e371,Administration and Management Sciences
+e978a562-f73f-5d1f-a38b-deed308031b7,09dbaa61-4787-5464-82db-dc5ce345e371,Agriculture
+0cb113e3-874c-5e77-8d6a-abe19f09efb5,09dbaa61-4787-5464-82db-dc5ce345e371,Arts
+3c568640-6bc7-5296-aebf-95981e71aaf4,09dbaa61-4787-5464-82db-dc5ce345e371,Computing
+bacfd7e4-1b93-506d-b377-d2d8fbce0201,09dbaa61-4787-5464-82db-dc5ce345e371,Education
+805b172d-90d2-54d3-a0cd-e6cfee24ff54,09dbaa61-4787-5464-82db-dc5ce345e371,Environmental Designs
+3963948d-d45b-57b5-8e0d-dc1ec0bff632,09dbaa61-4787-5464-82db-dc5ce345e371,Law
+0e778711-5733-5771-a08b-398bfb0aa903,09dbaa61-4787-5464-82db-dc5ce345e371,Science
+d76e2d54-488c-5209-a314-a0c6721f508a,09dbaa61-4787-5464-82db-dc5ce345e371,Social Sciences
+d129a011-e3f1-5279-98ee-aa28b44e6360,6a2faca6-ec93-57f4-9df6-331c52b97e83,College Of Medicine
+bbe9d6e5-d5d8-524a-a184-649ae260aba6,6a2faca6-ec93-57f4-9df6-331c52b97e83,College Of Pharmacy
+b8fbcde6-9a64-5f88-ba5b-3baa868ebfe1,6a2faca6-ec93-57f4-9df6-331c52b97e83,Faculty of Art
+f279f037-15b1-55ba-b882-308f0c814596,6a2faca6-ec93-57f4-9df6-331c52b97e83,Faculty of Basic Medical Science
+28259fd0-5015-58db-8776-09a527b55c10,6a2faca6-ec93-57f4-9df6-331c52b97e83,Faculty of Business and Social Science
+1a37a3ca-7175-5275-a271-c6717c995f76,6a2faca6-ec93-57f4-9df6-331c52b97e83,Faculty of Engineering
+50b47ad1-174b-5f5a-a6da-c1c66ddfb50c,6a2faca6-ec93-57f4-9df6-331c52b97e83,Faculty of Law
+01260467-0a5f-5a0d-bfbc-f5953583e39b,6a2faca6-ec93-57f4-9df6-331c52b97e83,Faculty of Science
+c0a8a10f-8665-51be-b8cc-465c766cba00,32c0338b-2be8-5a57-addd-b757767acdce,Faculty of Arts
+0e66a987-a3a7-5e50-beba-c14c9a320ce7,32c0338b-2be8-5a57-addd-b757767acdce,Faculty of Education
+55d53e91-6673-57c3-a7cd-51defafbb078,32c0338b-2be8-5a57-addd-b757767acdce,Faculty of Management and Social Sciences
+c52761c8-54fb-56ac-8c63-76034ae5df63,32c0338b-2be8-5a57-addd-b757767acdce,Faculty of Science
+b96c2a97-e050-562b-b0f8-c5d7aecbbe9f,32c0338b-2be8-5a57-addd-b757767acdce,Faculty of Vocational and Technical Education
+825e8a61-abe2-5df8-9570-3e648fff5895,8a6563a0-b534-52dd-b2fe-2d7bf16050ce,"Faculty of Accounting, Management & Social Sciences (FAMSS)"
+e4d2f709-283b-59f1-953d-8cdca7244333,8a6563a0-b534-52dd-b2fe-2d7bf16050ce,Faculty of Engineering (FEET)
+e17ab8c0-d9cb-5f2d-802f-4f91d62da1b3,8a6563a0-b534-52dd-b2fe-2d7bf16050ce,Faculty of Law (FOL)
+aae22ec8-f2b7-5d9c-b6db-28a4d27b9903,8a6563a0-b534-52dd-b2fe-2d7bf16050ce,Faculty of Maritime Studies (FMS)
+bbfc85a1-89d8-58c6-a086-95093c88180e,8a6563a0-b534-52dd-b2fe-2d7bf16050ce,Faculty of Science (FOS)
+b75db832-a295-53dc-84b6-e9e01b19767c,6d21c8fd-ff18-51ec-b4d0-5f2b6917c700,College of Engineering
+dee7eaa0-d222-5a74-aee7-423f56ff2b96,6d21c8fd-ff18-51ec-b4d0-5f2b6917c700,College of Law
+a3afb0d4-b443-59ca-9518-35752a830c97,6d21c8fd-ff18-51ec-b4d0-5f2b6917c700,College of Medicine and Health Sciences
+265341ae-357d-542f-bb37-d42ba0a18257,6d21c8fd-ff18-51ec-b4d0-5f2b6917c700,College of Pharmacy
+f99f0808-63df-535a-89cc-f9de7a74f642,6d21c8fd-ff18-51ec-b4d0-5f2b6917c700,College of Sciences
+58a6c421-694d-5b7d-a68a-23d44a8c00b0,6d21c8fd-ff18-51ec-b4d0-5f2b6917c700,College of Social and Management Sciences
+af591027-49d0-52b8-85e4-cc580c5ae777,6d21c8fd-ff18-51ec-b4d0-5f2b6917c700,Open Distance Learning
+cafeeaa9-dc78-56c1-9b9c-eb90c6b4163d,e26ae412-f665-520a-9647-7b58444671bb,Administration
+11b69921-eba5-5ade-8575-36fae44ae59a,e26ae412-f665-520a-9647-7b58444671bb,Education
+691dfe7f-7ca7-5897-9e36-4a4229bfefa6,e26ae412-f665-520a-9647-7b58444671bb,Environmental Design
+e9ca6472-aed5-51bd-8045-2f48e8eb8b3c,e26ae412-f665-520a-9647-7b58444671bb,Faculty of Agriculture
+1117191a-6aaa-5fd3-97a1-c88b365af83d,e26ae412-f665-520a-9647-7b58444671bb,Faculty of Allied Health Sciences
+e14bdd31-edf2-52b4-9e0f-8a192f163e26,e26ae412-f665-520a-9647-7b58444671bb,Faculty of Arts
+400095e6-64a8-5124-a616-ac46fca5bf3f,e26ae412-f665-520a-9647-7b58444671bb,Faculty of Education
+6f55e19e-40e1-5db0-8fbb-95bc720833fc,e26ae412-f665-520a-9647-7b58444671bb,Faculty of Engineering
+97fbcc1f-79f3-5d21-a420-4ed8a43d21f8,e26ae412-f665-520a-9647-7b58444671bb,Faculty of Environmental Design
+ad8189f5-0864-59f7-9c67-325df9a3955e,e26ae412-f665-520a-9647-7b58444671bb,Faculty of Law
+d97833fa-cbc7-5b07-ac62-9dc3ba6bdeeb,e26ae412-f665-520a-9647-7b58444671bb,Faculty of Life Sciences
+4b753cd3-bce0-5eab-bf0e-e26b9885b9ca,e26ae412-f665-520a-9647-7b58444671bb,Faculty of Pharmaceutical Sciences
+7d7ac250-52ce-587d-bc3f-b9fdf1bfbd8a,e26ae412-f665-520a-9647-7b58444671bb,Faculty of Veterinary Medicine
+8a40139a-72f1-5753-a0dd-5d0bb591ae21,e26ae412-f665-520a-9647-7b58444671bb,Management Sciences
+d84990da-07a5-5518-9399-3b3090a47c20,e26ae412-f665-520a-9647-7b58444671bb,Physical Sciences
+baa020a6-94d0-5c7e-adfa-0b1b87290c70,e26ae412-f665-520a-9647-7b58444671bb,Social Sciences
+902637c9-d0f8-51e8-9a20-b287a03945d4,8f3df519-eadf-5432-9033-1575783ca1f9,Faculty of Air Engineering
+c97fe069-52a7-53dd-8422-34adb9be1b48,8f3df519-eadf-5432-9033-1575783ca1f9,Faculty of Computing
+2a4d3133-b9db-5c2b-8150-8952dc21ceef,8f3df519-eadf-5432-9033-1575783ca1f9,Faculty of Ground & Communication Engineering
+a3af40db-b1d3-5976-86d5-d780691ad2d4,8f3df519-eadf-5432-9033-1575783ca1f9,Faculty of Sciences
+4f1a6eee-a5d5-527c-bf4f-5ddb01678289,8f3df519-eadf-5432-9033-1575783ca1f9,Faculty of Social & Management Science
+2cfe7a9d-d0b1-5b26-adb6-7fcd3df48fe2,a483ff92-7679-5fe4-a437-33ce05f32795,College of Health Sciences
+2a3c9374-4cb8-55ae-9591-a4d98fa8850b,a483ff92-7679-5fe4-a437-33ce05f32795,Faculty of Agriculture
+b40eacb0-f963-5634-aaa1-b238a178d2ee,a483ff92-7679-5fe4-a437-33ce05f32795,"Faculty of Computing, Engineering and Technology"
+02a94158-55d6-54cb-812b-88c74280b9f5,a483ff92-7679-5fe4-a437-33ce05f32795,Faculty of Education
+6d259347-33d0-5317-9257-cb912b462a78,a483ff92-7679-5fe4-a437-33ce05f32795,Faculty of Health Sciences
+9b62d70d-7b3b-5486-9cdd-676871850e1a,a483ff92-7679-5fe4-a437-33ce05f32795,Faculty of Humanities and Social Sciences
+fe701d5e-4a8f-50bd-bf49-f7398fdcaad5,a483ff92-7679-5fe4-a437-33ce05f32795,Faculty of Law
+44eacaf4-b439-5550-8e31-3c6e26e7b845,a483ff92-7679-5fe4-a437-33ce05f32795,Faculty of Management Sciences
+cbaa2b8b-62a0-5129-83d5-600867268ebf,a483ff92-7679-5fe4-a437-33ce05f32795,Faculty of Natural and Applied Sciences
+cce6df8d-a9a3-54be-8712-a4408e341caa,a483ff92-7679-5fe4-a437-33ce05f32795,Faculty of Nursing Sciences
+1132fecb-01c1-5cbc-a4b6-502e3143d23e,31883f14-49a3-5bf1-b889-56be8b6f14a4,Faculty of Arts Social and Management Science
+53a8280c-cc46-5f0d-977a-c0682815e6be,31883f14-49a3-5bf1-b889-56be8b6f14a4,Faculty of Health Sciences
+1637bd4d-9a4b-5406-b202-a3ca7f3e4111,31883f14-49a3-5bf1-b889-56be8b6f14a4,Faculty of Science & Computing
+34e3e5e8-4c3f-5fc6-a6df-3e31671b9b05,95d39123-f3f1-5ac6-bb54-1350aa730a15,Faculty of Allied Health Sciences
+e28b7532-af8a-5233-bd1e-733c10666b5b,95d39123-f3f1-5ac6-bb54-1350aa730a15,Faculty of Arts
+0734da29-6984-5b4b-a87c-2d7d74b06716,95d39123-f3f1-5ac6-bb54-1350aa730a15,Faculty of Computing
+ac1174a5-37ce-5908-9833-b9efc43c9086,95d39123-f3f1-5ac6-bb54-1350aa730a15,Faculty of Management Sciences
+ee62a7dd-6c51-5135-a63b-c19f2b147e6c,95d39123-f3f1-5ac6-bb54-1350aa730a15,Faculty of Social Sciences
+1648b180-39c8-5ee4-8ac1-a21919778d35,e9f370c5-1363-57c4-8b80-868e42c0368b,College of Allied Health Science
+db7d6c23-7e2c-5bf8-9bd2-862e874c9a27,e9f370c5-1363-57c4-8b80-868e42c0368b,College of Computing and Information Science (CIS)
+1ec81c97-a8c7-58d1-888e-8e37145a7488,e9f370c5-1363-57c4-8b80-868e42c0368b,College of Education
+d7c1a64c-5a56-51e5-a532-2d129348275e,e9f370c5-1363-57c4-8b80-868e42c0368b,College of Natural and Applied Sciences
+d3778343-03bc-52df-959c-8b361ee2688f,e9f370c5-1363-57c4-8b80-868e42c0368b,College of Social and Management Sciences
+a08f75d9-31a7-56d7-a963-4a01a9a2a3ab,e9f370c5-1363-57c4-8b80-868e42c0368b,College of humanities
+3f565aea-d355-5761-bdfb-4fa78e5f9074,96f74fc0-14a0-5d31-b8e3-cc4ef3f16d92,Faculty of Agriculture
+7e9b4135-5d3c-52c1-8e08-b8e4a60c3d77,96f74fc0-14a0-5d31-b8e3-cc4ef3f16d92,Faculty of Basic Medical Sciences
+9a986db1-2486-57f2-9e4e-11ed3bbe833c,96f74fc0-14a0-5d31-b8e3-cc4ef3f16d92,Faculty of Education
+66461348-d173-59eb-bb10-9d5d4224e885,96f74fc0-14a0-5d31-b8e3-cc4ef3f16d92,Faculty of Engineering and Technology
+c020ac7c-6e8a-54fc-bd03-2b9cf1d158ae,96f74fc0-14a0-5d31-b8e3-cc4ef3f16d92,Faculty of Humanities
+46872142-8c52-546a-a9e5-763a0ed3d2a3,96f74fc0-14a0-5d31-b8e3-cc4ef3f16d92,Faculty of Management Sciences
+37fc230f-bfdf-50ea-bd95-619bb102eba5,96f74fc0-14a0-5d31-b8e3-cc4ef3f16d92,Faculty of Physical Science
+cc28b385-f2fa-5c56-b4c9-801f1ee1c1e5,f8b27930-2de0-57e2-87fb-b717c03fb1ae,Faculty of Agriculture and Agricultural Technology
+a1f5b9ac-7edf-566d-bb11-dd4e8dd5dca3,f8b27930-2de0-57e2-87fb-b717c03fb1ae,Faculty of Computing and Mathematical Science
+65eff6e6-58d2-57bd-bc7e-0716d659f93d,f8b27930-2de0-57e2-87fb-b717c03fb1ae,Faculty of Earth and Environmental Science
+0a277bb1-844f-5049-a2d7-f6d905b7a891,f8b27930-2de0-57e2-87fb-b717c03fb1ae,Faculty of Engineering
+5624e4a3-edcb-5cee-a097-d83577a8adb4,f8b27930-2de0-57e2-87fb-b717c03fb1ae,Faculty of Science
+e274110e-712e-5e07-baf2-22c7decc12df,f8b27930-2de0-57e2-87fb-b717c03fb1ae,Faculty of Science and Technology Education
+1e4c9f71-731b-5b04-a17d-14dc0d3afe3b,ddaca828-0528-58f8-ab5c-10f94257fd70,Faculty of Arts
+cf8739c7-2320-591f-9a9a-4bb0f74133a8,ddaca828-0528-58f8-ab5c-10f94257fd70,Faculty of Education
+00f0fb21-d9f5-5df5-8413-7c214671ab32,ddaca828-0528-58f8-ab5c-10f94257fd70,Faculty of Sciences
+93a24bcd-470d-5e37-b6c0-ed77a03b3d9f,ddaca828-0528-58f8-ab5c-10f94257fd70,Faculty of Social and Management Sciences
+e7d953b8-1b38-5fc9-9367-0b49401037d4,ddaca828-0528-58f8-ab5c-10f94257fd70,Faculty of Specialised Education
+1550c2c7-8c2a-56ce-bbe8-89a1b0780120,ddaca828-0528-58f8-ab5c-10f94257fd70,Faculty of Vocational and Technology Education
+da85a6db-7aa9-55a8-a744-b6c1216dded0,8d7e3c18-c393-5cc3-ad65-ffb679efecdb,College of Medicine
+dd73ac25-0345-5fea-a884-1a011272a0a4,8d7e3c18-c393-5cc3-ad65-ffb679efecdb,Faculty of Allied Health Sciences
+7c078cb6-4a97-592f-bd4a-445615cfc38e,8d7e3c18-c393-5cc3-ad65-ffb679efecdb,Faculty of Engineering
+00e5e7ea-249d-5524-ac3b-fb0a92e4bed1,8d7e3c18-c393-5cc3-ad65-ffb679efecdb,Faculty of Law
+3d642096-cb09-5f9f-93dc-cba1d28e4231,8d7e3c18-c393-5cc3-ad65-ffb679efecdb,Faculty of Pharmacy
+55e5f6d9-228e-5fb0-8d0f-d8c7ecabc39f,8d7e3c18-c393-5cc3-ad65-ffb679efecdb,Faculty of Science and Computing
+415e1391-d40c-5623-8f31-3248281e32ca,8d7e3c18-c393-5cc3-ad65-ffb679efecdb,Faculty of Social and Management Sciences
+8e07e20c-182d-562e-a884-2af19a257985,6a0530ab-a5eb-571a-8bf7-2b06119c3bcc,Agriculture
+1cb1d75f-a856-5e67-a3d0-b2e363e60afe,6a0530ab-a5eb-571a-8bf7-2b06119c3bcc,Art
+dc2cbaad-7609-583f-8d6c-18c896e8f33c,6a0530ab-a5eb-571a-8bf7-2b06119c3bcc,Basic Sciences
+dd2fd65e-c017-584a-8fee-f7230a106e05,6a0530ab-a5eb-571a-8bf7-2b06119c3bcc,Clinical Sciences
+9707ad0e-2352-54e4-ad34-d34348137109,6a0530ab-a5eb-571a-8bf7-2b06119c3bcc,Education
+e66b5c50-b296-582d-a7a3-53b583e750d0,6a0530ab-a5eb-571a-8bf7-2b06119c3bcc,Engineering & Technology
+c99f9dcb-ff93-5edd-9e51-5a0488f53414,6a0530ab-a5eb-571a-8bf7-2b06119c3bcc,Environment Studies
+a2f679c0-9ffe-5ef9-8632-e2063b473947,6a0530ab-a5eb-571a-8bf7-2b06119c3bcc,Law
+e7eacc24-0a76-5d48-9451-a4802b8ffa34,6a0530ab-a5eb-571a-8bf7-2b06119c3bcc,Life Sciences
+25eff5e2-0001-5199-b290-add638ffaa09,6a0530ab-a5eb-571a-8bf7-2b06119c3bcc,Management Sciences
+d8d01b63-3bb5-5d3d-ac0f-7917198c5a42,6a0530ab-a5eb-571a-8bf7-2b06119c3bcc,Medical Laboratory Sciences
+11ed1a14-67bc-543d-ae1d-4f4494ebd8c8,6a0530ab-a5eb-571a-8bf7-2b06119c3bcc,Physical Sciences
+f2fe2518-8a7d-5709-b8f7-4b4a205812da,6a0530ab-a5eb-571a-8bf7-2b06119c3bcc,Social Sciences
+9e7d811f-b968-568a-8995-7a04ccadc05a,ce331e57-569f-5421-971a-877c81ba7451,College of Business
+2a9728aa-f892-5067-8908-847cc1b412d8,ce331e57-569f-5421-971a-877c81ba7451,College of Technology
+dc77404e-16be-5693-bf88-88d58f15ea37,9e1b5473-ec5c-535e-8f35-084147df1eae,School of Arts & Sciences
+c99a37bc-6ddb-5958-926f-744df485f5f2,9e1b5473-ec5c-535e-8f35-084147df1eae,School of Basic Medical & Allied Health Sciences
+2a3f6d39-efc9-592f-a790-52b26ed593a5,9e1b5473-ec5c-535e-8f35-084147df1eae,School of Business & Entrepreneurship
+51819761-f11a-55b0-b7bd-26cd26e02b87,9e1b5473-ec5c-535e-8f35-084147df1eae,School of Engineering
+bd869761-f7ac-5ea1-a1b3-1bbf2b48e90b,9e1b5473-ec5c-535e-8f35-084147df1eae,School of Information Technology & Computing
+b7ad2104-a9ae-5520-8119-a317a0617a23,9e1b5473-ec5c-535e-8f35-084147df1eae,School of Law
+04613d28-dcde-540b-b90f-dfb619c67828,720303af-1a21-5595-bcd6-543979ddefb2,Basic and Allied Medical Sciences
+8c2375c3-0263-5385-ad28-1cd0f5afd12c,720303af-1a21-5595-bcd6-543979ddefb2,Education
+870b1e5d-4821-5cb5-a1fc-866135dbd7fc,720303af-1a21-5595-bcd6-543979ddefb2,Environmental Sciences
+4b41cde6-0039-5484-b5f5-d593234bf0d0,720303af-1a21-5595-bcd6-543979ddefb2,Humanities
+8f022260-b53e-5fe8-adc8-1474d30d2d13,720303af-1a21-5595-bcd6-543979ddefb2,Law
+f207edd3-42ec-5024-9afb-01682479be69,720303af-1a21-5595-bcd6-543979ddefb2,Science
+93c9d63d-4b5f-5ba5-8d33-2d9b0b977aa5,720303af-1a21-5595-bcd6-543979ddefb2,Social and Management Sciences
+15e00322-643e-5c01-b5ca-514b684eaa88,aebb2ae5-5b35-52fd-9f07-6ddbf21a3469,Faculty of Basic Medical Sciences
+df7534a2-2236-547d-9487-f7bf4cbd88b8,aebb2ae5-5b35-52fd-9f07-6ddbf21a3469,Faculty of Law
+baf185f5-201b-5d83-a127-52e6e5ad03a5,aebb2ae5-5b35-52fd-9f07-6ddbf21a3469,Faculty of Natural and Applied Sciences
+02962d6a-9dae-5e85-9e0c-33f5d412cc50,aebb2ae5-5b35-52fd-9f07-6ddbf21a3469,Not stated on site
+822ff454-9809-5c81-a90c-04b89bdee490,728c9aba-5f4b-510e-92fc-e61637d09aa0,Agricultural Science
+172812ae-3479-521d-a7db-7e8428ce5369,728c9aba-5f4b-510e-92fc-e61637d09aa0,Allied Health Sciences
+00965e6a-4bfa-5ecc-8e0c-e726823d89e6,728c9aba-5f4b-510e-92fc-e61637d09aa0,"Arts, Social and Management Sciences"
+e4fa4ade-4c84-522d-ac3a-2b7b9c3ff098,728c9aba-5f4b-510e-92fc-e61637d09aa0,Education
+b50b50cb-727b-52ec-a19a-723dd9a46723,728c9aba-5f4b-510e-92fc-e61637d09aa0,Law
+805c0cb1-e937-5d55-a19a-fb8fa320ce28,728c9aba-5f4b-510e-92fc-e61637d09aa0,Natural and Applied Sciences
+e8ccba63-b6e6-54c3-8d6a-c256bd87146e,2d59f46f-1fd0-557b-9633-62724f2bad7b,Faculty of Allied Health Sciences
+ae2a420b-979f-5f62-9f29-33ab0d172e53,2d59f46f-1fd0-557b-9633-62724f2bad7b,Faculty of Engineering
+0a245afd-acfa-5695-90d7-6bdcaf41a129,2d59f46f-1fd0-557b-9633-62724f2bad7b,Faculty of Humanities Management and Social Sciences
+d1a38989-8c89-5e3a-99cf-fcf78293b5cf,2d59f46f-1fd0-557b-9633-62724f2bad7b,Faculty of Science
+3b7ccb73-5124-5720-93ec-35c196a0f77e,853cf5f5-c51b-5d74-a340-006c6dd21ac3,College of Medicine
+f1081683-5023-5f73-9310-1e05b31b0562,853cf5f5-c51b-5d74-a340-006c6dd21ac3,Faculty of Basic Sciences
+b8e63ab6-169b-5a4f-aea3-2b2b01aec431,853cf5f5-c51b-5d74-a340-006c6dd21ac3,Faculty of Health Science
+bab179b6-1dfc-50a2-8121-f3bc29a9c937,853cf5f5-c51b-5d74-a340-006c6dd21ac3,Faculty of Law
+02bd96aa-9e0b-54a8-95d1-86c385b4f6ad,853cf5f5-c51b-5d74-a340-006c6dd21ac3,Faculty of Social and Management Sciences
+40747b03-7499-5c4a-944e-d0b0307368cc,6a8a711b-0284-5ae3-87eb-4964b08bc0ef,Faculty of Allied Health Sciences
+435c0867-69fe-5303-b33b-a3e08f806dbe,6a8a711b-0284-5ae3-87eb-4964b08bc0ef,Faculty of Computing and Sciences
+a885ad97-2f0e-5455-9109-629825c9bf0f,6a8a711b-0284-5ae3-87eb-4964b08bc0ef,Faculty of Law
+fd185ade-6998-5c13-9c09-6e359d3dd453,6a8a711b-0284-5ae3-87eb-4964b08bc0ef,Faculty of Management and Social Sciences
+662ea16f-436d-5847-bae4-af92f6e70d52,49a77070-22f5-512b-8799-e73f97061e07,School of Basic Clinical Sciences
+82466711-58fd-5838-85ce-0b75d96bb4a3,49a77070-22f5-512b-8799-e73f97061e07,School of Basic Medical Sciences
+7a25e510-5cab-5ea7-bcc6-0d06555002d5,49a77070-22f5-512b-8799-e73f97061e07,School of Clinical Sciences
+61f5fef6-38bb-57b9-96bf-3b5b3d1cd515,49a77070-22f5-512b-8799-e73f97061e07,School of Computing and Engineering
+ca83d93f-9249-51cd-9a21-4aeb4a91e181,49a77070-22f5-512b-8799-e73f97061e07,School of Education and Humanities
+32bcfe9c-b396-5f44-9b09-9f937917cb7c,49a77070-22f5-512b-8799-e73f97061e07,School of Engineering
+0e937848-9de3-57af-a527-40e30f94e80e,49a77070-22f5-512b-8799-e73f97061e07,School of Law and Security Studies
+a0bc62be-478c-5bff-a9a2-91a46ea91e1b,49a77070-22f5-512b-8799-e73f97061e07,School of Management Sciences
+755cd27e-746c-5c7e-a40f-6c21c3c1e6ec,49a77070-22f5-512b-8799-e73f97061e07,School of Nursing Sciences
+ebcabda8-0ea9-5cc9-9d00-c9cb194c21ec,49a77070-22f5-512b-8799-e73f97061e07,School of Public and Allied Health
+64d2603f-eeb7-52ee-a0a5-fadf7473103b,49a77070-22f5-512b-8799-e73f97061e07,School of Science and Technology
+018ce98b-f551-5301-b0cd-a508522301c6,49a77070-22f5-512b-8799-e73f97061e07,Veronica Adeleke School of Social Sciences
+d6b36853-27b6-5b49-8e00-0b73369eeb0e,9cf59895-e817-59b5-9f2c-6afc03b488a7,Faculty of Basic Clinical Sciences
+c1d50b40-44c2-5f45-b850-cbd74997dd9d,9cf59895-e817-59b5-9f2c-6afc03b488a7,Faculty of Basic Medical Sciences
+a6148c93-e2ee-514e-9d57-e4d9d427c3da,9cf59895-e817-59b5-9f2c-6afc03b488a7,Faculty of Clinical Sciences
+d296e5e4-6fc4-5405-9ab5-a24eb44b9146,9cf59895-e817-59b5-9f2c-6afc03b488a7,Faculty of Dentistry
+419d5061-eeca-57ba-abf1-78d5d06e5592,9cf59895-e817-59b5-9f2c-6afc03b488a7,Faculty of Health Sciences
+1230d73a-89ec-58a0-858b-d2696d7c7df2,9cf59895-e817-59b5-9f2c-6afc03b488a7,Faculty of Pharmaceutical Sciences
+c598c137-2f23-5f9d-9a10-da4ae0b7fe1c,9cf59895-e817-59b5-9f2c-6afc03b488a7,Faculty of Science
+08de50ff-1098-5313-a0c9-a2555e478880,3ab259cd-dfd3-5112-93d0-58b546a7b8bf,Agriculture
+947e34c2-745b-52bf-aaed-cc517e87b862,3ab259cd-dfd3-5112-93d0-58b546a7b8bf,Allied Health
+872333c4-82b8-5886-9303-210ab4fd8661,3ab259cd-dfd3-5112-93d0-58b546a7b8bf,Arts & Islamic Studies
+e15cc8f4-90c6-5d78-9f4b-6c87b7451b98,3ab259cd-dfd3-5112-93d0-58b546a7b8bf,Basic Clinical
+951a8e51-aaa6-5823-b060-4db1681b9eb0,3ab259cd-dfd3-5112-93d0-58b546a7b8bf,Basic Medical
+a2770030-a2d7-52df-951b-e6eb83edb156,3ab259cd-dfd3-5112-93d0-58b546a7b8bf,Communication
+471705b4-edb3-5ef6-a128-0439dd3ca32d,3ab259cd-dfd3-5112-93d0-58b546a7b8bf,Computing
+f3ef58a8-de36-581b-98f0-b63882eca370,3ab259cd-dfd3-5112-93d0-58b546a7b8bf,Dentistry
+9d7b6a69-e77b-5a64-b166-fdccf4585a71,3ab259cd-dfd3-5112-93d0-58b546a7b8bf,Earth & Environmental
+ea4aa28d-9578-51aa-a98b-6d53bb2635cb,3ab259cd-dfd3-5112-93d0-58b546a7b8bf,Education
+96fbd783-b08e-5ef8-82ce-697f9689f650,3ab259cd-dfd3-5112-93d0-58b546a7b8bf,Engineering
+24747375-b3fa-589b-8a34-045679689bf2,3ab259cd-dfd3-5112-93d0-58b546a7b8bf,Law
+519d0e66-b038-58db-ac27-94b31194af98,3ab259cd-dfd3-5112-93d0-58b546a7b8bf,Life Sciences
+1def98f6-e1ab-5e15-bcac-e8b8cb54417a,3ab259cd-dfd3-5112-93d0-58b546a7b8bf,Pharmaceuticals
+204148d3-7f39-5c6c-92a9-36a9f014e49c,3ab259cd-dfd3-5112-93d0-58b546a7b8bf,Physical Sciences
+3d0f1166-9709-5b03-8768-d55c252f10a8,3ab259cd-dfd3-5112-93d0-58b546a7b8bf,Veterinary Medicine
+9f7a9248-baee-5f55-86e1-8c21d01d61e9,a6268e62-8ebf-577b-bcb3-b1ffc718e606,Faculty of Basic Medical Sciences
+f73798bf-d264-5219-aa6e-8563f0958bac,a6268e62-8ebf-577b-bcb3-b1ffc718e606,Faculty of Computing and Applied Sciences
+d32cdfe2-05cd-5a06-9dd6-26c465646868,a6268e62-8ebf-577b-bcb3-b1ffc718e606,Faculty of Engineering
+4a2b6520-3dcd-5bf5-a280-3bb77457bc96,a6268e62-8ebf-577b-bcb3-b1ffc718e606,Faculty of Environmental Sciences
+e62a57b1-68be-5ee0-bda6-88ffdcbe8f89,a6268e62-8ebf-577b-bcb3-b1ffc718e606,Faculty of Law and Legal Studies
+a1c32c36-55c0-56c1-a109-43b3e479d3f6,a6268e62-8ebf-577b-bcb3-b1ffc718e606,Faculty of Management and Social Sciences
+133c7a44-ff22-5262-9f41-701c4775d7a9,1e4d5dd4-1391-5ea2-b75a-f066c333b050,College of Computing
+4466deab-ce3c-5cf3-96cd-552a0f8acf8d,1e4d5dd4-1391-5ea2-b75a-f066c333b050,College of Engineering
+5baec219-30a9-5eff-aeb9-78b26864482e,1e4d5dd4-1391-5ea2-b75a-f066c333b050,College of Environmental Sciences
+e15e90aa-cf39-57a9-b96f-5945338a6a0c,1e4d5dd4-1391-5ea2-b75a-f066c333b050,"College of Food, Agricultural Science and Technology"
+6e4411cc-0cbb-5543-9eb9-827f1776cf71,1e4d5dd4-1391-5ea2-b75a-f066c333b050,College of Management Sciences
+6ae7f3ec-15da-5e08-9560-14d12547ca80,1e4d5dd4-1391-5ea2-b75a-f066c333b050,College of Natural & Applied Sciences
+f697a3d9-2e63-5806-b96d-41bc2e8f4189,32f383bc-167f-5549-9644-b5dde1ed5a0d,Agriculture
+24721bbf-2591-55f2-9176-2df30127fd05,32f383bc-167f-5549-9644-b5dde1ed5a0d,Arts & Education
+69065a08-0eb5-5c3d-b3d0-4c5939f02627,32f383bc-167f-5549-9644-b5dde1ed5a0d,College of Medicine
+6e7cf3f3-aa7e-5716-adbb-556c36a387f0,32f383bc-167f-5549-9644-b5dde1ed5a0d,Engineering
+c40de535-6212-5785-ad29-473ede2a8b6b,32f383bc-167f-5549-9644-b5dde1ed5a0d,Law
+135cfa43-afa8-5aed-8c35-8b6ef6d973a3,32f383bc-167f-5549-9644-b5dde1ed5a0d,Science
+25dc2772-f1fb-58c5-b2e3-862bdd4438fe,32f383bc-167f-5549-9644-b5dde1ed5a0d,Social & Management Sciences
+f6a96f10-e322-5fa6-abcd-83b435b3ade9,b99f80b1-db09-5c43-9ce5-fd1ce58f0a5b,Faculty of Administration
+506852bd-6ad3-5695-9bce-a105c4f4232b,b99f80b1-db09-5c43-9ce5-fd1ce58f0a5b,Faculty of Allied Health Sciences
+fb7a8b17-0258-535f-b6ba-ade849b0f2a8,b99f80b1-db09-5c43-9ce5-fd1ce58f0a5b,Faculty of Architecture
+e92a91a0-2b64-5964-8f6f-71ac35f425cc,b99f80b1-db09-5c43-9ce5-fd1ce58f0a5b,Faculty of Arts
+7910f102-b7a5-5f85-8826-d5cc1effb9c3,b99f80b1-db09-5c43-9ce5-fd1ce58f0a5b,Faculty of Basic Medical Sciences
+d528322b-83b5-56e5-85a9-e52985be3e5a,b99f80b1-db09-5c43-9ce5-fd1ce58f0a5b,Faculty of Clinical Sciences
+43fe658e-61cf-558a-b282-ee8cfd0d9afb,b99f80b1-db09-5c43-9ce5-fd1ce58f0a5b,Faculty of Computing
+b8ccc36b-17ec-506e-805b-9bddb75ca184,b99f80b1-db09-5c43-9ce5-fd1ce58f0a5b,Faculty of Education
+f5320ab8-6a44-55ba-bec2-1d28d9498e3a,b99f80b1-db09-5c43-9ce5-fd1ce58f0a5b,Faculty of Environmental Science
+2279bb13-dd31-56b7-a913-53ab66336f0a,b99f80b1-db09-5c43-9ce5-fd1ce58f0a5b,Faculty of Law
+ed61fe0b-2a05-52ae-b5cc-3c696e533afc,b99f80b1-db09-5c43-9ce5-fd1ce58f0a5b,Faculty of Media & Communication Studies
+b0b9fc30-e6b0-5da1-8fbe-91afe4f1e104,b99f80b1-db09-5c43-9ce5-fd1ce58f0a5b,Faculty of Pharmaceutical Sciences
+5e312fee-44f0-57a4-bb1e-8351d8c6d364,b99f80b1-db09-5c43-9ce5-fd1ce58f0a5b,Faculty of Science and Technology
+e13df732-b2ca-51e6-affd-9e8e01cf55ea,b99f80b1-db09-5c43-9ce5-fd1ce58f0a5b,Faculty of Social Sciences
+806d11cb-b4ec-57e3-957a-52d77531b5ea,067b461b-d922-5567-81e7-4ba6bd6d35ae,College of Agriculture Engineering and Science (COAES)
+1332709c-891b-5da3-b1cc-aac0754165cd,067b461b-d922-5567-81e7-4ba6bd6d35ae,College of Computing Studies (COCS)
+ba22d322-36b6-5157-ab44-1c52be521df0,067b461b-d922-5567-81e7-4ba6bd6d35ae,College of Environmental Sciences (COEVS)
+d266b208-7f95-5474-a3bc-a0616bee3c33,067b461b-d922-5567-81e7-4ba6bd6d35ae,College of Health Sciences (COHES)
+0fcfc84d-3b6d-5995-9bbb-032352a80c2f,067b461b-d922-5567-81e7-4ba6bd6d35ae,College of Law (COLAW)
+33774c5a-ea87-5974-9639-c645572cfe8b,067b461b-d922-5567-81e7-4ba6bd6d35ae,College of Liberal Studies (COLBS)
+3728afbe-e5b1-5385-86fe-cbed51f2e6e2,067b461b-d922-5567-81e7-4ba6bd6d35ae,College of Management and Social Sciences (COMSS)
+6338f1ba-1235-553f-9482-73802e05b96f,522fcb58-d504-5ace-9edd-590b42757e80,"College of Arts, Social and Management Sciences"
+aa8f6fea-fd0c-50b1-8fac-56c324e82dd5,522fcb58-d504-5ace-9edd-590b42757e80,College of Communications and Media Studies
+26938da1-9ca0-5e9f-86f0-8b407eaabfb4,522fcb58-d504-5ace-9edd-590b42757e80,College of Computing and Information System
+1b090c85-4dc9-5ccb-b9c2-7184619c8628,522fcb58-d504-5ace-9edd-590b42757e80,College of Education
+64d300ce-77fb-587f-9f23-115c82490271,522fcb58-d504-5ace-9edd-590b42757e80,College of Environmental Sciences and Management
+ce2e0750-0695-57a9-8a4f-4215907be87c,522fcb58-d504-5ace-9edd-590b42757e80,College of Health Sciences
+6e51cc24-805d-5bcf-b5af-ea1c4ef64f26,522fcb58-d504-5ace-9edd-590b42757e80,College of Law
+5436beb2-0fba-5312-ab9e-627543d13e98,522fcb58-d504-5ace-9edd-590b42757e80,College of Pure and Applied Sciences
+0f511aa5-8dd0-5f11-aad1-42f262352303,522fcb58-d504-5ace-9edd-590b42757e80,University-wide (no college named on site)
+67d7e751-d01f-5e63-8c3e-96b642e80843,39b18ac3-6605-5aa9-bd12-8e1e35c40799,Faculty of Allied and Medical Sciences
+a8563615-bb0b-5c3e-8959-d62cf74f738a,39b18ac3-6605-5aa9-bd12-8e1e35c40799,Faculty of Engineering
+47e10f31-7be9-5fdf-81f9-59f872f3309d,39b18ac3-6605-5aa9-bd12-8e1e35c40799,Faculty of Environmental Sciences
+aedb8a81-415c-56c3-8cfb-0ce6ac5be8e0,39b18ac3-6605-5aa9-bd12-8e1e35c40799,Faculty of Management and Social Science
+cc995951-f91c-56a4-9133-e60cfac8ec0c,39b18ac3-6605-5aa9-bd12-8e1e35c40799,Faculty of Natural Sciences
+1a2426b3-d49b-5212-8ac1-94081aeb2188,1e0f196c-6834-5a0d-8373-fb5c761be4fd,"College of Arts, Management and Social Sciences"
+e14a4b30-3515-5991-9c7c-34547b3783e3,1e0f196c-6834-5a0d-8373-fb5c761be4fd,College of Basic Medical Sciences
+8cecf38f-f651-5e6a-902b-00aeb15afcdd,1e0f196c-6834-5a0d-8373-fb5c761be4fd,College of Law
+82eec75e-5725-547a-82d5-72fb052ce3dc,1e0f196c-6834-5a0d-8373-fb5c761be4fd,College of Natural and Applied Sciences
+fa98fc2d-74c3-5aa7-b6e9-8c33316e5ed5,1e0f196c-6834-5a0d-8373-fb5c761be4fd,Faculty of Nursing Sciences
+d856d01b-13b3-586d-8995-e8b75380b230,77fc50e0-6ee8-5d26-9166-0adc87ace465,School of Allied Health Sciences
+ee5e5cd5-7cd0-55f5-9124-da86f9f8aeb0,77fc50e0-6ee8-5d26-9166-0adc87ace465,School of Business Studies
+81ea650c-1573-5983-9563-1ec09d2c599e,77fc50e0-6ee8-5d26-9166-0adc87ace465,School of Humanities
+7c348b32-743e-5ced-bbe1-3ad705ec1692,77fc50e0-6ee8-5d26-9166-0adc87ace465,School of Law
+bfe40e91-29d5-5a88-8c64-79ef9fc78cde,77fc50e0-6ee8-5d26-9166-0adc87ace465,School of Science & Technology
+379280c8-4c5c-568e-9b77-71ebb6313c5a,77fc50e0-6ee8-5d26-9166-0adc87ace465,School of Social Sciences
+c8855e4e-129c-555f-9af0-490b61042813,ae6f43bf-5a00-55c4-a187-054f88faf618,Agriculture
+528dcada-8cc1-503d-99b1-7ea85581a387,ae6f43bf-5a00-55c4-a187-054f88faf618,Arts
+78324608-8532-56ec-9746-68a8d06238da,ae6f43bf-5a00-55c4-a187-054f88faf618,Basic Clinical Sciences
+760027b2-cbe1-5222-84a1-aa0f43a44365,ae6f43bf-5a00-55c4-a187-054f88faf618,Basic Medical Sciences
+fb5afe95-343d-57c6-b8d7-1dbd6c762af6,ae6f43bf-5a00-55c4-a187-054f88faf618,Engineering
+3a5928f3-9bbf-57a1-9cbc-164929fcfb3b,9eb670d5-99d9-5215-b579-092009137a57,School of Agriculture
+3ed05fc1-42e1-5c1a-ab23-89159b83dcdf,9eb670d5-99d9-5215-b579-092009137a57,"School of Arts, Social and Management Science"
+d8b0c96b-2c1b-5746-9bd7-c820ad908949,9eb670d5-99d9-5215-b579-092009137a57,School of Health Sciences
+6e739096-2425-52b1-962b-31f9636af251,9eb670d5-99d9-5215-b579-092009137a57,School of Science & Computing
+b31088e3-ae9a-5dc5-9eb8-3b9e31fe3c0d,74b3e222-e0d7-5553-9e16-d2c73d76a5a2,Faculty of Basic Medical Science
+9f88ba78-f94a-5248-931d-8fdd2c7309ae,74b3e222-e0d7-5553-9e16-d2c73d76a5a2,Faculty of Education
+edc80f8f-0902-5af1-a8f5-ae31b55974e8,74b3e222-e0d7-5553-9e16-d2c73d76a5a2,Faculty of Humanities
+2b511e04-b8f8-55b9-b862-454a0bcec5b0,74b3e222-e0d7-5553-9e16-d2c73d76a5a2,Faculty of Law
+6ed50197-3cde-5d5a-836d-65c28cc9db38,74b3e222-e0d7-5553-9e16-d2c73d76a5a2,Faculty of Science
+f30ae5de-822a-5365-809b-3051a08a7822,74b3e222-e0d7-5553-9e16-d2c73d76a5a2,Faculty of Social and Management Sciences
+5435a3be-e576-580b-9911-2e84db1b19f7,f3b0371c-5778-50c3-b380-ee879846ab96,Faculty Of Education
+c3537ac2-e7c3-5039-aa8f-4fe64aa2ba7c,f3b0371c-5778-50c3-b380-ee879846ab96,Faculty of Arts Social & Management Sciences
+a0ad61b6-b4a8-551c-8c4d-874d25639a21,f3b0371c-5778-50c3-b380-ee879846ab96,Faculty of Health Sciences
+dc90c9f7-a3ac-50d9-b302-5354fd3f5c9f,b76e72c0-f23a-5403-891a-afd1a3854ec9,Agriculture
+b8aa4453-9329-521d-a6cd-febf3d799df9,b76e72c0-f23a-5403-891a-afd1a3854ec9,Basic Medical and Health Sciences
+12d24057-9c5b-5c62-9172-0404c9676e36,b76e72c0-f23a-5403-891a-afd1a3854ec9,Computing and Informatics
+01c4f35b-d703-5a42-a731-75b003559ea5,b76e72c0-f23a-5403-891a-afd1a3854ec9,Engineering
+8ab3fb13-c61d-502a-8a79-5a263137c946,b76e72c0-f23a-5403-891a-afd1a3854ec9,Environmental Science
+04ca2634-05e4-5f03-883e-90915ee410a0,b76e72c0-f23a-5403-891a-afd1a3854ec9,Law
+318e9507-7827-5108-8576-a79ee8392edb,b76e72c0-f23a-5403-891a-afd1a3854ec9,Management Science
+851e0aeb-d8b2-5098-8ccf-a37b80cd32c1,b76e72c0-f23a-5403-891a-afd1a3854ec9,Science
+30514f0f-9934-5bff-b176-9b06961b0ccd,b76e72c0-f23a-5403-891a-afd1a3854ec9,Technology Education
+4ec0c183-0d8b-5b41-85dc-354a8f5cba63,9b9191a7-0429-5a36-b2b9-476fa445badd,Faculty of Climate Smart Agriculture
+0071eda4-db8e-52a6-b83b-6fe632ce29cb,9b9191a7-0429-5a36-b2b9-476fa445badd,Faculty of Computing and Engineering
+458bc2a8-a1a5-5f55-9ef7-26cd41f656d7,9b9191a7-0429-5a36-b2b9-476fa445badd,Faculty of Health Sciences
+afbffdb8-16d9-5299-809c-c94802eea3b6,9b9191a7-0429-5a36-b2b9-476fa445badd,Faculty of Law
+83054225-34ed-5f48-9bdc-dc751cc963f9,9b9191a7-0429-5a36-b2b9-476fa445badd,Faculty of Management and Social Sciences
+b779e704-98f7-58cc-becb-b60b12afeb05,edf4f518-c22c-57a3-8ea9-0aeee430489c,Engineering (College)
+9395720a-1a42-5b88-bc75-51ea02d63015,edf4f518-c22c-57a3-8ea9-0aeee430489c,Leadership Development Studies (College)
+f352e5a8-b03e-5ab0-a245-0bdc476488c2,edf4f518-c22c-57a3-8ea9-0aeee430489c,Management and Social Sciences (College)
+aa04240c-aeed-5863-bc0b-71802f6ca06a,edf4f518-c22c-57a3-8ea9-0aeee430489c,Science and Technology (College)
+54a207fd-151a-5aa4-9d98-d4d2ad2eccc5,922ee0ac-88b1-54ca-8555-549489705e51,College of Arts and Communication Studies
+452d7d19-7afd-552e-accd-16b95965604f,922ee0ac-88b1-54ca-8555-549489705e51,College of Business and Social Sciences
+d348b163-4d1a-5603-b538-4ffc59d5c7b6,922ee0ac-88b1-54ca-8555-549489705e51,College of Natural and Applied Sciences
+64f434f6-fd90-5c35-a653-1ec750391b26,1efd9e53-8d39-5686-880b-22e333c97e52,Bola Ajibola College of Law
+7eb712b9-6a66-57b1-aaf5-8bb8ef96cbf4,1efd9e53-8d39-5686-880b-22e333c97e52,"College of Arts, Social and Management Sciences"
+20caa574-c895-57f4-ac77-49fb48deedc9,1efd9e53-8d39-5686-880b-22e333c97e52,College of Environmental Sciences
+211f1c45-33c1-5726-a7e2-f57b61eb9e5d,1efd9e53-8d39-5686-880b-22e333c97e52,College of Health Sciences
+14226902-7198-5a3b-bba2-dba70a8df9cf,1efd9e53-8d39-5686-880b-22e333c97e52,College of Information and Communication Technology
+ace9084f-7429-562e-abb0-2c1686c14803,1efd9e53-8d39-5686-880b-22e333c97e52,College of Natural and Applied Sciences
+7c1bfb69-1256-5433-a484-2b8fec92ea5f,37541994-820f-5335-ba52-91c525845e2b,Centre for General & Entrepreneurial Studies
+972f2d12-da9d-5ad6-b977-6464d52e760e,37541994-820f-5335-ba52-91c525845e2b,College of Medicine
+d5f5e538-5434-5d53-a5cc-7a41161ab597,37541994-820f-5335-ba52-91c525845e2b,Faculty of Allied Health Sciences
+4ece0a60-bd7a-52f7-8dab-13cd9aeaeb0d,37541994-820f-5335-ba52-91c525845e2b,Faculty of Basic Medical Sciences
+e483dd24-97d7-525c-b13d-5e4fa1b3d1f5,37541994-820f-5335-ba52-91c525845e2b,Faculty of Dentistry
+2a9d95a9-b5e8-581b-bbc1-132f0b6cbaad,37541994-820f-5335-ba52-91c525845e2b,Faculty of Health Sciences & Technology
+920cf91d-6044-5036-b1b8-6b66f14d384a,37541994-820f-5335-ba52-91c525845e2b,Faculty of Natural Sciences
+51c01586-a554-5173-bf9e-7a6e6cb959a9,37541994-820f-5335-ba52-91c525845e2b,Faculty of Pharmaceutical Sciences
+63cbf624-faaa-5ca9-82d0-569849fe69fb,41e6cde0-6542-5849-924b-371a7772846b,Agriculture
+c1a9f304-8926-5d2a-80a2-e82b42bb21a8,41e6cde0-6542-5849-924b-371a7772846b,Arts
+374f1884-32b1-5298-9fb4-a85dd753e9a2,41e6cde0-6542-5849-924b-371a7772846b,Basic Clinical Sciences
+1c2b56ce-3546-56c1-b01b-3fe53dac0a39,41e6cde0-6542-5849-924b-371a7772846b,Basic Medical Sciences
+2b89d2f5-9fde-5bf2-8ffd-fa6a1b4ebdf3,41e6cde0-6542-5849-924b-371a7772846b,Clinical Medicine
+0a3d70b5-c5f1-5199-a369-912352a2e427,41e6cde0-6542-5849-924b-371a7772846b,Communication and Media Studies
+1c53cb89-69ce-5351-920a-aca2d90b49be,41e6cde0-6542-5849-924b-371a7772846b,Computing
+f8a9bd8a-2130-5b9f-8d79-2ccf7c12cb41,41e6cde0-6542-5849-924b-371a7772846b,Dentistry
+7f31c556-d671-59a9-8689-786119bfc4f2,41e6cde0-6542-5849-924b-371a7772846b,Education
+ae615f79-681d-5d7a-9e6b-1dc0ea5377ab,41e6cde0-6542-5849-924b-371a7772846b,Engineering
+d83b8073-7688-5034-b0c9-a1a820ab1fd9,41e6cde0-6542-5849-924b-371a7772846b,Environmental Science
+44b9f31e-90d6-5898-bddf-6232111ca7cd,41e6cde0-6542-5849-924b-371a7772846b,Law
+6b1aa4b8-162f-5494-8efb-1779e2580ecd,41e6cde0-6542-5849-924b-371a7772846b,Management Sciences
+7dc7c84b-d727-53b0-9668-9575bec62b7b,41e6cde0-6542-5849-924b-371a7772846b,Pharmacy
+733788c5-4bd3-5d3c-a8fd-6ab3ef3b9926,41e6cde0-6542-5849-924b-371a7772846b,Sciences
+32dc6036-6ad6-57f7-9676-4c5caf3e9ea6,41e6cde0-6542-5849-924b-371a7772846b,Social Sciences
+f7b59f3f-09e8-5977-98cb-0fd4043e9671,c3e32d66-3ef3-5b88-99e7-a42d0bb5af18,Faculty of Agriculture
+aae3134b-d842-5721-9a5a-1d5e9de21a67,c3e32d66-3ef3-5b88-99e7-a42d0bb5af18,Faculty of Allied Medical Sciences
+bdac0242-eeac-50b3-b7a0-93fe63bafc79,c3e32d66-3ef3-5b88-99e7-a42d0bb5af18,Faculty of Arts
+b734cfb8-0d4b-5544-bf9e-a583cd2a6dae,c3e32d66-3ef3-5b88-99e7-a42d0bb5af18,Faculty of Computing
+e877cb34-2d9c-5bfa-9c9c-3d1f536c7641,c3e32d66-3ef3-5b88-99e7-a42d0bb5af18,Faculty of Environmental Sciences
+6bcde866-935e-5726-895f-80e19c03aec7,c3e32d66-3ef3-5b88-99e7-a42d0bb5af18,Faculty of Law
+f1a5d85a-b416-541c-a441-19477fb0c135,c3e32d66-3ef3-5b88-99e7-a42d0bb5af18,Faculty of Management Sciences
+2a44e2ae-4fbd-575e-b77a-9d691cc0c932,c3e32d66-3ef3-5b88-99e7-a42d0bb5af18,Faculty of Science
+22e32fa2-7d8f-535c-869b-fc24ba945771,c3e32d66-3ef3-5b88-99e7-a42d0bb5af18,Faculty of Social Sciences
+781cb4fb-fd55-5941-861a-8423aedb7f98,db2c4a88-ac95-5777-ab3f-51dcd608d540,Faculty of Allied Health Sciences
+f34bf28e-c616-574f-81d2-44b101467b66,db2c4a88-ac95-5777-ab3f-51dcd608d540,Faculty of Arts Social and Management Sciences
+cb028a3f-b1a2-5d30-b778-588e432c387c,db2c4a88-ac95-5777-ab3f-51dcd608d540,Faculty of Computing and Applied Sciences
+51e8db7a-df18-526d-8804-7ef16fb15338,f80dcd57-a2e3-572f-bace-3e1de4029f40,Faculty of Agricultural and Natural Resource Mgt
+dc960931-5c59-5066-95a5-4b2c3e241487,f80dcd57-a2e3-572f-bace-3e1de4029f40,Faculty of Basic Medical Sciences
+2a6e6b5f-fb42-5457-a19f-619751ee853e,f80dcd57-a2e3-572f-bace-3e1de4029f40,Faculty of Clinical Medicine
+713741bf-51ae-5feb-bb81-cc50115f2f42,f80dcd57-a2e3-572f-bace-3e1de4029f40,Faculty of Education
+14e0c5a5-8590-5ab9-8785-924c0e166543,f80dcd57-a2e3-572f-bace-3e1de4029f40,Faculty of Engineering
+c129cb15-980b-5ea1-a5a7-a614c670eee1,f80dcd57-a2e3-572f-bace-3e1de4029f40,Faculty of Health Science and Technology
+96c5c1b7-4c75-54bb-8b75-cb8300c1dc6f,f80dcd57-a2e3-572f-bace-3e1de4029f40,Faculty of Law
+7d62ade0-9fbd-5319-aa7c-28f7fe83a0e9,f80dcd57-a2e3-572f-bace-3e1de4029f40,Faculty of Management Sciences
+fbb07279-8c59-5b18-84b7-1cfd47119787,f80dcd57-a2e3-572f-bace-3e1de4029f40,Faculty of Science
+958c6d3a-bfbe-5ebf-82f2-0b9eca870325,f80dcd57-a2e3-572f-bace-3e1de4029f40,Faculty of Social Sciences and Humanities
+1526aedf-d731-5096-87fa-6632badd2e65,1311470d-937a-5cbc-ba40-86cdc17a5e5f,Faculty of Applied Health Sciences
+e6d5296a-691a-50dc-9940-844da56e3959,1311470d-937a-5cbc-ba40-86cdc17a5e5f,Faculty of Arts and Communication
+c21a59b9-a8cb-56d9-a5de-f5e9e2e2902c,1311470d-937a-5cbc-ba40-86cdc17a5e5f,Faculty of Basic Medical Sciences
+60bdcc9c-57d1-5ee9-af5f-4ecf2f9c83f3,1311470d-937a-5cbc-ba40-86cdc17a5e5f,Faculty of Clinical Science
+96116873-667b-534a-8a67-32676e5fceea,1311470d-937a-5cbc-ba40-86cdc17a5e5f,Faculty of Engineering
+4d1d3c9f-a264-510b-990a-f36b476a378c,1311470d-937a-5cbc-ba40-86cdc17a5e5f,Faculty of Law
+90357ac3-3a12-5f86-bcc7-9ad35badc672,1311470d-937a-5cbc-ba40-86cdc17a5e5f,Faculty of Management and Social Sciences
+7d9677b5-83ed-5e2a-b864-03ef082ee657,1311470d-937a-5cbc-ba40-86cdc17a5e5f,Faculty of Science
+6fd349d2-10a1-596d-b7fc-0f0321d43996,dc6443a2-d440-5383-9e84-8f7cceceb775,Faculty of Allied Health Sciences
+fb3dc23c-daf9-5b10-b01b-fd91b4b3bab3,dc6443a2-d440-5383-9e84-8f7cceceb775,Faculty of Computing Science
+5f8bcc96-9494-5635-b479-18c0d96b0465,dc6443a2-d440-5383-9e84-8f7cceceb775,Faculty of Management & Social Sciences
+f77556fb-b834-53ba-a881-10e52a6e1b43,5eccec11-f78b-54b7-8faf-f02fcca50264,Faculty of Agricultural Sciences
+08b26403-846c-523f-a1c8-7f2556a3a42d,5eccec11-f78b-54b7-8faf-f02fcca50264,Faculty of Basic Medical Sciences
+0f1ccc88-61ad-58df-be5d-42e62c4ba2f1,5eccec11-f78b-54b7-8faf-f02fcca50264,"Faculty of Humanities, Social and Mgt Sciences"
+f645c42c-0400-5a29-bdb7-c02423379f6b,5eccec11-f78b-54b7-8faf-f02fcca50264,Faculty of Law
+b1009655-50a6-58c8-8a83-a892798fe73c,5eccec11-f78b-54b7-8faf-f02fcca50264,Faculty of Science
+f2c4a47f-607b-548e-8457-3038d4131dd8,42ca6c0f-9515-5a1d-9b2e-82390ecd8624,College of Medicine
+28d29bba-1564-51bf-95c9-1a7c3355e332,42ca6c0f-9515-5a1d-9b2e-82390ecd8624,Faculty of Agricultural Sciences
+e90daf9a-16ee-5f28-9153-32b9b4ebd8cc,42ca6c0f-9515-5a1d-9b2e-82390ecd8624,Faculty of Arts
+1db7ca5c-63a6-5f80-a3d2-244d84fef4c0,42ca6c0f-9515-5a1d-9b2e-82390ecd8624,Faculty of Education
+fb03d271-03c0-5ecc-9ef3-5a4064d239c7,42ca6c0f-9515-5a1d-9b2e-82390ecd8624,Faculty of Engineering
+5a0cb60f-c9a0-5101-865b-05b858281094,42ca6c0f-9515-5a1d-9b2e-82390ecd8624,Faculty of Law
+cd23b193-0190-52bf-959c-1a27f78f80ce,42ca6c0f-9515-5a1d-9b2e-82390ecd8624,Faculty of Life Sciences
+19b9e97b-0725-53a6-92a8-bedd12653366,42ca6c0f-9515-5a1d-9b2e-82390ecd8624,Faculty of Management Sciences
+d5c75900-074c-5ceb-b2c8-565dc496e36d,42ca6c0f-9515-5a1d-9b2e-82390ecd8624,Faculty of Multidisciplinary Studies
+8970d0c4-3306-5c77-998e-faecf9fb9bba,42ca6c0f-9515-5a1d-9b2e-82390ecd8624,Faculty of Pharmacy
+2fa54e86-868c-5449-b6da-bbcc4ece7724,42ca6c0f-9515-5a1d-9b2e-82390ecd8624,Faculty of Physical Sciences
+7bd2077a-16d7-5a19-9fef-3dd5a3378064,42ca6c0f-9515-5a1d-9b2e-82390ecd8624,Faculty of Social Sciences
+e64574ea-f9a3-57b2-85ce-a5f22d203f42,dcfde16b-f495-5835-be74-3de426f0b6a8,Faculty of Basic Medical Sciences
+ec780af9-7ec0-5678-8c79-73d697d47207,dcfde16b-f495-5835-be74-3de426f0b6a8,Faculty of Clinical Sciences
+edcb3ee2-d11d-5c7f-b2a6-502e0f403486,be6de398-473a-56dd-a81c-cbaa1c312b05,Law
+514391e5-e15b-5cb9-8e26-eee7055de93b,be6de398-473a-56dd-a81c-cbaa1c312b05,Management and Social Sciences
+b7d1a92c-52cc-58f0-8145-464610ac9d03,be6de398-473a-56dd-a81c-cbaa1c312b05,Natural and Applied Sciences
+819ba42e-7cb7-5812-bcd0-168adb81595c,e714dfc2-9ccd-55b0-a64c-bf2592b42820,Arts Education
+03b16057-3d01-549f-9807-8d81307e81ee,e714dfc2-9ccd-55b0-a64c-bf2592b42820,Science Education
+f85cdca6-1a95-5307-b9c6-0efd26b4d9e6,e714dfc2-9ccd-55b0-a64c-bf2592b42820,Social Science Education
+a665be6e-e53a-5388-87ef-a855343d55aa,e714dfc2-9ccd-55b0-a64c-bf2592b42820,Specialised and Professional Education
+0a134953-f2b5-5744-8d56-87b8a94461db,e714dfc2-9ccd-55b0-a64c-bf2592b42820,"Vocational, Innovation and Engineering Education"
+c1d5a9cc-ff51-5126-ac17-c42dedc2103a,6a9d44d4-687d-58b8-99b6-111c817dcd6e,Faculty of Agricultural and Natural Resources Management
+a4e9bb28-37af-57ba-b384-e2e380dc7620,6a9d44d4-687d-58b8-99b6-111c817dcd6e,Faculty of Allied Health Sciences
+2d1080fe-d651-5de9-96a5-cc274e653aaf,6a9d44d4-687d-58b8-99b6-111c817dcd6e,Faculty of Allied Medical Sciences
+d32b66cf-aaa7-554e-9e89-c63df3e62db7,6a9d44d4-687d-58b8-99b6-111c817dcd6e,Faculty of Applied Basic Medicine
+cd3de759-6e75-5ce4-b365-a78bd1ff4279,6a9d44d4-687d-58b8-99b6-111c817dcd6e,Faculty of Applied Biological Sciences
+2999fb5b-47a3-546e-a680-13b98e142145,6a9d44d4-687d-58b8-99b6-111c817dcd6e,Faculty of Applied Physical Sciences
+75d98457-f74c-5ccf-9da0-d822e412230c,6a9d44d4-687d-58b8-99b6-111c817dcd6e,Faculty of Basic Medical Sciences
+75894b4a-16b9-55d4-b6a9-5c5f941171b3,6a9d44d4-687d-58b8-99b6-111c817dcd6e,Faculty of Clinical Medicine
+9b564a6b-b1c3-501c-a55f-1b320b5e161d,6a9d44d4-687d-58b8-99b6-111c817dcd6e,Faculty of Education
+49cf2335-e1c3-5274-b6f7-30ef5bae2afe,6a9d44d4-687d-58b8-99b6-111c817dcd6e,Faculty of Engineering
+73fcdb25-b05b-5be5-8312-4577a628bcc3,6a9d44d4-687d-58b8-99b6-111c817dcd6e,Faculty of Environmental Sciences
+eebf682c-22ab-50e2-b469-05eedaa2e042,6a9d44d4-687d-58b8-99b6-111c817dcd6e,Faculty of Health Sciences
+68be9967-e827-5073-a37a-74e440444546,6a9d44d4-687d-58b8-99b6-111c817dcd6e,Faculty of Law
+638da0ee-6705-5f2c-b309-c5fa05124394,6a9d44d4-687d-58b8-99b6-111c817dcd6e,Faculty of Management Sciences
+ff2f5071-6391-59e8-9b30-ba1f9f76a7a2,6a9d44d4-687d-58b8-99b6-111c817dcd6e,Faculty of Pharmaceutical Sciences
+ac4ffef9-4249-5750-8614-77dfcb28092f,6a9d44d4-687d-58b8-99b6-111c817dcd6e,Faculty of Social Sciences and Humanities
+8027c5ba-5ee5-5d4f-aa14-fe8ace0b3ad2,51fb7edd-66eb-5d89-bc95-565086bf0548,Faculty of Computing
+bf1b52d2-75f9-54c3-b0de-7b403674f105,51fb7edd-66eb-5d89-bc95-565086bf0548,Faculty of Management and Social Sciences
+9ea60452-50da-51c9-8b2c-545d0638cbb1,51fb7edd-66eb-5d89-bc95-565086bf0548,Not assigned on site
+c810d4d6-2899-5ea3-b50d-4e7867aa2c47,b39b3a4e-d777-5752-b9a4-ac00a88849eb,College of Arts and Social Sciences
+47b92dd5-6fc4-548b-a635-0c1d3a577bd7,b39b3a4e-d777-5752-b9a4-ac00a88849eb,College of Health Sciences
+bbddb4a4-2224-503c-89c6-a9f67dd4fe33,b39b3a4e-d777-5752-b9a4-ac00a88849eb,College of Management Science
+07a633f7-9d1b-57d0-be5d-d895e5ddd7b5,b39b3a4e-d777-5752-b9a4-ac00a88849eb,College of Science
+a42e36db-9e87-5bc9-a152-66df668465eb,ea337f2f-e51f-5ba6-8be8-17a0c8791bdc,College of Health Sciences
+a40126f6-4d63-5ab2-8d18-3f943f315409,ea337f2f-e51f-5ba6-8be8-17a0c8791bdc,Faculty of Arts
+8a1139a5-1d0f-57d6-bb04-3108fe0dd365,ea337f2f-e51f-5ba6-8be8-17a0c8791bdc,"Faculty of Arts, Social and Management Sciences"
+3c466cab-f505-56d7-9c55-632f6f078bdc,ea337f2f-e51f-5ba6-8be8-17a0c8791bdc,Faculty of Education
+97820307-9c12-55e4-b171-4b75dfed8016,ea337f2f-e51f-5ba6-8be8-17a0c8791bdc,Faculty of Environmental Sciences
+3d0d454a-320b-56b2-b753-f45630beecb5,ea337f2f-e51f-5ba6-8be8-17a0c8791bdc,Faculty of Law
+3d7e419d-f0c8-55e5-be65-0e3852cf481d,ea337f2f-e51f-5ba6-8be8-17a0c8791bdc,Faculty of Sciences
+7a6ffac1-9a4e-52bc-afca-c4e88286b693,ea337f2f-e51f-5ba6-8be8-17a0c8791bdc,Faculty of Social and Management Sciences
+9b16b45d-ad62-509a-827d-dfd8b80f5169,ea337f2f-e51f-5ba6-8be8-17a0c8791bdc,School of Basic Studies
+430f4a99-3320-542d-abab-889393b881bc,f1b370d2-3897-55f0-b6db-5c990df385b6,College of Medical Sciences
+6aec33cc-d582-5fc6-9567-483282ef0086,f1b370d2-3897-55f0-b6db-5c990df385b6,Faculty of Agriculture
+b48ea00c-7c4d-5ad9-a1e1-b6fb329b393e,f1b370d2-3897-55f0-b6db-5c990df385b6,Faculty of Arts and Social Sciences
+f52e9c97-0453-557d-ba39-220446131121,f1b370d2-3897-55f0-b6db-5c990df385b6,Faculty of Basic Medical Sciences
+285866b3-efc4-5ea5-9b84-178d9fa47879,f1b370d2-3897-55f0-b6db-5c990df385b6,Faculty of Clinical Sciences
+d19619cd-bef1-5dc6-9743-2226b7c8d5f8,f1b370d2-3897-55f0-b6db-5c990df385b6,Faculty of Computing
+6ffe6a47-a59a-57bd-9cd4-bcf994fd1a8a,f1b370d2-3897-55f0-b6db-5c990df385b6,Faculty of Education
+6070ea4c-16b5-5071-83ac-c8437b90ae2d,f1b370d2-3897-55f0-b6db-5c990df385b6,Faculty of Life Sciences
+9126db4d-2396-5990-9764-0e27b5aff263,f1b370d2-3897-55f0-b6db-5c990df385b6,Faculty of Management Sciences
+623f4bc6-206e-5224-bd05-407485dce1af,f1b370d2-3897-55f0-b6db-5c990df385b6,Faculty of Physical Sciences
+8ba3d9e8-4be4-54b4-afe5-b07da43d4dd1,fd0bc70c-1f03-5cdf-9b93-95fad11d0300,Faculty of Agriculture
+2929cac3-393f-5ed0-9c12-a36b5f0b708a,fd0bc70c-1f03-5cdf-9b93-95fad11d0300,Faculty of Arts
+ff05e034-991b-597a-9672-b38dfd26cf56,fd0bc70c-1f03-5cdf-9b93-95fad11d0300,Faculty of Basic Medical Sciences
+110411aa-76c2-5dfa-8704-5ce31019c7c7,fd0bc70c-1f03-5cdf-9b93-95fad11d0300,Faculty of Computing
+30316a55-de07-5cfb-b8ad-c31beca7cfcf,fd0bc70c-1f03-5cdf-9b93-95fad11d0300,Faculty of Earths
+9f68240e-9e2b-59ef-8885-00536339f9de,fd0bc70c-1f03-5cdf-9b93-95fad11d0300,Faculty of Education
+1614a5fb-0cd5-5f5a-904e-b343f9981673,fd0bc70c-1f03-5cdf-9b93-95fad11d0300,Faculty of Engineering
+548dc21c-2e9b-5749-9f1f-d889ee209793,fd0bc70c-1f03-5cdf-9b93-95fad11d0300,Faculty of Health Science Technology
+26b292cc-76c5-5510-9968-0f2809f0ff38,fd0bc70c-1f03-5cdf-9b93-95fad11d0300,Faculty of Law
+967e9803-64e4-596f-b5a0-386a8828d7b8,fd0bc70c-1f03-5cdf-9b93-95fad11d0300,Faculty of Life Sciences
+66210069-88fc-5ab0-9691-1d64ab889bd1,fd0bc70c-1f03-5cdf-9b93-95fad11d0300,Faculty of Managements
+d5977385-1c3a-5b6e-a9cd-3f4fcc196a32,fd0bc70c-1f03-5cdf-9b93-95fad11d0300,Faculty of Nursing
+12efd702-5b35-5b2b-a108-9c7cf3afaa76,fd0bc70c-1f03-5cdf-9b93-95fad11d0300,Faculty of Physical Science
+29218331-f2c7-5917-ab94-6ecf3b87e815,fd0bc70c-1f03-5cdf-9b93-95fad11d0300,Faculty of Renewable Natural Resources
+118fbf51-a330-5f65-8b0a-9334c9334359,fd0bc70c-1f03-5cdf-9b93-95fad11d0300,Faculty of Social Science
+8a280802-5e05-54a7-9a8a-7174f814950b,a259c8d2-acf2-5bdb-a044-1ce35691df19,Faculty of Arts
+1b6d7d8f-d451-5d26-bd32-cc777de2d3a2,a259c8d2-acf2-5bdb-a044-1ce35691df19,Faculty of Science
+0acac4f6-7f89-5f3e-a134-ef7a6f4a0a62,a259c8d2-acf2-5bdb-a044-1ce35691df19,Not stated on site
+8a64e737-090e-52be-91f8-b2eb039633a1,7f91d92e-47b4-5c79-a05a-bfdf76222598,Education
+b1e48a36-f40a-5580-9fe5-514835e1f2c3,7f91d92e-47b4-5c79-a05a-bfdf76222598,Humanities
+9c754fe7-c76e-5053-af68-a91d11425e4a,7f91d92e-47b4-5c79-a05a-bfdf76222598,Management and Social Sciences
+25689f51-6656-5983-b6f3-ecdc5e01bedb,7f91d92e-47b4-5c79-a05a-bfdf76222598,Sciences
+f86fb3e9-6df6-5db6-800d-b33cc981717f,a00841ad-9814-5535-a977-c53c5f19f36a,Agricultural Science
+99a2df2c-92c3-5212-9f62-98855508812f,a00841ad-9814-5535-a977-c53c5f19f36a,Allied Health Sciences
+bc09a09f-6953-50d6-9031-3f74f5fc9c6f,a00841ad-9814-5535-a977-c53c5f19f36a,Arts
+5f5d82ac-5423-5f0a-a657-340b1ce2817f,a00841ad-9814-5535-a977-c53c5f19f36a,Basic Clinical Sciences
+4687302f-d042-50d2-a8bc-d903f56e2a4a,a00841ad-9814-5535-a977-c53c5f19f36a,Basic Medical Sciences
+3d245683-eb9f-5e35-ac6b-5c347786195b,a00841ad-9814-5535-a977-c53c5f19f36a,Clinical Sciences
+0f97e76c-1bfe-5629-928c-c7bddc33ae01,a00841ad-9814-5535-a977-c53c5f19f36a,Communication and Media Studies
+3809339d-3145-573a-9c09-23f0c08ed262,a00841ad-9814-5535-a977-c53c5f19f36a,Computing
+a37448fc-ff61-5ced-bfd5-c0c03a054282,a00841ad-9814-5535-a977-c53c5f19f36a,Education
+df21aee1-f6ea-53f0-a3ed-6f9a81cfe5f9,a00841ad-9814-5535-a977-c53c5f19f36a,Engineering and Technology
+2a205246-189c-598f-a1df-48dcf57baed0,a00841ad-9814-5535-a977-c53c5f19f36a,Environmental Sciences
+1485c23a-311a-59e4-8b28-f87933a97935,a00841ad-9814-5535-a977-c53c5f19f36a,Law
+e05db46d-e6a9-54fc-a0d4-cd05e2fe9089,a00841ad-9814-5535-a977-c53c5f19f36a,Life Sciences
+ffbac563-6949-596c-8db4-95e9a081bbcd,a00841ad-9814-5535-a977-c53c5f19f36a,Management Sciences
+f63acaba-d4a7-57cf-b747-c3c43256385b,a00841ad-9814-5535-a977-c53c5f19f36a,Pharmaceutical Sciences
+a9a3484f-f2ec-59ee-828f-9cec6c931866,a00841ad-9814-5535-a977-c53c5f19f36a,Physical Sciences
+8f38409a-d771-5cff-a210-74b5e9feb918,a00841ad-9814-5535-a977-c53c5f19f36a,Social Science
+366db9c3-0fb0-5289-84ad-2d30bf3b1b7d,e406a51d-ef4b-518c-b43f-4214ba799c15,Faculty of Medical Science
+7501a876-50d3-5d66-8aeb-53de5234fdc7,e406a51d-ef4b-518c-b43f-4214ba799c15,Faculty of Science
+e887fb2f-93e9-503e-8b2a-eb04a3b62fc4,32287221-e88c-5b69-8842-23440e43ba10,Faculty of Agriculture
+0bdbdef6-1040-59c8-879b-1067af80cbb6,32287221-e88c-5b69-8842-23440e43ba10,Faculty of Arts
+be93c53d-a75e-5d6a-b512-64a8a9e006fb,32287221-e88c-5b69-8842-23440e43ba10,Faculty of Basic Medical Sciences
+91780384-6921-51c1-902e-e484771725f6,32287221-e88c-5b69-8842-23440e43ba10,Faculty of Communication and Media Studies
+ebcb22a7-d5b6-5c7a-b977-ae2225166a73,32287221-e88c-5b69-8842-23440e43ba10,Faculty of Computer and Information Engineering
+d3baa74c-d317-5a17-966e-29ddc128f7cc,32287221-e88c-5b69-8842-23440e43ba10,Faculty of Computing
+55fa6523-5ea3-5c50-a9de-38f64cc21ad4,32287221-e88c-5b69-8842-23440e43ba10,Faculty of Education
+20c0f2bc-307f-522c-866d-9d094b5fb55d,32287221-e88c-5b69-8842-23440e43ba10,Faculty of Engineering
+fbc83954-ea6d-51ef-9c60-e6807261c597,32287221-e88c-5b69-8842-23440e43ba10,Faculty of Environmental Design and Management
+fe8d30fc-1450-534c-bf7a-b03079259d99,32287221-e88c-5b69-8842-23440e43ba10,Faculty of Law
+5b64ccdd-8164-5e20-aeca-8bb28142b81e,32287221-e88c-5b69-8842-23440e43ba10,Faculty of Life Science
+b17e7959-2be6-59d1-8887-308d6ff00863,32287221-e88c-5b69-8842-23440e43ba10,Faculty of Management Science
+d75b999a-7e45-5c07-b9a7-5da9e90fbc9e,32287221-e88c-5b69-8842-23440e43ba10,Faculty of Medicine
+5c19bc79-baa0-58a9-9910-ea02d74a9557,32287221-e88c-5b69-8842-23440e43ba10,Faculty of Pharmacy
+c9fc22c3-52d5-50b2-9c46-838351055165,32287221-e88c-5b69-8842-23440e43ba10,Faculty of Physical Sciences
+c13b6153-46a0-589d-809c-7caee51919c4,32287221-e88c-5b69-8842-23440e43ba10,Faculty of Social Science
+38a50ad7-845c-5723-90b1-8ef32b273de5,a1bd6603-9c07-5fc3-b729-0bd2f791e041,College of Health Sciences
+55f08400-91b9-5757-a2ae-3f559dfd0752,a1bd6603-9c07-5fc3-b729-0bd2f791e041,Faculty of Agriculture & Life Sciences
+6b6b7c2f-d4ee-59dd-95d2-1b7efc125571,a1bd6603-9c07-5fc3-b729-0bd2f791e041,Faculty of Bio-Sciences
+3b5788b0-83d7-59e6-b77d-b33788707ea7,a1bd6603-9c07-5fc3-b729-0bd2f791e041,Faculty of Clinical Sciences
+8a5a8723-6790-52ff-ad7a-156a30838d13,a1bd6603-9c07-5fc3-b729-0bd2f791e041,Faculty of Computing & Information System
+1a82a1b3-61ff-5894-9677-10f62e3e35ae,a1bd6603-9c07-5fc3-b729-0bd2f791e041,Faculty of Education
+03a8b3f0-4950-5b3f-b75d-90874be846fa,a1bd6603-9c07-5fc3-b729-0bd2f791e041,Faculty of Engineering
+16750ce5-e1ef-5cd5-a7f8-275d002aeafd,a1bd6603-9c07-5fc3-b729-0bd2f791e041,Faculty of Humanities
+d4c1b401-e3e3-5ab8-a23c-8123ccd52657,a1bd6603-9c07-5fc3-b729-0bd2f791e041,Faculty of Law
+8e56010a-1bb8-5b87-8561-f6c2445d862a,a1bd6603-9c07-5fc3-b729-0bd2f791e041,Faculty of Management Sciences
+5ceb1305-415e-53ad-b2f7-3b11c99352b9,a1bd6603-9c07-5fc3-b729-0bd2f791e041,Faculty of Physical Sciences
+9178e8f2-427d-54bb-8fdb-5b96f5d9ac7e,a1bd6603-9c07-5fc3-b729-0bd2f791e041,Faculty of Social Sciences
+3fe8bf89-ce4c-5887-b39b-4a58940b6c59,d1434584-25cd-5859-a71c-575e3f9df24f,College of Agricultural Management & Rural Development
+9d098ab6-342b-5025-976d-4acc515de4dd,d1434584-25cd-5859-a71c-575e3f9df24f,College of Animal Science & Livestock Production
+61ed5aa4-b888-5278-a266-dbb920b26b9b,d1434584-25cd-5859-a71c-575e3f9df24f,College of Biosciences
+c11200b1-d2ed-56dc-b712-5e71754098c0,d1434584-25cd-5859-a71c-575e3f9df24f,College of Computing Sciences
+bdce61c7-8a10-54e2-bfc7-88a00c16f4ad,d1434584-25cd-5859-a71c-575e3f9df24f,College of Engineering
+c5b7506e-ae41-5d9a-a304-4e5f8b433202,d1434584-25cd-5859-a71c-575e3f9df24f,College of Entrepreneurial & Development Studies
+d3b2089c-d6b4-50c7-9140-f8194d94dd3b,d1434584-25cd-5859-a71c-575e3f9df24f,College of Environmental Resources Management
+f96de90b-7010-5d3e-b1f2-09116e4b48d1,d1434584-25cd-5859-a71c-575e3f9df24f,College of Food Sciences & Human Ecology
+ccf6cc83-e217-58ec-8df7-a2a6b66ea6f0,d1434584-25cd-5859-a71c-575e3f9df24f,College of Physical Sciences
+e3990132-1e7c-5b96-99f9-048af5f58ac6,d1434584-25cd-5859-a71c-575e3f9df24f,College of Plant Science & Crop Production
+b7941cfd-40f4-539c-b9ab-9a8dcfb32329,d1434584-25cd-5859-a71c-575e3f9df24f,College of Veterinary Medicine
+bed7703c-e416-5249-8ac9-f2d71be04738,b1da7fe1-dfc1-5b60-b032-5d6b1b81cbce,Faculty of Agriculture
+118f4e6f-dbb0-503b-82be-b29c12ebd1ba,b1da7fe1-dfc1-5b60-b032-5d6b1b81cbce,Faculty of Science
+6f301c95-1f13-5aa7-80ed-1599077d9b9e,7c4286d8-7020-565a-9f08-9653fb117f37,College of Agriculture
+28c1a052-4b9d-555b-8ecb-cab286d68fbf,7c4286d8-7020-565a-9f08-9653fb117f37,College of Science
+c984b7b4-fdc5-52f8-a570-1673ff4830cb,7c4286d8-7020-565a-9f08-9653fb117f37,College of Veterinary Medicine
+dfd11364-292d-5827-8242-0ac2af139682,e7c199d8-131c-5eee-b2e0-972ce7d70161,Basic Medical Sciences
+a03ac370-04e2-5d78-ba36-02760feeff24,e7c199d8-131c-5eee-b2e0-972ce7d70161,Dental Health
+05726a54-960b-5c0d-bf72-9754a25017ae,e7c199d8-131c-5eee-b2e0-972ce7d70161,Health Engineering & Technology
+087c17e6-b093-589e-92f5-98de270dc2b1,e7c199d8-131c-5eee-b2e0-972ce7d70161,Healthcare Management & Leadership
+d769d871-061f-56f1-a25f-0d9a8f17f718,e7c199d8-131c-5eee-b2e0-972ce7d70161,Healthcare Services
+dfde1a2b-14eb-5185-8dd1-c45a91845db1,e7c199d8-131c-5eee-b2e0-972ce7d70161,Rehabilitative Health
+ae1de15c-ae00-5dd4-b844-50e07e030dcb,5ae4fd75-3f34-596a-9ffe-aaf2e5e36327,Arts & Humanities Education
+5dbd298b-6497-5bca-b7ce-18951f3c730d,5ae4fd75-3f34-596a-9ffe-aaf2e5e36327,Education Programmes
+fe3af25d-4842-53b9-a1eb-8c1fd4f9658d,5ae4fd75-3f34-596a-9ffe-aaf2e5e36327,Science & Technology Education
+38ff6d95-6806-5d39-b7b3-4c585bef30a0,5ae4fd75-3f34-596a-9ffe-aaf2e5e36327,Social Sciences & Professional Education
+4bfc0236-c6ed-5194-9084-8cd83fbff68a,def66eda-8a2f-533b-9067-c8784a780bae,"College of Adult, Non-Formal, and Special Needs Education"
+4af8068f-3b3a-5c10-9f44-b89920a938a5,def66eda-8a2f-533b-9067-c8784a780bae,College of Arts and Social Sciences
+bd696bf5-cbb7-5adf-b0f9-7f07a5aad563,def66eda-8a2f-533b-9067-c8784a780bae,College of Early Childhood Care and Primary Education
+d13822cd-7442-5cd8-9170-ce8436a650b6,def66eda-8a2f-533b-9067-c8784a780bae,College of Education
+efbc76f6-207c-5555-9f93-0639138be25e,def66eda-8a2f-533b-9067-c8784a780bae,College of Languages
+046c06fa-f211-5c5e-8365-3958cbfe16f5,def66eda-8a2f-533b-9067-c8784a780bae,College of Sciences
+329c85b7-1172-5bc2-bbaf-cfb48f117ad0,def66eda-8a2f-533b-9067-c8784a780bae,College of Vocational and Technical Education
+d38d13a1-d22f-5fc9-b3f2-e49c049ac1c7,aad1fe37-0ec8-5b09-8cfd-8a939f47de51,College of Medicine and Surgery
+2fca03da-ac3d-56d6-b473-baf02064d43f,aad1fe37-0ec8-5b09-8cfd-8a939f47de51,Faculty of Pharmacy
+18247191-e4b3-5aed-b9a2-ea9a9a8ee3b8,aad1fe37-0ec8-5b09-8cfd-8a939f47de51,Faculty of Science
+c92046ad-3e67-5ca6-9ad0-a32b2fc3e70a,24a37ee1-7913-511b-8bba-083128bc6c6f,College of Medical Sciences
+a1423d6c-4950-5844-9cbd-5a8eebcf18f5,24a37ee1-7913-511b-8bba-083128bc6c6f,Faculty of Allied Health Sciences
+78503768-a324-5930-944e-4b8d10cdc0ae,24a37ee1-7913-511b-8bba-083128bc6c6f,Faculty of Integrated Health Sciences
+b210c166-67de-569c-bab7-171b60f2e025,24a37ee1-7913-511b-8bba-083128bc6c6f,Faculty of Science
+ed884993-5334-51a7-bbe7-dc8d658365fc,18cddc62-3cea-51fb-a0a6-93e413c4de4d,Faculty of Allied Health Sciences
+f3af626e-07dd-5fec-9e6e-9d46644fa083,18cddc62-3cea-51fb-a0a6-93e413c4de4d,Faculty of Basic Medical Sciences
+c98fbe99-c29d-5dd3-b6f5-365ae09284f9,18cddc62-3cea-51fb-a0a6-93e413c4de4d,Faculty of Humanities
+2a18904f-8c2a-5527-bc48-306a19bb0e0e,18cddc62-3cea-51fb-a0a6-93e413c4de4d,Faculty of Science
+deea5128-4292-5daa-8441-2ad11e38a3af,c2a8e1e8-c634-584f-afaf-c3bac339477a,Faculty of Agriculture
+c60a4920-3015-55fb-a792-5f4f82eb9e77,c2a8e1e8-c634-584f-afaf-c3bac339477a,Faculty of Education
+c17e10d6-45f0-542f-a6cd-f390b00096c1,c2a8e1e8-c634-584f-afaf-c3bac339477a,Faculty of Humanities
+d357ba14-3f55-511a-9bb1-d14c903b476b,c2a8e1e8-c634-584f-afaf-c3bac339477a,Faculty of Management Sciences
+5fc94d11-3ff7-52bc-bff0-9b96f1a63c51,c2a8e1e8-c634-584f-afaf-c3bac339477a,Faculty of Science
+111abd6a-6e43-537f-89a5-ed02d2758c22,c2a8e1e8-c634-584f-afaf-c3bac339477a,Faculty of Social Sciences
+e11532fe-2e78-536a-bd4a-dd4f78d3ca17,c2a8e1e8-c634-584f-afaf-c3bac339477a,Jibril Aminu College of Medical Sciences
+636c4c6f-3e12-599a-88d1-ac0c23510ea4,166db868-4913-51b9-b6ab-2bc5dcef2c24,Faculty of Agriculture
+13df8524-48a4-5d47-ae8b-da60a09b7d96,166db868-4913-51b9-b6ab-2bc5dcef2c24,Faculty of Arts
+c4de3ca9-3d80-584a-82bd-d5caf65fe708,166db868-4913-51b9-b6ab-2bc5dcef2c24,Faculty of Basic Clinical Sciences
+bee7a906-a824-56f0-af53-df4e174e56fe,166db868-4913-51b9-b6ab-2bc5dcef2c24,Faculty of Basic Medical Sciences
+7ff97252-bffb-53ae-9b97-292324faf044,166db868-4913-51b9-b6ab-2bc5dcef2c24,Faculty of Clinical Sciences
+9364c8d8-f3ad-561c-8d87-c6a8f55a329f,166db868-4913-51b9-b6ab-2bc5dcef2c24,Faculty of Computing
+340ec6d8-d071-5536-9606-fe325d618b94,166db868-4913-51b9-b6ab-2bc5dcef2c24,Faculty of Education
+5a748838-4cfa-545b-ac69-246fa840f057,166db868-4913-51b9-b6ab-2bc5dcef2c24,Faculty of Environmental Design
+76c3c83d-7f73-5d2c-8e81-cea56bb1abac,166db868-4913-51b9-b6ab-2bc5dcef2c24,Faculty of Law
+7faa2fa8-a22c-5c63-b431-d45731a4dfbe,166db868-4913-51b9-b6ab-2bc5dcef2c24,Faculty of Life Sciences
+3dce7b82-def0-57b8-a6fb-12aa36721246,166db868-4913-51b9-b6ab-2bc5dcef2c24,Faculty of Management Science
+742bcddc-64fc-56ab-891e-77216da6eb33,166db868-4913-51b9-b6ab-2bc5dcef2c24,Faculty of Medical Laboratory Science
+5d570101-791f-5901-9024-c2ec606d977e,166db868-4913-51b9-b6ab-2bc5dcef2c24,Faculty of Nursing
+f8deb652-c295-51b7-81ad-4420ad8f1690,166db868-4913-51b9-b6ab-2bc5dcef2c24,Faculty of Pharmaceutical Science
+637e0718-7955-5238-bbbc-b533650d3770,166db868-4913-51b9-b6ab-2bc5dcef2c24,Faculty of Physical Sciences
+84b7eea9-0299-55d0-a03e-f14aa05a281a,166db868-4913-51b9-b6ab-2bc5dcef2c24,Faculty of Radiography and Applied Health Sciences
+7d4028c0-5468-57c4-a1d0-bbad30df5fed,166db868-4913-51b9-b6ab-2bc5dcef2c24,Faculty of Social Science
+11f2ae13-5164-5d72-9fe1-70cef8845f06,166db868-4913-51b9-b6ab-2bc5dcef2c24,Faculty of Veterinary
+4bc197c3-fa01-5218-96a0-d9583db4e0fd,0ee502d9-4a2f-567b-b808-7883ea2aec3e,Faculty of Allied Health Sciences
+e601ffdb-7158-5be3-9f86-3b81f957116c,0ee502d9-4a2f-567b-b808-7883ea2aec3e,Faculty of Basic Medical Sciences
+aaeebc3c-be77-5488-b65c-15dae20826e7,0ee502d9-4a2f-567b-b808-7883ea2aec3e,Faculty of Medicine and Dentistry
+dae3be11-0cc2-57a5-a326-e29d63b43f25,0ee502d9-4a2f-567b-b808-7883ea2aec3e,Faculty of Pharmacy
+3b174bd0-fea7-56ed-895e-6cd588341911,0ee502d9-4a2f-567b-b808-7883ea2aec3e,Faculty of Sciences
+515a26c9-20f7-577d-9648-f6874ca87c81,4ee1aa0b-8166-5414-9d83-67dab75e2588,Abeokuta
+a5cfbbe0-7229-5d5c-85be-c92c9e8932c4,7a958076-3b2d-5d83-8435-bf04db1a6806,College of Computing
+c19fb25f-d8ee-5086-a70e-87bc395b8b39,7a958076-3b2d-5d83-8435-bf04db1a6806,College of Engineering and Technology
+3c7e3c87-2631-521e-a8f4-19821dca6592,7a958076-3b2d-5d83-8435-bf04db1a6806,College of Maritime and Offshore Studies
+6f97bc34-a56a-5b56-9709-7bf97203b166,7a958076-3b2d-5d83-8435-bf04db1a6806,College of Petroleum Administration and Management
+20c6244d-ab94-5e41-b368-76a0c30ddf0f,7a958076-3b2d-5d83-8435-bf04db1a6806,College of Science
+1d83859b-a023-598a-8bbb-a03615d16bfe,c5a42c8c-63bb-5600-ba95-eeb1df2fc84c,Faculty of Allied Health Sciences
+38dd012c-9ece-5ab3-a3b4-32e2e464b9eb,c5a42c8c-63bb-5600-ba95-eeb1df2fc84c,Faculty of Basic Medical Sciences
+66e51b97-4e14-5850-8efe-36d464aeb026,c5a42c8c-63bb-5600-ba95-eeb1df2fc84c,Faculty of Clinical Sciences
+b0f6b8c2-4f5a-510f-80d9-a40bc351bc46,c5a42c8c-63bb-5600-ba95-eeb1df2fc84c,Faculty of Computing
+de72e14c-6bf9-5756-bcfd-444fffca0771,c5a42c8c-63bb-5600-ba95-eeb1df2fc84c,Faculty of Engineering
+835a5301-aa51-56fc-9f95-005c84fb0637,c5a42c8c-63bb-5600-ba95-eeb1df2fc84c,Faculty of Environmental Sciences
+fb160256-ed22-5325-bf8a-fbd237430dbf,c5a42c8c-63bb-5600-ba95-eeb1df2fc84c,Faculty of Management Sciences
+3197b00f-f40e-5fa7-be7d-56de83521b9e,c5a42c8c-63bb-5600-ba95-eeb1df2fc84c,Faculty of Nursing Sciences
+1914e1ac-b55e-593d-af1c-25ba67324348,c5a42c8c-63bb-5600-ba95-eeb1df2fc84c,Faculty of Pharmaceutical Sciences
+c8a0cc4f-58b6-5ad3-9e64-3454ff9e6ee8,c5a42c8c-63bb-5600-ba95-eeb1df2fc84c,Faculty of Science
+71b92bf2-ff21-52f9-98a4-349562281465,e49a77d2-0485-5608-8cfb-f8523bfe386b,School of Agriculture and Agricultural Technology
+02716beb-285e-501b-8561-6b54610de617,e49a77d2-0485-5608-8cfb-f8523bfe386b,School of Basic Medical Sciences
+fd8575c5-eaaf-57d9-9897-a48a2c592003,e49a77d2-0485-5608-8cfb-f8523bfe386b,School of Computing
+05615e16-c2f2-530b-a821-5447e80156f5,e49a77d2-0485-5608-8cfb-f8523bfe386b,School of Earth and Mineral Science
+02ffb98c-3e5e-5d02-8be5-5fe304f059f2,e49a77d2-0485-5608-8cfb-f8523bfe386b,School of Engineering and Engineering Technology
+6c3bdc7a-c83d-56fd-ab00-6c1832cac8e0,e49a77d2-0485-5608-8cfb-f8523bfe386b,School of Environmental Technology
+a07aac17-6008-505b-bc83-53cb752d2cb3,e49a77d2-0485-5608-8cfb-f8523bfe386b,School of Life Sciences
+b6cb687a-4f29-59cc-ba5c-2d8c87ca5022,e49a77d2-0485-5608-8cfb-f8523bfe386b,School of Logistics and Innovation Technology
+b6527d7f-a252-53e1-88a0-6980454996ea,e49a77d2-0485-5608-8cfb-f8523bfe386b,School of Physical Sciences
+93492480-cec6-5277-bf20-d14b19719d62,2dd2b562-d61e-58b1-af45-82d198336213,School of Agricultural Management and Extension Technology
+162e077f-3d2a-5105-ac74-f09e4150c356,2dd2b562-d61e-58b1-af45-82d198336213,School of Agriculture and Agricultural Technology
+01642189-ded3-5fb8-b1f4-20315390e481,2dd2b562-d61e-58b1-af45-82d198336213,School of Agronomy and Forestry Technology
+707d90da-4a0a-5590-907f-c1cfe1032c6e,2dd2b562-d61e-58b1-af45-82d198336213,School of Allied Health Sciences
+c6c8ee93-03dc-58d8-9f8f-5f91453079dd,2dd2b562-d61e-58b1-af45-82d198336213,School of Basic Medical Sciences
+20602dbf-34c9-5f3c-99b5-bbbf0f98df82,2dd2b562-d61e-58b1-af45-82d198336213,School of Electrical Engineering and Technology
+3a0d4f56-c5f5-5a85-9d66-5256b601be74,2dd2b562-d61e-58b1-af45-82d198336213,School of Environmental Technology
+e32e4f0b-8dd6-5656-b023-806b268a2945,2dd2b562-d61e-58b1-af45-82d198336213,School of Information and Communication Technology
+ac57144c-c417-5ff1-b32a-00fabcddbfad,2dd2b562-d61e-58b1-af45-82d198336213,School of Infrastructure Process Engineering and Technology
+540d3802-6c2b-5025-8ae7-748a02ecf1ad,2dd2b562-d61e-58b1-af45-82d198336213,School of Innovative Technology
+601753bf-0e06-5dd1-aee1-311b09b2b0ec,2dd2b562-d61e-58b1-af45-82d198336213,School of Life Sciences
+efecedaf-7969-5f2b-96f6-527dd3a07823,2dd2b562-d61e-58b1-af45-82d198336213,School of Physical Sciences
+9a59e7c2-0ba1-5ce5-bae8-04200b383726,2dd2b562-d61e-58b1-af45-82d198336213,School of Science and Technology Education
+c2d82878-481d-5658-93c8-6144f6e5c23a,2f0f428e-82c1-51ad-94d9-2d1feeb7d3e3,School of Applied Sciences
+66b8e10e-3f19-54b2-93be-b8cd8f934fa1,2f0f428e-82c1-51ad-94d9-2d1feeb7d3e3,School of Engineering
+6b37b786-5d2f-511c-9d56-3c1da369c42b,2f0f428e-82c1-51ad-94d9-2d1feeb7d3e3,School of General Studies
+e7af6659-a3cd-5b51-969f-9a28a88b6044,c8bd5a3b-dc4e-5565-9232-896f7f50daf8,School of Agriculture
+9152e584-c406-5fb1-b1d2-cc3e2760487a,c8bd5a3b-dc4e-5565-9232-896f7f50daf8,School of Computing & Information Technology
+229cc548-ac5b-53d0-8dc6-a71a1ec562ad,c8bd5a3b-dc4e-5565-9232-896f7f50daf8,School of Engineering & Engineering Technology
+f99993d3-c2f5-5253-919c-f955fcebd9ed,c8bd5a3b-dc4e-5565-9232-896f7f50daf8,School of Environmental Science & Technology
+1023d1f2-7b73-5e1f-bf5c-5d8d329bf974,c8bd5a3b-dc4e-5565-9232-896f7f50daf8,School of Health Technology
+1c013533-e23f-5eb5-a532-0199f7210e84,c8bd5a3b-dc4e-5565-9232-896f7f50daf8,School of Management Technology
+4bdd93eb-8730-5e90-a215-42b6d6923f46,c8bd5a3b-dc4e-5565-9232-896f7f50daf8,School of Pure & Applied Sciences
+a39dc810-5a9b-5246-9ad7-0a2b5f5f236a,a7b8f719-f8b4-5cc5-b55d-bd7f5695574c,"Centre of Excellence in Sustainable Procurement, Environmental and Social Standards (CE-sPESS)"
+e6f66a73-534a-52c8-9075-3fb7a30c7d18,a7b8f719-f8b4-5cc5-b55d-bd7f5695574c,College of Medicine
+d1402880-9eb9-57de-8708-9c0af5a08ddb,a7b8f719-f8b4-5cc5-b55d-bd7f5695574c,School of Agriculture And Agricultural Technology (SAAT)
+8137540b-2a84-5fe9-8f54-3d0fe7410eca,a7b8f719-f8b4-5cc5-b55d-bd7f5695574c,School of Basic Medical Sciences (SBMS)
+c8b79074-725f-5750-ac05-7847e506d321,a7b8f719-f8b4-5cc5-b55d-bd7f5695574c,School of Biological Science (SOBS)
+4cf77286-5b56-56a3-af33-0c20de908ff8,a7b8f719-f8b4-5cc5-b55d-bd7f5695574c,School of Electrical Systems and Engineering Technology (SESET)
+215d2a16-0d95-56d4-99bc-0c4556696406,a7b8f719-f8b4-5cc5-b55d-bd7f5695574c,School of Engineering and Engineering Technology (SEET)
+d2e288d7-705e-5baa-b801-cc54677dcf50,a7b8f719-f8b4-5cc5-b55d-bd7f5695574c,School of Environmental Sciences (SOES)
+cd7376f1-383f-511b-9e58-5ee1ff91495e,a7b8f719-f8b4-5cc5-b55d-bd7f5695574c,School of Health Technology (SOHT)
+ab348985-ad3b-59ab-a273-66285f787a81,a7b8f719-f8b4-5cc5-b55d-bd7f5695574c,School of Information and Communication Technology (SICT)
+e2b8e49a-a124-5c33-8c94-846d60d7a53d,a7b8f719-f8b4-5cc5-b55d-bd7f5695574c,School of Logistics and Innovation Technology (SLIT)
+aa6ac4a3-abb8-5747-b5a0-4eb0a9b717e7,a7b8f719-f8b4-5cc5-b55d-bd7f5695574c,School of Physical Science (SOPS)
+e13f8483-6ba9-5628-9d61-0c78643ff566,12747675-975e-548e-a53b-3002e9d826e4,Faculty of Transport Management
+7ac121d9-f539-5bd4-af9e-e31f615156b4,12747675-975e-548e-a53b-3002e9d826e4,Faculty of Transportation Engineering
+568b1083-f53a-5882-aff0-7228bb9d294f,b09b5ca4-8744-51d6-9ebd-5318d2683ab3,College of Arts and Education
+b52cd9c3-ca8f-5c71-874a-bb39875b95de,b09b5ca4-8744-51d6-9ebd-5318d2683ab3,College of Basic Medical and Health Sciences
+0f5dd7bc-0334-5a59-92ce-b2299ca79676,b09b5ca4-8744-51d6-9ebd-5318d2683ab3,College of Computing Science
+cdd218e2-959c-52ee-9267-cfab175855d3,b09b5ca4-8744-51d6-9ebd-5318d2683ab3,College of Law
+4e3c0a30-c77f-5358-ac2b-db8ef79df9a7,b09b5ca4-8744-51d6-9ebd-5318d2683ab3,College of Management and Social Sciences
+f1cfafeb-3795-59b4-a0e2-ff44593b4537,b09b5ca4-8744-51d6-9ebd-5318d2683ab3,College of Natural and Applied Sciences
+6a6e3ab3-b738-5596-8833-f6bfbbe6f8c9,f4076ecf-dd77-5046-af88-27295eea1538,Faculty of Allied Health Sciences
+14272e60-5c03-50d6-ab77-80783acf5023,f4076ecf-dd77-5046-af88-27295eea1538,Faculty of Computing and Information Technology
+d0cea467-71d4-5110-8dd0-4cb63556be21,f4076ecf-dd77-5046-af88-27295eea1538,Faculty of Management and Social Sciences
+10b28d11-cb70-5e38-b400-97ec4dddd7d0,f4076ecf-dd77-5046-af88-27295eea1538,Faculty of Nursing
+a0e5f4c5-c4ce-5a3d-a36a-6fbea5118df2,5639b01d-94c9-537f-b760-74b39bd9f761,College of Basic and Applied Sciences
+80034c10-8c45-55e9-a7da-b660424ce460,5639b01d-94c9-537f-b760-74b39bd9f761,College of Humanities
+d338c37e-e2fe-5986-a8c0-7e091e1b0502,5639b01d-94c9-537f-b760-74b39bd9f761,College of Law
+e17d3eb6-cf78-5ecf-8922-994f0516f814,5639b01d-94c9-537f-b760-74b39bd9f761,College of Management and Social Sciences
+0d0aff60-f3e7-5a3b-930a-d2620a9b4f5f,67e14293-ec46-5a4b-8f8b-4d1008d4f523,College of Medicine
+a9551a0e-4d28-5ed1-8c2b-1431521a1324,67e14293-ec46-5a4b-8f8b-4d1008d4f523,Faculty of Allied Health Sciences
+95f2f971-07f9-5754-946c-2fc2b864e09d,67e14293-ec46-5a4b-8f8b-4d1008d4f523,Faculty of Arts
+83d4299d-bdc1-530d-843e-f973205e46cf,67e14293-ec46-5a4b-8f8b-4d1008d4f523,Faculty of Computing and Information Technology
+2a2a9c45-d3c4-5723-b9a6-b8a78b2245ca,67e14293-ec46-5a4b-8f8b-4d1008d4f523,Faculty of Education
+715b62de-5665-58f6-8d42-98a3673d955a,67e14293-ec46-5a4b-8f8b-4d1008d4f523,Faculty of Law
+a89c5dc4-dc3f-57b5-adf6-6df206b6e0c2,67e14293-ec46-5a4b-8f8b-4d1008d4f523,Faculty of Management and Social Sciences
+f1a1a219-e942-5c46-9a85-5f348f6f1bce,67e14293-ec46-5a4b-8f8b-4d1008d4f523,Faculty of Natural Sciences and Environmental Studies
+bbea84c0-c138-522e-82ef-113774794d23,520b5dd2-3846-525b-8b8c-a90c5f81220d,Arts and Social Sciences
+84b7537e-602c-58b1-bcd3-c736dafb9680,520b5dd2-3846-525b-8b8c-a90c5f81220d,College of Medical Sciences - Basic Clinical Sciences
+baeee837-3289-540e-a700-a6ece88ec869,520b5dd2-3846-525b-8b8c-a90c5f81220d,College of Medical Sciences - Basic Medical Sciences
+f2f04384-3a88-588f-8272-b81653bec45b,520b5dd2-3846-525b-8b8c-a90c5f81220d,College of Medical Sciences - Clinical Sciences
+33e4525e-bb6c-592e-a1fa-6716f80a0d95,520b5dd2-3846-525b-8b8c-a90c5f81220d,Education
+2e2544f4-5895-5da1-8540-00b503fc2f0d,520b5dd2-3846-525b-8b8c-a90c5f81220d,Environmental Sciences
+b3d1cd5c-7950-5d98-a785-42479760930f,520b5dd2-3846-525b-8b8c-a90c5f81220d,Law
+e4279dc7-35dc-5be4-a017-599d65a03155,520b5dd2-3846-525b-8b8c-a90c5f81220d,Pharmaceutical Sciences
+1792393e-0b1b-5c7a-a5f6-3dd24e8ec33d,520b5dd2-3846-525b-8b8c-a90c5f81220d,Sciences
+1da9881e-6fc1-54ca-9e5c-fbe92a621bc9,ae4f5085-4e96-5036-b49e-9c0608d2c182,College of Medicine and Allied Health Sciences
+66710864-5d3b-51fd-9098-315e0529453c,ae4f5085-4e96-5036-b49e-9c0608d2c182,Faculty of Engineering
+2ccb884f-3c2f-5b53-9e34-ba94dc79a61e,ae4f5085-4e96-5036-b49e-9c0608d2c182,Faculty of Science and Technology
+e4271d0f-e860-549f-ace4-8818cee117c5,ae4f5085-4e96-5036-b49e-9c0608d2c182,Faculty of Social and Management Sciences
+d1497104-595c-57a3-bc7a-dbd649c10431,0f76e8d6-4045-5483-b471-f12cc1a889d3,Faculty of Allied Sciences
+9a2fb68e-3e25-5e3a-9005-053fdc6de99e,0f76e8d6-4045-5483-b471-f12cc1a889d3,Faculty of Engineering
+93ec7fb9-283d-52f9-a840-63781cfd41a1,0f76e8d6-4045-5483-b471-f12cc1a889d3,Faculty of Science & Computing
+5b447eea-45b1-5c5c-998d-08596a4a9682,0f76e8d6-4045-5483-b471-f12cc1a889d3,Faculty of Social Science & Management
+83054e47-36da-5c0b-a3f3-2fe1f727e76d,979960ab-f483-5e11-8742-d3302f09b0ec,Agriculture
+cbbdd071-de54-5377-8850-4a434796e641,979960ab-f483-5e11-8742-d3302f09b0ec,Allied Health Sciences
+749743cd-544b-5ff1-8802-d5d42e3a6a04,979960ab-f483-5e11-8742-d3302f09b0ec,Basic Clinical Sciences
+28e886c2-1623-5ce7-ba4d-4b3a7a01a9b0,979960ab-f483-5e11-8742-d3302f09b0ec,Basic Medical Sciences
+b2072f08-23a5-5361-9829-8ad0b4a85595,979960ab-f483-5e11-8742-d3302f09b0ec,Education
+12e028fc-043c-5e60-8ffb-36f486a3265d,979960ab-f483-5e11-8742-d3302f09b0ec,Engineering
+25b157f7-dc91-5eef-a155-f3a24700a5df,979960ab-f483-5e11-8742-d3302f09b0ec,Environmental Sciences
+7896a262-ba45-5fc3-8383-af065bd1ebe0,979960ab-f483-5e11-8742-d3302f09b0ec,Humanities
+fc1e86f4-207e-51b1-ad11-89bb7a2c8fe7,979960ab-f483-5e11-8742-d3302f09b0ec,Law
+0d8fd10f-ded7-5681-879b-67f72adeabdd,979960ab-f483-5e11-8742-d3302f09b0ec,Natural & Applied Sciences
+5ff44924-95c2-51e0-a1bd-507d075be4dd,979960ab-f483-5e11-8742-d3302f09b0ec,Pharmacy
+e2e77208-aab5-51a8-9d60-65e35b84021b,979960ab-f483-5e11-8742-d3302f09b0ec,Social & Management Sciences
+3bf540dc-7ffa-5da4-bf4a-27718108d1da,fa65c286-ee00-5b04-944e-31afe82b4faa,Faculty of Management & Social Sciences
+2979708b-c843-5db8-8b85-9bbf49737f1f,fa65c286-ee00-5b04-944e-31afe82b4faa,Faculty of Natural & Applied Sciences
+42ca6490-e1bf-5b63-b8ee-fbee80d1ce2b,01f19166-0724-59ed-a864-8d291b876e7c,Faculty of Computing and Sciences
+416390b3-bbbb-549d-aec0-85c45539e614,01f19166-0724-59ed-a864-8d291b876e7c,Faculty of Health Sciences
+83ccc993-b5d9-5f56-af4f-4e239d640a33,01f19166-0724-59ed-a864-8d291b876e7c,Faculty of Management Sciences
+bdf1065e-de7f-57ad-bcad-f165a673f343,9ef87a07-8593-5f65-99ee-c7e5791315f5,Faculty of Humanities
+ee1c21e4-7a4c-5c9e-9e65-22d895b7d0c5,9ef87a07-8593-5f65-99ee-c7e5791315f5,Faculty of Management and Social Sciences
+3e71764c-ab86-5275-af03-98c27316681d,9ef87a07-8593-5f65-99ee-c7e5791315f5,Faculty of Natural and Applied Sciences
+84155133-dae0-5a55-9e14-94909dfd57d7,6da905f3-834a-55f5-ae6a-fe30f50da22a,"College of Agriculture, Life and Environmental Sciences"
+e723ea03-2b9e-5166-89ab-d07ad92b55f1,6da905f3-834a-55f5-ae6a-fe30f50da22a,"College of Business, Law and Educational Sciences"
+69908d71-a424-5b65-8cfa-e92f9a59e08c,6da905f3-834a-55f5-ae6a-fe30f50da22a,College of Engineering Sciences and Technology
+ed1ff605-eff3-57eb-91b0-81199cbf60fb,6da905f3-834a-55f5-ae6a-fe30f50da22a,Tristate College of Medicine and Health Sciences
+7959c321-fb8e-55a5-a244-ad451b5adc5e,28eae73c-0bbe-5a8f-a18f-0f8857e9a91e,Faculty of Allied Health Sciences
+074ef0d5-f00d-5dd5-89d2-b130f2794714,28eae73c-0bbe-5a8f-a18f-0f8857e9a91e,Faculty of Management and Social Sciences
+64df4288-81aa-50b5-953a-cf7d0560f652,28eae73c-0bbe-5a8f-a18f-0f8857e9a91e,Faculty of Science and Computing
+eb487015-3c06-5833-bddb-62700a815f10,d71381c5-db46-549e-9547-9e716e7a7b12,Agriculture
+09b4de21-0527-56b8-b3ed-132cf5766798,d71381c5-db46-549e-9547-9e716e7a7b12,Applied Sciences
+258da9b1-f613-55c7-bd99-21d6687e7476,d71381c5-db46-549e-9547-9e716e7a7b12,Education & Arts
+11acd51c-1cc4-5e2f-9063-118d8cb98e7b,d71381c5-db46-549e-9547-9e716e7a7b12,Language & Communication Studies
+0daf28d3-5d50-5c37-9fbf-5f5008a925be,d71381c5-db46-549e-9547-9e716e7a7b12,Management
+eeb4588a-dc83-5492-acca-b8e3bacd6bb4,d71381c5-db46-549e-9547-9e716e7a7b12,Natural Sciences
+a75d15a9-5bf8-54aa-8074-59a2ef17d3de,bf5452f4-5401-5d10-9a80-18a810932a9e,Faculty of Allied Health Sciences
+c192dcfa-9e05-59f8-a16e-4954188ac29c,bf5452f4-5401-5d10-9a80-18a810932a9e,Faculty of Computing Sciences
+38cf5757-4fe9-5025-98a9-3457c0f3761b,bf5452f4-5401-5d10-9a80-18a810932a9e,Faculty of Faculty of Arts and Education
+7c19fafc-8246-5680-8995-632434758bdc,bf5452f4-5401-5d10-9a80-18a810932a9e,"Faculty of Management, Social, & Media Sciences"
+405b6654-9ce3-57a8-b18b-b310737bcfba,4483598a-6e80-5e8c-b117-3fce1b495173,College of Applied Sciences and Computing
+45690bcb-219a-587f-9523-2c8bcbc48ca6,4483598a-6e80-5e8c-b117-3fce1b495173,College of Arts and Social Sciences
+5e0d0dfd-a4f2-57ac-b6a3-55339d057a62,4483598a-6e80-5e8c-b117-3fce1b495173,College of Business and Management Studies
+6939c6d9-e073-5b1d-9025-ebcea076ee2a,4483598a-6e80-5e8c-b117-3fce1b495173,College of Engineering
+7a6f4675-3ac3-525b-950c-26b42f602ac8,4483598a-6e80-5e8c-b117-3fce1b495173,College of Health Sciences
+0703fdf4-8316-5716-9df7-ee7d4d715247,4483598a-6e80-5e8c-b117-3fce1b495173,College of Law
+de721028-d919-56be-ab42-06172c2bd8d5,4483598a-6e80-5e8c-b117-3fce1b495173,College of Pharmacy
+5362ff68-31de-56c0-9f82-296e5db45ed3,8945ed3c-87b7-55ad-ba2a-0b3686bb8456,Faculty of Administration and Management
+e6e6a1a7-232a-50ea-8a5f-91f9e1585f2d,8945ed3c-87b7-55ad-ba2a-0b3686bb8456,Faculty of Agriculture
+7f097763-f920-512d-bb1e-2eb12266ff60,8945ed3c-87b7-55ad-ba2a-0b3686bb8456,Faculty of Education
+4c3f3bbe-c0be-5fba-9f8d-9760265957e6,8945ed3c-87b7-55ad-ba2a-0b3686bb8456,Faculty of Humanities
+cee62273-cfd1-5aa1-b77a-ed2d8485d1b7,8945ed3c-87b7-55ad-ba2a-0b3686bb8456,Faculty of Management Science
+54d0ca18-a3be-52de-afbd-15474c8608ed,8945ed3c-87b7-55ad-ba2a-0b3686bb8456,Faculty of Natural and Applied Sciences
+27da9ba1-e84d-547c-8142-742419e145da,8945ed3c-87b7-55ad-ba2a-0b3686bb8456,Faculty of Social Sciences
+14eec451-c7cf-550c-bd3a-c6dc7b458703,8945ed3c-87b7-55ad-ba2a-0b3686bb8456,Faculty of Vocational and Technical Education
+c6f99b69-f2a6-581a-a50b-a5d0d0f55fb1,eabd9fd7-2e39-577f-a3f3-284913eb8ae1,Faculty of Aviation Management
+d0b11792-d714-5264-bd0c-2d35b53ec57f,eabd9fd7-2e39-577f-a3f3-284913eb8ae1,Faculty of Engineering & Computing
+19d9e6a5-02fe-51f4-b919-f0f25ee5d869,f2543168-8a4b-59fd-8035-ca075f9ca347,Faculty of Allied and Health Sciences
+dffc2eef-4148-5949-9f67-17c14c701ab9,f2543168-8a4b-59fd-8035-ca075f9ca347,Faculty of Computing and Environmental Sciences
+dfe06bd8-d1a5-5275-a615-60b5d96cecf3,f2543168-8a4b-59fd-8035-ca075f9ca347,Faculty of Law
+b985df33-ca84-5589-b511-95413375a9ac,f2543168-8a4b-59fd-8035-ca075f9ca347,Faculty of Management Sciences
+ca2b589e-75a0-5de5-8c21-9f87fa7941f8,57d22a20-d627-554f-bdac-a1401ed96366,College of Agricultural & Science Education
+0f2efbe4-2d30-5316-854b-ac895070f9c7,57d22a20-d627-554f-bdac-a1401ed96366,College of Agricultural Economics & Extension
+4f1d3151-8544-5e85-895a-1da72fc38a04,57d22a20-d627-554f-bdac-a1401ed96366,College of Agronomy
+4c4eb93a-a648-50d9-aa22-b636d1aecb1f,57d22a20-d627-554f-bdac-a1401ed96366,College of Animal Science
+d2961f9d-68a4-5775-9f4a-e4d7f3141313,57d22a20-d627-554f-bdac-a1401ed96366,College of Engineering
+c5c8ab7c-223d-5a49-aa66-507aec2fcf56,57d22a20-d627-554f-bdac-a1401ed96366,College of Food Technology & Human Ecology
+e1242c71-d07e-5284-bd34-51276c674c50,57d22a20-d627-554f-bdac-a1401ed96366,College of Forestry & Fisheries
+4c6a9b2a-d56f-5ac9-bef6-68b5cdba9f93,57d22a20-d627-554f-bdac-a1401ed96366,College of Science
+bdb20a41-c905-538c-9bbc-e00c4d0d2dbd,57d22a20-d627-554f-bdac-a1401ed96366,College of Veterinary Medicine
+1711e4f2-4a4c-58e0-bddb-deb9ecb8b603,57d22a20-d627-554f-bdac-a1401ed96366,Not stated (listed under Other Courses)
+74db25e9-2334-5aaa-ae1b-3c45a40d9a2a,c1814059-9a52-5367-bbc4-2eba8ea510cb,Faculty of Agriculture
+c04849dd-5c5e-5a42-bf75-f2a23bd31416,c1814059-9a52-5367-bbc4-2eba8ea510cb,Faculty of Allied Health Sciences
+8bea15d7-a0fe-5f27-999a-ff406278b7f5,c1814059-9a52-5367-bbc4-2eba8ea510cb,Faculty of Architecture
+a779acc2-7f1d-5506-8a77-092b28d69c0a,c1814059-9a52-5367-bbc4-2eba8ea510cb,Faculty of Arts
+db66ea0d-909f-5d32-8679-98476d001a4b,c1814059-9a52-5367-bbc4-2eba8ea510cb,Faculty of Basic Clinical Sciences
+6e43f742-2442-513f-9e08-ee0f47ca79ce,c1814059-9a52-5367-bbc4-2eba8ea510cb,Faculty of Basic Medical Sciences
+1563a909-207e-5738-ba7e-f87c983a1592,c1814059-9a52-5367-bbc4-2eba8ea510cb,Faculty of Clinical Sciences
+cb41b207-6328-54fd-9d5b-3a4311820419,c1814059-9a52-5367-bbc4-2eba8ea510cb,Faculty of Computing
+12956155-cdb6-517b-b3ca-6655f259c8c0,c1814059-9a52-5367-bbc4-2eba8ea510cb,Faculty of Education
+5584c600-08e5-530c-8d01-e9adccc288a8,c1814059-9a52-5367-bbc4-2eba8ea510cb,Faculty of Environmental Sciences
+4f0cba3f-2cf3-5418-993b-804f08d9e303,c1814059-9a52-5367-bbc4-2eba8ea510cb,Faculty of Management Sciences
+f41c602e-c119-555c-bc11-c907a6078c28,c1814059-9a52-5367-bbc4-2eba8ea510cb,Faculty of Pharmaceutical Sciences
+d6a39492-5848-5033-9edc-f808b04c838b,c1814059-9a52-5367-bbc4-2eba8ea510cb,Faculty of Social Sciences
+689a8894-fa7b-53f7-9d83-408fbbd4bc2b,c1814059-9a52-5367-bbc4-2eba8ea510cb,Not stated on site
+10d30ab6-ba2f-5e8a-9f44-b0d1c80f2236,0b6e734d-075d-575f-988d-2bfd2ebb2df5,"Faculty of Arts, Management and Social Sciences"
+3a40e538-7515-5f3b-89fc-e0aa7daff4ae,0b6e734d-075d-575f-988d-2bfd2ebb2df5,Faculty of Science and Computing
+118bd43d-730e-50b7-b418-e15739cb3866,35d9966b-afd0-561a-b623-c72965314987,College of Medical Sciences
+61d834f5-7cdc-59e0-9094-11fc593cfa47,35d9966b-afd0-561a-b623-c72965314987,Faculty of Agriculture
+50484b8e-9812-50ba-b4c9-d19c7528db29,35d9966b-afd0-561a-b623-c72965314987,Faculty of Education
+ce756e40-8d64-510f-83c2-56ec39ccc2f0,35d9966b-afd0-561a-b623-c72965314987,Faculty of Management Sciences
+15d72838-19bb-5a3d-b050-b63d07efde8d,35d9966b-afd0-561a-b623-c72965314987,Faculty of Sciences
+a7c247c5-20a0-5abb-8de8-c15e8eb42106,35d9966b-afd0-561a-b623-c72965314987,Faculty of Social Sciences
+2e86f759-b504-5aa5-be61-d8978b5b62ce,b10fc0c1-00f6-5140-bffa-4dd3cb82999a,Faculty of Allied Medical Sciences
+6a48ad1b-e623-51f8-bcef-fbc171d1b661,b10fc0c1-00f6-5140-bffa-4dd3cb82999a,Faculty of Engineering
+1681aeee-7e11-55f5-81f6-d8cf3c34b4c7,b10fc0c1-00f6-5140-bffa-4dd3cb82999a,Faculty of Law
+cd8f1958-2331-52ed-871f-c79821cc7914,b10fc0c1-00f6-5140-bffa-4dd3cb82999a,Faculty of Science and Computing
+32b80738-2dab-570b-8f99-e4cfba3d1158,8a08f0f3-d192-575d-be77-b12e5cbf63cc,Faculty of Allied Health Sciences
+f08a8862-5194-5b58-9006-fa2a685070bc,8a08f0f3-d192-575d-be77-b12e5cbf63cc,"Faculty of Arts, Humanity and Social Sciences"
+1acffb99-e5ad-5f88-ac74-f713e31d6856,8a08f0f3-d192-575d-be77-b12e5cbf63cc,Faculty of Science
+08617b38-6fc2-556e-aa8c-0bc67d3f9e1c,6b156013-cf2d-59db-a3f0-13410cd18351,Faculty of Administration & Management
+3265306b-c334-58f9-b2ec-a22bdbb9e737,6b156013-cf2d-59db-a3f0-13410cd18351,Faculty of Allied Health Sciences
+a3cc9871-ef4e-5156-8f35-02519a8df514,6b156013-cf2d-59db-a3f0-13410cd18351,Faculty of Architecture & Environmental Sciences
+aca96fbf-76b8-514e-b196-a458cb07612d,6b156013-cf2d-59db-a3f0-13410cd18351,Faculty of Arts
+f41e8322-3041-5736-97cb-9b724e9bb36a,6b156013-cf2d-59db-a3f0-13410cd18351,Faculty of Basic Medical Sciences
+28d07a4c-a23e-5eed-95f0-96ae2e0fd8b1,6b156013-cf2d-59db-a3f0-13410cd18351,Faculty of Computing
+4b7dd43b-c5bd-57d2-b0ba-2d2b6ac83fb8,6b156013-cf2d-59db-a3f0-13410cd18351,Faculty of Law
+dc7d044f-2782-584b-a31d-7bc28621f0b4,6b156013-cf2d-59db-a3f0-13410cd18351,Faculty of Science
+84ac3942-326b-5dd3-9450-b67bff32adbc,6b156013-cf2d-59db-a3f0-13410cd18351,Faculty of Social Sciences
+396bc249-d26a-5471-9f50-6d43d83e8b0b,897d1219-6639-5083-9e44-6b3172d48edf,Not stated on site
+8aea52e7-8b12-59a7-ba43-312b1ebcb3b1,e2590955-fe68-50ae-9de9-b81a0aafe634,Faculty of Applied Sciences
+6417dade-2c89-54cb-a00d-ac3c6c0c554a,e2590955-fe68-50ae-9de9-b81a0aafe634,"Faculty of Arts, Management and Social Sciences"
+389ae080-4a73-5f75-904c-821bce25122f,e2590955-fe68-50ae-9de9-b81a0aafe634,Faculty of Basic Medical Sciences
+1ffac545-27c9-5069-9359-518c5440a037,e2590955-fe68-50ae-9de9-b81a0aafe634,Faculty of Law
+4d908095-e0d3-595d-882f-5bad6c7ab9bd,208a4d16-2072-5347-a0f4-8f1c94039ec8,Faculty of Agriculture
+929b0e53-cf78-5a2b-83e1-91746599e9af,208a4d16-2072-5347-a0f4-8f1c94039ec8,Faculty of Allied Health Sciences
+edec39a6-55fd-56db-abbd-0ce939b3b059,208a4d16-2072-5347-a0f4-8f1c94039ec8,Faculty of Arts
+32b50e55-7af8-5e32-8d67-81cdfc78c524,208a4d16-2072-5347-a0f4-8f1c94039ec8,Faculty of Basic Medical Sciences
+4a186dfc-ab1b-539f-8f29-8724eaefdfac,208a4d16-2072-5347-a0f4-8f1c94039ec8,Faculty of Education
+59f0668f-e728-5870-9e2b-50eb682ede7d,208a4d16-2072-5347-a0f4-8f1c94039ec8,Faculty of Engineering and Technology
+772cf799-2c24-5f68-b8e0-2432784606d7,208a4d16-2072-5347-a0f4-8f1c94039ec8,Faculty of Information and Communication Technology
+acda80d8-508a-58d9-beae-3cabf68e4f93,208a4d16-2072-5347-a0f4-8f1c94039ec8,Faculty of Law
+747a5ecc-b2ba-5dca-a614-2da384619160,208a4d16-2072-5347-a0f4-8f1c94039ec8,Faculty of Management and Social Sciences
+54d53d07-e6c6-5407-9845-a90c24dcdbb7,208a4d16-2072-5347-a0f4-8f1c94039ec8,Faculty of Pure and Applied Sciences
+28c0a2e3-4cfc-55ef-be5c-49c436458474,ad96edf3-61b5-5dd9-b15b-81879493540e,College of Management and Social sciences
+deaab16d-91a1-59de-853c-8a06f9972777,ad96edf3-61b5-5dd9-b15b-81879493540e,College of education
+8706e1c6-c742-5392-8c18-09167e49c201,ad96edf3-61b5-5dd9-b15b-81879493540e,College of natural and applied science
+0c5a322a-3a79-5022-bd4c-dff529074a11,506e1b1a-fea6-59f7-8d37-bac1c2a18d95,Faculty of Agricultural Sciences (Iseyin Campus)
+56c95bc3-31dd-5950-9816-ef1327878905,506e1b1a-fea6-59f7-8d37-bac1c2a18d95,Faculty of Arts and Social Sciences
+2ac0e23d-344c-528a-82fb-3d48837634ff,506e1b1a-fea6-59f7-8d37-bac1c2a18d95,Faculty of Basic Clinical Sciences
+07a46122-2749-5795-ba8b-2a6ec32905c1,506e1b1a-fea6-59f7-8d37-bac1c2a18d95,Faculty of Basic Medical Sciences
+2b930462-85b9-5ec6-940a-5a31d51bea4c,506e1b1a-fea6-59f7-8d37-bac1c2a18d95,Faculty of Clinical Sciences
+3753afbc-021d-59ee-a6b1-8d82c3e4a1f2,506e1b1a-fea6-59f7-8d37-bac1c2a18d95,Faculty of Computing and Informatics
+de83f45f-d573-52f8-a13b-2a5918ddaf57,506e1b1a-fea6-59f7-8d37-bac1c2a18d95,Faculty of Engineering and Technology
+8295e354-c7bf-55ad-9959-f275eafd759c,506e1b1a-fea6-59f7-8d37-bac1c2a18d95,Faculty of Environmental Sciences
+7a3f0345-a5d3-58af-9351-ed7bd61a9af4,506e1b1a-fea6-59f7-8d37-bac1c2a18d95,Faculty of Food and Consumer Sciences
+5979652d-71fb-5697-82b9-0da17bdb4c73,506e1b1a-fea6-59f7-8d37-bac1c2a18d95,Faculty of Management Sciences
+fd562adb-8f0b-5868-aeac-69d9512a7af4,506e1b1a-fea6-59f7-8d37-bac1c2a18d95,Faculty of Nursing Sciences
+d838562f-1a8a-5b9b-bc86-cd4699816f16,506e1b1a-fea6-59f7-8d37-bac1c2a18d95,Faculty of Pure and Applied Sciences
+9cdf662f-ad4c-5135-b308-6c27c456dce8,506e1b1a-fea6-59f7-8d37-bac1c2a18d95,Faculty of Renewable Natural Resources (Iseyin Campus)
+9168d817-07ae-5adc-846c-936370cfe566,a2247417-e654-5f81-947f-1615a6947d56,College of Basic Medical Sciences
+93a4d7a9-d5ba-561c-882a-4107eaeb9363,a2247417-e654-5f81-947f-1615a6947d56,College of Dentistry
+3e2c0770-def6-5423-8b68-601f00973fa8,a2247417-e654-5f81-947f-1615a6947d56,Faculty of Allied Health Sciences
+dcb93e74-c875-5991-b558-e8b899dfceb0,a2247417-e654-5f81-947f-1615a6947d56,Faculty of Arts
+dca11c95-fc5e-5e90-9256-c73a4d31187a,a2247417-e654-5f81-947f-1615a6947d56,Faculty of Clinical Sciences
+1485238b-7669-5b55-8af8-5aadccf6571d,a2247417-e654-5f81-947f-1615a6947d56,Faculty of Computing and Information Technology
+98c74ced-5176-5327-8cb9-03d2012e3e05,a2247417-e654-5f81-947f-1615a6947d56,Faculty of Education
+c2cef3d3-21b7-5722-8a7c-78ee7a5dbc4e,a2247417-e654-5f81-947f-1615a6947d56,Faculty of Engineering
+909aff70-9ff0-5fbe-9c56-2fe82b97f463,a2247417-e654-5f81-947f-1615a6947d56,Faculty of Law
+ab9042bd-d404-5469-8fe6-aba3d6535d54,a2247417-e654-5f81-947f-1615a6947d56,Faculty of Management Sciences
+45ab5ba9-ed99-51c0-a3db-aa8890e9119b,a2247417-e654-5f81-947f-1615a6947d56,Faculty of Science
+a4a4e241-9572-59ef-b7c4-a578acdefd07,a2247417-e654-5f81-947f-1615a6947d56,Faculty of Social Sciences
+89213d7c-7d04-533b-97ca-373e4c73a76e,a2247417-e654-5f81-947f-1615a6947d56,School of Agriculture
+99c471cd-8058-50f2-9896-5740968d2062,a2247417-e654-5f81-947f-1615a6947d56,School of Communications
+da2f53af-c91b-558a-9c1b-5037d7e51cef,a2247417-e654-5f81-947f-1615a6947d56,School of Library Archival and Information Science
+d2f86d14-d67d-53b8-ae6d-91b71315eaf2,a2247417-e654-5f81-947f-1615a6947d56,School of Transport
+5c6d99b5-44bc-59a3-ab2a-541d1679fe59,a2247417-e654-5f81-947f-1615a6947d56,"School of creativity, culture and tourism studies"
+a3e2b20d-6fac-5ce2-8635-def50973cfde,a2247417-e654-5f81-947f-1615a6947d56,Unassigned (not shown on any faculty page)
+c198aa22-c102-5ce9-ae3d-9265f6cb1220,aa48855a-d394-58d4-b2e4-a1426df7254b,College of Humanities Education
+55181381-dd45-5eb9-8f67-24ded4c56b18,aa48855a-d394-58d4-b2e4-a1426df7254b,College of Information and Technology Education
+2a03c087-ef77-5795-b7d5-0b4d88b4b196,aa48855a-d394-58d4-b2e4-a1426df7254b,College of Languages & Communication Arts Education
+3f1f622c-32ed-551c-b42b-34e25e00f819,aa48855a-d394-58d4-b2e4-a1426df7254b,College of Management Science Education
+02f6142c-e73d-570e-b67e-a4387227b5ff,aa48855a-d394-58d4-b2e4-a1426df7254b,College of Science Education
+0d7bb0c6-75ca-5a67-8eda-182262bb78e9,aa48855a-d394-58d4-b2e4-a1426df7254b,College of Social Sciences Education
+9d240d2d-4d47-5a94-9041-5df9914b1671,aa48855a-d394-58d4-b2e4-a1426df7254b,College of Specialized and Professional Education
+eaa4ad38-7367-55da-8e3d-f10649703dd5,aa48855a-d394-58d4-b2e4-a1426df7254b,College of Vocational and Entrepreneurship Education
+e3ca2657-e1db-569c-bd65-de6c63a429a3,b148da0b-88f6-594c-87c6-593a06fb85e5,College of Agriculture
+95392474-e327-50af-a65f-f065dbb80659,b148da0b-88f6-594c-87c6-593a06fb85e5,College of Applied Social Sciences
+d47ed9f0-6360-554a-8f94-491d12840595,b148da0b-88f6-594c-87c6-593a06fb85e5,College of Basic Sciences
+1f61abd1-5575-557c-ac52-41a0ea8e38be,b148da0b-88f6-594c-87c6-593a06fb85e5,College of Engineering and Technology
+111fb38c-0a7a-5a95-b992-37297bab1da0,b148da0b-88f6-594c-87c6-593a06fb85e5,College of Environmental Design and Technology
+f143c051-8250-50ec-af45-8061a69d5d91,c8c74106-5c95-5978-b427-ae88716de658,College of Agricultural Sciences
+64be724f-0d14-5b33-b484-9729a360fda3,c8c74106-5c95-5978-b427-ae88716de658,College of Business and Social Sciences
+e7082f09-bd40-5b37-a9bd-7dea256a3f43,c8c74106-5c95-5978-b427-ae88716de658,College of Engineering
+155cbf15-194d-5bd9-be72-22c0806f5685,c8c74106-5c95-5978-b427-ae88716de658,College of Pure and Applied Sciences
+c65058e7-8d28-5637-ad07-f84cc35995e0,c1a54ccd-3d7c-57e9-be11-c1c10fa6d33b,Arts and Education (Faculty)
+ebef0b12-482c-505d-813a-7ec4a5ad54dc,c1a54ccd-3d7c-57e9-be11-c1c10fa6d33b,Communication and Information Science (Faculty)
+516deda9-0559-572e-ba8a-325002a1f9e2,c1a54ccd-3d7c-57e9-be11-c1c10fa6d33b,Engineering and Technology (Faculty)
+a56dc1bc-d915-5ac2-b766-dfed74dd8617,c1a54ccd-3d7c-57e9-be11-c1c10fa6d33b,Environmental Design and Management (Faculty)
+7c375c3a-a1f2-551a-9176-179046df5d03,c1a54ccd-3d7c-57e9-be11-c1c10fa6d33b,Law (Faculty)
+57e06c2c-1710-50a3-ac1e-c50ed4b4b782,c1a54ccd-3d7c-57e9-be11-c1c10fa6d33b,Medicine and Health Sciences (College)
+0003dd91-13c2-554f-98d3-723d65773212,c1a54ccd-3d7c-57e9-be11-c1c10fa6d33b,Natural and Applied Sciences (Faculty)
+889e2bad-057e-5bfd-95cb-194b9172a710,c1a54ccd-3d7c-57e9-be11-c1c10fa6d33b,Pharmacy (Faculty)
+bdc97350-d9ae-5202-a793-9191da055783,c1a54ccd-3d7c-57e9-be11-c1c10fa6d33b,Social and Management Sciences (Faculty)
+681bb780-8a75-5f1f-87ab-7b832638cbbf,d512440c-7df2-5092-8d1c-3057fb8db20e,"Arts, Management and Social Sciences"
+36ca01ba-7aaf-5572-a99a-27150b92ab05,d512440c-7df2-5092-8d1c-3057fb8db20e,Health Sciences
+927aebf8-c589-593d-8f41-1e7f8af2c7f5,d512440c-7df2-5092-8d1c-3057fb8db20e,Natural and Applied Sciences
+180c46fb-4f29-5b1d-824a-1a94e84501f9,0e6d1d70-49fb-5c1f-a7a1-9ee753a8baae,Faculty Of Engineering
+ecf8c5c4-7e47-592f-92df-465b10c3fe76,0e6d1d70-49fb-5c1f-a7a1-9ee753a8baae,Faculty Of Management & Social Sciences
+ff82af0a-66d9-589c-8725-e817bec3f8c1,0e6d1d70-49fb-5c1f-a7a1-9ee753a8baae,Faculty Of Science & Computing
+c74ad01f-7809-5efb-9de7-b0633445e1a3,09a1244e-b4c1-59b3-a82b-ef8dad6f2227,Basic Medical Science
+51ad5b9a-a291-55ea-950e-5d9df77f1880,09a1244e-b4c1-59b3-a82b-ef8dad6f2227,College of Medicine
+fbce01c8-9279-5309-a471-2a6a10ce7e2e,09a1244e-b4c1-59b3-a82b-ef8dad6f2227,Faculty of Communication & Media
+0d1de8ca-88e7-5284-a822-ca47c50bc473,09a1244e-b4c1-59b3-a82b-ef8dad6f2227,Faculty of Computing
+66801f7d-208d-5124-ad14-d380277a9fe4,09a1244e-b4c1-59b3-a82b-ef8dad6f2227,Faculty of Education & Arts
+db92a884-dc48-517f-bc5c-0f2f6738d692,09a1244e-b4c1-59b3-a82b-ef8dad6f2227,Faculty of Engineering
+76c579a1-d71c-5215-a3d1-400dc714c9c4,09a1244e-b4c1-59b3-a82b-ef8dad6f2227,Faculty of Health Sciences
+f1864178-a934-5881-8627-a1a76b7834a5,09a1244e-b4c1-59b3-a82b-ef8dad6f2227,Faculty of Law
+9adb1111-bb2a-5901-adbb-efc96e707dc4,09a1244e-b4c1-59b3-a82b-ef8dad6f2227,Faculty of Management
+2e0ce95a-dddb-5b4a-a5e2-fe0bc9926ad6,09a1244e-b4c1-59b3-a82b-ef8dad6f2227,Faculty of Pharmacy
+c531f822-0b58-5113-b027-284a56588a8f,09a1244e-b4c1-59b3-a82b-ef8dad6f2227,Faculty of Science
+9f802a6a-a62d-5ac9-8e11-5fa2bd311702,09a1244e-b4c1-59b3-a82b-ef8dad6f2227,Faculty of Social Sciences
+2d7ae69f-1c2a-542b-b651-a16928a6a936,871f4039-5541-5903-86ef-5de3df6165c0,School of Computing
+38ec84fe-89ff-5d54-b2d7-7de3647ee487,871f4039-5541-5903-86ef-5de3df6165c0,School of Environmental Sciences
+e98d863d-a46d-5b0f-867a-a0af0148c928,871f4039-5541-5903-86ef-5de3df6165c0,School of Health Sciences
+0d3cbf51-ca21-5dbc-ada6-86de168e1ce5,871f4039-5541-5903-86ef-5de3df6165c0,School of Law
+cf68065e-ab42-57da-84dc-5f2ec90d447d,871f4039-5541-5903-86ef-5de3df6165c0,School of Medicine
+5a05fac5-7b5e-544d-b646-5f90b44056fa,871f4039-5541-5903-86ef-5de3df6165c0,School of Nursing Sciences
+6482c91b-a2f7-5340-832c-8a1ff4b03b6d,871f4039-5541-5903-86ef-5de3df6165c0,School of Social & Management Sciences
+c8a47a81-95ba-5738-a8d7-a622f5cc0040,216002de-f740-5e7a-9dc1-cac99526be8c,College of Allied Health
+f6f27983-7717-5891-a7d3-b06ed6969abc,216002de-f740-5e7a-9dc1-cac99526be8c,College of Computing
+73da8e6e-8ab7-560e-a388-b5ab94e88892,216002de-f740-5e7a-9dc1-cac99526be8c,"College of Humanities, Social and Management Science"
+a7537788-fd42-5dc9-8e9e-18e1f82bfedf,216002de-f740-5e7a-9dc1-cac99526be8c,College of Law
+18737f9f-dc9c-5d25-9df4-0445f4552757,216002de-f740-5e7a-9dc1-cac99526be8c,College of Natural and Applied Sciences
+7dff1e0e-6ecd-5bfe-bb78-791c810b5def,216002de-f740-5e7a-9dc1-cac99526be8c,Not stated on site
+413c9d9c-c515-52d5-8023-ff805790ba45,41e1400d-cae7-5578-a5a2-74af6a802d0a,College of Allied Health Science
+cdaf4c93-4a12-5f16-8d17-4f5392dd8bdc,41e1400d-cae7-5578-a5a2-74af6a802d0a,College of Medicine
+e1cfb265-b910-52f8-a9d8-6350a645a3a2,41e1400d-cae7-5578-a5a2-74af6a802d0a,College of Pharmaceutical Sciences
+410d1357-6adc-5162-b9fe-d69430006e77,41e1400d-cae7-5578-a5a2-74af6a802d0a,Faculty of Basic Clinical Sciences
+27ed4655-582c-5bf1-a767-73c121f99ec1,41e1400d-cae7-5578-a5a2-74af6a802d0a,Faculty of Basic Medical Sciences
+1cbbd435-4ec6-54c9-96d9-8e1b436d5f1f,41e1400d-cae7-5578-a5a2-74af6a802d0a,Faculty of Clinical Sciences
+ae362ade-c61a-5146-a23b-e1f9f166898a,41e1400d-cae7-5578-a5a2-74af6a802d0a,Faculty of Medical Laboratory Science
+b7dc53b0-332d-571f-87c3-4eb931a480f6,41e1400d-cae7-5578-a5a2-74af6a802d0a,Faculty of Nursing Sciences
+d0e8bfa4-c977-5d1b-8f56-12ffefb05b08,41e1400d-cae7-5578-a5a2-74af6a802d0a,Faculty of Public Health and Healthcare Management
+e80cbd8d-2cc3-576f-8288-dee27196ecc9,41e1400d-cae7-5578-a5a2-74af6a802d0a,Faculty of Rehabilitative Health Science
+0859d55e-bd89-5609-923e-61beaa9bf324,41e1400d-cae7-5578-a5a2-74af6a802d0a,Faculty of Science and General Studies
+9a5eee62-ee1f-5a01-b8de-0e7058b8edb6,d169a183-cfc6-5841-85ac-0efd53c48337,"College of Agricultural Economics, Rural Sociology and Extension"
+4fd9bf51-762e-57d5-8552-f81a69168d75,d169a183-cfc6-5841-85ac-0efd53c48337,College of Animal Science and Animal Production
+43dccbaa-e64d-5943-989a-d522c683aa77,d169a183-cfc6-5841-85ac-0efd53c48337,College of Applied Food Sciences and Tourism
+33dd3bf9-0cb4-5352-adaa-c5f89f002d1c,d169a183-cfc6-5841-85ac-0efd53c48337,College of Crop and Soil Sciences
+cd680424-230d-5570-9fc3-f853e12c687c,d169a183-cfc6-5841-85ac-0efd53c48337,College of Education
+5e08b7aa-ab5b-5ee6-b913-ce8e2bd036cb,d169a183-cfc6-5841-85ac-0efd53c48337,College of Engineering and Engineering Technology
+2d63eb0f-23c6-50ab-9329-a41903281677,d169a183-cfc6-5841-85ac-0efd53c48337,College of Management Science
+382f3341-c4e1-5e36-a0e7-12c6ac10b414,d169a183-cfc6-5841-85ac-0efd53c48337,College of Natural Resources And Environmental Management
+d21648f8-29f9-536f-b0be-165f69b73abc,d169a183-cfc6-5841-85ac-0efd53c48337,College of Natural Science
+8a6a7868-e38b-515c-bb6f-568daef40800,d169a183-cfc6-5841-85ac-0efd53c48337,College of Physical and Applied Sciences
+6bf563cd-9073-5582-8f48-d7c68e00f3dd,d169a183-cfc6-5841-85ac-0efd53c48337,College of Veterinary Medicine
+03a8606e-f7ff-58c7-923f-e2490e3e13ad,d169a183-cfc6-5841-85ac-0efd53c48337,School of General Studies
+9873c8ab-d50f-51b7-8c73-5d7c8640ca70,c1c9c1b9-4b51-5be0-a98c-ace7d8b12a65,Agriculture
+5f8e3205-5674-55d1-8132-79b25fc3cb67,c1c9c1b9-4b51-5be0-a98c-ace7d8b12a65,Allied Health Sciences
+4cac2057-c45f-573d-abf3-3124dfa05ae2,c1c9c1b9-4b51-5be0-a98c-ace7d8b12a65,Computing
+8b4fe3ac-854e-56ad-98b8-8c2b74470931,c1c9c1b9-4b51-5be0-a98c-ace7d8b12a65,General Studies & Service Units
+644493ca-b67f-5f44-9d9a-fa96c9ff8b91,c1c9c1b9-4b51-5be0-a98c-ace7d8b12a65,Humanities and Arts
+40ff2a8f-5652-51ba-b415-fa1cf37f30fb,c1c9c1b9-4b51-5be0-a98c-ace7d8b12a65,Law
+95bedc25-609a-5ba5-a57a-256827dc6a61,c1c9c1b9-4b51-5be0-a98c-ace7d8b12a65,Management and Social Sciences
+1e675619-83a3-5eea-9242-237d8ce8f238,c1c9c1b9-4b51-5be0-a98c-ace7d8b12a65,Natural and Applied Sciences
+beac2bc4-0675-547b-91c0-ff07c81f1f55,ec0590b1-3a11-5c32-bed5-a657b5883346,School of Allied Health Sciences
+65908db8-ddc4-5078-89a6-8265834a8031,ec0590b1-3a11-5c32-bed5-a657b5883346,School of Communication and Media Studies
+2fb729f3-2a90-5596-a83a-4de6b1f0323a,ec0590b1-3a11-5c32-bed5-a657b5883346,School of Computing
+82010564-3c29-5cfa-a2e1-00619645f757,ec0590b1-3a11-5c32-bed5-a657b5883346,School of Education
+3180f144-9ee3-5cfa-93d3-0edd553c15eb,ec0590b1-3a11-5c32-bed5-a657b5883346,School of Management and Social Sciences
+53f43f14-a1dd-5538-b001-586314356a6d,01f7481d-29ee-5c06-9b54-8f11863a8bb5,Faculty of Agriculture
+0f56caa9-d80a-5971-94bf-5c801158a5ce,01f7481d-29ee-5c06-9b54-8f11863a8bb5,Faculty of Education
+9c7480c0-35d4-5bab-aba4-34b4004c0245,01f7481d-29ee-5c06-9b54-8f11863a8bb5,Faculty of Engineering
+4b9c8709-ca59-5bc0-8f1a-99d5aea817aa,01f7481d-29ee-5c06-9b54-8f11863a8bb5,Faculty of Environmental Sciences
+f4219f63-9451-55e6-8eb8-00743eaf888a,01f7481d-29ee-5c06-9b54-8f11863a8bb5,Faculty of Life Sciences
+b701eacb-473e-505b-b5a6-f8fd4024193a,01f7481d-29ee-5c06-9b54-8f11863a8bb5,Faculty of Physical Sciences
+0242c707-d586-5373-a10c-19b8c05fe211,01f7481d-29ee-5c06-9b54-8f11863a8bb5,Faculty of Social and Management Sciences
+2c9ea2d4-074a-5940-a43f-513f245abecf,fa3a4604-34b8-5e56-af5b-d786d7dde078,College of Allied Health Sciences
+d3cc2fd0-09f1-581d-bfda-037bc900338c,fa3a4604-34b8-5e56-af5b-d786d7dde078,College of Basic and Applied Sciences
+ba45d6eb-481d-54d6-aa3b-be505f6e1320,fa3a4604-34b8-5e56-af5b-d786d7dde078,College of Humanities Management and Social Sciences
+04911d22-bac3-53d8-9f70-4cab1229fbb8,c24ab51f-3372-5d7a-95b8-e1529d03899b,School of Engineering
+bd48842d-09b8-506b-b705-22086570f328,c24ab51f-3372-5d7a-95b8-e1529d03899b,School of Science & Information Technology
+5a995eb5-5b04-57a0-a1ac-6be1f88103b0,2fad360e-3c6a-55c2-8e69-eba4654c259f,"Faculty of Humanities, Management and Social Sciences"
+8e6cae07-989c-5fa7-ace9-3369f8a6cc3d,2fad360e-3c6a-55c2-8e69-eba4654c259f,"Faculty of Science, Computing and Information Technology"
+94863ac2-9d9e-5bbb-8889-8ca76303bdae,2fad360e-3c6a-55c2-8e69-eba4654c259f,Not stated on site
+44828781-ceb6-5f48-99db-e1142b408fbb,206f4ad7-8fb2-5455-999a-050b7b6fd487,College of Medicine and Allied Health Sciences
+56fdd676-0bd9-583c-9383-c34673f9e947,206f4ad7-8fb2-5455-999a-050b7b6fd487,Faculty of Communication and Media Studies
+9835367d-d615-5918-8180-603a72c4426f,206f4ad7-8fb2-5455-999a-050b7b6fd487,Faculty of Engineering
+ea4a6cce-0ebe-5dfa-b2ce-5e48f79ca2d4,b615ced2-d021-58b3-93c6-7eb931e9b8cb,Agricultural Sciences
+2792d433-4060-5cb7-a0da-5e8d295076f5,b615ced2-d021-58b3-93c6-7eb931e9b8cb,Arts
+95edd311-ca19-5f5b-8934-2da84ee5fc3b,b615ced2-d021-58b3-93c6-7eb931e9b8cb,Computing
+f9260af9-484a-5eb6-a6bc-6175f2972cc8,b615ced2-d021-58b3-93c6-7eb931e9b8cb,Education
+58195890-2ab2-5921-90b0-d2a2af99cddb,b615ced2-d021-58b3-93c6-7eb931e9b8cb,Health Sciences
+004f50c4-1ebf-57d3-90a8-6c11fd9294cb,b615ced2-d021-58b3-93c6-7eb931e9b8cb,Law
+89185799-5b19-5402-8357-85964f3fdfbc,b615ced2-d021-58b3-93c6-7eb931e9b8cb,Management Sciences
+6cc8eb0b-91d9-506e-a9ad-8b30befa3655,b615ced2-d021-58b3-93c6-7eb931e9b8cb,Science
+588370e9-07c4-5dfc-8b0f-0bd06ae062e2,b615ced2-d021-58b3-93c6-7eb931e9b8cb,Social Sciences
+7d3d233f-51ab-506c-a53e-321c0a59cb5e,6b0f8b15-ee2b-53cb-9377-6577f7ec5aa6,"Administration, Business and Management Sciences"
+338029ec-62c7-5aa3-bd8c-926bc5396566,6b0f8b15-ee2b-53cb-9377-6577f7ec5aa6,Computing and Information Technology
+69b88d97-5306-5e48-abe0-7348c4479a88,6b0f8b15-ee2b-53cb-9377-6577f7ec5aa6,Engineering
+04e2ed9e-68e0-57a3-9cc1-248416a1ba59,6b0f8b15-ee2b-53cb-9377-6577f7ec5aa6,Science and Science Education
+8a290a2f-08d6-5c27-9039-cfd6c617f425,5a42e192-3db3-574e-9df4-89e4bee9d3b9,Faculty of Computing and Information Technology
+b04745f7-bfd4-51ae-b4ed-df277142e777,5a42e192-3db3-574e-9df4-89e4bee9d3b9,Faculty of Law
+cd7bacd5-c79f-5ba6-8320-393b08a79a86,5a42e192-3db3-574e-9df4-89e4bee9d3b9,Faculty of Management and Social Sciences
+eba5a9a2-9767-522f-9137-eee2bfacc5e9,5a42e192-3db3-574e-9df4-89e4bee9d3b9,Faculty of Medical and Health Sciences
+4ed081a5-198c-50e8-9143-1d92932d10c9,41f89283-69ca-5014-8837-c6a7157cca17,Faculty of Agriculture
+a48472f8-e611-5e6b-99d4-3f0783663c47,41f89283-69ca-5014-8837-c6a7157cca17,Faculty of Arts
+3a20f357-7a20-587e-af1a-de30f17ea4b0,41f89283-69ca-5014-8837-c6a7157cca17,Faculty of Basic Medical Sciences
+d8f79911-829d-5a2c-895f-7693f470943f,41f89283-69ca-5014-8837-c6a7157cca17,Faculty of Clinical Sciences
+e3512250-6745-5ea0-bdab-46ccb45d1741,41f89283-69ca-5014-8837-c6a7157cca17,Faculty of Education
+f3f0a341-e294-53ae-b5c9-e59d291f3a15,41f89283-69ca-5014-8837-c6a7157cca17,Faculty of Engineering
+04531fd1-1ff8-53a3-a01e-70c71d108888,41f89283-69ca-5014-8837-c6a7157cca17,Faculty of Environmental Sciences
+63925831-f626-5759-9b24-3f2f339e04f7,41f89283-69ca-5014-8837-c6a7157cca17,Faculty of Law
+c36e1db5-5c85-54be-bb9d-0b735cd01e8b,41f89283-69ca-5014-8837-c6a7157cca17,Faculty of Management Sciences
+a347090b-3aec-5d49-89c6-c67e6e163276,41f89283-69ca-5014-8837-c6a7157cca17,Faculty of Nursing Sciences
+b00f6a8f-1866-5d04-a290-181cbfa2cdb4,41f89283-69ca-5014-8837-c6a7157cca17,Faculty of Pharmacy
+98e343b6-42d9-59b9-9dc7-8c8d0fc670c7,41f89283-69ca-5014-8837-c6a7157cca17,Faculty of Science
+bc008297-faf5-5137-9c6b-fe6b331c6fdb,41f89283-69ca-5014-8837-c6a7157cca17,Faculty of Social Sciences
+87cf8c9c-48d5-52f9-9fdd-6617e840b509,41f89283-69ca-5014-8837-c6a7157cca17,General Studies Unit
+c3604639-45a6-5a52-8580-a093691d8ca4,38fa8920-f5fa-5992-b8de-91527ec1263c,"Faculty of Arts, Management and Social Sciences"
+bf6abb1d-b5b2-5d3c-ba32-bf826b9ab08e,38fa8920-f5fa-5992-b8de-91527ec1263c,Faculty of Computing
+80fbd156-aeb8-5b70-ba24-350e2c2359a3,38fa8920-f5fa-5992-b8de-91527ec1263c,Faculty of Engineering Technology
+7853d477-faa2-5935-96d0-58db52d54810,38fa8920-f5fa-5992-b8de-91527ec1263c,Faculty of Environmental Sciences
+17b38b1d-ab17-5519-ae06-1919d62e046f,38fa8920-f5fa-5992-b8de-91527ec1263c,Faculty of Natural and Applied Sciences
+4393b5cc-d96d-5778-8e5e-7852af73e863,182a74bd-cfc2-52a2-b4d6-af0ec2c1adfe,Faculty of Engineering
+4b0e070b-ade8-5f55-927a-88d65b77f41a,182a74bd-cfc2-52a2-b4d6-af0ec2c1adfe,Faculty of Law
+9b0868f7-b5be-5e01-8910-bff1c77a64f9,dd6c7a5e-db70-5c4a-bc26-7cedb74c7e57,Faculty of Arts and Social Sciences
+8af52261-db02-5af7-9d25-5a715791668a,dd6c7a5e-db70-5c4a-bc26-7cedb74c7e57,Faculty of Engineering and Technology
+f4dba572-4659-56df-a734-3e94a7e72e5f,dd6c7a5e-db70-5c4a-bc26-7cedb74c7e57,Faculty of Management Sciences
+2a2956b5-b652-5132-9893-442af5dd70de,dd6c7a5e-db70-5c4a-bc26-7cedb74c7e57,Faculty of Military Science and Interdisciplinary Studies
+50b1662b-3b5f-5168-b4ec-a80d65ba9ce2,dd6c7a5e-db70-5c4a-bc26-7cedb74c7e57,Faculty of Science
+ec72f783-04f1-5359-99b8-a6caceb4514e,fa081e74-e0d5-5d1d-b182-71494a061991,Faculty of Engineering
+b6b40c6c-9f91-5232-884b-13dbe5b079dd,fa081e74-e0d5-5d1d-b182-71494a061991,Faculty of Environmental Management
+9f053565-e1a9-5baa-bd5b-c21c630250f6,fa081e74-e0d5-5d1d-b182-71494a061991,Faculty of Science
+86f7da20-7ac8-53c8-a1dd-d8142c59e60c,fa081e74-e0d5-5d1d-b182-71494a061991,Faculty of Transport
+a56cb125-ac8b-5eff-aa2b-a792185cbb20,50ca082a-f0c0-5968-a7c0-8a4d208d5c18,Faculty of Computing & Science
+5d909af7-7bed-586b-ba05-031c290f7c19,50ca082a-f0c0-5968-a7c0-8a4d208d5c18,Not stated on site
+66b01477-309b-58d3-8a32-7d4115bcd1dc,1b2d72f1-02f4-5e00-8212-a3f246ade450,College of Health Sciences
+8d4e146f-ab11-5a4d-946f-ef8a44927e9c,1b2d72f1-02f4-5e00-8212-a3f246ade450,Faculty of Arts & Social Sciences
+ecc5f596-21b2-5fd4-b556-3c51594f15da,1b2d72f1-02f4-5e00-8212-a3f246ade450,Faculty of Computing Studies
+3cb9a2a2-d17c-5a2e-8790-50095af82935,1b2d72f1-02f4-5e00-8212-a3f246ade450,Faculty of Engineering
+5545bd2e-200b-579a-8b76-7179ada6e422,1b2d72f1-02f4-5e00-8212-a3f246ade450,Faculty of Environmental Sciences
+48563af1-66a3-53c1-b63a-5dce7bff1efa,1b2d72f1-02f4-5e00-8212-a3f246ade450,Faculty of Law
+f4d3d9aa-c120-5299-9b8e-4e519fc8c6ff,1b2d72f1-02f4-5e00-8212-a3f246ade450,Faculty of Management Sciences
+7d84b7e9-cd07-57de-a875-c180f1933922,1b2d72f1-02f4-5e00-8212-a3f246ade450,Faculty of Science
+442cc3ec-52e5-57ad-98fa-d609e5831117,b5072b6c-f9c6-5203-a1a9-a55add2dc23b,Agriculture
+bd2981bf-47ab-58ec-a0fa-a9fb250a152f,b5072b6c-f9c6-5203-a1a9-a55add2dc23b,Arts
+2934163a-5fff-5e66-8c2a-f21aeaa3e6b5,b5072b6c-f9c6-5203-a1a9-a55add2dc23b,Bio-Sciences
+c545bcb6-7f51-595f-952b-01ef761b75c8,b5072b6c-f9c6-5203-a1a9-a55add2dc23b,Education
+3b7f5c97-3976-5da1-8e91-fe33125a07cc,b5072b6c-f9c6-5203-a1a9-a55add2dc23b,Engineering
+9413cc17-ea5e-596b-a3e5-c39da7761c2a,b5072b6c-f9c6-5203-a1a9-a55add2dc23b,Health Sciences
+e5b4123b-ded6-5c57-89a0-320094ea6472,b5072b6c-f9c6-5203-a1a9-a55add2dc23b,Law
+9e78b551-75c7-591c-9725-643f67c9c4cb,b5072b6c-f9c6-5203-a1a9-a55add2dc23b,Management
+7fe1e483-5773-5d7e-87d2-f5a39dbf2642,b5072b6c-f9c6-5203-a1a9-a55add2dc23b,Pharmaceutical Sciences
+0f710f76-e2fe-5f29-aed3-4147113bb997,b5072b6c-f9c6-5203-a1a9-a55add2dc23b,Physical Sciences
+a55472b4-d415-5bff-a38c-2a4ac47fd8c1,acd535d2-36cc-5277-877f-483d65a507fa,"Faculty of Communication, management and social sciences"
+3a58ad9b-37c4-5518-9e24-a1f0d2496883,acd535d2-36cc-5277-877f-483d65a507fa,Not mapped on site
+191e8f28-16b6-5adb-af59-45c092b3bef1,acd535d2-36cc-5277-877f-483d65a507fa,Not stated on site
+9d2a9c20-234b-5e13-a6a8-67044da8cdbc,0d4b88bc-35d7-569d-933c-0e9fe90cac38,Not stated on site
+d7ed6a35-c563-5d40-a91c-bbfe51ac85d1,448ac4bc-a5fd-5031-a9d8-9fe1b5d104ee,Basic Medical Science
+7d96c59b-931d-5e87-8218-c8ab9a332785,448ac4bc-a5fd-5031-a9d8-9fe1b5d104ee,Clinical Science
+be09bf6f-be36-5ce7-baaf-4685eddb4f07,448ac4bc-a5fd-5031-a9d8-9fe1b5d104ee,Computing
+26bdcff6-99e8-5606-a448-0dbb6cfcdc57,448ac4bc-a5fd-5031-a9d8-9fe1b5d104ee,Education
+697e279c-b559-5582-a345-9dbce7e51cd8,448ac4bc-a5fd-5031-a9d8-9fe1b5d104ee,Humanities
+b277efd9-dc0d-57d7-af66-9252be497119,448ac4bc-a5fd-5031-a9d8-9fe1b5d104ee,Law
+9b805855-cad2-5e19-a3ca-da0fe2c613df,448ac4bc-a5fd-5031-a9d8-9fe1b5d104ee,Not stated on site
+6525d68f-7619-5592-873b-f766844e00bb,448ac4bc-a5fd-5031-a9d8-9fe1b5d104ee,Science
+2291e6f2-59dd-5945-adb0-49fef3f45153,448ac4bc-a5fd-5031-a9d8-9fe1b5d104ee,Social & Management Science
+f9975c1d-b174-5d47-afea-b18958f5a20c,23abe001-983a-555f-8ce1-6f79186834cb,College of Computing & Information Technology
+8d9a8388-e649-5b74-87a1-c4a7b431fb24,23abe001-983a-555f-8ce1-6f79186834cb,College of Law
+f5a356a1-0cf5-51ad-af1d-1c08e92543b3,23abe001-983a-555f-8ce1-6f79186834cb,College of Management & Social Sciences
+906fd53f-6c81-521f-b8cf-74985f7bb201,23abe001-983a-555f-8ce1-6f79186834cb,College of Medical & Health Sciences
+07b470b8-6f79-54a9-a00b-aa4492e1dacd,23abe001-983a-555f-8ce1-6f79186834cb,College of Natural & Applied Sciences
+029bdbc8-3ac5-5c11-82b7-58c4f7e47a76,1866e60a-bbaa-545f-b905-d0d32c651d45,Agriculture
+61f421ac-8f0a-5975-8009-7c3bb18eccc1,1866e60a-bbaa-545f-b905-d0d32c651d45,Education
+54621ba0-432e-567f-9559-9859e4f9be6b,1866e60a-bbaa-545f-b905-d0d32c651d45,Environmental Design and Management
+9ea1c37a-6ef1-5306-8f08-bc51099189b3,1866e60a-bbaa-545f-b905-d0d32c651d45,Faculty of Administration
+49a7e851-e6b1-56a4-b5c3-7713bc17110e,1866e60a-bbaa-545f-b905-d0d32c651d45,Faculty of Arts
+6c5e8035-af82-508f-a4a3-ca6335c3b569,1866e60a-bbaa-545f-b905-d0d32c651d45,Faculty of Basic Medical Sciences
+a273efff-dcd1-5064-9a40-33105f5306eb,1866e60a-bbaa-545f-b905-d0d32c651d45,Faculty of Clinical Sciences
+5e155a6c-58b4-50e4-8c60-7103c4bc1899,1866e60a-bbaa-545f-b905-d0d32c651d45,Faculty of Computing Science and Engineering
+76eec135-a733-5967-9479-210743c3329a,1866e60a-bbaa-545f-b905-d0d32c651d45,Faculty of Dentistry
+134d455c-dcf9-5dd9-a249-ec371a94ac4c,1866e60a-bbaa-545f-b905-d0d32c651d45,Faculty of Law
+f8801da2-6e44-593d-a8ea-3a1696d0e117,1866e60a-bbaa-545f-b905-d0d32c651d45,Faculty of Pharmacy
+541567e8-5277-57cb-acb1-c2938ea35f0b,1866e60a-bbaa-545f-b905-d0d32c651d45,Faculty of Science
+9b6b1d4c-08cc-535e-b103-d62bd9f1f250,1866e60a-bbaa-545f-b905-d0d32c651d45,Faculty of Social Sciences
+b092a05d-4c74-5235-ba94-c900aaa9523e,1866e60a-bbaa-545f-b905-d0d32c651d45,Faculty of Technology
+179ee2ef-97ff-5e0b-8b0c-a152767202e0,1866e60a-bbaa-545f-b905-d0d32c651d45,Other faculties
+4fcf0a2f-53f1-5322-a790-19c4ee806a69,2bce4d73-a687-5d16-ae0f-4fbd1f0d3691,Faculty of Allied Health Sciences
+b9d82463-fe60-56cd-b14f-14e9472d2d97,2bce4d73-a687-5d16-ae0f-4fbd1f0d3691,Faculty of Arts and Communications
+d2531f71-8153-530d-8852-40daaa4b8bec,2bce4d73-a687-5d16-ae0f-4fbd1f0d3691,Faculty of Management Sciences
+3b4c665d-001e-5038-9132-757178dbad0f,2bce4d73-a687-5d16-ae0f-4fbd1f0d3691,Faculty of Natural and Applied Sciences
+4361b29f-12b1-5025-bf38-8f1b72541b44,2bce4d73-a687-5d16-ae0f-4fbd1f0d3691,Faculty of Social Sciences
+b46c1056-20de-5865-bac5-f653e74913cb,2bce4d73-a687-5d16-ae0f-4fbd1f0d3691,School of Continuing Education
+b1f2a9e8-78e1-506e-9c99-51b18a33181c,bda5cc10-4a7a-5948-ac18-f0f62abc003e,College of Basic Medical and Health Sciences
+e88c45b8-bfb2-5285-b008-cfb2379b19ca,bda5cc10-4a7a-5948-ac18-f0f62abc003e,College of Communications and Media Studies
+cfc69009-c33a-59d5-82b8-d0d641513559,bda5cc10-4a7a-5948-ac18-f0f62abc003e,College of Law
+541d6eea-402e-547f-aefc-84e104be9657,bda5cc10-4a7a-5948-ac18-f0f62abc003e,College of Management and Social Sciences
+d9deb4aa-8f4b-53da-bc6f-15052c9cd4b5,bda5cc10-4a7a-5948-ac18-f0f62abc003e,Oba Okunade Sijuwade College of Environmental Design and Management
+40809104-8701-56f3-a9de-303e78664ada,bda5cc10-4a7a-5948-ac18-f0f62abc003e,Ramon Adedoyin College of Engineering and Technology
+adb8cad8-a9d2-5034-833e-ab3284b25e17,bda5cc10-4a7a-5948-ac18-f0f62abc003e,Ramon Adedoyin College of Natural and Applied Sciences
+80380990-0272-5c10-9448-dac8f9c4bd3c,3ba67a4c-b665-56af-b5d3-139575c6424f,Faculty of Agriculture
+f15729b5-e876-5249-a08b-765920411b49,3ba67a4c-b665-56af-b5d3-139575c6424f,Faculty of Allied Health Sciences
+528b752b-68be-5a93-be36-2393669d300e,3ba67a4c-b665-56af-b5d3-139575c6424f,"Faculty of Arts, Cultural Heritage and Creative Industries"
+92372c35-6d38-5f02-9c96-dc2931cc974f,3ba67a4c-b665-56af-b5d3-139575c6424f,Faculty of Communication and Multimedia Studies
+b6db5916-486d-52d3-a8d3-5694685daee7,454a094f-7b17-52ce-8ec4-008a5e00afd7,College of Agricultural Sciences - Faculty of Agricultural Management and Rural Development
+04d1ac78-d47b-574a-9ac8-17fdfca2a973,454a094f-7b17-52ce-8ec4-008a5e00afd7,College of Agricultural Sciences - Faculty of Agricultural Production and Renewable Resources
+8f103407-3491-5f42-a534-4d1ce4873c7f,454a094f-7b17-52ce-8ec4-008a5e00afd7,College of Engineering and Environmental Studies - Faculty of Engineering
+9654b1b7-cdfb-559c-a08a-8f9974942898,454a094f-7b17-52ce-8ec4-008a5e00afd7,College of Engineering and Environmental Studies - Faculty of Environmental Studies
+adff648d-d762-5bf6-a324-1aeeed0b34cb,454a094f-7b17-52ce-8ec4-008a5e00afd7,Faculty of Administration and Management Sciences
+bebed63e-7433-5e98-bf10-f2a8a3890c90,454a094f-7b17-52ce-8ec4-008a5e00afd7,Faculty of Arts
+6d1e10ec-6c78-582c-9031-2ecf82242806,454a094f-7b17-52ce-8ec4-008a5e00afd7,Faculty of Education
+4bbecdfc-90b6-56fd-b4ec-d7e5fe339e8a,454a094f-7b17-52ce-8ec4-008a5e00afd7,Faculty of Law
+44a47463-b708-5e50-a227-dcb617df3f08,454a094f-7b17-52ce-8ec4-008a5e00afd7,Faculty of Pharmacy
+3f50ccb5-9c09-5859-a949-f3a58988e249,454a094f-7b17-52ce-8ec4-008a5e00afd7,Faculty of Science
+4d2548a6-4de9-5718-a3a7-c6a502a59f06,454a094f-7b17-52ce-8ec4-008a5e00afd7,Faculty of Social Sciences
+ef1d7cfc-e2a5-58e8-806f-632cb8dca65e,454a094f-7b17-52ce-8ec4-008a5e00afd7,Obafemi Awolowo College of Health Sciences - Faculty of Basic Clinical Sciences
+3ab3a54f-fe35-5a86-b007-d1f7f66927a1,454a094f-7b17-52ce-8ec4-008a5e00afd7,Obafemi Awolowo College of Health Sciences - Faculty of Basic Medical Sciences
+b2cd2fbb-da17-598c-af71-589c975a4c79,454a094f-7b17-52ce-8ec4-008a5e00afd7,Obafemi Awolowo College of Health Sciences - Faculty of Clinical Sciences
+4dc254d2-2fff-5f51-ad9e-692402bdebc3,889a0214-d234-5562-b9b3-31a8e795b068,"Agriculture, Food & Natural Resources"
+40ad7fcf-ca03-5d50-a77f-e836a817c358,889a0214-d234-5562-b9b3-31a8e795b068,Allied Health Sciences
+95ae7765-c3f7-529b-acc9-0047baf0a764,889a0214-d234-5562-b9b3-31a8e795b068,Computing
+d121c4f9-0f69-58a9-abca-690bf78404d6,889a0214-d234-5562-b9b3-31a8e795b068,Earth Sciences
+12fe5bb2-3ac2-5602-a56d-4f14a2154a9c,889a0214-d234-5562-b9b3-31a8e795b068,Engineering and Engineering Technology
+871e71f2-98dc-5f09-ba53-989b9b07d4ec,889a0214-d234-5562-b9b3-31a8e795b068,Management Sciences
+ffdf17c2-8b80-5e56-bdb6-52e67ee0d6ec,889a0214-d234-5562-b9b3-31a8e795b068,Sciences
+b9173163-9957-58b0-9a01-267537dd95f4,1704deaf-5460-53a5-bd60-3047e38de520,Faculty of Allied Health Sciences
+197fd16a-d10c-572f-9879-a23bece14adb,1704deaf-5460-53a5-bd60-3047e38de520,The Faculty of Basic Clinical Sciences
+c62c7fb2-4e3e-5325-8688-e7a944957b3e,1704deaf-5460-53a5-bd60-3047e38de520,The Faculty of Basic Medical Sciences
+beb2e7fb-42e9-54c9-b260-939223669355,1704deaf-5460-53a5-bd60-3047e38de520,The Faculty of Clinical Sciences
+84d00b84-2a4f-5550-b497-3590ce0a702c,5e3ad9f4-2962-5d3c-93c3-41baadc7f5ac,School of Management and Social Sciences
+77d09c34-449a-5602-a267-a4aee00b34ac,5e3ad9f4-2962-5d3c-93c3-41baadc7f5ac,School of Media and Communication
+d5812aa1-9df3-5aeb-89b9-890fa22f900c,5e3ad9f4-2962-5d3c-93c3-41baadc7f5ac,School of Science and Technology
+ef8c4eab-b3d8-5479-b6d6-264cec0adc9d,73102cca-db16-57df-8789-96641edac600,Faculty of Allied Health Sciences
+c3171db8-12f1-57e6-b9fb-36d9bf3335e2,73102cca-db16-57df-8789-96641edac600,Faculty of Arts & Humanities
+d096fba0-89a6-5737-b9b9-5239cf35db57,73102cca-db16-57df-8789-96641edac600,Faculty of Computing Sciences
+d23c5f89-d90e-5fed-ad6e-aeeb2a23fe5d,73102cca-db16-57df-8789-96641edac600,Faculty of Education
+56c9211d-b04d-5676-8f16-7781ee933c82,73102cca-db16-57df-8789-96641edac600,Faculty of Engineering
+16711b60-0217-5028-a2c9-edd2aac0ec35,73102cca-db16-57df-8789-96641edac600,Faculty of Law
+a86d081b-3cf4-5421-82e2-ef57b39d7021,73102cca-db16-57df-8789-96641edac600,Faculty of Management Sciences
+bc408a24-7978-5597-a49c-a59f13fdfc53,73102cca-db16-57df-8789-96641edac600,Faculty of Natural & Applied Sciences
+2708549e-6691-5990-b8af-2cc525e423b7,73102cca-db16-57df-8789-96641edac600,Faculty of Social Sciences
+c6475c56-9ece-5931-9580-6ea0c1ea354d,f6949391-5cbb-5cd3-9117-de612e65f4ca,Faculty of Allied Health Sciences
+f6e57b79-0eb0-5835-99ef-4dcdcca22aa3,f6949391-5cbb-5cd3-9117-de612e65f4ca,"Faculty of Arts, Management and Social Sciences"
+fc73ba8d-1bde-5619-be1f-fc279a5cfd12,f6949391-5cbb-5cd3-9117-de612e65f4ca,Faculty of Education
+9656c373-2d10-5a26-a799-cdd5bf3225dc,f6949391-5cbb-5cd3-9117-de612e65f4ca,Faculty of Law
+5ad92b79-0788-5d46-8180-b9e89b38e6cd,f6949391-5cbb-5cd3-9117-de612e65f4ca,Faculty of Natural and Applied Sciences
+16d4d4a8-fe6a-5fd1-aac3-405df6432b7f,f6949391-5cbb-5cd3-9117-de612e65f4ca,Faculty of Science and Computing
+8b2ea71a-0754-5572-a318-ab9f91b7ab71,ff62b36a-837d-5224-8f5e-54a773dc2e06,"Faculty of Arts, Social & Management Sciences"
+c1aad3f5-36e5-5192-b779-f44c00883ec2,ff62b36a-837d-5224-8f5e-54a773dc2e06,Faculty of Law
+9a7d1a63-dfbb-595f-85d2-863fd337ada2,ff62b36a-837d-5224-8f5e-54a773dc2e06,Faculty of Medical & Health Sciences
+637c91b1-ff01-5d46-af87-20e991103cb4,ff62b36a-837d-5224-8f5e-54a773dc2e06,Faculty of Science & Computing
+9f7d3d65-a5b5-561a-b7ac-82eb76fd0c17,ad597514-76de-5211-8cdf-0a45aa2c3662,Faculty of Communication and Media Studies
+b8a3056e-d8d4-56eb-aac5-70ab2008ab59,ad597514-76de-5211-8cdf-0a45aa2c3662,Faculty of Computing and Information Technology
+6f46c58b-5eca-5e04-9a53-cb640036cbdf,ad597514-76de-5211-8cdf-0a45aa2c3662,Faculty of Law
+50d37177-70ae-5c9f-b002-9bade3a72fcc,ad597514-76de-5211-8cdf-0a45aa2c3662,Faculty of Management Sciences
+d4290d87-7131-586c-a82f-e26bfbfaca04,ad597514-76de-5211-8cdf-0a45aa2c3662,Faculty of Natural and Environmental Science
+0316201c-24c1-5089-ae49-1c8d1d8af293,ad597514-76de-5211-8cdf-0a45aa2c3662,Faculty of Social Sciences
+236785a5-3c27-534c-b4df-3059e21d1026,d7e5934b-abda-5bc5-b076-dc96b6040451,"Faculty of Arts, Social and Management Sciences"
+897773bb-03e2-5ade-bc48-7ed84a11420a,d7e5934b-abda-5bc5-b076-dc96b6040451,Faculty of Computing and Technology
+4bee8252-f58e-560a-8ab5-485831b159d4,d7e5934b-abda-5bc5-b076-dc96b6040451,Faculty of Law
+f2d60354-25b3-5550-832d-e970eb5fbacc,d7e5934b-abda-5bc5-b076-dc96b6040451,"Faculty of Natural, Applied Sciences and Agriculture"
+36cd3995-ae0b-5ea4-93dc-866679bea8dd,55195058-492c-512f-8649-278bf27b5969,Faculty of Agriculture
+0ef9000d-d203-570a-848b-f0fecc7f085d,55195058-492c-512f-8649-278bf27b5969,Faculty of Arts
+7c78ea84-4972-5481-a289-808a58beeb30,55195058-492c-512f-8649-278bf27b5969,Faculty of Communication and Media Studies
+3049232b-a0e4-5d4c-95bb-72fe3306baa3,55195058-492c-512f-8649-278bf27b5969,Faculty of Computing
+7c26df21-653c-5bb6-b2c8-cd321017ef12,55195058-492c-512f-8649-278bf27b5969,Faculty of Education
+161a0129-8613-5de0-a8aa-481e8b881b1b,55195058-492c-512f-8649-278bf27b5969,Faculty of Environmental Sciences
+e9980a2e-29aa-5f8b-866b-9f85e09aff8e,55195058-492c-512f-8649-278bf27b5969,Faculty of Health Sciences (College of Medicine & Allied Sciences)
+1a3df136-b8a0-5a1b-81f9-7ff56880dc20,55195058-492c-512f-8649-278bf27b5969,Faculty of Law
+4a54778b-1703-5d34-b982-67fdaad41efc,55195058-492c-512f-8649-278bf27b5969,Faculty of Management Science
+7304c01c-b13a-51b2-816e-08a81e5b41d9,55195058-492c-512f-8649-278bf27b5969,Faculty of Medicine (College of Medicine & Allied Sciences)
+cc92bc80-9bfe-5d35-8b46-12a8c36d2768,55195058-492c-512f-8649-278bf27b5969,Faculty of Natural and Applied Science
+0a79d831-d2e7-58da-bf09-62fa197227fb,55195058-492c-512f-8649-278bf27b5969,Faculty of Pharmacy and Pharmaceutical Sciences
+b6242af9-2b04-5a3e-bb35-670bf9f2560a,55195058-492c-512f-8649-278bf27b5969,Faculty of Social Sciences
+491b140a-f1c3-5f87-a922-02437f81b7df,55195058-492c-512f-8649-278bf27b5969,General Studies (no faculty named)
+be952ab9-fe13-50f5-9045-79b3011f6b91,a25b0259-203e-51ab-aeee-301e7ff96cc1,Pure And Applied Science
+db6846ce-2658-5a75-9ee3-b2e9e8bf0e4b,a25b0259-203e-51ab-aeee-301e7ff96cc1,Social And Management Sciences
+6b5a04be-1e15-50a1-8e5f-231862a3710c,0692ae9f-7d94-592c-a552-75136c89d62e,Faculty of Allied Medical Sciences
+41c6cc88-af2a-592f-8488-7e71cf410897,0692ae9f-7d94-592c-a552-75136c89d62e,Faculty of Law
+8bc57ab7-67f0-5b38-9683-be79f1e68c56,0692ae9f-7d94-592c-a552-75136c89d62e,Faculty of Management & Social Sciences
+9ebe49af-ee4c-50d1-ac87-adcfe290e62c,0692ae9f-7d94-592c-a552-75136c89d62e,Faculty of Science & Computing
+fb32b793-ba4c-5022-be9e-a91e30035492,bd39b113-55fc-5153-bbb7-8f0226df0a34,Faculty of Agriculture
+27d33cfc-1d7f-577a-8091-65dcf967c0d5,bd39b113-55fc-5153-bbb7-8f0226df0a34,Faculty of Allied Health Sciences
+fa5603d4-1d7c-5c9b-aa4a-ae4f8c878199,bd39b113-55fc-5153-bbb7-8f0226df0a34,Faculty of Arts and Humanities
+2c734a99-ef32-5e2a-bbf2-d6b612df8645,bd39b113-55fc-5153-bbb7-8f0226df0a34,Faculty of Basic Medical Sciences
+48565bc3-92ff-53c3-80e0-4480f341e0c8,bd39b113-55fc-5153-bbb7-8f0226df0a34,Faculty of Communication and Media Studies
+66747a6c-7658-5919-a764-6a111f39b211,bd39b113-55fc-5153-bbb7-8f0226df0a34,Faculty of Computing
+aa508801-ebce-57ee-b3a0-f7e13f5d0758,bd39b113-55fc-5153-bbb7-8f0226df0a34,Faculty of Education
+f83fc015-3b82-5a69-b4a9-a0cea04def92,bd39b113-55fc-5153-bbb7-8f0226df0a34,Faculty of Law
+edf207b0-52f8-5e4f-9768-ce0729085adf,bd39b113-55fc-5153-bbb7-8f0226df0a34,Faculty of Management Science
+b23758f1-4e13-53f9-bfcd-c2227c28d389,bd39b113-55fc-5153-bbb7-8f0226df0a34,Faculty of Natural Sciences
+a64927ad-b945-5c48-905d-13223b069acc,bd39b113-55fc-5153-bbb7-8f0226df0a34,Faculty of Social Sciences
+2e531990-9bf8-5b72-8a75-4b7f200a2c33,692e197b-e672-5d48-aa4c-8298658d696c,Faculty of Basic Medical Sciences
+a761a0d7-20ad-5e41-9212-78e58202d8d5,692e197b-e672-5d48-aa4c-8298658d696c,Faculty of Built Environment Studies
+47d2deae-11ae-557c-b55b-fbe6a7340011,692e197b-e672-5d48-aa4c-8298658d696c,Faculty of Computing and Digital Technology
+464dbf4f-8ec6-5e98-8e9f-e63e1bc9b758,692e197b-e672-5d48-aa4c-8298658d696c,Faculty of Engineering
+dd4b05db-f2c4-5f05-8488-732084e1824c,692e197b-e672-5d48-aa4c-8298658d696c,Faculty of Humanities
+6a7714f7-f81d-5217-9f52-893ff8015610,692e197b-e672-5d48-aa4c-8298658d696c,Faculty of Law
+fb9161c6-8385-5d35-8da8-62db0c85ffbd,692e197b-e672-5d48-aa4c-8298658d696c,Faculty of Management Sciences
+14fdcf56-65c7-5aa4-badc-a37edfa7f33e,692e197b-e672-5d48-aa4c-8298658d696c,Faculty of Natural Sciences
+6d9fb098-f59d-59df-8879-9de43db501a4,692e197b-e672-5d48-aa4c-8298658d696c,Faculty of Social Sciences
+2f5c61c7-d6a0-569f-b9aa-bc594eae5a61,36bfb9d4-46a2-5978-9983-927751bbf205,Faculty of Health Science
+780540da-c2ac-57dc-84b1-8850649d802c,36bfb9d4-46a2-5978-9983-927751bbf205,Faculty of Law
+9b71b1e7-b71a-5711-a655-468e41e06a78,36bfb9d4-46a2-5978-9983-927751bbf205,Management & Social Sciences
+a8c96e96-bb32-52ed-b382-36ae83cbbc30,36bfb9d4-46a2-5978-9983-927751bbf205,Natural & Applied Sciences
+20958240-1caa-56c4-a0a0-a1301ad22beb,3585d1ef-8b14-56c7-b903-f3e3cfef2281,Environmental Science
+7d8f3972-7764-524d-8c07-0362610f3900,3585d1ef-8b14-56c7-b903-f3e3cfef2281,Faculty of Arts
+135aa53f-e8da-5b53-99c9-99c572b24336,3585d1ef-8b14-56c7-b903-f3e3cfef2281,Faculty of BAMS (College of Health Sciences)
+b14ee608-fadd-5f54-9b94-c58912e17de2,3585d1ef-8b14-56c7-b903-f3e3cfef2281,Faculty of Clinical Sciences (College of Health Sciences)
+c5c2c663-b35b-5f34-8663-441f00960396,3585d1ef-8b14-56c7-b903-f3e3cfef2281,Faculty of Communication and Media Studies
+913c0745-49fa-597a-b6ac-1f8d33dd792a,3585d1ef-8b14-56c7-b903-f3e3cfef2281,Faculty of Education
+2ada5178-5a7d-5155-9d05-4380c46bab2e,3585d1ef-8b14-56c7-b903-f3e3cfef2281,Faculty of Law
+85a92825-32ea-597d-9b7d-ba73217b6204,3585d1ef-8b14-56c7-b903-f3e3cfef2281,Faculty of Science
+9714c519-2f68-5625-aed8-858f3af2e571,3585d1ef-8b14-56c7-b903-f3e3cfef2281,Management Sciences
+469f540b-140f-5107-b0f3-80ba65802900,3585d1ef-8b14-56c7-b903-f3e3cfef2281,Social Science
+7d38b791-8da7-5c0b-a96c-77b19ac54896,e8df4429-e2b7-5379-8d94-0904a1ac5904,College of Basic and Applied Sciences
+48f08ce8-cf70-5a5a-b199-fd50e15a9faa,e8df4429-e2b7-5379-8d94-0904a1ac5904,College of Management and Social Sciences
+2ad517f4-f99e-5ea3-80f3-81a21ad9cf18,e8df4429-e2b7-5379-8d94-0904a1ac5904,College of Medicine and Health Sciences
+08e010d6-9caa-5712-87e1-94863b8242fb,bb0d0fbe-9288-55f7-b778-24fe4af80705,Faculty of Allied Health Sciences
+9572cf4d-5a8d-577c-bbff-c6e27ad42828,bb0d0fbe-9288-55f7-b778-24fe4af80705,Faculty of Arts and Humanities
+fafb64d6-ead8-54a4-a5b8-de4ccde06461,bb0d0fbe-9288-55f7-b778-24fe4af80705,Faculty of Computing
+866a237a-0ad8-52bf-9f4d-21cabb9ddc62,bb0d0fbe-9288-55f7-b778-24fe4af80705,Faculty of Environmental Sciences
+fbed59aa-b2b0-5d0e-9c0b-16978eab56ab,bb0d0fbe-9288-55f7-b778-24fe4af80705,Faculty of Natural and Applied Sciences
+bb05df99-0779-5325-8c3d-9f1487d714eb,bb0d0fbe-9288-55f7-b778-24fe4af80705,Faculty of Social and Management Sciences
+73a50f9d-fcaf-5c10-a0d3-6840ff4cdcdc,405f61c3-a848-5cba-a196-ae23a8d0db22,Faculty of Agriculture
+e44fd55a-fb0c-5985-8e15-381e956436a8,405f61c3-a848-5cba-a196-ae23a8d0db22,Faculty of Arts
+bdcfc39b-cc44-5a09-b605-e4a4ad3bd786,405f61c3-a848-5cba-a196-ae23a8d0db22,Faculty of Basic Medical Sciences
+11c0b6f1-651c-502c-baba-5fb28c060994,405f61c3-a848-5cba-a196-ae23a8d0db22,Faculty of Education
+55223097-2166-5e7b-8343-ccc0a4179da9,405f61c3-a848-5cba-a196-ae23a8d0db22,Faculty of Law
+14e76da7-8896-5915-9f84-7297ba86baea,405f61c3-a848-5cba-a196-ae23a8d0db22,Faculty of Management Sciences
+509e0985-43fe-5944-8444-d56033fca4d5,405f61c3-a848-5cba-a196-ae23a8d0db22,Faculty of Pharmaceutical Sciences
+20967b96-e8dc-5bb6-afd6-ed740df34f33,405f61c3-a848-5cba-a196-ae23a8d0db22,Faculty of Science
+9cbe2bbf-1026-5f87-b6d3-a232eea2aa2e,405f61c3-a848-5cba-a196-ae23a8d0db22,Faculty of Social Sciences
+bbfe5ccd-ff73-58ff-b74a-3de5f15a09d1,231f6013-3b79-590d-8fab-4b865760f0f8,College of Basic and Medical Sciences
+0263b879-89c3-5054-bfa6-7a64903bd796,231f6013-3b79-590d-8fab-4b865760f0f8,College of Science and Computing
+ce4fd4ac-b939-54d4-b7c4-1eb0c9185c7e,12e38d1e-11fd-5196-b451-f2eea1239474,College of Basic Medical and Allied Sciences (CBMAS)
+a062d941-dcc0-5dd1-8c11-d349816e166c,12e38d1e-11fd-5196-b451-f2eea1239474,College of Education
+4c283a16-66a8-5548-a4aa-4ed3d6b56f5d,12e38d1e-11fd-5196-b451-f2eea1239474,College of Humanities
+b42cbeb8-9147-5560-a191-92aad27ec4be,12e38d1e-11fd-5196-b451-f2eea1239474,College of Information and Communication Technology
+ccef5565-1bbc-5e04-b975-4e06c3022c90,12e38d1e-11fd-5196-b451-f2eea1239474,College of Law
+8b61389d-04da-5d09-b82b-d8fa82a5c9b4,12e38d1e-11fd-5196-b451-f2eea1239474,College of Management and Social Sciences
+05c8d37d-8485-5b67-8b21-f50cfc292b77,12e38d1e-11fd-5196-b451-f2eea1239474,College of Natural and Applied Sciences
+61f70f7d-dda9-53a9-9184-9f71f8d7daed,12e38d1e-11fd-5196-b451-f2eea1239474,Not stated on site (listed in course catalogue)
+68a785ec-59f9-57c8-8895-f42d8f20dda7,04b98996-a38b-5e06-8db6-128390ecec21,Computing & Environmental Sciences
+4279f7d4-edf3-5d5f-b34f-4e2ced97767f,04b98996-a38b-5e06-8db6-128390ecec21,Law
+3566bcb0-f7ab-52dd-855e-e0e4bbdc1bb6,04b98996-a38b-5e06-8db6-128390ecec21,Nursing and Allied Health Sciences
+a8cbf386-ac37-5d92-9c97-d5244823c18d,04b98996-a38b-5e06-8db6-128390ecec21,Social & Management Sciences
+ef77eb8c-3b10-52ed-aa54-fd2d75735a13,559b1f07-f061-5aee-a30f-673325a150ff,College of Medicine
+c7acf1e4-08d8-5731-8cf5-803ae9d13a67,559b1f07-f061-5aee-a30f-673325a150ff,"Faculty of Arts, Social & Management Sciences"
+9d281b7b-b859-55da-a7ca-d4970d9de560,559b1f07-f061-5aee-a30f-673325a150ff,Faculty of Basic Medical & Allied Sciences
+7902529b-c3ac-5ec7-8eee-4799f70696de,559b1f07-f061-5aee-a30f-673325a150ff,Faculty of Law
+ba2d53ed-db9b-5847-ad82-f3a3478c1e7d,559b1f07-f061-5aee-a30f-673325a150ff,Faculty of Natural Sciences & Computing
+65e066cb-31d0-590d-a8f0-f1650635dc8e,559b1f07-f061-5aee-a30f-673325a150ff,Faculty of Nursing Sciences
+aaea3b77-701a-5f12-a812-d332621e184a,559b1f07-f061-5aee-a30f-673325a150ff,Faculty of Pharmaceutical Sciences
+512cc89c-d619-560d-bb17-210bae8e77a7,13a35b18-f45f-59ad-bc57-a79c538d7f6a,Faculty of Arts and Arts Education
+caaa1d20-1627-5c3a-b2fc-d657de9ca300,13a35b18-f45f-59ad-bc57-a79c538d7f6a,Faculty of Education
+6b9627c4-8913-5e33-aad6-a8b1ea145603,13a35b18-f45f-59ad-bc57-a79c538d7f6a,Faculty of Social Sciences Education
+76e7f17b-bca0-5fc5-8cba-33950b778292,13a35b18-f45f-59ad-bc57-a79c538d7f6a,Faculty of Vocational and Technology Education
+f02b5e47-bc71-5f31-8588-e7c0f0cf4ff3,8123aaa8-1cf8-5f00-8279-320e12ea4a92,"School of Arts, Management & Social Science (SAMSS)"
+b69469ca-683e-5fd6-83fb-41a264243880,8123aaa8-1cf8-5f00-8279-320e12ea4a92,School of Basic Medical Sciences (SBMS)
+6172375f-3997-56b8-9e10-cf2384a5ca6f,8123aaa8-1cf8-5f00-8279-320e12ea4a92,School of Legal Studies (SLS)
+868d4aa5-f015-5558-82bf-ab0f40857477,8123aaa8-1cf8-5f00-8279-320e12ea4a92,School of Science & Information Technology (SSIT)
+6791a902-885b-55f7-ad25-f980bdf97c65,0c921706-c083-5633-b3e4-dc51fd76e256,Faculty of Allied Health and Medical Sciences
+3570853c-cc47-5505-aa67-ac75abbd80bb,0c921706-c083-5633-b3e4-dc51fd76e256,"Faculty of Arts, Management and Social Sciences"
+13a98936-4303-51f0-8fa9-4f3f3925af7b,0c921706-c083-5633-b3e4-dc51fd76e256,Faculty of Law
+040bd5c8-981f-5384-809f-90a1e257155b,0c921706-c083-5633-b3e4-dc51fd76e256,Faculty of Natural and Applied Sciences
+a2c09040-4efc-5c8b-ba02-6cb36f2572cb,7c8dff23-95b7-512d-bb1f-96abdcf2b659,Faculty of Allied Health Science
+b4e3c7c9-24c3-58da-883e-b4530343ad7a,7c8dff23-95b7-512d-bb1f-96abdcf2b659,Faculty of Arts
+f0a2ae83-8a50-539c-8049-aec5aadb27ea,7c8dff23-95b7-512d-bb1f-96abdcf2b659,Faculty of Management and Social Sciences
+2ede12e2-790e-58d7-af2f-719a90792388,7c8dff23-95b7-512d-bb1f-96abdcf2b659,Faculty of Mass Communucation
+89c61c15-671a-5f77-a4d7-628cfe94f287,7c8dff23-95b7-512d-bb1f-96abdcf2b659,Faculty of Science
+5a01448d-951c-5c2f-8cc9-fc7ec6611bd3,7c8dff23-95b7-512d-bb1f-96abdcf2b659,Faculty of Sciences
+d0ce7c11-e8f7-520d-b272-db472501acb0,7c8dff23-95b7-512d-bb1f-96abdcf2b659,Faculty of Sports Science
+b78d445c-7417-5bfb-ad03-7fa6f335a7c2,7c8dff23-95b7-512d-bb1f-96abdcf2b659,Faculty of Sports Sciences
+1db9b8db-cd40-5dcd-9446-965b182fcd66,342b936e-d3a9-5dd2-a0c8-981598da5be0,Faculty of Allied Health Sciences
+4248ef8a-ff3c-5c02-ba74-a82d3a0c9801,342b936e-d3a9-5dd2-a0c8-981598da5be0,Faculty of Basic Medical Sciences
+b63a7ea7-f8ec-5743-9093-ed11f26ac56e,342b936e-d3a9-5dd2-a0c8-981598da5be0,Faculty of Clinical Medicine
+11e6e20c-2711-5285-bd29-a73a0434bcac,342b936e-d3a9-5dd2-a0c8-981598da5be0,Faculty of Engineering and the Built Environment
+63c9a89b-ae50-52c8-9ef2-2ee44a665f8d,342b936e-d3a9-5dd2-a0c8-981598da5be0,Faculty of Natural and Applied Sciences
+2714e71e-2f1c-5568-b260-70aed6861fe4,342b936e-d3a9-5dd2-a0c8-981598da5be0,Faculty of Pharmacy
+4c9e962d-4bf9-5d6e-adf0-b6aa6bdeac75,0a618293-8c06-5541-a113-c961ff151fe1,Agriculture & Natural Resources Management
+569bd0b2-dacd-5879-97f4-4bb1a9dcc9ec,0a618293-8c06-5541-a113-c961ff151fe1,Computing & Information Technology
+17534b81-6654-557e-9788-4a380cf16c5f,0a618293-8c06-5541-a113-c961ff151fe1,Education
+bfbfa915-e233-5107-91ef-4d834990c8ee,0a618293-8c06-5541-a113-c961ff151fe1,Humanities
+6b92e844-bc04-5ea5-85bc-a432ab2fa5de,0a618293-8c06-5541-a113-c961ff151fe1,Natural & Applied Sciences
+46366950-6f35-5706-85b7-d68d5e327c6f,0a618293-8c06-5541-a113-c961ff151fe1,Social & Management Sciences
+01a00135-cd16-540d-9445-8fbb4614759c,6eb20db3-8e93-5a24-93bf-4eeb568dc098,College of Innovation and Computing Technology (COICT)
+2574fe83-7919-578f-8ea6-942d4335ca22,6eb20db3-8e93-5a24-93bf-4eeb568dc098,College of Management and Social Sciences (COMAS)
+c54202b4-2b2e-5b79-9977-63effcc60fba,6eb20db3-8e93-5a24-93bf-4eeb568dc098,College of Natural and Applied Sciences (CONAS)
+e1c163d8-c96a-5dea-8968-c69b51d5d9be,6eb20db3-8e93-5a24-93bf-4eeb568dc098,Kola Balogun College of Artificial Intelligence and Digital Engineering (KBCOAIDE)
+d305d1f5-a565-58fe-8e66-8c4ba803a924,ef730aee-3ca6-5082-8a91-c294bb73f5fd,College of Agriculture and Hospitality Management (COAHM)
+705b1d01-0e67-56e9-bc48-8787d7a1c220,ef730aee-3ca6-5082-8a91-c294bb73f5fd,College of Humanities (COHUM)
+2287e54b-a3b7-5c34-a251-24e55d52f083,ef730aee-3ca6-5082-8a91-c294bb73f5fd,College of Science and Information Technology (COSIT)
+7b916d44-566e-53c4-96b6-0af737a62453,ef730aee-3ca6-5082-8a91-c294bb73f5fd,College of Social and Management Sciences (COSMAS)
+dc4e3053-f71f-51fe-af7b-7c06874b85d3,ef730aee-3ca6-5082-8a91-c294bb73f5fd,College of Specialised and Professional Education (COSPED)
+26535ed8-0cef-53da-ab1d-90fb8a8683c8,ef730aee-3ca6-5082-8a91-c294bb73f5fd,College of Vocational and Technology Education (COVTED)
+cf923855-0262-5b4e-b0e8-33878e97c338,de2355d3-e92a-55ab-bf10-74c496695c62,Environmental Sciences
+4ac70bc5-09c4-5187-a5b9-578550b68aef,de2355d3-e92a-55ab-bf10-74c496695c62,Faculty of Education
+4372b9f4-f860-5e8f-8e6b-5939dc4e5920,de2355d3-e92a-55ab-bf10-74c496695c62,Faculty of Law
+47bc5f47-b02a-5267-bba1-1eb7ffc9b2a6,de2355d3-e92a-55ab-bf10-74c496695c62,Health Sciences
+cb38776c-491a-5d39-bd2a-468e1cecb16b,de2355d3-e92a-55ab-bf10-74c496695c62,Management & Social Sciences
+9aff3760-ca0d-56e1-b420-c498cb057fb3,de2355d3-e92a-55ab-bf10-74c496695c62,Natural & Applied Sciences
+5e879950-cdd6-5c28-a237-f1c0f7a53e2a,bdcccfea-94c2-5235-8fef-df430ac6dd79,Faculty of Agriculture
+087f7563-be49-5c0a-a9bc-49617578b0a5,bdcccfea-94c2-5235-8fef-df430ac6dd79,Faculty of Arts
+f233ed2d-b075-55c4-ade6-e34e249dd4fc,bdcccfea-94c2-5235-8fef-df430ac6dd79,Faculty of Communication & Media Studies
+4d2f377a-39cd-54e2-baee-6006b3ba50b1,bdcccfea-94c2-5235-8fef-df430ac6dd79,Faculty of Computing and Artificial Intelligence
+62cd4678-47ab-55ea-a488-783f50beed23,bdcccfea-94c2-5235-8fef-df430ac6dd79,Faculty of Education
+90fe083f-ab8e-5351-a5ce-8ca890837343,bdcccfea-94c2-5235-8fef-df430ac6dd79,Faculty of Engineering
+0a50e940-dd90-52c7-93b0-af373ac67c0c,bdcccfea-94c2-5235-8fef-df430ac6dd79,Faculty of Health Sciences
+8f2ed6d2-471c-5a06-a1d8-ccf576c5d7b8,bdcccfea-94c2-5235-8fef-df430ac6dd79,Faculty of Law
+14283728-9b2a-50db-89d9-2b2bc6bd7dec,bdcccfea-94c2-5235-8fef-df430ac6dd79,Faculty of Management Sciences
+5707d5e4-db48-57cc-a6a1-3d8f281db41c,bdcccfea-94c2-5235-8fef-df430ac6dd79,Faculty of Science
+9b5a5b9e-89e6-5759-848d-2bec6f491661,bdcccfea-94c2-5235-8fef-df430ac6dd79,Faculty of Social Sciences
+3be3ae90-5b0e-5308-83da-afb97ff83fd0,e2ba26f9-ac0b-5052-b761-9a78682bd9ae,Arts and Humanities
+c1b8a3e2-c2f0-5d91-98cb-cb8291ab3b00,e2ba26f9-ac0b-5052-b761-9a78682bd9ae,Basic Medical and Health Sciences
+8edb726d-3e09-54d0-bfc2-8e961843f1aa,e2ba26f9-ac0b-5052-b761-9a78682bd9ae,College of Medicine and Health Sciences
+44520ac8-7bc5-571d-a80c-1196f7ca642a,e2ba26f9-ac0b-5052-b761-9a78682bd9ae,Computing and Applied Sciences
+3248fa70-828b-5792-9b85-6062e7f7c326,e2ba26f9-ac0b-5052-b761-9a78682bd9ae,Engineering
+4549803c-2154-5bd8-973f-2fcd0669abfd,e2ba26f9-ac0b-5052-b761-9a78682bd9ae,Law
+ed028593-4ba8-556b-9e0c-a0ac48ca13f1,e2ba26f9-ac0b-5052-b761-9a78682bd9ae,Management and Social Sciences
+08c984f9-57f1-5d07-a69b-7b4f7c9326d2,e2ba26f9-ac0b-5052-b761-9a78682bd9ae,Nursing Sciences
+048813b3-b6df-5987-af68-715774de6be8,d22f0447-3712-5539-98f2-261eb3ffbe02,Computing & Applied Sciences
+911059a1-f07b-5ef0-9544-130a546aec3c,d22f0447-3712-5539-98f2-261eb3ffbe02,Engineering
+d7652f75-5dcf-57e3-999d-64501139bf31,d22f0447-3712-5539-98f2-261eb3ffbe02,Law
+6f18e1ed-669f-5d9d-9545-9c293e94bd0d,d22f0447-3712-5539-98f2-261eb3ffbe02,Management & Social Sciences
+4d62c86e-f32f-5174-8208-264b5c9b7ab7,d22f0447-3712-5539-98f2-261eb3ffbe02,Medical Sciences
+959806b9-d303-5279-8bbd-af7cebf1eb73,ce388f3a-63ca-51fa-a68b-b3fe349b7662,"Faculty of Arts, Management and Social Sciences"
+46c45d80-f670-5068-8fd6-46f5f10891f7,ce388f3a-63ca-51fa-a68b-b3fe349b7662,Faculty of Basic Medical and Applied Sciences
+e68e3ff8-1fc2-5f8f-afc7-9cc9c73bae56,ce388f3a-63ca-51fa-a68b-b3fe349b7662,Faculty of Nursing Science
+c542d97c-937b-5e96-b0a9-a00e1b26b321,35ce7762-d212-5087-bb16-221a869c1d3f,Faculty of Agriculture
+9c70e0e2-1a06-5452-a47d-05fa72ac7a1e,35ce7762-d212-5087-bb16-221a869c1d3f,Faculty of Basic Medical Sciences
+43c02a5b-cea5-56aa-91ea-679a654c8f00,35ce7762-d212-5087-bb16-221a869c1d3f,Faculty of Earth and Environmental Sciences
+b3b402c4-2749-518e-8bbd-368e26cfa944,35ce7762-d212-5087-bb16-221a869c1d3f,Faculty of Education
+7a818578-9f93-5bbb-827b-0b6344540da5,35ce7762-d212-5087-bb16-221a869c1d3f,Faculty of Humanities
+ded98616-d2d5-5289-93f7-381c5f615ece,35ce7762-d212-5087-bb16-221a869c1d3f,Faculty of Law
+27a7dc02-e326-5a73-adca-02c743c4e999,35ce7762-d212-5087-bb16-221a869c1d3f,Faculty of Management Sciences
+81b0e10f-3d2f-5a63-ade3-b043a289fc07,35ce7762-d212-5087-bb16-221a869c1d3f,Faculty of Natural and Applied Sciences
+186ee8d9-a3d2-5e00-996c-059bcf526de6,35ce7762-d212-5087-bb16-221a869c1d3f,Faculty of Social Sciences
+500c8127-e7e3-52a4-8284-fd6a907e4e5a,d6e5163d-16b4-5046-b5aa-a5e33cf181d7,Faculty of Agriculture
+cd41796e-c778-5a12-8c7e-63a415642bf4,d6e5163d-16b4-5046-b5aa-a5e33cf181d7,Faculty of Arts and Education
+a51d219d-2a76-5958-ac5e-1a52d0d75913,d6e5163d-16b4-5046-b5aa-a5e33cf181d7,Faculty of Basic and Applied Sciences
+2e8ea369-ce7a-5d33-b11f-f5a504907a4d,d6e5163d-16b4-5046-b5aa-a5e33cf181d7,Faculty of Social and Management Sciences
+d92ccb67-02ec-5194-a1b0-dc67bf8d30e9,20092e2e-35c4-5d54-831d-8eaebcc89545,Faculty of Agriculture
+b9365210-8515-59fd-901a-e3746f4bcda6,20092e2e-35c4-5d54-831d-8eaebcc89545,"Faculty of Arts, Management & Social Sciences"
+8d96e2b6-9cdf-5251-99ee-0f5bf67682e3,20092e2e-35c4-5d54-831d-8eaebcc89545,Faculty of Engineering
+b45bd074-4996-5f3f-8d6b-ab0129673feb,20092e2e-35c4-5d54-831d-8eaebcc89545,Faculty of Environmental Sciences
+fe0144bb-31b5-565b-9f83-332c2be8e589,20092e2e-35c4-5d54-831d-8eaebcc89545,Faculty of Science & Computing
+42da1774-0bf3-59f9-a047-8f1b902ea3a8,778ab111-24a9-51ad-a0aa-663c055b82c8,Administration And Management Sciences
+71291d9c-39bb-5f8b-b324-8d599d6aba46,778ab111-24a9-51ad-a0aa-663c055b82c8,"Agriculture, Forestry And Wildlife Resource Management"
+9a097a58-2619-594a-afc2-b3395ff22435,778ab111-24a9-51ad-a0aa-663c055b82c8,Allied Medical Sciences
+29b7e8bd-1b7f-5b24-b4da-55f7529f7e6f,778ab111-24a9-51ad-a0aa-663c055b82c8,Arts
+c1bc6467-a0a9-5ad3-a3c7-4580e1050d17,778ab111-24a9-51ad-a0aa-663c055b82c8,Arts And Social Science Education
+535f305d-02c7-5a1e-a8c2-87e61104fef0,778ab111-24a9-51ad-a0aa-663c055b82c8,Basic Clinical Sciences
+82dbba1b-124c-550b-95f9-4feab68f375e,778ab111-24a9-51ad-a0aa-663c055b82c8,Basic Medical Sciences
+1c189631-687e-5fd6-817d-c37845103835,778ab111-24a9-51ad-a0aa-663c055b82c8,Biological Sciences
+b9e50e69-bc10-5878-b554-708d529d0af2,778ab111-24a9-51ad-a0aa-663c055b82c8,Clinical Sciences
+1db3f318-4bed-53b7-b91c-3ec7729de4ea,778ab111-24a9-51ad-a0aa-663c055b82c8,Communication And Media Studies
+54fdc0f9-57ea-5f05-997d-39cd5e117809,778ab111-24a9-51ad-a0aa-663c055b82c8,Computing
+51544d1e-b084-55b0-8ae5-840a59993bfb,778ab111-24a9-51ad-a0aa-663c055b82c8,Dentistry
+610cf6ef-13da-54a4-87c4-0ee0ea1514ff,778ab111-24a9-51ad-a0aa-663c055b82c8,Educational Foundation Studies
+733198c5-7b61-5281-9e58-39bc5849ae9c,778ab111-24a9-51ad-a0aa-663c055b82c8,Engineering
+9ba4fec0-89e5-5936-a7d1-52774a6b67d3,778ab111-24a9-51ad-a0aa-663c055b82c8,Environmental Sciences
+11cf0dd1-c144-5299-98db-a693530647ad,778ab111-24a9-51ad-a0aa-663c055b82c8,Institute Of Education
+0d4e6dca-b0ff-5eb9-baf3-7778d56d723f,778ab111-24a9-51ad-a0aa-663c055b82c8,Institute Of Oceanography
+b59f66a3-5137-5335-8f18-2bf99ac0c9e2,778ab111-24a9-51ad-a0aa-663c055b82c8,Institute Of Policy And Public Administration (Ippa)
+d2195a5e-d379-509c-9ac1-f219c13f5f59,778ab111-24a9-51ad-a0aa-663c055b82c8,Law
+f881e4df-539c-5e0e-9c5a-44df9d937f38,778ab111-24a9-51ad-a0aa-663c055b82c8,Library
+27de443e-d741-5065-909c-4842cd5ba18d,778ab111-24a9-51ad-a0aa-663c055b82c8,Medical Laboratory Science
+ab23eee8-3bf0-5c54-90ee-6fee9bd79587,778ab111-24a9-51ad-a0aa-663c055b82c8,Oceanography
+74a6c501-ae2c-58ea-9f62-9e93c77aef82,778ab111-24a9-51ad-a0aa-663c055b82c8,Pharmacy
+15bf564d-a387-5ce8-ad4f-9bbb28ad5f8a,778ab111-24a9-51ad-a0aa-663c055b82c8,Physical Sciences
+428380ea-3ec5-549a-b7f8-84913ab51b26,778ab111-24a9-51ad-a0aa-663c055b82c8,Science Education
+baa710cb-052f-5998-8abc-1c840b12aa20,778ab111-24a9-51ad-a0aa-663c055b82c8,Social Sciences
+116ec3fb-28be-57cb-a66c-fb14b29e2d6e,778ab111-24a9-51ad-a0aa-663c055b82c8,Vocational And Entrepreneurial Education
+ecd7adf1-6405-5664-bb1b-7f4ef7a78a25,778ab111-24a9-51ad-a0aa-663c055b82c8,Vocational And Science Education
+1470577f-a668-5836-9d52-827d8c918f23,2a2335a4-0d02-5588-8bb0-ada9db6cc76c,Agriculture and Forestry
+0b769383-0ebc-55b8-b430-527b9b173ec4,2a2335a4-0d02-5588-8bb0-ada9db6cc76c,Architecture
+4dbb43b7-4b6f-58dd-b029-dfba1ea3bc42,2a2335a4-0d02-5588-8bb0-ada9db6cc76c,Basic Medical Sciences
+8c99605c-b1d9-5617-8e97-804ddd83dc11,2a2335a4-0d02-5588-8bb0-ada9db6cc76c,Biological Sciences
+a247faee-dc32-5796-9046-e71c943ff604,2a2335a4-0d02-5588-8bb0-ada9db6cc76c,Communication Technology
+b37f83ec-d68e-5e83-ad18-c04e81674622,2a2335a4-0d02-5588-8bb0-ada9db6cc76c,Computing
+8ca2bc68-599b-54d0-8b15-0738fa0039e0,2a2335a4-0d02-5588-8bb0-ada9db6cc76c,Education
+6453c83b-5490-5d7f-a043-310918f1d152,2a2335a4-0d02-5588-8bb0-ada9db6cc76c,Engineering
+d9087364-cbda-5b98-9c36-e9a5316caf19,2a2335a4-0d02-5588-8bb0-ada9db6cc76c,Environmental Sciences
+e39a30e8-1904-5c80-8e08-518d8109c48a,2a2335a4-0d02-5588-8bb0-ada9db6cc76c,Management Science
+fa8eb669-59dc-500a-aaed-01999a71080d,2a2335a4-0d02-5588-8bb0-ada9db6cc76c,Physical Sciences
+14ca38d9-38fd-5913-b434-b3b97f687eab,d9df9a87-3752-5117-bd51-686ba5dd68c5,Arts & Social Science Education
+b459a0a5-1791-5582-8ec6-a61f662c7631,d9df9a87-3752-5117-bd51-686ba5dd68c5,Educational Foundations
+4af25cdd-5dcc-53fb-beb1-8338061577ec,d9df9a87-3752-5117-bd51-686ba5dd68c5,Faculty of Agricultural Sciences
+38f0eeb1-33c0-50db-a0f3-398d391b45b9,d9df9a87-3752-5117-bd51-686ba5dd68c5,Faculty of Arts
+22c338d1-cc39-591e-920d-4d6bd7edbfca,d9df9a87-3752-5117-bd51-686ba5dd68c5,Faculty of Basic Medical Sciences
+2ee07c04-e031-5c86-9804-13f397d6107c,d9df9a87-3752-5117-bd51-686ba5dd68c5,Faculty of Computing
+c6bc90f3-4c66-5532-be30-bec2f9b88d44,d9df9a87-3752-5117-bd51-686ba5dd68c5,Faculty of Engineering
+c594b03f-eff1-58d1-8e01-cf8bcb0dac7a,d9df9a87-3752-5117-bd51-686ba5dd68c5,Faculty of Environmental Sciences
+63ac1f4c-41f4-59cf-a892-b54183ffc103,d9df9a87-3752-5117-bd51-686ba5dd68c5,Faculty of Law
+5909ceff-706d-5246-96ce-4a3dc22bd720,d9df9a87-3752-5117-bd51-686ba5dd68c5,Faculty of Management Sciences
+96a3ef79-58df-5015-9e47-e33c05b8d78f,d9df9a87-3752-5117-bd51-686ba5dd68c5,Faculty of Medicine(MBBS)
+dae295d4-2135-533f-a583-b20e5e7f6e79,d9df9a87-3752-5117-bd51-686ba5dd68c5,Faculty of Sciences
+05d72575-266f-50ed-8ab3-d6b3ea8b4d3d,d9df9a87-3752-5117-bd51-686ba5dd68c5,Faculty of Social Sciences
+b3fd0316-671f-5045-8ba8-c0c4f04ac5f1,d9df9a87-3752-5117-bd51-686ba5dd68c5,Science Education
+40383d28-69d3-5edc-bf6f-bc79032a36f8,d9df9a87-3752-5117-bd51-686ba5dd68c5,Vocational & Technical Education
+737c0f80-4007-5dd8-9d70-b73b26388738,25a36fee-b8c7-5f11-88bf-5dc58fec25e3,Centre for General Studies
+1e2dac39-c50c-5226-9024-ffb245ba173c,25a36fee-b8c7-5f11-88bf-5dc58fec25e3,Faculty of Agriculture
+0dfde6f0-da8d-5466-bc6e-2650284e0fa7,25a36fee-b8c7-5f11-88bf-5dc58fec25e3,Faculty of Arts
+a9be6cab-0840-5d38-bb3c-80cc9cdf8d56,25a36fee-b8c7-5f11-88bf-5dc58fec25e3,Faculty of Basic Medical Sciences
+fe59e654-d98c-58b2-81f7-b477286b06f3,25a36fee-b8c7-5f11-88bf-5dc58fec25e3,Faculty of Clinical Sciences
+f3b65cf0-922c-53d9-bd09-06b1b74137b3,25a36fee-b8c7-5f11-88bf-5dc58fec25e3,Faculty of Dentistry
+6d7674d7-d2af-531b-9d50-9cf39d624bf6,25a36fee-b8c7-5f11-88bf-5dc58fec25e3,Faculty of Economics and Management Sciences
+8b9e8c9e-ac04-5be9-b4a0-227db0147847,25a36fee-b8c7-5f11-88bf-5dc58fec25e3,Faculty of Education
+d258f919-852e-5984-a9fd-467f57c1856a,25a36fee-b8c7-5f11-88bf-5dc58fec25e3,Faculty of Environmental Design and Management
+513cf2fb-9721-5063-aeaf-e6fe483ab75d,25a36fee-b8c7-5f11-88bf-5dc58fec25e3,Faculty of Law
+9f3b9106-d63e-5be5-9988-cb983f23a2a4,25a36fee-b8c7-5f11-88bf-5dc58fec25e3,Faculty of Pharmacy
+0047def1-5e0b-5a71-b18a-e4da06fe4c90,25a36fee-b8c7-5f11-88bf-5dc58fec25e3,Faculty of Science
+707210ed-ef6e-5dd2-83ea-b213a90315a0,25a36fee-b8c7-5f11-88bf-5dc58fec25e3,Faculty of Technology
+05926789-cb89-5726-83f8-822268ff839a,25a36fee-b8c7-5f11-88bf-5dc58fec25e3,Faculty of Veterinary Medicine
+be8b121f-3da0-51e4-a43f-6304a3df711f,25a36fee-b8c7-5f11-88bf-5dc58fec25e3,Faculty of the Social Sciences
+5ba70ead-b7a7-5ba0-9c19-b37685c8e0ff,39a4954f-8206-5e80-968d-ebe544d357c5,Faculty of Agriculture
+ed8d493e-759a-539e-89ce-46363c46c776,39a4954f-8206-5e80-968d-ebe544d357c5,Faculty of Arts
+a3a0cbaf-222d-5407-adc9-c4712ec9b74b,39a4954f-8206-5e80-968d-ebe544d357c5,Faculty of Basic Medical Sciences
+adfd4a6b-e3c9-5be4-a6ba-c9a9613140a6,39a4954f-8206-5e80-968d-ebe544d357c5,Faculty of Computing
+fb0f527b-81c0-56cd-b929-170533fe39b3,39a4954f-8206-5e80-968d-ebe544d357c5,Faculty of Education
+378115d1-a355-5c28-b841-35dbb95eb4cf,39a4954f-8206-5e80-968d-ebe544d357c5,Faculty of Law
+5ed816fe-e145-54e8-b6a6-13abf3966797,39a4954f-8206-5e80-968d-ebe544d357c5,Faculty of Medical Laboratory Sciences
+8cb8a74a-a291-5385-919e-311c9ecb6909,39a4954f-8206-5e80-968d-ebe544d357c5,Faculty of Nursing Sciences
+b9828509-38d0-5bf2-87ea-140ab0e9e6dd,39a4954f-8206-5e80-968d-ebe544d357c5,Faculty of Science Laboratory Technology
+30844673-967a-586f-932b-2a5047d24570,39a4954f-8206-5e80-968d-ebe544d357c5,Faculty of Sciences
+29b601b0-de34-5019-924f-83727d9820a6,39a4954f-8206-5e80-968d-ebe544d357c5,Faculty of Social & Management Sciences
+5a2354cf-61ee-563a-a613-8f3e2ea7069b,e08a356e-2d0e-5cf8-bbcd-89c421e36969,Faculty of Agriculture
+d4ddebe9-16a1-59a1-ae14-3937621096bb,e08a356e-2d0e-5cf8-bbcd-89c421e36969,Faculty of Arts
+33643bcd-10be-5cbe-b803-4b6f5901eb2c,e08a356e-2d0e-5cf8-bbcd-89c421e36969,Faculty of Basic Clinical Sciences
+25175058-8c05-539f-b46a-88b07a9ed76a,e08a356e-2d0e-5cf8-bbcd-89c421e36969,Faculty of Basic Medical Sciences
+47736e0c-0f72-5ee0-a24f-9f5f879c2682,e08a356e-2d0e-5cf8-bbcd-89c421e36969,Faculty of Clinical Sciences
+ff564bdd-2f6b-56c8-81f6-46e816af0242,e08a356e-2d0e-5cf8-bbcd-89c421e36969,Faculty of Communication & Information Sciences
+10f0ff46-c911-558f-bc65-600a587561b2,e08a356e-2d0e-5cf8-bbcd-89c421e36969,Faculty of Education
+7ea21cfa-80ec-50ef-957e-93f04ec37567,e08a356e-2d0e-5cf8-bbcd-89c421e36969,Faculty of Engineering and Technology
+810702da-ee86-5b0a-8cf7-973c7cd88c1e,e08a356e-2d0e-5cf8-bbcd-89c421e36969,Faculty of Environmental Sciences
+a0f7f913-849d-5af7-bd31-c3d8093593cf,e08a356e-2d0e-5cf8-bbcd-89c421e36969,Faculty of Law
+90986f10-87b7-5b8b-8065-7eec1d501bb5,e08a356e-2d0e-5cf8-bbcd-89c421e36969,Faculty of Life Sciences
+109eb742-0194-5f9c-8bc2-f214d56aed4d,e08a356e-2d0e-5cf8-bbcd-89c421e36969,Faculty of Management Sciences
+be6df28c-16fc-556f-a73c-646df1cbf60c,e08a356e-2d0e-5cf8-bbcd-89c421e36969,Faculty of Pharmaceutical Sciences
+4918f075-6b9f-57d6-91f4-52971e9211b4,e08a356e-2d0e-5cf8-bbcd-89c421e36969,Faculty of Physical Sciences
+ab9fb1e2-7d87-57a2-9c4d-8f733a55ce62,e08a356e-2d0e-5cf8-bbcd-89c421e36969,Faculty of Social Sciences
+97ce8ae2-220e-567b-98eb-ad6cbc7c69cf,e08a356e-2d0e-5cf8-bbcd-89c421e36969,Faculty of Veterinary Medicine
+7b9467f2-d578-5b47-b83f-47d99a980d98,73f3d03e-5fcf-5f16-af94-d7a2694388d2,Faculty of Agriculture
+a7152665-bddb-5a98-a224-a320c2addcdf,73f3d03e-5fcf-5f16-af94-d7a2694388d2,Faculty of Architecture
+f1c1f7ad-f25a-5fc0-a292-1147e0ccc5ff,73f3d03e-5fcf-5f16-af94-d7a2694388d2,Faculty of Arts
+6ccd533a-0285-539e-a862-3c71c2d43f39,73f3d03e-5fcf-5f16-af94-d7a2694388d2,Faculty of Basic Clinical Science
+31fe919b-2d7c-54a9-a633-14d395707821,73f3d03e-5fcf-5f16-af94-d7a2694388d2,Faculty of Basic Medical Sciences
+4cf5e63b-75d4-586c-8279-03f68602b8c7,73f3d03e-5fcf-5f16-af94-d7a2694388d2,Faculty of Clinical Science
+c0f1d73e-e7ae-5527-b3fb-4af5fcab5503,73f3d03e-5fcf-5f16-af94-d7a2694388d2,Faculty of Computing
+cc798041-08d0-5163-8c46-acf3f982c775,73f3d03e-5fcf-5f16-af94-d7a2694388d2,Faculty of Dental Sciences
+7e04b627-4064-558d-8472-fcad6f204c31,73f3d03e-5fcf-5f16-af94-d7a2694388d2,Faculty of Education
+8d3655de-690b-5985-832a-b31adb1cb568,73f3d03e-5fcf-5f16-af94-d7a2694388d2,Faculty of Engineering
+2b9359ee-ec99-5d6f-a2d5-09594db69fb4,73f3d03e-5fcf-5f16-af94-d7a2694388d2,Faculty of Environmental Sciences
+dea7c50e-4613-5985-baa8-5fdfde10d24a,73f3d03e-5fcf-5f16-af94-d7a2694388d2,Faculty of Health Sciences and Technology
+ed94cc91-157e-55d7-ab40-864bd5f958ee,73f3d03e-5fcf-5f16-af94-d7a2694388d2,Faculty of Law
+9473336c-a1fc-59e2-9453-f168b1555b21,73f3d03e-5fcf-5f16-af94-d7a2694388d2,Faculty of Management Sciences
+9a89e9f9-5ba4-544a-a62e-9b2f30fcc595,73f3d03e-5fcf-5f16-af94-d7a2694388d2,Faculty of Natural Sciences
+f13cb56d-55f8-56a1-82f6-9362236c2b81,73f3d03e-5fcf-5f16-af94-d7a2694388d2,Faculty of Pharmaceutical Sciences
+3d45c5b7-bce6-58b2-8e09-f44ffdc3bcff,73f3d03e-5fcf-5f16-af94-d7a2694388d2,Faculty of Social Sciences
+359f2413-e8a1-52fa-b054-f7d5c5ac50f5,73f3d03e-5fcf-5f16-af94-d7a2694388d2,Faculty of Veterinary Medicine
+3aba1337-e75b-51ac-9f57-aaaf7880777b,059da3a0-315e-5169-9855-26e663b0e5db,Centre for General Studies
+a1ed48dc-2774-5e78-80d7-e631b9892c31,059da3a0-315e-5169-9855-26e663b0e5db,Clinical Sciences
+fb6c450b-552f-569b-8c40-329c216d189f,059da3a0-315e-5169-9855-26e663b0e5db,Faculty of Arts
+f967fa63-5a36-54a2-b139-b53bb1999c0b,059da3a0-315e-5169-9855-26e663b0e5db,Faculty of Basic Clinical Sciences
+e21825c1-ca6f-51a9-9283-8ab818588d40,059da3a0-315e-5169-9855-26e663b0e5db,Faculty of Basic Medical Sciences
+985c1ffd-e6c3-5af6-a990-770ba6f959aa,059da3a0-315e-5169-9855-26e663b0e5db,Faculty of Clinical Sciences
+81f3e4c9-0d5e-5e6f-a267-33ea9896ec16,059da3a0-315e-5169-9855-26e663b0e5db,Faculty of Creative Arts
+3a676efc-b91d-5ee6-acf5-da0877be0c11,059da3a0-315e-5169-9855-26e663b0e5db,Faculty of Dental Sciences
+9171e2cd-edf4-56a8-a23c-55cc52b53f90,059da3a0-315e-5169-9855-26e663b0e5db,Faculty of Education
+5f848200-89db-5123-85bc-7071dc80dce9,059da3a0-315e-5169-9855-26e663b0e5db,Faculty of Engineering
+0b83b61c-3e60-5b5a-9b66-a42b08cc06cb,059da3a0-315e-5169-9855-26e663b0e5db,Faculty of Environmental Sciences
+6baa45c2-eebf-5548-9deb-e640d66a680b,059da3a0-315e-5169-9855-26e663b0e5db,Faculty of Health Professions
+6e0dba82-19ce-54ed-b7ea-374943ec0e76,059da3a0-315e-5169-9855-26e663b0e5db,Faculty of Law
+f3868902-e442-5fec-ac5a-ad7c709a62b7,059da3a0-315e-5169-9855-26e663b0e5db,Faculty of Management Sciences
+e8b998cc-964d-5e10-97ba-687b78d1b2c9,059da3a0-315e-5169-9855-26e663b0e5db,Faculty of Pharmacy
+e9c314a2-41b9-5392-b9be-cbf640357f2e,059da3a0-315e-5169-9855-26e663b0e5db,Faculty of Social Sciences
+3612ba99-5e2b-5a38-ba4a-c37c60cc6b79,059da3a0-315e-5169-9855-26e663b0e5db,Life Sciences
+6c9edfce-d3ad-5acc-b249-a0cf0533c5e3,059da3a0-315e-5169-9855-26e663b0e5db,Physical and Earth Sciences
+82b6e065-373e-5704-a94d-f6cac9fd5a27,92550d7f-d592-5dac-b11e-1fd002783117,Agricultural Science
+5816951d-fdfa-55a2-ab63-240f93b9d373,92550d7f-d592-5dac-b11e-1fd002783117,Allied Health Sciences
+df0acbaf-d1a1-5fad-b53a-41ddb4917288,92550d7f-d592-5dac-b11e-1fd002783117,Arts
+a8619dc5-d24d-5f55-ba86-a4990d54b876,92550d7f-d592-5dac-b11e-1fd002783117,Basic Clinical Sciences
+9a053b56-123c-5d81-83ab-9922c54cc5c2,92550d7f-d592-5dac-b11e-1fd002783117,Basic Medical Sciences
+6d71ec78-21f2-596d-9215-f02772606b92,92550d7f-d592-5dac-b11e-1fd002783117,Clinical Science
+a8eac811-13b9-5be7-99d5-9147e0e4a753,92550d7f-d592-5dac-b11e-1fd002783117,Dentistry
+204aabf7-5e94-5057-8a45-d509109b2904,92550d7f-d592-5dac-b11e-1fd002783117,Education
+2bc4c78c-c295-510e-8b0a-145b163aece2,92550d7f-d592-5dac-b11e-1fd002783117,Engineering
+eaa6eb91-0a32-5011-a98a-d770cf42988a,92550d7f-d592-5dac-b11e-1fd002783117,Environmental Studies
+2aefca6f-3402-5281-a4cb-0ba6b4129a63,92550d7f-d592-5dac-b11e-1fd002783117,Law
+5f6f76d8-5710-5beb-8e51-124c653f02cf,92550d7f-d592-5dac-b11e-1fd002783117,Life Sciences
+9772dfa1-2b1f-5daa-9ebf-07fb06a51a02,92550d7f-d592-5dac-b11e-1fd002783117,Management Sciences
+af95a40f-1b2a-5db8-95ed-3c50c4c8bfed,92550d7f-d592-5dac-b11e-1fd002783117,Pharmacy
+5e36357f-e1b7-5d24-b2da-71261efb66e7,92550d7f-d592-5dac-b11e-1fd002783117,Physical Science
+ea8efcca-9526-5cb8-95b6-8162584fc961,92550d7f-d592-5dac-b11e-1fd002783117,Social Sciences
+360074eb-114e-5741-a38b-72a37e68f549,92550d7f-d592-5dac-b11e-1fd002783117,Veterinary Medicine
+f1b27963-2625-51a1-90d0-bcffcf082a22,68d6168c-0de9-51b5-b553-763e462e6be2,College of Arts
+a7047708-6ae4-5214-9c51-b0ce2c5bcebb,68d6168c-0de9-51b5-b553-763e462e6be2,College of Education
+56fdbf88-9ed1-5e66-956a-29d817b3a6cd,68d6168c-0de9-51b5-b553-763e462e6be2,College of Food Science and Technology
+3a039a9d-b87f-5f62-9ba0-f61c800acbce,68d6168c-0de9-51b5-b553-763e462e6be2,College of Health Sciences
+174c920d-910c-53f9-a3e4-e19cbfa7c7fe,68d6168c-0de9-51b5-b553-763e462e6be2,College of Sciences / College of Natural and Applied Sciences
+f89084c4-c0e1-51eb-bfe1-316863d8ca44,68d6168c-0de9-51b5-b553-763e462e6be2,College of Social and Management Sciences
+a4a71f05-f4ed-5737-9852-037abc0f8d30,b1e50fb1-39ff-5f7a-b3a4-a1412e55c0f4,Agriculture
+da1fa987-2b3a-59e4-be3a-a3d6c4a71b4b,b1e50fb1-39ff-5f7a-b3a4-a1412e55c0f4,Business Administration
+8e7afb7a-2986-58cd-b077-e8419eb2d342,b1e50fb1-39ff-5f7a-b3a4-a1412e55c0f4,Education
+59f6d2d2-7d40-594b-a801-4ff4b8d58223,b1e50fb1-39ff-5f7a-b3a4-a1412e55c0f4,Environmental Studies
+ff4f1eea-a368-5310-8ef3-0b5745946a11,b1e50fb1-39ff-5f7a-b3a4-a1412e55c0f4,Faculty of Arts
+fc11cef5-7028-5a69-af9b-7a93b91760bd,b1e50fb1-39ff-5f7a-b3a4-a1412e55c0f4,Faculty of Basic Medical Sciences
+ec6918fe-a13d-5ffe-a944-6f45e56dee42,b1e50fb1-39ff-5f7a-b3a4-a1412e55c0f4,Faculty of Biological Sciences
+95ab89b6-f251-514a-9f91-1b4bf0bc345c,b1e50fb1-39ff-5f7a-b3a4-a1412e55c0f4,Faculty of Dentistry
+49d2cf53-b6df-57a7-9ac8-2de5e85aff98,b1e50fb1-39ff-5f7a-b3a4-a1412e55c0f4,Faculty of Engineering
+4d35c34d-7f01-5a3e-93d1-541afcbcbeaf,b1e50fb1-39ff-5f7a-b3a4-a1412e55c0f4,Faculty of Health Sciences
+6fe108ab-ddce-5686-98db-02a4ab01e437,b1e50fb1-39ff-5f7a-b3a4-a1412e55c0f4,Faculty of Law
+3df9340d-66b5-57a9-9501-f35c5516dd86,b1e50fb1-39ff-5f7a-b3a4-a1412e55c0f4,Faculty of Medicine
+1d04ede9-33a0-5a0e-8782-a96e8398a6a4,b1e50fb1-39ff-5f7a-b3a4-a1412e55c0f4,Faculty of Pharmaceutical Sciences
+a5ff33fc-9f1f-5539-9b20-7e802b8af90c,b1e50fb1-39ff-5f7a-b3a4-a1412e55c0f4,Faculty of Physical Sciences
+24b0946a-3fdf-5124-93ef-77e7abff99ab,b1e50fb1-39ff-5f7a-b3a4-a1412e55c0f4,Faculty of Social Sciences
+c03ea955-9d3c-5ae4-ba8e-d5245a10dc85,b1e50fb1-39ff-5f7a-b3a4-a1412e55c0f4,Faculty of Veterinary Medicine
+9f89ef29-e0ea-5e00-b2e6-f7300173a5af,b1e50fb1-39ff-5f7a-b3a4-a1412e55c0f4,Faculty of Vocational Technical Education
+98df140b-22f2-58ed-bb95-63e79d0f687a,b1e50fb1-39ff-5f7a-b3a4-a1412e55c0f4,School of General Studies
+64e6a541-6819-559b-834c-66fdf9b5de0c,b1e50fb1-39ff-5f7a-b3a4-a1412e55c0f4,Social Science
+5ca60163-7b52-5447-84be-eb036c607453,f309dbb8-927b-51dc-9841-649015c6d4ea,Faculty of Health Sciences
+e3ff16fa-2600-5173-ae80-f9cc992baf26,fe67a90f-9d59-5b52-a9f0-0add149509ba,College of Education (faculty not named on page)
+17d53207-5672-5b50-a3dd-62827581347a,fe67a90f-9d59-5b52-a9f0-0add149509ba,Faculty of Agricultural Production and Management
+fc0e765e-3bfe-5454-bb7e-7eb376d2c10b,fe67a90f-9d59-5b52-a9f0-0add149509ba,Faculty of Basic Clinical Sciences
+55814cb4-0fed-5af8-a588-e8164308cb20,fe67a90f-9d59-5b52-a9f0-0add149509ba,Faculty of Basic Medical Sciences
+532953a8-8922-5b78-985e-25be857bb529,fe67a90f-9d59-5b52-a9f0-0add149509ba,Faculty of Basic and Applied Sciences
+a3c85cab-b0f0-537c-a92f-bbd29c25dc08,fe67a90f-9d59-5b52-a9f0-0add149509ba,Faculty of Clinical Sciences
+59cd933f-4a44-5233-a929-5c688de12c63,fe67a90f-9d59-5b52-a9f0-0add149509ba,Faculty of Computing and Information Technology
+c4b671cc-fe57-597d-ac9b-53634a5df312,fe67a90f-9d59-5b52-a9f0-0add149509ba,Faculty of Culture
+a775d7b0-b0f4-5e97-9775-284a2e88f765,fe67a90f-9d59-5b52-a9f0-0add149509ba,Faculty of Engineering
+97642f26-bb0d-5396-b840-0f5f6d7fb376,fe67a90f-9d59-5b52-a9f0-0add149509ba,Faculty of Environmental Sciences
+f83b77ad-c0f3-5979-91be-ed9936d9c919,fe67a90f-9d59-5b52-a9f0-0add149509ba,Faculty of Humanities
+35f667b7-b5b6-5412-9be4-c7afb6027bcb,fe67a90f-9d59-5b52-a9f0-0add149509ba,Faculty of Law
+b421ba6b-27b4-525c-81f6-a6e30b447433,fe67a90f-9d59-5b52-a9f0-0add149509ba,Faculty of Liberal Studies
+231ee7ab-d6c0-5e93-927d-bc4198c8b32c,fe67a90f-9d59-5b52-a9f0-0add149509ba,Faculty of Management Sciences
+7e3c290d-d9b1-5774-b70a-2cef356d4549,fe67a90f-9d59-5b52-a9f0-0add149509ba,Faculty of Nursing Sciences
+c4188912-fa57-5fb8-b5ef-47d81182b0f8,fe67a90f-9d59-5b52-a9f0-0add149509ba,Faculty of Renewable Natural Resources Management
+44c14d91-860c-5be6-a514-33ae349cd4db,fe67a90f-9d59-5b52-a9f0-0add149509ba,Faculty of Social Sciences
+2243cae0-2c8f-5291-9892-12fc1719da66,a210acf6-a7de-5794-99ef-47f3e278a4e4,Agriculture
+bfa51c4c-8be2-597c-b3dd-061f734f0aa1,a210acf6-a7de-5794-99ef-47f3e278a4e4,Basic Medical Sciences
+6c68b53f-4e8b-50b2-8668-078cb81d296a,a210acf6-a7de-5794-99ef-47f3e278a4e4,Clinical Sciences
+654cb9ce-ce4f-5fc9-a3c7-2979875abc31,a210acf6-a7de-5794-99ef-47f3e278a4e4,Communication & Media Studies
+bb05d9f8-62e9-5748-87c6-b35fb0d1b97b,a210acf6-a7de-5794-99ef-47f3e278a4e4,Computing
+64f99f1b-f49a-5923-bbbc-5c8f605192bc,a210acf6-a7de-5794-99ef-47f3e278a4e4,Dentistry
+e635d795-9cba-5233-a26c-b84dd4fdfa15,a210acf6-a7de-5794-99ef-47f3e278a4e4,Education
+71dbdf97-6ffc-51a6-a5ba-d67b58c49ac4,a210acf6-a7de-5794-99ef-47f3e278a4e4,Engineering
+54414dec-1c93-5294-a545-9e5967ed68a9,a210acf6-a7de-5794-99ef-47f3e278a4e4,Humanities
+77855956-8574-588d-a5b9-aaddef6e2b4b,a210acf6-a7de-5794-99ef-47f3e278a4e4,Law
+b117b9f1-a647-573d-af40-e1c41f93d0ea,a210acf6-a7de-5794-99ef-47f3e278a4e4,Management Sciences
+8a4dd24f-df18-56ae-84ac-60a3796b5ff4,a210acf6-a7de-5794-99ef-47f3e278a4e4,Pharmaceutical Sciences
+64f6092f-c1b3-5fb0-9580-1f18905988c7,a210acf6-a7de-5794-99ef-47f3e278a4e4,Science
+7e2924bb-3df3-5483-afc5-54cfe7ca1351,a210acf6-a7de-5794-99ef-47f3e278a4e4,Social Sciences
+c74840f4-f97b-529f-85b8-ecadbb7da3bc,8e77c756-60c0-5ef0-aa76-6de019dc92a1,Faculty of Agriculture
+fd755d3b-70c9-5a35-a9dd-6881077d1fd3,8e77c756-60c0-5ef0-aa76-6de019dc92a1,Faculty of Allied Health Sciences (College of Health Sciences overview)
+0cb8dd70-5709-5361-ba66-59750e09788f,8e77c756-60c0-5ef0-aa76-6de019dc92a1,Faculty of Arts
+59dd3db5-90cb-5e7e-9b81-22289e2706e5,8e77c756-60c0-5ef0-aa76-6de019dc92a1,Faculty of Basic Medical Science
+26b5707e-a621-57c8-ab95-d6e38dbeda29,8e77c756-60c0-5ef0-aa76-6de019dc92a1,Faculty of Biological Sciences
+3997366b-b155-5932-9c12-e9a32210002f,8e77c756-60c0-5ef0-aa76-6de019dc92a1,Faculty of Clinical Sciences
+185b4164-b179-5969-9c41-853aaf20a8c8,8e77c756-60c0-5ef0-aa76-6de019dc92a1,Faculty of Clinical Sciences (College of Health Sciences overview)
+f5e98236-1202-53d3-ac38-4968a16a2fec,8e77c756-60c0-5ef0-aa76-6de019dc92a1,Faculty of Computing
+e138eaec-24b4-57fa-a731-905d1463bfe9,8e77c756-60c0-5ef0-aa76-6de019dc92a1,Faculty of Dentistry (College of Health Sciences overview)
+fbedadca-1c6c-5b5e-82f2-4d760b72c6c5,8e77c756-60c0-5ef0-aa76-6de019dc92a1,Faculty of Education
+1f0c3b7c-1d97-531b-b897-08f304e92785,8e77c756-60c0-5ef0-aa76-6de019dc92a1,Faculty of Engineering
+9cb52c17-91b2-53db-915c-7d81cd92fbb2,8e77c756-60c0-5ef0-aa76-6de019dc92a1,Faculty of Environmental Studies
+a6c37f28-070d-52d8-8eef-8805acc1743d,8e77c756-60c0-5ef0-aa76-6de019dc92a1,Faculty of Law
+03e3df7c-78ab-5f7c-99a4-ccc591d6b937,8e77c756-60c0-5ef0-aa76-6de019dc92a1,Faculty of Management Sciences
+1ceb2c3a-b23b-51f2-8914-23e8df6d7a8f,8e77c756-60c0-5ef0-aa76-6de019dc92a1,Faculty of Pharmacy
+44470fd0-e9a7-529c-b0c2-200a9ec4d3d7,8e77c756-60c0-5ef0-aa76-6de019dc92a1,Faculty of Physical Sciences
+13572c17-bc37-5419-920f-a0d02ae84074,8e77c756-60c0-5ef0-aa76-6de019dc92a1,Faculty of Social Science
+66d6e7fa-1281-5263-a8c0-e74b1f4adc79,b0e97e73-7cb6-5d42-9851-bb2a850c43fa,Faculty of Allied Health Sciences
+9bfa44c6-4c94-52b8-abcd-3ebe33c6920c,b0e97e73-7cb6-5d42-9851-bb2a850c43fa,Faculty of Law
+f0455a98-126f-5fbb-887d-2cb7d7048c6b,b0e97e73-7cb6-5d42-9851-bb2a850c43fa,Faculty of Management and Social Sciences
+13064a42-3e75-52e6-a68f-09cf92f40696,b0e97e73-7cb6-5d42-9851-bb2a850c43fa,Faculty of Medicine and Dentistry
+6ab8f549-b2f8-5f2a-ad9b-dcbcdf40b656,b0e97e73-7cb6-5d42-9851-bb2a850c43fa,Faculty of Pharmaceutical Sceinces
+e8f54382-9960-5cc8-ade9-6593991fe316,b0e97e73-7cb6-5d42-9851-bb2a850c43fa,Faculty of Science and Computing
+8634c7ba-66a3-550c-b2f3-b4dfbd8bc990,69311146-64a3-561b-b4ec-0a4e8f312045,Agriculture
+2c81b4d2-8ec8-508a-9ffe-0c7ecb60b5d7,69311146-64a3-561b-b4ec-0a4e8f312045,Allied Health Sciences
+9cdac819-4972-5926-881e-f54ec2e3b615,69311146-64a3-561b-b4ec-0a4e8f312045,Arabic and Islamic Studies
+e246df33-310b-5845-ae3b-153c425398d5,69311146-64a3-561b-b4ec-0a4e8f312045,Arts
+b9548ec1-7a99-51b7-9e3c-3e8e9b402a10,69311146-64a3-561b-b4ec-0a4e8f312045,Basic Clinical Sciences
+7dcd0a64-8776-52a6-bda5-ed8232b0e34b,69311146-64a3-561b-b4ec-0a4e8f312045,Basic Medical Sciences
+fb975598-b159-5c92-924a-66b626ebf42f,69311146-64a3-561b-b4ec-0a4e8f312045,Chemical and Life Sciences
+6e119fa5-4ba7-5125-ab12-5f2a9e950066,69311146-64a3-561b-b4ec-0a4e8f312045,Clinical Sciences
+bd88cc4f-0da4-550f-b9c6-15e6d1409a57,69311146-64a3-561b-b4ec-0a4e8f312045,Dental Science
+efa8c0d4-799d-5ad2-881c-211904a4b839,69311146-64a3-561b-b4ec-0a4e8f312045,Education & Extension Services
+79c95f1d-d4f3-5976-b69d-b42a69ef3b22,69311146-64a3-561b-b4ec-0a4e8f312045,Engineering & Environmental Design
+c71ff87c-8573-5320-8c86-95a0c8d18854,69311146-64a3-561b-b4ec-0a4e8f312045,Law
+621f02ad-94c3-5cf5-9bef-edb181963783,69311146-64a3-561b-b4ec-0a4e8f312045,Management Sciences
+961498c5-7037-5cf0-841a-45f1f8d84468,69311146-64a3-561b-b4ec-0a4e8f312045,Pharmaceutical Sciences
+56152216-29da-5d29-8166-85eacbe9ab00,69311146-64a3-561b-b4ec-0a4e8f312045,Physical and Computing Sciences
+5fe025b0-05b0-5bcd-bc96-5b550efe01b9,69311146-64a3-561b-b4ec-0a4e8f312045,School of Medical Lab Science
+b0a6c8af-4f12-536e-bc52-c110bf89c66b,69311146-64a3-561b-b4ec-0a4e8f312045,Social Sciences
+0a074c63-4276-5f0c-b369-58d0263625dd,69311146-64a3-561b-b4ec-0a4e8f312045,Veterinary Medicine
+914d4251-a9b0-503a-939a-f021288f0c79,4bcb4493-16ce-5cf2-bf4e-48f354b5430b,"College of Agriculture, Science and Information Technology"
+3069cf0f-3c54-5251-bf6d-491e42e3821b,4bcb4493-16ce-5cf2-bf4e-48f354b5430b,College of Allied Health and Medical Sciences
+7d64a69e-05bc-5467-84ab-d694e1a63390,4bcb4493-16ce-5cf2-bf4e-48f354b5430b,"College of Arts, Social and Management Sciences"
+f586c0e8-bc6b-5f8f-96da-8af1ab64ff9e,62a97300-4e14-51d6-9136-cbe3286be179,Computing
+8d1428ee-96c6-558d-9c60-48062ac49994,62a97300-4e14-51d6-9136-cbe3286be179,Ecclesiastical Faculty of Philosophy
+b72ea1d4-fd6a-5f31-ad3b-54f427340361,62a97300-4e14-51d6-9136-cbe3286be179,Ecclesiastical Faculty of Theology
+cc32cd78-88f3-57d6-82ca-4bc80a50dadc,62a97300-4e14-51d6-9136-cbe3286be179,Education
+050ca76e-f521-54e6-978c-5d4c1d9c025f,62a97300-4e14-51d6-9136-cbe3286be179,Engineering
+62622981-f3e2-51d3-839d-520dab6c9f59,62a97300-4e14-51d6-9136-cbe3286be179,Health Sciences
+b176435f-dc2c-54b1-9eb9-5c6cc4a8d15c,62a97300-4e14-51d6-9136-cbe3286be179,Humanities
+96a5a047-f5b5-5ccb-b7c0-3188bb85a496,62a97300-4e14-51d6-9136-cbe3286be179,Law
+be29b234-6e11-5f19-95cb-7c32857cb77c,62a97300-4e14-51d6-9136-cbe3286be179,Management Sciences
+07c7ad88-8634-598c-816f-de0646a832bb,62a97300-4e14-51d6-9136-cbe3286be179,Medical Sciences
+222ea42b-aa37-5a64-a16c-68b98474d3ae,62a97300-4e14-51d6-9136-cbe3286be179,Natural and Applied Sciences
+31fade63-4aec-5bfa-9539-ed371427257c,62a97300-4e14-51d6-9136-cbe3286be179,Pharmaceutical Sciences
+1835107e-89af-513e-8274-badecb7f91af,62a97300-4e14-51d6-9136-cbe3286be179,Social Sciences
+cea81545-58db-5bfb-80ba-480007c7aee6,dc4328af-dbac-57ba-87e7-3dcbc4e4eddb,Faculty of Basic & Applied Sciences
+7fa952a9-ddab-58ab-84a6-2acbdfb4423e,dc4328af-dbac-57ba-87e7-3dcbc4e4eddb,Faculty of Basic Medical & Health Sciences
+e3ffd905-7a91-5834-bb50-8af7801d1b46,dc4328af-dbac-57ba-87e7-3dcbc4e4eddb,Faculty of Humanities & Social Sciences
+6a84cb39-a3a4-5bff-8c4e-4b22e9b31d6c,b7785c0d-e543-5480-9723-93c021eae18a,College of Health Sciences
+658b6f81-19d5-5b83-a002-a18e9af7e70b,b7785c0d-e543-5480-9723-93c021eae18a,College of Medicine
+e7602319-cbbd-5e3f-ae98-0894736694c2,b7785c0d-e543-5480-9723-93c021eae18a,College of Science & Computing
+776c20e5-f6d0-54bd-88ff-e224a2a4dcac,b7785c0d-e543-5480-9723-93c021eae18a,College of Social & Management Sciences
+d8f0d322-4646-56a3-be5c-85b380b4ced4,e38649d2-ca44-57a2-ab63-dc1f56f6700a,"College of Agriculture, Food Science and Technology"
+334ede15-db79-5f3f-bdb2-df274c4b2606,e38649d2-ca44-57a2-ab63-dc1f56f6700a,College of Arts and Humanities
+3559d3f2-5e2d-52c8-a591-5df07ec34cca,e38649d2-ca44-57a2-ab63-dc1f56f6700a,College of Community Health Sciences
+ab56a9e6-6b11-5ca0-8d06-0ca11c801ee8,e38649d2-ca44-57a2-ab63-dc1f56f6700a,College of Education
+fe52b739-f833-564e-8525-8411c78c4172,e38649d2-ca44-57a2-ab63-dc1f56f6700a,College of Engineering
+2e0cfc96-eb13-5d89-a203-c3d5c308efab,e38649d2-ca44-57a2-ab63-dc1f56f6700a,College of Environmental Design and Management
+793a08b8-966d-5982-aecf-a4d5ef7c3b34,e38649d2-ca44-57a2-ab63-dc1f56f6700a,College of Law
+d36d2afd-53f7-5145-81d5-8762670466c3,e38649d2-ca44-57a2-ab63-dc1f56f6700a,College of Medical and Allied Health Sciences
+0c0ccf87-016e-581b-b5d3-2ab94cc6fbba,e38649d2-ca44-57a2-ab63-dc1f56f6700a,College of Natural and Applied Sciences
+5704ba5f-36e6-5198-b29e-f4bf4ccfef73,e38649d2-ca44-57a2-ab63-dc1f56f6700a,College of Nursing
+0c82b0ef-c98e-568e-9c44-6f0062415458,e38649d2-ca44-57a2-ab63-dc1f56f6700a,College of Pharmacy
+da5ddb07-1f18-5460-8fb8-cae4d38918bf,e38649d2-ca44-57a2-ab63-dc1f56f6700a,College of Public Health
+352a7719-0040-5857-b26a-e60df89c9b34,e38649d2-ca44-57a2-ab63-dc1f56f6700a,College of Social and Management Sciences
+91cfc778-e9fa-5611-8f9a-ccf82d2a1da3,93acc547-40b5-5473-a942-ca8e1044d14e,Faculty of Administration and Management Sciences
+c32a1153-f2b5-58bf-a0cd-dd262d2f7513,93acc547-40b5-5473-a942-ca8e1044d14e,Faculty of Computational Sciences and informatics
+d79e5484-32f3-5a81-a425-87e81cd6fd89,93acc547-40b5-5473-a942-ca8e1044d14e,Faculty of Social Sciences & Humanities
+fed07d66-c350-5dfa-9f69-5cf1b2843806,1bb0aad1-40de-5493-96f2-edd617a9c51a,College of Computing
+42e0afbe-edfe-55b7-8f55-3aec414c766f,1bb0aad1-40de-5493-96f2-edd617a9c51a,College of Engineering
+05591771-c22b-582a-bccd-b71b72c57751,1bb0aad1-40de-5493-96f2-edd617a9c51a,College of Health Sciences
+8b53f341-2005-554e-9c5e-3ca3941228ec,1bb0aad1-40de-5493-96f2-edd617a9c51a,College of Law
+9a342fa4-4c8f-5a9f-938e-a1d84dee6cda,1bb0aad1-40de-5493-96f2-edd617a9c51a,College of Natural & Applied Sciences
+db6941ba-3c33-516d-9e1f-f31eaed64f5c,1bb0aad1-40de-5493-96f2-edd617a9c51a,College of Social & Management Sciences
+e692f5b6-3a91-574d-9895-acb8c9896072,d0c1d008-3d96-5304-8e0b-45edef5c046f,College of Health Sciences
+55ab0ccf-1b2a-5a07-8885-92d9cf921d04,d0c1d008-3d96-5304-8e0b-45edef5c046f,"College of Management, Social Sciences & Mass Communication Studies"
+7f5e595f-7f3f-5420-915a-0e2655cb5267,d0c1d008-3d96-5304-8e0b-45edef5c046f,College of Natural And Applied Sciences
+88003866-e593-5ca5-8339-f4fa11f7eef1,9f046a4e-0783-5c32-802e-0eb91caba828,College of Arts
+cf7de353-1649-5b29-8ed6-3aed6bc4a29d,9f046a4e-0783-5c32-802e-0eb91caba828,College of Engineering
+aeef9732-b15b-5217-9e12-8d7a7c454a1f,9f046a4e-0783-5c32-802e-0eb91caba828,College of Management and Social Sciences
+360b9d3a-c31d-52ca-8808-11a0a3c2a316,9f046a4e-0783-5c32-802e-0eb91caba828,College of Science and Computing
+ecd42d39-fb2d-585d-8bc4-9bb86cb87ca2,f4871f3c-1a75-54d9-896a-140780f0ae43,Agriculture
+be3c74a6-7078-59b8-8d5d-d1604238ba57,f4871f3c-1a75-54d9-896a-140780f0ae43,Art
+9fde36a5-f279-5c68-9644-25db19140437,f4871f3c-1a75-54d9-896a-140780f0ae43,Basic Medical Science
+cb795c05-a02a-5776-a843-60b8e40e24b3,f4871f3c-1a75-54d9-896a-140780f0ae43,Communication and Media Studies
+59904884-97e8-5a80-b701-8527dc0984e4,f4871f3c-1a75-54d9-896a-140780f0ae43,Education
+9161c81b-7b97-588d-996e-13744779a484,f4871f3c-1a75-54d9-896a-140780f0ae43,Engineering
+a94b9e5a-3da6-5339-b146-dbd43b880090,f4871f3c-1a75-54d9-896a-140780f0ae43,Environmental Science
+510ece88-36ce-5a89-99af-f84420eb8a88,f4871f3c-1a75-54d9-896a-140780f0ae43,Management Science
+3dcb7626-f9e7-58ff-956d-b1906e08e8f9,f4871f3c-1a75-54d9-896a-140780f0ae43,Nursing and Allied Health Science
+22d2608b-5014-5b4a-a743-2036ad884a67,f4871f3c-1a75-54d9-896a-140780f0ae43,Science
+8fd38f25-6899-5e66-9a0f-68029cc166f5,f4871f3c-1a75-54d9-896a-140780f0ae43,Social Science
+d072538f-7654-5281-a753-27fdab88330b,e8e1b2e4-cea4-52f1-89c4-ddc724efae91,College of Medical Sciences (inferred from home-page A-Z list; college page unreachable)
+c1aceb0d-8186-56a3-9682-0cdc369365f8,e8e1b2e4-cea4-52f1-89c4-ddc724efae91,Faculty of Arts and Education
+456359ad-9f8e-5806-bda5-10c22898b94c,e8e1b2e4-cea4-52f1-89c4-ddc724efae91,Faculty of Science
+29d199e5-de98-5747-b4c1-890ca1d278f3,e8e1b2e4-cea4-52f1-89c4-ddc724efae91,Faculty of Social and Management Sciences
+ab8f58ed-acfa-5a5f-8e0b-1ab0e4353e33,0f76f748-65b4-548e-bab7-9897c7e5827e,Faculty of Basic Medical Sciences
+dd31a2f1-655c-5c53-a843-aefd6abf5f35,0f76f748-65b4-548e-bab7-9897c7e5827e,Faculty of Education
+23ba168e-4255-5afe-a753-d915602e1017,0f76f748-65b4-548e-bab7-9897c7e5827e,School of Arts & Islamic Studies
+8ce84299-c9a0-5023-b9c8-6c0afe683997,0f76f748-65b4-548e-bab7-9897c7e5827e,School of Management & Social Sciences
+aabd10cd-8a2f-55df-8838-5a0cbaa3f508,0f76f748-65b4-548e-bab7-9897c7e5827e,School of Natural & Applied Sciences
