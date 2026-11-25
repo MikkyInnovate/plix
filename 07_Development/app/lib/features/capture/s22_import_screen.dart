@@ -4,133 +4,227 @@ import 'package:go_router/go_router.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:plix_design_system/plix_design_system.dart';
 
+import '../../core/services/capture_service.dart';
+import '../../core/services/pdf_engine.dart';
 import '../../core/session.dart';
+import 'widgets/capture_state_view.dart';
 
-/// S22 · Import PDF from files
+/// S22 · Import (FR-DOC-04, AC-DOC-04, AC-DOC-04b).
+/// System picker → Plix checks the file → the same Save sheet as a scan.
+/// Refusals (voice-and-tone §4.3): over 50 MB, damaged, over 300 pages.
+/// A password-protected PDF asks for the password once and keeps a copy without it.
 class S22ImportScreen extends StatefulWidget {
-  const S22ImportScreen({super.key, required this.session, this.targetDocId});
+  const S22ImportScreen({super.key, required this.session, this.targetDocId, this.capture = const CaptureService()});
 
   final AppSession session;
   final String? targetDocId;
+  final CaptureService capture;
 
   @override
   State<S22ImportScreen> createState() => _S22ImportScreenState();
 }
 
+enum _Stage { picking, checking, refused, password }
+
 class _S22ImportScreenState extends State<S22ImportScreen> {
-  bool _importing = false;
+  _Stage _stage = _Stage.picking;
+  PdfProblem _problem = PdfProblem.none;
+  PlatformFile? _picked;
+  int _pickedCount = 0;
 
-  Future<void> _pickFile() async {
-    setState(() => _importing = true);
+  final _passwordController = TextEditingController();
+  bool _wrongPassword = false;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) => _pick());
+  }
+
+  @override
+  void dispose() {
+    _passwordController.dispose();
+    super.dispose();
+  }
+
+  Future<void> _pick() async {
+    setState(() {
+      _stage = _Stage.picking;
+      _wrongPassword = false;
+      _passwordController.clear();
+    });
+
+    FilePickerResult? result;
     try {
-      final result = await FilePicker.platform.pickFiles(
+      result = await FilePicker.platform.pickFiles(
         type: FileType.custom,
-        allowedExtensions: ['pdf', 'jpg', 'jpeg', 'png'],
+        allowedExtensions: ['pdf', ...CaptureService.imageExtensions],
+        allowMultiple: true,
       );
-
-      if (result != null && result.files.isNotEmpty) {
-        final file = result.files.first;
-        final name = file.name.replaceAll(RegExp(r'\.[a-zA-Z0-9]+$'), '');
-        final sizeMb = double.parse(((file.size) / 1000000).toStringAsFixed(1));
-
-        if (widget.targetDocId != null) {
-          widget.session.addPagesToDocument(widget.targetDocId!, 5);
-          if (mounted) {
-            context.pop();
-            ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(content: Text('Imported pages into notebook!')),
-            );
-          }
-        } else {
-          if (mounted) {
-            context.pushReplacement(
-              Uri(
-                path: '/save',
-                queryParameters: {
-                  'pages': '4',
-                  'title': name.isNotEmpty ? name : 'Imported Notes',
-                  'mb': (sizeMb > 0 ? sizeMb : 0.46).toString(),
-                  if (widget.session.chosenLevel.isNotEmpty) 'level': widget.session.chosenLevel,
-                  if (file.path != null) 'file': file.path!,
-                },
-              ).toString(),
-            );
-          }
-        }
-      }
-    } catch (_) {
-      // Simulate file selection if picking was cancelled/unsupported in test/mock
-      if (mounted) {
-        context.pushReplacement(
-          Uri(
-            path: '/save',
-            queryParameters: {
-              'pages': '4',
-              'title': 'Imported Lecture Handout',
-              'mb': '0.46',
-              if (widget.session.chosenLevel.isNotEmpty) 'level': widget.session.chosenLevel,
-            },
-          ).toString(),
-        );
-      }
-    } finally {
-      if (mounted) setState(() => _importing = false);
+    } catch (e) {
+      debugPrint('S22 picker: $e');
     }
+    if (!mounted) return;
+    final files = (result?.files ?? const <PlatformFile>[]).where((f) => f.path != null).toList();
+    if (files.isEmpty) {
+      context.pop(); // picker cancelled: back, nothing saved
+      return;
+    }
+
+    // One PDF, or a set of photos. If a PDF is in the pick, it wins.
+    final pdf = files.where((f) => f.extension?.toLowerCase() == 'pdf').firstOrNull;
+    _picked = pdf ?? files.first;
+    _pickedCount = pdf != null ? 1 : files.length;
+    setState(() => _stage = _Stage.checking);
+
+    final ImportCheck check;
+    if (pdf != null) {
+      check = await widget.capture.importPdf(pdf.path!, name: pdf.name);
+    } else {
+      final images = files.where((f) => CaptureService.imageExtensions.contains(f.extension?.toLowerCase())).toList();
+      check = await widget.capture.importImages(
+        [for (final f in images) f.path!],
+        name: images.length == 1 ? images.first.name : null,
+      );
+    }
+    _finish(check);
+  }
+
+  Future<void> _submitPassword() async {
+    final pw = _passwordController.text;
+    if (pw.isEmpty || _picked?.path == null) return;
+    setState(() => _stage = _Stage.checking);
+    final check = await widget.capture.importPdf(_picked!.path!, name: _picked!.name, password: pw);
+    if (!mounted) return;
+    if (check.problem == PdfProblem.wrongPassword) {
+      setState(() {
+        _stage = _Stage.password;
+        _wrongPassword = true;
+      });
+      return;
+    }
+    _finish(check);
+  }
+
+  void _finish(ImportCheck check) {
+    if (!mounted) return;
+    if (check.draft != null) {
+      widget.session.pendingCapture = check.draft;
+      final target = widget.targetDocId;
+      context.pushReplacement(target != null ? '/save?target=$target' : '/save');
+      return;
+    }
+    setState(() {
+      _problem = check.problem;
+      _stage = check.problem == PdfProblem.passwordProtected || check.problem == PdfProblem.wrongPassword
+          ? _Stage.password
+          : _Stage.refused;
+    });
   }
 
   @override
   Widget build(BuildContext context) {
     final px = PlixTheme.of(context);
-
     return Scaffold(
       backgroundColor: px.ground,
       appBar: AppBar(
         backgroundColor: px.ground,
         elevation: 0,
         leading: IconButton(
-          icon: Icon(PhosphorIconsRegular.arrowLeft, color: px.ink),
+          icon: Icon(PhosphorIconsRegular.x, color: px.ink),
+          tooltip: 'Close',
           onPressed: () => context.pop(),
         ),
-        title: Text('Import PDF', style: PlixType.titleLarge.copyWith(color: px.ink)),
+        title: Text('Import', style: PlixType.titleLarge.copyWith(color: px.ink)),
       ),
-      body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(24),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Icon(PhosphorIconsRegular.fileArrowUp, size: 72, color: px.primary),
-              const SizedBox(height: 20),
-              Text(
-                'Import notes or handouts',
-                textAlign: TextAlign.center,
-                style: PlixType.headlineSmall.copyWith(color: px.ink, fontWeight: FontWeight.bold),
-              ),
-              const SizedBox(height: 8),
-              Text(
-                'Select a PDF or photos from your files. We convert it into a Plix notebook you can keep adding pages to.',
-                textAlign: TextAlign.center,
-                style: PlixType.bodyMedium.copyWith(color: px.inkMuted),
-              ),
-              const SizedBox(height: 36),
-              ElevatedButton.icon(
-                onPressed: _importing ? null : _pickFile,
-                icon: Icon(PhosphorIconsRegular.folderOpen, size: 20),
-                label: Text(_importing ? 'Importing...' : 'Browse files'),
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: px.primary,
-                  foregroundColor: Colors.white,
-                  padding: const EdgeInsets.symmetric(vertical: 16),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(PlixRadius.full)),
-                  elevation: 0,
-                ),
-              ),
-            ],
+      body: SafeArea(child: Center(child: SingleChildScrollView(child: _body(px)))),
+    );
+  }
+
+  Widget _body(PlixThemeData px) {
+    switch (_stage) {
+      case _Stage.picking:
+        return const SizedBox.shrink(); // the system picker is on top
+      case _Stage.checking:
+        return _checkingRow(px);
+      case _Stage.password:
+        return CaptureStateView(
+          art: 's22-password',
+          title: _picked?.name ?? 'This PDF is locked',
+          text: 'This PDF has a password. Enter it once and Plix keeps a copy without it.',
+          below: TextField(
+            controller: _passwordController,
+            obscureText: true,
+            autofocus: true,
+            autocorrect: false,
+            enableSuggestions: false,
+            onSubmitted: (_) => _submitPassword(),
+            decoration: InputDecoration(
+              labelText: 'Password',
+              errorText: _wrongPassword ? 'That password isn’t right. Try again.' : null,
+              border: OutlineInputBorder(borderRadius: BorderRadius.circular(PlixRadius.field)),
+            ),
           ),
-        ),
+          primaryLabel: 'Open',
+          onPrimary: _submitPassword,
+          secondaryLabel: 'Close',
+          onSecondary: () => context.pop(),
+        );
+      case _Stage.refused:
+        final (art, text) = switch (_problem) {
+          PdfProblem.tooLarge => ('s22-too-big', 'That file is over 50 MB. Try a smaller one.'),
+          PdfProblem.tooManyPages => ('s22-corrupt', 'This PDF has more than 300 pages. A document holds up to 300.'),
+          _ => ('s22-corrupt', 'We can’t open that file. Try another.'),
+        };
+        return CaptureStateView(
+          art: art,
+          title: _picked?.name ?? 'That file didn’t import',
+          text: text,
+          primaryLabel: 'Try another',
+          primaryIcon: PhosphorIconsRegular.fileArrowDown,
+          onPrimary: _pick,
+          secondaryLabel: 'Close',
+          onSecondary: () => context.pop(),
+        );
+    }
+  }
+
+  Widget _checkingRow(PlixThemeData px) {
+    final f = _picked;
+    final isPdf = f?.extension?.toLowerCase() == 'pdf';
+    final name = isPdf || _pickedCount == 1 ? (f?.name ?? 'File') : '$_pickedCount photos';
+    final mb = ((f?.size ?? 0) / (1024 * 1024)).toStringAsFixed(1);
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 24),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Semantics(
+            liveRegion: true,
+            label: '$name, checking',
+            child: Row(
+              children: [
+                Icon(isPdf ? PhosphorIconsRegular.filePdf : PhosphorIconsRegular.image, size: 32, color: px.ink),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(name, maxLines: 2, overflow: TextOverflow.ellipsis, style: PlixType.titleMedium.copyWith(color: px.ink)),
+                      const SizedBox(height: 2),
+                      Text('$mb MB · Checking', style: PlixType.bodyMedium.copyWith(color: px.inkMuted)),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 20),
+          const LinearProgressIndicator(minHeight: 3),
+          const SizedBox(height: 12),
+          Text('Then you pick where the pages go.', style: PlixType.bodySmall.copyWith(color: px.inkMuted)),
+        ],
       ),
     );
   }
 }
-

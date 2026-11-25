@@ -43,31 +43,6 @@ class SupabaseService {
     }
   }
 
-  /// Publishes a resource to Supabase.
-  static Future<bool> publishResource({
-    required String title,
-    required String type,
-    required String courseCode,
-    required String university,
-    required int pageCount,
-  }) async {
-    try {
-      await client.from('resources').insert({
-        'title': title,
-        'type': type.toLowerCase().replaceAll(' ', '_'),
-        'course_code_display': courseCode,
-        'page_count': pageCount,
-        'status': 'in_review',
-      });
-      return true;
-    } catch (e) {
-      if (kDebugMode) {
-        print('Supabase publishResource exception (simulated locally): $e');
-      }
-      return true; // Graceful simulation when network/table is unseeded
-    }
-  }
-
   /// Updates user Tag in Supabase across both auth.users user_metadata (always accessible)
   /// and public.profiles table (for community & discovery).
   static Future<void> updateProfileTag({

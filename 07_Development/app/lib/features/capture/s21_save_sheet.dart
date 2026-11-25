@@ -1,15 +1,24 @@
+import 'dart:async';
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:plix_design_system/plix_design_system.dart';
 
-import '../../core/services/supabase_service.dart';
+import '../../core/services/capture_draft.dart';
+import '../../core/services/capture_service.dart';
+import '../../core/services/image_compressor.dart';
+import '../../core/services/library_store.dart';
+import '../../core/services/pdf_engine_impl.dart';
 import '../../core/session.dart';
 import '../../data/models/models.dart';
 
-/// S21 · Save Sheet (Save scanned or uploaded material)
+/// S21 · Save Sheet (FR-DOC-02/03/05, AC-DOC-02).
 /// Matches design prototype: page fan preview, editable title, grouped card
 /// with Save to, Folder, Course, Level, Quality, and full-width black Save pill.
+/// Saves on the phone only (local-first, FR-DOC-06). Publishing is a separate,
+/// deliberate step from the document (S40, FR-PUB-05). Decision 2026-11-23.
 class S21SaveSheet extends StatefulWidget {
   const S21SaveSheet({
     super.key,
@@ -22,6 +31,7 @@ class S21SaveSheet extends StatefulWidget {
     this.initialLevel,
     this.targetDocId,
     this.filePath,
+    this.capture = const CaptureService(),
   });
 
   final AppSession session;
@@ -33,6 +43,7 @@ class S21SaveSheet extends StatefulWidget {
   final String? initialLevel;
   final String? targetDocId;
   final String? filePath;
+  final CaptureService capture;
 
   @override
   State<S21SaveSheet> createState() => _S21SaveSheetState();
@@ -53,11 +64,27 @@ class _S21SaveSheetState extends State<S21SaveSheet> {
   _SaveQuality _quality = _SaveQuality.textMode;
   bool _isEditingTitle = false;
 
+  /// The scan or import being saved (S20/S22 hand it over through the session).
+  CaptureDraft? _draft;
+  bool _saving = false;
+  bool _saved = false;
+  CaptureService get _capture => widget.capture;
+
+  int get _pageCount => _draft?.pageCount ?? widget.pageCount;
+
+  /// Pages can only be added to the person's own documents, not to downloads.
+  List<PlixDocument> get _ownDocs => widget.session.documents.where(LibraryStore.isOwn).toList();
+
+  /// Quality only changes how scanned photos are compressed (FR-DOC-05).
+  bool get _showQuality => _draft?.isImage ?? true;
+
   @override
   void initState() {
     super.initState();
-    final defaultTitle = widget.initialTitle?.isNotEmpty == true
-        ? widget.initialTitle!
+    _draft = widget.session.pendingCapture;
+    final suggested = widget.initialTitle?.isNotEmpty == true ? widget.initialTitle : _draft?.suggestedTitle;
+    final defaultTitle = suggested?.isNotEmpty == true
+        ? suggested!
         : 'Notes, ${_formatCurrentDate()}';
 
     _titleController = TextEditingController(text: defaultTitle);
@@ -73,8 +100,10 @@ class _S21SaveSheetState extends State<S21SaveSheet> {
     if (widget.targetDocId != null) {
       _createNew = false;
       _selectedExistingDocId = widget.targetDocId;
-    } else if (widget.session.documents.isNotEmpty) {
-      _selectedExistingDocId = widget.session.documents.first.id;
+    } else if (_ownDocs.isNotEmpty) {
+      // AC-DOC-02: the most recently edited document is preselected.
+      _createNew = false;
+      _selectedExistingDocId = _ownDocs.first.id;
     }
   }
 
@@ -98,18 +127,28 @@ class _S21SaveSheetState extends State<S21SaveSheet> {
 
   @override
   void dispose() {
+    // Closed without saving: "Cancel → back, nothing saved". Drop the capture.
+    final draft = _draft;
+    if (!_saved && draft != null) {
+      if (identical(widget.session.pendingCapture, draft)) widget.session.pendingCapture = null;
+      _capture.discard(draft);
+    }
     _titleController.dispose();
     _courseController.dispose();
     _courseFocusNode.dispose();
     super.dispose();
   }
 
-  void _onSave() {
+  static double _mb(int bytes) => double.parse((bytes / 1000000).toStringAsFixed(2));
+
+  Future<void> _onSave() async {
+    final draft = _draft;
+    if (draft == null || _saving) return;
+
     final title = _titleController.text.trim().isNotEmpty
         ? _titleController.text.trim()
         : 'Notes, ${_formatCurrentDate()}';
     final course = _courseController.text.trim();
-    final mb = widget.initialMb ?? double.parse((widget.pageCount * 0.115).toStringAsFixed(2));
 
     // Determine target folder name (or course folder)
     String? folderName = _selectedFolder;
@@ -117,77 +156,128 @@ class _S21SaveSheetState extends State<S21SaveSheet> {
       folderName = course;
     }
 
-    if (folderName != null && folderName.isNotEmpty) {
-      final exists = widget.session.folders.any(
-        (f) => f.name.toLowerCase() == folderName!.toLowerCase(),
-      );
-      if (!exists) {
-        widget.session.addFolder(folderName);
-      }
-    }
+    final quality = _quality == _SaveQuality.textMode ? PageQuality.textMode : PageQuality.standard;
+    final messenger = ScaffoldMessenger.of(context);
+    final now = DateTime.now();
+    setState(() => _saving = true);
 
-    if (_createNew) {
-      final docId = 'doc_${DateTime.now().millisecondsSinceEpoch}';
-      final newDoc = PlixDocument(
-        id: docId,
-        title: title,
-        pages: widget.pageCount,
-        mb: mb > 0 ? mb : 0.46,
-        updatedAt: DateTime.now(),
-        courseCode: course.isNotEmpty ? course : 'NOTE',
-        level: _selectedLevel,
-        folder: folderName,
-        subject: course,
-        status: 'live',
-        pageImages: widget.filePath != null ? [widget.filePath!] : [],
-        sessions: [
-          ClassSession(date: DateTime.now(), pageCount: widget.pageCount),
-        ],
-      );
-
-      widget.session.addDocument(newDoc);
-
-      // Map / publish resource to Supabase
-      SupabaseService.publishResource(
-        title: title,
-        type: 'Lecture notes',
-        courseCode: course.isNotEmpty ? course : 'NOTE',
-        university: widget.session.chosenUniversity.isNotEmpty ? widget.session.chosenUniversity : 'UNILAG',
-        pageCount: widget.pageCount,
-      );
-
-      // Do not open in the library; navigate directly to the success state (S41PublishedScreen)
-      try {
-        context.pushReplacement('/published/$docId');
-      } catch (_) {
-        if (context.mounted && Navigator.of(context).canPop()) {
-          Navigator.of(context).pop();
-        }
-      }
-    } else {
-      if (_selectedExistingDocId != null) {
-        widget.session.addPagesToDocument(_selectedExistingDocId!, widget.pageCount);
-        try {
-          context.pushReplacement('/published/$_selectedExistingDocId');
-        } catch (_) {
-          if (context.mounted && Navigator.of(context).canPop()) {
-            Navigator.of(context).pop();
-          }
-        }
+    PlixDocument? target;
+    try {
+      if (_createNew || _selectedExistingDocId == null) {
+        // ○ New document
+        final docId = 'doc_${now.millisecondsSinceEpoch}';
+        final saved = await _capture.saveAsNew(draft, docId, quality);
+        _ensureFolder(folderName);
+        widget.session.addDocument(PlixDocument(
+          id: docId,
+          title: title,
+          pages: saved.totalPages,
+          mb: _mb(saved.sizeBytes),
+          updatedAt: now,
+          courseCode: course.isNotEmpty ? course : 'NOTE',
+          level: _selectedLevel,
+          folder: folderName,
+          subject: course,
+          pageImages: [saved.pdfPath],
+          sessions: [ClassSession(date: now, pageCount: saved.addedPages)],
+        ));
+        _markSaved();
+        _openDocument(docId, messenger, saved.addedPages, title, onUndo: () => widget.session.deleteDocument(docId));
       } else {
-        try {
-          context.pop();
-        } catch (_) {
-          if (context.mounted && Navigator.of(context).canPop()) {
-            Navigator.of(context).pop();
-          }
+        // ◉ Add to an existing document: new pages at the end (FR-DOC-03).
+        target = widget.session.documents.cast<PlixDocument?>().firstWhere(
+              (d) => d?.id == _selectedExistingDocId,
+              orElse: () => null,
+            );
+        final pdfPath = target != null && target.pageImages.isNotEmpty ? target.pageImages.first : null;
+        if (target == null || pdfPath == null || !File(pdfPath).existsSync()) {
+          throw const FileSystemException('target document file missing');
         }
+        final before = target;
+        final undoCopy = '$pdfPath.undo';
+        await File(pdfPath).copy(undoCopy); // T1 Undo restores exactly (AC-DOC-07)
+        final saved = await _capture.appendTo(draft, before.id, pdfPath, quality);
+        widget.session.updateDocument(before.copyWith(
+          pages: saved.totalPages,
+          mb: _mb(saved.sizeBytes),
+          updatedAt: now,
+          sessions: [ClassSession(date: now, pageCount: saved.addedPages), ...before.sessions],
+        ));
+        _markSaved();
+        _openDocument(
+          before.id,
+          messenger,
+          saved.addedPages,
+          before.title,
+          onUndo: () async {
+            await File(undoCopy).rename(pdfPath);
+            widget.session.updateDocument(before);
+          },
+          onKept: () => File(undoCopy).delete().catchError((_) => File(undoCopy)),
+        );
       }
+    } on TooManyPagesException {
+      if (!mounted) return;
+      setState(() {
+        _saving = false;
+        _createNew = true; // S21 300-page state: offer a new document (audit M13, assumed)
+      });
+      messenger.showSnackBar(SnackBar(
+        content: Text('${target?.title ?? 'That document'} can’t take $_pageCount more pages. A document holds up to 300. Save as a new document instead.'),
+      ));
+    } on FileSystemException catch (e) {
+      if (!mounted) return;
+      setState(() => _saving = false);
+      final full = e.osError?.errorCode == 28; // ENOSPC
+      messenger.showSnackBar(SnackBar(
+        content: Text(full
+            ? 'Your phone is full. Free up space and try again. Nothing was lost.'
+            : 'We couldn’t save that. Try again. Nothing was lost.'),
+      ));
+    } catch (e) {
+      debugPrint('S21 save failed: $e');
+      if (!mounted) return;
+      setState(() => _saving = false);
+      messenger.showSnackBar(const SnackBar(content: Text('We couldn’t save that. Try again. Nothing was lost.')));
     }
   }
 
+  void _ensureFolder(String? folderName) {
+    if (folderName == null || folderName.isEmpty) return;
+    final exists = widget.session.folders.any((f) => f.name.toLowerCase() == folderName.toLowerCase());
+    if (!exists) widget.session.addFolder(folderName);
+  }
+
+  void _markSaved() {
+    _saved = true;
+    if (identical(widget.session.pendingCapture, _draft)) widget.session.pendingCapture = null;
+  }
+
+  /// Into the Library: S12 with T1 "Added 4 pages to MTH 101 notes · Undo" (FS S21, PRD FR-DOC-02).
+  void _openDocument(
+    String docId,
+    ScaffoldMessengerState messenger,
+    int added,
+    String title, {
+    required FutureOr<void> Function() onUndo,
+    FutureOr<void> Function()? onKept,
+  }) {
+    if (!mounted) return;
+    context.go('/library/doc/$docId');
+    messenger
+        .showSnackBar(SnackBar(
+          content: Text('Added $added ${added == 1 ? 'page' : 'pages'} to $title'),
+          action: SnackBarAction(label: 'Undo', onPressed: () => onUndo()),
+          duration: const Duration(seconds: 6),
+        ))
+        .closed
+        .then((reason) {
+      if (reason != SnackBarClosedReason.action) onKept?.call();
+    });
+  }
+
   void _showSaveToPicker() {
-    final docs = widget.session.documents;
+    final docs = _ownDocs;
     showModalBottomSheet<void>(
       context: context,
       shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
@@ -429,7 +519,7 @@ class _S21SaveSheetState extends State<S21SaveSheet> {
 
               // 3. Subtitle (Page count)
               Text(
-                '${widget.pageCount} ${widget.pageCount == 1 ? "page" : "pages"}',
+                '$_pageCount ${_pageCount == 1 ? "page" : "pages"}',
                 style: PlixType.bodyMedium.copyWith(color: px.inkMuted, fontWeight: FontWeight.w500),
               ),
               const SizedBox(height: 20),
@@ -571,10 +661,10 @@ class _S21SaveSheetState extends State<S21SaveSheet> {
                       ),
                       onTap: _showLevelPicker,
                     ),
-                    const Divider(height: 1, thickness: 0.6),
+                    if (_showQuality) const Divider(height: 1, thickness: 0.6),
 
                     // Row 5: Quality
-                    Padding(
+                    if (_showQuality) Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -620,7 +710,7 @@ class _S21SaveSheetState extends State<S21SaveSheet> {
               ),
 
               // Subtitle under quality card
-              Padding(
+              if (_showQuality) Padding(
                 padding: const EdgeInsets.only(top: 8, left: 16, right: 16),
                 child: Align(
                   alignment: Alignment.centerLeft,
@@ -643,21 +733,27 @@ class _S21SaveSheetState extends State<S21SaveSheet> {
                 width: double.infinity,
                 height: 52,
                 child: ElevatedButton(
-                  onPressed: _onSave,
+                  onPressed: _saving || _draft == null ? null : _onSave,
                   style: ElevatedButton.styleFrom(
                     backgroundColor: const Color(0xFF1E1E1E),
                     foregroundColor: Colors.white,
                     elevation: 0,
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(999)),
                   ),
-                  child: const Text(
-                    'Save',
-                    style: TextStyle(
-                      fontSize: 17,
-                      fontWeight: FontWeight.w700,
-                      letterSpacing: -0.2,
-                    ),
-                  ),
+                  child: _saving
+                      ? const SizedBox(
+                          width: 22,
+                          height: 22,
+                          child: CircularProgressIndicator(strokeWidth: 2.4, color: Colors.white),
+                        )
+                      : const Text(
+                          'Save',
+                          style: TextStyle(
+                            fontSize: 17,
+                            fontWeight: FontWeight.w700,
+                            letterSpacing: -0.2,
+                          ),
+                        ),
                 ),
               ),
             ],
