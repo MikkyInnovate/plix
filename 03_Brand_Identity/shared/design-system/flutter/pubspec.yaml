@@ -32,6 +32,11 @@ flutter:
           weight: 700
         - asset: fonts/SNPro-ExtraBold.ttf
           weight: 800
+    # v0.2.9 (Mikky, 2026-12-01): vector emoji for big Tags only (PlixEmoji in plix_tag.dart). Noto Color Emoji
+    # COLRv1 subset to the Tag picker's emoji, OFL 1.1 (fonts/OFL-NotoColorEmoji.txt, fonts/SOURCES.md).
+    - family: PlixEmoji
+      fonts:
+        - asset: fonts/PlixEmoji-Regular.ttf
     # Brand face: Plix Sans, for share cards rendered in the app only (PlixFont.brand). Never app chrome.
     - family: PlixSans
       fonts:

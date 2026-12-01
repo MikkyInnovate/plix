@@ -30,7 +30,30 @@ dependencies:
   # Upload (2026-11-23): ML Kit / VisionKit scanner, PDFium page engine, page compression
   cunning_document_scanner: ^3.1.0
   pdfrx: ^2.2.24 # 2.2.x supports Flutter 3.38 (2.3+ needs 3.41+). The app is held on Flutter 3.38 by phosphor_flutter 2.1.0
+  # Share stamp (FR-PUB-23): PDFium edit calls pdfrx doesn't wrap. Both were already locked via pdfrx; listed so they can be imported.
+  pdfium_dart: ^0.1.3
+  ffi: ^2.1.0
   image: '>=4.5.4 <4.11.0' # pdf 3.11/3.12 caps archive < 4.1, which image 4.11+ outgrew
+  speech_to_text: ^7.4.0
+  audioplayers: ^6.7.1 # S07 unboxing 'open' sound (one short asset, ambient category so the silent switch mutes it)
+  # Study videos (2026-12-01): the focus player hosts YouTube's official IFrame player (youtube-nocookie.com) in a web view.
+  # youtube_player_iframe 6.x needs Dart 3.11 (this Flutter ships 3.10), and our own IFrame page keeps the embed params in view.
+  webview_flutter: ^4.14.1
+  # Both already locked (the first via webview_flutter, the second via share_plus); listed so they can be imported:
+  # WebKit params for inline iPhone playback, and "Open in YouTube" for links the embed hands out.
+  webview_flutter_wkwebview: ^3.25.1
+  url_launcher: ^6.3.2
+  # Plix camera (2026-12-01): S20's own camera (visible zoom, page kept as framed). The official flutter.dev plugin;
+  # 0.12 needs Flutter 3.38. VisionKit / ML Kit (cunning_document_scanner) stays as the "Auto edges" toggle.
+  camera: ^0.12.0+2
+  # Local notifications (2026-12-01): the iOS banner when a long job finishes in the background, and Settings → Testing →
+  # test notification. Local only: the free Personal Team can't do APNs. timezone (already locked via it) is listed so
+  # the 5 s test can be scheduled with zonedSchedule.
+  flutter_local_notifications: ^22.3.3
+  timezone: ^0.11.2
+  # Speed (2026-12-01): page compression and the camera's framing crop run in the OS (iOS ImageIO / Android Bitmap)
+  # instead of pure Dart. MIT. The Dart path in ImageCompressor stays as the fallback (and runs in tests).
+  flutter_image_compress: ^2.5.1
 
 dev_dependencies:
   flutter_test:
@@ -42,8 +65,11 @@ flutter:
   assets:
     - assets/images/illustrations/
     - assets/images/illustrations/subjects/
+    - assets/images/illustrations/looking-for/ # S01b, S03 stickers (05b, already in the repo)
+    - assets/images/illustrations/welcome/ # S07 unboxing layers (05b, already in the repo)
     - assets/images/app_icons/
     - assets/images/app_icons/v3-tag/png/
+    - assets/images/app_icons/v3-tag/svg/ # the Peek moment (05b composite, already in the repo)
     - assets/images/app_icons/v1-flat/png/
     - assets/images/crests/
     - assets/images/covers/
@@ -52,3 +78,4 @@ flutter:
     - assets/images/logo/symbol/
     - assets/images/logo/lockup/
     - assets/data/
+    - assets/sounds/unbox_open.mp3 # S07 'open' sound: Freesound 571129 (CC0), Mikky's pick B11; see assets/sounds/SOURCES.md

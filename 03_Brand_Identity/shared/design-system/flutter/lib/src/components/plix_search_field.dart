@@ -19,6 +19,8 @@ class PlixSearchField extends StatefulWidget {
     this.onSubmitted,
     this.autofocus = false,
     this.enabled = true,
+    this.filled = false,
+    this.inkFocus = false,
   });
 
   /// Placeholder from the copy deck, e.g. "Search your university" (S04) or "Search for a handle" (S42).
@@ -33,6 +35,11 @@ class PlixSearchField extends StatefulWidget {
 
   /// False offline on Explore: pair it with the reason "Connect to the internet to search Explore."
   final bool enabled;
+
+  /// S30 and S10: surface-container-low, no hairline, a 2 dp ink ring on focus (n025 A).
+  /// Library's quieter focus: a 2 dp ink outline on the grey field (prototype common.js wireLibrarySearch).
+  final bool inkFocus;
+  final bool filled;
 
   @override
   State<PlixSearchField> createState() => _PlixSearchFieldState();
@@ -88,7 +95,8 @@ class _PlixSearchFieldState extends State<PlixSearchField> {
       decoration: InputDecoration(
         filled: true,
         // White at rest and on focus; focus adds the 2 dp Orchid outline (component.search.focused).
-        fillColor: px.surface,
+        // components.css .px-search:focus-within: white ground and the 2 dp Orchid outline (Mikky, 2026-11-30: the black outline was off).
+        fillColor: widget.filled && (!_focus.hasFocus || widget.inkFocus) ? px.surfaceContainerLow : px.surface,
         hintText: widget.hint,
         hintStyle: PlixType.bodyLarge.copyWith(color: px.inkMuted),
         isDense: true,
@@ -124,10 +132,10 @@ class _PlixSearchFieldState extends State<PlixSearchField> {
                   ),
                 ),
               ),
-        border: border(px.lineStrong, PlixC.searchBorderWidth),
-        enabledBorder: border(px.lineStrong, PlixC.searchBorderWidth),
-        disabledBorder: border(px.lineStrong, PlixC.searchBorderWidth),
-        focusedBorder: border(px.selectedBorder, PlixC.searchFocusedBorderWidth),
+        border: border(px.lineStrong, widget.filled ? 0 : PlixC.searchBorderWidth),
+        enabledBorder: border(px.lineStrong, widget.filled ? 0 : PlixC.searchBorderWidth),
+        disabledBorder: border(px.lineStrong, widget.filled ? 0 : PlixC.searchBorderWidth),
+        focusedBorder: border(widget.inkFocus ? px.ink : cs.primary, PlixC.searchFocusedBorderWidth),
       ),
     );
   }

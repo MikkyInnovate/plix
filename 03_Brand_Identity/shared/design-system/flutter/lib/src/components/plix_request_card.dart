@@ -60,7 +60,8 @@ class PlixRequestCard extends StatelessWidget {
             Row(
               children: [
                 PlixTagChip(emoji: senderEmoji, handle: senderHandle, color: senderColor),
-                const Spacer(),
+                const SizedBox(width: PlixSpace.s4),
+                Expanded(child: Text('wants to send you a file', style: PlixType.bodyMedium.copyWith(color: px.ink))),
                 if (onBlock != null || onReport != null)
                   PlixOverflowMenu(items: [
                     if (onBlock != null) PlixMenuItem(label: 'Block', onSelected: onBlock, destructive: true),
@@ -68,7 +69,6 @@ class PlixRequestCard extends StatelessWidget {
                   ]),
               ],
             ),
-            Text('$senderHandle wants to send you a file', style: PlixType.bodyMedium.copyWith(color: px.ink)),
             const SizedBox(height: PlixC.requestCardGap),
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -105,7 +105,7 @@ class PlixRequestCard extends StatelessWidget {
               runSpacing: PlixC.requestCardActionsGap,
               children: [
                 FilledButton.tonal(style: PlixButtonStyles.tonal(context), onPressed: onAccept, child: const Text('Accept')),
-                TextButton(onPressed: onDecline, child: const Text('Decline')),
+                TextButton(onPressed: onDecline, style: TextButton.styleFrom(foregroundColor: px.ink), child: const Text('Decline')),
               ],
             ),
             const SizedBox(height: PlixSpace.s2),

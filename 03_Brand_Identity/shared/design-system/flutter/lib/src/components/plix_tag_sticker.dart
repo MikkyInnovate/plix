@@ -8,6 +8,7 @@ import '../generated/plix_theme.g.dart';
 import '../generated/plix_tokens.g.dart';
 import '../generated/plix_type.g.dart';
 import 'plix_support.dart';
+import 'plix_tag.dart';
 
 class PlixTagSticker extends StatelessWidget {
   const PlixTagSticker({super.key, required this.emoji, required this.handle, required this.color, this.scale = PlixC.tagStickerScale});
@@ -40,7 +41,7 @@ class PlixTagSticker extends StatelessWidget {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text(emoji, style: TextStyle(fontSize: PlixC.tagChipEmojiSize * scale, height: 1)),
+              Text(emoji, style: PlixEmoji.style(PlixC.tagChipEmojiSize * scale)),
               SizedBox(width: PlixC.tagChipGap * scale),
               Text(
                 handle,

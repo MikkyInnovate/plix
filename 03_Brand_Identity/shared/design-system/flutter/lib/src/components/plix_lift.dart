@@ -1,13 +1,13 @@
 // Hand-written. The v0.1.2 button finish (semantic.elevation.lift + component.button.press):
-// a 1.5 dp conic rim, two soft shadows, a 1 dp top light, a 1 dp hover lift and a press squish.
+// glossy orchid face (landing "Download app" button), two soft shadows and an orchid glow, a 1 dp hover lift and a press squish.
 // Use it on the filled button and the Scan button only. Tonal, outlined, text and danger stay flat.
 //
 //   PlixLift(child: FilledButton(onPressed: publish, child: const Text('Publish')))
-import 'dart:math' as math;
-
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show HapticFeedback;
 
 import '../generated/plix_theme.g.dart';
+import '../generated/plix_tokens.g.dart';
 
 class PlixLift extends StatefulWidget {
   const PlixLift({super.key, required this.child, this.enabled = true});
@@ -55,18 +55,57 @@ class _PlixLiftState extends State<PlixLift> {
       onEnter: (_) => _set(hover: true),
       onExit: (_) => _set(hover: false, down: false),
       child: Listener(
-        onPointerDown: (_) => _set(down: true),
+        onPointerDown: (_) {
+          HapticFeedback.lightImpact(); // the tap you feel (Mikky, 2026-11-30)
+          _set(down: true);
+        },
         onPointerUp: (_) => _set(down: false),
         onPointerCancel: (_) => _set(down: false),
+        // The squish springs back past rest (settle); the shadow only eases (components.css: transform and box-shadow have
+        // their own curves).
         child: AnimatedContainer(
           duration: _down ? PlixPress.duration : PlixPress.releaseDuration,
           curve: _down ? PlixPress.curve : PlixPress.releaseCurve,
           transform: m,
           transformAlignment: Alignment.center,
-          decoration: ShapeDecoration(shape: const StadiumBorder(), shadows: px.liftShadow(s)),
-          child: CustomPaint(
-            foregroundPainter: _RimPainter(base: px.rim, highlight: px.rimHighlight, top: px.liftTopLight(s)),
-            child: widget.child,
+          // The glossy orchid face from the landing page's "Download app" button (Mikky, 2026-11-30): the gradient sits
+          // under the label, the gloss and edges are painted over the button, and the button's own fill is cleared.
+          child: AnimatedContainer(
+            duration: _down ? PlixPress.duration : PlixPress.releaseDuration,
+            curve: _down ? PlixPress.curve : PlixEasing.standard,
+            decoration: ShapeDecoration(
+              shape: const StadiumBorder(),
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: _down
+                    ? const [PlixPalette.orchid600, PlixPalette.orchid700, PlixPalette.orchid800]
+                    : const [PlixPalette.orchid500, PlixPalette.orchid600, PlixPalette.orchid700],
+                stops: const [0, 0.55, 1],
+              ),
+              shadows: [
+                ...px.liftShadow(s),
+                BoxShadow(color: PlixPalette.orchid700.withValues(alpha: _down ? 0.35 : 0.7), offset: Offset(0, _down ? 4 : 8), blurRadius: _down ? 10 : 18, spreadRadius: -8),
+              ],
+            ),
+            child: CustomPaint(
+              foregroundPainter: const _GlossPainter(),
+              child: Theme(
+                data: Theme.of(context).copyWith(
+                  filledButtonTheme: FilledButtonThemeData(
+                    style: (Theme.of(context).filledButtonTheme.style ?? const ButtonStyle()).copyWith(
+                      backgroundColor: const WidgetStatePropertyAll(Colors.transparent),
+                      foregroundColor: const WidgetStatePropertyAll(PlixPalette.neutral0),
+                      shadowColor: const WidgetStatePropertyAll(Colors.transparent),
+                      surfaceTintColor: const WidgetStatePropertyAll(Colors.transparent),
+                      elevation: const WidgetStatePropertyAll(0),
+                      side: const WidgetStatePropertyAll(BorderSide.none),
+                    ),
+                  ),
+                ),
+                child: widget.child,
+              ),
+            ),
           ),
         ),
       ),
@@ -74,38 +113,37 @@ class _PlixLiftState extends State<PlixLift> {
   }
 }
 
-/// Conic rim (rim, with rim-highlight at 55-100 and 240-285 deg clockwise from the top) and the top light.
-class _RimPainter extends CustomPainter {
-  _RimPainter({required this.base, required this.highlight, required this.top});
-  final Color base;
-  final Color highlight;
-  final Color top;
-
-  static const List<double> _stops = [0, 55, 100, 170, 200, 240, 285, 345, 360];
+/// The gloss over the face: a white sheen on the top half, a light top edge, a dark bottom edge and a 1 dp orchid-800 line.
+class _GlossPainter extends CustomPainter {
+  const _GlossPainter();
 
   @override
   void paint(Canvas canvas, Size size) {
     final Rect r = Offset.zero & size;
-    final double w = PlixPress.rimWidth;
-    final RRect pill = RRect.fromRectAndRadius(r.deflate(w / 2), Radius.circular(size.height / 2));
-    final Paint rim = Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = w
-      ..shader = SweepGradient(
-        colors: [base, highlight, highlight, base, base, highlight, highlight, base, base],
-        stops: _stops.map((d) => d / 360).toList(),
-        // SweepGradient starts at 3 o'clock; CSS conic-gradient starts at 12.
-        transform: const GradientRotation(-math.pi / 2),
-      ).createShader(r);
-    canvas.drawRRect(pill, rim);
-
-    // 1 dp top light just inside the rim, clipped to the pill.
+    final RRect pill = RRect.fromRectAndRadius(r, Radius.circular(size.height / 2));
     canvas.save();
-    canvas.clipRRect(RRect.fromRectAndRadius(r.deflate(w), Radius.circular(size.height / 2)));
-    canvas.drawRect(Rect.fromLTWH(0, w, size.width, 1), Paint()..color = top);
+    canvas.clipRRect(pill);
+    canvas.drawRect(
+      Rect.fromLTWH(0, 0, size.width, size.height * 0.48),
+      Paint()
+        ..shader = LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [PlixPalette.neutral0.withValues(alpha: 0.22), PlixPalette.neutral0.withValues(alpha: 0)],
+        ).createShader(Rect.fromLTWH(0, 0, size.width, size.height * 0.48)),
+    );
+    canvas.drawRect(Rect.fromLTWH(0, 1, size.width, 1), Paint()..color = PlixPalette.orchid200.withValues(alpha: 0.7));
+    canvas.drawRect(Rect.fromLTWH(0, size.height - 3, size.width, 2), Paint()..color = PlixPalette.orchid900.withValues(alpha: 0.35));
     canvas.restore();
+    canvas.drawRRect(
+      pill.deflate(0.5),
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1
+        ..color = PlixPalette.orchid800,
+    );
   }
 
   @override
-  bool shouldRepaint(_RimPainter old) => old.base != base || old.highlight != highlight || old.top != top;
+  bool shouldRepaint(_GlossPainter old) => false;
 }

@@ -33,6 +33,7 @@ class SupabaseService {
           courseCode: json['course_code_display']?.toString() ?? '',
           helped: 10,
           status: json['status']?.toString() ?? 'live',
+          filePath: json['pdf_path']?.toString() ?? '',
         );
       }).toList();
     } catch (e) {

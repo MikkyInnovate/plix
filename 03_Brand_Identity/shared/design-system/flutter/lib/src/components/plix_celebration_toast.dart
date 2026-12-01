@@ -2,7 +2,6 @@
 // Brand ground, white text at 14 sp or more (4.64:1), 40 dp micro sticker art, one action.
 // Never blocks input; one tap dismisses. Respects "Remove animations" (cross-fade, final frame).
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 
 import '../generated/plix_celebration.g.dart';
 import '../generated/plix_theme.g.dart';
@@ -13,7 +12,7 @@ class PlixCelebrationToast extends StatelessWidget {
   const PlixCelebrationToast({
     super.key,
     required this.message,
-    required this.artAsset,
+    required this.art,
     this.actionLabel,
     this.onAction,
     this.onDismiss,
@@ -22,8 +21,8 @@ class PlixCelebrationToast extends StatelessWidget {
   /// From voice-and-tone 4.10, e.g. "It's live. Share it."
   final String message;
 
-  /// A 05b micro sticker, e.g. 'assets/illustration/toast-sent.svg' (app-side asset).
-  final String artAsset;
+  /// A 05b micro sticker, drawn at 40 dp by the app (its assets, its theme).
+  final Widget art;
   final String? actionLabel;
   final VoidCallback? onAction;
   final VoidCallback? onDismiss;
@@ -50,7 +49,7 @@ class PlixCelebrationToast extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: PlixSpace.s5, vertical: PlixSpace.s4),
               child: Row(
                 children: [
-                  ExcludeSemantics(child: SvgPicture.asset(artAsset, width: 40, height: 40)),
+                  ExcludeSemantics(child: SizedBox.square(dimension: 40, child: art)),
                   const SizedBox(width: PlixSpace.s5),
                   Expanded(child: Text(message, style: PlixType.titleSmall.copyWith(color: px.onBrand))),
                   if (actionLabel != null)

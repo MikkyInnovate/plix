@@ -33,7 +33,7 @@ class PlixStatus extends StatelessWidget {
     final cs = Theme.of(context).colorScheme;
     final px = PlixTheme.of(context);
     final (Color bg, Color fg, IconData icon) = switch (kind) {
-      PlixStatusKind.live => (px.successContainer, px.success, PlixIcons.tick),
+      PlixStatusKind.live => (px.successContainer, px.success, PlixIcons.globe),
       PlixStatusKind.review => (px.warningContainer, px.warning, PlixIcons.clock),
       PlixStatusKind.needsFix => (px.warningContainer, px.warning, PlixIcons.alert),
       PlixStatusKind.removed => (cs.errorContainer, cs.error, PlixIcons.alert),

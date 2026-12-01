@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../ui/download_logo.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
@@ -243,7 +244,7 @@ class _AcademicPickerSheetState extends State<AcademicPickerSheet> {
             // Step Content
             Expanded(
               child: _loading
-                  ? const Center(child: CircularProgressIndicator())
+                  ? const Center(child: DownloadLogo(progress: 0, size: 64)) // the Plix logo, filling, while the list loads
                   : _buildStepList(px),
             ),
 

@@ -1,14 +1,15 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:plix_design_system/plix_design_system.dart';
 
 import '../../data/models/models.dart';
+import '../../ui/plix_art.dart';
 
-/// S51 · How points work (Images 3, 4, 5, 6 from prototype)
-/// Features the sequential animated hero meter ("5 people = 1 point"),
-/// 3-step point earning cards, fair play rules with illustrations,
-/// and the detailed "Needs a fix / Removed" guidelines.
+/// S51 · How points work, C · Board (Mikky n060): five Tags land in the hero meter once and it pays the point; each rule is
+/// a tile. Rules from PRD FR-LDB-02/03/04, words from the voice deck §4.11. The Tags are examples, not people.
 class S51HowPointsWorkScreen extends StatefulWidget {
   const S51HowPointsWorkScreen({super.key});
 
@@ -16,825 +17,306 @@ class S51HowPointsWorkScreen extends StatefulWidget {
   State<S51HowPointsWorkScreen> createState() => _S51HowPointsWorkScreenState();
 }
 
-class _S51HowPointsWorkScreenState extends State<S51HowPointsWorkScreen> with SingleTickerProviderStateMixin {
-  late final AnimationController _meterAnim;
+class _S51HowPointsWorkScreenState extends State<S51HowPointsWorkScreen> {
+  static const _openers = [
+    PlixProfile(handle: '@tolu', emoji: '🐝', colorId: 'butter'),
+    PlixProfile(handle: '@ade', emoji: '🍊', colorId: 'coral'),
+    PlixProfile(handle: '@kemi', emoji: '🧪', colorId: 'teal'),
+    PlixProfile(handle: '@chidi', emoji: '🐢', colorId: 'aqua'),
+    PlixProfile(handle: '@wanjiru', emoji: '🎻', colorId: 'iris'),
+  ];
 
-  // 5 openers from prototype data: tolu, ade, kemi, chidi, wanjiru
-  late final List<PlixProfile> _openers;
+  // One Tag every 420 ms once the push has landed, then the point (S51 index.html `play`).
+  static const int _lead = 450, _beat = 420, _pay = 250;
+
+  int _filled = 0;
+  bool _paid = false;
+  final List<Timer> _timers = [];
 
   @override
-  void initState() {
-    super.initState();
-    _openers = const [
-      PlixProfile(handle: '@tolu', emoji: '🐝', colorId: 'butter'),
-      PlixProfile(handle: '@ade', emoji: '🍊', colorId: 'coral'),
-      PlixProfile(handle: '@kemi', emoji: '🧪', colorId: 'teal'),
-      PlixProfile(handle: '@chidi', emoji: '🐢', colorId: 'aqua'),
-      PlixProfile(handle: '@wanjiru', emoji: '🎻', colorId: 'iris'),
-    ];
-
-    _meterAnim = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 2500),
-    );
-
-    // Play hero meter entrance animation on mount
-    _meterAnim.forward(from: 0.0);
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_timers.isNotEmpty || _paid) return;
+    if (MediaQuery.disableAnimationsOf(context)) {
+      _filled = _openers.length;
+      _paid = true;
+      return;
+    }
+    for (var i = 0; i < _openers.length; i++) {
+      _timers.add(Timer(Duration(milliseconds: _lead + i * _beat), () => setState(() => _filled = i + 1)));
+    }
+    _timers.add(Timer(Duration(milliseconds: _lead + _openers.length * _beat + _pay), () => setState(() => _paid = true)));
   }
 
   @override
   void dispose() {
-    _meterAnim.dispose();
+    for (final t in _timers) {
+      t.cancel();
+    }
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.white,
-      appBar: AppBar(
-        backgroundColor: Colors.white,
-        elevation: 0,
-        scrolledUnderElevation: 0,
-        leading: IconButton(
-          icon: const Icon(PhosphorIconsRegular.arrowLeft, color: Colors.black, size: 24),
-          onPressed: () => context.pop(),
-        ),
-        title: const Text(
-          'How points work',
-          style: TextStyle(
-            fontSize: 20,
-            fontWeight: FontWeight.w700,
-            color: Colors.black,
+    final px = PlixTheme.of(context);
+    final title = PlixType.titleSmall.copyWith(color: px.ink);
+    final body = PlixType.bodyMedium.copyWith(color: px.inkMuted);
+
+    Widget head(String t) => Padding(
+          padding: const EdgeInsets.fromLTRB(0, PlixSpace.s5, 0, PlixSpace.s4),
+          child: Semantics(header: true, child: Text(t, style: PlixType.titleMedium.copyWith(color: px.ink))),
+        );
+    Widget tile(List<Widget> children, {Widget? lead}) {
+      final col = Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          for (final (i, c) in children.indexed) ...[if (i > 0) const SizedBox(height: PlixSpace.s3), c],
+        ],
+      );
+      return Container(
+        width: double.infinity,
+        padding: const EdgeInsets.all(PlixSpace.s6),
+        decoration: BoxDecoration(color: px.surfaceContainerLow, borderRadius: BorderRadius.circular(PlixRadius.card)),
+        child: lead == null ? col : Row(children: [lead, const SizedBox(width: PlixSpace.s6), Expanded(child: col)]),
+      );
+    }
+
+    Widget pair(Widget a, Widget b) => IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [Expanded(child: a), const SizedBox(width: PlixSpace.s4), Expanded(child: b)],
           ),
-        ),
+        );
+    Widget disc(IconData icon, [Color? ground]) => Container(
+          width: PlixSpace.s10,
+          height: PlixSpace.s10,
+          decoration: BoxDecoration(color: ground ?? px.surface, shape: BoxShape.circle),
+          child: Icon(icon, size: PlixIcon.md, color: px.ink),
+        );
+    Widget step(int n) {
+      final cs = Theme.of(context).colorScheme;
+      return Container(
+        width: PlixSpace.s8,
+        height: PlixSpace.s8,
+        alignment: Alignment.center,
+        decoration: BoxDecoration(color: cs.inverseSurface, shape: BoxShape.circle),
+        child: Text('$n', style: PlixType.labelMedium.copyWith(color: cs.onInverseSurface, fontFeatures: PlixType.tabular)),
+      );
+    }
+
+    Widget rule(IconData icon, String t, String b) => Padding(
+          padding: const EdgeInsets.only(bottom: PlixSpace.s6),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              disc(icon, px.surfaceContainerLow),
+              const SizedBox(width: PlixSpace.s5),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(t, style: title),
+                    if (b.isNotEmpty) ...[const SizedBox(height: PlixSpace.s1), Text(b, style: body)],
+                  ],
+                ),
+              ),
+            ],
+          ),
+        );
+    Widget sub(String t) => Padding(
+          padding: const EdgeInsets.only(top: PlixSpace.s6, bottom: PlixSpace.s5),
+          child: Text(t, style: PlixType.titleSmall.copyWith(color: px.inkMuted)),
+        );
+    const gap = SizedBox(height: PlixSpace.s4);
+
+    return Scaffold(
+      backgroundColor: px.background,
+      appBar: AppBar(
+        toolbarHeight: PlixC.appBarHeight,
+        leading: IconButton(tooltip: 'Back to Top contributors', icon: Icon(PlixIcons.back, color: px.ink), onPressed: () => context.pop()),
+        titleSpacing: PlixC.appBarTitleGap,
+        title: Text('How points work', style: PlixType.headlineSmall.copyWith(color: px.ink)),
       ),
-      body: SafeArea(
-        child: ListView(
-          padding: const EdgeInsets.fromLTRB(16, 8, 16, 120),
+      body: ListView(
+        padding: EdgeInsets.fromLTRB(PlixSpace.insetScreen, PlixSpace.s4, PlixSpace.insetScreen, PlixNavDock.listBottomPad(context)),
+        children: [
+          tile([
+            _Meter(openers: _openers, filled: _filled, paid: _paid),
+            const SizedBox(height: PlixSpace.s2),
+            Text('5 people = 1 point', style: PlixType.headlineSmall.copyWith(color: px.ink, fontFeatures: PlixType.tabular)),
+            Text('You earn a point when 5 people open something you shared.', style: body),
+          ]),
+          head('How a point is earned'),
+          tile(
+            [step(1), Text('Publish something that helped you', style: title), Text('Notes, past questions or a handout, from your Library.', style: body)],
+            lead: const PlixArt('plane', width: PlixSpace.s13, height: PlixSpace.s13),
+          ),
+          gap,
+          pair(
+            tile([step(2), Text('It goes live', style: title), Text('After review, or after 7 days live with no upheld report.', style: body)]),
+            tile([step(3), Text('5 different people open it', style: title), Text('That’s 1 point. Each resource earns 1 point.', style: body)]),
+          ),
+          head('Fair play'),
+          tile([
+            const _OnceFigure(),
+            Text('Each person counts once', style: title),
+            Text('Opening it again, or on two phones, still counts as one.', style: body),
+          ]),
+          gap,
+          tile([
+            disc(PhosphorIconsRegular.prohibit),
+            Text('New phones that only open one person’s work don’t count', style: title),
+            Text('This keeps the wall fair for everyone.', style: body),
+          ]),
+          gap,
+          pair(
+            tile([
+              const PlixArt('copies', width: PlixSpace.s13, height: PlixSpace.s13),
+              Text('Copies don’t earn points', style: title),
+              Text('If someone already shared it, the first one keeps the point.', style: body),
+            ]),
+            tile([
+              const PlixArt('removed', width: PlixSpace.s13, height: PlixSpace.s13),
+              Text('Removed resources lose their point', style: title),
+              Text('If moderators remove something, its point goes too.', style: body),
+            ]),
+          ),
+          gap,
+          tile([
+            disc(PlixIcons.globe),
+            Text('Making it private keeps the point', style: title),
+            Text('The people it already helped still count.', style: body),
+          ]),
+          head('This month and all time'),
+          pair(
+            tile([Text('This month', style: title), Text('Counts points earned since the 1st.', style: body)]),
+            tile([Text('All time', style: title), Text('Counts every point you’ve earned.', style: body)]),
+          ),
+          const SizedBox(height: PlixSpace.s6),
+          head('Why something needs a fix or is removed'),
+          Text('We always tell you which reason applies, and what to change when it can be fixed.', style: body),
+          sub('Needs a fix'),
+          rule(PlixIcons.edit, 'Details are missing or wrong', 'Like the course code, subject or university. Fix them, then publish again.'),
+          rule(PlixIcons.scan, 'Pages are hard to read', 'Scan blurry or dark pages again, then publish again.'),
+          sub('Removed'),
+          rule(PhosphorIconsRegular.copyright, 'Copyright, or it’s being sold', 'If it’s sold, it can’t be shared here.'),
+          rule(PhosphorIconsRegular.user, 'Personal information', 'Someone’s phone number, address or ID.'),
+          rule(PhosphorIconsRegular.prohibit, 'Unsafe or offensive', ''),
+          rule(PlixIcons.files, 'Duplicate or spam', 'If it is already on Plix, the first one stays.'),
+          Text('A removed resource loses its point.', style: PlixType.bodySmall.copyWith(color: px.inkMuted)),
+        ],
+      ),
+    );
+  }
+}
+
+class _Meter extends StatelessWidget {
+  const _Meter({required this.openers, required this.filled, required this.paid});
+
+  final List<PlixProfile> openers;
+  final int filled;
+  final bool paid;
+
+  @override
+  Widget build(BuildContext context) {
+    final px = PlixTheme.of(context);
+    final cs = Theme.of(context).colorScheme;
+    return Semantics(
+      label: '$filled of 5 people opened it${paid ? ', 1 point' : ''}',
+      image: true,
+      excludeSemantics: true,
+      child: FittedBox(
+        fit: BoxFit.scaleDown,
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
           children: [
-            // 1. Hero Meter Card with Sequential Animation (Image 3)
-            AnimatedBuilder(
-              animation: _meterAnim,
-              builder: (context, _) => _buildHeroMeter(),
-            ),
-            const SizedBox(height: 24),
-
-            // 2. Section: How a point is earned (Image 3)
-            const Text(
-              'How a point is earned',
-              style: TextStyle(
-                fontSize: 16,
-                fontWeight: FontWeight.w700,
-                color: Colors.black,
-              ),
-            ),
-            const SizedBox(height: 12),
-
-            // Step 1: Wide card with airplane
-            _buildStep1Card(),
-            const SizedBox(height: 12),
-
-            // Step 2 & 3: Row of two cards
-            Row(
-              children: [
-                Expanded(
-                  child: _buildStepCard(
-                    stepNum: 2,
-                    title: 'It goes live',
-                    desc: 'After review, or after 7 days live with no upheld report.',
-                  ),
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: _buildStepCard(
-                    stepNum: 3,
-                    title: '5 different people open it',
-                    desc: "That's 1 point. Each resource earns 1 point.",
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 24),
-
-            // 3. Section: Fair play (Images 3 & 4)
-            const Text(
-              'Fair play',
-              style: TextStyle(
-                fontSize: 16,
-                fontWeight: FontWeight.w700,
-                color: Colors.black,
-              ),
-            ),
-            const SizedBox(height: 12),
-
-            // Fair play 1: Each person counts once (Image 3, 4)
-            _buildEachPersonCountsOnceCard(),
-            const SizedBox(height: 12),
-
-            // Fair play 2: New phones that only open one person's work (Image 4)
-            _buildDiscRuleCard(
-              icon: PhosphorIconsRegular.prohibit,
-              title: "New phones that only open one person's work don't count",
-              desc: 'This keeps the wall fair for everyone.',
-            ),
-            const SizedBox(height: 12),
-
-            // Fair play 3 & 4: Copies don't earn points / Removed resources lose their point (Image 4)
-            Row(
-              children: [
-                Expanded(
-                  child: _buildIllustrationRuleCard(
-                    assetPath: 'assets/images/illustrations/copies.svg',
-                    title: "Copies don't earn points",
-                    desc: 'If someone already shared it, the first one keeps the point.',
-                  ),
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: _buildIllustrationRuleCard(
-                    assetPath: 'assets/images/illustrations/removed.svg',
-                    title: 'Removed resources lose their point',
-                    desc: 'If moderators remove something, its point goes too.',
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 12),
-
-            // Fair play 5: Making it private keeps the point (Image 4)
-            _buildDiscRuleCard(
-              icon: PhosphorIconsRegular.globe,
-              title: 'Making it private keeps the point',
-              desc: 'The people it already helped still count.',
-            ),
-            const SizedBox(height: 24),
-
-            // 4. Section: This month and all time (Image 5)
-            const Text(
-              'This month and all time',
-              style: TextStyle(
-                fontSize: 16,
-                fontWeight: FontWeight.w700,
-                color: Colors.black,
-              ),
-            ),
-            const SizedBox(height: 12),
-
-            Row(
-              children: [
-                Expanded(
-                  child: _buildSimpleInfoCard(
-                    title: 'This month',
-                    desc: 'Counts points earned since the 1st.',
-                  ),
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: _buildSimpleInfoCard(
-                    title: 'All time',
-                    desc: "Counts every point you've earned.",
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 28),
-
-            // 5. Section: Why something needs a fix or is removed (Images 5 & 6)
-            const Text(
-              'Why something needs a fix or is removed',
-              style: TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.w800,
-                color: Colors.black,
-              ),
-            ),
-            const SizedBox(height: 6),
-            const Text(
-              'We always tell you which reason applies, and what to change when it can be fixed.',
-              style: TextStyle(
-                fontSize: 13,
-                color: Color(0xFF6B7280),
-              ),
-            ),
-            const SizedBox(height: 16),
-
-            // Needs a fix
-            const Text(
-              'Needs a fix',
-              style: TextStyle(
-                fontSize: 13,
-                fontWeight: FontWeight.w600,
-                color: Color(0xFF6B7280),
-              ),
-            ),
-            const SizedBox(height: 12),
-
-            _buildActionItem(
-              icon: PhosphorIconsRegular.pencilSimple,
-              title: 'Details are missing or wrong',
-              desc: 'Like the course code, subject or university. Fix them, then publish again.',
-            ),
-            const SizedBox(height: 14),
-
-            _buildActionItem(
-              icon: PhosphorIconsRegular.scan,
-              title: 'Pages are hard to read',
-              desc: 'Scan blurry or dark pages again, then publish again.',
-            ),
-            const SizedBox(height: 22),
-
-            // Removed
-            const Text(
-              'Removed',
-              style: TextStyle(
-                fontSize: 13,
-                fontWeight: FontWeight.w600,
-                color: Color(0xFF6B7280),
-              ),
-            ),
-            const SizedBox(height: 12),
-
-            _buildActionItem(
-              icon: PhosphorIconsRegular.copyright,
-              title: "Copyright, or it's being sold",
-              desc: "If it's sold, it can't be shared here.",
-            ),
-            const SizedBox(height: 14),
-
-            _buildActionItem(
-              icon: PhosphorIconsRegular.user,
-              title: 'Personal information',
-              desc: "Someone's phone number, address or ID.",
-            ),
-            const SizedBox(height: 14),
-
-            _buildActionItem(
-              icon: PhosphorIconsRegular.prohibit,
-              title: 'Unsafe or offensive',
-              desc: '',
-            ),
-            const SizedBox(height: 14),
-
-            _buildActionItem(
-              icon: PhosphorIconsRegular.files,
-              title: 'Duplicate or spam',
-              desc: 'If it is already on Plix, the first one stays.',
-            ),
-            const SizedBox(height: 14),
-
-            const Text(
-              'A removed resource loses its point.',
-              style: TextStyle(
-                fontSize: 12,
-                color: Color(0xFF888888),
-              ),
+            for (var i = 0; i < openers.length; i++) ...[
+              if (i > 0) const SizedBox(width: PlixSpace.s2),
+              _Slot(person: i < filled ? openers[i] : null, size: PlixSpace.s10),
+            ],
+            const SizedBox(width: PlixSpace.s4),
+            Text('=', style: PlixType.titleLarge.copyWith(color: px.inkMuted)),
+            const SizedBox(width: PlixSpace.s4),
+            AnimatedContainer(
+              duration: PlixMotion.stateChange.duration,
+              curve: PlixMotion.stateChange.curve,
+              width: PlixSpace.s10,
+              height: PlixSpace.s10,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(color: paid ? cs.inverseSurface : px.surface, shape: BoxShape.circle),
+              child: Text('1', style: PlixType.titleMedium.copyWith(color: paid ? cs.onInverseSurface : px.inkMuted)),
             ),
           ],
         ),
       ),
     );
   }
+}
 
-  /// 1. Hero Meter Card with Sequential Animation:
-  /// - Each of the 5 icons lands on the container one after the other
-  /// - Then the "1" token fills up in black with white text!
-  Widget _buildHeroMeter() {
-    final t = _meterAnim.value; // 0.0 -> 1.0
+/// A Tag-corner slot; the Tag that fills it settles in.
+class _Slot extends StatelessWidget {
+  const _Slot({required this.person, required this.size});
 
-    // Stagger thresholds for the 5 slots:
-    // Slot 0: arrives at 0.12
-    // Slot 1: arrives at 0.28
-    // Slot 2: arrives at 0.44
-    // Slot 3: arrives at 0.60
-    // Slot 4: arrives at 0.76
-    // Token paid fills black at 0.88
-    final slotProgress = [
-      ((t - 0.08) / 0.16).clamp(0.0, 1.0),
-      ((t - 0.24) / 0.16).clamp(0.0, 1.0),
-      ((t - 0.40) / 0.16).clamp(0.0, 1.0),
-      ((t - 0.56) / 0.16).clamp(0.0, 1.0),
-      ((t - 0.72) / 0.16).clamp(0.0, 1.0),
-    ];
-    final isPaid = t >= 0.86;
+  final PlixProfile? person;
+  final double size;
 
+  @override
+  Widget build(BuildContext context) {
+    final px = PlixTheme.of(context);
+    final p = person;
+    final reduce = MediaQuery.disableAnimationsOf(context);
     return Container(
-      padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
-        color: const Color(0xFFF7F7F8),
-        borderRadius: BorderRadius.circular(20),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          // The Row: 5 slots = 1 token
-          Row(
-            children: [
-              // 5 Slots
-              ...List.generate(5, (index) {
-                final p = slotProgress[index];
-                final person = _openers[index];
-                return Padding(
-                  padding: const EdgeInsets.only(right: 6),
-                  child: _buildMeterSlot(person, p),
-                );
-              }),
-              const SizedBox(width: 4),
-
-              // = sign
-              const Text(
-                '=',
-                style: TextStyle(
-                  fontSize: 20,
-                  fontWeight: FontWeight.w700,
-                  color: Color(0xFF4A4A4A),
-                ),
+      width: size,
+      height: size,
+      decoration: BoxDecoration(color: px.surface, borderRadius: BorderRadius.circular(PlixRadius.tag(size))),
+      child: p == null
+          ? null
+          : TweenAnimationBuilder<double>(
+              tween: Tween(begin: reduce ? 1 : 0, end: 1),
+              duration: PlixMotion.stickerSettle.duration,
+              curve: PlixMotion.stickerSettle.curve,
+              builder: (context, v, child) => Opacity(
+                opacity: (v * 3).clamp(0.0, 1.0),
+                child: Transform.scale(scale: 0.5 + 0.5 * v, child: child),
               ),
-              const SizedBox(width: 10),
-
-              // "1" Token that fills up in black with text turning white!
-              AnimatedContainer(
-                duration: const Duration(milliseconds: 300),
-                width: 40,
-                height: 40,
-                decoration: BoxDecoration(
-                  color: isPaid ? const Color(0xFF1E1E1E) : Colors.white,
-                  shape: BoxShape.circle,
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.black.withValues(alpha: 0.08),
-                      blurRadius: 4,
-                      offset: const Offset(0, 1),
-                    ),
-                  ],
-                ),
-                alignment: Alignment.center,
-                child: Text(
-                  '1',
-                  style: TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.w800,
-                    color: isPaid ? Colors.white : const Color(0xFF888888),
-                  ),
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 16),
-
-          // Title
-          const Text(
-            '5 people = 1 point',
-            style: TextStyle(
-              fontSize: 20,
-              fontWeight: FontWeight.w800,
-              color: Colors.black,
+              child: PlixTagAvatar(emoji: p.emoji, color: PlixTagColors.byId(p.colorId), handle: p.handle, size: size),
             ),
-          ),
-          const SizedBox(height: 6),
-
-          // Subtitle
-          const Text(
-            'You earn a point when 5 people open something you shared.',
-            style: TextStyle(
-              fontSize: 14,
-              color: Color(0xFF6B7280),
-              height: 1.3,
-            ),
-          ),
-        ],
-      ),
     );
   }
+}
 
-  Widget _buildMeterSlot(PlixProfile person, double progress) {
-    Color bg;
-    switch (person.colorId) {
-      case 'butter':
-        bg = const Color(0xFFFBBF24);
-        break;
-      case 'coral':
-      case 'apricot':
-        bg = const Color(0xFFF87171);
-        break;
-      case 'teal':
-        bg = const Color(0xFF0D9488);
-        break;
-      case 'aqua':
-        bg = const Color(0xFF38BDF8);
-        break;
-      case 'iris':
-        bg = const Color(0xFF818CF8);
-        break;
-      default:
-        bg = const Color(0xFFFBBF24);
-    }
+/// The same Tag twice fills one slot.
+class _OnceFigure extends StatelessWidget {
+  const _OnceFigure();
 
-    final scale = Curves.easeOutBack.transform(progress);
-    final opacity = progress.clamp(0.0, 1.0);
-
-    return Container(
-      width: 40,
-      height: 40,
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(12),
-        boxShadow: const [
-          BoxShadow(
-            color: Color(0x0A000000),
-            blurRadius: 3,
-            offset: Offset(0, 1),
-          ),
-        ],
-      ),
-      child: progress > 0.05
-          ? Transform.scale(
-              scale: scale,
-              child: Opacity(
-                opacity: opacity,
-                child: Container(
-                  decoration: BoxDecoration(
-                    color: bg,
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  alignment: Alignment.center,
-                  child: Text(
-                    person.emoji,
-                    style: const TextStyle(fontSize: 20),
-                  ),
-                ),
-              ),
-            )
-          : const SizedBox.shrink(),
-    );
-  }
-
-  Widget _buildStep1Card() {
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: const Color(0xFFF7F7F8),
-        borderRadius: BorderRadius.circular(18),
-      ),
-      child: Row(
-        children: [
-          // Paper Airplane Art
-          SvgPicture.asset(
-            'assets/images/illustrations/plane.svg',
-            width: 58,
-            height: 58,
-            placeholderBuilder: (_) => const Icon(
-              PhosphorIconsRegular.paperPlaneTilt,
-              size: 40,
-              color: Color(0xFF818CF8),
+  @override
+  Widget build(BuildContext context) {
+    final px = PlixTheme.of(context);
+    Widget tag() => PlixTagAvatar(emoji: '🐝', color: PlixTagColors.butter, handle: '@tolu', size: PlixSpace.s9);
+    Widget slot([Widget? child]) => Container(
+          width: PlixSpace.s9,
+          height: PlixSpace.s9,
+          margin: const EdgeInsets.only(left: PlixSpace.s2),
+          decoration: BoxDecoration(color: px.surface, borderRadius: BorderRadius.circular(PlixRadius.tag(PlixSpace.s9))),
+          child: child,
+        );
+    return ExcludeSemantics(
+      child: FittedBox(
+        fit: BoxFit.scaleDown,
+        child: Row(
+          children: [
+            tag(),
+            const SizedBox(width: PlixSpace.s2),
+            tag(),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: PlixSpace.s3),
+              child: Icon(PhosphorIconsRegular.arrowRight, size: PlixIcon.sm, color: px.inkMuted),
             ),
-          ),
-          const SizedBox(width: 16),
-
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                _buildStepBadge(1),
-                const SizedBox(height: 8),
-                const Text(
-                  'Publish something that helped you',
-                  style: TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w700,
-                    color: Colors.black,
-                  ),
-                ),
-                const SizedBox(height: 4),
-                const Text(
-                  'Notes, past questions or a handout, from your Library.',
-                  style: TextStyle(
-                    fontSize: 12.5,
-                    color: Color(0xFF6B7280),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildStepCard({
-    required int stepNum,
-    required String title,
-    required String desc,
-  }) {
-    return Container(
-      height: 160,
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: const Color(0xFFF7F7F8),
-        borderRadius: BorderRadius.circular(18),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          _buildStepBadge(stepNum),
-          const SizedBox(height: 12),
-          Text(
-            title,
-            style: const TextStyle(
-              fontSize: 14,
-              fontWeight: FontWeight.w700,
-              color: Colors.black,
-            ),
-          ),
-          const SizedBox(height: 4),
-          Text(
-            desc,
-            style: const TextStyle(
-              fontSize: 12.5,
-              color: Color(0xFF6B7280),
-              height: 1.3,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildStepBadge(int n) {
-    return Container(
-      width: 24,
-      height: 24,
-      decoration: const BoxDecoration(
-        color: Color(0xFF1E1E1E),
-        shape: BoxShape.circle,
-      ),
-      alignment: Alignment.center,
-      child: Text(
-        '$n',
-        style: const TextStyle(
-          fontSize: 12,
-          fontWeight: FontWeight.w700,
-          color: Colors.white,
+            slot(tag()),
+            for (var i = 0; i < 4; i++) slot(),
+          ],
         ),
       ),
-    );
-  }
-
-  Widget _buildEachPersonCountsOnceCard() {
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: const Color(0xFFF7F7F8),
-        borderRadius: BorderRadius.circular(18),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          // Illustration: 🐝 🐝 -> 🐝 [ ][ ][ ][ ]
-          Row(
-            children: [
-              _buildMiniAvatarBox('🐝', const Color(0xFFFBBF24)),
-              const SizedBox(width: 4),
-              _buildMiniAvatarBox('🐝', const Color(0xFFFBBF24)),
-              const SizedBox(width: 8),
-              const Icon(
-                PhosphorIconsRegular.arrowRight,
-                size: 16,
-                color: Color(0xFF888888),
-              ),
-              const SizedBox(width: 8),
-              _buildMiniAvatarBox('🐝', const Color(0xFFFBBF24)),
-              const SizedBox(width: 4),
-              _buildMiniEmptyBox(),
-              const SizedBox(width: 4),
-              _buildMiniEmptyBox(),
-              const SizedBox(width: 4),
-              _buildMiniEmptyBox(),
-              const SizedBox(width: 4),
-              _buildMiniEmptyBox(),
-            ],
-          ),
-          const SizedBox(height: 14),
-
-          const Text(
-            'Each person counts once',
-            style: TextStyle(
-              fontSize: 14,
-              fontWeight: FontWeight.w700,
-              color: Colors.black,
-            ),
-          ),
-          const SizedBox(height: 4),
-          const Text(
-            'Opening it again, or on two phones, still counts as one.',
-            style: TextStyle(
-              fontSize: 12.5,
-              color: Color(0xFF6B7280),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildMiniAvatarBox(String emoji, Color bg) {
-    return Container(
-      width: 32,
-      height: 32,
-      decoration: BoxDecoration(
-        color: bg,
-        borderRadius: BorderRadius.circular(8),
-      ),
-      alignment: Alignment.center,
-      child: Text(emoji, style: const TextStyle(fontSize: 16)),
-    );
-  }
-
-  Widget _buildMiniEmptyBox() {
-    return Container(
-      width: 32,
-      height: 32,
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: const Color(0xFFEEEEEE)),
-      ),
-    );
-  }
-
-  Widget _buildDiscRuleCard({
-    required IconData icon,
-    required String title,
-    required String desc,
-  }) {
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: const Color(0xFFF7F7F8),
-        borderRadius: BorderRadius.circular(18),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Container(
-            width: 36,
-            height: 36,
-            decoration: const BoxDecoration(
-              color: Colors.white,
-              shape: BoxShape.circle,
-            ),
-            child: Icon(icon, color: Colors.black, size: 20),
-          ),
-          const SizedBox(height: 12),
-          Text(
-            title,
-            style: const TextStyle(
-              fontSize: 14,
-              fontWeight: FontWeight.w700,
-              color: Colors.black,
-            ),
-          ),
-          const SizedBox(height: 4),
-          Text(
-            desc,
-            style: const TextStyle(
-              fontSize: 12.5,
-              color: Color(0xFF6B7280),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildIllustrationRuleCard({
-    required String assetPath,
-    required String title,
-    required String desc,
-  }) {
-    return Container(
-      height: 200,
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: const Color(0xFFF7F7F8),
-        borderRadius: BorderRadius.circular(18),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          SvgPicture.asset(
-            assetPath,
-            height: 52,
-            placeholderBuilder: (_) => const Icon(
-              PhosphorIconsRegular.file,
-              size: 40,
-              color: Color(0xFF38BDF8),
-            ),
-          ),
-          const SizedBox(height: 12),
-          Text(
-            title,
-            style: const TextStyle(
-              fontSize: 14,
-              fontWeight: FontWeight.w700,
-              color: Colors.black,
-            ),
-          ),
-          const SizedBox(height: 4),
-          Text(
-            desc,
-            style: const TextStyle(
-              fontSize: 12,
-              color: Color(0xFF6B7280),
-              height: 1.3,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildSimpleInfoCard({
-    required String title,
-    required String desc,
-  }) {
-    return Container(
-      height: 110,
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: const Color(0xFFF7F7F8),
-        borderRadius: BorderRadius.circular(18),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            title,
-            style: const TextStyle(
-              fontSize: 14,
-              fontWeight: FontWeight.w700,
-              color: Colors.black,
-            ),
-          ),
-          const SizedBox(height: 6),
-          Text(
-            desc,
-            style: const TextStyle(
-              fontSize: 12.5,
-              color: Color(0xFF6B7280),
-              height: 1.3,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildActionItem({
-    required IconData icon,
-    required String title,
-    required String desc,
-  }) {
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Container(
-          width: 38,
-          height: 38,
-          decoration: const BoxDecoration(
-            color: Color(0xFFF7F7F8),
-            shape: BoxShape.circle,
-          ),
-          child: Icon(icon, size: 20, color: Colors.black),
-        ),
-        const SizedBox(width: 14),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                title,
-                style: const TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w700,
-                  color: Colors.black,
-                ),
-              ),
-              if (desc.isNotEmpty) ...[
-                const SizedBox(height: 2),
-                Text(
-                  desc,
-                  style: const TextStyle(
-                    fontSize: 12.5,
-                    color: Color(0xFF6B7280),
-                    height: 1.3,
-                  ),
-                ),
-              ],
-            ],
-          ),
-        ),
-      ],
     );
   }
 }

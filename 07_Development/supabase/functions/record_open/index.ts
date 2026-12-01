@@ -14,6 +14,10 @@ import { createR2SignedDownloadUrl } from "../_shared/r2.ts";
 export interface OpenRequest {
   resource_id: string;
   install_id: string; // anonymous install ID (PRD §6 Privacy), sent by guests and members
+  // 2026-12-01 points live patch: false = only record the open, no download link.
+  // The app still downloads through the live get_resource_url RPC and calls this
+  // once per resource just to count the opener. Defaults to true (sign a link).
+  sign?: boolean;
 }
 
 export interface OpenResponse {
@@ -21,6 +25,7 @@ export interface OpenResponse {
   url?: string; // signed R2 S3 URL, LIMITS.signedUrlSeconds
   size_bytes?: number; // shown before download (FR-EXP-04)
   counted?: boolean;
+  reason?: string; // why an open didn't count: self | repeat | farm_check (debugging only, never shown)
   error?: "unavailable"; // "This resource is no longer available."
 }
 
@@ -35,10 +40,12 @@ Deno.serve(async (req) => {
   const checked = validate<OpenRequest>(body, {
     resource_id: v.uuid(),
     install_id: v.uuid(),
+    sign: v.optional(v.bool()),
   });
   if (!checked.ok) return fail("bad_request", 400, checked.errors);
 
   const { resource_id, install_id } = checked.value;
+  const sign = checked.value.sign !== false;
   const service = serviceClient();
 
   // 1. Verify resource exists, is live, and has permission granted.
@@ -61,17 +68,25 @@ Deno.serve(async (req) => {
 
   // 2. Record the open and trigger point award calculation on 5th distinct opener
   let counted = false;
+  let reason: string | undefined;
   try {
     const { data: rpcData, error: rpcError } = await service.rpc("svc_record_open", {
       p_resource: resource_id,
       p_profile: user?.id ?? null,
       p_install: install_id,
     });
+    if (rpcError) console.error("svc_record_open rpc error:", rpcError.message);
     if (!rpcError && rpcData) {
-      counted = Boolean((rpcData as Record<string, unknown>).counted);
+      const r = rpcData as Record<string, unknown>;
+      counted = Boolean(r.counted);
+      if (typeof r.reason === "string") reason = r.reason;
     }
   } catch (err) {
     console.error("svc_record_open error:", err);
+  }
+
+  if (!sign) {
+    return json({ ok: true, counted, reason } satisfies OpenResponse);
   }
 
   // 3. Generate Cloudflare R2 short-lived signed download link (default 300s = 5m)

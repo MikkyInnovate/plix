@@ -79,16 +79,21 @@ class PlixErrorBanner extends StatelessWidget {
 class PlixPromptCard extends StatelessWidget {
   const PlixPromptCard({
     super.key,
-    required this.art,
+    this.art,
+    this.leading,
     required this.title,
     required this.actionLabel,
     required this.onAction,
     this.body,
     this.onDismiss,
-  });
+  }) : assert((art == null) != (leading == null), 'PlixPromptCard takes art or leading, not both');
 
   /// 05b id, e.g. 's10-backup-offer', 's30-finish-picks', 's50-guest', 's60-guest-card'.
-  final String art;
+  final String? art;
+
+  /// v0.2.9: in place of [art], a glyph for a system prompt that has no 05b drawing (e.g. S30's copied-video card,
+  /// a play-circle). Drawn at its own size at the top of the art column, level with the title.
+  final Widget? leading;
 
   /// From the copy deck, e.g. "Finish your picks to see better matches."
   final String title;
@@ -116,7 +121,10 @@ class PlixPromptCard extends StatelessWidget {
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            plixArt(context, art, size: PlixC.promptCardArtSize),
+            if (art != null)
+              plixArt(context, art!, size: PlixC.promptCardArtSize)
+            else
+              ExcludeSemantics(child: leading),
             const SizedBox(width: PlixC.promptCardGap),
             Expanded(
               child: Column(

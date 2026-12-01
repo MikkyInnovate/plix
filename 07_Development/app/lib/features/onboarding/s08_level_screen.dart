@@ -1,14 +1,18 @@
 import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:plix_design_system/plix_design_system.dart';
 
 import '../../core/session.dart';
+import '../../router/routes.dart';
+import 'onboarding_frame.dart';
 
-/// S08 · What level are you?
-/// The interactive circular arc dial (Level vs Part) with "Mine's different" fallback.
+/// S08 · What level are you? A drag dial (Mikky 2026-11-09; idea from Pinterest pin 112097478221225231, creator not
+/// confirmed): a pale band on the right, the values inside it and a round handle that spins them, or a typed answer.
 class S08LevelScreen extends StatefulWidget {
   const S08LevelScreen({super.key, required this.session, this.isEdit = false});
 
@@ -20,540 +24,437 @@ class S08LevelScreen extends StatefulWidget {
 }
 
 class _S08LevelScreenState extends State<S08LevelScreen> {
-  String _scheme = 'part'; // 'level' | 'part'
-  int _selectedIndex = 2; // Default to middle index (Part 3 / 300)
-  bool _isCustom = false;
-  final TextEditingController _customController = TextEditingController();
+  static const _parts = ['Part 1', 'Part 2', 'Part 3', 'Part 4', 'Part 5', '6+'];
+  static const _levels = ['100', '200', '300', '400', '500', '600+'];
 
-  static const List<String> _parts = ['Part 1', 'Part 2', 'Part 3', 'Part 4', 'Part 5', '6+'];
-  static const List<String> _levels = ['100', '200', '300', '400', '500', '600+'];
+  /// An untouched dial rests on the third value, with room to spin both ways.
+  static const _middle = 2;
 
-  List<String> get _currentLabels => _scheme == 'part' ? _parts : _levels;
+  bool _part = false;
+  int _index = _middle;
+  bool _touched = false;
+  bool _typing = false;
+  final TextEditingController _typed = TextEditingController();
 
   @override
   void initState() {
     super.initState();
-    final saved = widget.session.chosenLevel;
+    if (!widget.isEdit) widget.session.setOnboardingStep('S08');
+    // OAU's documents name its years as Parts; everywhere else the capsule opens on Level.
+    _part = widget.session.chosenUniversity.startsWith('Obafemi Awolowo University');
+    if (!widget.isEdit) return;
+    final saved = widget.session.chosenLevel.trim();
+    if (saved.isEmpty) return;
     if (saved.startsWith('Part ')) {
-      _scheme = 'part';
-      final idx = _parts.indexOf(saved);
-      _selectedIndex = idx != -1 ? idx : 2;
-    } else if (saved.endsWith('00') || saved.endsWith('00+')) {
-      _scheme = 'level';
-      final idx = _levels.indexOf(saved);
-      _selectedIndex = idx != -1 ? idx : 2;
-    } else if (saved.isNotEmpty) {
-      _isCustom = true;
-      _customController.text = saved;
+      final i = saved == 'Part 6+' ? 5 : _parts.indexOf(saved);
+      if (i >= 0) {
+        _part = true;
+        _index = i;
+        _touched = true;
+        return;
+      }
+    }
+    final m = RegExp(r'^(\d00)\+?( level)?$', caseSensitive: false).firstMatch(saved);
+    final i = m == null ? -1 : _levels.indexWhere((l) => l.startsWith(m.group(1)!));
+    if (i >= 0) {
+      _part = false;
+      _index = i;
+      _touched = true;
+    } else {
+      _typing = true;
+      _typed.text = saved;
     }
   }
 
   @override
   void dispose() {
-    _customController.dispose();
+    _typed.dispose();
     super.dispose();
   }
 
-  void _onSave() {
-    String value;
-    if (_isCustom) {
-      value = _customController.text.trim();
-      if (value.isEmpty) value = 'Part 3';
-    } else {
-      value = _currentLabels[_selectedIndex];
-    }
+  String get _label => _part ? (_index == 5 ? 'Part 6+' : _parts[_index]) : '${_levels[_index]} level';
 
-    widget.session.setChosenLevel(value);
-    context.pop();
+  bool get _ready => _typing ? _typed.text.trim().isNotEmpty : _touched;
+
+  void _done({required bool answered}) {
+    final s = widget.session;
+    if (answered) s.setChosenLevel(_typing ? _typed.text.trim() : _label);
+    if (widget.isEdit) return context.pop();
+    context.push(R.s08b); // next: Which semester? (S08b finishes onboarding)
   }
 
   @override
   Widget build(BuildContext context) {
     final px = PlixTheme.of(context);
-
-    return Scaffold(
-      backgroundColor: px.ground,
-      body: SafeArea(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
+    final spec = PlixMotion.of(PlixMotion.stateChange, reduce: MediaQuery.disableAnimationsOf(context));
+    return OnboardingFrame(
+      title: 'What level are you?',
+      lede: 'Drag to yours. We’ll show its notes first.',
+      isEdit: widget.isEdit,
+      backTo: R.s04,
+      scrolls: false,
+      onSkip: () => _done(answered: false),
+      onContinue: _ready ? () => _done(answered: true) : null,
+      children: [
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Top App Bar
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-              child: Row(
-                children: [
-                  IconButton(
-                    icon: Icon(PhosphorIconsRegular.arrowLeft, color: px.ink),
-                    onPressed: () => context.pop(),
-                  ),
-                  const SizedBox(width: 4),
-                  Text(
-                    'Interests',
-                    style: PlixType.titleMedium.copyWith(color: px.ink, fontWeight: FontWeight.w700),
-                  ),
-                ],
+              padding: const EdgeInsets.fromLTRB(PlixSpace.insetScreen, PlixSpace.s6, PlixSpace.insetScreen, 0),
+              child: SizedBox(
+                width: PlixSpace.s14 * 2 + PlixSpace.s2,
+                child: PlixSegmented<bool>(
+                  segments: const [PlixSegment(value: false, label: 'Level'), PlixSegment(value: true, label: 'Part')],
+                  selected: _part,
+                  onChanged: (v) => setState(() => _part = v),
+                ),
               ),
             ),
-
-            // Header
-            Padding(
-              padding: const EdgeInsets.fromLTRB(20, 8, 20, 4),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    'What level are you?',
-                    style: PlixType.headlineLarge.copyWith(
-                      color: px.ink,
-                      fontWeight: FontWeight.w800,
-                      fontSize: 28,
-                    ),
-                  ),
-                  const SizedBox(height: 6),
-                  Text(
-                    'Drag to yours. We’ll show its notes first.',
-                    style: PlixType.bodyMedium.copyWith(color: px.inkMuted, fontSize: 14),
-                  ),
-                  const SizedBox(height: 16),
-
-                  // Segmented Switch [ Level | Part ]
-                  Container(
-                    height: 48,
-                    width: 176,
-                    padding: const EdgeInsets.all(4),
-                    decoration: BoxDecoration(
-                      color: const Color(0xFFF2F2F6),
-                      borderRadius: BorderRadius.circular(24),
-                    ),
-                    child: Row(
-                      children: [
-                        _buildSegmentOption('Level', 'level', px),
-                        _buildSegmentOption('Part', 'part', px),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-            ),
-
-            // Main Stage: Dial or Custom Input
             Expanded(
-              child: _isCustom
-                  ? _buildCustomInput(px)
-                  : _ArcDialStage(
-                      labels: _currentLabels,
-                      selectedIndex: _selectedIndex,
-                      onChanged: (idx) {
-                        if (idx != _selectedIndex) {
-                          HapticFeedback.selectionClick();
-                          setState(() => _selectedIndex = idx);
-                        }
-                      },
-                    ),
-            ),
-
-            // Bottom Bar: "Mine's different" & "Save" button
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  TextButton(
-                    onPressed: () {
-                      setState(() => _isCustom = !_isCustom);
-                    },
-                    child: Text(
-                      _isCustom ? 'Use the dial' : 'Mine’s different',
-                      style: TextStyle(
-                        color: px.inkMuted,
-                        fontSize: 14,
-                        fontWeight: FontWeight.w600,
+              child: AnimatedSwitcher(
+                duration: spec.duration,
+                switchInCurve: spec.curve,
+                switchOutCurve: spec.curve,
+                child: _typing
+                    ? Align(
+                        key: const ValueKey('typed'),
+                        alignment: Alignment.topLeft,
+                        child: Padding(
+                          padding: const EdgeInsets.fromLTRB(PlixSpace.insetScreen, PlixSpace.s8, PlixSpace.insetScreen, 0),
+                          child: TextField(
+                            controller: _typed,
+                            autofocus: true,
+                            maxLength: 24,
+                            onChanged: (_) => setState(() {}),
+                            decoration: const InputDecoration(labelText: 'Your level', hintText: 'For example, HND 1', counterText: ''),
+                          ),
+                        ),
+                      )
+                    : ChoiceDial(
+                        key: const ValueKey('dial'),
+                        labels: _part ? _parts : _levels,
+                        index: _index,
+                        touched: _touched,
+                        valueText: _label,
+                        onPick: (i) => setState(() {
+                          _index = i;
+                          _touched = true;
+                        }),
                       ),
-                    ),
-                  ),
-                  ElevatedButton(
-                    onPressed: _onSave,
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: px.primary,
-                      foregroundColor: Colors.white,
-                      elevation: 0,
-                      padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 14),
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(PlixRadius.full)),
-                    ),
-                    child: const Text(
-                      'Save',
-                      style: TextStyle(fontWeight: FontWeight.w700, fontSize: 15),
-                    ),
-                  ),
-                ],
               ),
+            ),
+            TextButton(
+              onPressed: () => setState(() => _typing = !_typing),
+              style: TextButton.styleFrom(
+                foregroundColor: px.inkMuted,
+                overlayColor: Colors.transparent,
+                padding: const EdgeInsets.symmetric(horizontal: PlixSpace.insetScreen),
+              ),
+              child: Text(_typing ? 'Use the dial' : 'Mine’s different'),
             ),
           ],
         ),
-      ),
-    );
-  }
-
-  Widget _buildSegmentOption(String title, String value, PlixThemeData px) {
-    final isSelected = _scheme == value;
-    return Expanded(
-      child: GestureDetector(
-        onTap: () {
-          if (_scheme != value) {
-            HapticFeedback.lightImpact();
-            setState(() => _scheme = value);
-          }
-        },
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 180),
-          decoration: BoxDecoration(
-            color: isSelected ? const Color(0xFF1C1B1F) : Colors.transparent,
-            borderRadius: BorderRadius.circular(20),
-            boxShadow: isSelected
-                ? [
-                    BoxShadow(
-                      color: Colors.black.withValues(alpha: 0.12),
-                      blurRadius: 4,
-                      offset: const Offset(0, 1),
-                    ),
-                  ]
-                : null,
-          ),
-          alignment: Alignment.center,
-          child: Text(
-            title,
-            style: TextStyle(
-              fontSize: 14,
-              fontWeight: isSelected ? FontWeight.w700 : FontWeight.w600,
-              color: isSelected ? Colors.white : const Color(0xFF1C1B1F),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildCustomInput(PlixThemeData px) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            'Your level',
-            style: PlixType.titleSmall.copyWith(color: px.ink, fontWeight: FontWeight.w600),
-          ),
-          const SizedBox(height: 8),
-          SizedBox(
-            width: 220,
-            child: TextField(
-              controller: _customController,
-              autofocus: true,
-              textAlign: TextAlign.start,
-              style: PlixType.titleMedium.copyWith(color: px.ink, fontWeight: FontWeight.w600),
-              decoration: InputDecoration(
-                hintText: 'For example, HND 1',
-                hintStyle: PlixType.bodyMedium.copyWith(color: px.inkMuted),
-                filled: true,
-                fillColor: px.cardBg,
-                contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(12),
-                  borderSide: BorderSide(color: px.hairline, width: 1.2),
-                ),
-                enabledBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(12),
-                  borderSide: BorderSide(color: px.hairline, width: 1.2),
-                ),
-                focusedBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(12),
-                  borderSide: BorderSide(color: px.ink, width: 1.4),
-                ),
-              ),
-            ),
-          ),
-        ],
-      ),
+      ],
     );
   }
 }
 
-/// The circular arc dial widget
-class _ArcDialStage extends StatefulWidget {
-  const _ArcDialStage({
-    required this.labels,
-    required this.selectedIndex,
-    required this.onChanged,
-  });
+/// The S08 dial, shared with S08b's semester question (Mikky, 2026-12-01: "something like this").
+/// dial.js: dragging spins the list 1:1 with the thumb; on release it carries its momentum and springs onto the nearest
+/// value. The handle rides the band while it's held and springs home. Everything can be grabbed mid-spin.
+class ChoiceDial extends StatefulWidget {
+  const ChoiceDial({super.key, required this.labels, required this.index, required this.touched, required this.valueText, required this.onPick});
 
   final List<String> labels;
-  final int selectedIndex;
-  final ValueChanged<int> onChanged;
+  final int index;
+  final bool touched;
+  final String valueText;
+  final ValueChanged<int> onPick;
 
   @override
-  State<_ArcDialStage> createState() => _ArcDialStageState();
+  State<ChoiceDial> createState() => _DialState();
 }
 
-class _ArcDialStageState extends State<_ArcDialStage> with SingleTickerProviderStateMixin {
-  late AnimationController _springController;
-  late Animation<double> _springAnim;
-  double _currentValue = 2.0;
-  double _handleAngle = 0.0;
-  double _dragStartY = 0.0;
-  double _dragStartValue = 2.0;
+class _DialState extends State<ChoiceDial> with SingleTickerProviderStateMixin {
+  late final Ticker _ticker;
+  Duration _last = Duration.zero;
+
+  // The list: x is the value sitting at the middle of the arc. The handle: its angle along the band, 0 at home.
+  double _x = 0, _xv = 0, _xg = 0;
+  double _h = 0, _hv = 0;
+  bool _drag = false, _onHandle = false, _moved = false, _wasSpinning = false;
+  double _y1 = 0, _pos0 = 0, _hOff = 0;
+  int _shown = 0;
+
+  double _bigR = 1, _cx = 0, _cy = 0, _r = 1, _half = 1, _step = 0.3;
+
+  bool get _reduce => MediaQuery.disableAnimationsOf(context);
 
   @override
   void initState() {
     super.initState();
-    _currentValue = widget.selectedIndex.toDouble();
-    _springController = AnimationController(vsync: this, duration: const Duration(milliseconds: 320));
+    _ticker = createTicker(_tick);
+    _x = _xg = widget.index.toDouble();
+    _shown = widget.index;
   }
 
   @override
-  void didUpdateWidget(_ArcDialStage oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    if (widget.selectedIndex != oldWidget.selectedIndex && !_springController.isAnimating) {
-      _animateTo(widget.selectedIndex.toDouble());
+  void didUpdateWidget(ChoiceDial old) {
+    super.didUpdateWidget(old);
+    if (old.labels.first != widget.labels.first && !_reduce) {
+      _xv += 1.6; // Level / Part: the dial gives one small turn and settles back
+      _wake();
     }
   }
 
   @override
   void dispose() {
-    _springController.dispose();
+    _ticker.dispose();
     super.dispose();
   }
 
-  void _animateTo(double target) {
-    final startVal = _currentValue;
-    final startAngle = _handleAngle;
-
-    _springAnim = Tween<double>(begin: 0.0, end: 1.0).animate(
-      CurvedAnimation(parent: _springController, curve: Curves.easeOutBack),
-    )..addListener(() {
-        final t = _springAnim.value;
-        setState(() {
-          _currentValue = startVal + (target - startVal) * t;
-          _handleAngle = startAngle * (1.0 - t);
-        });
-      });
-    _springController.forward(from: 0);
-  }
-
-  void _onPanStart(DragStartDetails details) {
-    _springController.stop();
-    _dragStartY = details.localPosition.dy;
-    _dragStartValue = _currentValue;
-  }
-
-  void _onPanUpdate(DragUpdateDetails details) {
-    final dy = details.localPosition.dy - _dragStartY;
-    // Step sensitivity: dragging downwards brings upper items down
-    final deltaIndex = -dy / 60.0;
-    final newValue = (_dragStartValue + deltaIndex).clamp(0.0, (widget.labels.length - 1).toDouble());
-
-    // Knot rides inside the dial track alongside the drag
-    // Moving finger down (dy > 0) moves the knot down (angle > 0)
-    // Moving finger up (dy < 0) moves the knot up (angle < 0)
-    final angle = (dy / 280.0 * 0.72).clamp(-0.55, 0.55);
-
-    setState(() {
-      _currentValue = newValue;
-      _handleAngle = angle;
-    });
-
-    final rounded = newValue.round();
-    if (rounded != widget.selectedIndex) {
-      HapticFeedback.selectionClick();
-      widget.onChanged(rounded);
+  void _wake() {
+    if (!_ticker.isActive) {
+      _last = Duration.zero;
+      _ticker.start();
     }
   }
 
-  void _onPanEnd(DragEndDetails details) {
-    final vy = details.velocity.pixelsPerSecond.dy;
-    final fling = (-vy / 650.0).clamp(-2.0, 2.0);
-    final targetVal = (_currentValue + fling).round().clamp(0, widget.labels.length - 1);
-    _animateTo(targetVal.toDouble());
-    widget.onChanged(targetVal);
+  bool get _settledX => (_x - _xg).abs() < 0.001 && _xv.abs() < 0.02;
+  bool get _settledH => _h.abs() < 0.001 && _hv.abs() < 0.02;
+
+  void _tick(Duration now) {
+    final double dt = ((now - _last).inMicroseconds / 1e6).clamp(0.0, 0.05);
+    _last = now;
+    const a = PlixMotion.navLensTrail, b = PlixMotion.navLensLead;
+    final n = math.max(1, (dt * 240).ceil());
+    final h = dt / n;
+    for (var i = 0; i < n; i++) {
+      if (!_drag) {
+        _xv += (-a.stiffness * (_x - _xg) - a.damping * _xv) * h;
+        _x += _xv * h;
+      }
+      if (!(_drag && _onHandle)) {
+        _hv += (-b.stiffness * _h - b.damping * _hv) * h;
+        _h += _hv * h;
+      }
+    }
+    if (!_drag && _settledX) {
+      _x = _xg;
+      _xv = 0;
+    }
+    if (!(_drag && _onHandle) && _settledH) _h = _hv = 0;
+    _paint();
+    if (!_drag && _settledX && _settledH) _ticker.stop();
+  }
+
+  void _paint() {
+    final r = _x.round().clamp(0, widget.labels.length - 1);
+    if (r != _shown) {
+      _shown = r;
+      HapticFeedback.selectionClick();
+    }
+    setState(() {});
+  }
+
+  double _rim(double dy) => math.asin(((dy - _cy) / _bigR).clamp(-1.0, 1.0));
+
+  double _rubber(double x) {
+    final end = widget.labels.length - 1.0;
+    return x < 0 ? x * 0.35 : (x > end ? end + (x - end) * 0.35 : x);
+  }
+
+  void _spinTo(int i, [double? v]) {
+    final t = i.clamp(0, widget.labels.length - 1);
+    _xg = t.toDouble();
+    if (_reduce) {
+      _x = _xg;
+      _xv = _h = _hv = 0;
+      _paint();
+    } else {
+      if (v != null) _xv = v;
+      _wake();
+    }
+    widget.onPick(t);
+  }
+
+  void _down(DragDownDetails d) {
+    _wasSpinning = !_settledX || !_settledH;
+    _drag = true;
+    _moved = false;
+    _xv = 0; // a grab mid-spin holds the list where it is
+    final hx = _cx + _bigR * math.cos(_h), hy = _cy + _bigR * math.sin(_h);
+    _onHandle = (d.localPosition - Offset(hx, hy)).distance < PlixSpace.s10;
+    if (_onHandle) _hv = 0;
+  }
+
+  void _update(DragUpdateDetails d) {
+    final y = d.localPosition.dy;
+    if (!_moved) {
+      _moved = true;
+      _y1 = y;
+      _pos0 = _x;
+      _hOff = _h - _rim(y);
+    }
+    final raw = _pos0 - (y - _y1) / (_step * _bigR);
+    if (_reduce) {
+      final r = raw.round().clamp(0, widget.labels.length - 1);
+      if (r != _x.round()) _spinTo(r);
+      return;
+    }
+    _x = _xg = _rubber(raw);
+    if (_onHandle) _h = (_rim(y) + _hOff).clamp(-_half, _half);
+    _paint();
+    final r = _x.round().clamp(0, widget.labels.length - 1);
+    if (r != widget.index || !widget.touched) widget.onPick(r);
+  }
+
+  void _end(double velocity) {
+    _drag = false;
+    _onHandle = false;
+    if (!_moved) return _wake();
+    if (_reduce) return;
+    final v = (-velocity / (_step * _bigR)).clamp(-24.0, 24.0);
+    _spinTo((_x + v * 0.16).round(), v);
+  }
+
+  void _tapUp(TapUpDetails d) {
+    _drag = false;
+    _onHandle = false;
+    if (_wasSpinning) return _wake();
+    // A tap on a value spins to it; on the current value or the handle it says "this one".
+    for (var i = 0; i < widget.labels.length; i++) {
+      final a = (i - _x) * _step;
+      final y = _cy + _r * math.sin(a);
+      if ((d.localPosition.dy - y).abs() < PlixSpace.s8 && d.localPosition.dx < _cx + _r * math.cos(a)) return _spinTo(i);
+    }
+    widget.onPick(_shown);
+    _wake();
   }
 
   @override
   Widget build(BuildContext context) {
-    final dark = Theme.of(context).brightness == Brightness.dark;
-
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final w = constraints.maxWidth;
-        final h = constraints.maxHeight;
-
-        // Dial geometry:
-        // Expanded inverted C dial ')' that stretches toward the top toggle and bottom text
-        // Apex is at (w - 42), where the knob sits on the right.
-        final apexX = w - 42.0;
-        final centerY = h * 0.48;
-        // Larger radius (300dp) and wider stroke for an expansive, tactile dial
-        const radius = 300.0;
-        final centerX = apexX - radius;
-        const strokeWidth = 52.0;
-
-        return GestureDetector(
-          onPanStart: _onPanStart,
-          onPanUpdate: _onPanUpdate,
-          onPanEnd: _onPanEnd,
-          behavior: HitTestBehavior.opaque,
-          child: Stack(
-            children: [
-              // Arc track on the right (inverted C: ')')
-              CustomPaint(
-                size: Size(w, h),
-                painter: _ArcTrackPainter(
-                  centerX: centerX,
-                  centerY: centerY,
-                  radius: radius,
-                  strokeWidth: strokeWidth,
-                  color: dark ? const Color(0xFF2C2C2E) : const Color(0xFFF2F2F6),
-                ),
-              ),
-
-              // Labels on the left of the dial with clear padding
-              for (int i = 0; i < widget.labels.length; i++)
-                _buildDialItem(i, centerX, centerY, radius, dark),
-
-              // Draggable Handle / Knob moving inside the dial track
-              _buildHandle(centerX, centerY, radius),
-            ],
-          ),
-        );
-      },
-    );
-  }
-
-  Widget _buildDialItem(int i, double cx, double cy, double r, bool dark) {
-    final diff = i - _currentValue;
-    // Step angle along the arc: 0.25 radians (~14.3 degrees) per item
-    // Angle 0 is at the apex on the right. Negative angle is up, positive angle is down.
-    final angle = diff * 0.25;
-
-    // Track Y position at this angle
-    final trackY = cy + r * math.sin(angle);
-
-    // Padding between text and dial:
-    // Inner edge of track at this angle (strokeWidth = 52 -> radius - 26)
-    final innerX = cx + (r - 26.0) * math.cos(angle);
-    // Clear 22dp padding between text and dial track
-    final textRight = innerX - 22.0;
-    const textWidth = 200.0;
-    final left = textRight - textWidth;
-    final top = trackY - 24.0;
-
-    // Smooth Gaussian scale and opacity matching prototype dial.js:
-    final d2 = diff * diff;
-    final scale = (0.58 + 0.42 * math.exp(-1.4 * d2)).clamp(0.55, 1.05);
-    final opacity = (1.0 - (diff.abs() * 0.26)).clamp(0.25, 1.0);
-    final activeColor = dark ? Colors.white : const Color(0xFF1C1B1F);
-    const inactiveColor = Color(0xFF8E8E93);
-    final textColor = Color.lerp(inactiveColor, activeColor, (1.0 - diff.abs() * 1.5).clamp(0.0, 1.0))!;
-
-    return Positioned(
-      left: left,
-      top: top,
-      child: GestureDetector(
-        onTap: () {
-          final kick = (i - _currentValue).clamp(-1.0, 1.0) * 0.16;
-          _handleAngle = kick;
-          _animateTo(i.toDouble());
-          widget.onChanged(i);
-        },
-        child: Container(
-          width: textWidth,
-          alignment: Alignment.centerRight,
-          child: Opacity(
-            opacity: opacity,
-            child: Transform.scale(
-              scale: scale,
-              child: Text(
-                widget.labels[i],
-                textAlign: TextAlign.right,
-                style: TextStyle(
-                  fontSize: 32,
-                  fontWeight: diff.abs() < 0.45 ? FontWeight.w800 : FontWeight.w600,
-                  color: textColor,
+    final px = PlixTheme.of(context);
+    final cs = Theme.of(context).colorScheme;
+    return LayoutBuilder(builder: (context, box) {
+      const double band = PlixSpace.s13;
+      final double w = box.maxWidth, hgt = math.min<double>(box.maxHeight, PlixSpace.s14 * 6);
+      final double apexX = w - PlixSpace.insetScreen - band / 2;
+      final double hh = hgt / 2 - band / 2;
+      final double bow = math.min<double>(w * 0.38, PlixSpace.s14 * 2);
+      _bigR = (hh * hh + bow * bow) / (2 * bow);
+      _cx = apexX - _bigR;
+      _cy = hgt / 2;
+      _r = _bigR - band / 2 - PlixSpace.s5;
+      _half = math.asin((hh / _bigR).clamp(0.0, 1.0));
+      _step = math.min<double>(PlixSpace.s14 * 1.1, hgt / 5.4) / _bigR;
+      final double hx = _cx + _bigR * math.cos(_h), hy = _cy + _bigR * math.sin(_h);
+      const double handle = PlixSpace.s12;
+      return Center(
+        child: SizedBox(
+          width: w,
+          height: hgt,
+          child: Semantics(
+            slider: true,
+            label: 'Your level',
+            value: widget.valueText,
+            increasedValue: widget.valueText,
+            decreasedValue: widget.valueText,
+            onIncrease: () => _spinTo(_shown + 1),
+            onDecrease: () => _spinTo(_shown - 1),
+            excludeSemantics: true,
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTapUp: _tapUp,
+              onVerticalDragDown: _down,
+              onVerticalDragUpdate: _update,
+              onVerticalDragEnd: (d) => _end(d.primaryVelocity ?? 0),
+              onVerticalDragCancel: () {
+                _drag = false;
+                _wake();
+              },
+              child: ClipRect(
+                child: CustomPaint(
+                  painter: _BandPainter(center: Offset(_cx, _cy), radius: _bigR, half: _half, width: band, color: px.surfaceContainerLow),
+                  child: Stack(
+                    children: [
+                      for (var i = 0; i < widget.labels.length; i++)
+                        () {
+                          final double d = i - _x, a = d * _step;
+                          final double s = 0.52 + 0.48 * math.exp(-1.6 * d * d);
+                          final bool cur = i == _shown;
+                          return Positioned(
+                            right: w - (_cx + _r * math.cos(a)),
+                            top: _cy + _r * math.sin(a) - PlixSpace.s8,
+                            height: PlixSpace.s11,
+                            child: Opacity(
+                              opacity: (1 - 0.27 * d.abs()).clamp(0.0, 1.0),
+                              child: Transform.scale(
+                                scale: s,
+                                alignment: Alignment.centerRight,
+                                child: Center(
+                                  child: AnimatedDefaultTextStyle(
+                                    duration: PlixMotion.stateChange.duration,
+                                    curve: PlixMotion.stateChange.curve,
+                                    // The middle value waits in grey until the student has touched the dial.
+                                    style: PlixType.displaySmall.copyWith(
+                                      color: cur && !widget.touched ? px.inkMuted : px.ink,
+                                      fontFeatures: PlixType.tabular,
+                                    ),
+                                    child: Text(widget.labels[i], maxLines: 1),
+                                  ),
+                                ),
+                              ),
+                            ),
+                          );
+                        }(),
+                      Positioned(
+                        left: hx - handle / 2,
+                        top: hy - handle / 2,
+                        child: Container(
+                          width: handle,
+                          height: handle,
+                          alignment: Alignment.center,
+                          decoration: BoxDecoration(color: cs.inverseSurface, shape: BoxShape.circle),
+                          child: Icon(PhosphorIconsRegular.dotsSixVertical, size: PlixIcon.md, color: cs.onInverseSurface),
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ),
           ),
         ),
-      ),
-    );
-  }
-
-  Widget _buildHandle(double cx, double cy, double r) {
-    // Coordinates of the knob riding inside the curved dial track
-    final hx = cx + r * math.cos(_handleAngle);
-    final hy = cy + r * math.sin(_handleAngle);
-
-    return Positioned(
-      left: hx - 26,
-      top: hy - 26,
-      child: Container(
-        width: 52,
-        height: 52,
-        decoration: BoxDecoration(
-          color: const Color(0xFF1C1B1F),
-          shape: BoxShape.circle,
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withValues(alpha: 0.22),
-              blurRadius: 8,
-              offset: const Offset(0, 3),
-            ),
-          ],
-        ),
-        alignment: Alignment.center,
-        child: const Icon(
-          PhosphorIconsRegular.dotsSixVertical,
-          color: Colors.white,
-          size: 22,
-        ),
-      ),
-    );
+      );
+    });
   }
 }
 
-class _ArcTrackPainter extends CustomPainter {
-  const _ArcTrackPainter({
-    required this.centerX,
-    required this.centerY,
-    required this.radius,
-    required this.strokeWidth,
-    required this.color,
-  });
+class _BandPainter extends CustomPainter {
+  const _BandPainter({required this.center, required this.radius, required this.half, required this.width, required this.color});
 
-  final double centerX;
-  final double centerY;
+  final Offset center;
   final double radius;
-  final double strokeWidth;
+  final double half;
+  final double width;
   final Color color;
 
   @override
   void paint(Canvas canvas, Size size) {
-    final paint = Paint()
-      ..color = color
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = strokeWidth
-      ..strokeCap = StrokeCap.round;
-
-    final rect = Rect.fromCircle(center: Offset(centerX, centerY), radius: radius);
-    // Inverted C: ')' stretching towards the top toggle and bottom text
-    // Sweep symmetrically from -0.92 to +0.92 radians (~52.7 deg each way, 105 deg total)
-    canvas.drawArc(rect, -0.92, 1.84, false, paint);
+    canvas.drawArc(
+      Rect.fromCircle(center: center, radius: radius),
+      -half,
+      half * 2,
+      false,
+      Paint()
+        ..color = color
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = width
+        ..strokeCap = StrokeCap.round,
+    );
   }
 
   @override
-  bool shouldRepaint(covariant _ArcTrackPainter oldDelegate) =>
-      oldDelegate.centerX != centerX ||
-      oldDelegate.centerY != centerY ||
-      oldDelegate.radius != radius ||
-      oldDelegate.strokeWidth != strokeWidth ||
-      oldDelegate.color != color;
+  bool shouldRepaint(_BandPainter old) => old.center != center || old.radius != radius || old.half != half || old.color != color;
 }
-

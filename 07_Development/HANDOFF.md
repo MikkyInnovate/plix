@@ -97,3 +97,34 @@ Plus approval of the install commands in `Technical_Setup.md` §5.
 
 ## Merge request (PM)
 - `hub/hub.config.json`: add `07_Development/Feature_Checklist.md`.
+
+---
+
+# Update 2026-12-01: Send to a handle, live patch (PREPARED, NOT APPLIED, NOT DEPLOYED)
+
+## Delivered
+- `supabase/migrations/20261201000300_sends_live_patch.sql`: send_batches, sends, contacts, privacy_settings (RLS on all four); `svc_send`, `svc_send_abort`, `svc_unsend`, `svc_respond_request` (service_role only); `get_send_url` (members, recipient-only signed link via the existing `sign_r2_url`). Rollback SQL at the end of the file. Checked against live with read-only queries; parses with the Postgres parser (pglast); not executed anywhere.
+- Edge Functions: `send_file`, `unsend` (were 501 stubs) and new `respond_request` (accept, decline, block, save, unblock). `_shared/r2.ts` gains `r2GetHead` (ranged GET for the `%PDF-` check). `deno check --no-lock` passes.
+- App: `core/services/send_service.dart`, `core/services/r2_upload.dart` (shared staging uploader); S42 sends and shows S43 "Sent to @a and N others · Unsend"; S17 answers requests; S16 helpers `openSharedItem` / `saveSharedItem`; S62 "Who can send me files" saves to `privacy_settings`, Blocked handles lists and unblocks; `AppSession.refreshShared()` fills `sharedItems` on sign-in. `PlixSharedItem` gains `kind`, `resourceId`. `flutter analyze` clean.
+
+## Unfinished / next agent
+- S10's Shared filter (`s10_library_screen.dart`, owned by another agent tonight) still opens items with `/library/doc/<send id>`. Change that `onOpen` to `openSharedItem(context, widget.session, i)` from `s16_shared_screen.dart`.
+- No push notifications (no push_outbox on live): recipients see new items when the app next loads Shared.
+- Sender reports (A02 People) need the reports table; S17 has no Report action until then.
+- `PublishService` still has its own copy of the R2 PUT; it can switch to `R2Upload.put`.
+
+## Open questions for Mikky
+- Decline cool-down (UX audit M9): not built. A declined sender can send a new request at once.
+- Handles: live stores some with "@" and some without; matching is case-insensitive and "@"-blind. Worth normalising.
+
+## 2026-12-02 — MVP app, ready for App Store work (branch feat/mvp-app-dec-2026)
+Everything built and tested on Mikky's iPhone 12 Pro (iOS 27) over 30 Nov–2 Dec. `flutter analyze` clean; iOS release build compiles; tests pass one file at a time (guide card tests skip: the card is switched off).
+**For the developer, to ship to the App Store:**
+1. Signing: the project is committed with the real team (`2FJ72PU6XV`) and bundle id `app.useplix.plix` (+ `.RunnerTests`); Mikky's local free-team settings were kept out. Release entitlements: `ios/Runner/RunnerRelease.entitlements`.
+2. Build without the test annotator: `flutter build ipa --release` (do NOT pass `--dart-define=ANNOTATE=true`; that turns on the phone feedback pencil, Testing rows in Settings and A/B/C pickers).
+3. Native assets: `objective_c.framework` (pulled in via native assets) comes out ad-hoc signed in some local builds; Xcode archive/export re-signs it. If a direct device install fails with "invalid signature", re-sign that framework with the app identity (see plix-tools/parity/build-install.sh on Mikky's Mac).
+4. Capabilities to enable on the paid account before release: Push Notifications (remote push isn't built yet — local notifications only), Sign in with Apple (button exists; needs the capability + Services ID on Supabase), and add `app.useplix.plix` to Google OAuth iOS client if the id changes.
+5. Info.plist has camera, microphone (annotator voice notes, test builds) and speech-recognition strings; review whether to keep mic/speech for the store build (speech_to_text is linked).
+6. iOS minimum is now 15.0. Alternate app icons (Peek, Blep, Wink, DogEar, Chill, Aww) are in the asset catalog.
+**Live Supabase state to know:** points rules are in TEST MODE (1 opener, no 7-day wait) — restore with `supabase/test-mode/points_rules_ORIGINAL.sql` before launch. New live pieces this round: `public.leaderboard(...)` RPC (points by the school a note was published for), sends tables/functions (send_file, unsend, respond_request). Migrations for both are in `supabase/migrations/2026120100*`.
+**What's in the app** (details in APP_HANDOFF_2026-11-30.md in the Plix workspace): scan with the restyled camera + Edit page (crop/filter/adjust), any-document import converted to PDF on iOS (`plix/convert`), Google Drive link import, Library with History / Recently deleted / Activity, publish + update published version + Shared-on-Plix stamp, sends, Top by school, videos (playlist, Slides → PDF from Plix videos, YouTube focus player with notes → PDF export), top banners, local notifications, sign-up tutorial, native image compression for speed.

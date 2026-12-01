@@ -5,10 +5,14 @@
          The ML Kit scanner needs no permission. required=false keeps camera-less devices eligible. -->
     <uses-permission android:name="android.permission.CAMERA"/>
     <uses-feature android:name="android.hardware.camera" android:required="false"/>
+    <!-- Local notifications (lib/core/services/local_notify.dart): asked for the first time one is needed. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
     <application
         android:label="plix"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
+        <!-- flutter_local_notifications: shows a scheduled notification (Settings → Testing → test notification) -->
+        <receiver android:exported="false" android:name="com.dexterous.flutterlocalnotifications.ScheduledNotificationReceiver" />
         <activity
             android:name=".MainActivity"
             android:exported="true"

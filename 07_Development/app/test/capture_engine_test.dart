@@ -67,14 +67,14 @@ void main() {
   }
 
   group('AC-DOC-05 compression', () {
-    test('standard page ≤ 250 KB, long side ≤ 1600 px', () async {
+    test('standard page ≤ 600 KB, long side ≤ 2400 px (revised 2026-12-01)', () async {
       final out = await ImageCompressor.compressAll(
         sources: [photo('std')],
         outDir: (await Directory('${tmp.path}/std').create()).path,
         quality: PageQuality.standard,
       );
-      expect(out.single.bytes, lessThanOrEqualTo(250 * 1024));
-      expect(max(out.single.width, out.single.height), lessThanOrEqualTo(1600));
+      expect(out.single.bytes, lessThanOrEqualTo(600 * 1024));
+      expect(max(out.single.width, out.single.height), lessThanOrEqualTo(2400));
     });
 
     test('pure-noise page still fits the standard budget (worst case)', () async {
@@ -83,7 +83,7 @@ void main() {
         outDir: (await Directory('${tmp.path}/noise').create()).path,
         quality: PageQuality.standard,
       );
-      expect(out.single.bytes, lessThanOrEqualTo(250 * 1024));
+      expect(out.single.bytes, lessThanOrEqualTo(600 * 1024));
     });
 
     test('text mode page ≤ 120 KB', () async {

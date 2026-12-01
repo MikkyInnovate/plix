@@ -1,10 +1,29 @@
 // Hand-written. Tag avatar and Tag chip (component.tag-avatar, component.tag-chip in tokens.json).
 import 'package:flutter/material.dart';
 
+import '../generated/plix_components.g.dart';
 import '../generated/plix_theme.g.dart';
 import '../generated/plix_tokens.g.dart';
 import '../generated/plix_type.g.dart';
 import 'plix_hit_area.dart';
+
+/// v0.2.9 (Mikky, 2026-12-01): big Tag emoji draw from a bundled vector emoji font.
+///
+/// Apple Color Emoji is a bitmap font (largest strike ~160 px), so a Tag emoji goes soft above ~53 pt on a 3x
+/// iPhone (the 128 dp S60 / Tag maker hero is a 74 pt glyph). From [vectorFrom] pt a Tag emoji uses `PlixEmoji`:
+/// Noto Color Emoji COLRv1, subset to the Tag picker's emoji (fonts/SOURCES.md, OFL 1.1). Below that the system
+/// emoji stays (smaller, matches iOS). An emoji outside the subset falls back to the system font per glyph.
+abstract final class PlixEmoji {
+  static const String family = 'PlixEmoji';
+
+  /// Glyph size from which Tag emoji draw in [family]: the 48 dp Tag avatar's emoji (48 x 0.58).
+  static const double vectorFrom = 28.0;
+
+  /// A Tag emoji's style at [size]: the vector font from [vectorFrom] pt (or when [vector]), else the system emoji.
+  static TextStyle style(double size, {bool vector = false}) => vector || size >= vectorFrom
+      ? TextStyle(fontFamily: family, package: PlixFont.package, fontSize: size, height: 1)
+      : TextStyle(fontSize: size, height: 1);
+}
 
 /// A person's Tag as a sticker: their emoji on their Tag colour, corner 0.32 x size, leaning -8 deg.
 /// From 48 dp it gets the white cut edge; from 64 dp the flat sticker shadow.
@@ -44,7 +63,8 @@ class PlixTagAvatar extends StatelessWidget {
         boxShadow: size >= 64 ? px.stickerElevation : null,
       ),
       child: ExcludeSemantics(
-        child: Text(emoji, style: TextStyle(fontSize: size * 0.58, height: 1)),
+        // the emoji is sized to its tile, so text scaling (iPhone type scale, Text Size) must not grow it past the tile
+        child: Text(emoji, textScaler: TextScaler.noScaling, style: PlixEmoji.style(size * PlixC.tagAvatarEmojiRatio)),
       ),
     );
     if (ring != null) {

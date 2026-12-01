@@ -1,6 +1,6 @@
 // Hand-written. Menu and dropdown (component.menu in tokens.json, CR-08): the overflow menu (⋯), a button
 // menu (Add pages ▾, Share ▾) and the dropdown field (folder, subject, type, licence). menuTheme styles the
-// surface: tone + a 1 dp line, no shadow. Items are 48 dp; a destructive item is error + icon + words.
+// surface (Mikky, n092: white, no outline, ink tick, one soft shadow; no grey block on press). Items are 48 dp; a destructive item is error + icon + words.
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -42,9 +42,10 @@ List<Widget> _menuChildren(BuildContext context, List<PlixMenuItem> items) {
           maximumSize: const Size(PlixC.menuMaxWidth, double.infinity),
           padding: const EdgeInsets.symmetric(horizontal: PlixC.menuItemPaddingX),
           textStyle: PlixType.bodyLarge,
+          splashFactory: NoSplash.splashFactory,
         ),
-        leadingIcon: it.icon == null ? null : plixGlyph(it.icon!, it.destructive ? cs.error : px.inkMuted, size: PlixC.menuIconSize),
-        trailingIcon: it.selected ? plixGlyph(PlixIcons.tick, px.selectedBorder, size: PlixC.menuIconSize) : null,
+        leadingIcon: it.icon == null ? null : plixGlyph(it.icon!, it.destructive ? cs.error : px.ink, size: PlixC.menuIconSize),
+        trailingIcon: it.selected ? plixGlyph(PlixIcons.tick, px.ink, size: PlixC.menuIconSize) : null,
         child: Semantics(selected: it.selected, child: Text(it.label)),
       ),
   ];
@@ -52,21 +53,48 @@ List<Widget> _menuChildren(BuildContext context, List<PlixMenuItem> items) {
 
 /// The ⋯ overflow menu on app bars, rows and cards. A 48 dp icon button with a TalkBack label.
 class PlixOverflowMenu extends StatelessWidget {
-  const PlixOverflowMenu({super.key, required this.items, this.tooltip = 'More options'});
+  const PlixOverflowMenu({super.key, required this.items, this.tooltip = 'More options', this.icon, this.color});
 
   final List<PlixMenuItem> items;
   final String tooltip;
+
+  /// Another glyph than ⋯, for a sort or share button that opens a menu.
+  final IconData? icon;
+  final Color? color;
 
   @override
   Widget build(BuildContext context) {
     final px = PlixTheme.of(context);
     return MenuAnchor(
-      menuChildren: _menuChildren(context, items),
+      useRootOverlay: true, // over the floating nav
+      menuChildren: [_MenuEnter(child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: _menuChildren(context, items)))],
       builder: (context, controller, child) => IconButton(
         tooltip: tooltip,
         onPressed: () => controller.isOpen ? controller.close() : controller.open(),
-        icon: plixGlyph(PlixIcons.more, px.inkMuted),
+        icon: plixGlyph(icon ?? PlixIcons.more, color ?? px.inkMuted),
       ),
+    );
+  }
+}
+
+/// The menu's contents arrive from 0.9 over motion.tab-switch (components.css `px-menu-in`, n092).
+class _MenuEnter extends StatelessWidget {
+  const _MenuEnter({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    if (MediaQuery.disableAnimationsOf(context)) return child;
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0, end: 1),
+      duration: PlixMotion.tabSwitch.duration,
+      curve: PlixMotion.tabSwitch.curve,
+      builder: (context, v, child) => Opacity(
+        opacity: v,
+        child: Transform.scale(scale: 0.9 + 0.1 * v, alignment: AlignmentDirectional.topEnd.resolve(Directionality.of(context)), child: child),
+      ),
+      child: child,
     );
   }
 }

@@ -2,17 +2,28 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart' show CustomSemanticsAction;
+import 'package:flutter/services.dart' show HapticFeedback;
 import 'package:go_router/go_router.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:plix_design_system/plix_design_system.dart';
 
+import '../../annotate/annotate.dart' show annotateLog;
 import '../../core/services/capture_draft.dart';
+import '../../core/services/activity_log.dart';
 import '../../core/services/capture_service.dart';
+import '../../core/services/doc_history.dart';
+import '../../core/services/document_files.dart';
 import '../../core/services/image_compressor.dart';
 import '../../core/services/library_store.dart';
+import '../../core/services/page_edit.dart';
 import '../../core/services/pdf_engine_impl.dart';
 import '../../core/session.dart';
 import '../../data/models/models.dart';
+import '../../ui/pages_added.dart';
+import '../../ui/plix_sheet_frame.dart';
+import '../../ui/plix_snack.dart';
+import 'adjust_edges_screen.dart';
 
 /// S21 · Save Sheet (FR-DOC-02/03/05, AC-DOC-02).
 /// Matches design prototype: page fan preview, editable title, grouped card
@@ -61,7 +72,7 @@ class _S21SaveSheetState extends State<S21SaveSheet> {
 
   String? _selectedFolder;
   late String _selectedLevel;
-  _SaveQuality _quality = _SaveQuality.textMode;
+  _SaveQuality _quality = _SaveQuality.standard; // Mikky, 2026-12-01: Standard by default (the design)
   bool _isEditingTitle = false;
 
   /// The scan or import being saved (S20/S22 hand it over through the session).
@@ -82,6 +93,8 @@ class _S21SaveSheetState extends State<S21SaveSheet> {
   void initState() {
     super.initState();
     _draft = widget.session.pendingCapture;
+    _fromDrive = widget.session.pendingCaptureFromDrive;
+    widget.session.pendingCaptureFromDrive = false;
     final suggested = widget.initialTitle?.isNotEmpty == true ? widget.initialTitle : _draft?.suggestedTitle;
     final defaultTitle = suggested?.isNotEmpty == true
         ? suggested!
@@ -128,8 +141,9 @@ class _S21SaveSheetState extends State<S21SaveSheet> {
   @override
   void dispose() {
     // Closed without saving: "Cancel → back, nothing saved". Drop the capture.
+    // Swiped away mid-save: the save carries on and owns the pages (discarding here deleted them under it).
     final draft = _draft;
-    if (!_saved && draft != null) {
+    if (!_saved && !_saving && draft != null) {
       if (identical(widget.session.pendingCapture, draft)) widget.session.pendingCapture = null;
       _capture.discard(draft);
     }
@@ -140,6 +154,22 @@ class _S21SaveSheetState extends State<S21SaveSheet> {
   }
 
   static double _mb(int bytes) => double.parse((bytes / 1000000).toStringAsFixed(2));
+
+  /// The capture came from a Google Drive link (Activity says so).
+  bool _fromDrive = false;
+
+  /// One Activity line for a saved capture.
+  void _logSaved(CaptureDraft draft, String docId, String title, int pages, {required bool added, ActivityUndo? undo}) {
+    final n = pages == 1 ? '1 page' : '$pages pages';
+    final (ActivityKind kind, String text) = _fromDrive
+        ? (ActivityKind.driveImport, added ? 'Added $n from Google Drive to $title' : 'Imported $title from Google Drive')
+        : added
+            ? (ActivityKind.addedPages, 'Added $n to $title')
+            : draft.kind == CaptureKind.scan
+                ? (ActivityKind.scanned, 'Scanned $title · $n')
+                : (ActivityKind.imported, 'Imported $title · $n');
+    ActivityLog.add(kind, text, target: docId, route: '/library/doc/$docId', undo: undo);
+  }
 
   Future<void> _onSave() async {
     final draft = _draft;
@@ -160,6 +190,7 @@ class _S21SaveSheetState extends State<S21SaveSheet> {
     final messenger = ScaffoldMessenger.of(context);
     final now = DateTime.now();
     setState(() => _saving = true);
+    final timer = Stopwatch()..start(); // perf: Save tap → document ready, in the phone's annotate log
 
     PlixDocument? target;
     try {
@@ -167,6 +198,7 @@ class _S21SaveSheetState extends State<S21SaveSheet> {
         // ○ New document
         final docId = 'doc_${now.millisecondsSinceEpoch}';
         final saved = await _capture.saveAsNew(draft, docId, quality);
+        annotateLog('perf save→document ready ${timer.elapsedMilliseconds} ms (new, ${saved.addedPages} pages, ${quality.name})');
         _ensureFolder(folderName);
         widget.session.addDocument(PlixDocument(
           id: docId,
@@ -181,8 +213,10 @@ class _S21SaveSheetState extends State<S21SaveSheet> {
           pageImages: [saved.pdfPath],
           sessions: [ClassSession(date: now, pageCount: saved.addedPages)],
         ));
+        _logSaved(draft, docId, title, saved.addedPages, added: false);
         _markSaved();
-        _openDocument(docId, messenger, saved.addedPages, title, onUndo: () => widget.session.deleteDocument(docId));
+        // T1 Undo takes back what was just made: erased, not kept in Recently deleted.
+        _openDocument(docId, saved.addedPages, onUndo: () => widget.session.deleteDocument(docId, permanent: true));
       } else {
         // ◉ Add to an existing document: new pages at the end (FR-DOC-03).
         target = widget.session.documents.cast<PlixDocument?>().firstWhere(
@@ -196,19 +230,27 @@ class _S21SaveSheetState extends State<S21SaveSheet> {
         final before = target;
         final undoCopy = '$pdfPath.undo';
         await File(pdfPath).copy(undoCopy); // T1 Undo restores exactly (AC-DOC-07)
+        // The document as it was goes into History too (restorable after T1's bar has gone). A copy that fails doesn't
+        // stop the save: T1's own copy still covers Undo.
+        String? kept;
+        try {
+          kept = (await DocHistory.taker(before.id, HistoryNote(action: 'addPages', label: 'Added ${draft.pageCount == 1 ? '1 page' : '${draft.pageCount} pages'}', before: before)))?.id;
+        } catch (e) {
+          debugPrint('S21 history: $e');
+        }
         final saved = await _capture.appendTo(draft, before.id, pdfPath, quality);
+        annotateLog('perf save→document ready ${timer.elapsedMilliseconds} ms (add, ${saved.addedPages} pages, ${quality.name})');
         widget.session.updateDocument(before.copyWith(
           pages: saved.totalPages,
           mb: _mb(saved.sizeBytes),
           updatedAt: now,
           sessions: [ClassSession(date: now, pageCount: saved.addedPages), ...before.sessions],
         ));
+        _logSaved(draft, before.id, before.title, saved.addedPages, added: true, undo: kept == null ? null : ActivityUndo.history(before.id, kept));
         _markSaved();
         _openDocument(
           before.id,
-          messenger,
           saved.addedPages,
-          before.title,
           onUndo: () async {
             await File(undoCopy).rename(pdfPath);
             widget.session.updateDocument(before);
@@ -222,23 +264,19 @@ class _S21SaveSheetState extends State<S21SaveSheet> {
         _saving = false;
         _createNew = true; // S21 300-page state: offer a new document (audit M13, assumed)
       });
-      messenger.showSnackBar(SnackBar(
-        content: Text('${target?.title ?? 'That document'} can’t take $_pageCount more pages. A document holds up to 300. Save as a new document instead.'),
-      ));
+      showPlixSnackOn(messenger, '${target?.title ?? 'That document'} can’t take $_pageCount more pages. A document holds up to 300. Save as a new document instead.');
     } on FileSystemException catch (e) {
       if (!mounted) return;
       setState(() => _saving = false);
       final full = e.osError?.errorCode == 28; // ENOSPC
-      messenger.showSnackBar(SnackBar(
-        content: Text(full
+      showPlixSnackOn(messenger, full
             ? 'Your phone is full. Free up space and try again. Nothing was lost.'
-            : 'We couldn’t save that. Try again. Nothing was lost.'),
-      ));
+            : 'We couldn’t save that. Try again. Nothing was lost.');
     } catch (e) {
       debugPrint('S21 save failed: $e');
       if (!mounted) return;
       setState(() => _saving = false);
-      messenger.showSnackBar(const SnackBar(content: Text('We couldn’t save that. Try again. Nothing was lost.')));
+      showPlixSnackOn(messenger, 'We couldn’t save that. Try again. Nothing was lost.');
     }
   }
 
@@ -256,505 +294,193 @@ class _S21SaveSheetState extends State<S21SaveSheet> {
   /// Into the Library: S12 with T1 "Added 4 pages to MTH 101 notes · Undo" (FS S21, PRD FR-DOC-02).
   void _openDocument(
     String docId,
-    ScaffoldMessengerState messenger,
-    int added,
-    String title, {
+    int added, {
     required FutureOr<void> Function() onUndo,
     FutureOr<void> Function()? onKept,
   }) {
     if (!mounted) return;
+    // T1 "Counted in": S12 shows the bar; Undo and keep are the ones above.
+    PagesAdded.announce(PagesAdded(docId: docId, count: added, onUndo: onUndo, onKept: onKept));
     context.go('/library/doc/$docId');
-    messenger
-        .showSnackBar(SnackBar(
-          content: Text('Added $added ${added == 1 ? 'page' : 'pages'} to $title'),
-          action: SnackBarAction(label: 'Undo', onPressed: () => onUndo()),
-          duration: const Duration(seconds: 6),
-        ))
-        .closed
-        .then((reason) {
-      if (reason != SnackBarClosedReason.action) onKept?.call();
+  }
+
+  // ---------- UI (S21 · A The pile: UI_Screens/S21-save-sheet, s1.css .s21-*) ----------
+
+  /// Pages shown in the pile: the scan's own photos, else plain paper (never drawn stand-ins).
+  int _peek = 0;
+
+  /// Pages edited before saving: the picture as captured and what was done to it, so opening Edit page again starts
+  /// from the whole picture with the last corners and filter in place.
+  final Map<int, (String, PageEdit)> _edits = {};
+
+  bool get _canEdit => !_saving && (_draft?.isImage ?? false) && _draft!.jpegPaths.isNotEmpty;
+
+  /// Edit page for page [page] (from 0): crop, turn and filter. The edited copy stands in for it in the capture.
+  bool _editing = false;
+
+  Future<void> _editPage(int page) async {
+    final draft = _draft;
+    if (draft == null || !_canEdit || page >= draft.jpegPaths.length || _editing) return;
+    final prior = _edits[page];
+    final original = prior?.$1 ?? draft.jpegPaths[page];
+    final out = '${draft.inboxDir}/edit_${(page + 1).toString().padLeft(3, '0')}_${DateTime.now().microsecondsSinceEpoch}.jpg';
+    _editing = true; // a fast double tap would open two editors, the first one's file orphaned
+    final r = await EditPageScreen.open(context, imagePath: original, outputPath: out, initial: prior?.$2 ?? PageEdit.none)
+        .whenComplete(() => _editing = false);
+    if (r == null || !mounted || !identical(_draft, draft)) return;
+    final paths = [...draft.jpegPaths];
+    final was = paths[page];
+    paths[page] = r.path;
+    if (was != original && was != r.path) DocumentFiles.deleteQuietly(was); // the last edit, now replaced
+    final next = CaptureDraft(
+      kind: draft.kind,
+      inboxDir: draft.inboxDir,
+      pageCount: draft.pageCount,
+      jpegPaths: paths,
+      pdfPath: draft.pdfPath,
+      suggestedTitle: draft.suggestedTitle,
+      sizeBytes: draft.sizeBytes,
+    );
+    if (identical(widget.session.pendingCapture, draft)) widget.session.pendingCapture = next;
+    setState(() {
+      _draft = next;
+      if (r.edit.isNone) {
+        _edits.remove(page);
+      } else {
+        _edits[page] = (original, r.edit);
+      }
     });
   }
 
-  void _showSaveToPicker() {
-    final docs = _ownDocs;
-    showModalBottomSheet<void>(
-      context: context,
-      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
-      builder: (ctx) {
-        return SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: 16),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
-                  child: Text(
-                    'Save to',
-                    style: PlixType.titleLarge.copyWith(fontWeight: FontWeight.bold),
-                  ),
-                ),
-                ListTile(
-                  leading: const Icon(PhosphorIconsRegular.filePlus, size: 22),
-                  title: const Text('New document', style: TextStyle(fontWeight: FontWeight.w600)),
-                  trailing: _createNew ? Icon(PhosphorIconsRegular.check, color: Theme.of(context).primaryColor) : null,
-                  onTap: () {
-                    setState(() => _createNew = true);
-                    Navigator.of(ctx).pop();
-                  },
-                ),
-                if (docs.isNotEmpty) const Divider(height: 1),
-                if (docs.isNotEmpty)
-                  ConstrainedBox(
-                    constraints: const BoxConstraints(maxHeight: 240),
-                    child: ListView.builder(
-                      shrinkWrap: true,
-                      itemCount: docs.length,
-                      itemBuilder: (context, index) {
-                        final d = docs[index];
-                        final isSelected = !_createNew && _selectedExistingDocId == d.id;
-                        return ListTile(
-                          leading: const Icon(PhosphorIconsRegular.notebook, size: 22),
-                          title: Text(d.title, maxLines: 1, overflow: TextOverflow.ellipsis),
-                          subtitle: Text('${d.pages} pages · ${d.courseCode}'),
-                          trailing: isSelected ? Icon(PhosphorIconsRegular.check, color: Theme.of(context).primaryColor) : null,
-                          onTap: () {
-                            setState(() {
-                              _createNew = false;
-                              _selectedExistingDocId = d.id;
-                            });
-                            Navigator.of(ctx).pop();
-                          },
-                        );
-                      },
-                    ),
-                  ),
-              ],
-            ),
-          ),
-        );
-      },
-    );
+  Future<void> _newFolder() async {
+    final name = await showPlixTextFieldDialog(context, title: 'New folder', fieldLabel: 'Folder name', confirmLabel: 'Create');
+    if (name == null || !mounted) return;
+    _ensureFolder(name);
+    setState(() => _selectedFolder = name);
   }
 
-  void _showFolderPicker() {
-    final folders = widget.session.folders;
-    final controller = TextEditingController();
-
-    showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
-      builder: (ctx) {
-        return StatefulBuilder(
-          builder: (context, setModalState) {
-            return SafeArea(
-              child: Padding(
-                padding: EdgeInsets.only(
-                  left: 20,
-                  right: 20,
-                  top: 16,
-                  bottom: MediaQuery.of(context).viewInsets.bottom + 16,
-                ),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Text(
-                      'Select folder',
-                      style: PlixType.titleLarge.copyWith(fontWeight: FontWeight.bold),
-                    ),
-                    const SizedBox(height: 12),
-                    ListTile(
-                      contentPadding: EdgeInsets.zero,
-                      leading: const Icon(PhosphorIconsRegular.folderDashed, size: 22),
-                      title: const Text('None (No folder)'),
-                      trailing: _selectedFolder == null ? Icon(PhosphorIconsRegular.check, color: Theme.of(context).primaryColor) : null,
-                      onTap: () {
-                        setState(() => _selectedFolder = null);
-                        Navigator.of(ctx).pop();
-                      },
-                    ),
-                    const Divider(height: 1),
-                    if (folders.isNotEmpty)
-                      ConstrainedBox(
-                        constraints: const BoxConstraints(maxHeight: 180),
-                        child: ListView.builder(
-                          shrinkWrap: true,
-                          itemCount: folders.length,
-                          itemBuilder: (context, i) {
-                            final f = folders[i];
-                            final isSel = _selectedFolder == f.name;
-                            return ListTile(
-                              contentPadding: EdgeInsets.zero,
-                              leading: const Icon(PhosphorIconsRegular.folder, size: 22),
-                              title: Text(f.name),
-                              trailing: isSel ? Icon(PhosphorIconsRegular.check, color: Theme.of(context).primaryColor) : null,
-                              onTap: () {
-                                setState(() => _selectedFolder = f.name);
-                                Navigator.of(ctx).pop();
-                              },
-                            );
-                          },
-                        ),
-                      ),
-                    const SizedBox(height: 12),
-                    Row(
-                      children: [
-                        Expanded(
-                          child: TextField(
-                            controller: controller,
-                            decoration: InputDecoration(
-                              hintText: 'New folder name...',
-                              isDense: true,
-                              border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
-                              contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-                            ),
-                          ),
-                        ),
-                        const SizedBox(width: 8),
-                        ElevatedButton(
-                          onPressed: () {
-                            final name = controller.text.trim();
-                            if (name.isNotEmpty) {
-                              widget.session.addFolder(name);
-                              setState(() => _selectedFolder = name);
-                              Navigator.of(ctx).pop();
-                            }
-                          },
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: const Color(0xFF1E1E1E),
-                            foregroundColor: Colors.white,
-                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-                          ),
-                          child: const Text('Create'),
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-              ),
-            );
-          },
-        );
-      },
-    );
+  static String _updated(DateTime d) {
+    const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+    return '${days[d.weekday - 1]} ${d.hour}:${d.minute.toString().padLeft(2, '0')}';
   }
 
-  void _showLevelPicker() {
-    const levels = ['100 Level', '200 Level', '300 Level', '400 Level', '500 Level', 'Postgraduate'];
-    showModalBottomSheet<void>(
-      context: context,
-      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
-      builder: (ctx) {
-        return SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: 16),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
-                  child: Text(
-                    'Select student level',
-                    style: PlixType.titleLarge.copyWith(fontWeight: FontWeight.bold),
-                  ),
-                ),
-                for (final lvl in levels)
-                  ListTile(
-                    title: Text(lvl, style: const TextStyle(fontWeight: FontWeight.w600)),
-                    trailing: _selectedLevel == lvl ? Icon(PhosphorIconsRegular.check, color: Theme.of(context).primaryColor) : null,
-                    onTap: () {
-                      setState(() => _selectedLevel = lvl);
-                      Navigator.of(ctx).pop();
-                    },
-                  ),
-              ],
-            ),
-          ),
-        );
-      },
-    );
-  }
+  PlixDocument? get _target => _createNew
+      ? null
+      : widget.session.documents.cast<PlixDocument?>().firstWhere((d) => d?.id == _selectedExistingDocId, orElse: () => null);
 
   @override
   Widget build(BuildContext context) {
     final px = PlixTheme.of(context);
-    final cardBg = Theme.of(context).brightness == Brightness.dark ? const Color(0xFF222224) : Colors.white;
+    final target = _target;
+    final adding = target != null;
+    final docs = _ownDocs;
+
+    final rows = <Widget>[
+      if (docs.isNotEmpty && widget.targetDocId == null)
+        _menuRow(
+          label: 'Save to',
+          value: adding ? target.title : 'New document',
+          items: [
+            ('New document', !adding, () => setState(() => _createNew = true)),
+            for (final d in docs)
+              (d.title, adding && target.id == d.id, () => setState(() {
+                    _createNew = false;
+                    _selectedExistingDocId = d.id;
+                  })),
+          ],
+        ),
+      // A new document takes a folder and a course (adding pages keeps the document's own).
+      if (!adding) ...[
+        _menuRow(
+          label: 'Folder',
+          value: _selectedFolder ?? 'None',
+          items: [
+            ('None', _selectedFolder == null, () => setState(() => _selectedFolder = null)),
+            for (final f in widget.session.folders) (f.name, _selectedFolder == f.name, () => setState(() => _selectedFolder = f.name)),
+            ('New folder…', false, _newFolder),
+          ],
+        ),
+        _courseRow(px),
+      ],
+      if (_showQuality) _qualityRow(px),
+    ];
 
     return Container(
       decoration: BoxDecoration(
-        color: Theme.of(context).brightness == Brightness.dark ? const Color(0xFF141416) : const Color(0xFFF7F7F9),
-        borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
+        color: px.surfaceContainerLow,
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(PlixRadius.sheet)),
       ),
       child: SafeArea(
         top: false,
         child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(20, 12, 20, 28),
+          padding: const EdgeInsets.fromLTRB(PlixC.sheetPadding, PlixSpace.s5, PlixC.sheetPadding, PlixSpace.s5 + PlixSpace.s6),
           child: Column(
             mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              // Top drag pill handle
-              Container(
-                width: 38,
-                height: 4.5,
-                decoration: BoxDecoration(
-                  color: px.inkMuted.withValues(alpha: 0.35),
-                  borderRadius: BorderRadius.circular(3),
+              Center(
+                child: Container(
+                  width: PlixSpace.s9,
+                  height: PlixSpace.s2,
+                  decoration: ShapeDecoration(color: px.lineStrong, shape: const StadiumBorder()),
                 ),
               ),
-              const SizedBox(height: 16),
-
-              // 1. Page Fan Preview with Badge
-              _buildPageFanPreview(px),
-              const SizedBox(height: 16),
-
-              // 2. Title and Edit Pencil
-              _buildTitleSection(px),
-              const SizedBox(height: 4),
-
-              // 3. Subtitle (Page count)
-              Text(
-                '$_pageCount ${_pageCount == 1 ? "page" : "pages"}',
-                style: PlixType.bodyMedium.copyWith(color: px.inkMuted, fontWeight: FontWeight.w500),
-              ),
-              const SizedBox(height: 20),
-
-              // 4. White Grouped Settings Card
-              Container(
-                decoration: BoxDecoration(
-                  color: cardBg,
-                  borderRadius: BorderRadius.circular(18),
-                  border: Border.all(color: px.hairline, width: 0.8),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.black.withValues(alpha: 0.03),
-                      blurRadius: 10,
-                      offset: const Offset(0, 3),
+              const SizedBox(height: PlixSpace.s6),
+              _pile(context),
+              if (_draft?.isImage ?? false)
+                Center(
+                  child: TextButton.icon(
+                    onPressed: _canEdit ? () => _editPage(_peek) : null,
+                    style: TextButton.styleFrom(
+                      foregroundColor: px.ink,
+                      minimumSize: const Size(PlixSpace.touchTarget, PlixSpace.touchTarget),
+                      textStyle: PlixType.labelLarge,
                     ),
-                  ],
+                    icon: Icon(PhosphorIconsRegular.crop, size: PlixIcon.md),
+                    label: Text(_pageCount > 1 ? 'Edit page ${_peek + 1}' : 'Edit page'),
+                  ),
+                )
+              else
+                const SizedBox(height: PlixSpace.s5 + PlixSpace.s3),
+              _head(px, target),
+              const SizedBox(height: PlixSpace.s5),
+              if (rows.isNotEmpty)
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(PlixRadius.card),
+                  child: ColoredBox(
+                    color: px.surface,
+                    child: Column(
+                      children: [
+                        for (final (i, r) in rows.indexed) ...[
+                          // .s21-row + .s21-row: a hairline in surface-container; Folder and Course read as one group
+                          if (i > 0 && r is! _CourseRowMarker) Divider(height: PlixC.inputBorderWidth, thickness: PlixC.inputBorderWidth, color: px.surfaceContainer),
+                          r,
+                        ],
+                      ],
+                    ),
+                  ),
                 ),
-                child: Column(
-                  children: [
-                    // Row 1: Save to
-                    _buildSettingsRow(
-                      label: 'Save to',
-                      trailing: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Text(
-                            _createNew
-                                ? 'New document'
-                                : (_selectedExistingDocId != null
-                                    ? (widget.session.documents.cast<PlixDocument?>().firstWhere(
-                                            (d) => d?.id == _selectedExistingDocId,
-                                            orElse: () => null,
-                                          )?.title ??
-                                          'Existing doc')
-                                    : 'Existing doc'),
-                            style: TextStyle(
-                              fontSize: 16,
-                              fontWeight: FontWeight.w600,
-                              color: px.ink,
-                            ),
-                          ),
-                          const SizedBox(width: 4),
-                          Icon(PhosphorIconsRegular.caretRight, size: 16, color: px.inkMuted),
-                        ],
-                      ),
-                      onTap: _showSaveToPicker,
-                    ),
-                    const Divider(height: 1, thickness: 0.6),
-
-                    // Row 2: Folder
-                    _buildSettingsRow(
-                      label: 'Folder',
-                      trailing: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Text(
-                            _selectedFolder ?? 'None',
-                            style: TextStyle(
-                              fontSize: 16,
-                              fontWeight: FontWeight.w600,
-                              color: _selectedFolder != null ? px.ink : px.inkMuted,
-                            ),
-                          ),
-                          const SizedBox(width: 4),
-                          Icon(PhosphorIconsRegular.caretRight, size: 16, color: px.inkMuted),
-                        ],
-                      ),
-                      onTap: _showFolderPicker,
-                    ),
-                    const Divider(height: 1, thickness: 0.6),
-
-                    // Row 3: Course
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-                      child: Row(
-                        children: [
-                          const Text(
-                            'Course',
-                            style: TextStyle(
-                              fontSize: 16,
-                              fontWeight: FontWeight.w500,
-                            ),
-                          ),
-                          const SizedBox(width: 16),
-                          Expanded(
-                            child: TextField(
-                              controller: _courseController,
-                              focusNode: _courseFocusNode,
-                              textAlign: TextAlign.end,
-                              style: TextStyle(
-                                fontSize: 16,
-                                fontWeight: FontWeight.w600,
-                                color: px.ink,
-                              ),
-                              cursorColor: px.ink,
-                              decoration: InputDecoration(
-                                hintText: 'Enter course name',
-                                hintStyle: TextStyle(
-                                  color: px.inkMuted.withValues(alpha: 0.6),
-                                  fontWeight: FontWeight.normal,
-                                  fontSize: 15,
-                                ),
-                                border: InputBorder.none,
-                                enabledBorder: InputBorder.none,
-                                focusedBorder: InputBorder.none,
-                                disabledBorder: InputBorder.none,
-                                errorBorder: InputBorder.none,
-                                focusedErrorBorder: InputBorder.none,
-                                filled: false,
-                                fillColor: Colors.transparent,
-                                isDense: true,
-                                contentPadding: EdgeInsets.zero,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    const Divider(height: 1, thickness: 0.6),
-
-                    // Row 4: Level
-                    _buildSettingsRow(
-                      label: 'Level',
-                      trailing: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Text(
-                            _selectedLevel,
-                            style: TextStyle(
-                              fontSize: 16,
-                              fontWeight: FontWeight.w600,
-                              color: px.ink,
-                            ),
-                          ),
-                          const SizedBox(width: 4),
-                          Icon(PhosphorIconsRegular.caretRight, size: 16, color: px.inkMuted),
-                        ],
-                      ),
-                      onTap: _showLevelPicker,
-                    ),
-                    if (_showQuality) const Divider(height: 1, thickness: 0.6),
-
-                    // Row 5: Quality
-                    if (_showQuality) Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text(
-                            'Quality',
-                            style: TextStyle(
-                              fontSize: 16,
-                              fontWeight: FontWeight.w500,
-                              color: px.ink,
-                            ),
-                          ),
-                          // Segmented capsule: [ Standard ] [ Text mode ]
-                          Container(
-                            decoration: BoxDecoration(
-                              color: Theme.of(context).brightness == Brightness.dark
-                                  ? const Color(0xFF323236)
-                                  : const Color(0xFFF1F1F4),
-                              borderRadius: BorderRadius.circular(10),
-                            ),
-                            padding: const EdgeInsets.all(3),
-                            child: Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                _buildQualityOption(
-                                  label: 'Standard',
-                                  selected: _quality == _SaveQuality.standard,
-                                  onTap: () => setState(() => _quality = _SaveQuality.standard),
-                                ),
-                                _buildQualityOption(
-                                  label: 'Text mode',
-                                  selected: _quality == _SaveQuality.textMode,
-                                  onTap: () => setState(() => _quality = _SaveQuality.textMode),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-
-              // Subtitle under quality card
-              if (_showQuality) Padding(
-                padding: const EdgeInsets.only(top: 8, left: 16, right: 16),
-                child: Align(
-                  alignment: Alignment.centerLeft,
+              // Quality is chosen per save (Standard every time the sheet opens) and only changes how this capture is
+              // compressed, so the line under it says so for either choice.
+              if (_showQuality)
+                Padding(
+                  padding: const EdgeInsetsDirectional.only(top: PlixSpace.s2, start: PlixSpace.s5),
                   child: Text(
-                    _quality == _SaveQuality.textMode
-                        ? 'Smaller, high-contrast pages.'
-                        : 'Standard color and natural paper tones.',
-                    style: TextStyle(
-                      fontSize: 13,
-                      color: px.inkMuted,
-                      fontWeight: FontWeight.w400,
-                    ),
+                    _quality == _SaveQuality.textMode ? 'Just this save: smaller, high-contrast pages.' : 'Just this save: pages stay as scanned.',
+                    style: PlixType.bodySmall.copyWith(color: px.inkMuted),
                   ),
                 ),
-              ),
-              const SizedBox(height: 24),
-
-              // 5. Big Black Pill Save Button
-              SizedBox(
-                width: double.infinity,
-                height: 52,
-                child: ElevatedButton(
-                  onPressed: _saving || _draft == null ? null : _onSave,
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF1E1E1E),
-                    foregroundColor: Colors.white,
-                    elevation: 0,
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(999)),
-                  ),
-                  child: _saving
-                      ? const SizedBox(
-                          width: 22,
-                          height: 22,
-                          child: CircularProgressIndicator(strokeWidth: 2.4, color: Colors.white),
-                        )
-                      : const Text(
-                          'Save',
-                          style: TextStyle(
-                            fontSize: 17,
-                            fontWeight: FontWeight.w700,
-                            letterSpacing: -0.2,
-                          ),
-                        ),
-                ),
+              const SizedBox(height: PlixSpace.s2 + PlixSpace.s5),
+              // The sheet's main action: the glossy button, which stays itself while it saves (Mikky, 2026-11-30).
+              PlixSheetButton(
+                label: 'Save',
+                onTap: _draft == null ? null : (_saving ? () {} : _onSave),
+                child: _saving
+                    ? const SizedBox.square(
+                        dimension: PlixC.buttonIconSize,
+                        child: CircularProgressIndicator(strokeWidth: PlixC.checkboxBorderWidth, color: PlixPalette.neutral0),
+                      )
+                    : null,
               ),
             ],
           ),
@@ -763,211 +489,299 @@ class _S21SaveSheetState extends State<S21SaveSheet> {
     );
   }
 
-  Widget _buildTitleSection(PlixThemeData px) {
-    if (_isEditingTitle) {
-      return Row(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Flexible(
-            child: TextField(
-              controller: _titleController,
-              autofocus: true,
-              textAlign: TextAlign.center,
-              style: PlixType.headlineSmall.copyWith(
-                fontWeight: FontWeight.w800,
-                color: px.ink,
-              ),
-              decoration: const InputDecoration(
-                isDense: true,
-                contentPadding: EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-              ),
-              onSubmitted: (_) => setState(() => _isEditingTitle = false),
-            ),
-          ),
-          IconButton(
-            icon: Icon(PhosphorIconsRegular.check, color: px.primary),
-            onPressed: () => setState(() => _isEditingTitle = false),
-          ),
-        ],
+  /// The pile (.s21-pile): up to three pages fanned ±6° and 32 apart, the front one straight; tap looks through them.
+  Widget _pile(BuildContext context) {
+    final n = _pageCount;
+    final shots = _draft?.isImage == true ? _draft!.jpegPaths : const <String>[];
+    const h = PlixSpace.s14 * 2.3; // 184
+    const w = h / 1.414;
+    const deg = 0.1047; // 6°
+    Widget card(int slot) {
+      final page = n == 0 ? 0 : (_peek + slot) % n;
+      final path = page < shots.length ? shots[page] : null;
+      return Container(
+        width: w,
+        height: h,
+        decoration: BoxDecoration(
+          color: PlixPalette.grey0, // paper is white in both themes
+          borderRadius: BorderRadius.circular(PlixRadius.thumbnail),
+          border: Border.all(color: PlixPalette.grey100, strokeAlign: BorderSide.strokeAlignOutside),
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: path == null ? null : Image.file(File(path), fit: BoxFit.cover, cacheWidth: (w * 3).round(), errorBuilder: (context, error, stack) => const SizedBox()),
       );
     }
 
-    return GestureDetector(
-      onTap: () => setState(() => _isEditingTitle = true),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Flexible(
-            child: Text(
-              _titleController.text.isNotEmpty ? _titleController.text : 'Notes, ${_formatCurrentDate()}',
-              style: PlixType.headlineSmall.copyWith(
-                fontWeight: FontWeight.w800,
-                color: px.ink,
-              ),
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-            ),
+    final slots = [if (n > 2) 2, if (n > 1) 1, 0];
+    void next() => setState(() => _peek = (_peek + 1) % n);
+    // Tap the front page to edit it (a scan or photos); a PDF's pile still taps through. Swipe looks through either.
+    final VoidCallback? tap = _canEdit ? () => _editPage(_peek) : (n > 1 ? next : null);
+    return Semantics(
+      label: 'Scanned pages. Page ${_peek + 1} of $n.',
+      hint: _canEdit ? 'Edit page' : null,
+      button: tap != null,
+      onTap: tap,
+      customSemanticsActions: _canEdit && n > 1 ? {const CustomSemanticsAction(label: 'Next page'): next} : null,
+      excludeSemantics: true,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: tap,
+        onHorizontalDragEnd: n > 1
+            ? (d) {
+                final v = d.primaryVelocity ?? 0;
+                if (v.abs() < 50) return;
+                setState(() => _peek = (_peek + (v < 0 ? 1 : n - 1)) % n);
+              }
+            : null,
+        child: SizedBox(
+          height: h + PlixSpace.s3,
+          child: Stack(
+            alignment: Alignment.topCenter,
+            clipBehavior: Clip.none,
+            children: [
+              for (final s in slots)
+                AnimatedSlide(
+                  offset: Offset(s == 1 ? PlixSpace.s9 / w : s == 2 ? -PlixSpace.s9 / w : 0, 0),
+                  duration: PlixMotion.stateChange.duration,
+                  curve: PlixMotion.stateChange.curve,
+                  child: Transform.rotate(angle: s == 1 ? deg : s == 2 ? -deg : 0, child: card(s)),
+                ),
+              if (n > 1)
+                Positioned(
+                  bottom: 0,
+                  child: PlixPageCounter(current: _peek + 1, total: n),
+                ),
+            ],
           ),
-          const SizedBox(width: 8),
-          Icon(PhosphorIconsRegular.pencilSimple, size: 20, color: px.ink),
-        ],
+        ),
       ),
     );
   }
 
-  Widget _buildSettingsRow({
-    required String label,
-    required Widget trailing,
-    required VoidCallback onTap,
-  }) {
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(18),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+  /// .s21-head: the title in headline-small, centred, with a quiet pen on the right; the page count under it.
+  /// Adding to a document shows that document, read only: "Add to · 46 pages · Updated Tue 9:00".
+  Widget _head(PlixThemeData px, PlixDocument? target) {
+    final title = PlixType.headlineSmall.copyWith(color: px.ink);
+    final sub = PlixType.bodySmall.copyWith(color: px.inkMuted, fontFeatures: PlixType.tabular);
+    if (target != null) {
+      return Column(
+        children: [
+          Text(target.title, textAlign: TextAlign.center, maxLines: 2, overflow: TextOverflow.ellipsis, style: title),
+          const SizedBox(height: PlixSpace.s1),
+          Text('Add to · ${PlixFormat.countNoun(target.pages, 'page', 'pages')} · Updated ${_updated(target.updatedAt)}', textAlign: TextAlign.center, style: sub),
+        ],
+      );
+    }
+    final shown = _titleController.text.isNotEmpty ? _titleController.text : 'Notes, ${_formatCurrentDate()}';
+    return Column(
+      children: [
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
-              label,
-              style: const TextStyle(
-                fontSize: 16,
-                fontWeight: FontWeight.w500,
-              ),
+            const SizedBox(width: PlixSpace.s11 / 2),
+            Expanded(
+              child: _isEditingTitle
+                  ? TextField(
+                      controller: _titleController,
+                      autofocus: true,
+                      textAlign: TextAlign.center,
+                      textInputAction: TextInputAction.done,
+                      style: title,
+                      cursorColor: px.ink,
+                      decoration: InputDecoration(
+                        isCollapsed: true,
+                        contentPadding: EdgeInsets.zero,
+                        filled: true,
+                        fillColor: px.surface,
+                        border: OutlineInputBorder(borderRadius: BorderRadius.circular(PlixRadius.small), borderSide: BorderSide.none),
+                        focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(PlixRadius.small), borderSide: BorderSide.none),
+                        enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(PlixRadius.small), borderSide: BorderSide.none),
+                      ),
+                      onSubmitted: (_) => setState(() => _isEditingTitle = false),
+                      onTapOutside: (_) => setState(() => _isEditingTitle = false),
+                    )
+                  : GestureDetector(
+                      onTap: () => setState(() => _isEditingTitle = true),
+                      child: Text(shown, textAlign: TextAlign.center, maxLines: 2, overflow: TextOverflow.ellipsis, style: title),
+                    ),
             ),
-            trailing,
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildQualityOption({
-    required String label,
-    required bool selected,
-    required VoidCallback onTap,
-  }) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
-        decoration: BoxDecoration(
-          color: selected ? const Color(0xFF1E1E1E) : Colors.transparent,
-          borderRadius: BorderRadius.circular(8),
-        ),
-        child: Text(
-          label,
-          style: TextStyle(
-            fontSize: 14,
-            fontWeight: selected ? FontWeight.bold : FontWeight.w500,
-            color: selected ? Colors.white : Colors.black87,
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildPageFanPreview(PlixThemeData px) {
-    return SizedBox(
-      height: 180,
-      child: Stack(
-        alignment: Alignment.center,
-        clipBehavior: Clip.none,
-        children: [
-          // Left Card (rotated -7 deg)
-          Transform.translate(
-            offset: const Offset(-24, 6),
-            child: Transform.rotate(
-              angle: -0.12,
-              child: _buildNotebookPageCard(px, isCenter: false),
-            ),
-          ),
-
-          // Right Card (rotated +7 deg)
-          Transform.translate(
-            offset: const Offset(24, 6),
-            child: Transform.rotate(
-              angle: 0.12,
-              child: _buildNotebookPageCard(px, isCenter: false),
-            ),
-          ),
-
-          // Center Card (straight, in front)
-          Transform.translate(
-            offset: const Offset(0, 0),
-            child: _buildNotebookPageCard(px, isCenter: true),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildNotebookPageCard(PlixThemeData px, {required bool isCenter}) {
-    return Container(
-      width: 140,
-      height: 165,
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: const Color(0xFFE5E5E8), width: 0.9),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: isCenter ? 0.08 : 0.04),
-            blurRadius: isCenter ? 12 : 6,
-            offset: const Offset(0, 4),
-          ),
-        ],
-      ),
-      child: Stack(
-        children: [
-          // Red vertical margin line on left
-          Positioned(
-            left: 14,
-            top: 0,
-            bottom: 0,
-            child: Container(width: 1, color: const Color(0xFFF28B82)),
-          ),
-
-          // Generic lined paper with simulated text content
-          Padding(
-            padding: const EdgeInsets.fromLTRB(20, 14, 12, 10),
-            child: ClipRect(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  // Top generic title highlight / bar
-                  Container(
-                    height: 6,
-                    width: 58,
-                    decoration: BoxDecoration(
-                      color: const Color(0xFFCBD5E1),
-                      borderRadius: BorderRadius.circular(3),
+            SizedBox(
+              width: PlixSpace.s11 / 2,
+              height: PlixSpace.s9, // one headline-small line
+              child: OverflowBox(
+                maxWidth: PlixSpace.s11,
+                maxHeight: PlixSpace.s11,
+                child: Semantics(
+                  button: true,
+                  label: 'Edit title',
+                  excludeSemantics: true,
+                  child: GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: () => setState(() => _isEditingTitle = !_isEditingTitle),
+                    child: SizedBox.square(
+                      dimension: PlixSpace.s11,
+                      child: Icon(_isEditingTitle ? PlixIcons.tick : PlixIcons.edit, size: PlixIcon.sm, color: _isEditingTitle ? px.ink : px.inkMuted),
                     ),
                   ),
-                  const SizedBox(height: 10),
+                ),
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: PlixSpace.s1),
+        Text(PlixFormat.countNoun(_pageCount, 'page', 'pages'), style: sub),
+      ],
+    );
+  }
 
-                  // Simulated written lines on ruled paper
-                  for (final w in [92.0, 104.0, 80.0, 96.0, 84.0, 98.0, 68.0]) ...[
-                    Container(
-                      height: 4,
-                      width: w,
-                      decoration: BoxDecoration(
-                        color: const Color(0xFF94A3B8).withValues(alpha: 0.35),
-                        borderRadius: BorderRadius.circular(2),
-                      ),
-                    ),
-                    const SizedBox(height: 5),
-                    Container(height: 0.6, color: const Color(0xFFE2ECFF)),
-                    const SizedBox(height: 5),
-                  ],
+  /// A grouped row that opens Plix's menu (n092) under it: label muted on the left, value semibold and a small chevron on the right.
+  Widget _menuRow({required String label, required String value, required List<(String, bool, VoidCallback)> items}) {
+    final px = PlixTheme.of(context);
+    return LayoutBuilder(
+      builder: (context, c) => MenuAnchor(
+        useRootOverlay: true,
+        style: MenuStyle(
+          minimumSize: WidgetStatePropertyAll(Size(c.maxWidth, 0)),
+          maximumSize: WidgetStatePropertyAll(Size(c.maxWidth, MediaQuery.sizeOf(context).height * 0.45)),
+        ),
+        alignmentOffset: const Offset(0, PlixSpace.s2),
+        menuChildren: [
+          for (final (text, on, run) in items)
+            MenuItemButton(
+              onPressed: () {
+                HapticFeedback.selectionClick();
+                run();
+              },
+              style: MenuItemButton.styleFrom(
+                foregroundColor: px.ink,
+                minimumSize: Size(c.maxWidth, PlixC.menuItemHeight),
+                maximumSize: Size(c.maxWidth, double.infinity),
+                padding: const EdgeInsets.symmetric(horizontal: PlixC.menuItemPaddingX),
+                textStyle: PlixType.bodyLarge,
+                splashFactory: NoSplash.splashFactory,
+              ),
+              trailingIcon: on ? Icon(PlixIcons.tick, color: px.ink, size: PlixC.menuIconSize) : null,
+              child: Semantics(selected: on, child: Text(text, maxLines: 1, overflow: TextOverflow.ellipsis)),
+            ),
+        ],
+        builder: (context, controller, _) => Semantics(
+          button: true,
+          expanded: controller.isOpen,
+          label: label,
+          value: value,
+          excludeSemantics: true,
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: () => controller.isOpen ? controller.close() : controller.open(),
+            child: _rowShell(
+              px,
+              label: label,
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Flexible(
+                    child: Text(value, textAlign: TextAlign.end, maxLines: 2, overflow: TextOverflow.ellipsis, style: PlixType.bodyMedium.copyWith(color: px.ink, fontWeight: PlixType.titleSmall.fontWeight)),
+                  ),
+                  const SizedBox(width: PlixSpace.s2),
+                  Icon(PlixIcons.chev, size: PlixIcon.sm, color: px.inkMuted),
                 ],
               ),
             ),
           ),
-        ],
+        ),
       ),
     );
   }
+
+  /// .s21-row: at least 56 tall, 12 in on the left and 8 on the right, body-medium.
+  Widget _rowShell(PlixThemeData px, {required String label, required Widget child}) => ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: PlixSpace.s12),
+        child: Padding(
+          padding: const EdgeInsetsDirectional.fromSTEB(PlixSpace.s5, PlixSpace.s3, PlixSpace.s4, PlixSpace.s3),
+          child: Row(
+            children: [
+              Text(label, style: PlixType.bodyMedium.copyWith(color: px.inkMuted)),
+              const SizedBox(width: PlixSpace.s4),
+              Expanded(child: Align(alignment: AlignmentDirectional.centerEnd, child: child)),
+            ],
+          ),
+        ),
+      );
+
+  /// Course (Mikky n086): typed, not picked; an ink ring while it's being typed in.
+  Widget _courseRow(PlixThemeData px) => _CourseRowMarker(
+        child: ListenableBuilder(
+          listenable: _courseFocusNode,
+          builder: (context, _) => DecoratedBox(
+            position: DecorationPosition.foreground,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(PlixRadius.card),
+              border: _courseFocusNode.hasFocus
+                  ? Border.all(color: px.ink, width: PlixC.inputFocusedBorderWidth, strokeAlign: BorderSide.strokeAlignInside)
+                  : null,
+            ),
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: _courseFocusNode.requestFocus,
+              child: _rowShell(
+                px,
+                label: 'Course',
+                child: TextField(
+                  controller: _courseController,
+                  focusNode: _courseFocusNode,
+                  textAlign: TextAlign.end,
+                  textInputAction: TextInputAction.done,
+                  autocorrect: false,
+                  style: PlixType.bodyMedium.copyWith(color: px.ink, fontWeight: PlixType.titleSmall.fontWeight),
+                  cursorColor: px.ink,
+                  decoration: InputDecoration(
+                    isCollapsed: true,
+                    contentPadding: EdgeInsets.zero,
+                    filled: false,
+                    border: InputBorder.none,
+                    enabledBorder: InputBorder.none,
+                    focusedBorder: InputBorder.none,
+                    hintText: 'Enter course name',
+                    hintStyle: PlixType.bodyMedium.copyWith(color: px.inkMuted),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+
+  /// Quality: the DS segmented control (Mikky, 2026-11-30), half the row so it sits on the right like the design's.
+  Widget _qualityRow(PlixThemeData px) => ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: PlixSpace.s12),
+        child: Padding(
+          padding: const EdgeInsetsDirectional.fromSTEB(PlixSpace.s5, PlixSpace.s3, PlixSpace.s4, PlixSpace.s3),
+          child: Row(
+            children: [
+              Expanded(child: Text('Quality', style: PlixType.bodyMedium.copyWith(color: px.inkMuted))),
+              Expanded(
+                flex: 2,
+                child: PlixSegmented<_SaveQuality>(
+                  segments: const [
+                    PlixSegment(value: _SaveQuality.standard, label: 'Standard'),
+                    PlixSegment(value: _SaveQuality.textMode, label: 'Text mode'),
+                  ],
+                  selected: _quality,
+                  onChanged: (q) => setState(() => _quality = q),
+                ),
+              ),
+            ],
+          ),
+        ),
+      );
+}
+
+/// Marks the Course row so no hairline is drawn above it (Folder and Course are one group in the design).
+class _CourseRowMarker extends StatelessWidget {
+  const _CourseRowMarker({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => child;
 }

@@ -1,17 +1,29 @@
+import 'dart:async';
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:plix_design_system/plix_design_system.dart';
 
 import '../../core/services/supabase_service.dart';
 import '../../core/session.dart';
+import '../../ui/plix_form_field.dart';
 
 /// S06 · Create your Tag
 class S06CreateTagScreen extends StatefulWidget {
-  const S06CreateTagScreen({super.key, required this.session, this.isEdit = false});
+  const S06CreateTagScreen({super.key, required this.session, this.isEdit = false, this.saveProfile = _saveProfile});
 
   final AppSession session;
   final bool isEdit;
+
+  /// Saves the Tag to the account: true when the account really took it. Swapped in tests.
+  final Future<bool> Function({required String handle, required String emoji, required String color}) saveProfile;
+
+  static Future<bool> _saveProfile({required String handle, required String emoji, required String color}) async {
+    await SupabaseService.updateProfileTag(handle: handle, emoji: emoji, color: color);
+    return SupabaseService.client.auth.currentUser != null;
+  }
 
   @override
   State<S06CreateTagScreen> createState() => _S06CreateTagScreenState();
@@ -22,15 +34,11 @@ class _S06CreateTagScreenState extends State<S06CreateTagScreen> {
   late String _selectedEmoji;
   late PlixTagColor _selectedColor;
   bool _saving = false;
+  bool _moment = false;
 
   static const List<String> _allEmojis = [
     '🍉', '☕', '🌶️', '🥑', '🍩', '🍕', '📚', '✏️', '📐', '🔬', '🧪', '🎧', '💡', '🗂️', '🌙', '🍁', '🌻', '🌵', '🌸', '🌊',
     '🐢', '🦊', '🐙', '🐝', '🐼', '🦁', '⭐', '🍄', '🥭', '🍋', '🐸', '🐳', '⚽', '🎨', '🎸', '🎲', '🚀', '🪐', '🎯', '🧩'
-  ];
-
-  static const List<String> _tagColorKeys = [
-    'butter', 'apricot', 'coral', 'aqua', 'sky',
-    'iris', 'sand', 'teal', 'night', 'cocoa'
   ];
 
   @override
@@ -66,8 +74,9 @@ class _S06CreateTagScreenState extends State<S06CreateTagScreen> {
       handle: handle,
     );
 
+    var saved = false;
     try {
-      await SupabaseService.updateProfileTag(
+      saved = await widget.saveProfile(
         handle: handle,
         emoji: _selectedEmoji,
         color: _selectedColor.id,
@@ -78,266 +87,158 @@ class _S06CreateTagScreenState extends State<S06CreateTagScreen> {
       if (mounted) setState(() => _saving = false);
     }
 
-    if (mounted) {
-      context.pop();
-    }
+    if (!mounted) return;
+    // "@x is yours" only when the account took it.
+    if (saved && !widget.isEdit) return setState(() => _moment = true);
+    context.pop();
   }
 
   @override
   Widget build(BuildContext context) {
-    final px = PlixTheme.of(context);
-    final rawHandle = _handleController.text.trim();
-    final handleDisplay = rawHandle.isNotEmpty ? '@$rawHandle' : '@handle';
+    final fade = PlixMotion.of(PlixMotion.stateChange, reduce: MediaQuery.disableAnimationsOf(context));
+    return AnimatedSwitcher(
+      duration: fade.duration,
+      switchInCurve: fade.curve,
+      child: _moment
+          ? TagMoment(
+              emoji: _selectedEmoji,
+              handle: '@${_handleController.text.trim()}',
+              color: _selectedColor,
+              onDone: () {
+                if (mounted && context.canPop()) context.pop();
+              },
+            )
+          : _maker(context),
+    );
+  }
 
+  Widget _maker(BuildContext context) {
+    final px = PlixTheme.of(context);
+    final raw = _handleController.text.trim();
+    final section = PlixType.titleSmall.copyWith(color: px.inkMuted);
     return Scaffold(
-      backgroundColor: px.ground,
+      backgroundColor: px.background,
       appBar: AppBar(
-        backgroundColor: px.ground,
-        elevation: 0,
-        leading: IconButton(
-          icon: Icon(PhosphorIconsRegular.arrowLeft, color: px.ink),
-          onPressed: () => context.pop(),
-        ),
-        title: Text(
-          widget.isEdit ? 'Edit your Tag' : '',
-          style: PlixType.titleLarge.copyWith(color: px.ink),
-        ),
+        toolbarHeight: PlixC.appBarHeight,
+        leading: IconButton(tooltip: 'Back', icon: Icon(PlixIcons.back, color: px.ink), onPressed: () => context.pop()),
+        titleSpacing: PlixC.appBarTitleGap,
+        title: widget.isEdit ? Text('Edit your Tag', style: PlixType.headlineSmall.copyWith(color: px.ink)) : null,
       ),
       body: SafeArea(
+        bottom: false,
         child: Column(
           children: [
             Expanded(
-              child: SingleChildScrollView(
-                padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    if (!widget.isEdit) ...[
-                      Text(
-                        'Create your Tag',
-                        style: PlixType.headlineLarge.copyWith(
-                          color: px.ink,
-                          fontWeight: FontWeight.w800,
-                          fontSize: 28,
+              child: ListView(
+                keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+                padding: const EdgeInsets.fromLTRB(PlixSpace.insetScreen, PlixSpace.s2, PlixSpace.insetScreen, PlixSpace.s8),
+                children: [
+                  if (!widget.isEdit) ...[
+                    Semantics(header: true, child: Text('Create your Tag', style: PlixType.headlineLarge.copyWith(color: px.ink))),
+                    const SizedBox(height: PlixSpace.s4),
+                    Text(
+                      'Your Tag is how people see you: a handle, an emoji and a colour. Never your real name.',
+                      style: PlixType.bodyLarge.copyWith(color: px.inkMuted),
+                    ),
+                  ],
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: PlixSpace.s10),
+                    child: Center(
+                      child: Semantics(
+                        liveRegion: true,
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: PlixTagSticker(emoji: _selectedEmoji, handle: raw.isEmpty ? '@' : '@$raw', color: _selectedColor),
                         ),
                       ),
-                      const SizedBox(height: 6),
-                      Text(
-                        'Your Tag is how people see you: a handle, an emoji and a colour. Never your real name.',
-                        style: PlixType.bodyMedium.copyWith(color: px.inkMuted, fontSize: 14, height: 1.35),
+                    ),
+                  ),
+                  // px-field with the "@" prefix: label above the box, as S40's fields (UI_Screens/S06-create-tag).
+                  PlixFormTextField(
+                    label: 'Handle',
+                    controller: _handleController,
+                    prefix: '@',
+                    autocorrect: false,
+                    inputFormatters: [FilteringTextInputFormatter.deny(RegExp(r'[\s@]'))],
+                    helper: 'Your handle. People find you by it.',
+                  ),
+                  const SizedBox(height: PlixSpace.s8),
+                  Text('Colour', style: section),
+                  const SizedBox(height: PlixSpace.s5),
+                  for (final row in [PlixTagColors.all.take(5), PlixTagColors.all.skip(5)])
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: PlixSpace.s4),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          for (final c in row)
+                            _Swatch(color: c, selected: c.id == _selectedColor.id, onTap: () => setState(() => _selectedColor = c)),
+                        ],
                       ),
-                      const SizedBox(height: 24),
-                    ],
-
-                    // Slanted Live Tag Preview
-                    Center(
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 20),
-                        child: Transform.rotate(
-                          angle: PlixTilt.tagRadians, // -8 degrees
-                          child: Container(
-                            height: 64,
-                            padding: const EdgeInsets.symmetric(horizontal: 20),
-                            decoration: BoxDecoration(
-                              color: _selectedColor.bg,
-                              borderRadius: BorderRadius.circular(20),
-                              border: Border.all(color: Colors.white, width: 3),
-                              boxShadow: [
-                                BoxShadow(
-                                  color: _selectedColor.bg.withValues(alpha: 0.4),
-                                  blurRadius: 18,
-                                  offset: const Offset(0, 8),
-                                ),
-                              ],
-                            ),
-                            child: Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                Text(_selectedEmoji, style: const TextStyle(fontSize: 30, height: 1)),
-                                const SizedBox(width: 10),
-                                Text(
-                                  handleDisplay,
-                                  style: PlixType.titleLarge.copyWith(
-                                    color: _selectedColor.on,
-                                    fontWeight: FontWeight.w700,
-                                    fontSize: 22,
+                    ),
+                  const SizedBox(height: PlixSpace.s6),
+                  Text('Emoji', style: section),
+                  const SizedBox(height: PlixSpace.s4),
+                  GridView.count(
+                    crossAxisCount: 6,
+                    shrinkWrap: true,
+                    physics: const NeverScrollableScrollPhysics(),
+                    children: [
+                      for (final e in _allEmojis)
+                        Semantics(
+                          button: true,
+                          selected: e == _selectedEmoji,
+                          child: GestureDetector(
+                            behavior: HitTestBehavior.opaque,
+                            onTap: () => setState(() => _selectedEmoji = e),
+                            child: Center(
+                              child: AnimatedContainer(
+                                duration: PlixMotion.stateChange.duration,
+                                curve: PlixMotion.stateChange.curve,
+                                width: PlixSpace.touchTarget,
+                                height: PlixSpace.touchTarget,
+                                alignment: Alignment.center,
+                                decoration: BoxDecoration(
+                                  // tag-maker emoji cell: 12 corners, white ground and a 2 dp selected-border when picked
+                                  color: e == _selectedEmoji ? px.surface : px.surface.withValues(alpha: 0),
+                                  borderRadius: BorderRadius.circular(PlixRadius.field),
+                                  border: Border.all(
+                                    color: e == _selectedEmoji ? px.selectedBorder : px.selectedBorder.withValues(alpha: 0),
+                                    width: 2,
                                   ),
                                 ),
-                              ],
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: 20),
-
-                    // Handle Section
-                    Text(
-                      'Handle',
-                      style: PlixType.titleSmall.copyWith(color: px.ink, fontWeight: FontWeight.w700),
-                    ),
-                    const SizedBox(height: 8),
-                    TextField(
-                      controller: _handleController,
-                      style: PlixType.titleMedium.copyWith(
-                        color: px.ink,
-                        fontWeight: FontWeight.w600,
-                        fontSize: 16,
-                      ),
-                      decoration: InputDecoration(
-                        filled: true,
-                        fillColor: px.cardBg,
-                        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-                        prefixIcon: Padding(
-                          padding: const EdgeInsets.only(left: 16, right: 6),
-                          child: Text(
-                            '@',
-                            style: PlixType.titleMedium.copyWith(
-                              color: px.inkMuted,
-                              fontWeight: FontWeight.w600,
-                              fontSize: 16,
-                            ),
-                          ),
-                        ),
-                        prefixIconConstraints: const BoxConstraints(minWidth: 0, minHeight: 0),
-                        hintText: 'handle',
-                        hintStyle: PlixType.titleMedium.copyWith(color: px.inkMuted, fontSize: 16),
-                        border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(16),
-                          borderSide: BorderSide(color: px.hairline, width: 1.2),
-                        ),
-                        enabledBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(16),
-                          borderSide: BorderSide(color: px.hairline, width: 1.2),
-                        ),
-                        focusedBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(16),
-                          borderSide: BorderSide(color: px.ink, width: 1.5),
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: 6),
-                    Row(
-                      children: [
-                        const Icon(PhosphorIconsFill.checkCircle, color: Color(0xFF2E7D32), size: 16),
-                        const SizedBox(width: 6),
-                        Text(
-                          '$handleDisplay is yours.',
-                          style: const TextStyle(color: Color(0xFF2E7D32), fontSize: 13, fontWeight: FontWeight.w600),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 24),
-
-                    // Colour Section
-                    Text(
-                      'Colour',
-                      style: PlixType.titleSmall.copyWith(color: px.ink, fontWeight: FontWeight.w700),
-                    ),
-                    const SizedBox(height: 12),
-                    // 10 colours in 2 rows of 5
-                    LayoutBuilder(
-                      builder: (context, constraints) {
-                        final swatchWidth = (constraints.maxWidth - (4 * 12)) / 5;
-                        return Column(
-                          children: [
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: _tagColorKeys.take(5).map((key) {
-                                return _buildSwatch(key, swatchWidth, px);
-                              }).toList(),
-                            ),
-                            const SizedBox(height: 12),
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: _tagColorKeys.skip(5).take(5).map((key) {
-                                return _buildSwatch(key, swatchWidth, px);
-                              }).toList(),
-                            ),
-                          ],
-                        );
-                      },
-                    ),
-                    const SizedBox(height: 24),
-
-                    // Emoji Section
-                    Text(
-                      'Emoji',
-                      style: PlixType.titleSmall.copyWith(color: px.ink, fontWeight: FontWeight.w700),
-                    ),
-                    const SizedBox(height: 12),
-                    // 2-row horizontally scrolling emoji grid
-                    SizedBox(
-                      height: 110,
-                      child: GridView.builder(
-                        scrollDirection: Axis.horizontal,
-                        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                          crossAxisCount: 2,
-                          crossAxisSpacing: 8,
-                          mainAxisSpacing: 8,
-                          childAspectRatio: 1.0,
-                        ),
-                        itemCount: _allEmojis.length,
-                        itemBuilder: (context, index) {
-                          final emo = _allEmojis[index];
-                          final isSelected = emo == _selectedEmoji;
-                          return GestureDetector(
-                            onTap: () => setState(() => _selectedEmoji = emo),
-                            child: Container(
-                              alignment: Alignment.center,
-                              decoration: BoxDecoration(
-                                color: isSelected ? px.primary.withValues(alpha: 0.1) : Colors.transparent,
-                                borderRadius: BorderRadius.circular(12),
-                                border: isSelected
-                                    ? Border.all(color: px.primary, width: 2)
-                                    : null,
-                              ),
-                              child: Text(
-                                emo,
-                                style: const TextStyle(fontSize: 26),
+                                // the picker shows the glyph the Tag wears (PlixEmoji), so the pick matches the sticker above
+                                child: Text(e, style: PlixEmoji.style(PlixType.headlineMedium.fontSize!, vector: true)),
                               ),
                             ),
-                          );
-                        },
-                      ),
-                    ),
-                    const SizedBox(height: 32),
-                  ],
-                ),
-              ),
-            ),
-
-            // Bottom Bar with Done Button on Right
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
-              decoration: BoxDecoration(
-                color: px.ground,
-                border: Border(top: BorderSide(color: px.hairline)),
-              ),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.end,
-                children: [
-                  ElevatedButton(
-                    onPressed: (rawHandle.isNotEmpty && !_saving) ? _onSave : null,
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: px.primary,
-                      foregroundColor: Colors.white,
-                      elevation: 0,
-                      padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 14),
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(PlixRadius.full)),
-                    ),
-                    child: _saving
-                        ? const SizedBox(
-                            width: 18,
-                            height: 18,
-                            child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
-                          )
-                        : Text(
-                            widget.isEdit ? 'Save' : 'Done',
-                            style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16),
                           ),
+                        ),
+                    ],
                   ),
                 ],
+              ),
+            ),
+            Container(
+              padding: EdgeInsets.fromLTRB(
+                PlixSpace.insetScreen,
+                PlixSpace.s5,
+                PlixSpace.insetScreen,
+                math.max<double>(MediaQuery.viewPaddingOf(context).bottom, PlixSpace.s6),
+              ),
+              decoration: BoxDecoration(color: px.background, border: Border(top: BorderSide(color: px.line))),
+              alignment: AlignmentDirectional.centerEnd,
+              child: PlixLift(
+                enabled: raw.isNotEmpty && !_saving,
+                child: FilledButton(
+                  onPressed: raw.isNotEmpty && !_saving ? _onSave : null,
+                  style: raw.isNotEmpty && !_saving ? null : FilledButton.styleFrom(side: BorderSide.none),
+                  child: _saving
+                      ? const SizedBox.square(
+                          dimension: PlixC.buttonIconSize,
+                          child: CircularProgressIndicator(strokeWidth: PlixC.checkboxBorderWidth),
+                        )
+                      : Text(widget.isEdit ? 'Save' : 'Done'),
+                ),
               ),
             ),
           ],
@@ -345,34 +246,191 @@ class _S06CreateTagScreenState extends State<S06CreateTagScreen> {
       ),
     );
   }
+}
 
-  Widget _buildSwatch(String key, double size, PlixThemeData px) {
-    final c = PlixTagColors.byId(key);
-    final isSelected = c.id == _selectedColor.id;
+/// A Tag colour: chosen = an ink ring with a surface gap, plus a tick in the Tag's own ink.
+class _Swatch extends StatelessWidget {
+  const _Swatch({required this.color, required this.selected, required this.onTap});
 
-    return GestureDetector(
-      onTap: () => setState(() => _selectedColor = c),
-      child: Container(
-        width: size,
-        height: size,
-        padding: const EdgeInsets.all(2),
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(16),
-          border: isSelected
-              ? Border.all(color: px.primary, width: 2)
-              : null,
-        ),
+  final PlixTagColor color;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final px = PlixTheme.of(context);
+    const double size = PlixSpace.s10;
+    return Semantics(
+      button: true,
+      selected: selected,
+      label: '${color.id[0].toUpperCase()}${color.id.substring(1)}',
+      excludeSemantics: true,
+      onTap: onTap,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: onTap,
         child: Container(
+          width: PlixSpace.touchTarget,
+          height: PlixSpace.touchTarget,
+          padding: const EdgeInsets.all(PlixSpace.s1),
           decoration: BoxDecoration(
-            color: c.bg,
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: BorderRadius.circular(PlixRadius.tag(size) + PlixSpace.s2),
+            border: Border.all(color: selected ? px.ink : px.ink.withValues(alpha: 0), width: 2),
           ),
-          alignment: Alignment.center,
-          child: isSelected
-              ? Icon(PhosphorIconsBold.check, color: c.on, size: 20)
-              : null,
+          child: DecoratedBox(
+            decoration: BoxDecoration(color: color.bg, borderRadius: BorderRadius.circular(PlixRadius.tag(size))),
+            child: selected ? Icon(PlixIcons.tick, size: PlixIcon.md, color: color.on) : null,
+          ),
         ),
       ),
     );
   }
+}
+
+/// S06 Tag moment: the student's own Tag settles in with its corner peeled. A tap, or 2.2 s, carries on.
+class TagMoment extends StatefulWidget {
+  const TagMoment({super.key, required this.emoji, required this.handle, required this.color, required this.onDone});
+
+  final String emoji, handle;
+  final PlixTagColor color;
+  final VoidCallback onDone;
+
+  @override
+  State<TagMoment> createState() => _TagMomentState();
+}
+
+class _TagMomentState extends State<TagMoment> with SingleTickerProviderStateMixin {
+  late final AnimationController _c;
+  Timer? _timer;
+  bool _started = false, _done = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _c = AnimationController(vsync: this, duration: PlixMotion.stickerSettle.duration);
+    _timer = Timer(const Duration(milliseconds: 1600) + PlixMotion.stickerSettle.duration, _go);
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_started) return;
+    _started = true;
+    MediaQuery.disableAnimationsOf(context) ? _c.value = 1 : _c.forward();
+    plixHaptic(PlixHaptics.celebrationLand);
+  }
+
+  void _go() {
+    if (_done) return;
+    _done = true;
+    widget.onDone();
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final px = PlixTheme.of(context);
+    const double scale = PlixC.tagStickerScale * 1.25;
+    return Scaffold(
+      backgroundColor: px.background,
+      body: Semantics(
+        liveRegion: true,
+        onTap: _go,
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: _go,
+          child: SizedBox.expand(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(PlixSpace.s8, 0, PlixSpace.s8, PlixSpace.s12),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  SizedBox(
+                    height: PlixSpace.s14 * 2.4,
+                    child: Center(
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Padding(
+                          padding: const EdgeInsets.all(PlixSpace.s8),
+                          child: AnimatedBuilder(
+                            animation: _c,
+                            builder: (context, child) {
+                              final v = PlixMotion.stickerSettle.curve.transform(_c.value);
+                              return Transform.scale(scale: 1.22 - 0.22 * v, child: child);
+                            },
+                            child: CustomPaint(
+                              foregroundPainter: _PeelCorner(ground: px.background, line: px.lineStrong, back: PlixPalette.grey100, cut: px.stickerCut),
+                              child: PlixTagSticker(emoji: widget.emoji, handle: widget.handle, color: widget.color, scale: scale),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: PlixSpace.s6),
+                  Text('${widget.handle} is yours.', textAlign: TextAlign.center, style: PlixType.headlineMedium.copyWith(color: px.ink)),
+                  const SizedBox(height: PlixSpace.s6),
+                  Text(
+                    'That’s how people will see you on Plix.',
+                    textAlign: TextAlign.center,
+                    style: PlixType.bodyLarge.copyWith(color: px.inkMuted),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// The Tag's top right corner, folded over: the ground shows where it was, the sticker's white back where it lies.
+class _PeelCorner extends CustomPainter {
+  const _PeelCorner({required this.ground, required this.line, required this.back, required this.cut});
+
+  final Color ground, line, back, cut;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    const double peel = PlixSpace.s5 * PlixC.tagStickerScale * 1.25;
+    const double out = PlixC.tagStickerCutWidth + PlixSpace.s3;
+    canvas
+      ..save()
+      ..translate(size.width / 2, size.height / 2)
+      ..rotate(PlixTilt.tagRadians)
+      ..translate(-size.width / 2, -size.height / 2);
+    final w = size.width;
+    canvas.drawPath(
+      Path()
+        ..moveTo(w - peel - out, -out)
+        ..lineTo(w + out, -out)
+        ..lineTo(w + out, peel + out)
+        ..close(),
+      Paint()..color = ground,
+    );
+    final flap = Path()
+      ..moveTo(w - peel, 0)
+      ..lineTo(w - peel, peel - PlixRadius.small)
+      ..quadraticBezierTo(w - peel, peel, w - peel + PlixRadius.small, peel)
+      ..lineTo(w, peel)
+      ..close();
+    canvas
+      ..drawPath(
+        flap,
+        Paint()
+          ..shader = LinearGradient(begin: Alignment.topRight, end: Alignment.bottomLeft, colors: [line, back, cut], stops: const [0.5, 0.56, 1])
+              .createShader(Rect.fromLTWH(w - peel, 0, peel, peel)),
+      )
+      ..restore();
+  }
+
+  @override
+  bool shouldRepaint(_PeelCorner old) => old.ground != ground || old.back != back;
 }
