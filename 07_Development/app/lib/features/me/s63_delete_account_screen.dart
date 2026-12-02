@@ -6,10 +6,6 @@ import '../../core/session.dart';
 import '../../router/routes.dart';
 import '../../ui/plix_state.dart';
 
-/// Off until the account can really be deleted from here. While it's off this screen does what it always did (signs out on
-/// this phone), says so before and after, and never claims an account is gone.
-const bool _deletionLive = false;
-
 enum _Public { remove, keep }
 
 /// S63 · Delete account: say what is lost, choose what happens to public resources, type DELETE.
@@ -25,6 +21,8 @@ class S63DeleteAccountScreen extends StatefulWidget {
 class _S63DeleteAccountScreenState extends State<S63DeleteAccountScreen> {
   final TextEditingController _typed = TextEditingController();
   _Public? _pick;
+  bool _busy = false;
+  bool _failed = false;
   bool _done = false;
 
   @override
@@ -39,10 +37,19 @@ class _S63DeleteAccountScreenState extends State<S63DeleteAccountScreen> {
     super.dispose();
   }
 
-  void _go() {
+  Future<void> _go() async {
     FocusManager.instance.primaryFocus?.unfocus();
-    widget.session.signOut();
-    setState(() => _done = true);
+    setState(() {
+      _busy = true;
+      _failed = false;
+    });
+    final ok = await widget.session.deleteAccount(keepPublic: _pick == _Public.keep);
+    if (!mounted) return;
+    setState(() {
+      _busy = false;
+      _failed = !ok;
+      _done = ok;
+    });
   }
 
   @override
@@ -70,11 +77,9 @@ class _S63DeleteAccountScreenState extends State<S63DeleteAccountScreen> {
           child: SingleChildScrollView(
             padding: const EdgeInsets.symmetric(vertical: PlixSpace.s10),
             child: PlixState(
-              art: _deletionLive ? 's63-deleted' : null,
-              headline: _deletionLive ? 'Your account is deleted.' : 'You’re signed out.',
-              body: _deletionLive
-                  ? 'Private files are cleared within 24 h. You can keep exploring Plix without an account.'
-                  : 'Your account is not deleted yet. You can keep exploring Plix without an account.',
+              art: 's63-deleted',
+              headline: 'Your account is deleted.',
+              body: 'Private files are cleared within 24 h. You can keep exploring Plix without an account.',
               actions: [PlixQuietButton(dark: true, label: 'Continue', onTap: () => context.go(R.s30))],
             ),
           ),
@@ -87,7 +92,7 @@ class _S63DeleteAccountScreenState extends State<S63DeleteAccountScreen> {
   Widget _form(BuildContext context) {
     final px = PlixTheme.of(context);
     final typed = _typed.text;
-    final ready = _pick != null && typed == 'DELETE';
+    final ready = _pick != null && typed == 'DELETE' && !_busy;
     final wrong = typed.length >= 'DELETE'.length && typed != 'DELETE';
     const gap = SizedBox(height: PlixSpace.s7);
     return Column(
@@ -103,8 +108,8 @@ class _S63DeleteAccountScreenState extends State<S63DeleteAccountScreen> {
             keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
             padding: EdgeInsets.only(top: PlixSpace.s6, bottom: PlixSpace.s8 + MediaQuery.viewPaddingOf(context).bottom),
             children: [
-              if (!_deletionLive) ...[
-                _inset(const PlixErrorBanner(message: 'Deleting isn’t in the app yet. For now this signs you out on this phone.')),
+              if (_failed) ...[
+                _inset(const PlixErrorBanner(message: 'Your account wasn’t deleted. Check your connection and try again.')),
                 gap,
               ],
               _inset(Text(
@@ -149,7 +154,7 @@ class _S63DeleteAccountScreenState extends State<S63DeleteAccountScreen> {
                 style: PlixButtonStyles.danger(context).merge(
                   FilledButton.styleFrom(minimumSize: const Size.fromHeight(PlixC.buttonHeight)),
                 ),
-                child: const Text(_deletionLive ? 'Delete account' : 'Sign out'),
+                child: Text(_busy ? 'Deleting…' : 'Delete account'),
               )),
             ],
           ),

@@ -665,6 +665,31 @@ class AppSession extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// S63 · FR-ONB-09. Deletes the account on the server (delete_account Edge Function), then clears the Tag and signs
+  /// out so the app carries on as a guest (AC-ONB-09b). Returns false if the server didn't confirm; nothing local changes then.
+  Future<bool> deleteAccount({required bool keepPublic}) async {
+    try {
+      final res = await SupabaseConfig.client.functions.invoke('delete_account', body: {
+        'public_resources': keepPublic ? 'keep' : 'remove',
+        'confirm': 'DELETE',
+      });
+      final data = res.data;
+      if (data is! Map || data['ok'] != true) return false;
+    } catch (e) {
+      debugPrint('delete_account failed: ${e.runtimeType}');
+      return false;
+    }
+    _tagEmoji = null;
+    _tagColour = null;
+    _tagHandle = null;
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.remove('tag_emoji');
+    await prefs.remove('tag_colour');
+    await prefs.remove('tag_handle');
+    signOut();
+    return true;
+  }
+
   void addDocument(PlixDocument doc) {
     _documents.insert(0, doc);
     _persistLibrary();
