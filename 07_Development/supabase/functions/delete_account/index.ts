@@ -5,7 +5,10 @@
 // Explore as a guest.
 //
 // Order: database first (svc_delete_account tombstones the profile and returns
-// the R2 keys), then R2, then the auth user. R2 failures are logged, never block
+// the R2 keys), then R2, then the auth user. The auth user is SOFT-deleted: on the
+// live schema profiles.id cascades from auth.users and resources/points_ledger
+// block that cascade, and "keep as Deleted user" needs the profile row to stay.
+// A soft delete scrambles the email, blocks sign-in and frees it to sign up again. R2 failures are logged, never block
 // the deletion: the person asked to be gone. TODO: retry table for failed purges.
 import { fail, json, preflight, readJson } from "../_shared/http.ts";
 import { getUser, serviceClient } from "../_shared/auth.ts";
@@ -64,8 +67,10 @@ Deno.serve(async (req) => {
     let folders: string[] = [];
     try {
       const prefix = `${user.id}/`;
-      const [backups, staging] = await Promise.all([r2ListKeys(R2_PREFIX.backups + prefix), r2ListKeys(R2_PREFIX.staging + prefix)]);
-      folders = [...backups, ...staging];
+      const lists = await Promise.all(
+        [R2_PREFIX.backups, R2_PREFIX.staging, R2_PREFIX.sends].map((p) => r2ListKeys(p + prefix)),
+      );
+      folders = lists.flat();
     } catch (err) {
       console.error("delete_account: list", err);
     }
@@ -75,7 +80,7 @@ Deno.serve(async (req) => {
     console.error("delete_account: R2 not configured, files not purged for", user.id);
   }
 
-  const { error: authError } = await service.auth.admin.deleteUser(user.id);
+  const { error: authError } = await service.auth.admin.deleteUser(user.id, true);
   if (authError) {
     console.error("delete_account: auth deleteUser", authError.message);
     return fail("internal", 500);
