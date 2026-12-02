@@ -1,6 +1,7 @@
 import 'dart:async' show unawaited;
 
-import 'package:flutter/foundation.dart' show kIsWeb;
+import 'package:firebase_core/firebase_core.dart';
+import 'package:flutter/foundation.dart' show debugPrint, kIsWeb;
 import 'package:flutter/services.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter/widgets.dart';
@@ -11,10 +12,12 @@ import 'app.dart';
 import 'core/config/supabase_config.dart';
 import 'core/services/document_files.dart';
 import 'core/services/local_notify.dart';
+import 'core/services/push_service.dart';
 import 'core/session.dart';
 import 'features/guide/guide_progress.dart';
 import 'features/splash/plix_lockup.dart';
 import 'features/splash/s00_launch_screen.dart';
+import 'firebase_options.dart';
 import 'ui/liquid_logo.dart';
 import 'core/services/trash.dart';
 import 'features/library/widgets/page_order.dart';
@@ -30,6 +33,14 @@ Future<void> main() async {
   // Web test bench (Point mode): semantics on, so a pointed-at widget has its label in the page, not just canvas pixels.
   if (kIsWeb && const bool.fromEnvironment('ANNOTATE')) SemanticsBinding.instance.ensureSemantics();
   await SupabaseConfig.initialize();
+  if (!kIsWeb) {
+    try {
+      await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform)
+          .timeout(const Duration(seconds: 3));
+    } catch (e) {
+      debugPrint('Firebase init notice: $e');
+    }
+  }
   final tSupabase = clock.elapsedMilliseconds;
   // PDFium for Scan / Import / Add pages (PdfiumEngine). Its hooks are set synchronously; the engine's own start (a
   // worker isolate) finishes in the background, and every pdfrx call waits for it, so the first frame doesn't.
@@ -61,8 +72,9 @@ Future<void> main() async {
     annotateLog('perf launch→first frame ${clock.elapsedMilliseconds} ms '
         '(supabase $tSupabase, session ready $tSession, runApp $tRunApp)');
   });
-  // Local notifications: set up, but nothing is asked here (the permission prompt waits until one is first needed).
+  // Local & live push notifications: set up listeners without asking permission at launch (FR-NOT-01).
   LocalNotify.init();
+  unawaited(PushService.init());
   // Temp caches (previews, share copies), well after launch so it never competes with the first screens.
   if (!kIsWeb) Future<void>.delayed(const Duration(seconds: 20), DocumentFiles.sweepTemp);
 }

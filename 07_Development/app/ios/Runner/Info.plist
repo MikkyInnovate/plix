@@ -39,6 +39,8 @@
 	<string>1078178007294-tb4kj8n9edmtgvu1leoas6gpn5cc5n1b.apps.googleusercontent.com</string>
 	<key>GIDServerClientID</key>
 	<string>1078178007294-ihasld6og65b0sa08jlpd92tr6qda277.apps.googleusercontent.com</string>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>NSMicrophoneUsageDescription</key>
@@ -47,6 +49,10 @@
 	<string>Plix turns your voice note into text on this phone.</string>
 	<key>NSCameraUsageDescription</key>
 	<string>Plix uses the camera only while you scan pages into a document.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Plix accesses your photo library only when you choose photos of notes to import into a document.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Plix may use your approximate location only if required by embedded media or photo metadata when importing study notes.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>
@@ -70,6 +76,10 @@
 	</dict>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>remote-notification</string>
+	</array>
 	<key>UILaunchStoryboardName</key>
 	<string>LaunchScreen</string>
 	<key>UIMainStoryboardFile</key>
