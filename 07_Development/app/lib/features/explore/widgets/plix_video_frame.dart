@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import 'package:plix_design_system/plix_design_system.dart';
 
 /// What a library video looks like before it plays: a dark 16:9 screen, a play glyph in the middle and an empty

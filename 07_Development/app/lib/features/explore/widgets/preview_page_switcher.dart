@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import 'package:plix_design_system/plix_design_system.dart';
 
 /// A quiet ‹ or › on the preview's edge: 48 dp target, a small disc on the surface, gone at the end of the run.

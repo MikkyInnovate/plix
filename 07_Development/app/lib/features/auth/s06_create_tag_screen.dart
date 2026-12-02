@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:plix_design_system/plix_design_system.dart';
 
+import '../../core/services/push_service.dart';
 import '../../core/services/supabase_service.dart';
 import '../../core/session.dart';
 import '../../ui/plix_form_field.dart';
@@ -105,6 +106,8 @@ class _S06CreateTagScreenState extends State<S06CreateTagScreen> {
               handle: '@${_handleController.text.trim()}',
               color: _selectedColor,
               onDone: () {
+                // FR-NOT-01: ask notification permission after Tag creation (never at launch).
+                unawaited(PushService.requestAndRegister());
                 if (mounted && context.canPop()) context.pop();
               },
             )

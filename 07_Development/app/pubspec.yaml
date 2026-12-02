@@ -12,8 +12,8 @@ dependencies:
     sdk: flutter
   cupertino_icons: ^1.0.8
   plix_design_system:
-    path: ../../03_Brand_Identity/shared/design-system/flutter # was packages/plix_design_system, which isn't in the repo
-  phosphor_flutter: ^2.1.0
+    path: ../../03_Brand_Identity/shared/design-system/flutter
+  phosphoricons_flutter: ^1.1.1
   go_router: ^14.6.0
   supabase_flutter: ^2.8.0
   flutter_svg: ^2.0.10
@@ -29,9 +29,9 @@ dependencies:
   archive: ^4.0.2
   # Upload (2026-11-23): ML Kit / VisionKit scanner, PDFium page engine, page compression
   cunning_document_scanner: ^3.1.0
-  pdfrx: ^2.2.24 # 2.2.x supports Flutter 3.38 (2.3+ needs 3.41+). The app is held on Flutter 3.38 by phosphor_flutter 2.1.0
+  pdfrx: ^2.13.1
   # Share stamp (FR-PUB-23): PDFium edit calls pdfrx doesn't wrap. Both were already locked via pdfrx; listed so they can be imported.
-  pdfium_dart: ^0.1.3
+  pdfium_dart: '>=0.1.3 <1.0.0'
   ffi: ^2.1.0
   image: '>=4.5.4 <4.11.0' # pdf 3.11/3.12 caps archive < 4.1, which image 4.11+ outgrew
   speech_to_text: ^7.4.0
@@ -54,6 +54,10 @@ dependencies:
   # Speed (2026-12-01): page compression and the camera's framing crop run in the OS (iOS ImageIO / Android Bitmap)
   # instead of pure Dart. MIT. The Dart path in ImageCompressor stays as the fallback (and runs in tests).
   flutter_image_compress: ^2.5.1
+  # Firebase Core 4.x + Messaging 16.x use firebase-ios-sdk 12.x (app-check 11.x),
+  # staying SwiftPM-compatible with google_sign_in 6.x (googlesignin-ios 8.0.0).
+  firebase_core: ^4.0.0
+  firebase_messaging: ^16.0.0
 
 dev_dependencies:
   flutter_test:

@@ -1,7 +1,11 @@
+import 'dart:async' show unawaited;
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:timezone/timezone.dart' as tz;
+
+import 'push_service.dart';
 
 /// Local notifications: the iPhone's own banner on the Lock Screen and Home Screen, made on the phone. No APNs, no
 /// server (the free Apple Personal Team can't do remote push; local notifications need nothing but the user's yes).
@@ -54,9 +58,17 @@ abstract final class LocalNotify {
     if (!await init()) return false;
     try {
       final ios = _plugin.resolvePlatformSpecificImplementation<IOSFlutterLocalNotificationsPlugin>();
-      if (ios != null) return await ios.requestPermissions(alert: true, sound: true) ?? false;
+      if (ios != null) {
+        final granted = await ios.requestPermissions(alert: true, sound: true) ?? false;
+        if (granted) unawaited(PushService.syncTokenIfAuthorized());
+        return granted;
+      }
       final android = _plugin.resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>();
-      if (android != null) return await android.requestNotificationsPermission() ?? false;
+      if (android != null) {
+        final granted = await android.requestNotificationsPermission() ?? false;
+        if (granted) unawaited(PushService.syncTokenIfAuthorized());
+        return granted;
+      }
     } catch (e) {
       debugPrint('LocalNotify permission: $e');
     }

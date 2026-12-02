@@ -3,13 +3,14 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import 'package:plix_design_system/plix_design_system.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../annotate/annotate.dart';
 import '../../core/services/app_icon_service.dart';
 import '../../core/services/local_notify.dart';
+import '../../core/services/push_service.dart';
 import '../../core/services/send_service.dart';
 import '../../core/session.dart';
 import '../../router/routes.dart';
@@ -132,6 +133,21 @@ class _S62SettingsScreenState extends State<S62SettingsScreen> {
     if (!_guest) {
       const SendService().whoCanSend().then((v) {
         if (mounted) setState(() => _whoCanSend = v);
+      }).catchError((_) {});
+      PushService.loadSettings().then((prefs) {
+        if (prefs == null || !mounted) return;
+        setState(() {
+          for (final entry in _notifColumns.entries) {
+            final v = prefs[entry.value];
+            if (v != null) _saved[entry.key] = v;
+          }
+          _notifFilesSent = prefs['send_received'] ?? _notifFilesSent;
+          _notifSendRequests = prefs['send_request'] ?? _notifSendRequests;
+          _notifPubUpdates = prefs['status_change'] ?? _notifPubUpdates;
+          _notifHelped = prefs['helped'] ?? _notifHelped;
+          _notifTop10 = prefs['top10'] ?? _notifTop10;
+          _notifEarnedIcons = prefs['icon_earned'] ?? _notifEarnedIcons;
+        });
       }).catchError((_) {});
     }
     // The ring follows the icon iOS is really showing (null off iOS: keep the default).
@@ -463,6 +479,15 @@ class _S62SettingsScreenState extends State<S62SettingsScreen> {
     );
   }
 
+  static const Map<String, String> _notifColumns = {
+    'Files sent to you': 'send_received',
+    'Send requests': 'send_request',
+    'Publication updates': 'status_change',
+    'Your notes helped people': 'helped',
+    'Top 10 this month': 'top10',
+    'Earned icons': 'icon_earned',
+  };
+
   /// Switches remember their setting (Mikky, 2026-12-01), saved under "setting.<label>".
   final Map<String, bool> _saved = {};
 
@@ -472,6 +497,11 @@ class _S62SettingsScreenState extends State<S62SettingsScreen> {
       _saved[label] = v;
     });
     SharedPreferences.getInstance().then((p) => p.setBool('setting.$label', v));
+    final col = _notifColumns[label];
+    if (col != null && !_guest) {
+      if (v) PushService.requestAndRegister();
+      PushService.updateSetting(col, v);
+    }
   }
 
   Widget _switch(IconData icon, String label, bool value, ValueChanged<bool> set, [String? helper]) {
