@@ -78,11 +78,12 @@ void main() {
       expect(find.text('MTH 101 notes'), findsWidgets);
       expect(find.text('Edit pages'), findsOneWidget);
       expect(find.text('Publish'), findsOneWidget);
-      expect(find.text('Thu 12:00'), findsOneWidget);
+      expect(find.text('3 Nov 12:00'), findsOneWidget); // the class's real date
     });
 
     testWidgets('S13EditPagesScreen renders selection subtitle and toolbar', (tester) async {
       final session = AppSession();
+      session.documents.add(PlixDocument(id: 'mth101', title: 'MTH 101 notes', pages: 4, mb: 1, updatedAt: DateTime(2026, 11, 3)));
 
       await tester.pumpWidget(
         MaterialApp(
@@ -115,23 +116,37 @@ void main() {
       expect(find.text('Top contributors'), findsOneWidget);
       expect(find.text('This month'), findsOneWidget);
       expect(find.text('All time'), findsOneWidget);
-      // Live zero-state when no contributors in DB yet (no mock data)
-      expect(find.text('No contributors yet'), findsOneWidget);
-      expect(find.text('Share your notes to join the thank-you wall.'), findsOneWidget);
+      // No server here: the error state, and no pinned row (S50 index.html `failed`, `pinned`).
+      expect(find.text('The leaderboard didn’t load.'), findsOneWidget);
+      expect(find.text('Share your notes to join the thank-you wall.'), findsNothing);
     });
 
     testWidgets('S61PublicProfileScreen renders profile header and sections', (tester) async {
-      final session = AppSession();
+      final session = AppSession()..addPoints(5);
 
       await tester.pumpWidget(
         MaterialApp(
-          home: S61PublicProfileScreen(session: session, profileId: 'ade'),
+          home: S61PublicProfileScreen(session: session, profileId: 'me'),
         ),
       );
 
-      expect(find.text('@ade'), findsOneWidget);
+      // the header, and the live Tag on the empty art (05b slot art)
+      expect(find.text(session.userProfile.handle), findsNWidgets(2));
+      expect(find.text('5'), findsOneWidget);
       expect(find.text('Contributor'), findsOneWidget);
       expect(find.text('Shared resources'), findsOneWidget);
+    });
+
+    testWidgets('S61PublicProfileScreen invents nothing when a profile does not load', (tester) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: S61PublicProfileScreen(session: AppSession(), profileId: 'ade'),
+        ),
+      );
+      await tester.pump();
+
+      expect(find.text('This profile didn’t load.'), findsOneWidget);
+      expect(find.text('Contributor'), findsNothing);
     });
 
     testWidgets('S51HowPointsWorkScreen renders sequential animated meter and rule cards', (tester) async {
@@ -222,7 +237,7 @@ void main() {
       );
 
       // Initially empty documents tab
-      expect(find.text('No documents yet'), findsOneWidget);
+      expect(find.text('Scan your first class.'), findsOneWidget);
 
       // Download a new resource while on the documents tab
       final newRes = PlixResource(
@@ -241,7 +256,7 @@ void main() {
       await tester.pump();
 
       expect(find.text('CSC 399'), findsWidgets);
-      expect(find.text('No documents yet'), findsNothing);
+      expect(find.text('Scan your first class.'), findsNothing);
     });
   });
 }

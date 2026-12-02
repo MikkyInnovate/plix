@@ -1,18 +1,27 @@
+import 'dart:io' show Platform;
+
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:plix_design_system/plix_design_system.dart';
+import 'package:url_launcher/url_launcher.dart';
 
+import '../../core/services/capture_draft.dart';
 import '../../core/services/capture_service.dart';
 import '../../core/services/scanner_service.dart';
 import '../../core/session.dart';
+import 'plix_camera_screen.dart';
 import 'widgets/capture_state_view.dart';
 
 /// S20 · Scanner (FR-DOC-01, AC-DOC-01, AC-DOC-01b).
-/// The scanner is system UI (ML Kit on Android, VisionKit on iOS); Plix doesn't
-/// draw it. This route opens it at once and only shows Plix's own parts:
-/// the camera-off state (fallback scanner, permission denied) and "no scanner".
-/// A scan goes to S21 (with the target fixed when it came from S12 Add pages).
+///
+/// Since 2026-12-01 (Mikky: "I don't know the zoom while snapping, and when it snaps it looks like a different angle
+/// … not exactly what I snapped") S20 is the Plix camera ([PlixCameraScreen]): zoom you can see, and the page kept
+/// exactly as framed. The system scanner (VisionKit on iOS, ML Kit on Android), which finds and squares up the page
+/// itself, is one toggle away as "Auto edges". Either way the pages go to S21 (with the target fixed when it came
+/// from S12 Add pages), where Edit page takes over.
+///
+/// Plix draws the camera-off state (permission denied) and "no camera" here.
 class S20ScannerScreen extends StatefulWidget {
   const S20ScannerScreen({super.key, required this.session, this.targetDocId, this.capture = const CaptureService()});
 
@@ -26,28 +35,28 @@ class S20ScannerScreen extends StatefulWidget {
 
 class _S20ScannerScreenState extends State<S20ScannerScreen> {
   ScanOutcome? _failure;
+  int _attempt = 0;
 
-  @override
-  void initState() {
-    super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) => _scan());
+  void _toSave(String inboxDir, List<String> jpegPaths) {
+    widget.session.pendingCapture = CaptureDraft(
+      kind: CaptureKind.scan,
+      inboxDir: inboxDir,
+      pageCount: jpegPaths.length,
+      jpegPaths: jpegPaths,
+    );
+    final target = widget.targetDocId;
+    context.pushReplacement(target != null ? '/save?target=$target' : '/save');
   }
 
-  Future<void> _scan() async {
-    setState(() => _failure = null);
-    final (outcome, draft) = await widget.capture.scan();
-    if (!mounted) return;
-    switch (outcome) {
-      case ScanOutcome.scanned:
-        widget.session.pendingCapture = draft;
-        final target = widget.targetDocId;
-        context.pushReplacement(target != null ? '/save?target=$target' : '/save');
-      case ScanOutcome.cancelled:
-        context.pop(); // "Cancel → back, nothing saved"
-      case ScanOutcome.cameraDenied:
-      case ScanOutcome.unavailable:
-        setState(() => _failure = outcome);
-    }
+  void _retry() => setState(() {
+    _failure = null;
+    _attempt++; // a fresh camera
+  });
+
+  /// iOS asks for the camera once; after a No, only Settings can turn it back on (and iOS restarts the app when it
+  /// changes there).
+  Future<void> _openSettings() async {
+    if (!await launchUrl(Uri.parse('app-settings:'))) _retry();
   }
 
   void _import() {
@@ -61,19 +70,20 @@ class _S20ScannerScreenState extends State<S20ScannerScreen> {
     final failure = _failure;
 
     if (failure == null) {
-      // Behind the system scanner while it opens and closes.
-      return const Scaffold(
-        backgroundColor: PlixPalette.grey900,
-        body: Center(child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2.5)),
+      return PlixCameraScreen(
+        key: ValueKey(_attempt),
+        onDone: _toSave,
+        onClose: () => context.pop(), // "Cancel → back, nothing saved"
+        onFailure: (outcome) => setState(() => _failure = outcome),
+        onAutoEdges: (limit) => widget.capture.scanner.scan(pageLimit: limit),
       );
     }
 
     final denied = failure == ScanOutcome.cameraDenied;
     return Scaffold(
-      backgroundColor: px.ground,
+      backgroundColor: px.background,
       appBar: AppBar(
-        backgroundColor: px.ground,
-        elevation: 0,
+        backgroundColor: px.background,
         leading: IconButton(
           icon: Icon(PhosphorIconsRegular.x, color: px.ink),
           tooltip: 'Close scanner',
@@ -92,8 +102,8 @@ class _S20ScannerScreenState extends State<S20ScannerScreen> {
               primaryLabel: 'Import',
               primaryIcon: PhosphorIconsRegular.fileArrowDown,
               onPrimary: _import,
-              secondaryLabel: denied ? 'Try again' : 'Not now',
-              onSecondary: denied ? _scan : () => context.pop(),
+              secondaryLabel: denied ? (Platform.isIOS ? 'Open Settings' : 'Try again') : 'Not now',
+              onSecondary: denied ? (Platform.isIOS ? _openSettings : _retry) : () => context.pop(),
             ),
           ),
         ),

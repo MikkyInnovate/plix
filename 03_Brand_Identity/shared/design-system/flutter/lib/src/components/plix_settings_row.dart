@@ -2,6 +2,7 @@
 // Section label, label with the value on the right, switch, chevron, or a destructive row
 // (error colour + icon + words, never colour alone).
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show HapticFeedback;
 
 import '../generated/plix_icons.g.dart';
 import '../generated/plix_components.g.dart';
@@ -69,7 +70,10 @@ class PlixSettingsRow extends StatelessWidget {
     final Color iconColor = destructive ? cs.error : px.inkMuted;
     final bool hasSwitch = switchValue != null;
     final VoidCallback? tap = hasSwitch
-        ? (onSwitchChanged == null ? null : () => onSwitchChanged!(!switchValue!))
+        ? (onSwitchChanged == null ? null : () {
+                HapticFeedback.selectionClick();
+                onSwitchChanged!(!switchValue!);
+              })
         : onTap;
     return MergeSemantics(
       child: Material(

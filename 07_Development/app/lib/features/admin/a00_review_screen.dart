@@ -4,6 +4,7 @@ import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:plix_design_system/plix_design_system.dart';
 
 import '../../core/session.dart';
+import '../../ui/plix_snack.dart';
 
 /// A00 · Review (Admin Home)
 class A00ReviewScreen extends StatelessWidget {
@@ -166,9 +167,7 @@ class _A01ReviewQueueScreenState extends State<A01ReviewQueueScreen> {
 
   void _action(int index, String outcome) {
     setState(() => _queue.removeAt(index));
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text('Submission $outcome')),
-    );
+    showPlixSnack(context, 'Submission $outcome');
   }
 
   @override

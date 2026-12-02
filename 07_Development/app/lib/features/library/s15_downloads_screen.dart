@@ -32,6 +32,7 @@ class S15DownloadsScreen extends StatelessWidget {
             title: Text('Downloads', style: PlixType.titleLarge.copyWith(color: px.ink)),
           ),
           body: SafeArea(
+            bottom: false,
             child: Column(
               children: [
                 // Storage meter banner
@@ -97,7 +98,7 @@ class S15DownloadsScreen extends StatelessWidget {
                           ),
                         )
                       : ListView.builder(
-                          padding: const EdgeInsets.fromLTRB(16, 4, 16, 120),
+                          padding: EdgeInsets.fromLTRB(16, 4, 16, PlixNavDock.listBottomPad(context, scan: true)),
                           itemCount: downloads.length,
                           itemBuilder: (context, index) {
                             final res = downloads[index];

@@ -1,16 +1,19 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:plix_design_system/plix_design_system.dart';
 
+import '../../core/services/send_service.dart';
 import '../../core/session.dart';
+import '../../data/models/models.dart';
+import '../../ui/plix_art.dart';
+import '../../ui/plix_snack.dart';
+import '../../ui/plix_state.dart';
 
-/// S17 · Requests Screen
-/// Matches Image 7 pixel for pixel:
-/// - Header banner with pencil/stickers illustration
-/// - Request cards with purple sender pill, document thumbnail, note support,
-///   Accept / Decline actions, and "They won't know if you decline" footnote.
+/// S17 · Requests (members only): new senders wait here; nothing opens until it's accepted. One tonal Accept, a text Decline.
+/// Live (sends live patch 2026-12-01): the list is `sends` rows addressed to me with status `request` (RLS: recipient
+/// only); answers go to `respond_request`. Decline is silent: the sender is never told (AC-SND-04c). Accepting someone
+/// accepts the person, so their next sends arrive straight in Shared with me (AC-SND-04). Report a sender waits for
+/// the reports table (A02 People), so ⋯ offers Block only.
 class S17RequestsScreen extends StatefulWidget {
   const S17RequestsScreen({super.key, required this.session});
 
@@ -21,463 +24,106 @@ class S17RequestsScreen extends StatefulWidget {
 }
 
 class _S17RequestsScreenState extends State<S17RequestsScreen> {
-  late final List<Map<String, dynamic>> _requests;
+  /// Answered on this visit, hidden while the server catches up.
+  final Set<String> _answered = {};
+  final Set<String> _busy = {};
 
   @override
   void initState() {
     super.initState();
-    // Initialize from live session shared requests (zero mock data)
-    final reqs = widget.session.sharedItems.where((i) => i.isRequest).toList();
-    _requests = reqs.map((i) {
-      return {
-        'id': i.id,
-        'handle': i.sender.handle,
-        'emoji': i.sender.emoji,
-        'tagColor': PlixTagColors.byId(i.sender.colorId),
-        'title': i.title,
-        'mb': i.mb,
-        'pages': i.pages,
-        'time': 'Recently',
-        'note': i.note,
-      };
-    }).toList();
+    widget.session.refreshShared();
   }
 
-  void _accept(int index) {
-    final req = _requests[index];
+  List<PlixSharedItem> get _waiting => [
+        for (final i in widget.session.sharedItems)
+          if (i.isRequest && !_answered.contains(i.id)) i,
+      ];
+
+  Future<void> _answer(PlixSharedItem r, String action, String message, {String? snackAction, VoidCallback? onAction}) async {
+    if (_busy.contains(r.id)) return;
+    final messenger = ScaffoldMessenger.of(context);
     setState(() {
-      _requests.removeAt(index);
+      _busy.add(r.id);
+      _answered.add(r.id);
     });
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text('Accepted ${req['title']}. It’s in Shared with me.'),
-        action: SnackBarAction(
-          label: 'View',
-          onPressed: () => context.pop(),
-        ),
-      ),
-    );
+    final ok = await const SendService().respond(r.id, action);
+    if (!mounted) return;
+    setState(() => _busy.remove(r.id));
+    if (!ok) {
+      setState(() => _answered.remove(r.id));
+      showPlixSnackOn(messenger, 'That didn’t go through. Check your connection and try again.');
+      return;
+    }
+    await widget.session.refreshShared();
+    showPlixSnackOn(messenger, message, action: snackAction, onAction: onAction);
   }
 
-  void _decline(int index) {
-    final req = _requests[index];
-    setState(() {
-      _requests.removeAt(index);
-    });
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: const Text('Declined'),
-        action: SnackBarAction(
-          label: 'Undo',
-          onPressed: () {
-            setState(() {
-              _requests.insert(index, req);
-            });
-          },
-        ),
-      ),
-    );
-  }
-
-  void _showMoreMenu(BuildContext context, Map<String, dynamic> req) {
-    showModalBottomSheet(
-      context: context,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(PlixRadius.sheet)),
-      ),
-      builder: (ctx) => SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 16),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              ListTile(
-                leading: const Icon(PhosphorIconsRegular.prohibit, color: Colors.red),
-                title: Text('Block ${req['handle']}', style: const TextStyle(color: Colors.red)),
-                onTap: () {
-                  Navigator.pop(ctx);
-                  setState(() => _requests.remove(req));
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(content: Text('Blocked ${req['handle']}')),
-                  );
-                },
-              ),
-              ListTile(
-                leading: Icon(PhosphorIconsRegular.flag, color: Theme.of(context).colorScheme.onSurface),
-                title: Text('Report ${req['handle']}'),
-                onTap: () {
-                  Navigator.pop(ctx);
-                  context.push('/report/${req['id']}');
-                },
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
+  /// "Just now", "12 min ago", "1 h ago", "Yesterday", then the date (data.js `ago`).
+  static String _ago(DateTime d) {
+    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    final gap = DateTime.now().difference(d);
+    if (gap.inMinutes < 1) return 'Just now';
+    if (gap.inMinutes < 60) return '${gap.inMinutes} min ago';
+    if (gap.inHours < 24) return '${gap.inHours} h ago';
+    if (gap.inHours < 48) return 'Yesterday';
+    return '${d.day} ${months[d.month - 1]}';
   }
 
   @override
   Widget build(BuildContext context) {
+    return ListenableBuilder(listenable: widget.session, builder: (context, _) => _build(context));
+  }
+
+  Widget _build(BuildContext context) {
     final px = PlixTheme.of(context);
-    final dark = Theme.of(context).brightness == Brightness.dark;
-
+    final list = _waiting;
     return Scaffold(
-      backgroundColor: px.ground,
+      backgroundColor: px.background,
       appBar: AppBar(
-        backgroundColor: px.ground,
-        elevation: 0,
-        scrolledUnderElevation: 0,
-        leading: IconButton(
-          icon: Icon(PhosphorIconsRegular.arrowLeft, color: px.ink, size: 24),
-          onPressed: () => context.pop(),
-        ),
-        title: Text(
-          'Requests',
-          style: PlixType.headlineMedium.copyWith(
-            color: px.ink,
-            fontWeight: FontWeight.w800,
-            fontSize: 22,
-          ),
-        ),
+        toolbarHeight: PlixC.appBarHeight,
+        leading: IconButton(tooltip: 'Back to Shared with me', icon: Icon(PlixIcons.back, color: px.ink), onPressed: () => context.pop()),
+        titleSpacing: PlixC.appBarTitleGap,
+        title: Text('Requests', style: PlixType.headlineSmall.copyWith(color: px.ink)),
       ),
-      body: SafeArea(
-        child: _requests.isEmpty
-            ? _buildEmptyState(px, dark)
-            : ListView(
-                padding: const EdgeInsets.fromLTRB(16, 4, 16, 32),
-                children: [
-                  // Top Intro Card matching Image 7
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 16),
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                        SvgPicture.asset(
-                          dark
-                              ? 'assets/images/illustrations/s17-request-dark.svg'
-                              : 'assets/images/illustrations/s17-request.svg',
-                          width: 52,
-                          height: 38,
-                          placeholderBuilder: (_) => const Icon(PhosphorIconsRegular.tray, size: 36),
-                        ),
-                        const SizedBox(width: 14),
-                        Expanded(
-                          child: Text(
-                            'New senders wait here. Nothing opens until you accept.',
-                            style: TextStyle(
-                              color: px.inkMuted,
-                              fontSize: 14,
-                              height: 1.35,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-
-                  // Request Cards
-                  ..._requests.asMap().entries.map((entry) {
-                    final index = entry.key;
-                    final req = entry.value;
-                    return _buildRequestCard(index, req, px, dark);
-                  }),
-                ],
-              ),
-      ),
-    );
-  }
-
-  Widget _buildRequestCard(int index, Map<String, dynamic> req, PlixThemeData px, bool dark) {
-    final hasNote = req['note'] != null && (req['note'] as String).isNotEmpty;
-
-    return Container(
-      margin: const EdgeInsets.only(bottom: 16),
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: dark ? const Color(0xFF2C2C2E) : Colors.white,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: px.hairline),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: dark ? 0.2 : 0.04),
-            blurRadius: 8,
-            offset: const Offset(0, 2),
-          ),
-        ],
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          // Header: Purple pill tag + "wants to send you a file" + more menu
-          Row(
-            children: [
-              // Sender Tag Pill matching Image 7
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-                decoration: BoxDecoration(
-                  color: req['tagColor'] as Color? ?? const Color(0xFF8E44AD),
-                  borderRadius: BorderRadius.circular(16),
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
+      body: list.isEmpty
+          ? const PlixState(
+              art: 's17-request',
+              headline: 'No requests right now.',
+              body: 'When someone new sends you a file, it waits here until you say yes.',
+            )
+          : ListView(
+              padding: EdgeInsets.fromLTRB(PlixSpace.insetScreen, PlixSpace.s4, PlixSpace.insetScreen, PlixNavDock.listBottomPad(context)),
+              children: [
+                Row(
                   children: [
-                    Text(
-                      req['emoji'] as String,
-                      style: const TextStyle(fontSize: 13),
-                    ),
-                    const SizedBox(width: 5),
-                    Text(
-                      req['handle'] as String,
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontWeight: FontWeight.bold,
-                        fontSize: 13,
+                    const PlixArt('s17-request', width: PlixSpace.s13, height: PlixSpace.s11),
+                    const SizedBox(width: PlixSpace.s5),
+                    Expanded(
+                      child: Text(
+                        'New senders wait here. Nothing opens until you accept.',
+                        style: PlixType.bodyMedium.copyWith(color: px.inkMuted),
                       ),
                     ),
                   ],
                 ),
-              ),
-              const SizedBox(width: 8),
-
-              Expanded(
-                child: Text(
-                  'wants to send you a file',
-                  style: TextStyle(
-                    color: px.ink,
-                    fontSize: 14,
-                    fontWeight: FontWeight.w500,
-                  ),
-                  overflow: TextOverflow.ellipsis,
-                ),
-              ),
-
-              IconButton(
-                icon: Icon(PhosphorIconsRegular.dotsThreeVertical, color: px.inkMuted, size: 20),
-                onPressed: () => _showMoreMenu(context, req),
-                padding: EdgeInsets.zero,
-                constraints: const BoxConstraints(),
-              ),
-            ],
-          ),
-
-          // Optional Note Callout (accounts for if request has a note or not)
-          if (hasNote) ...[
-            const SizedBox(height: 12),
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-              decoration: BoxDecoration(
-                color: px.surfaceContainerLow,
-                borderRadius: BorderRadius.circular(10),
-                border: Border.all(color: px.hairline),
-              ),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Icon(
-                    PhosphorIconsRegular.chatCircleText,
-                    size: 16,
-                    color: px.inkMuted,
-                  ),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: Text(
-                      '“${req['note']}”',
-                      style: TextStyle(
-                        color: px.ink,
-                        fontSize: 13,
-                        fontStyle: FontStyle.italic,
-                        height: 1.35,
-                      ),
-                    ),
+                for (final r in list) ...[
+                  const SizedBox(height: PlixSpace.s6),
+                  PlixRequestCard(
+                    senderEmoji: r.sender.emoji,
+                    senderHandle: r.sender.handle,
+                    senderColor: PlixTagColors.byId(r.sender.colorId),
+                    title: r.title,
+                    // size and pages, then when it came, on its own line (S17 a-pile `px-request__meta` ×2)
+                    meta: '${r.mb} MB · ${PlixFormat.countNoun(r.pages, 'page', 'pages')}\n${_ago(r.date)}',
+                    onAccept: () => _answer(r, 'accept', 'Accepted. It’s in Shared with me.', snackAction: 'View', onAction: () {
+                      if (mounted) context.pop();
+                    }),
+                    onDecline: () => _answer(r, 'decline', 'Declined. They won’t know.'),
+                    onBlock: () => _answer(r, 'block', 'Blocked ${r.sender.handle}. They can’t send you files.'),
                   ),
                 ],
-              ),
+              ],
             ),
-          ],
-
-          const SizedBox(height: 16),
-
-          // Document Preview & Details
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              // White document paper preview thumbnail with ruled lines
-              _buildDocThumbnail(dark),
-              const SizedBox(width: 14),
-
-              // Title and Meta
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      req['title'] as String,
-                      style: TextStyle(
-                        color: px.ink,
-                        fontWeight: FontWeight.w800,
-                        fontSize: 16,
-                        height: 1.25,
-                      ),
-                    ),
-                    const SizedBox(height: 6),
-                    Text(
-                      '${req['mb']} MB · ${req['pages']} page',
-                      style: TextStyle(
-                        color: px.inkMuted,
-                        fontSize: 13,
-                      ),
-                    ),
-                    const SizedBox(height: 3),
-                    Text(
-                      req['time'] as String,
-                      style: TextStyle(
-                        color: px.inkMuted,
-                        fontSize: 13,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
-
-          const SizedBox(height: 18),
-
-          // Actions Row: Accept pill & Decline text button
-          Row(
-            children: [
-              // Accept button matching Image 7
-              GestureDetector(
-                onTap: () => _accept(index),
-                child: Container(
-                  height: 42,
-                  padding: const EdgeInsets.symmetric(horizontal: 24),
-                  decoration: BoxDecoration(
-                    color: dark ? const Color(0xFF3E1F47) : const Color(0xFFF9E8F9),
-                    borderRadius: BorderRadius.circular(21),
-                  ),
-                  alignment: Alignment.center,
-                  child: Text(
-                    'Accept',
-                    style: TextStyle(
-                      color: dark ? const Color(0xFFD474E6) : const Color(0xFF8E44AD),
-                      fontWeight: FontWeight.w800,
-                      fontSize: 15,
-                    ),
-                  ),
-                ),
-              ),
-              const SizedBox(width: 16),
-
-              // Decline button matching Image 7
-              GestureDetector(
-                onTap: () => _decline(index),
-                child: Text(
-                  'Decline',
-                  style: TextStyle(
-                    color: px.ink,
-                    fontWeight: FontWeight.w700,
-                    fontSize: 15,
-                  ),
-                ),
-              ),
-            ],
-          ),
-
-          const SizedBox(height: 12),
-
-          // Footnote matching Image 7
-          Text(
-            'They won’t know if you decline.',
-            style: TextStyle(
-              color: px.inkMuted,
-              fontSize: 12,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  /// White document page thumbnail simulating printed content
-  Widget _buildDocThumbnail(bool dark) {
-    return Container(
-      width: 68,
-      height: 92,
-      padding: const EdgeInsets.all(8),
-      decoration: BoxDecoration(
-        color: const Color(0xFFFAFAFA),
-        borderRadius: BorderRadius.circular(6),
-        border: Border.all(color: const Color(0xFFE0E0E0)),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.08),
-            blurRadius: 4,
-            offset: const Offset(1, 2),
-          ),
-        ],
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          // Title line
-          Container(height: 4, width: 44, color: const Color(0xFF9E9E9E)),
-          const SizedBox(height: 6),
-          // Subtitle line
-          Container(height: 3, width: 36, color: const Color(0xFFBDBDBD)),
-          const SizedBox(height: 8),
-          // Body lines
-          Container(height: 2.5, width: 50, color: const Color(0xFFE0E0E0)),
-          const SizedBox(height: 4),
-          Container(height: 2.5, width: 48, color: const Color(0xFFE0E0E0)),
-          const SizedBox(height: 4),
-          Container(height: 2.5, width: 52, color: const Color(0xFFE0E0E0)),
-          const SizedBox(height: 4),
-          Container(height: 2.5, width: 42, color: const Color(0xFFE0E0E0)),
-          const SizedBox(height: 4),
-          Container(height: 2.5, width: 46, color: const Color(0xFFE0E0E0)),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildEmptyState(PlixThemeData px, bool dark) {
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(32),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            SvgPicture.asset(
-              dark
-                  ? 'assets/images/illustrations/s17-request-dark.svg'
-                  : 'assets/images/illustrations/s17-request.svg',
-              width: 80,
-              placeholderBuilder: (_) => Icon(PhosphorIconsRegular.tray, size: 64, color: px.inkMuted),
-            ),
-            const SizedBox(height: 20),
-            Text(
-              'No requests right now.',
-              style: TextStyle(
-                color: px.ink,
-                fontWeight: FontWeight.w800,
-                fontSize: 18,
-              ),
-            ),
-            const SizedBox(height: 8),
-            Text(
-              'When someone new sends you a file, it waits here until you say yes.',
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                color: px.inkMuted,
-                fontSize: 14,
-                height: 1.35,
-              ),
-            ),
-          ],
-        ),
-      ),
     );
   }
 }

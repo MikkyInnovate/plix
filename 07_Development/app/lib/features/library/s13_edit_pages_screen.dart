@@ -1,14 +1,21 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:plix_design_system/plix_design_system.dart';
 
 import '../../core/session.dart';
 import '../../data/models/models.dart';
-import 'widgets/notebook_page_thumbnail.dart';
+import '../../ui/plix_snack.dart';
+import 'widgets/document_page_image.dart';
+import 'widgets/page_order.dart';
 
-/// S13 · Edit Pages Screen
-/// Matches Image 3 from prototype.
+/// Off until the PDF engine can write a new page order. While it's off nothing on the phone changes, and leaving with
+/// edits says so.
+const bool _pageSavingLive = false;
+
+/// S13 · Edit pages (A · The pile): tap to select, hold to move, Rotate and Delete in one row under the pages. Delete leads
+/// to Undo, never "Are you sure?".
 class S13EditPagesScreen extends StatefulWidget {
   const S13EditPagesScreen({super.key, required this.session, required this.docId});
 
@@ -19,263 +26,288 @@ class S13EditPagesScreen extends StatefulWidget {
   State<S13EditPagesScreen> createState() => _S13EditPagesScreenState();
 }
 
+/// A page where it came from (1-based), so its picture never changes as it moves.
+class _Page {
+  _Page(this.source);
+
+  final int source;
+  int turns = 0;
+}
+
 class _S13EditPagesScreenState extends State<S13EditPagesScreen> {
-  final Set<int> _selectedPages = {};
+  late final PlixDocument? _doc = _find();
+  late List<(String, List<_Page>)> _groups = _read();
+  final Set<_Page> _selected = {};
+  _Page? _dragging, _over;
+  bool _edited = false;
 
-  PlixDocument? _findDoc() {
-    try {
-      return widget.session.documents.firstWhere((d) => d.id == widget.docId);
-    } catch (_) {
-      return widget.session.documents.isNotEmpty ? widget.session.documents.first : null;
+  PlixDocument? _find() {
+    for (final d in widget.session.documents) {
+      if (d.id == widget.docId) return d;
     }
+    return null;
   }
 
-  void _togglePage(int pageNum) {
-    setState(() {
-      if (_selectedPages.contains(pageNum)) {
-        _selectedPages.remove(pageNum);
-      } else {
-        _selectedPages.add(pageNum);
-      }
-    });
+  static String _when(DateTime d) {
+    const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    final hm = '${d.hour}:${d.minute.toString().padLeft(2, '0')}';
+    return DateTime.now().difference(d).inDays < 7 ? '${days[d.weekday - 1]} $hm' : '${d.day} ${months[d.month - 1]} $hm';
   }
 
-  void _deleteSelected(PlixDocument doc) {
-    if (_selectedPages.isEmpty) return;
-    final count = _selectedPages.length;
-    final remaining = (doc.pages - count).clamp(1, 1000);
-    final updated = doc.copyWith(pages: remaining);
-    final index = widget.session.documents.indexWhere((d) => d.id == doc.id);
-    if (index != -1) {
-      widget.session.update((s) {
-        s.documents[index] = updated;
+  /// Reading order, page 1 first, by class.
+  List<(String, List<_Page>)> _read() {
+    final doc = _doc;
+    if (doc == null) return [];
+    final out = <(String, List<_Page>)>[];
+    var n = 1;
+    for (final s in [...doc.sessions]..sort((a, b) => a.date.compareTo(b.date))) {
+      final to = math.min(n + s.pageCount, doc.pages + 1);
+      if (to > n) out.add((_when(s.date), [for (; n < to; n++) _Page(n)]));
+    }
+    if (n <= doc.pages) out.add((_when(doc.updatedAt), [for (; n <= doc.pages; n++) _Page(n)]));
+    return out;
+  }
+
+  void _toggle(_Page p) => setState(() => _selected.contains(p) ? _selected.remove(p) : _selected.add(p));
+
+  void _rotate() => setState(() {
+        _edited = true;
+        for (final p in _selected) {
+          p.turns++;
+        }
       });
-    }
+
+  void _delete() {
+    final before = [for (final (t, ps) in _groups) (t, [...ps])];
+    final gone = {..._selected};
+    final wasEdited = _edited;
     setState(() {
-      _selectedPages.clear();
+      _edited = true;
+      _groups = [for (final (t, ps) in _groups) (t, ps.where((p) => !gone.contains(p)).toList())];
+      _selected.clear();
     });
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text('Deleted $count ${count == 1 ? "page" : "pages"}'),
-        action: SnackBarAction(label: 'Undo', onPressed: () {}),
-      ),
+    showPlixSnack(
+      context,
+      'Deleted ${PlixFormat.countNoun(gone.length, 'page', 'pages')}',
+      action: 'Undo',
+      onAction: () {
+        if (!mounted) return;
+        setState(() {
+          _groups = before;
+          _edited = wasEdited;
+        });
+      },
     );
+  }
+
+  /// [page] takes [target]'s place; [target] and what follows move along.
+  void _drop(_Page page, _Page target) {
+    if (page == target) return;
+    setState(() {
+      _edited = true;
+      final groups = [for (final (t, ps) in _groups) (t, [...ps])];
+      PageOrder.move([for (final (_, ps) in groups) ps], page, target);
+      _groups = groups;
+    });
+  }
+
+  void _leave() {
+    if (_edited && !_pageSavingLive) {
+      showPlixSnack(context, 'Page edits can’t be saved yet. Your document hasn’t changed.');
+    }
+    context.pop();
   }
 
   @override
   Widget build(BuildContext context) {
     final px = PlixTheme.of(context);
-    final doc = _findDoc() ??
-        PlixDocument(
-          id: widget.docId,
-          title: 'MTH 101 notes',
-          pages: 4,
-          mb: 0.7,
-          updatedAt: DateTime(2026, 11, 3, 12, 0),
-          status: 'private',
-        );
-
-    final pageCount = doc.pages.clamp(1, 4);
-    final hasSelection = _selectedPages.isNotEmpty;
-
-    return Scaffold(
-      backgroundColor: px.ground,
-      appBar: AppBar(
-        backgroundColor: px.ground,
-        elevation: 0,
-        scrolledUnderElevation: 0,
-        leading: IconButton(
-          icon: Icon(PhosphorIconsRegular.arrowLeft, color: px.ink, size: 24),
-          onPressed: () => context.pop(),
+    final n = _selected.length;
+    return PopScope(
+      canPop: !_edited,
+      onPopInvokedWithResult: (popped, _) {
+        if (popped) return;
+        setState(() => _edited = false);
+        showPlixSnack(context, 'Page edits can’t be saved yet. Your document hasn’t changed.');
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (mounted) context.pop();
+        });
+      },
+      child: Scaffold(
+        backgroundColor: px.background,
+        appBar: AppBar(
+          toolbarHeight: PlixC.appBarHeight,
+          leading: IconButton(tooltip: 'Back to the document', icon: Icon(PlixIcons.back, color: px.ink), onPressed: _leaveBack),
+          titleSpacing: PlixC.appBarTitleGap,
+          title: Text('Edit pages', style: PlixType.headlineSmall.copyWith(color: px.ink)),
+          actions: [
+            TextButton(onPressed: _leaveBack, child: const Text('Done')),
+            const SizedBox(width: PlixC.appBarPaddingX),
+          ],
         ),
-        title: Text(
-          'Edit pages',
-          style: PlixType.titleLarge.copyWith(
-            color: px.ink,
-            fontWeight: FontWeight.w700,
-            fontSize: 20,
-          ),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => context.pop(),
-            child: const Text(
-              'Done',
-              style: TextStyle(
-                color: Color(0xFF9A4B9F),
-                fontWeight: FontWeight.w700,
-                fontSize: 16,
-              ),
-            ),
-          ),
-          const SizedBox(width: 8),
-        ],
-      ),
-      body: SafeArea(
-        child: Column(
-          children: [
-            // Scrollable grid area
-            Expanded(
-              child: SingleChildScrollView(
-                padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    // Subtitle / hint matching Image 3
-                    const Text(
-                      'Tap pages to select them. Hold one to move it.',
-                      style: TextStyle(
-                        fontSize: 14,
-                        color: Color(0xFF6B7280),
-                        fontWeight: FontWeight.w400,
-                      ),
-                    ),
-                    const SizedBox(height: 16),
-
-                    // Centered Date Separator: ────── Thu 12:00 ──────
-                    Row(
-                      children: [
-                        Expanded(
-                          child: Container(
-                            height: 0.8,
-                            color: const Color(0xFFE0E0E0),
-                          ),
-                        ),
-                        const Padding(
-                          padding: EdgeInsets.symmetric(horizontal: 12),
-                          child: Text(
-                            'Thu 12:00',
-                            style: TextStyle(
-                              fontSize: 12,
-                              fontWeight: FontWeight.w500,
-                              color: Color(0xFF757575),
-                            ),
-                          ),
-                        ),
-                        Expanded(
-                          child: Container(
-                            height: 0.8,
-                            color: const Color(0xFFE0E0E0),
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 16),
-
-                    // 3-Column Page Grid
-                    GridView.builder(
-                      shrinkWrap: true,
-                      physics: const NeverScrollableScrollPhysics(),
-                      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                        crossAxisCount: 3,
-                        childAspectRatio: 0.62,
-                        crossAxisSpacing: 12,
-                        mainAxisSpacing: 12,
-                      ),
-                      itemCount: pageCount,
-                      itemBuilder: (context, index) {
-                        final pageNum = index + 1;
-                        final isSel = _selectedPages.contains(pageNum);
-                        return NotebookPageThumbnail(
-                          pageNumber: pageNum,
-                          isSelected: isSel,
-                          onTap: () => _togglePage(pageNum),
-                        );
-                      },
-                    ),
-                  ],
-                ),
-              ),
-            ),
-
-            // Bottom Tools Toolbar matching Image 3
-            Container(
-              height: 56,
-              padding: const EdgeInsets.symmetric(horizontal: 20),
-              decoration: const BoxDecoration(
-                color: Colors.white,
-                border: Border(
-                  top: BorderSide(color: Color(0xFFEEEEEE), width: 1),
-                ),
-              ),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  // Left: Selection Status
-                  Text(
-                    hasSelection
-                        ? '${_selectedPages.length} selected'
-                        : 'Nothing selected',
-                    style: TextStyle(
-                      fontSize: 14,
-                      fontWeight: hasSelection ? FontWeight.w600 : FontWeight.w400,
-                      color: hasSelection ? Colors.black : const Color(0xFF9E9E9E),
+        body: _doc == null
+            ? Center(child: Text('Document not found', style: PlixType.bodyLarge.copyWith(color: px.inkMuted)))
+            : CustomScrollView(
+                slivers: [
+                  SliverToBoxAdapter(
+                    child: Padding(
+                      padding: const EdgeInsets.fromLTRB(PlixSpace.insetScreen, PlixSpace.s2, PlixSpace.insetScreen, PlixSpace.s4),
+                      child: Text('Tap pages to select them. Hold one to move it.', style: PlixType.bodyMedium.copyWith(color: px.inkMuted)),
                     ),
                   ),
-
-                  // Right: Rotate & Delete Actions
-                  Row(
-                    children: [
-                      // Rotate
-                      InkWell(
-                        onTap: hasSelection ? () {} : null,
-                        borderRadius: BorderRadius.circular(8),
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
-                          child: Row(
-                            children: [
-                              Icon(
-                                PhosphorIconsRegular.arrowsClockwise,
-                                size: 18,
-                                color: hasSelection ? Colors.black : const Color(0xFFBDBDBD),
-                              ),
-                              const SizedBox(width: 4),
-                              Text(
-                                'Rotate',
-                                style: TextStyle(
-                                  fontSize: 14,
-                                  fontWeight: FontWeight.w500,
-                                  color: hasSelection ? Colors.black : const Color(0xFFBDBDBD),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                      const SizedBox(width: 12),
-
-                      // Delete
-                      InkWell(
-                        onTap: hasSelection ? () => _deleteSelected(doc) : null,
-                        borderRadius: BorderRadius.circular(8),
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
-                          child: Row(
-                            children: [
-                              Icon(
-                                PhosphorIconsRegular.trash,
-                                size: 18,
-                                color: hasSelection ? Colors.red : const Color(0xFFBDBDBD),
-                              ),
-                              const SizedBox(width: 4),
-                              Text(
-                                'Delete',
-                                style: TextStyle(
-                                  fontSize: 14,
-                                  fontWeight: FontWeight.w500,
-                                  color: hasSelection ? Colors.red : const Color(0xFFBDBDBD),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
+                  ..._grid(),
+                  const SliverToBoxAdapter(child: SizedBox(height: PlixSpace.s8)),
                 ],
               ),
+        bottomNavigationBar: _Tools(count: n, onRotate: n == 0 ? null : _rotate, onDelete: n == 0 ? null : _delete),
+      ),
+    );
+  }
+
+  void _leaveBack() {
+    final edited = _edited;
+    if (!edited) return _leave();
+    Navigator.of(context).maybePop();
+  }
+
+  List<Widget> _grid() {
+    var k = 0;
+    return [
+      for (final (label, pages) in _groups)
+        if (pages.isNotEmpty) ...[
+          SliverToBoxAdapter(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: PlixSpace.insetScreen),
+              child: PlixSessionDivider(label: label),
             ),
+          ),
+          () {
+            final from = k;
+            k += pages.length;
+            // PlixPageTile keeps a 4 dp pad round each page for its "new" ground. The prototype's pages fill their
+            // column with 8 dp between them (components.css .px-pages), so the grid takes the pad back: cells reach 4 dp
+            // past the screen inset and touch, which leaves exactly the 8 dp gap between the papers.
+            const pad = PlixC.pageGridNewPadding;
+            return SliverPadding(
+              padding: const EdgeInsets.symmetric(horizontal: PlixSpace.insetScreen - pad),
+              sliver: SliverLayoutBuilder(builder: (context, c) {
+                const gap = PlixC.pageGridGap - pad * 2;
+                final w = (c.crossAxisExtent - gap * 2) / 3;
+                final number = MediaQuery.textScalerOf(context).scale(PlixType.labelSmall.fontSize!) * PlixType.labelSmall.height!;
+                return SliverGrid.builder(
+                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: 3,
+                    crossAxisSpacing: gap,
+                    mainAxisSpacing: PlixC.pageGridGap - pad,
+                    mainAxisExtent: (w - pad * 2) * PlixC.pageGridTileRatio + pad * 2 + number.ceilToDouble(),
+                  ),
+                  itemCount: pages.length,
+                  itemBuilder: (context, i) => _tile(pages[i], from + i + 1, w),
+                );
+              }),
+            );
+          }(),
+        ],
+    ];
+  }
+
+  Widget _tile(_Page p, int number, double w) {
+    final reduce = MediaQuery.disableAnimationsOf(context);
+    final spec = PlixMotion.of(PlixMotion.stateChange, reduce: reduce);
+    Widget paper() => ClipRect(
+          child: AnimatedRotation(
+            turns: p.turns / 4,
+            duration: spec.duration,
+            curve: spec.curve,
+            child: AnimatedScale(
+              scale: p.turns.isOdd ? 1 / PlixC.pageGridTileRatio : 1, // a page on its side fits the tile's width
+              duration: spec.duration,
+              curve: spec.curve,
+              child: DocumentPageImage(docId: _doc!.id, page: p.source - 1, total: _doc.pages),
+            ),
+          ),
+        );
+    Widget tile({bool dragging = false}) => PlixPageTile(
+          pageNumber: number,
+          selected: !dragging && _selected.contains(p),
+          dragging: dragging,
+          onTap: dragging ? null : () => _toggle(p),
+          child: paper(),
+        );
+    return DragTarget<_Page>(
+      key: ObjectKey(p),
+      onWillAcceptWithDetails: (d) => d.data != p,
+      onMove: (_) {
+        if (_over == p) return;
+        PlixPageTile.reorderTick();
+        setState(() => _over = p);
+      },
+      onLeave: (_) => setState(() {
+        if (_over == p) _over = null;
+      }),
+      onAcceptWithDetails: (d) => _drop(d.data, p),
+      builder: (context, candidates, _) => LongPressDraggable<_Page>(
+        data: p,
+        onDragStarted: () => setState(() => _dragging = p),
+        onDragEnd: (_) => setState(() => _dragging = _over = null),
+        feedback: SizedBox(
+          width: w,
+          child: Material(type: MaterialType.transparency, child: tile(dragging: true)),
+        ),
+        childWhenDragging: Opacity(opacity: PlixOpacity.disabledContainer, child: tile()),
+        child: Stack(
+          clipBehavior: Clip.none,
+          children: [
+            Positioned.fill(child: tile()),
+            if (candidates.isNotEmpty && _dragging != null)
+              PositionedDirectional(
+                start: -PlixC.pageGridDragSlotWidth / 2, // cells touch: the slot sits on the seam, mid-way between papers
+                top: PlixC.pageGridNewPadding,
+                height: (w - PlixC.pageGridNewPadding * 2) * PlixC.pageGridTileRatio,
+                child: const PlixDropSlot(),
+              ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+/// How many are selected, and what can be done to them, in words.
+class _Tools extends StatelessWidget {
+  const _Tools({required this.count, required this.onRotate, required this.onDelete});
+
+  final int count;
+  final VoidCallback? onRotate, onDelete;
+
+  @override
+  Widget build(BuildContext context) {
+    final px = PlixTheme.of(context);
+    final style = TextButton.styleFrom(padding: const EdgeInsets.symmetric(horizontal: PlixSpace.s4));
+    return DecoratedBox(
+      decoration: BoxDecoration(color: px.background, border: Border(top: BorderSide(color: px.line))),
+      child: SafeArea(
+        top: false,
+        child: Container(
+          constraints: const BoxConstraints(minHeight: PlixSpace.s14),
+          padding: const EdgeInsetsDirectional.only(start: PlixSpace.insetScreen, end: PlixSpace.s4),
+          child: Row(
+            children: [
+              Expanded(
+                child: Semantics(
+                  liveRegion: true,
+                  child: Text(
+                    count == 0 ? 'Nothing selected' : '${PlixFormat.count(count)} selected',
+                    style: count == 0
+                        ? PlixType.bodyMedium.copyWith(color: px.inkMuted)
+                        : PlixType.titleSmall.copyWith(color: px.ink, fontFeatures: PlixType.tabular),
+                  ),
+                ),
+              ),
+              TextButton.icon(style: style, onPressed: onRotate, icon: const Icon(PlixIcons.refresh, size: PlixC.buttonIconSize), label: const Text('Rotate')),
+              TextButton.icon(style: style, onPressed: onDelete, icon: const Icon(PlixIcons.del, size: PlixC.buttonIconSize), label: const Text('Delete')),
+            ],
+          ),
         ),
       ),
     );

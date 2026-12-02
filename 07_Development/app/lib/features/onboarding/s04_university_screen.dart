@@ -1,17 +1,23 @@
 import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:plix_design_system/plix_design_system.dart';
 
 import '../../core/services/catalogue_service.dart';
 import '../../core/session.dart';
+import '../../data/courses.dart';
 import '../../data/models/models.dart';
 import '../../router/routes.dart';
+import '../../ui/spread_tile.dart';
+import 'onboarding_frame.dart';
+import 'uni_monogram.dart';
+import 's04_magnifier_rail.dart';
 
-/// S04 · Which university?
-/// "Search first" with alphabet fast-scroll rail, crests, and near-black selected card.
+/// S04 · Which university? C · Search first (Mikky 2026-11-08): the whole list under a pinned search that narrows as you
+/// type (short names and cities match); a pick stays selected in place; the A–Z rail (n012 B, Magnifier) scrubs the list and
+/// leaves while results show. Nothing matches: keep what was typed.
 class S04UniversityScreen extends StatefulWidget {
   const S04UniversityScreen({super.key, required this.session, this.isEdit = false});
 
@@ -22,13 +28,53 @@ class S04UniversityScreen extends StatefulWidget {
   State<S04UniversityScreen> createState() => _S04UniversityScreenState();
 }
 
-class _S04UniversityScreenState extends State<S04UniversityScreen> {
-  final TextEditingController _searchController = TextEditingController();
-  final ScrollController _scrollController = ScrollController();
+/// One university as the list sorts and draws it: "University of Lagos" sits under L.
+class _Uni {
+  _Uni(this.u)
+      : key = u.name.replaceFirst(RegExp('^University of (the )?'), '').replaceFirst('Université ', ''),
+        hay = PlixCourses.fold([u.name, u.short, u.city, u.country, ...u.aliases].join(' '));
 
-  List<PlixUniversity> _allUnis = [];
-  PlixUniversity? _selectedUni;
-  String _searchQuery = '';
+  final PlixUniversity u;
+  final String key;
+  final String hay;
+
+  late final String letter = PlixCourses.fold(key).isEmpty ? '#' : PlixCourses.fold(key)[0].toUpperCase();
+  late final String name = PlixCourses.fold(u.name);
+  late final String short = PlixCourses.fold(u.short).replaceAll(' ', '');
+  late final String meta = [
+    if (u.short.isNotEmpty) u.short,
+    // every school is Nigerian, so the country adds nothing; a real city does (Mikky, 2026-11-30)
+    [if (u.city.isNotEmpty) u.city, if (u.country.isNotEmpty && !{'NG', 'NGA', 'NIGERIA'}.contains(u.country.toUpperCase())) u.country].join(', '),
+  ].where((s) => s.isNotEmpty).join(' · ');
+
+
+  /// 0 exact short name, 1 a start, 2 inside the name, 3 city or country, 4 every word somewhere, -1 no.
+  int score(String q) {
+    final qc = q.replaceAll(' ', '');
+    if (short == qc) return 0;
+    if (name.startsWith(q) || name.contains(' $q') || (qc.length >= 2 && short.startsWith(qc))) return 1;
+    if (u.aliases.any((a) => qc.length >= 2 && PlixCourses.fold(a).replaceAll(' ', '').startsWith(qc))) return 1;
+    if (name.contains(q)) return 2;
+    if (q.length >= 2 && PlixCourses.fold('${u.city} ${u.country}').contains(q)) return 3;
+    final toks = q.split(' ');
+    return toks.length > 1 && toks.every(hay.contains) ? 4 : -1;
+  }
+}
+
+class _S04UniversityScreenState extends State<S04UniversityScreen> {
+  static const double _gutter = PlixSpace.s9;
+
+  final TextEditingController _search = TextEditingController();
+  final ScrollController _scroll = ScrollController();
+
+  List<_Uni> _all = [];
+  PlixUniversity? _picked;
+
+  /// Kept as they typed it, when the list doesn't have it.
+  String? _custom;
+
+  List<double> _heights = [];
+  double _measuredFor = 0;
 
   static const Map<String, String> _crestMap = {
     'Addis Ababa University': 'aau',
@@ -48,6 +94,8 @@ class _S04UniversityScreenState extends State<S04UniversityScreen> {
     'University of Nairobi': 'uon',
     'University of Nigeria, Nsukka': 'unn',
     'Nnamdi Azikiwe University': 'unizik',
+    'Nnamdi Azikiwe University, Awka': 'unizik', // the catalogue's name
+    'Obafemi Awolowo University': 'oau', // the catalogue's name
     'Obafemi Awolowo University, Ile-Ife': 'oau',
     'Peking University': 'pku',
     'University of Port Harcourt': 'uniport',
@@ -63,397 +111,310 @@ class _S04UniversityScreenState extends State<S04UniversityScreen> {
     'Lagos State University': 'lasu',
     'Lagos Business School': 'lbs',
     'Makerere University': 'mak',
+    // Added 2026-11-30 (crests/SOURCES.md): permission still needed before launch.
+    'Abdulkadir Kure University': 'akure',
+    'Abubakar Tafawa Balewa University, Bauchi': 'atbu',
+    'Adeleke University, Ede': 'adeleke',
+    'Baze University': 'baze',
+    'Benson Idahosa University': 'biu',
+    'Bingham University': 'bingham',
+    'Federal University of Agriculture, Abeokuta': 'fuagric',
+    'Federal University of Lafia': 'fulafia',
+    'Federal University of Technology, Owerri': 'futo',
+    'Fountain University, Osogbo': 'fountain',
+    'Godfrey Okoye University': 'gouni',
+    'McPherson University': 'mcpherson',
+    'Michael Okpara University of Agriculture, Umudike': 'mouau',
+    'National Open University of Nigeria (NOUN)': 'noun',
+    'Renaissance University, Enugu': 'renaissance',
+    'University of Jos (UNIJOS)': 'unijos',
+    // Added 2026-12-01 (crests/SOURCES.md): catalogue names, Wikipedia/Commons files; permission still needed before launch.
+    'Abia State University, Uturu': 'absu',
+    'African Aviation and Aerospace University, Abuja': 'aaau',
+    'Augustine University': 'augustine',
+    'Bayero University Kano': 'buk',
+    'Clifford University': 'clifford',
+    'Covenant University': 'covenant',
+    'Evangel University Akaeze': 'evangel',
+    'Federal University of Agriculture, Zuru': 'fuazuru',
+    'Miva Open University Abuja': 'miva',
+    'Nigerian Defence Academy Kaduna': 'nda',
+    'PeaceLand University, Enugu State': 'peaceland',
+    'University of Osun State (Osun State University), Osogbo (UNIOSUN)': 'uniosun',
   };
-
-  static const List<String> _alphabet = [
-    'A', 'B', 'C', 'D', 'F', 'G', 'I', 'K', 'L', 'M', 'N', 'O', 'P', 'R', 'S', 'T', 'U', 'W', 'Z'
-  ];
 
   @override
   void initState() {
     super.initState();
-    _loadUniversities();
-    _searchController.addListener(() {
-      setState(() {
-        _searchQuery = _searchController.text.trim().toLowerCase();
-      });
-    });
-  }
-
-  Future<void> _loadUniversities() async {
-    final liveUnis = await CatalogueService.instance.getInstitutions();
-    if (liveUnis.isNotEmpty && mounted) {
-      setState(() {
-        _allUnis = List.from(liveUnis);
-        final current = widget.session.chosenUniversity;
-        if (current.isNotEmpty) {
-          _selectedUni = _allUnis.firstWhere(
-            (u) => u.name == current || u.short == current || (u.id.isNotEmpty && u.id == widget.session.chosenInstitutionId),
-            orElse: () => _allUnis.first,
-          );
-        } else {
-          _selectedUni = _allUnis.firstWhere(
-            (u) => u.name.contains('Obafemi Awolowo'),
-            orElse: () => _allUnis.first,
-          );
-        }
-      });
-      return;
-    }
-
-    try {
-      final jsonString = await rootBundle.loadString('assets/data/universities.json');
-      final List<dynamic> list = jsonDecode(jsonString) as List<dynamic>;
-      final unis = list.map((item) {
-        return PlixUniversity(
-          name: item['name'] as String,
-          short: item['short'] as String? ?? '',
-          city: item['city'] as String? ?? '',
-          country: item['country'] as String? ?? '',
-          aliases: (item['aliases'] as List<dynamic>?)?.map((e) => e.toString()).toList() ?? const [],
-        );
-      }).toList();
-
-      // Sort alphabetically by name
-      unis.sort((a, b) => a.name.compareTo(b.name));
-
-      setState(() {
-        _allUnis = unis;
-        final current = widget.session.chosenUniversity;
-        if (current.isNotEmpty) {
-          _selectedUni = unis.firstWhere(
-            (u) => u.name == current || u.short == current,
-            orElse: () => unis.first,
-          );
-        } else {
-          _selectedUni = unis.firstWhere(
-            (u) => u.name.contains('Obafemi Awolowo'),
-            orElse: () => unis.first,
-          );
-        }
-      });
-    } catch (_) {
-      // Fallback
-      setState(() {
-        _allUnis = [
-          const PlixUniversity(name: 'Obafemi Awolowo University', short: 'OAU', city: 'Ile-Ife', country: 'Nigeria', id: '1866e60a-bbaa-545f-b905-d0d32c651d45'),
-          const PlixUniversity(name: 'University of Lagos', short: 'UNILAG', city: 'Lagos', country: 'Nigeria', id: '059da3a0-315e-5169-9855-26e663b0e5db'),
-          const PlixUniversity(name: 'University of Ibadan', short: 'UI', city: 'Ibadan', country: 'Nigeria'),
-        ];
-        _selectedUni = _allUnis.first;
-      });
-    }
+    if (!widget.isEdit) widget.session.setOnboardingStep('S04');
+    _load();
   }
 
   @override
   void dispose() {
-    _searchController.dispose();
-    _scrollController.dispose();
+    _search.dispose();
+    _scroll.dispose();
     super.dispose();
   }
 
-  void _scrollToLetter(String letter) {
-    HapticFeedback.selectionClick();
-    final idx = _allUnis.indexWhere((u) => u.name.toUpperCase().startsWith(letter));
-    if (idx != -1 && _scrollController.hasClients) {
-      // Approximate height per row ~68dp
-      final offset = (idx * 68.0).clamp(0.0, _scrollController.position.maxScrollExtent);
-      _scrollController.animateTo(
-        offset,
-        duration: const Duration(milliseconds: 250),
-        curve: Curves.easeOutCubic,
-      );
-    }
+  void _use(List<PlixUniversity> unis) {
+    if (!mounted) return;
+    setState(() {
+      _all = [for (final u in unis) _Uni(u)]..sort((a, b) => a.key.toLowerCase().compareTo(b.key.toLowerCase()));
+      _measuredFor = 0;
+      final s = widget.session;
+      // Coming back to it from Me shows the answer; a first answer starts empty.
+      if (widget.isEdit) {
+        for (final x in _all) {
+          if (x.u.name == s.chosenUniversity || x.u.short == s.chosenUniversity) _picked = x.u;
+        }
+      }
+    });
   }
 
-  void _onSave() {
-    final picked = _selectedUni ?? (_allUnis.isNotEmpty ? _allUnis.first : null);
-    if (picked != null) {
-      widget.session.setChosenUniversity(picked.name, institutionId: picked.id.isNotEmpty ? picked.id : null);
+  Future<void> _load() async {
+    final live = await CatalogueService.instance.getInstitutions();
+    if (live.isNotEmpty) return _use(live);
+    try {
+      final list = jsonDecode(await rootBundle.loadString('assets/data/universities.json')) as List<dynamic>;
+      _use([
+        for (final item in list)
+          PlixUniversity(
+            name: item['name'] as String,
+            short: item['short'] as String? ?? '',
+            city: item['city'] as String? ?? '',
+            country: item['country'] as String? ?? '',
+            aliases: (item['aliases'] as List<dynamic>?)?.map((e) => e.toString()).toList() ?? const [],
+          ),
+      ]);
+    } catch (_) {}
+  }
+
+  String get _query => _search.text.trim();
+
+  List<_Uni> get _results {
+    final q = PlixCourses.fold(_query);
+    if (q.isEmpty) return _all;
+    final hits = [
+      for (final u in _all)
+        if (u.score(q) case final s when s >= 0) (s, u),
+    ]..sort((a, b) => a.$1 != b.$1 ? a.$1 - b.$1 : a.$2.key.compareTo(b.$2.key));
+    return [for (final h in hits) h.$2];
+  }
+
+  // ---------- the rail ----------
+  double _offsetOf(int index) => _heights.take(index).fold(0, (a, b) => a + b);
+
+  /// The letters that exist, keyed on the name without "University of", each with its first row.
+  List<RailSection> get _sections {
+    final out = <RailSection>[];
+    for (var i = 0; i < _all.length; i++) {
+      if (i == 0 || _all[i].letter != _all[i - 1].letter) {
+        out.add(RailSection(_all[i].letter, i, 1));
+      } else {
+        final l = out.removeLast();
+        out.add(RailSection(l.letter, l.first, l.count + 1));
+      }
     }
-    if (widget.isEdit) {
-      context.pop();
-    } else {
-      context.go(widget.session.documentCount > 0 ? R.s10 : R.s30);
+    return out;
+  }
+
+  void _pick(PlixUniversity u) {
+    FocusScope.of(context).unfocus();
+    setState(() {
+      _picked = u;
+      _custom = null;
+    });
+  }
+
+  void _save() {
+    final p = _picked;
+    if (p != null) {
+      widget.session.setChosenUniversity(p.name, institutionId: p.id.isNotEmpty ? p.id : null);
+    } else if (_custom != null) {
+      widget.session.setChosenUniversity(_custom!);
     }
+    widget.isEdit ? context.pop() : context.push(R.s08);
+  }
+
+  /// Row heights from the real text, so the rail lands exactly on a letter.
+  void _measure(BuildContext context, double width, List<_Uni> rows) {
+    final scaler = MediaQuery.textScalerOf(context);
+    final base = DefaultTextStyle.of(context).style;
+    final double textW = width - PlixSpace.insetScreen - _gutter - PlixSpace.s5 * 4 - PlixC.listRowLeadingSize - PlixIcon.lg;
+    double h(String t, TextStyle s) {
+      final p = TextPainter(text: TextSpan(text: t, style: base.merge(s)), textDirection: TextDirection.ltr, textScaler: scaler)..layout(maxWidth: textW);
+      final v = p.height;
+      p.dispose();
+      return v;
+    }
+
+    _heights = [
+      for (final r in rows)
+        (h(r.u.name, PlixType.titleMedium) + (r.meta.isEmpty ? 0 : h(r.meta, PlixType.bodySmall)) + PlixSpace.s1 + PlixSpace.s4 * 2)
+                .ceilToDouble()
+                .clamp(PlixSpace.s13, double.infinity) +
+            PlixSpace.s1,
+    ];
   }
 
   @override
   Widget build(BuildContext context) {
     final px = PlixTheme.of(context);
-
-    final filtered = _allUnis.where((u) {
-      if (_searchQuery.isEmpty) return true;
-      return u.name.toLowerCase().contains(_searchQuery) ||
-          u.short.toLowerCase().contains(_searchQuery) ||
-          u.city.toLowerCase().contains(_searchQuery) ||
-          u.country.toLowerCase().contains(_searchQuery);
-    }).toList();
-
-    return Scaffold(
-      backgroundColor: px.ground,
-      body: SafeArea(
-        bottom: false,
-        child: Column(
+    final rows = _results;
+    final searching = _query.isNotEmpty;
+    return OnboardingFrame(
+      title: 'Which university?',
+      lede: 'Used to rank results, never to hide any. You can change this any time in Me.',
+      isEdit: widget.isEdit,
+      backTo: R.s03,
+      scrolls: false,
+      onSkip: () => context.push(R.s08),
+      onContinue: _picked == null && _custom == null ? null : _save,
+      children: [
+        Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            // Top App Bar
+            const SizedBox(height: PlixSpace.s5),
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-              child: Row(
-                children: [
-                  IconButton(
-                    icon: Icon(PhosphorIconsRegular.arrowLeft, color: px.ink),
-                    onPressed: () => context.pop(),
-                  ),
-                  const SizedBox(width: 4),
-                  Text(
-                    'Interests',
-                    style: PlixType.titleMedium.copyWith(color: px.ink, fontWeight: FontWeight.w700),
-                  ),
-                ],
+              padding: const EdgeInsets.symmetric(horizontal: PlixSpace.insetScreen, vertical: PlixSpace.s4),
+              child: PlixSearchField(
+                hint: 'Search universities',
+                controller: _search,
+                onChanged: (_) {
+                  if (_scroll.hasClients) _scroll.jumpTo(0);
+                  setState(() => _measuredFor = 0);
+                },
               ),
             ),
-
-            // Header Section
             Padding(
-              padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    'Which university?',
-                    style: PlixType.headlineLarge.copyWith(
-                      color: px.ink,
-                      fontWeight: FontWeight.w800,
-                      fontSize: 28,
-                    ),
-                  ),
-                  const SizedBox(height: 6),
-                  Text(
-                    'Used to rank results, never to hide any.',
-                    style: PlixType.bodyMedium.copyWith(color: px.inkMuted, fontSize: 14),
-                  ),
-                  const SizedBox(height: 16),
-
-                  // Search Field
-                  TextField(
-                    controller: _searchController,
-                    style: PlixType.bodyMedium.copyWith(color: px.ink, fontWeight: FontWeight.w600),
-                    decoration: InputDecoration(
-                      hintText: 'Search universities',
-                      hintStyle: PlixType.bodyMedium.copyWith(color: px.inkMuted),
-                      prefixIcon: Icon(PhosphorIconsRegular.magnifyingGlass, color: px.inkMuted, size: 20),
-                      suffixIcon: _searchQuery.isNotEmpty
-                          ? GestureDetector(
-                              onTap: () => _searchController.clear(),
-                              child: Icon(PhosphorIconsFill.xCircle, color: px.inkMuted, size: 18),
-                            )
-                          : null,
-                      filled: true,
-                      fillColor: px.cardBg,
-                      contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(12),
-                        borderSide: BorderSide(color: px.hairline, width: 1.2),
-                      ),
-                      enabledBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(12),
-                        borderSide: BorderSide(color: px.hairline, width: 1.2),
-                      ),
-                      focusedBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(12),
-                        borderSide: BorderSide(color: px.ink, width: 1.4),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    'Try UNILAG or a city',
-                    style: TextStyle(color: px.inkMuted, fontSize: 12),
-                  ),
-                  const SizedBox(height: 12),
-                ],
+              padding: const EdgeInsets.fromLTRB(PlixSpace.insetScreen + PlixSpace.s2, 0, PlixSpace.insetScreen, PlixSpace.s4),
+              child: Text(
+                !searching
+                    ? 'Try UNILAG or a city'
+                    : rows.isEmpty
+                        ? 'No university matches “$_query” yet.'
+                        : PlixFormat.countNoun(rows.length, 'result', 'results'),
+                style: PlixType.bodySmall.copyWith(color: px.inkMuted, fontFeatures: PlixType.tabular),
               ),
             ),
-
-            // Universities List + Alphabet Rail
             Expanded(
-              child: Stack(
-                children: [
-                  ListView.builder(
-                    controller: _scrollController,
-                    padding: const EdgeInsets.fromLTRB(16, 0, 36, 90),
-                    itemCount: filtered.length,
-                    itemBuilder: (context, index) {
-                      final uni = filtered[index];
-                      final isSelected = _selectedUni?.name == uni.name;
-                      final crestKey = _crestMap[uni.name];
-
-                      final meta = [
-                        if (uni.short.isNotEmpty) uni.short,
-                        if (uni.city.isNotEmpty) uni.city,
-                        if (uni.country.isNotEmpty) uni.country,
-                      ].join(' · ');
-
-                      return Padding(
-                        padding: const EdgeInsets.only(bottom: 8),
-                        child: GestureDetector(
-                          onTap: () => setState(() => _selectedUni = uni),
-                          child: AnimatedContainer(
-                            duration: const Duration(milliseconds: 160),
-                            decoration: BoxDecoration(
-                              color: isSelected ? const Color(0xFF1C1B1F) : Colors.transparent,
-                              borderRadius: BorderRadius.circular(16),
-                            ),
-                            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-                            child: Row(
-                              children: [
-                                // Crest or Monogram Squircle
-                                _buildCrest(crestKey, uni.name, isSelected, px),
-                                const SizedBox(width: 14),
-
-                                // Name & Meta
-                                Expanded(
-                                  child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
-                                    children: [
-                                      Text(
-                                        uni.name,
-                                        style: TextStyle(
-                                          color: isSelected ? Colors.white : px.ink,
-                                          fontWeight: FontWeight.w700,
-                                          fontSize: 15,
-                                        ),
-                                      ),
-                                      const SizedBox(height: 2),
-                                      Text(
-                                        meta,
-                                        style: TextStyle(
-                                          color: isSelected ? Colors.white70 : px.inkMuted,
-                                          fontSize: 12,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-
-                                // Checkmark icon if selected
-                                if (isSelected)
-                                  const Icon(
-                                    PhosphorIconsFill.checkCircle,
-                                    color: Colors.white,
-                                    size: 22,
-                                  ),
-                              ],
-                            ),
-                          ),
-                        ),
-                      );
-                    },
-                  ),
-
-                  // Alphabet Fast-Scroll Rail along right edge
-                  if (_searchQuery.isEmpty)
-                    Positioned(
-                      top: 0,
-                      bottom: 80,
-                      right: 4,
-                      child: Center(
-                        child: SingleChildScrollView(
-                          child: Column(
-                            mainAxisSize: MainAxisSize.min,
-                            children: _alphabet.map((letter) {
-                              return GestureDetector(
-                                onTap: () => _scrollToLetter(letter),
-                                behavior: HitTestBehavior.opaque,
-                                child: Container(
-                                  padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
-                                  child: Text(
-                                    letter,
-                                    style: TextStyle(
-                                      color: px.inkMuted,
-                                      fontSize: 11,
-                                      fontWeight: FontWeight.w700,
-                                    ),
-                                  ),
-                                ),
-                              );
-                            }).toList(),
-                          ),
+              child: LayoutBuilder(builder: (context, box) {
+                if (_measuredFor != box.maxWidth || _heights.length != rows.length) {
+                  _measure(context, box.maxWidth, rows);
+                  _measuredFor = box.maxWidth;
+                }
+                return Stack(
+                  clipBehavior: Clip.none,
+                  children: [
+                    if (rows.isEmpty && searching)
+                      Padding(
+                        padding: const EdgeInsets.only(left: PlixSpace.insetScreen, right: _gutter),
+                        child: Align(alignment: Alignment.topCenter, child: _customRow(context)),
+                      )
+                    else
+                      ListView.builder(
+                        controller: _scroll,
+                        keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+                        padding: const EdgeInsets.only(left: PlixSpace.insetScreen, right: _gutter, bottom: PlixSpace.s8),
+                        itemCount: rows.length,
+                        itemExtentBuilder: (i, _) => i < _heights.length ? _heights[i] : null,
+                        itemBuilder: (context, i) => Padding(
+                          padding: const EdgeInsets.only(bottom: PlixSpace.s1),
+                          child: _row(context, rows[i]),
                         ),
                       ),
+                    Positioned.fill(
+                      child: S04MagnifierRail(
+                        sections: _sections,
+                        controller: _scroll,
+                        offsetOf: _offsetOf,
+                        hidden: searching,
+                        onScrubStart: () => FocusScope.of(context).unfocus(), // a scrub puts the keyboard away
+                      ),
                     ),
-                ],
-              ),
-            ),
-
-            // Bottom Bar: Save Button
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
-              alignment: Alignment.centerRight,
-              child: ElevatedButton(
-                onPressed: _selectedUni != null ? _onSave : null,
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: px.primary,
-                  foregroundColor: Colors.white,
-                  elevation: 0,
-                  padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 14),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(PlixRadius.full)),
-                ),
-                child: const Text(
-                  'Save',
-                  style: TextStyle(fontWeight: FontWeight.w700, fontSize: 15),
-                ),
-              ),
+                  ],
+                );
+              }),
             ),
           ],
         ),
-      ),
+      ],
     );
   }
 
-  Widget _buildCrest(String? crestKey, String name, bool isSelected, PlixThemeData px) {
-    if (crestKey != null) {
-      final assetPath = 'assets/images/crests/$crestKey.png';
-      return Container(
-        width: 44,
-        height: 44,
-        decoration: BoxDecoration(
-          color: isSelected ? Colors.white : Colors.transparent,
-          borderRadius: BorderRadius.circular(12),
-        ),
-        padding: isSelected ? const EdgeInsets.all(4) : EdgeInsets.zero,
-        child: Image.asset(
-          assetPath,
-          width: 40,
-          height: 40,
-          fit: BoxFit.contain,
-          errorBuilder: (_, __, ___) => _buildMonogram(name, isSelected, px),
-        ),
-      );
-    }
-    return _buildMonogram(name, isSelected, px);
+  static Rect _art(Size s) =>
+      Rect.fromLTWH(PlixSpace.s5, (s.height - PlixC.listRowLeadingSize) / 2, PlixC.listRowLeadingSize, PlixC.listRowLeadingSize);
+
+  Widget _row(BuildContext context, _Uni r) {
+    final px = PlixTheme.of(context);
+    final on = _picked?.name == r.u.name;
+    final crest = _crestMap[r.u.name];
+    return SpreadTile(
+      key: ValueKey(r.u.name),
+      selected: on,
+      color: px.background,
+      onTap: () => _pick(r.u),
+      semanticLabel: '${r.u.name}, ${r.meta}',
+      artRect: _art,
+      art: crest == null
+          ? UniMonogram(name: r.u.name, short: r.u.short)
+          : Container(
+              padding: const EdgeInsets.all(PlixSpace.s2),
+              decoration: BoxDecoration(color: PlixPalette.grey0, borderRadius: BorderRadius.circular(PlixRadius.chip)),
+              child: Image.asset('assets/images/crests/$crest.png', fit: BoxFit.contain, errorBuilder: (_, __, ___) => UniMonogram(name: r.u.name, short: r.u.short)),
+            ),
+      builder: (context, ink, muted) => _words(r.u.name, r.meta, ink, muted, on),
+    );
   }
 
-  Widget _buildMonogram(String name, bool isSelected, PlixThemeData px) {
-    final initials = name.split(' ').take(2).map((w) => w.isNotEmpty ? w[0] : '').join();
-    return Container(
-      width: 44,
-      height: 44,
-      decoration: BoxDecoration(
-        color: isSelected ? Colors.white24 : px.surfaceContainerLow,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: isSelected ? Colors.white30 : px.hairline),
-      ),
-      alignment: Alignment.center,
-      child: Text(
-        initials.isNotEmpty ? initials : 'U',
-        style: TextStyle(
-          color: isSelected ? Colors.white : px.ink,
-          fontWeight: FontWeight.w700,
-          fontSize: 14,
+  Widget _words(String title, String meta, Color ink, Color muted, bool on) => Padding(
+        padding: const EdgeInsets.fromLTRB(PlixSpace.s5 * 2 + PlixC.listRowLeadingSize, PlixSpace.s4, PlixSpace.s5, PlixSpace.s4),
+        child: Row(
+          children: [
+            Expanded(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(title, style: PlixType.titleMedium.copyWith(color: ink)),
+                  if (meta.isNotEmpty) ...[
+                    const SizedBox(height: PlixSpace.s1),
+                    Text(meta, style: PlixType.bodySmall.copyWith(color: muted)),
+                  ],
+                ],
+              ),
+            ),
+            const SizedBox(width: PlixSpace.s5),
+            SizedBox(width: PlixIcon.lg, child: TileCheck(on: on)),
+          ],
         ),
+      );
+
+  Widget _customRow(BuildContext context) {
+    final px = PlixTheme.of(context);
+    final q = _query;
+    final on = _custom == q;
+    return SpreadTile(
+      selected: on,
+      color: px.background,
+      onTap: () {
+        FocusScope.of(context).unfocus();
+        setState(() {
+          _custom = q;
+          _picked = null;
+        });
+      },
+      semanticLabel: 'Not listed? Use $q',
+      artRect: _art,
+      art: const UniMonogram.plus(),
+      builder: (context, ink, muted) => _words(
+        on ? q : 'Not listed? Use “$q”',
+        on ? 'Not listed yet · kept as you typed it' : 'Kept as you typed it. We add it to the list.',
+        ink,
+        muted,
+        on,
       ),
     );
   }

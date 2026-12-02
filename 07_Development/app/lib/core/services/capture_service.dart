@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'capture_draft.dart';
+import 'document_converter.dart';
 import 'document_files.dart';
 import 'image_compressor.dart';
 import 'pdf_engine.dart';
@@ -9,10 +10,22 @@ import 'scanner_service.dart';
 
 /// Result of checking a file picked in S22 (FR-DOC-04).
 class ImportCheck {
-  const ImportCheck.ok(this.draft) : problem = PdfProblem.none;
-  const ImportCheck.refused(this.problem) : draft = null;
+  const ImportCheck.ok(this.draft)
+      : problem = PdfProblem.none,
+        convertProblem = null;
+  const ImportCheck.refused(this.problem)
+      : draft = null,
+        convertProblem = null;
+
+  /// A Word / PowerPoint / other document that couldn't be turned into a PDF (the original is untouched).
+  const ImportCheck.notConverted(ConvertProblem this.convertProblem)
+      : draft = null,
+        problem = PdfProblem.damaged;
   final CaptureDraft? draft;
   final PdfProblem problem;
+
+  /// Set when the refusal is about conversion, not the PDF.
+  final ConvertProblem? convertProblem;
 }
 
 /// What Save did, so S21 can update the Library and show T1.
@@ -27,10 +40,17 @@ class SavedPages {
 /// Scan → check → save, all on the device (FR-DOC-01..05). Nothing here
 /// touches the network: publishing is a separate step (S40, PublishService).
 class CaptureService {
-  const CaptureService({this.engine = const PdfiumEngine(), this.scanner = const SystemScannerService()});
+  const CaptureService({
+    this.engine = const PdfiumEngine(),
+    this.scanner = const SystemScannerService(),
+    this.converter = const DocumentConverter(),
+  });
 
   final PdfEngine engine;
   final ScannerService scanner;
+
+  /// Word, PowerPoint, Excel, iWork, RTF, text, HTML, CSV → PDF (iOS only).
+  final DocumentConverter converter;
 
   /// HEIC isn't decodable by package:image, so iPhone photos must come through
   /// as JPEG (the picker converts them when HEIC isn't listed).
@@ -73,6 +93,51 @@ class CaptureService {
       suggestedTitle: _titleFrom(name),
       sizeBytes: await File(dst).length(),
     ));
+  }
+
+  /// A document that isn't a PDF (Word, PowerPoint, Excel, Keynote, Pages, Numbers, RTF, text, HTML, CSV): converted
+  /// to a PDF on the phone, then checked and kept exactly like an imported PDF, so S21 gets an ordinary PDF draft.
+  /// [pickedPath] is only read; its extension (or [ext], when the path has none, as a Drive download may not) says
+  /// what it is. The conversion's working folder is removed whatever happens.
+  Future<ImportCheck> importDocument(String pickedPath, {String? name, String? ext}) async {
+    final size = await File(pickedPath).length();
+    if (size > DocLimits.maxFileBytes) return const ImportCheck.refused(PdfProblem.tooLarge);
+    if (!converter.available) return const ImportCheck.notConverted(ConvertProblem.unavailable);
+    final type = ext ?? DocumentConverter.extensionOf(pickedPath);
+    if (!DocumentConverter.extensions.contains(type)) return const ImportCheck.notConverted(ConvertProblem.unsupported);
+
+    final work = await Directory.systemTemp.createTemp('plix_convert');
+    try {
+      // the native side picks its renderer by extension: give it a typed copy (never the original)
+      final input = '${work.path}/source.$type';
+      await File(pickedPath).copy(input);
+      final out = '${work.path}/converted.pdf';
+      try {
+        await converter.toPdf(input, out);
+      } on DocumentConvertException catch (e) {
+        return ImportCheck.notConverted(e.problem);
+      }
+      return await importPdf(out, name: name ?? pickedPath.split('/').last);
+    } finally {
+      try {
+        if (work.existsSync()) work.deleteSync(recursive: true);
+      } catch (_) {}
+    }
+  }
+
+  /// Converts a document to a PDF at [outPath] for a folder import (no draft). Throws [DocumentConvertException].
+  Future<void> convertToPdf(String path, String outPath, {String? ext}) async {
+    final type = ext ?? DocumentConverter.extensionOf(path);
+    if (!DocumentConverter.extensions.contains(type)) throw const DocumentConvertException(ConvertProblem.unsupported);
+    final input = '$outPath.source.$type';
+    await File(path).copy(input);
+    try {
+      await converter.toPdf(input, outPath);
+    } finally {
+      try {
+        File(input).deleteSync();
+      } catch (_) {}
+    }
   }
 
   /// Photos from Files are handled like a scan (compressed on Save).

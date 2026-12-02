@@ -146,8 +146,8 @@ class PlixNavGlass extends StatelessWidget {
 }
 
 /// The floating glass capsule. Put it in a [PlixNavDock] with the [PlixScanButton], and end every list on these tabs with
-/// `PlixC.navCapsuleListBottomPadScan` of bottom padding where Scan shows (Library, Explore, S12), else
-/// `PlixC.navCapsuleListBottomPad`, so nothing finishes under the bar or Scan.
+/// `PlixNavDock.listBottomPad(context, scan: true)` of bottom padding where Scan shows (Library, Explore, S12), else
+/// without `scan`, so nothing finishes under the bar or Scan.
 class PlixNavBar extends StatelessWidget {
   const PlixNavBar({
     super.key,
@@ -177,7 +177,7 @@ class PlixNavBar extends StatelessWidget {
   static const Map<PlixNavTab, String> _names = {
     PlixNavTab.library: 'Library',
     PlixNavTab.explore: 'Explore',
-    PlixNavTab.leaderboard: 'Leaderboard',
+    PlixNavTab.leaderboard: 'Top', // Mikky, 2026-12-01 (was Leaderboard, then Leaders)
     PlixNavTab.me: 'Me',
   };
   static const Map<PlixNavTab, (IconData, IconData)> _glyphs = {
@@ -287,10 +287,28 @@ class PlixNavDock extends StatelessWidget {
   /// A [PlixScanButton] on Library, Explore and S12; null (or visible: false) elsewhere.
   final Widget? scan;
 
+  /// On iPhone the bar sits 28 from the screen's bottom, as in the prototype (Mikky 2026-11-30): the home indicator
+  /// shows in the gap, so its whole 34 inset isn't added. Android keeps clear of its real system bar.
+  static double _gesture(BuildContext context) {
+    if (Theme.of(context).platform == TargetPlatform.iOS) return PlixC.navCapsuleGestureHeight;
+    final double band = MediaQuery.viewPaddingOf(context).bottom;
+    return band > PlixC.navCapsuleGestureHeight ? band : PlixC.navCapsuleGestureHeight;
+  }
+
+  /// Bottom of the screen to the top of the capsule (clear-height, over this phone's real gesture band).
+  static double clearHeight(BuildContext context) =>
+      _gesture(context) - PlixC.navCapsuleGestureHeight + PlixC.navCapsuleClearHeight;
+
+  /// How much padding a list under the bar ends with (list-bottom-pad; with [scan], list-bottom-pad-scan). The tokens
+  /// assume the 16 dp gesture band; a taller one (Android's buttons) adds the difference.
+  static double listBottomPad(BuildContext context, {bool scan = false}) =>
+      _gesture(context) -
+      PlixC.navCapsuleGestureHeight +
+      (scan ? PlixC.navCapsuleListBottomPadScan : PlixC.navCapsuleListBottomPad);
+
   @override
   Widget build(BuildContext context) {
-    final double band = MediaQuery.viewPaddingOf(context).bottom;
-    final double gesture = band > PlixC.navCapsuleGestureHeight ? band : PlixC.navCapsuleGestureHeight;
+    final double gesture = _gesture(context);
     return Padding(
       padding: EdgeInsetsDirectional.only(
         start: PlixC.navCapsuleMarginX,

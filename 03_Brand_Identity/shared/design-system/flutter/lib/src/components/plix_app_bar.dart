@@ -1,7 +1,6 @@
 // Hand-written. App bar, small and large-title (component.app-bar in tokens.json, CR-01).
 // Tone only: the bar is the page colour and gets a 1 dp `line` border once content scrolls under it.
 // Never a shadow. Up to 2 actions plus the overflow menu.
-import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
@@ -85,32 +84,36 @@ class PlixAppBar extends StatelessWidget implements PreferredSizeWidget {
   }
 }
 
-/// Large-title app bar for the tab roots (Library, Explore, Leaderboard, Me). A sliver: put it first in a
-/// CustomScrollView. The headlineLarge title scrolls away and the small title fades in, with the line.
+/// Large-title app bar for the tab roots (Library, Explore, Me as a guest). A sliver: put it first in a CustomScrollView.
+/// iOS large title (n007): at rest the headlineLarge title sits on the bar's own line with the actions. Scrolling, it leaves
+/// through the top; once it has gone, the small centred title fades in and the bar gets its line.
 class PlixLargeTitleAppBar extends StatelessWidget {
   const PlixLargeTitleAppBar({
     super.key,
     required this.title,
     this.actions = const <PlixAppBarAction>[],
     this.overflow,
+    this.largeTitle = true,
   });
 
   final String title;
   final List<PlixAppBarAction> actions;
   final Widget? overflow;
 
+  /// False on Me, where the Tag is the title: only the small one fades in.
+  final bool largeTitle;
+
   @override
   Widget build(BuildContext context) {
     assert(actions.length <= PlixC.appBarMaxActions, 'PlixLargeTitleAppBar: at most ${PlixC.appBarMaxActions} actions.');
-    final double line = MediaQuery.textScalerOf(context).scale(PlixType.headlineLarge.fontSize! * PlixType.headlineLarge.height!);
     return SliverPersistentHeader(
       pinned: true,
       delegate: _PlixLargeTitleDelegate(
         title: title,
         actions: actions,
         overflow: overflow,
+        largeTitle: largeTitle,
         topPadding: MediaQuery.paddingOf(context).top,
-        titleBlock: PlixC.appBarLargeTitlePaddingTop + line + PlixC.appBarLargeTitlePaddingBottom,
         reduce: MediaQuery.disableAnimationsOf(context),
       ),
     );
@@ -122,73 +125,80 @@ class _PlixLargeTitleDelegate extends SliverPersistentHeaderDelegate {
     required this.title,
     required this.actions,
     required this.overflow,
+    required this.largeTitle,
     required this.topPadding,
-    required this.titleBlock,
     required this.reduce,
   });
 
   final String title;
   final List<PlixAppBarAction> actions;
   final Widget? overflow;
+  final bool largeTitle;
   final double topPadding;
-  final double titleBlock;
   final bool reduce;
 
   @override
   double get minExtent => topPadding + PlixC.appBarHeight;
 
   @override
-  double get maxExtent => minExtent + titleBlock;
+  double get maxExtent => minExtent;
 
   @override
   Widget build(BuildContext context, double shrinkOffset, bool overlapsContent) {
     final px = PlixTheme.of(context);
-    final double moved = math.min(shrinkOffset, titleBlock);
-    final double t = titleBlock <= 0 ? 1 : moved / titleBlock;
+    // The title has left once its box, centred in the 64 dp bar, is past the top.
+    final double gone = (PlixC.appBarHeight + PlixType.headlineLarge.fontSize! * PlixType.headlineLarge.height!) / 2;
+    final bool collapsed = shrinkOffset >= (largeTitle ? gone : PlixC.appBarHeight);
     final PlixMotionSpec spec = PlixMotion.of(PlixMotion.stateChange, reduce: reduce);
-    final bool collapsed = t >= 1;
+    final int slots = actions.length + (overflow == null ? 0 : 1);
+    final double actionsWidth = PlixC.appBarPaddingX + PlixSpace.touchTarget * slots;
     return DecoratedBox(
       decoration: BoxDecoration(
         color: px.background,
-        border: collapsed || overlapsContent ? Border(bottom: BorderSide(color: px.line, width: PlixC.appBarScrolledBorderWidth)) : null,
+        border: collapsed ? Border(bottom: BorderSide(color: px.line, width: PlixC.appBarScrolledBorderWidth)) : null,
       ),
       child: Padding(
         padding: EdgeInsets.only(top: topPadding),
         child: ClipRect(
           child: Stack(
             children: [
-              Positioned(
-                left: 0,
-                right: 0,
-                top: 0,
-                height: PlixC.appBarHeight,
-                child: Row(
-                  children: [
-                    const SizedBox(width: PlixSpace.insetScreen),
-                    Expanded(
-                      child: AnimatedOpacity(
-                        opacity: collapsed ? 1 : 0,
-                        duration: spec.duration,
-                        curve: spec.curve,
-                        child: ExcludeSemantics(
-                          excluding: !collapsed,
-                          child: Text(title, style: PlixType.headlineSmall.copyWith(color: px.ink), maxLines: 1, overflow: TextOverflow.ellipsis),
-                        ),
-                      ),
+              Positioned.fill(
+                child: Padding(
+                  padding: EdgeInsets.symmetric(horizontal: actionsWidth),
+                  child: Center(
+                    child: AnimatedSwitcher(
+                      duration: spec.duration,
+                      switchInCurve: spec.curve,
+                      switchOutCurve: spec.curve,
+                      child: collapsed
+                          ? Text(title, style: PlixType.headlineSmall.copyWith(color: px.ink), maxLines: 1, overflow: TextOverflow.ellipsis)
+                          : const SizedBox.shrink(),
                     ),
+                  ),
+                ),
+              ),
+              if (largeTitle && !collapsed)
+                PositionedDirectional(
+                  start: PlixSpace.insetScreen,
+                  end: actionsWidth,
+                  top: -shrinkOffset,
+                  height: PlixC.appBarHeight,
+                  child: Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: Semantics(
+                      header: true,
+                      child: Text(title, maxLines: 1, style: PlixType.headlineLarge.copyWith(color: px.ink)),
+                    ),
+                  ),
+                ),
+              Positioned.fill(
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  children: [
                     ..._actionButtons(actions, px.ink),
                     if (overflow != null) overflow!,
                     const SizedBox(width: PlixC.appBarPaddingX),
                   ],
-                ),
-              ),
-              Positioned(
-                left: PlixC.appBarLargeTitlePaddingX,
-                right: PlixC.appBarLargeTitlePaddingX,
-                top: PlixC.appBarHeight + PlixC.appBarLargeTitlePaddingTop - moved,
-                child: Opacity(
-                  opacity: 1 - t,
-                  child: Semantics(header: true, child: Text(title, style: PlixType.headlineLarge.copyWith(color: px.ink))),
                 ),
               ),
             ],
@@ -200,5 +210,5 @@ class _PlixLargeTitleDelegate extends SliverPersistentHeaderDelegate {
 
   @override
   bool shouldRebuild(covariant _PlixLargeTitleDelegate old) =>
-      old.title != title || old.actions != actions || old.overflow != overflow || old.topPadding != topPadding || old.titleBlock != titleBlock || old.reduce != reduce;
+      old.title != title || old.actions != actions || old.overflow != overflow || old.largeTitle != largeTitle || old.topPadding != topPadding || old.reduce != reduce;
 }

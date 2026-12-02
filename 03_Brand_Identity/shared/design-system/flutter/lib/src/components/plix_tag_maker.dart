@@ -111,7 +111,8 @@ class _EmojiCell extends StatelessWidget {
           borderRadius: br,
           child: SizedBox.square(
             dimension: PlixC.tagMakerEmojiCell,
-            child: Center(child: Text(emoji, style: const TextStyle(fontSize: PlixC.tagMakerEmojiSize, height: 1))),
+            // the picker shows the glyph the Tag hero wears (PlixEmoji), so the pick and the preview match
+            child: Center(child: Text(emoji, style: PlixEmoji.style(PlixC.tagMakerEmojiSize, vector: true))),
           ),
         ),
       ),

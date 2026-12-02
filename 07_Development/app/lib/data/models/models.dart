@@ -138,6 +138,8 @@ class PlixDocument {
   final String? level;
   final List<String> pageImages; // asset or file paths
 
+  static const Object _keep = Object();
+
   PlixDocument copyWith({
     String? id,
     String? title,
@@ -145,7 +147,7 @@ class PlixDocument {
     double? mb,
     DateTime? updatedAt,
     List<ClassSession>? sessions,
-    String? folder,
+    Object? folder = _keep, // null takes it out of its folder
     String? sync,
     String? status,
     int? helped,
@@ -161,7 +163,7 @@ class PlixDocument {
       mb: mb ?? this.mb,
       updatedAt: updatedAt ?? this.updatedAt,
       sessions: sessions ?? this.sessions,
-      folder: folder ?? this.folder,
+      folder: identical(folder, _keep) ? this.folder : folder as String?,
       sync: sync ?? this.sync,
       status: status ?? this.status,
       helped: helped ?? this.helped,
@@ -232,6 +234,7 @@ class PlixResource {
     this.isSaved = false,
     this.isDownloaded = false,
     this.status = 'live',
+    this.filePath = '',
   });
 
   final String id;
@@ -251,6 +254,15 @@ class PlixResource {
   final bool isDownloaded;
   final String status;
 
+  /// Where the file sits in storage (`resources.pdf_path`), when the query asked for it. Despite the column's name it
+  /// can be any file; its extension is how a video is told apart before anything is downloaded.
+  final String filePath;
+
+  static final RegExp _videoExt = RegExp(r'\.(mp4|mov|m4v|webm|3gp)$', caseSensitive: false);
+
+  /// A video file (454 live on 2026-12-01, all typed `lecture_notes`): shown as "Videos", played, never paged.
+  bool get isVideo => _videoExt.hasMatch(filePath.trim());
+
   /// Clean, human-readable file size formatted to prevent layout overflow.
   String get formattedSize {
     if (mb <= 0) return '0 MB';
@@ -263,6 +275,7 @@ class PlixResource {
 
   /// Clean, title-cased resource type.
   String get formattedType {
+    if (isVideo) return 'Videos'; // not notes, whatever the row's type says (Mikky, 2026-12-01: "where are the videos?")
     final t = type.toLowerCase();
     if (t.contains('past') || t.contains('question')) return 'Past questions';
     if (t.contains('note') || t.contains('slide') || t.contains('video')) return 'Lecture notes';
@@ -288,6 +301,7 @@ class PlixResource {
     bool? isSaved,
     bool? isDownloaded,
     String? status,
+    String? filePath,
   }) {
     return PlixResource(
       id: id ?? this.id,
@@ -306,6 +320,7 @@ class PlixResource {
       isSaved: isSaved ?? this.isSaved,
       isDownloaded: isDownloaded ?? this.isDownloaded,
       status: status ?? this.status,
+      filePath: filePath ?? this.filePath,
     );
   }
 }
@@ -441,17 +456,36 @@ class PlixCatalogueCourse {
     status: json['status'] as String?,
   );
 
-  CourseClusterItem toClusterItem() {
+  /// [subject] is the student's own course ("Medicine and Surgery"): its sticker stands in for a code we can't place.
+  CourseClusterItem toClusterItem({String? subject}) {
+    final own = subject == null ? null : stickerForSubject(subject);
     return CourseClusterItem(
       code: code,
       title: title,
       resourcesCount: resourcesCount,
-      stickerAsset: _pickSticker(code),
+      stickerAsset: stickerFor(code, fallback: own == null ? null : 'assets/images/illustrations/$own.svg'),
       resources: resources,
     );
   }
 
-  static String _pickSticker(String code) {
+  static const _subjectArt = {
+    'accounting', 'agricultural-and-bioresources-engineering', 'agricultural-economics', 'agricultural-economics-and-extension-services', 'anatomy',
+    'architecture', 'banking-and-finance', 'biochemistry', 'botany', 'business-administration', 'chemical-engineering', 'chemistry',
+    'civil-engineering', 'computer-engineering', 'computer-science', 'dentistry', 'ecology', 'economics', 'economics-education',
+    'electrical-and-electronics-engineering', 'electrical-engineering', 'english', 'estate-management', 'geography', 'geology',
+    'history-and-international-studies', 'home-economics', 'industrial-chemistry', 'law', 'mass-communication', 'mathematics',
+    'mechanical-engineering', 'medical-laboratory-science', 'medicine-and-surgery', 'microbiology', 'nursing', 'pharmacy', 'philosophy',
+    'physics', 'physiology', 'political-science', 'psychology', 'public-administration', 'science-laboratory-technology', 'sociology',
+    'statistics', 'theatre-arts', 'zoology', //
+  };
+
+  /// The sticker drawn for a programme ("Computer Science"), or null when there isn't one.
+  static String? stickerForSubject(String name) {
+    final id = name.trim().toLowerCase().replaceAll(RegExp(r'\s+'), '-');
+    return _subjectArt.contains(id) ? 'subjects/$id' : null;
+  }
+
+  static String stickerFor(String code, {String? fallback}) {
     final norm = code.toUpperCase().replaceAll(' ', '');
     if (norm.startsWith('CSC') || norm.startsWith('CPT') || norm.startsWith('SEN') || norm.startsWith('IFT') || norm.startsWith('DTS') || norm.startsWith('CYB')) {
       return 'assets/images/illustrations/subjects/computer-science.svg';
@@ -461,6 +495,9 @@ class PlixCatalogueCourse {
     }
     if (norm.startsWith('EEE') || norm.startsWith('ELE')) {
       return 'assets/images/illustrations/subjects/electrical-engineering.svg';
+    }
+    if (norm.startsWith('GST') || norm.startsWith('GSP') || norm.startsWith('GNS') || norm.startsWith('ENG')) {
+      return 'assets/images/illustrations/subjects/english.svg';
     }
     if (norm.startsWith('STA')) {
       return 'assets/images/illustrations/subjects/statistics.svg';
@@ -504,7 +541,13 @@ class PlixCatalogueCourse {
     if (norm.startsWith('LAW') || norm.startsWith('PUL') || norm.startsWith('JIL')) {
       return 'assets/images/illustrations/subjects/law.svg';
     }
-    if (norm.startsWith('MED') || norm.startsWith('ANA') || norm.startsWith('PHS') || norm.startsWith('CLI') || norm.startsWith('EPH') || norm.startsWith('MOB')) {
+    if (norm.startsWith('PSY')) {
+      return 'assets/images/illustrations/subjects/psychology.svg';
+    }
+    if (norm.startsWith('MMP') || norm.startsWith('MCP')) {
+      return 'assets/images/illustrations/subjects/microbiology.svg';
+    }
+    if (['MED', 'ANA', 'PHS', 'CLI', 'MOB', 'MAF', 'HAE', 'HMI', 'SUR', 'PAE', 'OPH', 'OBG', 'CHP'].any(norm.startsWith)) {
       return 'assets/images/illustrations/subjects/medicine-and-surgery.svg';
     }
     if (norm.startsWith('PHM') || norm.startsWith('PCL')) {
@@ -522,7 +565,8 @@ class PlixCatalogueCourse {
     if (norm.startsWith('ARC')) {
       return 'assets/images/illustrations/subjects/architecture.svg';
     }
-    return 'assets/images/illustrations/subjects/computer-science.svg';
+    // A code we can't place: the student's own subject, else plain books (never another subject's art).
+    return fallback ?? 'assets/images/illustrations/books-shelf-sticker.svg';
   }
 }
 
@@ -555,9 +599,11 @@ class PlixSharedItem {
     this.note,
     this.isSaved = false,
     this.isRequest = false,
+    this.kind = 'doc_copy',
+    this.resourceId,
   });
 
-  final String id;
+  final String id; // the send's id (sends.id on the server)
   final String title;
   final PlixProfile sender;
   final double mb;
@@ -566,6 +612,10 @@ class PlixSharedItem {
   final String? note;
   final bool isSaved;
   final bool isRequest;
+
+  /// 'doc_copy' (a private snapshot, FR-SND-02) or 'resource_ref' (a public resource, FR-SND-03).
+  final String kind;
+  final String? resourceId;
 }
 
 /// A cluster item on the Explore page ("Your courses").

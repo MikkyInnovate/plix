@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:plix_design_system/plix_design_system.dart';
 
 import '../../core/session.dart';
 import '../../data/models/models.dart';
+import '../../ui/plix_snack.dart';
+import '../../ui/plix_state.dart';
+import '../../ui/press_scale.dart';
+import 'widgets/document_page_image.dart';
+import 'widgets/library_menu.dart';
 
 /// S11 · Folder Screen
 class S11FolderScreen extends StatefulWidget {
@@ -58,102 +61,60 @@ class _S11FolderScreenState extends State<S11FolderScreen> {
     }
   }
 
-  void _showRenameDialog(PlixFolder folder) {
-    final controller = TextEditingController(text: folder.name);
-    showDialog(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: const Text('Rename folder'),
-        content: TextField(
-          controller: controller,
-          autofocus: true,
-          decoration: const InputDecoration(
-            labelText: 'Folder name',
-          ),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx),
-            child: const Text('Cancel'),
-          ),
-          ElevatedButton(
-            onPressed: () {
-              final newName = controller.text.trim();
-              if (newName.isNotEmpty && newName != folder.name) {
-                widget.session.renameFolder(folder.id, newName);
-              }
-              Navigator.pop(ctx);
-            },
-            child: const Text('Rename'),
-          ),
-        ],
-      ),
-    );
+  Future<void> _rename(PlixFolder folder) async {
+    final name = (await showPlixTextFieldDialog(
+      context,
+      title: 'Rename folder',
+      fieldLabel: 'Folder name',
+      confirmLabel: 'Save',
+      cancelLabel: 'Cancel',
+      initialValue: folder.name,
+    ))
+        ?.trim();
+    if (name == null || name.isEmpty || name == folder.name || !mounted) return;
+    if (widget.session.folders.any((f) => f.id != folder.id && f.name.toLowerCase() == name.toLowerCase())) {
+      return showPlixSnack(context, 'You already have a $name folder. Try another name.');
+    }
+    widget.session.renameFolder(folder.id, name);
   }
 
-  void _showDeleteDialog(PlixFolder folder) {
-    showDialog(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: const Text('Delete folder?'),
-        content: Text(
-          'Documents inside "${folder.name}" will be kept in your Library, but the folder will be removed.',
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx),
-            child: const Text('Cancel'),
-          ),
-          TextButton(
-            onPressed: () {
-              widget.session.deleteFolder(folder.id);
-              Navigator.pop(ctx);
-              context.pop();
-            },
-            child: const Text('Delete', style: TextStyle(color: Colors.red)),
-          ),
-        ],
-      ),
+  Future<void> _delete(PlixFolder folder) async {
+    final inside = [for (final d in widget.session.documents) if (d.folder == folder.name) d.id];
+    final n = inside.length;
+    // S11-dialogs copy: the folder goes, its documents go back to Library
+    final ok = await showPlixConfirmDialog(
+      context,
+      title: 'Delete ${folder.name}?',
+      body: n == 0
+          ? 'This folder is empty.'
+          : n == 1
+              ? 'The document inside goes back to Library. It isn’t deleted.'
+              : 'The ${PlixFormat.count(n)} documents inside go back to Library. None of them are deleted.',
+      confirmLabel: 'Delete folder',
+      cancelLabel: 'Cancel',
+      destructive: true,
     );
-  }
-
-  void _showMenu(PlixFolder folder) {
-    showModalBottomSheet(
-      context: context,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(PlixRadius.card)),
-      ),
-      builder: (ctx) => SafeArea(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            ListTile(
-              leading: Icon(PhosphorIconsRegular.pencilSimple),
-              title: const Text('Rename folder'),
-              onTap: () {
-                Navigator.pop(ctx);
-                _showRenameDialog(folder);
-              },
-            ),
-            const Divider(),
-            ListTile(
-              leading: Icon(PhosphorIconsRegular.trash, color: Colors.red),
-              title: const Text('Delete folder', style: TextStyle(color: Colors.red)),
-              onTap: () {
-                Navigator.pop(ctx);
-                _showDeleteDialog(folder);
-              },
-            ),
-          ],
-        ),
-      ),
+    if (!ok || !mounted) return;
+    final session = widget.session;
+    final messenger = ScaffoldMessenger.of(context);
+    session.deleteFolder(folder.name);
+    context.pop();
+    showPlixSnackOn(
+      messenger,
+      n == 0 ? 'Folder deleted' : 'Folder deleted. Its ${n == 1 ? 'document is' : '${PlixFormat.count(n)} documents are'} in Library.',
+      action: 'Undo',
+      onAction: () {
+        if (!session.folders.any((f) => f.name == folder.name)) session.addFolder(folder.name);
+        for (final id in inside) {
+          session.moveDocumentToFolder(id, folder.name);
+        }
+      },
     );
   }
 
   @override
   Widget build(BuildContext context) {
     final px = PlixTheme.of(context);
-    final dark = Theme.of(context).brightness == Brightness.dark;
 
     final folder = _findFolder();
     final rawName = folder?.name ?? widget.folderId;
@@ -201,134 +162,113 @@ class _S11FolderScreenState extends State<S11FolderScreen> {
     final totalMb = docs.fold<double>(0.0, (sum, d) => sum + d.mb);
 
     return Scaffold(
-      backgroundColor: px.ground,
+      backgroundColor: px.background,
       appBar: AppBar(
-        backgroundColor: px.ground,
-        elevation: 0,
-        leading: IconButton(
-          icon: Icon(PhosphorIconsRegular.arrowLeft, color: px.ink),
-          onPressed: () => context.pop(),
-        ),
-        title: Text(
-          folderName,
-          style: PlixType.titleLarge.copyWith(color: px.ink, fontWeight: FontWeight.w700),
-        ),
+        toolbarHeight: PlixC.appBarHeight,
+        leading: IconButton(tooltip: 'Back to Library', icon: Icon(PlixIcons.back, color: px.ink), onPressed: () => context.pop()),
         actions: [
           if (folder != null)
-            IconButton(
-              icon: Icon(PhosphorIconsRegular.dotsThreeVertical, color: px.ink),
-              onPressed: () => _showMenu(folder),
+            LibraryMenuButton(
+              tooltip: 'Folder options',
+              color: px.ink,
+              items: () => [
+                LibraryMenuEntry(label: 'Rename folder', icon: PlixIcons.rename, onSelected: () => _rename(folder)),
+                const LibraryMenuEntry.divider(),
+                LibraryMenuEntry(label: 'Delete folder', icon: PlixIcons.del, destructive: true, onSelected: () => _delete(folder)),
+              ],
+            ),
+          const SizedBox(width: PlixC.appBarPaddingX),
+        ],
+      ),
+      body: ListView(
+        padding: EdgeInsets.only(bottom: PlixNavDock.listBottomPad(context, scan: true)),
+        children: [
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: PlixSpace.insetScreen),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Semantics(header: true, child: Text(folderName, style: PlixType.headlineMedium.copyWith(color: px.ink))),
+                const SizedBox(height: PlixSpace.s2),
+                Text(
+                  docs.isEmpty
+                      ? 'No documents yet'
+                      : '${PlixFormat.countNoun(docs.length, 'document', 'documents')} · ${totalMb.toStringAsFixed(1)} MB',
+                  style: PlixType.bodyMedium.copyWith(color: px.inkMuted, fontFeatures: PlixType.tabular),
+                ),
+              ],
+            ),
+          ),
+          if (docs.isEmpty)
+            const PlixState(
+              art: 's11-empty-folder',
+              headline: 'Move documents here.',
+              body: 'Open a document, then choose Move to folder in its menu.',
+            )
+          else
+            Padding(
+              padding: const EdgeInsets.fromLTRB(PlixSpace.insetScreen, PlixSpace.s6, PlixSpace.insetScreen, 0),
+              child: LayoutBuilder(builder: (context, box) {
+                const gap = PlixSpace.s6;
+                final w = (box.maxWidth - gap) / 2;
+                return Wrap(
+                  spacing: gap,
+                  runSpacing: PlixSpace.s8,
+                  children: [for (final d in docs) SizedBox(width: w, child: _DocTile(doc: d, onTap: () => context.push('/library/doc/${d.id}')))],
+                );
+              }),
             ),
         ],
       ),
-      body: SafeArea(
-        bottom: false,
-        child: CustomScrollView(
-          slivers: [
-            SliverToBoxAdapter(
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
-                child: Text(
-                  docs.isEmpty
-                      ? 'No documents yet'
-                      : '${docs.length} ${docs.length == 1 ? "document" : "documents"} · ${totalMb.toStringAsFixed(1)} MB',
-                  style: PlixType.bodyMedium.copyWith(color: px.inkMuted),
-                ),
-              ),
-            ),
-            if (docs.isEmpty)
-              SliverFillRemaining(
-                hasScrollBody: false,
-                child: Center(
-                  child: Padding(
-                    padding: const EdgeInsets.all(32),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        SvgPicture.asset(
-                          'assets/images/illustrations/s11-empty-folder${dark ? "-dark" : ""}.svg',
-                          width: 140,
-                          height: 140,
-                          placeholderBuilder: (_) => Icon(PhosphorIconsRegular.folderDashed, size: 80, color: px.primary),
-                        ),
-                        const SizedBox(height: 16),
-                        Text(
-                          'Move documents here.',
-                          style: PlixType.titleLarge.copyWith(color: px.ink, fontWeight: FontWeight.w700),
-                        ),
-                        const SizedBox(height: 6),
-                        Text(
-                          'Open a document, then choose Move to folder in its menu.',
-                          textAlign: TextAlign.center,
-                          style: PlixType.bodyMedium.copyWith(color: px.inkMuted),
-                        ),
-                      ],
+    );
+  }
+}
+
+/// A document in a folder: its page on a small pile, then title and real numbers.
+class _DocTile extends StatelessWidget {
+  const _DocTile({required this.doc, required this.onTap});
+
+  final PlixDocument doc;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final px = PlixTheme.of(context);
+    final meta = PlixType.bodySmall.copyWith(color: px.inkMuted, fontFeatures: PlixType.tabular);
+    final sheets = doc.pages > 1 ? 2 : 0;
+    return PressScale(
+      onTap: onTap,
+      semanticLabel: '${doc.title}, ${PlixFormat.countNoun(doc.pages, 'page', 'pages')}',
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          AspectRatio(
+            aspectRatio: 1 / PlixC.cardThumbnailRatio,
+            child: Stack(
+              children: [
+                for (var i = sheets; i >= 0; i--)
+                  Positioned(
+                    left: i * PlixSpace.s1,
+                    top: i * PlixSpace.s1,
+                    right: (sheets - i) * PlixSpace.s1,
+                    bottom: (sheets - i) * PlixSpace.s1,
+                    child: Container(
+                      clipBehavior: Clip.antiAlias,
+                      decoration: BoxDecoration(color: PlixPalette.grey0, borderRadius: BorderRadius.circular(PlixRadius.thumbnail)),
+                      foregroundDecoration: BoxDecoration(
+                        border: Border.all(color: px.lineStrong),
+                        borderRadius: BorderRadius.circular(PlixRadius.thumbnail),
+                      ),
+                      child: i == 0 ? DocumentPageImage(docId: doc.id, page: 0, total: doc.pages) : null,
                     ),
                   ),
-                ),
-              )
-            else
-              SliverPadding(
-                padding: const EdgeInsets.fromLTRB(16, 0, 16, 140),
-                sliver: SliverGrid(
-                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: 2,
-                    childAspectRatio: 0.82,
-                    crossAxisSpacing: 14,
-                    mainAxisSpacing: 14,
-                  ),
-                  delegate: SliverChildBuilderDelegate(
-                    (context, index) {
-                      final doc = docs[index];
-                      return GestureDetector(
-                        onTap: () => context.push('/library/doc/${doc.id}'),
-                        child: Container(
-                          decoration: BoxDecoration(
-                            color: px.cardBg,
-                            borderRadius: BorderRadius.circular(PlixRadius.card),
-                            border: Border.all(color: px.lineStrong),
-                          ),
-                          padding: const EdgeInsets.all(12),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Expanded(
-                                child: Container(
-                                  decoration: BoxDecoration(
-                                    color: px.canvas,
-                                    borderRadius: BorderRadius.circular(PlixRadius.button),
-                                  ),
-                                  child: Center(
-                                    child: Icon(PhosphorIconsRegular.fileText, size: 36, color: px.primary),
-                                  ),
-                                ),
-                              ),
-                              const SizedBox(height: 10),
-                              Text(
-                                doc.title,
-                                style: PlixType.titleSmall.copyWith(
-                                  color: px.ink,
-                                  fontWeight: FontWeight.w700,
-                                ),
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                              ),
-                              const SizedBox(height: 4),
-                              Text(
-                                '${doc.pages} pages · ${doc.mb} MB',
-                                style: PlixType.bodySmall.copyWith(color: px.inkMuted),
-                              ),
-                            ],
-                          ),
-                        ),
-                      );
-                    },
-                    childCount: docs.length,
-                  ),
-                ),
-              ),
-          ],
-        ),
+              ],
+            ),
+          ),
+          const SizedBox(height: PlixSpace.s4),
+          Text(doc.title, maxLines: 2, overflow: TextOverflow.ellipsis, style: PlixType.titleSmall.copyWith(color: px.ink)),
+          Text('${doc.mb} MB · ${PlixFormat.countNoun(doc.pages, 'page', 'pages')}', style: meta),
+        ],
       ),
     );
   }

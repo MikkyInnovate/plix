@@ -1,16 +1,24 @@
 import 'dart:convert';
 import 'package:crypto/crypto.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
+import 'package:flutter/services.dart' show HapticFeedback;
 import 'package:go_router/go_router.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:plix_design_system/plix_design_system.dart';
 import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../annotate/annotate.dart';
 import '../../core/config/supabase_config.dart';
 import '../../core/session.dart';
+import '../../ui/plix_form_field.dart';
+import '../../ui/plix_art.dart';
+import '../../ui/plix_sheet_frame.dart';
+import '../../ui/plix_snack.dart';
+import '../../ui/plix_state.dart';
 import '../../router/routes.dart';
 
 /// S05 · Sign In Bottom Sheet
@@ -28,6 +36,9 @@ class S05SignInSheet extends StatefulWidget {
 
 class _S05SignInSheetState extends State<S05SignInSheet> {
   bool _loading = false;
+
+  /// Set when sign-in succeeded and the sheet is still up: it shows the "You're signed in" state (Mikky, 2026-12-01).
+  String? _signedInAs;
   String? _loadingProvider; // 'apple', 'google', 'email'
   String? _error;
   bool _showEmailForm = false;
@@ -90,8 +101,89 @@ class _S05SignInSheetState extends State<S05SignInSheet> {
 
   /// Reconciles the authenticated user with their canonical profile row or auth metadata.
   /// If the user already has a Tag/profile, restores it directly without creating a duplicate.
-  Future<void> _handleSuccess(User user) async {
-    if (!mounted) return;
+  /// Closes the sign-in sheet even when the router rebuilt it after the session changed (this State is then gone and
+  /// a fresh copy of the sheet stays open: Mikky, 2026-12-01 "still no sign-in successful").
+  void _closeSheet(GoRouter? router) {
+    // Close THIS sheet's own route. Signing in changes the session, and the router can move its location (e.g. to /me)
+    // while the sheet is still on screen; checking the location then left the sheet stuck on "Connecting to Google"
+    // (Mikky, 2026-12-01). So: pop our route if it's on top, else remove it wherever it sits.
+    final mine = _myRoute;
+    if (mine != null && mine.isActive) {
+      final nav = mine.navigator;
+      if (mine.isCurrent) {
+        nav?.pop();
+      } else {
+        nav?.removeRoute(mine);
+      }
+      return;
+    }
+    final r = router ?? (mounted ? GoRouter.of(context) : null);
+    if (r == null) return;
+    if (r.routerDelegate.currentConfiguration.uri.path == R.s05 && r.canPop()) r.pop();
+  }
+
+  ModalRoute<dynamic>? _myRoute;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _myRoute = ModalRoute.of(context);
+  }
+
+  /// The sheet becomes a small success screen when it's still showing; if it already closed, a snackbar says it.
+  void _showSignedIn(String handle, void Function(String) tell) {
+    HapticFeedback.mediumImpact();
+    // Always say it on the screen underneath too: the sheet may already be closing (its route was removed when the
+    // session changed), and then the success view never shows (Mikky, 2026-12-01: "after signing in, no message").
+    tell('You’re signed in as $handle.');
+    annotateLog('signin: told signed in as $handle (sheet ${mounted ? 'mounted' : 'gone'})');
+    if (mounted) {
+      setState(() {
+        _signedInAs = handle;
+        _loading = false;
+        _loadingProvider = null;
+        _error = null;
+      });
+    }
+  }
+
+  String _signedInLabel() {
+    final h = widget.session.tagHandle ?? '';
+    return h.isEmpty ? 'your account' : h;
+  }
+
+  /// "You're signed in": a clear moment, then the student's own tap closes the sheet.
+  List<Widget> _signedInView(BuildContext context) {
+    final px = PlixTheme.of(context);
+    return [
+      const SizedBox(height: PlixSpace.s5),
+      Center(
+        child: Container(
+          width: PlixSpace.s14,
+          height: PlixSpace.s14,
+          decoration: BoxDecoration(color: px.successContainer, shape: BoxShape.circle),
+          child: Icon(PhosphorIconsBold.check, size: PlixSpace.s8, color: px.success),
+        ),
+      ),
+      const SizedBox(height: PlixSpace.s5),
+      Semantics(
+        liveRegion: true,
+        child: Text('You’re signed in', textAlign: TextAlign.center, style: PlixType.headlineSmall.copyWith(color: px.ink)),
+      ),
+      const SizedBox(height: PlixSpace.s2),
+      Text('as ${_signedInAs ?? _signedInLabel()}. Your documents are backed up.', textAlign: TextAlign.center, style: PlixType.bodyMedium.copyWith(color: px.inkMuted)),
+      const SizedBox(height: PlixSpace.s7),
+      PlixSheetButton(label: 'Done', onTap: () => Navigator.of(context).maybePop()),
+    ];
+  }
+
+  Future<void> _handleSuccess(User user, {ScaffoldMessengerState? messenger, GoRouter? router}) async {
+    // The sheet may already have closed itself when the session changed. The Tag is still saved and the message still
+    // shows; only the navigation needs the sheet (Mikky, 2026-12-01: signed in, then asked to sign in again).
+    final say = messenger ?? (mounted ? ScaffoldMessenger.of(context) : null);
+    void tell(String m) {
+      if (say != null) showPlixSnackOn(say, m);
+    }
 
     // 1. Try public.profiles first
     try {
@@ -111,12 +203,8 @@ class _S05SignInSheetState extends State<S05SignInSheet> {
           emoji: profile['emoji'] ?? '🐝',
           colour: profile['avatar_colour'] ?? 'coral',
         );
-        if (mounted) {
-          context.pop();
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text('Welcome back, $handle!')),
-          );
-        }
+        _closeSheet(router);
+        _showSignedIn(handle, tell);
         return;
       }
     } catch (e) {
@@ -136,23 +224,17 @@ class _S05SignInSheetState extends State<S05SignInSheet> {
           emoji: meta['emoji'] ?? '🐝',
           colour: meta['avatar_colour'] ?? 'coral',
         );
-        if (mounted) {
-          context.pop();
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text('Welcome back, $handle!')),
-          );
-        }
+        _closeSheet(router);
+        _showSignedIn(handle, tell);
         return;
       }
     } catch (e) {
       debugPrint('User metadata reconciliation notice: $e');
     }
 
-    if (mounted) {
-      context.pop();
-      // First-time user without a Tag: navigate to S06 Tag creation
-      context.push(R.s06);
-    }
+    // First-time user without a Tag: on to S06 Tag creation
+    _closeSheet(router);
+    (router ?? (mounted ? GoRouter.of(context) : null))?.push(R.s06);
   }
 
   /// Extracts the nonce claim from an OpenID Connect JWT ID token if present.
@@ -184,6 +266,13 @@ class _S05SignInSheetState extends State<S05SignInSheet> {
 
   /// Native Apple Sign-In using Sign in with Apple SDK + Supabase signInWithIdToken
   Future<void> _signInWithApple() async {
+    if (kIsWeb) {
+      // the web build (test bench) has no Apple Services ID set up: say so plainly instead of a raw error
+      setState(() => _error = 'Apple sign-in works in the iPhone app. Here, use Google or email.');
+      return;
+    }
+    final messenger = ScaffoldMessenger.of(context); // before anything can close the sheet
+    final router = GoRouter.of(context);
     setState(() {
       _loading = true;
       _loadingProvider = 'apple';
@@ -230,7 +319,7 @@ class _S05SignInSheetState extends State<S05SignInSheet> {
       }
 
       if (response.user != null) {
-        await _handleSuccess(response.user!);
+        await _handleSuccess(response.user!, messenger: messenger, router: router);
       }
     } on SignInWithAppleAuthorizationException catch (e) {
       if (e.code == AuthorizationErrorCode.canceled) {
@@ -243,9 +332,11 @@ class _S05SignInSheetState extends State<S05SignInSheet> {
         return;
       }
       debugPrint('Apple sign-in authorization error: ${e.code} - ${e.message}');
+      annotateLog('signin apple failed: ${e.code.name} ${e.message}');
       if (mounted) {
         setState(() {
-          _error = e.message.isNotEmpty ? e.message : 'Apple authorization failed (${e.code.name}).';
+          // Never show iOS's raw error. 1000 (unknown) is a build without the Sign in with Apple capability.
+          _error = 'Apple sign-in isn’t available on this build. Use Google or email.';
           _loading = false;
           _loadingProvider = null;
         });
@@ -270,8 +361,31 @@ class _S05SignInSheetState extends State<S05SignInSheet> {
     }
   }
 
+  /// Web (the test bench): the native Google sheet doesn't exist in a browser, so go through Google's page and come
+  /// back to this same address; supabase_flutter picks the session up from the return URL on load.
+  Future<void> _signInWithGoogleWeb() async {
+    annotateLog('signin google web redirect');
+    setState(() {
+      _loading = true;
+      _loadingProvider = 'google';
+      _error = null;
+    });
+    try {
+      final back = Uri.base.removeFragment().toString();
+      await SupabaseConfig.client.auth.signInWithOAuth(OAuthProvider.google, redirectTo: back);
+    } catch (e) {
+      annotateLog('signin google web error $e');
+      if (mounted) setState(() => _error = "Google sign-in didn't start. Try email instead.");
+    } finally {
+      if (mounted) setState(() => _loading = false);
+    }
+  }
+
   /// Native Google Sign-In using GoogleSignIn SDK + Supabase signInWithIdToken
   Future<void> _signInWithGoogle() async {
+    if (kIsWeb) return _signInWithGoogleWeb();
+    final messenger = ScaffoldMessenger.of(context); // before anything can close the sheet
+    final router = GoRouter.of(context);
     setState(() {
       _loading = true;
       _loadingProvider = 'google';
@@ -289,7 +403,9 @@ class _S05SignInSheetState extends State<S05SignInSheet> {
         scopes: ['email', 'profile'],
       );
 
+      annotateLog('signin google: tapped');
       final GoogleSignInAccount? googleUser = await googleSignIn.signIn();
+      annotateLog('signin google: picker returned ${googleUser == null ? 'nothing (cancelled or closed)' : 'an account'}');
       if (googleUser == null) {
         // User cancelled native picker
         if (mounted) {
@@ -305,6 +421,7 @@ class _S05SignInSheetState extends State<S05SignInSheet> {
       final idToken = googleAuth.idToken;
       final accessToken = googleAuth.accessToken;
 
+      annotateLog('signin google: id token ${idToken == null ? 'missing' : 'ok'}');
       if (idToken == null) {
         throw const AuthException('No Google ID Token found from authentication.');
       }
@@ -333,10 +450,14 @@ class _S05SignInSheetState extends State<S05SignInSheet> {
         }
       }
 
+      annotateLog('signin google: server ${response.user != null ? 'signed in' : 'returned no user'}');
       if (response.user != null) {
-        await _handleSuccess(response.user!);
+        await _handleSuccess(response.user!, messenger: messenger, router: router);
+        annotateLog('signin google: done, sheet ${mounted ? 'still open' : 'closed'}');
+        if (mounted) setState(() { _loading = false; _loadingProvider = null; }); // never leave "Connecting…" up
       }
     } on AuthException catch (e) {
+      annotateLog('signin google auth: ${e.statusCode} ${e.message}');
       if (mounted) {
         setState(() {
           _error = e.message;
@@ -346,6 +467,7 @@ class _S05SignInSheetState extends State<S05SignInSheet> {
       }
     } catch (e) {
       debugPrint('Google sign-in error: $e');
+      annotateLog('signin google failed: $e');
       if (mounted) {
         setState(() {
           _error = "Google sign-in could not be completed. Try again.";
@@ -358,6 +480,8 @@ class _S05SignInSheetState extends State<S05SignInSheet> {
 
   /// Submits Email and Password for either Sign In or Sign Up
   Future<void> _submitEmail() async {
+    final messenger = ScaffoldMessenger.of(context); // before anything can close the sheet
+    final router = GoRouter.of(context);
     final email = _emailController.text.trim();
     final pass = _passwordController.text;
 
@@ -390,16 +514,11 @@ class _S05SignInSheetState extends State<S05SignInSheet> {
               _loadingProvider = null;
               _error = null;
             });
-            ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(
-                content: Text('Account created! Please check your email to confirm.'),
-                duration: Duration(seconds: 4),
-              ),
-            );
+            showPlixSnack(context, 'Account created! Please check your email to confirm.');
           }
           return;
         } else if (res.user != null) {
-          await _handleSuccess(res.user!);
+          await _handleSuccess(res.user!, messenger: messenger, router: router);
         }
       } else {
         final AuthResponse res = await SupabaseConfig.client.auth.signInWithPassword(
@@ -407,7 +526,7 @@ class _S05SignInSheetState extends State<S05SignInSheet> {
           password: pass,
         );
         if (res.user != null) {
-          await _handleSuccess(res.user!);
+          await _handleSuccess(res.user!, messenger: messenger, router: router);
         }
       }
     } on AuthException catch (e) {
@@ -429,285 +548,200 @@ class _S05SignInSheetState extends State<S05SignInSheet> {
     }
   }
 
+  Widget _way({required String label, required Widget mark, required VoidCallback onTap, bool dark = false, bool busy = false, String busyLabel = ''}) {
+    final px = PlixTheme.of(context);
+    final cs = Theme.of(context).colorScheme;
+    final fg = dark ? cs.onInverseSurface : px.ink;
+    return PlixQuietButton(
+      label: busy ? busyLabel : label,
+      dark: dark,
+      expand: true,
+      color: dark ? null : px.surface,
+      onTap: _loading && !busy ? null : (busy ? () {} : onTap),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          SizedBox.square(
+            dimension: PlixC.buttonIconSize,
+            child: busy
+                ? CircularProgressIndicator(strokeWidth: PlixC.checkboxBorderWidth, color: fg)
+                : IconTheme(data: IconThemeData(size: PlixC.buttonIconSize, color: _loading ? px.inkMuted : fg), child: mark),
+          ),
+          const SizedBox(width: PlixC.buttonGap),
+          Flexible(child: Text(busy ? busyLabel : label)),
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final px = PlixTheme.of(context);
-
-    final isAppleLoading = _loading && _loadingProvider == 'apple';
-    final isGoogleLoading = _loading && _loadingProvider == 'google';
-
-    return Container(
-      decoration: BoxDecoration(
-        color: px.cardBg,
-        borderRadius: const BorderRadius.vertical(top: Radius.circular(PlixRadius.card)),
-      ),
-      padding: EdgeInsets.fromLTRB(24, 8, 24, MediaQuery.of(context).viewInsets.bottom + 28),
-      child: SingleChildScrollView(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Center(
-              child: Container(
-                width: 36,
-                height: 4,
-                margin: const EdgeInsets.only(top: 4, bottom: 16),
-                decoration: BoxDecoration(
-                  color: px.lineStrong,
-                  borderRadius: BorderRadius.circular(2),
+    final cs = Theme.of(context).colorScheme;
+    final art = _artFile.split('/').last.replaceAll('-dark', '').replaceAll('.svg', '');
+    final quiet = TextButton.styleFrom(foregroundColor: px.ink, overlayColor: Colors.transparent);
+    final reduce = MediaQuery.disableAnimationsOf(context);
+    return Material(
+      color: px.surfaceContainerLow,
+      borderRadius: const BorderRadius.vertical(top: Radius.circular(PlixRadius.sheet)),
+      clipBehavior: Clip.antiAlias,
+      child: SafeArea(
+        top: false,
+        child: SingleChildScrollView(
+          padding: EdgeInsets.fromLTRB(PlixSpace.insetSheet, PlixSpace.s5, PlixSpace.insetSheet, MediaQuery.viewInsetsOf(context).bottom + PlixSpace.s5),
+          child: AnimatedSize(
+            duration: reduce ? Duration.zero : PlixMotion.tabSwitch.duration,
+            curve: PlixMotion.tabSwitch.curve,
+            alignment: Alignment.topCenter,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              // A sheet that opens (or is rebuilt by the router) after the session is already signed in shows the success state,
+              // never the sign-in buttons again (Mikky, 2026-12-01: a fresh copy of the sheet asked to sign in again).
+              children: (_signedInAs ?? (widget.session.signedIn ? _signedInLabel() : null)) != null
+                  ? _signedInView(context)
+                  : [
+                Center(
+                  child: Container(
+                    width: PlixSpace.s9,
+                    height: PlixSpace.s2,
+                    margin: const EdgeInsets.only(bottom: PlixSpace.s6),
+                    decoration: ShapeDecoration(color: px.lineStrong, shape: const StadiumBorder()),
+                  ),
                 ),
-              ),
-            ),
-
-            // Illustration
-            Center(
-              child: SvgPicture.asset(
-                _artFile,
-                width: 80,
-                height: 80,
-                placeholderBuilder: (_) => Icon(
-                  PhosphorIconsRegular.userCircle,
-                  size: 72,
-                  color: px.primary,
-                ),
-              ),
-            ),
-            const SizedBox(height: 14),
-
-            // Title & Body
-            Text(
-              _title,
-              textAlign: TextAlign.center,
-              style: PlixType.titleLarge.copyWith(
-                color: px.ink,
-                fontWeight: FontWeight.w700,
-              ),
-            ),
-            const SizedBox(height: 6),
-            Text(
-              _body,
-              textAlign: TextAlign.center,
-              style: PlixType.bodyMedium.copyWith(color: px.inkMuted),
-            ),
-            const SizedBox(height: 20),
-
-            if (_error != null)
-              Padding(
-                padding: const EdgeInsets.only(bottom: 12),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Icon(PhosphorIconsRegular.warningCircle, color: px.error, size: 16),
-                    const SizedBox(width: 6),
-                    Expanded(
-                      child: Text(
-                        _error!,
-                        textAlign: TextAlign.center,
-                        style: PlixType.bodySmall.copyWith(color: px.error),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-
-            if (!_showEmailForm) ...[
-              // Continue with Apple (Native SDK)
-              ElevatedButton.icon(
-                onPressed: _loading ? null : _signInWithApple,
-                icon: isAppleLoading
-                    ? SizedBox(
-                        width: 18,
-                        height: 18,
-                        child: CircularProgressIndicator(strokeWidth: 2, color: px.ink),
-                      )
-                    : Icon(PhosphorIconsFill.appleLogo, color: px.ink, size: 20),
-                label: Text(
-                  isAppleLoading ? 'Connecting to Apple...' : 'Continue with Apple',
-                  style: PlixType.titleMedium.copyWith(color: px.ink, fontWeight: FontWeight.w600),
-                ),
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: px.surfaceContainerLow,
-                  elevation: 0,
-                  shadowColor: Colors.transparent,
-                  padding: const EdgeInsets.symmetric(vertical: 14),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(PlixRadius.full)),
-                ),
-              ),
-              const SizedBox(height: 10),
-
-              // Continue with Google (Native SDK)
-              ElevatedButton.icon(
-                onPressed: _loading ? null : _signInWithGoogle,
-                icon: isGoogleLoading
-                    ? SizedBox(
-                        width: 18,
-                        height: 18,
-                        child: CircularProgressIndicator(strokeWidth: 2, color: px.ink),
-                      )
-                    : Icon(PhosphorIconsRegular.googleLogo, color: px.ink, size: 20),
-                label: Text(
-                  isGoogleLoading ? 'Connecting to Google...' : 'Continue with Google',
-                  style: PlixType.titleMedium.copyWith(color: px.ink, fontWeight: FontWeight.w600),
-                ),
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: px.surfaceContainerLow,
-                  elevation: 0,
-                  shadowColor: Colors.transparent,
-                  padding: const EdgeInsets.symmetric(vertical: 14),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(PlixRadius.full)),
-                ),
-              ),
-              const SizedBox(height: 10),
-
-              // Continue with email
-              ElevatedButton.icon(
-                onPressed: _loading ? null : () => setState(() => _showEmailForm = true),
-                icon: Icon(PhosphorIconsRegular.envelopeSimple, color: px.ink, size: 20),
-                label: Text(
-                  'Continue with email',
-                  style: PlixType.titleMedium.copyWith(color: px.ink, fontWeight: FontWeight.w600),
-                ),
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: px.surfaceContainerLow,
-                  elevation: 0,
-                  shadowColor: Colors.transparent,
-                  padding: const EdgeInsets.symmetric(vertical: 14),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(PlixRadius.full)),
-                ),
-              ),
-
-              if (_loading)
-                Padding(
-                  padding: const EdgeInsets.only(top: 14),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
+                if (!_showEmailForm) ...[
+                  Align(alignment: AlignmentDirectional.centerStart, child: PlixArt(art, width: PlixSpace.s12, height: PlixSpace.s12)),
+                  const SizedBox(height: PlixSpace.s5),
+                  Semantics(header: true, child: Text(_title, style: PlixType.headlineSmall.copyWith(color: px.ink))),
+                  const SizedBox(height: PlixSpace.s3),
+                  Text(_body, style: PlixType.bodyMedium.copyWith(color: px.inkMuted)),
+                ] else
+                  Row(
                     children: [
-                      SizedBox(
-                        width: 14,
-                        height: 14,
-                        child: CircularProgressIndicator(strokeWidth: 2, color: px.inkMuted),
+                      IconButton(
+                        tooltip: 'Back to all sign-in options',
+                        onPressed: () => setState(() {
+                          _showEmailForm = false;
+                          _error = null;
+                        }),
+                        icon: Icon(PlixIcons.back, color: px.ink),
                       ),
-                      const SizedBox(width: 8),
-                      Text(
-                        'Authenticating with Plix...',
-                        style: PlixType.bodySmall.copyWith(color: px.inkMuted),
+                      const SizedBox(width: PlixSpace.s3),
+                      Expanded(
+                        child: Text(
+                          _isSignUp ? 'Create account' : 'Sign in with email',
+                          style: PlixType.headlineSmall.copyWith(color: px.ink),
+                        ),
                       ),
                     ],
                   ),
-                ),
-            ] else ...[
-              // Email field
-              TextField(
-                controller: _emailController,
-                keyboardType: TextInputType.emailAddress,
-                autocorrect: false,
-                decoration: InputDecoration(
-                  labelText: 'Email',
-                  hintText: 'you@example.com',
-                  filled: true,
-                  fillColor: px.surfaceContainerLow,
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
-                    borderSide: BorderSide.none,
-                  ),
-                ),
-              ),
-              const SizedBox(height: 12),
-
-              // Password field
-              TextField(
-                controller: _passwordController,
-                obscureText: _obscurePassword,
-                decoration: InputDecoration(
-                  labelText: 'Password',
-                  hintText: 'At least 6 characters',
-                  filled: true,
-                  fillColor: px.surfaceContainerLow,
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
-                    borderSide: BorderSide.none,
-                  ),
-                  suffixIcon: IconButton(
-                    icon: Icon(
-                      _obscurePassword ? PhosphorIconsRegular.eye : PhosphorIconsRegular.eyeSlash,
-                      color: px.inkMuted,
-                      size: 20,
+                const SizedBox(height: PlixSpace.s7),
+                if (_error != null)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: PlixSpace.s5),
+                    child: Semantics(
+                      liveRegion: true,
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Icon(PlixIcons.alert, color: cs.error, size: PlixIcon.md),
+                          const SizedBox(width: PlixSpace.s4),
+                          Expanded(child: Text(_error!, style: PlixType.bodyMedium.copyWith(color: px.ink))),
+                        ],
+                      ),
                     ),
-                    onPressed: () => setState(() => _obscurePassword = !_obscurePassword),
                   ),
-                ),
-              ),
-              const SizedBox(height: 16),
-
-              // Submit email button
-              ElevatedButton(
-                onPressed: _loading ? null : _submitEmail,
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: px.primary,
-                  foregroundColor: Colors.white,
-                  padding: const EdgeInsets.symmetric(vertical: 14),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(PlixRadius.full)),
-                ),
-                child: _loading
-                    ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2))
-                    : Text(_isSignUp ? 'Create account' : 'Sign in', style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16)),
-              ),
-              const SizedBox(height: 8),
-
-              // Toggle between Sign In and Sign Up
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
+                if (!_showEmailForm) ...[
+                  _way(
+                    label: 'Continue with Apple',
+                    busyLabel: 'Connecting to Apple',
+                    mark: const Icon(PhosphorIconsFill.appleLogo),
+                    dark: true,
+                    busy: _loading && _loadingProvider == 'apple',
+                    onTap: _signInWithApple,
+                  ),
+                  const SizedBox(height: PlixSpace.s4),
+                  _way(
+                    label: 'Continue with Google',
+                    busyLabel: 'Connecting to Google',
+                    mark: SvgPicture.string(_googleG, width: PlixC.buttonIconSize, height: PlixC.buttonIconSize, semanticsLabel: 'Google'),
+                    busy: _loading && _loadingProvider == 'google',
+                    onTap: _signInWithGoogle,
+                  ),
+                  const SizedBox(height: PlixSpace.s4),
+                  _way(
+                    label: 'Continue with email',
+                    mark: const Icon(PhosphorIconsRegular.envelopeSimple),
+                    onTap: () => setState(() => _showEmailForm = true),
+                  ),
+                  const SizedBox(height: PlixSpace.s4),
+                  TextButton(onPressed: _loading ? null : () => context.pop(), style: quiet, child: const Text('Not now')),
+                  const SizedBox(height: PlixSpace.s4),
                   Text(
-                    _isSignUp ? 'Already have an account?' : "Don't have an account?",
+                    'You never need an account to explore or download.',
+                    textAlign: TextAlign.center,
                     style: PlixType.bodySmall.copyWith(color: px.inkMuted),
                   ),
+                ] else ...[
+                  // The app's shared form field (lib/ui/plix_form_field.dart), as on S06 and S40.
+                  PlixFormTextField(
+                    label: 'Email',
+                    controller: _emailController,
+                    hint: 'you@example.com',
+                    keyboardType: TextInputType.emailAddress,
+                    autofillHints: const [AutofillHints.email],
+                    autocorrect: false,
+                  ),
+                  const SizedBox(height: PlixSpace.s6), // field to field
+                  PlixFormTextField(
+                    label: 'Password',
+                    controller: _passwordController,
+                    hint: _isSignUp ? 'At least 6 characters' : 'Your password',
+                    obscureText: _obscurePassword,
+                    autofillHints: const [AutofillHints.password],
+                    autocorrect: false,
+                    suffix: TextButton(
+                      onPressed: () => setState(() => _obscurePassword = !_obscurePassword),
+                      style: TextButton.styleFrom(foregroundColor: px.inkMuted, overlayColor: Colors.transparent),
+                      child: Text(_obscurePassword ? 'Show' : 'Hide'),
+                    ),
+                  ),
+                  const SizedBox(height: PlixSpace.s7), // clear of the main button
+                  // the form's main action: the glossy button, which stays itself while it works
+                  PlixSheetButton(
+                    label: _isSignUp ? 'Create account' : 'Sign in',
+                    onTap: _loading ? () {} : _submitEmail,
+                    child: _loading
+                        ? const SizedBox.square(
+                            dimension: PlixC.buttonIconSize,
+                            child: CircularProgressIndicator(strokeWidth: PlixC.checkboxBorderWidth, color: PlixPalette.neutral0),
+                          )
+                        : null,
+                  ),
+                  const SizedBox(height: PlixSpace.s5),
                   TextButton(
                     onPressed: () => setState(() {
                       _isSignUp = !_isSignUp;
                       _error = null;
                     }),
-                    child: Text(
-                      _isSignUp ? 'Sign in' : 'Create account',
-                      style: PlixType.bodySmall.copyWith(
-                        color: px.primary,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
+                    style: quiet,
+                    child: Text(_isSignUp ? 'I have an account' : 'Create account'),
                   ),
                 ],
-              ),
-
-              TextButton(
-                onPressed: () => setState(() {
-                  _showEmailForm = false;
-                  _error = null;
-                }),
-                child: Text('All sign-in options', style: TextStyle(color: px.inkMuted)),
-              ),
-            ],
-
-            const SizedBox(height: 8),
-
-            // Dismiss "Not now"
-            TextButton(
-              onPressed: () => context.pop(),
-              child: Text(
-                'Not now',
-                style: PlixType.bodyMedium.copyWith(color: px.inkMuted),
-              ),
+              ],
             ),
-            const SizedBox(height: 4),
-
-            // Quiet promise
-            Text(
-              'You never need an account to explore or download.',
-              textAlign: TextAlign.center,
-              style: PlixType.bodySmall.copyWith(color: px.inkMuted, fontSize: 12),
-            ),
-          ],
+          ),
         ),
       ),
     );
   }
 }
+
+/// Google's standard four-colour "G" (Sign in with Google branding, light theme). The design's file uses masks and
+/// filters that flutter_svg can't draw, so this is Google's plain-path mark.
+const String _googleG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">'
+    '<path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>' // lint-ok: Google brand colours
+    '<path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>'
+    '<path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>'
+    '<path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>'
+    '</svg>';

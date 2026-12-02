@@ -28,6 +28,7 @@ class S14SavedScreen extends StatelessWidget {
         title: Text('Saved', style: PlixType.titleLarge.copyWith(color: px.ink)),
       ),
       body: SafeArea(
+        bottom: false,
         child: saved.isEmpty
             ? Center(
                 child: Padding(
@@ -49,7 +50,7 @@ class S14SavedScreen extends StatelessWidget {
                 ),
               )
             : ListView.builder(
-                padding: const EdgeInsets.fromLTRB(16, 8, 16, 120),
+                padding: EdgeInsets.fromLTRB(16, 8, 16, PlixNavDock.listBottomPad(context, scan: true)),
                 itemCount: saved.length,
                 itemBuilder: (context, index) {
                   final res = saved[index];

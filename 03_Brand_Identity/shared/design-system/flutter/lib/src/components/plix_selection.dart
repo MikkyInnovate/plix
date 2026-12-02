@@ -3,6 +3,7 @@
 // Checked = primary fill + border + white tick. Radios are round so single select never looks like a checkbox.
 // The switch is a Tag-cornered track with a Tag-shaped thumb that grows when on.
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show HapticFeedback;
 
 import '../generated/plix_icons.g.dart';
 import '../generated/plix_components.g.dart';
@@ -45,10 +46,14 @@ class PlixCheckboxRow extends StatelessWidget {
     required this.onChanged,
     this.helper,
     this.errorText,
+    this.flush = false,
   });
 
   final String label;
   final bool value;
+
+  /// Inside an already-padded sheet or form: the box lines up with the fields' left edge (no screen inset, no target gutter).
+  final bool flush;
 
   /// Null disables the row (38% content).
   final ValueChanged<bool>? onChanged;
@@ -65,16 +70,33 @@ class PlixCheckboxRow extends StatelessWidget {
       child: Opacity(
         opacity: enabled ? 1 : PlixOpacity.disabledContent,
         child: InkWell(
-          onTap: enabled ? () => onChanged!(!value) : null,
+          onTap: enabled ? () {
+            HapticFeedback.selectionClick(); // a tick on every toggle (Mikky, 2026-11-30)
+            onChanged!(!value);
+          } : null,
           child: ConstrainedBox(
             constraints: const BoxConstraints(minHeight: PlixC.checkboxTouchTarget),
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: PlixSpace.insetScreen),
+              padding: EdgeInsets.symmetric(horizontal: flush ? 0 : PlixSpace.insetScreen),
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Checkbox(value: value, isError: errorText != null, onChanged: enabled ? (v) => onChanged!(v ?? false) : null),
-                  const SizedBox(width: PlixC.checkboxRowGap - PlixSpace.s4),
+                  if (flush) ...[
+                    // the box itself on the edge: a box-wide slot whose 48 dp target overflows it (no negative gap)
+                    SizedBox(
+                      width: PlixC.checkboxSize,
+                      height: PlixC.checkboxTouchTarget,
+                      child: OverflowBox(
+                        maxWidth: PlixC.checkboxTouchTarget,
+                        maxHeight: PlixC.checkboxTouchTarget,
+                        child: Checkbox(value: value, isError: errorText != null, onChanged: enabled ? (v) => onChanged!(v ?? false) : null),
+                      ),
+                    ),
+                    const SizedBox(width: PlixC.checkboxRowGap),
+                  ] else ...[
+                    Checkbox(value: value, isError: errorText != null, onChanged: enabled ? (v) => onChanged!(v ?? false) : null),
+                    const SizedBox(width: PlixC.checkboxRowGap - PlixSpace.s4),
+                  ],
                   Expanded(
                     child: Padding(
                       padding: const EdgeInsets.symmetric(vertical: PlixSpace.s5),
@@ -106,7 +128,11 @@ class PlixRadioRow<T> extends StatelessWidget {
     required this.groupValue,
     required this.onChanged,
     this.helper,
+    this.flush = false,
   });
+
+  /// Inside an already-padded sheet: the circle lines up with the content's left edge (no screen inset, no target gutter).
+  final bool flush;
 
   final String label;
   final T value;
@@ -128,12 +154,25 @@ class PlixRadioRow<T> extends StatelessWidget {
           child: ConstrainedBox(
             constraints: const BoxConstraints(minHeight: PlixC.radioTouchTarget),
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: PlixSpace.insetScreen),
+              padding: EdgeInsets.symmetric(horizontal: flush ? 0 : PlixSpace.insetScreen),
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Radio<T>(value: value, groupValue: groupValue, onChanged: enabled ? (T? v) { if (v != null) onChanged!(v); } : null),
-                  const SizedBox(width: PlixC.radioRowGap - PlixSpace.s4),
+                  if (flush) ...[
+                    SizedBox(
+                      width: PlixC.radioSize,
+                      height: PlixC.radioTouchTarget,
+                      child: OverflowBox(
+                        maxWidth: PlixC.radioTouchTarget,
+                        maxHeight: PlixC.radioTouchTarget,
+                        child: Radio<T>(value: value, groupValue: groupValue, onChanged: enabled ? (T? v) { if (v != null) onChanged!(v); } : null),
+                      ),
+                    ),
+                    const SizedBox(width: PlixC.radioRowGap),
+                  ] else ...[
+                    Radio<T>(value: value, groupValue: groupValue, onChanged: enabled ? (T? v) { if (v != null) onChanged!(v); } : null),
+                    const SizedBox(width: PlixC.radioRowGap - PlixSpace.s4),
+                  ],
                   Expanded(
                     child: Padding(
                       padding: const EdgeInsets.symmetric(vertical: PlixSpace.s5),
@@ -214,7 +253,10 @@ class PlixSwitch extends StatelessWidget {
       child: Opacity(
         opacity: enabled ? 1 : PlixOpacity.disabledContent,
         child: InkWell(
-          onTap: enabled ? () => onChanged!(!value) : null,
+          onTap: enabled ? () {
+            HapticFeedback.selectionClick(); // a tick on every toggle (Mikky, 2026-11-30)
+            onChanged!(!value);
+          } : null,
           borderRadius: BorderRadius.circular(PlixC.switchTrackRadius),
           child: SizedBox(
             width: PlixC.switchTrackWidth,
@@ -242,7 +284,10 @@ class PlixSwitchRow extends StatelessWidget {
     final bool enabled = onChanged != null;
     return MergeSemantics(
       child: InkWell(
-        onTap: enabled ? () => onChanged!(!value) : null,
+        onTap: enabled ? () {
+            HapticFeedback.selectionClick(); // a tick on every toggle (Mikky, 2026-11-30)
+            onChanged!(!value);
+          } : null,
         child: ConstrainedBox(
           constraints: const BoxConstraints(minHeight: PlixC.settingsRowMinHeight),
           child: Padding(

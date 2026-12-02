@@ -51,6 +51,11 @@ class MaterialDownloadService {
     return null;
   }
 
+  /// Downloads under way, by resource id: a second ask (S32's Download, then a tap into S33) joins the first instead of
+  /// writing the same file twice. Each asker's progress callback hears the one download.
+  static final Map<String, Future<File?>> _inflight = {};
+  static final Map<String, Set<void Function(double)>> _listeners = {};
+
   /// Downloads the material file from R2 via the signed URL and caches it locally.
   static Future<File?> downloadMaterial(
     String resourceId, {
@@ -62,7 +67,20 @@ class MaterialDownloadService {
       onProgress?.call(1.0);
       return existing;
     }
+    final listeners = _listeners.putIfAbsent(resourceId, () => {});
+    if (onProgress != null) listeners.add(onProgress);
+    final running = _inflight[resourceId] ??= _download(resourceId).whenComplete(() {
+      _inflight.remove(resourceId);
+      _listeners.remove(resourceId);
+    });
+    try {
+      return await running;
+    } finally {
+      if (onProgress != null) listeners.remove(onProgress);
+    }
+  }
 
+  static Future<File?> _download(String resourceId) async {
     // 2. Fetch presigned signed URL
     final info = await getDownloadInfo(resourceId);
     if (info == null || info['url'] == null) {
@@ -78,42 +96,54 @@ class MaterialDownloadService {
       materialsDir.createSync(recursive: true);
     }
     final targetFile = File('${materialsDir.path}/$resourceId.pdf');
+    // Written beside the real name and renamed only when whole: a half-written file must never count as downloaded
+    // ([getCachedFile] takes any file with bytes in it), e.g. after the app is closed mid-download.
+    final partFile = File('${targetFile.path}.part');
 
-    final client = HttpClient();
+    final client = HttpClient()
+      ..connectionTimeout = const Duration(seconds: 20)
+      ..idleTimeout = const Duration(seconds: 20);
     try {
       final request = await client.getUrl(Uri.parse(downloadUrl));
-      final response = await request.close();
+      final response = await request.close().timeout(const Duration(seconds: 30));
 
       if (response.statusCode != 200) {
         throw Exception('Download failed with status ${response.statusCode}');
       }
 
       final contentLength = response.contentLength;
-      final sink = targetFile.openWrite();
+      final sink = partFile.openWrite();
       int downloadedBytes = 0;
 
-      await for (final chunk in response) {
-        sink.add(chunk);
-        downloadedBytes += chunk.length;
-        if (contentLength > 0 && onProgress != null) {
-          onProgress(downloadedBytes / contentLength);
+      try {
+        // a stalled network ends the download (and says so) instead of spinning forever
+        await for (final chunk in response.timeout(const Duration(seconds: 30))) {
+          sink.add(chunk);
+          downloadedBytes += chunk.length;
+          if (contentLength > 0) {
+            final p = downloadedBytes / contentLength;
+            for (final l in [...?_listeners[resourceId]]) {
+              l(p);
+            }
+          }
         }
+        await sink.flush();
+      } finally {
+        await sink.close();
       }
-
-      await sink.flush();
-      await sink.close();
-
-      return targetFile;
+      if (downloadedBytes == 0 || (contentLength > 0 && downloadedBytes < contentLength)) {
+        throw Exception('Download ended early');
+      }
+      return await partFile.rename(targetFile.path);
     } catch (e) {
-      if (targetFile.existsSync()) {
+      for (final f in [partFile, targetFile]) {
         try {
-          targetFile.deleteSync();
+          if (f.existsSync()) f.deleteSync();
         } catch (_) {}
       }
       rethrow;
     } finally {
-      client.close();
+      client.close(force: true);
     }
   }
 }
-

@@ -20,7 +20,8 @@ class PdfiumEngine implements PdfEngine {
   const PdfiumEngine();
 
   /// A4 width in PDF points. Scans are placed at this width, height by aspect.
-  static const _a4Width = 595.28;
+  static const a4Width = 595.28;
+  static const _a4Width = a4Width;
 
   @override
   Future<PdfInspection> inspect(String path, {String? password}) async {
@@ -66,8 +67,12 @@ class PdfiumEngine implements PdfEngine {
     final sources = <PdfDocument>[];
     PdfDocument? out;
     try {
-      for (final p in pages) {
-        final bytes = await File(p.path).readAsBytes();
+      // Each JPEG goes into the PDF as it is (PDFium's FPDFImageObj_LoadJpegFileInline embeds the DCT data: no decode,
+      // no re-encode), on pdfrx's background worker. The files are read together up front.
+      final all = await Future.wait([for (final p in pages) File(p.path).readAsBytes()]);
+      for (var i = 0; i < pages.length; i++) {
+        final p = pages[i];
+        final bytes = all[i];
         sources.add(await PdfDocument.createFromJpegData(
           bytes,
           width: _a4Width,

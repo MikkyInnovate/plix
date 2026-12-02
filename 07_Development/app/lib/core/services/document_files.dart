@@ -68,6 +68,40 @@ abstract final class DocumentFiles {
     } catch (_) {}
   }
 
+  /// Housekeeping for caches in the temp folder that nothing else prunes: S32's previews (`preview/`, up to 12 MB a
+  /// file), stamped share copies (`plix-share/`) and QuickLook's typed copies (`typed/`). Files untouched for 3 days
+  /// go, and `preview/` is held to [previewCap], oldest first. Never throws; anything in use right now is left alone.
+  static const int previewCap = 300 * 1024 * 1024;
+
+  static Future<void> sweepTemp() async {
+    try {
+      final tmp = (await getTemporaryDirectory()).path;
+      final now = DateTime.now();
+      for (final name in const ['preview', 'plix-share', 'typed']) {
+        final dir = Directory('$tmp/$name');
+        if (!await dir.exists()) continue;
+        final files = <(File, DateTime, int)>[];
+        await for (final e in dir.list(recursive: true, followLinks: false)) {
+          if (e is! File) continue;
+          try {
+            final st = await e.stat();
+            files.add((e, st.modified, st.size));
+          } catch (_) {}
+        }
+        files.sort((a, b) => a.$2.compareTo(b.$2)); // oldest first
+        var total = files.fold<int>(0, (t, f) => t + f.$3);
+        for (final (file, modified, size) in files) {
+          final age = now.difference(modified);
+          if (age < const Duration(hours: 1)) break; // in use, or about to be
+          final over = name == 'preview' && total > previewCap;
+          if (age < const Duration(days: 3) && !over) continue;
+          await deleteQuietly(file.path);
+          total -= size;
+        }
+      }
+    } catch (_) {}
+  }
+
   /// Rename when possible (same volume), copy + delete otherwise.
   static Future<File> move(String from, String to) async {
     await Directory(File(to).parent.path).create(recursive: true);

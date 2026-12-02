@@ -1,38 +1,35 @@
-import 'dart:convert';
 import 'dart:io';
-import 'package:archive/archive.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/gestures.dart' show kTouchSlop;
 import 'package:flutter/services.dart';
-import 'package:flutter_pdfview/flutter_pdfview.dart';
 import 'package:go_router/go_router.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:plix_design_system/plix_design_system.dart';
 import 'package:share_plus/share_plus.dart';
 
+import '../../core/config/supabase_config.dart';
 import '../../core/services/material_download_service.dart';
-import '../../core/services/pdf_document_parser.dart';
+import '../../core/services/open_tracker.dart';
+import '../guide/guide_progress.dart';
+import '../../core/services/resource_file_type.dart';
 import '../../core/session.dart';
 import '../../data/models/models.dart';
-
-/// Parsed presentation slide from PPTX or DOCX study material
-class PresentationSlide {
-  const PresentationSlide({
-    required this.slideNumber,
-    required this.title,
-    required this.bulletPoints,
-  });
-
-  final int slideNumber;
-  final String title;
-  final List<String> bulletPoints;
-}
+import '../../ui/download_logo.dart';
+import '../../ui/sideways.dart';
+import '../../ui/plix_snack.dart';
+import '../../ui/share_origin.dart';
+import '../../core/services/share_as_pdf.dart';
+import '../../core/services/share_stamp.dart';
+import 'widgets/viewer_pdf_pages.dart';
+import 'widgets/viewer_focus_pages.dart';
+import 'widgets/resource_file_view.dart';
 
 /// S33 · Document & Study Material Viewer
-/// Renders real study materials:
-/// - Real PDF content (pages, titles, paragraphs, diagrams) parsed cleanly in pure Dart
-/// - Real presentation slide deck (PPTX/DOCX) with slides, titles, and bullet points
-/// - Optional native PDFKit viewer when compiled with 'flutter run'
+/// - A PDF: the PDF itself (pdfrx), continuous scroll; a tap goes full screen, one page at a time. The floating "5 / 19"
+///   counter opens the jump sheet (viewer_jump_sheet.dart). Full screen swaps the counter for the page strip
+///   (viewer_page_strip.dart): drag along its thumbnails to scrub; its "5 / 19" opens the same jump sheet.
+/// - Anything else (Word, PowerPoint, images …): ResourceFileView — QuickLook on iPhone, the image, or the file card.
+///   "Study Notes" (the PDF's or deck's extracted text) was retired on 2026-12-01: too many files didn't extract.
 class S33ViewerScreen extends StatefulWidget {
   const S33ViewerScreen({
     super.key,
@@ -59,22 +56,49 @@ class _S33ViewerScreenState extends State<S33ViewerScreen> {
   String? _error;
   File? _localFile;
   bool _isPdf = true;
-  bool _useNativePdf = false;
   String _displayTitle = 'Study Material';
+  String? _byHandle; // the publisher, for the Shared on Plix stamp
   PageController? _pageController;
-  List<PresentationSlide> _presentationSlides = [];
-  List<PdfPageContent> _pdfPages = [];
+
+  /// The page the reader was on before their last jump: the jump sheet's way back ("Last read"). Survives going in and
+  /// out of full screen, which rebuilds the page views.
+  int? _jumpedFrom;
 
   @override
   void initState() {
     super.initState();
+    Sideways.allow(); // sideways allowed while reading/watching
     _currentPage = widget.initialPage;
     _pageController = PageController(initialPage: widget.initialPage > 0 ? widget.initialPage - 1 : 0);
     _loadMaterial();
   }
 
+  /// The real title and publisher for a resource that isn't cached on the phone (Mikky, 2026-12-01: the viewer and
+  /// shares said "Study Material" instead of the note's name).
+  Future<void> _fetchTitle(String id) async {
+    try {
+      final row = await SupabaseConfig.client
+          .from('resources')
+          .select('title, publisher:profiles!resources_publisher_id_fkey(handle)')
+          .eq('id', id)
+          .maybeSingle();
+      if (!mounted || row == null) return;
+      final title = (row['title'] as String?)?.trim();
+      final pub = row['publisher'];
+      setState(() {
+        if (title != null && title.isNotEmpty) _displayTitle = title;
+        final h = pub is Map ? pub['handle'] as String? : null;
+        if (h != null && h.isNotEmpty) _byHandle = h.startsWith('@') ? h : '@$h';
+      });
+    } catch (e) {
+      debugPrint('viewer title: $e');
+    }
+  }
+
   @override
   void dispose() {
+    Sideways.release();
+    if (_immersive) SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge); // never leave the status bar hidden
     _pageController?.dispose();
     super.dispose();
   }
@@ -92,155 +116,18 @@ class _S33ViewerScreenState extends State<S33ViewerScreen> {
     }
   }
 
-  List<PresentationSlide> _extractSlidesFromArchive(Uint8List bytes) {
-    try {
-      final archive = ZipDecoder().decodeBytes(bytes);
-
-      // 1. Check PPTX slides
-      final slideFiles = archive.files
-          .where((f) => f.name.startsWith('ppt/slides/slide') && f.name.endsWith('.xml'))
-          .toList();
-
-      if (slideFiles.isNotEmpty) {
-        slideFiles.sort((a, b) {
-          final numA = int.tryParse(RegExp(r'slide(\d+)\.xml').firstMatch(a.name)?.group(1) ?? '0') ?? 0;
-          final numB = int.tryParse(RegExp(r'slide(\d+)\.xml').firstMatch(b.name)?.group(1) ?? '0') ?? 0;
-          return numA.compareTo(numB);
-        });
-
-        final slides = <PresentationSlide>[];
-        final textRegex = RegExp(r'<a:t[^>]*>(.*?)</a:t>');
-        final pRegex = RegExp(r'<a:p[^>]*>.*?</a:p>', dotAll: true);
-
-        for (int i = 0; i < slideFiles.length; i++) {
-          final file = slideFiles[i];
-          final contentStr = utf8.decode(file.content as List<int>, allowMalformed: true);
-          final paragraphs = <String>[];
-
-          for (final pMatch in pRegex.allMatches(contentStr)) {
-            final pXml = pMatch.group(0) ?? '';
-            final textSegments = textRegex
-                .allMatches(pXml)
-                .map((m) => m.group(1) ?? '')
-                .where((s) => s.trim().isNotEmpty)
-                .join(' ');
-            if (textSegments.trim().isNotEmpty) {
-              paragraphs.add(textSegments.trim());
-            }
-          }
-
-          String slideTitle = '';
-          List<String> bullets = [];
-          if (paragraphs.isNotEmpty) {
-            slideTitle = paragraphs.first;
-            bullets = paragraphs.skip(1).toList();
-          } else {
-            slideTitle = 'Slide ${i + 1}';
-          }
-
-          slides.add(PresentationSlide(
-            slideNumber: i + 1,
-            title: slideTitle,
-            bulletPoints: bullets,
-          ));
-        }
-        return slides;
-      }
-
-      // 2. Check DOCX document
-      final docFile = archive.files.firstWhere(
-        (f) => f.name == 'word/document.xml',
-        orElse: () => ArchiveFile('', 0, []),
-      );
-      if (docFile.content.isNotEmpty) {
-        final contentStr = utf8.decode(docFile.content as List<int>, allowMalformed: true);
-        final pRegex = RegExp(r'<w:p[^>]*>.*?</w:p>', dotAll: true);
-        final textRegex = RegExp(r'<w:t[^>]*>(.*?)</w:t>');
-
-        final paragraphs = <String>[];
-        for (final pMatch in pRegex.allMatches(contentStr)) {
-          final pXml = pMatch.group(0) ?? '';
-          final textSegments = textRegex
-              .allMatches(pXml)
-              .map((m) => m.group(1) ?? '')
-              .where((s) => s.trim().isNotEmpty)
-              .join('');
-          if (textSegments.trim().isNotEmpty) {
-            paragraphs.add(textSegments.trim());
-          }
-        }
-
-        final pages = <PresentationSlide>[];
-        const perPage = 6;
-        for (int i = 0; i < paragraphs.length; i += perPage) {
-          final chunk = paragraphs.skip(i).take(perPage).toList();
-          pages.add(PresentationSlide(
-            slideNumber: pages.length + 1,
-            title: chunk.first,
-            bulletPoints: chunk.skip(1).toList(),
-          ));
-        }
-        return pages;
-      }
-    } catch (e) {
-      debugPrint('Error parsing presentation archive: $e');
-    }
-    return [];
-  }
-
   Future<void> _handleFileLoaded(File file) async {
+    if (widget.kind == 'resource') OpenTracker.recordOpen(widget.id); // a real open of a shared resource; never blocks
+    if (widget.kind == 'resource') GuideProgress.instance.markDone(GuideStep.open); // the guide's "Open a note"
+    if (widget.kind == 'resource') _fileKind = await ResourceFileType.of(file); // the real type, by its bytes
+    // A PDF opens in the Original PDF view (pdfrx counts its pages). Anything else goes to ResourceFileView in build.
     final isPdf = await _checkIfPdf(file);
-    if (isPdf) {
-      final parsedPages = await PdfDocumentParser.parseFile(file);
-      if (mounted) {
-        setState(() {
-          _localFile = file;
-          _isPdf = true;
-          _pdfPages = parsedPages;
-          _totalPages = parsedPages.isNotEmpty ? parsedPages.length : 1;
-          _currentPage = widget.initialPage.clamp(1, _totalPages);
-          _isLoading = false;
-        });
-        if (_currentPage > 1 && _pageController?.hasClients == true) {
-          _pageController?.jumpToPage(_currentPage - 1);
-        }
-      }
-      return;
-    }
-
-    // Check if ZIP archive (Office PPTX / DOCX presentation)
-    final bytes = await file.readAsBytes();
-    if (bytes.length >= 4 &&
-        bytes[0] == 0x50 && // P
-        bytes[1] == 0x4B && // K
-        bytes[2] == 0x03 &&
-        bytes[3] == 0x04) {
-      final slides = _extractSlidesFromArchive(bytes);
-      if (slides.isNotEmpty) {
-        if (mounted) {
-          setState(() {
-            _localFile = file;
-            _isPdf = false;
-            _presentationSlides = slides;
-            _totalPages = slides.length;
-            _currentPage = widget.initialPage.clamp(1, _totalPages);
-            _isLoading = false;
-          });
-          if (_currentPage > 1 && _pageController?.hasClients == true) {
-            _pageController?.jumpToPage(_currentPage - 1);
-          }
-        }
-        return;
-      }
-    }
-
-    if (mounted) {
-      setState(() {
-        _localFile = file;
-        _isPdf = false;
-        _isLoading = false;
-      });
-    }
+    if (!mounted) return;
+    setState(() {
+      _localFile = file;
+      _isPdf = isPdf;
+      _isLoading = false;
+    });
   }
 
   Future<void> _loadMaterial() async {
@@ -281,6 +168,8 @@ class _S33ViewerScreenState extends State<S33ViewerScreen> {
           ),
         );
         _displayTitle = res.title;
+        _byHandle = res.by.handle;
+        if (res.title == 'Study Material') _fetchTitle(targetId); // not in any local list: ask the server
       } catch (_) {}
     }
 
@@ -317,7 +206,8 @@ class _S33ViewerScreenState extends State<S33ViewerScreen> {
       final file = await MaterialDownloadService.downloadMaterial(
         targetId,
         onProgress: (p) {
-          if (mounted) setState(() => _progress = p);
+          // one rebuild per whole percent, not one per 64 KB chunk
+          if (mounted && (p * 100).floor() != (_progress * 100).floor()) setState(() => _progress = p);
         },
       );
 
@@ -337,153 +227,127 @@ class _S33ViewerScreenState extends State<S33ViewerScreen> {
     }
   }
 
-  Future<void> _safeShare() async {
+  Future<void> _safeShare(BuildContext button) async {
     if (_localFile == null) return;
+    final origin = shareOrigin(button); // read before the stamping wait
     try {
+      // PRD FR-PUB-23: a public resource is stamped "Shared on Plix by @publisher"; a private document shares clean
+      final isRes = widget.kind == 'resource';
+      // always a PDF: a photo resource becomes a one-page PDF first (then it can carry the stamp too)
+      final asPdf = await ShareAsPdf.ensure(_localFile!.path, title: _displayTitle);
+      final shared = isRes
+          ? await ShareStamp.stampedCopy(
+              pdfPath: asPdf,
+              handle: _byHandle ?? '@plix',
+              link: ShareStamp.link(resourceId: widget.id, live: const bool.fromEnvironment('SHARE_LINK_LIVE')),
+            )
+          : await ShareStamp.stampedCopy(pdfPath: asPdf, handle: widget.session.userProfile.handle); // own docs too
+      final named = await ShareAsPdf.named(shared, title: _displayTitle);
+      if (!mounted) return;
       await Share.shareXFiles(
-        [XFile(_localFile!.path)],
+        [XFile(named, mimeType: 'application/pdf')],
         text: _displayTitle,
+        sharePositionOrigin: origin,
       );
     } on MissingPluginException {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Sharing requires restarting the app (flutter run).'),
-            duration: Duration(seconds: 3),
-          ),
-        );
+        showPlixSnack(context, 'Sharing requires restarting the app (flutter run).');
       }
     } catch (e) {
       debugPrint('Share exception: $e');
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text('Could not open share: $e'),
-            duration: const Duration(seconds: 3),
-          ),
-        );
+        showPlixSnack(context, 'Could not open share: $e');
       }
     }
   }
 
+  /// What a resource's file really is (the library is mixed: Word, PowerPoint, images …).
+  ResourceFileKind? _fileKind;
+
   @override
   Widget build(BuildContext context) {
+    // Not a PDF: QuickLook on iPhone (Word and PowerPoint drawn natively), the image itself, or, on Android, the file
+    // card with "Open with…" (ResourceFileView).
+    final kind = _fileKind;
+    if (!_isLoading && _error == null && _localFile != null && kind != null && !kind.isPdf) {
+      return ResourceFileView(file: _localFile!, kind: kind, title: _displayTitle);
+    }
     final px = PlixTheme.of(context);
     final dark = Theme.of(context).brightness == Brightness.dark;
 
-    final headerText = _isLoading
-        ? 'Downloading...'
-        : ((_isPdf || _presentationSlides.isNotEmpty)
-            ? 'Page $_currentPage of $_totalPages'
-            : _displayTitle);
-
+    // S33 design: back, the title on up to two lines (the viewer has nowhere else for it), Share; a hairline under the
+    // bar. Page numbers live in the counter over the pages (tap it to jump).
     return Scaffold(
-      backgroundColor: dark ? const Color(0xFF161416) : const Color(0xFFF2EFF2),
-      appBar: AppBar(
-        backgroundColor: dark ? const Color(0xFF1F1C1F) : Colors.white,
+      backgroundColor: px.surfaceContainer,
+      // full screen: a tap on the pages hides the bar, another tap brings it back (Mikky, 2026-12-01)
+      appBar: _immersive ? null : AppBar(
+        backgroundColor: px.background,
         elevation: 0,
+        toolbarHeight: PlixC.appBarHeight,
         leading: IconButton(
-          icon: Icon(PhosphorIconsRegular.arrowLeft, color: px.ink),
+          tooltip: 'Close viewer',
+          icon: Icon(PlixIcons.back, color: px.ink),
           onPressed: () => context.pop(),
         ),
+        titleSpacing: 0,
         title: Text(
-          headerText,
-          maxLines: 1,
+          _displayTitle,
+          maxLines: 2,
           overflow: TextOverflow.ellipsis,
-          style: PlixType.titleMedium.copyWith(color: px.ink, fontFeatures: PlixType.tabular),
+          style: PlixType.titleMedium.copyWith(color: px.ink),
         ),
         actions: [
-          if (_isPdf && !_isLoading && _localFile != null)
-            _buildModeSwitcher(px, dark),
-          IconButton(
-            icon: Icon(PhosphorIconsRegular.shareNetwork, color: px.ink),
-            tooltip: 'Share document',
-            onPressed: _localFile == null ? null : _safeShare,
+          Builder(
+            builder: (button) => IconButton(
+              icon: Icon(PlixIcons.share, color: px.ink),
+              tooltip: 'Share',
+              onPressed: _localFile == null ? null : () => _safeShare(button),
+            ),
           ),
-          const SizedBox(width: 4),
+          const SizedBox(width: PlixC.appBarPaddingX),
         ],
+        bottom: PreferredSize(
+          preferredSize: const Size.fromHeight(PlixSpace.s1 / 2),
+          child: Container(height: PlixSpace.s1 / 2, color: px.line), // the bar's hairline
+        ),
       ),
-      body: _buildBody(px, dark),
+      body: Listener(
+        behavior: HitTestBehavior.translucent,
+        onPointerDown: (e) => _tapFrom = e.position,
+        onPointerUp: (e) {
+          final from = _tapFrom;
+          _tapFrom = null;
+          // a tap on the page counter is the counter's (it opens the jump sheet), not "go full screen"
+          if (_chromeTap) {
+            _chromeTap = false;
+            return;
+          }
+          // a tap, not a scroll or pinch: toggle full screen. Focus mode handles its own taps (it has to tell a tap
+          // from half of a double-tap zoom), so it's left alone here.
+          if (_inFocusMode) return;
+          if (from != null && (e.position - from).distance < kTouchSlop && !_isLoading && _localFile != null) _toggleImmersive();
+        },
+        onPointerCancel: (_) {
+          _tapFrom = null;
+          _chromeTap = false;
+        },
+        child: _buildBody(px, dark),
+      ),
     );
   }
 
-  Widget _buildModeSwitcher(PlixThemeData px, bool dark) {
-    return Container(
-      height: 32,
-      margin: const EdgeInsets.symmetric(vertical: 11, horizontal: 4),
-      padding: const EdgeInsets.all(2),
-      decoration: BoxDecoration(
-        color: dark ? const Color(0xFF2C282C) : const Color(0xFFEBE7EB),
-        borderRadius: BorderRadius.circular(16),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          GestureDetector(
-            onTap: () {
-              if (!_useNativePdf) setState(() => _useNativePdf = true);
-            },
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-              decoration: BoxDecoration(
-                color: _useNativePdf
-                    ? (dark ? const Color(0xFF453F45) : Colors.white)
-                    : Colors.transparent,
-                borderRadius: BorderRadius.circular(14),
-                boxShadow: _useNativePdf
-                    ? [BoxShadow(color: Colors.black.withValues(alpha: 0.1), blurRadius: 4, offset: const Offset(0, 1))]
-                    : null,
-              ),
-              child: Row(
-                children: [
-                  Icon(PhosphorIconsRegular.filePdf, size: 14, color: _useNativePdf ? px.primary : px.inkMuted),
-                  const SizedBox(width: 4),
-                  Text(
-                    'Original PDF',
-                    style: TextStyle(
-                      fontSize: 11.5,
-                      fontWeight: _useNativePdf ? FontWeight.w700 : FontWeight.w500,
-                      color: _useNativePdf ? px.ink : px.inkMuted,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-          GestureDetector(
-            onTap: () {
-              if (_useNativePdf) setState(() => _useNativePdf = false);
-            },
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-              decoration: BoxDecoration(
-                color: !_useNativePdf
-                    ? (dark ? const Color(0xFF453F45) : Colors.white)
-                    : Colors.transparent,
-                borderRadius: BorderRadius.circular(14),
-                boxShadow: !_useNativePdf
-                    ? [BoxShadow(color: Colors.black.withValues(alpha: 0.1), blurRadius: 4, offset: const Offset(0, 1))]
-                    : null,
-              ),
-              child: Row(
-                children: [
-                  Icon(PhosphorIconsRegular.textT, size: 14, color: !_useNativePdf ? px.primary : px.inkMuted),
-                  const SizedBox(width: 4),
-                  Text(
-                    'Study Notes',
-                    style: TextStyle(
-                      fontSize: 11.5,
-                      fontWeight: !_useNativePdf ? FontWeight.w700 : FontWeight.w500,
-                      color: !_useNativePdf ? px.ink : px.inkMuted,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
+  bool _immersive = false;
+  Offset? _tapFrom;
+
+  /// Set when a pointer goes down on the page counter; the next pointer up then doesn't toggle full screen.
+  bool _chromeTap = false;
+
+  /// Full screen on the Original PDF: one page at a time (ViewerPdfFocus) instead of the continuous scroll.
+  bool get _inFocusMode => _immersive && _isPdf && !_isLoading && _error == null && _localFile != null;
+
+  void _toggleImmersive() {
+    setState(() => _immersive = !_immersive);
+    SystemChrome.setEnabledSystemUIMode(_immersive ? SystemUiMode.immersiveSticky : SystemUiMode.edgeToEdge);
   }
 
   Widget _buildBody(PlixThemeData px, bool dark) {
@@ -494,16 +358,12 @@ class _S33ViewerScreenState extends State<S33ViewerScreen> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              SizedBox(
-                width: 44,
-                height: 44,
-                child: CircularProgressIndicator(
-                  strokeWidth: 3,
-                  value: _progress > 0 ? _progress : null,
-                  color: px.primary,
-                ),
+              // the Plix logo fills with water as the file downloads (was a spinner)
+              Semantics(
+                label: _progress > 0 ? 'Downloading, ${(_progress * 100).toInt()} percent' : 'Downloading',
+                child: DownloadLogo(progress: _progress),
               ),
-              const SizedBox(height: 20),
+              const SizedBox(height: PlixSpace.s6),
               Text(
                 _displayTitle,
                 textAlign: TextAlign.center,
@@ -512,8 +372,8 @@ class _S33ViewerScreenState extends State<S33ViewerScreen> {
               const SizedBox(height: 6),
               Text(
                 _progress > 0
-                    ? 'Downloading (${(_progress * 100).toInt()}%)...'
-                    : 'Downloading...',
+                    ? 'Downloading · ${(_progress * 100).toInt()}%'
+                    : 'Downloading…',
                 style: PlixType.bodySmall.copyWith(color: px.inkMuted),
               ),
             ],
@@ -548,7 +408,7 @@ class _S33ViewerScreenState extends State<S33ViewerScreen> {
                 label: const Text('Try again'),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: px.primary,
-                  foregroundColor: Colors.white,
+                  foregroundColor: Theme.of(context).colorScheme.onPrimary,
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
                 ),
               ),
@@ -565,461 +425,44 @@ class _S33ViewerScreenState extends State<S33ViewerScreen> {
       return const SizedBox.shrink();
     }
 
-    // 1. Native PDFKit view if explicitly chosen by user
-    if (_isPdf && _useNativePdf) {
-      return PDFView(
-        filePath: _localFile!.path,
-        enableSwipe: true,
-        swipeHorizontal: false,
-        autoSpacing: true,
-        pageFling: true,
-        pageSnap: false,
-        defaultPage: _currentPage > 0 ? _currentPage - 1 : 0,
-        fitPolicy: FitPolicy.BOTH,
-        preventLinkNavigation: false,
-        onRender: (pages) {
-          if (mounted) {
-            setState(() {
-              _totalPages = pages ?? 1;
-            });
-          }
+    // The PDF itself. Full screen focuses on one page; leaving it rebuilds the scroll at the page the reader ended on.
+    if (_isPdf) {
+      final lastRead = _jumpedFrom ?? widget.initialPage;
+      void jumped(int from, int to) {
+        _jumpedFrom = from;
+        _currentPage = to;
+      }
+
+      if (_immersive) {
+        return ViewerPdfFocus(
+          path: _localFile!.path,
+          title: _displayTitle,
+          initialPage: _currentPage > 0 ? _currentPage : 1,
+          lastRead: lastRead,
+          onPage: (page, total) {
+            _currentPage = page;
+            _totalPages = total;
+          },
+          onJumped: jumped,
+          onTap: _toggleImmersive,
+        );
+      }
+      return ViewerPdfPages(
+        path: _localFile!.path,
+        title: _displayTitle,
+        initialPage: _currentPage > 0 ? _currentPage : 1,
+        lastRead: lastRead,
+        onPage: (page, total) {
+          _currentPage = page;
+          _totalPages = total;
         },
-        onPageChanged: (page, total) {
-          if (mounted) {
-            setState(() {
-              _currentPage = (page ?? 0) + 1;
-              if (total != null && total > 0) _totalPages = total;
-            });
-          }
-        },
-        onError: (err) {
-          debugPrint('PDFView native error: $err');
-          if (mounted) {
-            setState(() {
-              _useNativePdf = false;
-            });
-            ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(
-                content: Text('Switched to in-app Reader view.'),
-                duration: Duration(seconds: 2),
-              ),
-            );
-          }
-        },
+        onJumped: jumped,
+        onChrome: () => _chromeTap = true,
       );
     }
 
-    // 2. High-fidelity Pure-Dart PDF Document Reader (Default, Stable, Real Content)
-    if (_isPdf && _pdfPages.isNotEmpty) {
-      return _buildPdfReaderViewer(px, dark);
-    }
-
-    // 3. Presentation Slide Deck (PPTX/DOCX)
-    if (_presentationSlides.isNotEmpty) {
-      return _buildPresentationViewer(px, dark);
-    }
-
-    // 4. Fallback Document Info Card
+    // Not a PDF and not a resource with a known type (a notebook document's file): its card.
     return _buildNonPdfCard(px, dark);
-  }
-
-  /// Interactive, zoomable, pure-Dart PDF Page Reader displaying real content
-  Widget _buildPdfReaderViewer(PlixThemeData px, bool dark) {
-    return Column(
-      children: [
-        // Page view with horizontal swipe
-        Expanded(
-          child: PageView.builder(
-            controller: _pageController ??= PageController(),
-            itemCount: _pdfPages.length,
-            onPageChanged: (index) {
-              setState(() => _currentPage = index + 1);
-            },
-            itemBuilder: (context, index) {
-              final page = _pdfPages[index];
-              return InteractiveViewer(
-                minScale: 1.0,
-                maxScale: 3.5,
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
-                  child: Container(
-                    width: double.infinity,
-                    decoration: BoxDecoration(
-                      color: dark ? const Color(0xFF242024) : Colors.white,
-                      borderRadius: BorderRadius.circular(16),
-                      border: Border.all(color: px.hairline),
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.black.withValues(alpha: 0.08),
-                          blurRadius: 14,
-                          offset: const Offset(0, 4),
-                        ),
-                      ],
-                    ),
-                    child: SingleChildScrollView(
-                      padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 20),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          // Page number indicator badge & Switch to original PDF pill
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Container(
-                                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                                decoration: BoxDecoration(
-                                  color: px.primary.withValues(alpha: 0.1),
-                                  borderRadius: BorderRadius.circular(8),
-                                ),
-                                child: Text(
-                                  'Page ${page.pageNumber} of ${_pdfPages.length}',
-                                  style: TextStyle(
-                                    fontSize: 12,
-                                    fontWeight: FontWeight.w700,
-                                    color: px.primary,
-                                  ),
-                                ),
-                              ),
-                              GestureDetector(
-                                onTap: () => setState(() => _useNativePdf = true),
-                                child: Container(
-                                  padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
-                                  decoration: BoxDecoration(
-                                    color: px.primary.withValues(alpha: 0.08),
-                                    borderRadius: BorderRadius.circular(8),
-                                    border: Border.all(color: px.primary.withValues(alpha: 0.2)),
-                                  ),
-                                  child: Row(
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: [
-                                      Icon(PhosphorIconsRegular.filePdf, size: 14, color: px.primary),
-                                      const SizedBox(width: 4),
-                                      Text(
-                                        'View original slide',
-                                        style: TextStyle(
-                                          fontSize: 11.5,
-                                          fontWeight: FontWeight.w700,
-                                          color: px.primary,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                          const SizedBox(height: 16),
-
-                          // Embedded image if available
-                          if (page.imageBytes != null) ...[
-                            ClipRRect(
-                              borderRadius: BorderRadius.circular(10),
-                              child: Image.memory(
-                                page.imageBytes!,
-                                fit: BoxFit.contain,
-                              ),
-                            ),
-                            const SizedBox(height: 16),
-                          ],
-
-                          // Title / First Heading
-                          if (page.title.isNotEmpty)
-                            Text(
-                              page.title,
-                              style: TextStyle(
-                                fontSize: 19,
-                                fontWeight: FontWeight.w800,
-                                color: px.ink,
-                                letterSpacing: -0.3,
-                                height: 1.35,
-                              ),
-                            ),
-
-                          if (page.title.isNotEmpty && page.paragraphs.isNotEmpty) ...[
-                            const SizedBox(height: 12),
-                            const Divider(thickness: 0.8, height: 1),
-                            const SizedBox(height: 14),
-                          ],
-
-                          // Paragraphs
-                          if (page.paragraphs.isEmpty && page.imageBytes == null)
-                            Padding(
-                              padding: const EdgeInsets.symmetric(vertical: 36),
-                              child: Center(
-                                child: Text(
-                                  'Page ${page.pageNumber}',
-                                  style: TextStyle(
-                                    fontSize: 14,
-                                    fontStyle: FontStyle.italic,
-                                    color: px.inkMuted,
-                                  ),
-                                ),
-                              ),
-                            )
-                          else
-                            for (final p in page.paragraphs)
-                              Padding(
-                                padding: const EdgeInsets.only(bottom: 14),
-                                child: Row(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Container(
-                                      margin: const EdgeInsets.only(top: 8, right: 10),
-                                      width: 6,
-                                      height: 6,
-                                      decoration: BoxDecoration(
-                                        color: px.primary,
-                                        shape: BoxShape.circle,
-                                      ),
-                                    ),
-                                    Expanded(
-                                      child: Text(
-                                        p,
-                                        style: TextStyle(
-                                          fontSize: 15,
-                                          height: 1.55,
-                                          color: px.ink,
-                                          fontWeight: FontWeight.w400,
-                                          letterSpacing: 0.1,
-                                        ),
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
-              );
-            },
-          ),
-        ),
-
-        // Bottom Page Jumping & Navigation Bar
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
-          decoration: BoxDecoration(
-            color: dark ? const Color(0xFF1F1C1F) : Colors.white,
-            border: Border(top: BorderSide(color: px.hairline)),
-          ),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              IconButton(
-                icon: const Icon(PhosphorIconsRegular.caretLeft),
-                color: px.ink,
-                onPressed: _currentPage > 1
-                    ? () {
-                        _pageController?.previousPage(
-                          duration: const Duration(milliseconds: 250),
-                          curve: Curves.easeInOut,
-                        );
-                      }
-                    : null,
-              ),
-              Text(
-                'Page $_currentPage of $_totalPages',
-                style: TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w700,
-                  color: px.ink,
-                  fontFeatures: PlixType.tabular,
-                ),
-              ),
-              IconButton(
-                icon: const Icon(PhosphorIconsRegular.caretRight),
-                color: px.ink,
-                onPressed: _currentPage < _totalPages
-                    ? () {
-                        _pageController?.nextPage(
-                          duration: const Duration(milliseconds: 250),
-                          curve: Curves.easeInOut,
-                        );
-                      }
-                    : null,
-              ),
-            ],
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget _buildPresentationViewer(PlixThemeData px, bool dark) {
-    return Column(
-      children: [
-        // Slide carousel
-        Expanded(
-          child: PageView.builder(
-            controller: _pageController ??= PageController(),
-            itemCount: _presentationSlides.length,
-            onPageChanged: (index) {
-              setState(() => _currentPage = index + 1);
-            },
-            itemBuilder: (context, index) {
-              final slide = _presentationSlides[index];
-              return Padding(
-                padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
-                child: Container(
-                  width: double.infinity,
-                  decoration: BoxDecoration(
-                    color: dark ? const Color(0xFF242024) : Colors.white,
-                    borderRadius: BorderRadius.circular(16),
-                    border: Border.all(color: px.hairline),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black.withValues(alpha: 0.08),
-                        blurRadius: 12,
-                        offset: const Offset(0, 3),
-                      ),
-                    ],
-                  ),
-                  child: SingleChildScrollView(
-                    padding: const EdgeInsets.all(22),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        // Slide badge & icon
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                              decoration: BoxDecoration(
-                                color: px.primary.withValues(alpha: 0.1),
-                                borderRadius: BorderRadius.circular(8),
-                              ),
-                              child: Text(
-                                'Slide ${slide.slideNumber} of ${_presentationSlides.length}',
-                                style: TextStyle(
-                                    fontSize: 12,
-                                    fontWeight: FontWeight.w700,
-                                    color: px.primary),
-                              ),
-                            ),
-                            Icon(PhosphorIconsRegular.presentation, size: 20, color: px.inkMuted),
-                          ],
-                        ),
-                        const SizedBox(height: 16),
-
-                        // Slide Title
-                        Text(
-                          slide.title,
-                          style: TextStyle(
-                            fontSize: 19,
-                            fontWeight: FontWeight.w800,
-                            color: px.ink,
-                            letterSpacing: -0.3,
-                            height: 1.3,
-                          ),
-                        ),
-                        const SizedBox(height: 12),
-                        const Divider(thickness: 1, height: 1),
-                        const SizedBox(height: 16),
-
-                        // Bullet Points
-                        if (slide.bulletPoints.isEmpty)
-                          Padding(
-                            padding: const EdgeInsets.symmetric(vertical: 24),
-                            child: Center(
-                              child: Text(
-                                'Lecture Slide Content',
-                                style: TextStyle(
-                                  fontSize: 13,
-                                  fontStyle: FontStyle.italic,
-                                  color: px.inkMuted,
-                                ),
-                              ),
-                            ),
-                          )
-                        else
-                          for (final bullet in slide.bulletPoints)
-                            Padding(
-                              padding: const EdgeInsets.only(bottom: 12),
-                              child: Row(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Container(
-                                    margin: const EdgeInsets.only(top: 7, right: 10),
-                                    width: 6,
-                                    height: 6,
-                                    decoration: BoxDecoration(
-                                      color: px.primary,
-                                      shape: BoxShape.circle,
-                                    ),
-                                  ),
-                                  Expanded(
-                                    child: Text(
-                                      bullet,
-                                      style: TextStyle(
-                                        fontSize: 14.5,
-                                        height: 1.45,
-                                        color: px.ink,
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                      ],
-                    ),
-                  ),
-                ),
-              );
-            },
-          ),
-        ),
-
-        // Bottom Navigation Bar
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
-          decoration: BoxDecoration(
-            color: dark ? const Color(0xFF1F1C1F) : Colors.white,
-            border: Border(top: BorderSide(color: px.hairline)),
-          ),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              IconButton(
-                icon: const Icon(PhosphorIconsRegular.caretLeft),
-                color: px.ink,
-                onPressed: _currentPage > 1
-                    ? () {
-                        _pageController?.previousPage(
-                          duration: const Duration(milliseconds: 250),
-                          curve: Curves.easeInOut,
-                        );
-                      }
-                    : null,
-              ),
-              Text(
-                'Slide $_currentPage of $_totalPages',
-                style: TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w700,
-                  color: px.ink,
-                  fontFeatures: PlixType.tabular,
-                ),
-              ),
-              IconButton(
-                icon: const Icon(PhosphorIconsRegular.caretRight),
-                color: px.ink,
-                onPressed: _currentPage < _totalPages
-                    ? () {
-                        _pageController?.nextPage(
-                          duration: const Duration(milliseconds: 250),
-                          curve: Curves.easeInOut,
-                        );
-                      }
-                    : null,
-              ),
-            ],
-          ),
-        ),
-      ],
-    );
   }
 
   Widget _buildNonPdfCard(PlixThemeData px, bool dark) {
@@ -1030,7 +473,7 @@ class _S33ViewerScreenState extends State<S33ViewerScreen> {
         child: Container(
           padding: const EdgeInsets.all(28),
           decoration: BoxDecoration(
-            color: dark ? const Color(0xFF242024) : Colors.white,
+            color: px.surface,
             borderRadius: BorderRadius.circular(16),
             border: Border.all(color: px.hairline),
             boxShadow: [
@@ -1065,16 +508,18 @@ class _S33ViewerScreenState extends State<S33ViewerScreen> {
                 style: PlixType.bodyMedium.copyWith(color: px.inkMuted),
               ),
               const SizedBox(height: 24),
-              ElevatedButton.icon(
-                onPressed: _safeShare,
+              Builder(
+                builder: (button) => ElevatedButton.icon(
+                onPressed: () => _safeShare(button),
                 icon: const Icon(PhosphorIconsRegular.shareNetwork, size: 18),
                 label: const Text('Open in Document Reader / Share'),
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF1F1F1F),
-                  foregroundColor: Colors.white,
+                  backgroundColor: Theme.of(context).colorScheme.inverseSurface,
+                  foregroundColor: Theme.of(context).colorScheme.onInverseSurface,
                   padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(PlixRadius.full)),
                 ),
+              ),
               ),
             ],
           ),
@@ -1200,7 +645,7 @@ class _S33ViewerScreenState extends State<S33ViewerScreen> {
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
           decoration: BoxDecoration(
-            color: dark ? const Color(0xFF1F1C1F) : Colors.white,
+            color: px.background,
             border: Border(top: BorderSide(color: px.hairline)),
           ),
           child: Row(

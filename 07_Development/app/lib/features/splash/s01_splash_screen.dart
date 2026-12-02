@@ -1,14 +1,27 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
+import 'package:plix_design_system/plix_design_system.dart';
 
 import '../../core/session.dart';
 import '../../router/routes.dart';
+import '../../ui/liquid_logo.dart';
+import 'plix_lockup.dart';
+
+/// Where a first run picks up: the question it had reached, or the intro.
+String firstRunRoute(String? step) => switch (step) {
+      'S02' => R.s02,
+      'S03' => R.s03,
+      'S04' => R.s04,
+      'S08' => R.s08,
+      'S08b' => R.s08b,
+      _ => R.s01b,
+    };
 
 /// S01 Splash · Version C "Resolve" (n001, Mikky 2026-11-08).
 ///
 /// Timeline:
-/// 1. 0 - 100 ms: Hold system splash (112 dp symbol centred on full window).
+/// 1. 0 - 100 ms: Hold system splash (112 dp symbol centred on full window). The iOS launch screen shows that symbol at
+///    16 % (the empty vessel S00 fills), so over 0 - 150 ms the sticker comes up from 16 % to full.
 /// 2. 100 - 600 ms: Icon glides into horizontal lockup as wordmark slides out from behind.
 /// 3. 160 - 360 ms: Wordmark fades in (opacity 0 -> 1).
 /// 4. 700 - 850 ms: Lockup exits (opacity 1 -> 0, scale 1 -> 0.96).
@@ -28,6 +41,7 @@ class _S01SplashScreenState extends State<S01SplashScreen> with SingleTickerProv
   late final Animation<double> _wordFadeAnim;
   late final Animation<double> _exitFadeAnim;
   late final Animation<double> _exitScaleAnim;
+  late final Animation<double> _inAnim;
 
   bool _skipped = false;
 
@@ -39,16 +53,19 @@ class _S01SplashScreenState extends State<S01SplashScreen> with SingleTickerProv
       duration: const Duration(milliseconds: 950),
     );
 
+    // 0 -> 150 ms: from the launch screen's faint symbol to the full one
+    _inAnim = CurvedAnimation(parent: _controller, curve: const Interval(0, 0.16, curve: Curves.easeOut));
+
     // 100 -> 600 ms: Move curve (emphasized decelerate: 0.05, 0.7, 0.1, 1.0)
     _moveAnim = CurvedAnimation(
       parent: _controller,
-      curve: const Interval(0.10, 0.63, curve: Cubic(0.05, 0.7, 0.1, 1.0)),
+      curve: const Interval(0.10, 0.63, curve: PlixLockup.glideCurve),
     );
 
     // 160 -> 360 ms: Wordmark fade in (standard: 0.2, 0, 0, 1)
     _wordFadeAnim = CurvedAnimation(
       parent: _controller,
-      curve: const Interval(0.16, 0.38, curve: Cubic(0.2, 0, 0, 1)),
+      curve: const Interval(0.16, 0.38, curve: PlixLockup.wordCurve),
     );
 
     // 700 -> 850 ms: Lockup exit fade out
@@ -60,7 +77,7 @@ class _S01SplashScreenState extends State<S01SplashScreen> with SingleTickerProv
     );
 
     // 700 -> 850 ms: Lockup exit scale (1.0 -> 0.96)
-    _exitScaleAnim = Tween<double>(begin: 1.0, end: 0.96).animate(
+    _exitScaleAnim = Tween<double>(begin: 1.0, end: PlixLockup.exitScale).animate(
       CurvedAnimation(
         parent: _controller,
         curve: const Interval(0.74, 0.89, curve: Curves.easeOut),
@@ -86,15 +103,9 @@ class _S01SplashScreenState extends State<S01SplashScreen> with SingleTickerProv
   void _navigateNext() {
     if (!mounted) return;
     final session = widget.session;
-    final link = session.pendingLink;
-    if (link != null) {
-      context.go(link);
-      return;
-    }
-    if (!session.onboardingSeen) {
-      context.go(R.s02);
-      return;
-    }
+    final link = session.takePendingLink();
+    if (link != null) return context.go(link);
+    if (session.needsOnboarding) return context.go(firstRunRoute(session.onboardingStep));
     context.go(session.documentCount > 0 ? R.s10 : R.s30);
   }
 
@@ -107,73 +118,35 @@ class _S01SplashScreenState extends State<S01SplashScreen> with SingleTickerProv
   @override
   Widget build(BuildContext context) {
     final dark = Theme.of(context).brightness == Brightness.dark;
-    final ground = dark ? const Color(0xFF110C11) : Colors.white;
-
+    final reduce = MediaQuery.disableAnimationsOf(context);
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: _skip,
       child: Scaffold(
-        backgroundColor: ground,
-        body: AnimatedBuilder(
-          animation: _controller,
-          builder: (context, child) {
-            final exitOpacity = _exitFadeAnim.value;
-            final exitScale = _exitScaleAnim.value;
-            final moveProgress = _moveAnim.value;
-            final wordOpacity = _wordFadeAnim.value;
-
-            return Center(
-              child: Opacity(
-                opacity: exitOpacity,
-                child: Transform.scale(
-                  scale: exitScale,
-                  child: SizedBox(
-                    width: 240,
-                    height: 120,
-                    child: Stack(
-                      alignment: Alignment.center,
-                      children: [
-                        // When at rest initially, symbol is centered and 112 dp.
-                        // In the horizontal lockup, the sticker is positioned on the left and scaled to ~56 dp.
-                        // Wordmark slides out from behind the sticker.
-                        Positioned(
-                          left: 70 + (moveProgress * 20),
-                          child: Opacity(
-                            opacity: wordOpacity,
-                            child: Transform.translate(
-                              offset: Offset((1.0 - moveProgress) * -30, 0),
-                              child: Text(
-                                'plix',
-                                style: TextStyle(
-                                  fontFamily: 'SNPro',
-                                  fontSize: 46,
-                                  fontWeight: FontWeight.w800,
-                                  letterSpacing: -1.5,
-                                  color: dark ? Colors.white : const Color(0xFF161416),
-                                ),
-                              ),
-                            ),
-                          ),
-                        ),
-                        // Sticker Icon: Centred at start, glides to left
-                        Positioned(
-                          left: (1.0 - moveProgress) * 64 + (moveProgress * 12),
-                          child: Transform.scale(
-                            scale: (1.0 - moveProgress) * 1.35 + (moveProgress * 0.85),
-                            child: SvgPicture.asset(
-                              'assets/images/logo/symbol/plix-symbol.svg',
-                              width: 64,
-                              height: 64,
-                            ),
-                          ),
-                        ),
-                      ],
+        // Dark: neutral 950, the approved ground for the logo.
+        backgroundColor: dark ? PlixPalette.neutral950 : PlixTheme.of(context).background,
+        body: Semantics(
+          label: 'Plix',
+          image: true,
+          child: AnimatedBuilder(
+            animation: _controller,
+            builder: (context, _) {
+              return Center(
+                child: Opacity(
+                  opacity: _exitFadeAnim.value,
+                  child: Transform.scale(
+                    scale: reduce ? 1 : _exitScaleAnim.value,
+                    child: PlixLockup(
+                      dark: dark,
+                      glide: reduce ? 1 : _moveAnim.value,
+                      word: _wordFadeAnim.value,
+                      sticker: LiquidLogo.emptyOpacity + (1 - LiquidLogo.emptyOpacity) * _inAnim.value,
                     ),
                   ),
                 ),
-              ),
-            );
-          },
+              );
+            },
+          ),
         ),
       ),
     );

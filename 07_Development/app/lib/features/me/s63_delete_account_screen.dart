@@ -1,12 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:plix_design_system/plix_design_system.dart';
 
 import '../../core/session.dart';
 import '../../router/routes.dart';
+import '../../ui/plix_state.dart';
 
-/// S63 · Delete Account Screen
+/// Off until the account can really be deleted from here. While it's off this screen does what it always did (signs out on
+/// this phone), says so before and after, and never claims an account is gone.
+const bool _deletionLive = false;
+
+enum _Public { remove, keep }
+
+/// S63 · Delete account: say what is lost, choose what happens to public resources, type DELETE.
 class S63DeleteAccountScreen extends StatefulWidget {
   const S63DeleteAccountScreen({super.key, required this.session});
 
@@ -17,94 +23,138 @@ class S63DeleteAccountScreen extends StatefulWidget {
 }
 
 class _S63DeleteAccountScreenState extends State<S63DeleteAccountScreen> {
-  final TextEditingController _confirmController = TextEditingController();
-  bool _deleting = false;
+  final TextEditingController _typed = TextEditingController();
+  _Public? _pick;
+  bool _done = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _typed.addListener(() => setState(() {}));
+  }
 
   @override
   void dispose() {
-    _confirmController.dispose();
+    _typed.dispose();
     super.dispose();
   }
 
-  void _onDelete() {
-    setState(() => _deleting = true);
+  void _go() {
+    FocusManager.instance.primaryFocus?.unfocus();
     widget.session.signOut();
-    context.go(R.s01);
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Your account has been deleted.')),
-    );
+    setState(() => _done = true);
   }
 
   @override
   Widget build(BuildContext context) {
     final px = PlixTheme.of(context);
-    final userHandle = widget.session.tagHandle ?? '@student';
-    final isConfirmed = _confirmController.text.trim() == userHandle || _confirmController.text.trim() == userHandle.replaceAll('@', '');
-
-    return Scaffold(
-      backgroundColor: px.ground,
-      appBar: AppBar(
-        backgroundColor: px.ground,
-        elevation: 0,
-        leading: IconButton(
-          icon: Icon(PhosphorIconsRegular.arrowLeft, color: px.ink),
-          onPressed: () => context.pop(),
-        ),
-        title: Text('Delete account', style: PlixType.titleLarge.copyWith(color: px.ink)),
-      ),
-      body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(24),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Icon(PhosphorIconsRegular.warningOctagon, size: 54, color: Colors.red[700]),
-              const SizedBox(height: 16),
-              Text(
-                'Are you sure you want to delete your account?',
-                textAlign: TextAlign.center,
-                style: PlixType.titleLarge.copyWith(color: px.ink, fontWeight: FontWeight.bold),
-              ),
-              const SizedBox(height: 10),
-              Text(
-                'This will free your handle $userHandle and remove your points. Notes you published or sent to classmates remain preserved in their Library.',
-                textAlign: TextAlign.center,
-                style: PlixType.bodyMedium.copyWith(color: px.inkMuted),
-              ),
-              const SizedBox(height: 28),
-
-              Text(
-                'Type your handle $userHandle to confirm:',
-                style: PlixType.bodySmall.copyWith(color: px.inkMuted),
-              ),
-              const SizedBox(height: 8),
-              TextField(
-                controller: _confirmController,
-                decoration: InputDecoration(
-                  hintText: userHandle,
-                  border: OutlineInputBorder(borderRadius: BorderRadius.circular(PlixRadius.small)),
-                  contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-                ),
-                onChanged: (_) => setState(() {}),
-              ),
-              const Spacer(),
-
-              ElevatedButton(
-                onPressed: isConfirmed && !_deleting ? _onDelete : null,
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.red[700],
-                  foregroundColor: Colors.white,
-                  disabledBackgroundColor: px.surfaceContainerLow,
-                  padding: const EdgeInsets.symmetric(vertical: 14),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(PlixRadius.full)),
-                ),
-                child: const Text('Permanently delete account'),
-              ),
-            ],
-          ),
+    final fade = PlixMotion.of(PlixMotion.stateChange, reduce: MediaQuery.disableAnimationsOf(context));
+    return PopScope(
+      canPop: !_done,
+      onPopInvokedWithResult: (popped, _) {
+        if (!popped) context.go(R.s30);
+      },
+      child: Scaffold(
+        backgroundColor: px.background,
+        body: AnimatedSwitcher(
+          duration: fade.duration,
+          switchInCurve: fade.curve,
+          child: _done ? _after(context) : _form(context),
         ),
       ),
     );
   }
-}
 
+  Widget _after(BuildContext context) => SafeArea(
+        child: Center(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.symmetric(vertical: PlixSpace.s10),
+            child: PlixState(
+              art: _deletionLive ? 's63-deleted' : null,
+              headline: _deletionLive ? 'Your account is deleted.' : 'You’re signed out.',
+              body: _deletionLive
+                  ? 'Private files are cleared within 24 h. You can keep exploring Plix without an account.'
+                  : 'Your account is not deleted yet. You can keep exploring Plix without an account.',
+              actions: [PlixQuietButton(dark: true, label: 'Continue', onTap: () => context.go(R.s30))],
+            ),
+          ),
+        ),
+      );
+
+  /// The radio rows carry their own inset.
+  static Widget _inset(Widget child) => Padding(padding: const EdgeInsets.symmetric(horizontal: PlixSpace.insetScreen), child: child);
+
+  Widget _form(BuildContext context) {
+    final px = PlixTheme.of(context);
+    final typed = _typed.text;
+    final ready = _pick != null && typed == 'DELETE';
+    final wrong = typed.length >= 'DELETE'.length && typed != 'DELETE';
+    const gap = SizedBox(height: PlixSpace.s7);
+    return Column(
+      children: [
+        AppBar(
+          toolbarHeight: PlixC.appBarHeight,
+          leading: IconButton(tooltip: 'Back to Settings', icon: Icon(PlixIcons.back, color: px.ink), onPressed: () => context.pop()),
+          titleSpacing: PlixC.appBarTitleGap,
+          title: Text('Delete account', style: PlixType.headlineSmall.copyWith(color: px.ink)),
+        ),
+        Expanded(
+          child: ListView(
+            keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+            padding: EdgeInsets.only(top: PlixSpace.s6, bottom: PlixSpace.s8 + MediaQuery.viewPaddingOf(context).bottom),
+            children: [
+              if (!_deletionLive) ...[
+                _inset(const PlixErrorBanner(message: 'Deleting isn’t in the app yet. For now this signs you out on this phone.')),
+                gap,
+              ],
+              _inset(Text(
+                'This removes your Tag and your private documents from Plix. This can’t be undone.',
+                style: PlixType.bodyLarge.copyWith(color: px.inkMuted),
+              )),
+              gap,
+              _inset(Semantics(
+                header: true,
+                child: Text('What should happen to your public resources?', style: PlixType.titleSmall.copyWith(color: px.ink)),
+              )),
+              const SizedBox(height: PlixSpace.s2),
+              PlixRadioRow<_Public>(
+                label: 'Remove them',
+                helper: 'They leave Explore and their links stop working.',
+                value: _Public.remove,
+                groupValue: _pick,
+                onChanged: (v) => setState(() => _pick = v),
+              ),
+              PlixRadioRow<_Public>(
+                label: 'Keep them as “Deleted user”',
+                helper: 'Students can still find and download them.',
+                value: _Public.keep,
+                groupValue: _pick,
+                onChanged: (v) => setState(() => _pick = v),
+              ),
+              gap,
+              _inset(TextField(
+                controller: _typed,
+                autocorrect: false,
+                enableSuggestions: false,
+                textCapitalization: TextCapitalization.characters,
+                decoration: InputDecoration(
+                  labelText: 'Type DELETE to confirm',
+                  floatingLabelBehavior: FloatingLabelBehavior.always,
+                  errorText: wrong ? 'Type DELETE in capital letters.' : null,
+                ),
+              )),
+              gap,
+              _inset(FilledButton(
+                onPressed: ready ? _go : null,
+                style: PlixButtonStyles.danger(context).merge(
+                  FilledButton.styleFrom(minimumSize: const Size.fromHeight(PlixC.buttonHeight)),
+                ),
+                child: const Text(_deletionLive ? 'Delete account' : 'Sign out'),
+              )),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}

@@ -5,11 +5,13 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:plix/core/services/capture_draft.dart';
 import 'package:plix/core/services/capture_service.dart';
+import 'package:plix/core/services/doc_history.dart';
 import 'package:plix/core/services/image_compressor.dart';
 import 'package:plix/core/session.dart';
 import 'package:plix/data/models/models.dart';
 import 'package:plix/features/capture/s21_save_sheet.dart';
 import 'package:plix/features/explore/s33_viewer_screen.dart';
+import 'package:plix/ui/pages_added.dart';
 import 'package:plix_design_system/plix_design_system.dart';
 
 /// Stands in for the PDF work (proven in capture_engine_test.dart) so these
@@ -78,10 +80,14 @@ Future<void> _tapSave(WidgetTester tester) async {
 
 void main() {
   late Directory tmp;
-  setUp(() => tmp = Directory.systemTemp.createTempSync('plix_s21_test'));
+  setUp(() {
+    tmp = Directory.systemTemp.createTempSync('plix_s21_test');
+    // History's copy before adding pages is real file work (doc_history_test covers it).
+    DocHistory.taker = (id, note) async => null;
+  });
   tearDown(() => tmp.deleteSync(recursive: true));
 
-  testWidgets('S21SaveSheet renders page fan preview, editable title, course, level, folder, and quality',
+  testWidgets('S21SaveSheet renders the pile, editable title, folder, course and quality',
       (WidgetTester tester) async {
     final session = AppSession()..pendingCapture = _scan(tmp, 4);
 
@@ -103,18 +109,20 @@ void main() {
 
     expect(find.text('Notes, Thu 5 Nov'), findsOneWidget);
     expect(find.text('4 pages'), findsOneWidget);
-    expect(find.text('Save to'), findsOneWidget);
-    expect(find.text('New document'), findsOneWidget); // empty Library
+    // An empty Library has nothing to add to, so there's no Save to row (UI_Screens/S21-save-sheet v=first).
+    expect(find.text('Save to'), findsNothing);
     expect(find.text('Folder'), findsOneWidget);
     expect(find.text('None'), findsOneWidget);
     expect(find.text('Course'), findsOneWidget);
     expect(find.text('CLI 310'), findsWidgets);
-    expect(find.text('Level'), findsOneWidget);
-    expect(find.text('300 Level'), findsOneWidget);
+    // The design has no Level row: the level comes from the student's own answers (session).
+    expect(find.text('Level'), findsNothing);
     expect(find.text('Quality'), findsOneWidget); // scans show the quality switch
     expect(find.text('Standard'), findsOneWidget);
     expect(find.text('Text mode'), findsOneWidget);
-    expect(find.text('Smaller, high-contrast pages.'), findsOneWidget);
+    // Standard by default (Mikky, 2026-12-01), and the line under Quality says it's for this save only.
+    expect(find.text('Just this save: pages stay as scanned.'), findsOneWidget);
+    expect(find.text('Edit page 1'), findsOneWidget); // a scan's pages can be edited before saving
     expect(find.text('Save'), findsOneWidget);
   });
 
@@ -153,7 +161,10 @@ void main() {
     expect(doc.pageImages.single, endsWith('.pdf'));
     expect(session.pendingCapture, isNull);
     expect(find.text('S12 ${doc.id}'), findsOneWidget);
-    expect(find.text('Added 2 pages to TestDoc'), findsOneWidget);
+    // S12 shows it (T1 "Counted in", moments_test.dart).
+    final added = PagesAdded.current.value!;
+    expect((added.docId, added.count), (doc.id, 2));
+    PagesAdded.current.value = null;
   });
 
   testWidgets('Adding pages to an existing document appends and keeps its id', (tester) async {
@@ -180,8 +191,12 @@ void main() {
     final updated = session.documents.firstWhere((d) => d.id == 'doc_existing_1');
     expect(updated.pages, 8);
     expect(updated.status, isNull);
-    expect(find.text('Added 3 pages to Existing Note'), findsOneWidget);
+    final added = PagesAdded.current.value!;
+    expect((added.docId, added.count), ('doc_existing_1', 3));
     expect(File('${pdf.path}.undo').existsSync(), isTrue, reason: 'T1 Undo keeps the previous PDF until the toast closes');
+    await tester.runAsync(() async => added.undo());
+    expect(File('${pdf.path}.undo').existsSync(), isFalse);
+    expect(session.documents.single.pages, 5);
   });
 
   testWidgets('S33ViewerScreen renders doc kind without fetching R2 or throwing UUID error', (tester) async {

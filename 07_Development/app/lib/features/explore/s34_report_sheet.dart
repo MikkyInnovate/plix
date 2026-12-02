@@ -3,8 +3,13 @@ import 'package:go_router/go_router.dart';
 import 'package:plix_design_system/plix_design_system.dart';
 
 import '../../core/session.dart';
+import '../../ui/plix_art.dart';
+import '../../ui/plix_sheet_frame.dart';
+import '../../ui/plix_snack.dart';
+import '../../ui/plix_state.dart';
 
-/// S34 · Report Sheet
+/// S34 · Report. Reasons and thanks are the voice deck §4.8 strings; the thanks never promises an outcome.
+/// Nothing is sent yet: the report endpoint isn't wired (see AUDIT.md).
 class S34ReportSheet extends StatefulWidget {
   const S34ReportSheet({super.key, required this.session, required this.resourceId});
 
@@ -16,108 +21,76 @@ class S34ReportSheet extends StatefulWidget {
 }
 
 class _S34ReportSheetState extends State<S34ReportSheet> {
-  String? _selectedReason;
-  final TextEditingController _noteController = TextEditingController();
-
-  final List<String> _reasons = const [
-    'Sold or copyrighted material',
-    'Personal phone number or identity',
-    'Wrong course details or university',
-    'Unreadable or blurry scans',
-    'Inappropriate content',
-    'Duplicate of existing file',
+  static const _reasons = [
+    ('Wrong or misleading', null),
+    ('Copyright, or it’s being sold', 'If it’s sold, it can’t be shared here.'),
+    ('Unsafe or offensive', null),
+    ('Duplicate or spam', null),
+    ('Something else', null),
   ];
+
+  /// Turns on the designed thanks once the report endpoint exists.
+  static const bool _connected = false;
+
+  String? _reason;
+  bool _sent = false;
+  final TextEditingController _note = TextEditingController();
 
   @override
   void dispose() {
-    _noteController.dispose();
+    _note.dispose();
     super.dispose();
   }
 
-  void _submitReport() {
-    if (_selectedReason == null) return;
+  void _send() {
+    if (_connected) {
+      setState(() => _sent = true);
+      return;
+    }
+    final messenger = ScaffoldMessenger.of(context);
     context.pop();
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Report submitted. We will review this file.')),
-    );
+    showPlixSnackOn(messenger, 'Reporting isn’t connected yet. Nothing was sent.');
   }
 
   @override
   Widget build(BuildContext context) {
     final px = PlixTheme.of(context);
-
-    return Container(
-      decoration: BoxDecoration(
-        color: px.cardBg,
-        borderRadius: const BorderRadius.vertical(top: Radius.circular(PlixRadius.card)),
-      ),
-      padding: const EdgeInsets.fromLTRB(20, 16, 20, 32),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
+    if (_sent) {
+      return PlixSheetFrame(
         children: [
-          Center(
-            child: Container(
-              width: 36,
-              height: 4,
-              decoration: BoxDecoration(
-                color: px.inkMuted.withValues(alpha: 0.3),
-                borderRadius: BorderRadius.circular(2),
-              ),
-            ),
+          const SizedBox(height: PlixSpace.s4),
+          const Center(child: PlixArt('s34-report-sent', width: PlixC.emptyStateArtSizeCompact, height: PlixSpace.s14 + PlixSpace.s9)),
+          const SizedBox(height: PlixSpace.s5),
+          Semantics(
+            liveRegion: true,
+            child: Text('Thanks. We’ll take a look.', textAlign: TextAlign.center, style: PlixType.headlineSmall.copyWith(color: px.ink)),
           ),
-          const SizedBox(height: 16),
-
-          Text(
-            'Report this resource',
-            style: PlixType.titleLarge.copyWith(fontWeight: FontWeight.w700),
-          ),
-          const SizedBox(height: 4),
-          Text(
-            'Select the reason this file shouldn’t be in the library.',
-            style: PlixType.bodyMedium.copyWith(color: px.inkMuted),
-          ),
-          const SizedBox(height: 16),
-
-          RadioGroup<String>(
-            groupValue: _selectedReason,
-            onChanged: (val) => setState(() => _selectedReason = val ?? _reasons.first),
-            child: Column(
-              children: _reasons.map((r) {
-                return RadioListTile<String>(
-                  title: Text(r, style: PlixType.bodyMedium),
-                  value: r,
-                  activeColor: px.primary,
-                  dense: true,
-                  contentPadding: EdgeInsets.zero,
-                );
-              }).toList(),
-            ),
-          ),
-          const SizedBox(height: 12),
-
-          TextField(
-            controller: _noteController,
-            decoration: InputDecoration(
-              hintText: 'Additional details (optional)',
-              border: OutlineInputBorder(borderRadius: BorderRadius.circular(PlixRadius.small)),
-              contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-            ),
-          ),
-          const SizedBox(height: 20),
-
-          ElevatedButton(
-            onPressed: _selectedReason != null ? _submitReport : null,
-            style: ElevatedButton.styleFrom(
-              backgroundColor: px.primary,
-              foregroundColor: Colors.white,
-              padding: const EdgeInsets.symmetric(vertical: 14),
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(PlixRadius.full)),
-            ),
-            child: const Text('Submit report'),
-          ),
+          const SizedBox(height: PlixSpace.s6),
+          Center(child: PlixQuietButton(label: 'Done', color: px.surfaceContainer, onTap: () => context.pop())),
         ],
-      ),
+      );
+    }
+    return PlixSheetFrame(
+      title: 'Report this resource',
+      foot: [PlixSheetButton(label: 'Send report', onTap: _reason == null ? null : _send)],
+      children: [
+        for (final (label, helper) in _reasons)
+          PlixRadioRow<String>(
+            flush: true, // in line with the title and note field (Mikky, 2026-11-30)
+            label: label,
+            helper: helper,
+            value: label,
+            groupValue: _reason,
+            onChanged: (v) => setState(() => _reason = v),
+          ),
+        const SizedBox(height: PlixSpace.s4),
+        TextField(
+          controller: _note,
+          minLines: 2,
+          maxLines: 4,
+          decoration: const InputDecoration(labelText: 'Add a note (optional)'),
+        ),
+      ],
     );
   }
 }
