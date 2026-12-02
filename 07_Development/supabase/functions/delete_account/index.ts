@@ -1,10 +1,15 @@
-// delete_account · S63 (in the app) and W03 (web, a Play requirement).
+// delete_account · S63 (in the app) and W03 (web, a Play requirement; Apple 5.1.1(v)).
 // FR-ONB-09: members choose to remove their public resources or keep them
 // under "Deleted user". AC-ONB-09: private files purged within 24 h, removed
 // resources return "No longer available". AC-ONB-09b: the app then shows
-// Explore as a guest. STUB: interface + validation only.
-import { fail, notImplemented, preflight, readJson } from "../_shared/http.ts";
-import { getUser } from "../_shared/auth.ts";
+// Explore as a guest.
+//
+// Order: database first (svc_delete_account tombstones the profile and returns
+// the R2 keys), then R2, then the auth user. R2 failures are logged, never block
+// the deletion: the person asked to be gone. TODO: retry table for failed purges.
+import { fail, json, preflight, readJson } from "../_shared/http.ts";
+import { getUser, serviceClient } from "../_shared/auth.ts";
+import { r2Configured, r2Delete, r2ListKeys, R2_PREFIX } from "../_shared/r2.ts";
 import { v, validate } from "../_shared/validate.ts";
 
 export interface DeleteAccountRequest {
@@ -14,6 +19,8 @@ export interface DeleteAccountRequest {
 export interface DeleteAccountResponse {
   ok: boolean; // the app shows "Your account is deleted." then Explore as a guest
 }
+
+const strings = (x: unknown): string[] => (Array.isArray(x) ? x.filter((k): k is string => typeof k === "string" && k.length > 0) : []);
 
 Deno.serve(async (req) => {
   const early = preflight(req);
@@ -29,11 +36,49 @@ Deno.serve(async (req) => {
   });
   if (!checked.ok) return fail("bad_request", 400, checked.errors);
 
-  // TODO(step 2, feature F-account):
-  // 1. const { data } = await service.rpc("svc_delete_account", { p_profile: user.id, p_keep_public: public_resources === "keep" })
-  // 2. Storage purge: list + remove backups/{uid}/**, sends paths, and (if removed) resources + thumbs paths.
-  //    Anything that fails goes to a retry job so the 24 h promise holds (AC-ONB-09). Retry table not built yet.
-  // 3. service.auth.admin.deleteUser(user.id)
-  // The profile row stays as a tombstone (no Tag) so kept resources read "Deleted user".
-  return notImplemented("delete_account", checked.value);
+  const service = serviceClient();
+  const { data, error } = await service.rpc("svc_delete_account", {
+    p_profile: user.id,
+    p_keep_public: checked.value.public_resources === "keep",
+  });
+  if (error || !data?.ok) {
+    console.error("delete_account: svc_delete_account", error?.message);
+    return fail("internal", 500);
+  }
+
+  if (r2Configured()) {
+    // Published files are stored by hash, so another live resource can point at the same object. Only delete orphans.
+    const published = [...strings(data.resource_paths), ...strings(data.thumb_paths)];
+    let orphans: string[] = [];
+    if (published.length) {
+      const [{ data: pdfs }, { data: thumbs }] = await Promise.all([
+        service.from("resources").select("pdf_path").in("pdf_path", published).neq("status", "removed"),
+        service.from("resources").select("thumb_path").in("thumb_path", published).neq("status", "removed"),
+      ]);
+      const inUse = new Set<string>([
+        ...(pdfs ?? []).map((r: { pdf_path: string }) => r.pdf_path),
+        ...(thumbs ?? []).map((r: { thumb_path: string }) => r.thumb_path),
+      ]);
+      orphans = published.filter((k) => !inUse.has(k));
+    }
+    let folders: string[] = [];
+    try {
+      const prefix = `${user.id}/`;
+      const [backups, staging] = await Promise.all([r2ListKeys(R2_PREFIX.backups + prefix), r2ListKeys(R2_PREFIX.staging + prefix)]);
+      folders = [...backups, ...staging];
+    } catch (err) {
+      console.error("delete_account: list", err);
+    }
+    const keys = [...new Set([...orphans, ...strings(data.send_paths), ...folders])];
+    for (let i = 0; i < keys.length; i += 20) await Promise.all(keys.slice(i, i + 20).map(r2Delete));
+  } else {
+    console.error("delete_account: R2 not configured, files not purged for", user.id);
+  }
+
+  const { error: authError } = await service.auth.admin.deleteUser(user.id);
+  if (authError) {
+    console.error("delete_account: auth deleteUser", authError.message);
+    return fail("internal", 500);
+  }
+  return json({ ok: true } satisfies DeleteAccountResponse);
 });

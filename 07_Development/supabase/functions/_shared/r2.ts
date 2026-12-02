@@ -101,3 +101,25 @@ export async function r2Delete(key: string): Promise<void> {
     console.error(`r2Delete ${key}:`, err);
   }
 }
+
+/** Every key under a prefix (ListObjectsV2, paged). Used by delete_account to clear a member's folders. */
+export async function r2ListKeys(prefix: string): Promise<string[]> {
+  const keys: string[] = [];
+  let token: string | null = null;
+  do {
+    const url = new URL(ENDPOINT);
+    url.searchParams.set("list-type", "2");
+    url.searchParams.set("prefix", prefix);
+    if (token) url.searchParams.set("continuation-token", token);
+    const res = await aws.fetch(url.toString(), { method: "GET" });
+    const body = await res.text();
+    if (!res.ok) throw new Error(`r2: list ${prefix} failed with ${res.status}`);
+    for (const m of body.matchAll(/<Key>([^<]*)<\/Key>/g)) keys.push(decodeXml(m[1]));
+    const next = /<IsTruncated>true<\/IsTruncated>/.test(body) ? body.match(/<NextContinuationToken>([^<]*)<\/NextContinuationToken>/) : null;
+    token = next ? decodeXml(next[1]) : null;
+  } while (token);
+  return keys;
+}
+
+const decodeXml = (s: string) =>
+  s.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, "&");
