@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 
 import 'annotate/annotate.dart';
+import 'core/services/push_service.dart';
 import 'core/session.dart';
 import 'router/app_router.dart';
 import 'ui/ios_type_scale.dart';
@@ -20,7 +21,14 @@ class _PlixAppState extends State<PlixApp> {
   late final router = buildRouter(widget.session);
 
   @override
+  void initState() {
+    super.initState();
+    PushService.attachRouter((route) => router.go(route));
+  }
+
+  @override
   void dispose() {
+    PushService.detachRouter();
     router.dispose();
     super.dispose();
   }

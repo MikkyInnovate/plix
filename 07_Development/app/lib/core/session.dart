@@ -12,6 +12,7 @@ import 'services/doc_history.dart';
 import 'services/document_files.dart';
 import 'services/library_store.dart';
 import 'services/publish_fingerprint.dart';
+import 'services/push_service.dart';
 import 'services/send_service.dart';
 import 'services/trash.dart';
 import '../data/models/models.dart';
@@ -414,7 +415,17 @@ class AppSession extends ChangeNotifier {
               ActivityLog.add(ActivityKind.signedIn, 'Signed in${_tagHandle == null ? '' : ' as $_tagHandle'}', route: '/me', dedupeWithin: const Duration(minutes: 5), target: 'auth');
             }
             notifyListeners();
-            if (event == AuthChangeEvent.initialSession || event == AuthChangeEvent.signedIn) unawaited(refreshShared());
+            if (event == AuthChangeEvent.initialSession || event == AuthChangeEvent.signedIn) {
+              unawaited(refreshShared());
+              // Returning members who already have a Tag get prompted once on a fresh install
+              // (iOS shows the OS prompt only when status is notDetermined; never at guest launch).
+              // New members without a Tag yet are prompted right after Tag creation in S06.
+              if (_tagHandle != null && _tagHandle!.isNotEmpty) {
+                unawaited(PushService.requestAndRegister());
+              } else {
+                unawaited(PushService.syncTokenIfAuthorized());
+              }
+            }
           } else if (event == AuthChangeEvent.signedOut) {
             _signedIn = false;
             _sharedItems = [];
@@ -645,6 +656,9 @@ class AppSession extends ChangeNotifier {
     _signedIn = false;
     final prefs = await SharedPreferences.getInstance();
     await prefs.setBool('signed_in', false);
+    try {
+      await PushService.unregisterDevice();
+    } catch (_) {}
     try {
       await SupabaseConfig.client.auth.signOut();
     } catch (_) {}
