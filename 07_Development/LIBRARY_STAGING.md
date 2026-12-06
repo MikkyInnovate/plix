@@ -40,3 +40,12 @@ Every manifest has these columns: `r2_key, sha256, bytes, university, faculty, d
 6. Same-day takedown: removing a manifest row or setting `permission = 'revoked'` must hide the file.
 
 Keys: an R2 token scoped to `plix-library` (Object Read & Write) goes in the server `.env` only. Ask Mikky for it via the password manager, never WhatsApp.
+
+## 4. To import next (David, 2026-12-06)
+The live project already has 13,097 seed rows (counted 2026-12-01). The loader that made them isn't in the repo. Please use it again, or commit it, for the rows that aren't in `resources` yet.
+
+- **New since the last load:** 814 OAU Part 1 files pulled on 2026-12-06. In `09_Launch/Seed_Library/oau_sources/drives_manifest.csv` they're the rows whose `source_name` ends in `Part 1 Drive` (Microbiology, Zoology, Linguistics, Nursing and Medical Rehabilitation, Architecture, College of Health Sciences, Dramatic Arts). All are 100 level and already in R2 at their `r2_key`.
+- **To find every missing row:** any manifest `r2_key` (all `*_sources/*manifest.csv`) that doesn't match a `resources.pdf_path`. Several earlier pulls may not be loaded yet either (OAU Nursing, Political Science, the 100 Level science and STE Drives, the UNILAG Finance Drives).
+- **Same rules as before:** one seed publisher; `pdf_path` = the R2 key; status live and `permission` granted for everything except `textbooks`, which stay pending. Please use the manifest `sha256` (the real file hash) rather than a hash of the path.
+- **Not PDFs:** pptx, docx, jpg and mp4 open on iOS only until the Office→PDF plan runs (`09_Launch/Seed_Library/OFFICE_TO_PDF_PLAN.md`).
+- **Please commit the loader** (e.g. `07_Development/supabase/scripts/load_seed.*`) so the next pull can be loaded without waiting on anyone.
