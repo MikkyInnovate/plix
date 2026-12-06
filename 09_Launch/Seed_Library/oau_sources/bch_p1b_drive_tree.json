@@ -1,0 +1,1127 @@
+[
+{
+"path": "2019/2020",
+"kind": "folder",
+"id": "1KmYNBL646RR752TIZRsKQxYDm4rjkus0"
+},
+{
+"path": "2021/2022",
+"kind": "folder",
+"id": "1KzezYViaa2OyyPlupaNauK_qoeknpK5-"
+},
+{
+"path": "2019/2020 / First Semester",
+"kind": "folder",
+"id": "1--OBX4hHt7iEU4W-NFmO-A5PS7mH4ERj"
+},
+{
+"path": "2019/2020 / Second Semester",
+"kind": "folder",
+"id": "1-BUTfxbdIOhGENXbkwWuJdNnjLe7esDy"
+},
+{
+"path": "2021/2022 / First Semester",
+"kind": "folder",
+"id": "1L1nFK-Azl3fOluoF0aAfhz2LzMG9f2_s"
+},
+{
+"path": "2021/2022 / Second Semester",
+"kind": "folder",
+"id": "1L6_gMKNEIx1VRYN1ozCKp8XiZdAWOhp2"
+},
+{
+"path": "2019/2020 / First Semester / CHM 101",
+"kind": "folder",
+"id": "1g7tWGvSNrbCW0qCDr8sTnwV7jJfr6wKj"
+},
+{
+"path": "2019/2020 / First Semester / MTH 101",
+"kind": "folder",
+"id": "1q1WxGBQx1VYSZrjeb56ZRWiuoGPaAWka"
+},
+{
+"path": "2019/2020 / First Semester / PHY 105",
+"kind": "folder",
+"id": "1-9rrq-0apH4YZt6o-YiN3Vksu4lAyZju"
+},
+{
+"path": "2019/2020 / First Semester / ZOO 101",
+"kind": "folder",
+"id": "1snDOdDTWONBww4oP95hAP9O-ChufcuI_"
+},
+{
+"path": "2019/2020 / Second Semester / CHM 102",
+"kind": "folder",
+"id": "1JPytC0RMUy1sJDoQtEfDQeyMF2104ozu"
+},
+{
+"path": "2019/2020 / Second Semester / PHY 106",
+"kind": "folder",
+"id": "1QXli9cF_fAfSScD6MUQI852ul-Z0emvB"
+},
+{
+"path": "2019/2020 / Second Semester / Z00 102",
+"kind": "folder",
+"id": "1fS5T4m_TILx0XlaPFl0Ff8rY_yLxETI9"
+},
+{
+"path": "2021/2022 / Second Semester / CHM 102",
+"kind": "folder",
+"id": "1LYZ1uv0RXojUgja69o8adaNCljvMza6R"
+},
+{
+"path": "2021/2022 / Second Semester / MTH 102",
+"kind": "folder",
+"id": "1LUo3WAs1-iHhky1kEq0O1luNfZbSRO8S"
+},
+{
+"path": "2021/2022 / Second Semester / PHY 106",
+"kind": "folder",
+"id": "1L_Ui8vB1hvscIY6GykE8WJ_liZnnGjtr"
+},
+{
+"path": "2021/2022 / Second Semester / ZOO 102",
+"kind": "folder",
+"id": "1LhbEVledN-jP2Eg3LIBWjr2zaEjqra1t"
+},
+{
+"path": "2019/2020 / First Semester / CHM 101 / Abass chemistry.pdf",
+"kind": "file",
+"id": "1nwN5bIUBhfWqHTVBhOvbhrkK75hghlYc"
+},
+{
+"path": "2019/2020 / First Semester / CHM 101 / Atomic Theory and Nature of Atoms Lecture II.pdf",
+"kind": "file",
+"id": "1o_391QGPQ5JoE3h7nMiVXLLi_HsSiZom"
+},
+{
+"path": "2019/2020 / First Semester / CHM 101 / Atomic Theory and Nature of Atoms Lecture IV.pdf",
+"kind": "file",
+"id": "1mRMMMyLqdZJXwvEufVRtem_2a68F_rzg"
+},
+{
+"path": "2019/2020 / First Semester / CHM 101 / ATOMIC THEORY AND NATURE OF ATOMS- Lecture 1.pdf",
+"kind": "file",
+"id": "1pjmmgFPlaWi5FNJh3OnFvpKKbFVv2fmp"
+},
+{
+"path": "2019/2020 / First Semester / CHM 101 / Atomic Theory Lecture 1 Audio.mp4",
+"kind": "file",
+"id": "1n49vJUlcEjHZNs6nCqXTNFub09HUzcUj"
+},
+{
+"path": "2019/2020 / First Semester / CHM 101 / Atomic Theory lecture III continued.mp3",
+"kind": "file",
+"id": "1mn8OlY_wsM4Xk_yUYst7X5jn7UOzpNZK"
+},
+{
+"path": "2019/2020 / First Semester / CHM 101 / Atomic Theory Lecture III.mp3",
+"kind": "file",
+"id": "1n-44xp8vbyMODuHYyEPM8CCu318lXBU4"
+},
+{
+"path": "2019/2020 / First Semester / CHM 101 / Atomic Theory Lecture IV.mp3",
+"kind": "file",
+"id": "1o-4YES8rJzQ0K-Rwv5QD9v_cZSU9rQzK"
+},
+{
+"path": "2019/2020 / First Semester / CHM 101 / Atomic Theory LectureII_01.mp3",
+"kind": "file",
+"id": "1mxdrFYkoT6jOjtY5BhTamoDUCLNaL4WM"
+},
+{
+"path": "2019/2020 / First Semester / CHM 101 / Atomic theory Scrodnurrwwwqepi.pdf",
+"kind": "file",
+"id": "1pDRtaUxzvvtSA-HQEJWFvX37tbEYsqT5"
+},
+{
+"path": "2019/2020 / First Semester / CHM 101 / CHEMICAL EQUILIBRIA OUTLINES.pdf",
+"kind": "file",
+"id": "1ot4UAaf0YhniVLig_HO1OrnMcSt0ki3W"
+},
+{
+"path": "2019/2020 / First Semester / CHM 101 / CHEMICAL EQUILIBRIA.pdf",
+"kind": "file",
+"id": "1nkJ-jKJC2f57mJPlav56ZPM0HMYr9J_W"
+},
+{
+"path": "2019/2020 / First Semester / CHM 101 / CHM 101 Ass.pdf",
+"kind": "file",
+"id": "1mf9pTV1DHGoajMeqWbnT9ssMX7e4e0aI"
+},
+{
+"path": "2019/2020 / First Semester / CHM 101 / Chm 101 Assignment.pdf",
+"kind": "file",
+"id": "1osBAlYQr8e6t8sbOUf8OPoEWjfbBCDpr"
+},
+{
+"path": "2019/2020 / First Semester / CHM 101 / Chm 101 Matter.pdf",
+"kind": "file",
+"id": "1p84t35WgXo8TaD2PC292FE4aYQnhTTbr"
+},
+{
+"path": "2019/2020 / First Semester / CHM 101 / chm 101 thermochemistry Assignment.pdf",
+"kind": "file",
+"id": "1piLHyxYTD7-9CDJOB_rUuzWyZIfnMn5d"
+},
+{
+"path": "2019/2020 / First Semester / CHM 101 / CHM outline Internal memo.pdf",
+"kind": "file",
+"id": "1p5Z-VkVj7PJufmnjh-t_SCmB-plnI9IH"
+},
+{
+"path": "2019/2020 / First Semester / CHM 101 / CHM101 NOTE 16'17 set.pdf",
+"kind": "file",
+"id": "1og28UvSHmvM0TO5Zfagugr9uDnORWBvp"
+},
+{
+"path": "2019/2020 / First Semester / CHM 101 / CHM101 NOTE...pdf",
+"kind": "file",
+"id": "1muZ44hsJBTTG1b2CeVBRQGepgrhq8N3T"
+},
+{
+"path": "2019/2020 / First Semester / CHM 101 / Course Outline.pdf",
+"kind": "file",
+"id": "1peNdjNXJNDzrKEOpUt-VxqiVgEYHhX4P"
+},
+{
+"path": "2019/2020 / First Semester / CHM 101 / EF AND MF.pdf",
+"kind": "file",
+"id": "1pQheZO8AgQQcOsXs_zafOGhYOo4-a_NQ"
+},
+{
+"path": "2019/2020 / First Semester / CHM 101 / EQUILIBRIUM CONSTANT (1).pdf",
+"kind": "file",
+"id": "1p9WJ-QRNrkpw5d2mqPbVF3qB90Jq0eBP"
+},
+{
+"path": "2019/2020 / First Semester / CHM 101 / EQUILIBRIUM CONSTANT 2.pdf",
+"kind": "file",
+"id": "1ohOYXPsC0eXPAfaiHY9-8P1fz-XawkVs"
+},
+{
+"path": "2019/2020 / First Semester / CHM 101 / Equilibrium Constant in terms of Partial Pressure (1).pdf",
+"kind": "file",
+"id": "1owcAzDZJLfg1_A3u2RX9PGq3nB6EThpZ"
+},
+{
+"path": "2019/2020 / First Semester / CHM 101 / Equilibrium Constant in terms of Partial Pressure.pdf",
+"kind": "file",
+"id": "1oyGQQWBIKludHVvU3HkPp0spm6KgK1Du"
+},
+{
+"path": "2019/2020 / First Semester / CHM 101 / FACTORS AFFECTING EQUILIBRIUM POSITION.pdf",
+"kind": "file",
+"id": "1pA4yNZMow-oWnjC7aAVYekvonln7mA6W"
+},
+{
+"path": "2019/2020 / First Semester / CHM 101 / Further Exercise on EF and EF.pptx",
+"kind": "file",
+"id": "1p40Hf3v0td_IBztFY3oTSNtGSCGGV8s0"
+},
+{
+"path": "2019/2020 / First Semester / CHM 101 / Introductory Chemistry.pdf",
+"kind": "file",
+"id": "1o_Ts0hNEg7-0dKNg2ou_fr-3p6H8Is7Q"
+},
+{
+"path": "2019/2020 / First Semester / CHM 101 / INTRODUCTORY CHEMISTTRY I Power Point.pptx",
+"kind": "file",
+"id": "1o1GZ1XJfTj19UBOV7KLJIsXJWA9FU9NZ"
+},
+{
+"path": "2019/2020 / First Semester / CHM 101 / PRACTISE QUESTIONS.ppt",
+"kind": "file",
+"id": "1o_GQ_MJlhgSsZt8SIVcsHJ5Ck3zNfZK2"
+},
+{
+"path": "2019/2020 / First Semester / CHM 101 / PRACTISE QUESTIONS.pptx",
+"kind": "file",
+"id": "1nOfVsN4LWGbDzAfdlmdHwpsF4UAbNif5"
+},
+{
+"path": "2019/2020 / First Semester / CHM 101 / PROBLEMS ON EQUILIBRIUM INVOLVING PARTIAL PRESSURES.pdf",
+"kind": "file",
+"id": "1ocsbkr8hXQyHHXuw43ZJ0wrEugg7lHNo"
+},
+{
+"path": "2019/2020 / First Semester / CHM 101 / STOICHIOMETRY - Reactions.pdf",
+"kind": "file",
+"id": "1mfztb4oyQN_4CiJveruGZd-HKS4HDAbj"
+},
+{
+"path": "2019/2020 / First Semester / CHM 101 / Stoichiometry 2.pdf",
+"kind": "file",
+"id": "1oLQXCyjFTft7UuPFz19Mt_QY3ttXYzLk"
+},
+{
+"path": "2019/2020 / First Semester / CHM 101 / Stoichiometry 21.pdf",
+"kind": "file",
+"id": "1pJgXEi7txu37aK6GpDTZFxJysdK1e5kd"
+},
+{
+"path": "2019/2020 / First Semester / CHM 101 / Stoichiometry 3.pdf",
+"kind": "file",
+"id": "1nu73nxEWHwYFAz_1EkQ58-p-ioeLVgbf"
+},
+{
+"path": "2019/2020 / First Semester / CHM 101 / Stoichiometry 4.pdf",
+"kind": "file",
+"id": "1nb4Cv2xO8mS5Te5UyKk22wBTSCZkUDAE"
+},
+{
+"path": "2019/2020 / First Semester / CHM 101 / Stoichiometry 5.pdf",
+"kind": "file",
+"id": "1mn4in1QAZjIgBF32MpWhYJ5gEROoCM15"
+},
+{
+"path": "2019/2020 / First Semester / CHM 101 / Stoichiometry 6.pdf",
+"kind": "file",
+"id": "1pJZkozCNuJQEXBxfyIMQ_Am_tn7VU7k-"
+},
+{
+"path": "2019/2020 / First Semester / CHM 101 / Stoichiometry 7.pdf",
+"kind": "file",
+"id": "1p8rlh_jT2EVgpntuyaTFEhdzFxxCBlU8"
+},
+{
+"path": "2019/2020 / First Semester / CHM 101 / Stoichiometry Cont'd (3).pptx",
+"kind": "file",
+"id": "1okV7cCBhozyjyud3WTcUU4SAxr75z1W8"
+},
+{
+"path": "2019/2020 / First Semester / CHM 101 / Stoichiometry Cont'd (4).pptx",
+"kind": "file",
+"id": "1pPF5uGnIQaTtpmn8HjjtGuLc7cuc8Ouc"
+},
+{
+"path": "2019/2020 / First Semester / CHM 101 / Stoichiometry cont'd (5).ppt",
+"kind": "file",
+"id": "1o10__agUiAjBIO3x2mhcbnzdzo9XKxKP"
+},
+{
+"path": "2019/2020 / First Semester / CHM 101 / Stoichiometry cont'd (6).pptx",
+"kind": "file",
+"id": "1mfKQW3ntTsL-KRkz884pcf4XB3fGU4Cg"
+},
+{
+"path": "2019/2020 / First Semester / CHM 101 / Stoichiometry cont'd (7).pptx",
+"kind": "file",
+"id": "1pTa4psgoPT8QEy313VyDtSUuxB2O2AqA"
+},
+{
+"path": "2019/2020 / First Semester / CHM 101 / Stoichiometry Contd (1).pptx",
+"kind": "file",
+"id": "1nDKXadM5DHe6hoBGMqODfKHMh23N0W4G"
+},
+{
+"path": "2019/2020 / First Semester / CHM 101 / Stoichiometry Contd (2).ppt",
+"kind": "file",
+"id": "1pKhI5kFU_mSPKKhlAMG92edOmMac22Hd"
+},
+{
+"path": "2019/2020 / First Semester / CHM 101 / Stoichiometry.pdf",
+"kind": "file",
+"id": "1oZfjdBnJExkZwjhFwQGF9yHUUvkJ0Kjn"
+},
+{
+"path": "2019/2020 / First Semester / CHM 101 / STOICHIOMETRY.pptx",
+"kind": "file",
+"id": "1okMV9hdrCLwTwTw6TyxjQ0o-RuFOcbZF"
+},
+{
+"path": "2019/2020 / First Semester / CHM 101 / Thermochemistry 1 (intermolecular forces).pdf",
+"kind": "file",
+"id": "1nUbFM-CnKu8snBAWJzRDYBkdDGuH3yYi"
+},
+{
+"path": "2019/2020 / First Semester / MTH 101 / Binomial Expansion with Negative Power _ Expanding (a + bx)^n when n is negative.mp4",
+"kind": "file",
+"id": "1rQOlyaa6GZdptT8wpbT0GdxJfL5vvdh7"
+},
+{
+"path": "2019/2020 / First Semester / MTH 101 / binomial Theorem.pdf",
+"kind": "file",
+"id": "1rcnhd7tXwbPrXHcC6JgzIPTiHPNQY-TZ"
+},
+{
+"path": "2019/2020 / First Semester / MTH 101 / Examination centre for MTH 101 Exam.pdf",
+"kind": "file",
+"id": "1s-NWNEPgkZ4KSmTDMqfi924z_ZR5J7kX"
+},
+{
+"path": "2019/2020 / First Semester / MTH 101 / Expanding (a+ bx)^n when n is negative using the binomial theorem.mp4",
+"kind": "file",
+"id": "1rfNTx8HXbJ1fpeiowXPhLvoUhAuN_yra"
+},
+{
+"path": "2019/2020 / First Semester / MTH 101 / Linear Dependency.pdf",
+"kind": "file",
+"id": "1r2lpz7u-Qr6If08YTqlA54jLkQxjTqrD"
+},
+{
+"path": "2019/2020 / First Semester / MTH 101 / Mathematical Induction.pdf",
+"kind": "file",
+"id": "1q9kaCP35-4nkxwA8XX3fOA-L8zSBjJWJ"
+},
+{
+"path": "2019/2020 / First Semester / MTH 101 / Matrices 4.mp4",
+"kind": "file",
+"id": "1qcBTfdZO0aH7iYCFZ-l88kni_HZSuBF4"
+},
+{
+"path": "2019/2020 / First Semester / MTH 101 / mc-ty-sigma-2009-1.pdf",
+"kind": "file",
+"id": "1q7Sffp3JEKFvpFqV0VW66iwDLwEELTcs"
+},
+{
+"path": "2019/2020 / First Semester / MTH 101 / mth 101 Complex Ass.pdf",
+"kind": "file",
+"id": "1sBT2r8uASepAHhl_MHgOmj4Pc1HXo-sN"
+},
+{
+"path": "2019/2020 / First Semester / MTH 101 / mth 101 Complex Numbers 2.pdf",
+"kind": "file",
+"id": "1s6FMkcZ-o-3UoXW9LUp4Xh7aVFUS1R4O"
+},
+{
+"path": "2019/2020 / First Semester / MTH 101 / mth 101 Complex Numbers 3.pdf",
+"kind": "file",
+"id": "1q7XTL97W6GYYyO11fEDpzU2ukqAcTC-7"
+},
+{
+"path": "2019/2020 / First Semester / MTH 101 / Mth 101 Complex Numbers.pdf",
+"kind": "file",
+"id": "1rsK5eYaRcD0_I7RzxOT3O1VBC1XGa65K"
+},
+{
+"path": "2019/2020 / First Semester / MTH 101 / mth 101 cont after Inequalities.pdf",
+"kind": "file",
+"id": "1rb6k7i488xRltjE9K5ZP1t4hiyr5h-13"
+},
+{
+"path": "2019/2020 / First Semester / MTH 101 / mth 101 Equations in two variables.pdf",
+"kind": "file",
+"id": "1qe8st9HFkuFD1Ig4cTwa3dzCe1baHz6w"
+},
+{
+"path": "2019/2020 / First Semester / MTH 101 / mth 101 Factor Theorems for Symetric Polynomials",
+"kind": "file",
+"id": "1r17Sr4xFR14WmTYffgsGcKjRGOJE4w5l"
+},
+{
+"path": "2019/2020 / First Semester / MTH 101 / mth 101 Indices and logarithm.pdf",
+"kind": "file",
+"id": "1rdBsioLmS1pMFRoVCMs4bW5MfB5Fp_7U"
+},
+{
+"path": "2019/2020 / First Semester / MTH 101 / mth 101 Inequality.pdf",
+"kind": "file",
+"id": "1scpUn56iZcro-_-y4uAKL--pljNiiUWR"
+},
+{
+"path": "2019/2020 / First Semester / MTH 101 / Mth 101 Operations with real numbers (5 mins test).pdf",
+"kind": "file",
+"id": "1qWpW1su3hEjRSDnLAoz8UwECvN0oOcKX"
+},
+{
+"path": "2019/2020 / First Semester / MTH 101 / MTH 101 Operations with real numbers.pdf",
+"kind": "file",
+"id": "1qa8xRe1Jk2dN4XQQWN4OzulCwSGexvBN"
+},
+{
+"path": "2019/2020 / First Semester / MTH 101 / Mth 101 Partial fractiion.pdf",
+"kind": "file",
+"id": "1qesANDF393ux8r-72MXOE1TmGE9yRrqK"
+},
+{
+"path": "2019/2020 / First Semester / MTH 101 / mth 101 Polynomials 1 variable.pdf",
+"kind": "file",
+"id": "1rhzjY2xITWuAroyY4WPd3UrSE-Zo_Vtn"
+},
+{
+"path": "2019/2020 / First Semester / MTH 101 / mth 101 polynomials and Irrational numbers in one variable.pdf",
+"kind": "file",
+"id": "1rqmLI52fM3UCf35juttQzw6hwESKZTsr"
+},
+{
+"path": "2019/2020 / First Semester / MTH 101 / Mth 101 Quadratic equation 2.pdf",
+"kind": "file",
+"id": "1slHGBTEV2lGhv0SkiV39fChhFQlbuGYy"
+},
+{
+"path": "2019/2020 / First Semester / MTH 101 / Mth 101 quadratic equation 3.pdf",
+"kind": "file",
+"id": "1rOjmtmc3Bxibm7iyFoy3l-W4mKdLbiDn"
+},
+{
+"path": "2019/2020 / First Semester / MTH 101 / mth 101 quadrtic question.pdf",
+"kind": "file",
+"id": "1sLmSfo-a2Rphd_TsiCr8E5VTAJtc4ICV"
+},
+{
+"path": "2019/2020 / First Semester / MTH 101 / mth 101 Remainder and Factor theorem.pdf",
+"kind": "file",
+"id": "1sYkkeyIJkCdJy8w7eIrA2jjEJ9yT61ny"
+},
+{
+"path": "2019/2020 / First Semester / MTH 101 / mth 101 result.pdf",
+"kind": "file",
+"id": "1rDB1DoOX0CNmbv9DW5ckwjLNr4cHd5oW"
+},
+{
+"path": "2019/2020 / First Semester / MTH 101 / mth 101 set theory 1.pdf",
+"kind": "file",
+"id": "1qF8IX7FL0d9p5ld0mhmgCdelVmPctsLp"
+},
+{
+"path": "2019/2020 / First Semester / MTH 101 / mth 101 set theory 2.pdf",
+"kind": "file",
+"id": "1rMaYOfv-nB21CGtPI-fdbycViaOtklhR"
+},
+{
+"path": "2019/2020 / First Semester / MTH 101 / Mth 101 set theory 3.pdf",
+"kind": "file",
+"id": "1qClE0GTAcVudf-WzXQTAUtfHAo3HmWfN"
+},
+{
+"path": "2019/2020 / First Semester / MTH 101 / mth 101 Solution to Set module 1.pdf",
+"kind": "file",
+"id": "1qLyv9poT5cZjla8wdyJOcyqwi6rJldVs"
+},
+{
+"path": "2019/2020 / First Semester / MTH 101 / mth 101 surd.pdf",
+"kind": "file",
+"id": "1sVQxIUshkcVYYS7y-X9JeGz5zg5OEMGe"
+},
+{
+"path": "2019/2020 / First Semester / MTH 101 / P&C.pdf",
+"kind": "file",
+"id": "1qN0t9akmKSMIBXI2PJDYfP9jp46kcIdZ"
+},
+{
+"path": "2019/2020 / First Semester / MTH 101 / Question 8 (1).pdf",
+"kind": "file",
+"id": "1rUz5pvkDwc9Odgavef3loOqGyvb340N_"
+},
+{
+"path": "2019/2020 / First Semester / MTH 101 / Question 8.pdf",
+"kind": "file",
+"id": "1sO2BC1Av0qYjoP5W6ft9wfBMTvv9PSfX"
+},
+{
+"path": "2019/2020 / First Semester / MTH 101 / S and S 2.pdf",
+"kind": "file",
+"id": "1sVDdXQGrf_x31oDAJcxzSxONF1O62zlQ"
+},
+{
+"path": "2019/2020 / First Semester / MTH 101 / S and S 3.pdf",
+"kind": "file",
+"id": "1rfFQVHCuaYn4lo84CFFVcDZ8T65Y-nB_"
+},
+{
+"path": "2019/2020 / First Semester / MTH 101 / S and S.pdf",
+"kind": "file",
+"id": "1qG-0mk8Nt75IMbs6qWf1SAfp7GluqBxR"
+},
+{
+"path": "2019/2020 / First Semester / MTH 101 / Sigma Notation and Summation Notation.mp4",
+"kind": "file",
+"id": "1riD1tZEZ8k500CsABuo05suI_1pnTUJX"
+},
+{
+"path": "2019/2020 / First Semester / MTH 101 / System of linear Equations.pdf",
+"kind": "file",
+"id": "1rhNqGkUyLuuqzd5v-tTl0OIrCBtjKprT"
+},
+{
+"path": "2019/2020 / First Semester / MTH 101 / videoplayback (6).mp4",
+"kind": "file",
+"id": "1qdvztbBvnLK_k4CZS9Ny0oNCSaP1sXxy"
+},
+{
+"path": "2019/2020 / First Semester / PHY 105 / Module 2a.pdf",
+"kind": "file",
+"id": "1-X1IX5q-Jm9bMqi7WDFlEYIqXRrZ7s1H"
+},
+{
+"path": "2019/2020 / First Semester / PHY 105 / Module 2b.pdf",
+"kind": "file",
+"id": "1-bNJOlkToKTY_9tv4BvgTV62oJIhb8Tw"
+},
+{
+"path": "2019/2020 / First Semester / PHY 105 / Module 2c.pdf",
+"kind": "file",
+"id": "1-jkI9BiUN0wLhzpp1xFKrK6TNGBPtwX3"
+},
+{
+"path": "2019/2020 / First Semester / PHY 105 / PHY105_2021_2022_lecture01.pdf",
+"kind": "file",
+"id": "1-HR-O310zgXlAs2UEFiMb3_x-E1a75ZG"
+},
+{
+"path": "2019/2020 / First Semester / PHY 105 / PHY105_2021_2022_lecture02.pdf",
+"kind": "file",
+"id": "1-OBbAVm3a_CABnNwbiheRkGibJljD4ZS"
+},
+{
+"path": "2019/2020 / First Semester / PHY 105 / PHY105_2021_2022_lecture03.pdf",
+"kind": "file",
+"id": "1-SLzQTKZCl4veFCIR4jWavC3Q8xVwR1s"
+},
+{
+"path": "2019/2020 / First Semester / PHY 105 / PHY105_2021_2022_lecture04.pdf",
+"kind": "file",
+"id": "1-VFc0j68j_SYaS7Iwbalt_mFtWXULVnN"
+},
+{
+"path": "2019/2020 / First Semester / ZOO 101 / Aquatic Mandibulates.docx",
+"kind": "file",
+"id": "11EIe8AoxZ8iNoPvmcDx9dsSZuv4gWi1c"
+},
+{
+"path": "2019/2020 / First Semester / ZOO 101 / Aquatic Mandibulates.pdf",
+"kind": "file",
+"id": "11-3shmcxe58ZGqNS5o7IOIBsF-uIKcY0"
+},
+{
+"path": "2019/2020 / First Semester / ZOO 101 / Diagrams of Blastocoelomate.pdf",
+"kind": "file",
+"id": "10dOwy2O6S0SmPCkqLXe9EOqmzau0bLgP"
+},
+{
+"path": "2019/2020 / First Semester / ZOO 101 / Module 1 - Animal complexity.pdf",
+"kind": "file",
+"id": "10zHn59wLz9IfoAEGMo3NfeJCzbAA4NtI"
+},
+{
+"path": "2019/2020 / First Semester / ZOO 101 / Module 1 - Animal complexity.pdf",
+"kind": "file",
+"id": "10aPQLjVof6cOug1vsZLC146DBJO9SNq-"
+},
+{
+"path": "2019/2020 / First Semester / ZOO 101 / Module 2 -Embryology, Animal classification and diversity.pdf",
+"kind": "file",
+"id": "10lOYOBpxJNxO7piLmymUzVgo7aHb0AS1"
+},
+{
+"path": "2019/2020 / First Semester / ZOO 101 / Module 3 -  Blastocoelomate Anmimals I (Pseudocoelomate).pdf",
+"kind": "file",
+"id": "10dbAzejw2E-YGhiz_ZaACKclnl-tYggz"
+},
+{
+"path": "2019/2020 / First Semester / ZOO 101 / Module 4 -  Eucoelomates Diagrams.pdf",
+"kind": "file",
+"id": "10r_G9Zy_6V8x1dqH2jtkJzEtrXiBz-Oj"
+},
+{
+"path": "2019/2020 / First Semester / ZOO 101 / PHYLUM CHORDATA 2.pdf",
+"kind": "file",
+"id": "10ToVcKM-r4lVK2SUR29YFc8yrfOZ5XB-"
+},
+{
+"path": "2019/2020 / First Semester / ZOO 101 / PHYLUM CHORDATA 3.pdf",
+"kind": "file",
+"id": "10LAdbRPR4UAHfJP9BliZbpkJI-JuHR0s"
+},
+{
+"path": "2019/2020 / First Semester / ZOO 101 / PHYLUM CHORDATA_UROCHORDATES AND CEPHALOCHORDATES.pdf",
+"kind": "file",
+"id": "10QaYXmA2pNbW5Mwk1_16jktjhFR83SNQ"
+},
+{
+"path": "2019/2020 / First Semester / ZOO 101 / PHYLUM ECHINODERMATA.pdf",
+"kind": "file",
+"id": "10QGWszfuiaaJu_tzNY9-PnhqI_RMV6B3"
+},
+{
+"path": "2019/2020 / First Semester / ZOO 101 / ZOO 101 MERGED.pdf",
+"kind": "file",
+"id": "10GyfUGQe_sgZo1ROZ75GJBqXppCuQ5uq"
+},
+{
+"path": "2019/2020 / First Semester / ZOO 101 / ZOO 101 Past Questions.pdf",
+"kind": "file",
+"id": "101LxBxTG6bFuC6WZrqQSaXO4LI8FqJN-"
+},
+{
+"path": "2019/2020 / First Semester / ZOO 101 / ZOO 101-1.pdf",
+"kind": "file",
+"id": "105c9Q5BGr4u9zVYAjEP2sTbbCS7La1DT"
+},
+{
+"path": "2019/2020 / First Semester / ZOO 101 / ZOO CHORDATA HIERARCHY PDF 2.pdf",
+"kind": "file",
+"id": "103IQiaRPghl8xoILCOo37EAHe1p5ZdOz"
+},
+{
+"path": "2019/2020 / First Semester / ZOO 101 / zoo mock.docx",
+"kind": "file",
+"id": "1-VN1hAzPaTzIGTqSsuPXH10tj9zuEumS"
+},
+{
+"path": "2019/2020 / First Semester / ZOO 101 / ZOO NOTES.docx",
+"kind": "file",
+"id": "1-SZbfdeGueYRDrZGq0icyRNsiRU-5lM3"
+},
+{
+"path": "2019/2020 / First Semester / ZOO 101 / Zoo101 note....pdf",
+"kind": "file",
+"id": "1-eRCKHvl_jpbsSB4Uro3PCw_fXHendT0"
+},
+{
+"path": "2019/2020 / First Semester / ZOO 101 / ZOO101 TEST ANS TEA.pdf",
+"kind": "file",
+"id": "1-L_I5WJCf6E6Rd0rXBpnT7d--6yqC188"
+},
+{
+"path": "2019/2020 / First Semester / ZOO 101 / ZOO101 TEST TEA.pdf",
+"kind": "file",
+"id": "1-D5e6_93ms0iiaUHcHRKFMHpx8Og98fr"
+},
+{
+"path": "2019/2020 / Second Semester / CHM 102 / Alcohol note.pptx",
+"kind": "file",
+"id": "1bmtif3FHN_cQrW4SdlvgRByRRz4MjZEO"
+},
+{
+"path": "2019/2020 / Second Semester / CHM 102 / Aldehydes & Ketones.pdf",
+"kind": "file",
+"id": "1boB3j1Fogd6PiYcnRxxCA0TWd604L-Lt"
+},
+{
+"path": "2019/2020 / Second Semester / CHM 102 / Amines.pdf",
+"kind": "file",
+"id": "1bswUiQRFLH-mUQRtM5onWMJxqFUrHDXS"
+},
+{
+"path": "2019/2020 / Second Semester / CHM 102 / AUDIO --CLASS QUESTION-ANSWER.pdf",
+"kind": "file",
+"id": "1cB6O7rY7A6IlnDXJx-pDIeJCL8yaJCNZ"
+},
+{
+"path": "2019/2020 / Second Semester / CHM 102 / AUDIO --MODULE 8 -HYBRIDIZATION (1).pdf",
+"kind": "file",
+"id": "1cKcD1xQV9OXzpTQqvXwBAaUgbNc1vP7q"
+},
+{
+"path": "2019/2020 / Second Semester / CHM 102 / AUDIO -CHEMICAL BONDING-- .pdf 2.pdf",
+"kind": "file",
+"id": "1dJqD-Xw17QKH0gs3lauIdstxv0F488Ob"
+},
+{
+"path": "2019/2020 / Second Semester / CHM 102 / AUDIO -CHEMICAL BONDING-- .pdf 2.pdf",
+"kind": "file",
+"id": "1cMLLcvSpklfYel97-sZZAMD-BybyWREN"
+},
+{
+"path": "2019/2020 / Second Semester / CHM 102 / AUDIO -CHEMICAL BONDING--1.pdf",
+"kind": "file",
+"id": "1ccTw2i3_dIAljKlAsac0VUq8HuilE68r"
+},
+{
+"path": "2019/2020 / Second Semester / CHM 102 / AUDIO -CHM 102--MODULE 1 --QUALITATIVE ANALYSIS (1).pdf",
+"kind": "file",
+"id": "1cf7AadhbQqmyMv0x6uUN-ta0_Me3-kz5"
+},
+{
+"path": "2019/2020 / Second Semester / CHM 102 / AUDIO -CHM 102--MODULE 1 --QUALITATIVE ANALYSIS.pdf",
+"kind": "file",
+"id": "1cfEcJp22KosFPjd8M4lhr9yduR2mxod4"
+},
+{
+"path": "2019/2020 / Second Semester / CHM 102 / AUDIO -CHM 102--MODULE 1 --QUALITATIVE ANALYSIS.pptx",
+"kind": "file",
+"id": "1cjv4pItpYlIpP_IL1Sw9o-5_6I7Cg804"
+},
+{
+"path": "2019/2020 / Second Semester / CHM 102 / AUDIO -MODULE 2 -CHEMICAL BONDING- 2.pdf",
+"kind": "file",
+"id": "1cn9FgJxPdYsLREvOoW5GAmZMstYpn90Z"
+},
+{
+"path": "2019/2020 / Second Semester / CHM 102 / AUDIO -MODULE 3 -CHEMICAL BONDING- 3.pdf",
+"kind": "file",
+"id": "1cpIdrbaYNZLgqxaVDcPqnefyrVF9pZaL"
+},
+{
+"path": "2019/2020 / Second Semester / CHM 102 / AUDIO -MODULE 3 -CHEMICAL BONDING- 3.pptx",
+"kind": "file",
+"id": "1d3a5gZ1w7P_2uk-p3IwrTJxu9Zzt1nbH"
+},
+{
+"path": "2019/2020 / Second Semester / CHM 102 / AUDIO -MODULE 4--CHEMICAL BONDING - EXCEPTIONS TO OCTET RULE-RESONANCE.pdf",
+"kind": "file",
+"id": "1d43FRFQcBgl9pXb_PhOYCP4b_iMUhoNc"
+},
+{
+"path": "2019/2020 / Second Semester / CHM 102 / AUDIO -MODULE 5 -VALENCE BOND THEORY, VSEPR THEORY.pdf",
+"kind": "file",
+"id": "1d7oS8Oc5bfNJjksceKcajVsPtpDgrn7k"
+},
+{
+"path": "2019/2020 / Second Semester / CHM 102 / AUDIO -MODULE 5B--CHEMICAL BONDING --THE VALENCE BOND THEAORY--2.pdf",
+"kind": "file",
+"id": "1d7qExO4QUVLKIpuRctUMd_X6tyr2mphB"
+},
+{
+"path": "2019/2020 / Second Semester / CHM 102 / AUDIO -MODULE 7 --HYDROGEN BONDING.pdf",
+"kind": "file",
+"id": "1dL4VTHV_cnKncM0VvkF5TeYsrSJnuRyW"
+},
+{
+"path": "2019/2020 / Second Semester / CHM 102 / AUDIO-MODULE 6 ---INTERMOLECULAR FORCES OF ATTRACTION.pdf",
+"kind": "file",
+"id": "1dOAAJih_fS_L99B8u_YrSwx12JfzJqRZ"
+},
+{
+"path": "2019/2020 / Second Semester / CHM 102 / CARBOHYDRATES Pa John's.pdf",
+"kind": "file",
+"id": "1dON_UBX_eZfj0lAdB8USG7FbSLH0duSr"
+},
+{
+"path": "2019/2020 / Second Semester / CHM 102 / CARBOHYDRATES.pptx",
+"kind": "file",
+"id": "1dQE_qvJ1dnJnh28ep-06kZvCU5xZ7JBW"
+},
+{
+"path": "2019/2020 / Second Semester / CHM 102 / Carboxylic Acid.pdf",
+"kind": "file",
+"id": "1dQFyqGlvySqJtdAjITHNRgZdTDf29Fuh"
+},
+{
+"path": "2019/2020 / Second Semester / CHM 102 / Chemistry grp. 5.pdf",
+"kind": "file",
+"id": "1dbJZIqjmON2HyCz_RfLiwGOb7I_97vX4"
+},
+{
+"path": "2019/2020 / Second Semester / CHM 102 / CHM 102 ALKYL HALIDES with audio.pptx",
+"kind": "file",
+"id": "1dmuquX4_Zkp8AZBsUMWtQtdA0wWPoRGU"
+},
+{
+"path": "2019/2020 / Second Semester / CHM 102 / CHM 102 ALKYNES with audio.pptx",
+"kind": "file",
+"id": "1drZOP1jsxLpN-eYXdQSqoLlJOXsqbwfq"
+},
+{
+"path": "2019/2020 / Second Semester / CHM 102 / CHM 102 Course Outline.docx",
+"kind": "file",
+"id": "1e9OO9NbxonHMhcOzqpFCVF4Djm2n6lUj"
+},
+{
+"path": "2019/2020 / Second Semester / CHM 102 / Chm 102 Course Outline.pdf",
+"kind": "file",
+"id": "1eFlL8GwTN32e71W0HAOjCTPVjpEC_4hc"
+},
+{
+"path": "2019/2020 / Second Semester / CHM 102 / CHM 102 time table for students.docx",
+"kind": "file",
+"id": "1eHsGLrCcvuBIeB0Bv2KaSfy7i1m6UXpc"
+},
+{
+"path": "2019/2020 / Second Semester / CHM 102 / CHM 102(Inorganic).pdf",
+"kind": "file",
+"id": "1eJFd5GED2XDeDTaUd7vOAYDudcgyj8ot"
+},
+{
+"path": "2019/2020 / Second Semester / CHM 102 / Chm102 Note (Group IV)-1.pdf",
+"kind": "file",
+"id": "1eOiwMUrfcjA0C-2qKRCH_jTnB4_seMKO"
+},
+{
+"path": "2019/2020 / Second Semester / CHM 102 / Chm102 notes (Group III elements)-1.pdf",
+"kind": "file",
+"id": "1ePQTPYt9xLB8QVQ9uTnXXKyWlg0DuHAs"
+},
+{
+"path": "2019/2020 / Second Semester / CHM 102 / CHM102_WEEK1-7.pdf",
+"kind": "file",
+"id": "1eQDY-KS21wVBpV4szBuJpUQ6bIWWdjdr"
+},
+{
+"path": "2019/2020 / Second Semester / CHM 102 / Fats and Oils.pdf",
+"kind": "file",
+"id": "1eYGxKip1rLXrYzPDKWFdzqEYkIOQyoo0"
+},
+{
+"path": "2019/2020 / Second Semester / CHM 102 / Group 6.pdf",
+"kind": "file",
+"id": "1eYUhDTjneFF3N1t8nik6ckZLS43LhVmK"
+},
+{
+"path": "2019/2020 / Second Semester / CHM 102 / Group 7.pdf",
+"kind": "file",
+"id": "1eZWU2zApd-ZT6wcZS-17v_-VJsIzBj3a"
+},
+{
+"path": "2019/2020 / Second Semester / CHM 102 / isoeletrc effect.mp4",
+"kind": "file",
+"id": "1ecy5vsrAEK8LW0e351OweRGUoThRDXCG"
+},
+{
+"path": "2019/2020 / Second Semester / CHM 102 / Lecture 3 picture presentation.pptx",
+"kind": "file",
+"id": "1eeTq0psXbhiPH6seSTKn_bLOpoG8QKcA"
+},
+{
+"path": "2019/2020 / Second Semester / CHM 102 / MFMCF CHM 102 MOCK TEST 2.pdf",
+"kind": "file",
+"id": "1evU1k468RdHlUy_Vf0XbD9wr9FOHqEXB"
+},
+{
+"path": "2019/2020 / Second Semester / CHM 102 / Pauling-CollegeChemistry_text.pdf",
+"kind": "file",
+"id": "1ez4rk7-k-y4i1a65vAjTxrlUEV0Sk5v7"
+},
+{
+"path": "2019/2020 / Second Semester / CHM 102 / Proteins.pdf",
+"kind": "file",
+"id": "1f-5iMz-K16XUqRqTonsyK3cMQv-WSkWW"
+},
+{
+"path": "2019/2020 / Second Semester / CHM 102 / Theory and Techniques of Qualitative Inorganic Analysis.pdf",
+"kind": "file",
+"id": "1f28CupP2fIJObk40mxNJuL5uV3pYVxUV"
+},
+{
+"path": "2019/2020 / Second Semester / CHM 102 / Transition Metals.pdf",
+"kind": "file",
+"id": "1fD4_YxesyuQdweplrfEhArs6K2d1vKxz"
+},
+{
+"path": "2019/2020 / Second Semester / CHM 102 / videoplayback (1) (1).mp4",
+"kind": "file",
+"id": "1fGoGC1mwnJh36DicpR6jKx5aj1Re4WSH"
+},
+{
+"path": "2019/2020 / Second Semester / CHM 102 / videoplayback (4).mp4",
+"kind": "file",
+"id": "1fGziczjCjfN5a0Ly-bl8GfyA-lxStYMD"
+},
+{
+"path": "2019/2020 / Second Semester / CHM 102 / videoplayback (5).mp4",
+"kind": "file",
+"id": "1fKhU2SuPYCLZmWAC1z0kWGkYx2LdP7ot"
+},
+{
+"path": "2019/2020 / Second Semester / CHM 102 / videoplayback (6).mp4",
+"kind": "file",
+"id": "1fMOwnH9K0pWrYEiX3Pr74hGMjkG63sdk"
+},
+{
+"path": "2019/2020 / Second Semester / PHY 106 / PHY 106 Videos",
+"kind": "folder",
+"id": "1gaVqKxbMaqTZFrSrUo758164Eo0WGTq7"
+},
+{
+"path": "2019/2020 / Second Semester / PHY 106 / BASIC_ELECTRIC_CIRCUIT_Part2.pdf",
+"kind": "file",
+"id": "1SYfDUu1PMc8gBsGxIDMkCJi4DKihsz7j"
+},
+{
+"path": "2019/2020 / Second Semester / PHY 106 / Cambridge International AS and A Level Physics 2nd ed.pdf",
+"kind": "file",
+"id": "1STvGSnCcgBsjq-AaqtnP4lu7rQ94C-YU"
+},
+{
+"path": "2019/2020 / Second Semester / PHY 106 / CURRENT AND RESISTANCE_part2.pdf",
+"kind": "file",
+"id": "1SidEYxjn4TARG_yetEUaYDGUPoU-pFcP"
+},
+{
+"path": "2019/2020 / Second Semester / PHY 106 / CURRENT_AND_RESISTANCE_PT1.pdf",
+"kind": "file",
+"id": "1SjiY-7jdIxAaiFUWvhUaf0t0dUG-L5Fh"
+},
+{
+"path": "2019/2020 / Second Semester / PHY 106 / epdf.pub_physics-for-scientists-and-engineers-solution-manu.pdf",
+"kind": "file",
+"id": "1SkTL8AEVF2seA2tjIqkiFysyLRETGZo2"
+},
+{
+"path": "2019/2020 / Second Semester / PHY 106 / epdf.pub_schaums-outline-of-applied-physics.pdf",
+"kind": "file",
+"id": "1SkdV3tLG4aMrcR3gh5k_IbWeOigLebz-"
+},
+{
+"path": "2019/2020 / Second Semester / PHY 106 / epdf.pub_schaums-outline-of-college-physics.pdf",
+"kind": "file",
+"id": "1So1ZWeeU5Ah7O2lv5rejYfnFv-L98YeS"
+},
+{
+"path": "2019/2020 / Second Semester / PHY 106 / FULLY COMPILED PHY106.pdf",
+"kind": "file",
+"id": "1SrQ3B4k6XYNbAiNcsKuzMww0m_NGWHZG"
+},
+{
+"path": "2019/2020 / Second Semester / PHY 106 / HALLIDAY.pdf",
+"kind": "file",
+"id": "1UhQvH6ucNsx8mw-msVsaJqZ-ZTXSdwNo"
+},
+{
+"path": "2019/2020 / Second Semester / PHY 106 / I Electric forces and fields_20181017 DR OMOTOSHO-1.pdf",
+"kind": "file",
+"id": "1VDtuuRo-ao2HzEvn3TsRDEUHQuljMW4a"
+},
+{
+"path": "2019/2020 / Second Semester / PHY 106 / intermolecular-forces-multiple-choice-2009-05-13.pdf",
+"kind": "file",
+"id": "1VLXZNJEV1SH_Lmhnvh-G2CpTrp6C4NZ3"
+},
+{
+"path": "2019/2020 / Second Semester / PHY 106 / J-Intermolecular Forces-Solutions.pdf",
+"kind": "file",
+"id": "1VMfqLxrTLbXau80DiiYXZVeV2EFmwSuE"
+},
+{
+"path": "2019/2020 / Second Semester / PHY 106 / LAMLAD FIRST YEAR UNIVERSITY PHYSICS-1.pdf",
+"kind": "file",
+"id": "1VNN-unHG0ameeEbI-_Hc8ORJOTFeZbLr"
+},
+{
+"path": "2019/2020 / Second Semester / PHY 106 / LAMLADs physics vol2.pdf",
+"kind": "file",
+"id": "1VPnFBmLeLoC7_KYuyiZCthkL7IrxC00i"
+},
+{
+"path": "2019/2020 / Second Semester / PHY 106 / Lecture 2.ppt",
+"kind": "file",
+"id": "1VXFH1E82TzPIaCsrue56kRlRM05rSspc"
+},
+{
+"path": "2019/2020 / Second Semester / PHY 106 / Magnetism, Electromagnetic Induction, AC Circuits.pdf",
+"kind": "file",
+"id": "1TP26ShFcNfMIDa82QU1xA3P7bCcvXBlW"
+},
+{
+"path": "2019/2020 / Second Semester / PHY 106 / PHY 106 – Physics for Biological Science Students II - 2021-2 -VO.pdf",
+"kind": "file",
+"id": "1V_qhQl1xWAQi6i14Vv_S4aEpd0wDEQvm"
+},
+{
+"path": "2019/2020 / Second Semester / PHY 106 / PHY 106 – Physics for Biological Science Students II - 2021-3-VO (1).pdf",
+"kind": "file",
+"id": "1Vh76twtA0S_7rQV868SXAK3Ak7HebL_Q"
+},
+{
+"path": "2019/2020 / Second Semester / PHY 106 / PHY 106 – Physics for Biological Science Students II - 2021-4 -VO (1).pdf",
+"kind": "file",
+"id": "1Vp0W8lhGxM-m1JU-MtGCGy9Yi5-yYIsn"
+},
+{
+"path": "2019/2020 / Second Semester / PHY 106 / PHY106_ELECTRIC _FLUX _and _GAUSS _LAW.pdf",
+"kind": "file",
+"id": "1Vu4cdGBUCpXl8vZNU7TjIkGmfgkquK7w"
+},
+{
+"path": "2019/2020 / Second Semester / PHY 106 / PYH 106.pdf",
+"kind": "file",
+"id": "1Vx87E-_eQWLs48KAqhq891z_Rvaegd4C"
+},
+{
+"path": "2019/2020 / Second Semester / PHY 106 / Reflection and refraction.pdf",
+"kind": "file",
+"id": "1S3HOK409XrSjALWmP0BNpsCcXcvgrIqX"
+},
+{
+"path": "2019/2020 / Second Semester / PHY 106 / SERWAY.pdf",
+"kind": "file",
+"id": "1W-vf1szD-4l2WLecCT9la32Y7O-_fCv3"
+},
+{
+"path": "2019/2020 / Second Semester / PHY 106 / Thursday Set 1, 1pm-4pm(2).pdf Aug 5.pdf",
+"kind": "file",
+"id": "1U39_4Hb-booHdkW3raUaSc4GCnj1tL2l"
+},
+{
+"path": "2019/2020 / Second Semester / Z00 102 / ANIMAL NUTRITION .pdf",
+"kind": "file",
+"id": "1fZzGpAx-qde_mh_XSgyvrU0ETb4jtyb5"
+},
+{
+"path": "2019/2020 / Second Semester / Z00 102 / Atomic Theory and Nature of Atoms Lecture III (1).pdf",
+"kind": "file",
+"id": "1f_005pyYSIgqgyKupWJ6DzQHQ9Z3CTAZ"
+},
+{
+"path": "2019/2020 / Second Semester / Z00 102 / Autecology and Synecology.pdf",
+"kind": "file",
+"id": "1f_wJJnxngQh-PyaQM5C-HwthvKnpX0G_"
+},
+{
+"path": "2019/2020 / Second Semester / Z00 102 / Community and Ecosystem Ecology.pdf",
+"kind": "file",
+"id": "1fbsuDzff4xqALZWykEJUzm6ykkhHBrH7"
+},
+{
+"path": "2019/2020 / Second Semester / Z00 102 / Ecological Niche and Habitats.pdf",
+"kind": "file",
+"id": "1fbu6Bh_VgaIiUfK2hQWN5kOTjA0DSfB6"
+},
+{
+"path": "2019/2020 / Second Semester / Z00 102 / ENH.pdf",
+"kind": "file",
+"id": "1fdnBCFX-S_kUWm4VNDM0bUsDi4PWAdVJ"
+},
+{
+"path": "2019/2020 / Second Semester / Z00 102 / Excretion .pdf",
+"kind": "file",
+"id": "1filUC4iDyzMEHFmA-3X-Kcep-LaHoIXW"
+},
+{
+"path": "2019/2020 / Second Semester / Z00 102 / Excretion.pdf",
+"kind": "file",
+"id": "1fpPBNX3xGVX48ypYU-eVwPUTwsd5xV_Y"
+},
+{
+"path": "2019/2020 / Second Semester / Z00 102 / Historical Development of Genetics.pdf",
+"kind": "file",
+"id": "1fpks2ayIrKKOXqe7W5zbj0xF7E4YGn7W"
+},
+{
+"path": "2019/2020 / Second Semester / Z00 102 / Importance of Genetics and others.docx",
+"kind": "file",
+"id": "1g19lqGq-L87jor0b48IyQCpfsOpVcbOk"
+},
+{
+"path": "2019/2020 / Second Semester / Z00 102 / Importance of Genetics and others.pdf",
+"kind": "file",
+"id": "1g7NYAaNytkU3Ko_0G0po1iPkeJetnlBx"
+},
+{
+"path": "2019/2020 / Second Semester / Z00 102 / Introduction to the Concepts of Ecology.pdf",
+"kind": "file",
+"id": "1gCDRlIBuSoZjN1TTcYZUvtJJF8SGiJLe"
+},
+{
+"path": "2019/2020 / Second Semester / Z00 102 / Introductory Vertebrate Biology.pdf",
+"kind": "file",
+"id": "1gHS1AecbHGdQjPBPHVhM8dEuCC1Qgfl2"
+},
+{
+"path": "2019/2020 / Second Semester / Z00 102 / Mendel's Laws and Biochemical Basis of Heredity.pdf",
+"kind": "file",
+"id": "1gJPBgvy-96j0M9DVRCc4Q2fj2d_kHk8j"
+},
+{
+"path": "2019/2020 / Second Semester / Z00 102 / Nutrition.pdf",
+"kind": "file",
+"id": "1gNcYiEzJ7y9mPAn-EBV7KDCHLM_7GdY5"
+},
+{
+"path": "2019/2020 / Second Semester / Z00 102 / Reproduction in Animals.pdf",
+"kind": "file",
+"id": "1gONsgneeEq5vs6Jw8FYDaIOl1UVqS4dK"
+},
+{
+"path": "2019/2020 / Second Semester / Z00 102 / Respiration.pdf",
+"kind": "file",
+"id": "1gT3o_C7Mwfwlc8lIzpAKa8kR0zPEklIf"
+},
+{
+"path": "2019/2020 / Second Semester / Z00 102 / zoo merged by Jesufunmiwo.pdf",
+"kind": "file",
+"id": "1gWZB9wi76jbZCRmNH4SfwCkcABtJ-MhQ"
+}
+]

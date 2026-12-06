@@ -1,0 +1,992 @@
+[
+{
+"path": "BOT 101",
+"kind": "folder",
+"id": "1hcd1G7eGEf8LUU8oDwJkqJH80n3hTwos"
+},
+{
+"path": "BOT 102",
+"kind": "folder",
+"id": "1HxVkS47rcKiChX_KY7CLqhC7F3x7FyA_"
+},
+{
+"path": "CHM 101",
+"kind": "folder",
+"id": "1cuP9qpZfB9EhgyTRoU8Ocn767jjrxjgn"
+},
+{
+"path": "CHM 102",
+"kind": "folder",
+"id": "14X0gdXm8GiBaHccHgsL299QTwRSO38Za"
+},
+{
+"path": "CHM 102 B",
+"kind": "folder",
+"id": "175udhRH-ejzyBqFgKHY2g9nGSB2cKEzM"
+},
+{
+"path": "LIB 001",
+"kind": "folder",
+"id": "1P0aIERyqTIQz1CUn0_t5jnDCV5rcP0H0"
+},
+{
+"path": "PHY 105",
+"kind": "folder",
+"id": "1jYGzaBc0YZAsgfm4NuN-JoEX5Ugi7CiE"
+},
+{
+"path": "PHY 106",
+"kind": "folder",
+"id": "11ZEiP-dtSRrpxTm0S5lesD7Xg0T1VJqx"
+},
+{
+"path": "SEA 002",
+"kind": "folder",
+"id": "15b60rsVVlO0qTYDPVuyYCNkYK3IYvbS9"
+},
+{
+"path": "SSC102",
+"kind": "folder",
+"id": "1XNWx2_sWkSMOycL9Mu_YoaGwnQk1Gimt"
+},
+{
+"path": "ZOO 101",
+"kind": "folder",
+"id": "1gjV5UynfUSFCJ0bdiQnjUpQAWHrpq8xH"
+},
+{
+"path": "BOT 101 / 1 Course material.pdf",
+"kind": "file",
+"id": "1jKhofmOhwLp5kdJG5m0s9_4-2StmV2Jh"
+},
+{
+"path": "BOT 101 / 10 Mendelian Genetics.docx",
+"kind": "file",
+"id": "1i50zSddHFoqStBwxXeGxMkSJfe399DQp"
+},
+{
+"path": "BOT 101 / 11 molecular genetics 101.docx",
+"kind": "file",
+"id": "1hvBQFJcwdOxYvqYzhFfipfPQ7wE0A2_o"
+},
+{
+"path": "BOT 101 / 12 BOT 101 - Lecture 1.pptx",
+"kind": "file",
+"id": "1iriQt1Fj-Zlw4KkImezU87MC54MwZOak"
+},
+{
+"path": "BOT 101 / 13 BOT 101 Physiology-Lecture 2 - 1.pptx",
+"kind": "file",
+"id": "1j2wV_RoHiQnI4CVLDsXk8iYOSiu6eGIc"
+},
+{
+"path": "BOT 101 / 14 BOT 101 Physiology-Lecture 2 - 2.pptx",
+"kind": "file",
+"id": "1iOOvSiWXwLYAwBJ0ju_xQ1LNUSzRad9D"
+},
+{
+"path": "BOT 101 / 15 BOT 101 Physiology-Lecture 2 - 3.pptx",
+"kind": "file",
+"id": "1jJJLrI9gcoBmg3mcHtFTEsc37G99Xjd5"
+},
+{
+"path": "BOT 101 / 16 BOT 101 Physiology - Lecture 2 - 4.pptx",
+"kind": "file",
+"id": "1iUtKvIz69OI_QpcvJIM4tnFi_osTKgND"
+},
+{
+"path": "BOT 101 / 17 BOT 101 Physiology-Lecture 3 - 1.pptx",
+"kind": "file",
+"id": "1jKl9L6YK9rR77oV7l8V30CxpDGUTTAEH"
+},
+{
+"path": "BOT 101 / 18 BOT 101 Physiology-Lecture 3 - 2.pptx",
+"kind": "file",
+"id": "1iHah3WKsWMvUnbLohPs3lWc-mavhp4dw"
+},
+{
+"path": "BOT 101 / 19 BOT 101 Physiology-Lecture 3 - 3.pptx",
+"kind": "file",
+"id": "1jShJXws-CAH8VLOltXPqxOmd68oSj494"
+},
+{
+"path": "BOT 101 / 2 General biology.pdf",
+"kind": "file",
+"id": "1iMwsYsgvGshXrT0CxdXzohN-gHYeeGO1"
+},
+{
+"path": "BOT 101 / 20 BOT 101 Physiology-Lecture 4 - 1.pptx",
+"kind": "file",
+"id": "1j6WExFGeVuYLWcFBMkDWCvoMHvBYTrxQ"
+},
+{
+"path": "BOT 101 / 21 BOT 101 Physiology-Lecture 4 - 2.pptx",
+"kind": "file",
+"id": "1inxPsiQ0gtj2ffjNkuTjzsHTlrHjPhhe"
+},
+{
+"path": "BOT 101 / 22 BOT 101 Physiology-Lecture 4 - 3.pptx",
+"kind": "file",
+"id": "1j6uALcwjH8KTN4vy-b6H4zqRV0WqiF4p"
+},
+{
+"path": "BOT 101 / 23 BOT 101 Physiology-Lecture 4 - 4.pptx",
+"kind": "file",
+"id": "1iSaEC1Nxq2FAV71757Q1mg3lhcjuDnPW"
+},
+{
+"path": "BOT 101 / 24 BOT 101 Ecology Lecture 1.pptx",
+"kind": "file",
+"id": "1iVphRjZh7U1Qa4A8OTRXxOMiqM1j0bvJ"
+},
+{
+"path": "BOT 101 / 25 BOT 101 Ecology Lecture 2.pptx",
+"kind": "file",
+"id": "1iExwDyDGZyFAVLCRoUmJde4_7RWZQomD"
+},
+{
+"path": "BOT 101 / 26 BOT 101 Ecology Lecture 3.pptx",
+"kind": "file",
+"id": "1iMaPiJYnvPapx3cZdpseNLIdTlSpppWp"
+},
+{
+"path": "BOT 101 / 3 BOT 101 LECTURE SCHEDULE 19-20.pdf",
+"kind": "file",
+"id": "1j3xdp1XWhlb3xKrKMR2qdiWzfMHQxsn8"
+},
+{
+"path": "BOT 101 / 4 BOT 101 L-1.pdf",
+"kind": "file",
+"id": "1hzTYlfxSas4Vzn39eMcmBD6bcOhr5YaI"
+},
+{
+"path": "BOT 101 / 5 BOT 101 L-2.pdf",
+"kind": "file",
+"id": "1iWWA-PlCyJEyz6zu7LkySm5in-CSmwUi"
+},
+{
+"path": "BOT 101 / 6 BOT 101 L-3.pdf",
+"kind": "file",
+"id": "1hhQTArnJfHYyEe1OACawWS3Bgcs61oFs"
+},
+{
+"path": "BOT 101 / 7 BOT 101 L-4.pdf",
+"kind": "file",
+"id": "1iiDgh0U41TxOtMMgXm-WzOSjxLjNCH3R"
+},
+{
+"path": "BOT 101 / 8 BOT 101 REPRODUCTION.doc",
+"kind": "file",
+"id": "1i3GelPCYwfjWyjArJxN8nu4yzZxJOfgg"
+},
+{
+"path": "BOT 101 / 9 BOT 101 CELL DIVISION LEC 2.docx",
+"kind": "file",
+"id": "1iBRfS3NE9Urcfk3DzwJJlMOZFGg7X_LV"
+},
+{
+"path": "BOT 102 / 10PLANT ANATOMY First Lecture.pdf",
+"kind": "file",
+"id": "1xew2RfTVGp2dtsIkVeCpDyQB-cl-fTVu"
+},
+{
+"path": "BOT 102 / 11PLANT ANATOMY Second Lecture.pdf",
+"kind": "file",
+"id": "1xivul9If8TRpV-ZmuyyUya8Dfm7UkGUM"
+},
+{
+"path": "BOT 102 / 12PLANT ANATOMY Third Lecture.pdf",
+"kind": "file",
+"id": "1BW0lEHszFJ4zjGWK20VqbZIqxwTo1fjo"
+},
+{
+"path": "BOT 102 / 13BOT 102 LECTURE Ethnobotany.docx",
+"kind": "file",
+"id": "1BWkOMCLB4Xl5ljF6am23Ea9lnB8HazxX"
+},
+{
+"path": "BOT 102 / 14BOT 102 LECTURE 2 ON INTRODUCTORY TOPICS ON ETHNOBOTANY AND BIODIVERSITY.docx",
+"kind": "file",
+"id": "1BYILCPUlsqXRydKKHs3bE_V-mkfbdhPc"
+},
+{
+"path": "BOT 102 / 1PLANT FORMS AND EVOLUTION.pdf",
+"kind": "file",
+"id": "1Hz2bvE55lSQSd9EMSUISkgHFLYdiB1_n"
+},
+{
+"path": "BOT 102 / 2Bot 102 notes.pdf",
+"kind": "file",
+"id": "1xkv_JZl-dZmsnelh7pqZDPiEHzqRnJr-"
+},
+{
+"path": "BOT 102 / 3BOT 102 L-1.pdf",
+"kind": "file",
+"id": "1TThGUGcGHxsl1U-g7M2t9n2DCPce7pxC"
+},
+{
+"path": "BOT 102 / 4BOT 102 L-2.pdf",
+"kind": "file",
+"id": "1X1tEf0z68HF4mk-SdM5s387oJY0Fm18k"
+},
+{
+"path": "BOT 102 / 5BOT 102 L-3.pdf",
+"kind": "file",
+"id": "1X4w2UUyq0-z1dB-G_NDfFZF36UILR4zx"
+},
+{
+"path": "BOT 102 / 6Cryptogams.pdf",
+"kind": "file",
+"id": "1X72huZ4jy2Fuv9r7zDcpkhb02caVsyur"
+},
+{
+"path": "BOT 102 / 7BOT 102 L-4.pdf",
+"kind": "file",
+"id": "1aWcCkdJRMPDeifylVJTVT_Xfw7mrs3CH"
+},
+{
+"path": "BOT 102 / 8bot 102VARIETY CLASSIFICATION AND EVOLUTION IN THE PLANT KINGDOM.pdf",
+"kind": "file",
+"id": "1xogvxvL-N_lmFLhhNDgbynKdzVI0KiZW"
+},
+{
+"path": "BOT 102 / 9BOT 102 L-5.pdf",
+"kind": "file",
+"id": "1a_lwQHT_ayMqAMW4geJs5t6eCbVKgk-Q"
+},
+{
+"path": "CHM 101 / 1 INTRODUCTORY CHEMISTTRY I Power Point.pptx",
+"kind": "file",
+"id": "1g5eJ3CegbxL9hawD1N-uFlPDfcely70J"
+},
+{
+"path": "CHM 101 / 10 Stoichiometry cont'd (6).ppt",
+"kind": "file",
+"id": "1gaLUEryWilBE1gw6A5ZOIIs3zPhAgWPI"
+},
+{
+"path": "CHM 101 / 11 Stoichiometry cont'd (7).ppt",
+"kind": "file",
+"id": "1fCLFpzV1MjKLoJbwU_pCMtCdA-1AwRP5"
+},
+{
+"path": "CHM 101 / 12 CHM 101 2019-2020 Outline and Distribution  list.pdf",
+"kind": "file",
+"id": "1dwrqNDCao10kWBqD7GSIZsJnCOKtNFu0"
+},
+{
+"path": "CHM 101 / 12B Brief Course Outline on Atomic Theory.docx",
+"kind": "file",
+"id": "1dPWA0bxssBFHv6ubGDI0O8Q0QLU0N4Iy"
+},
+{
+"path": "CHM 101 / 13 ATOMIC THEORY AND NATURE OF ATOMS- Lecture 1.pdf",
+"kind": "file",
+"id": "1ggIVQwTpoKNmNu8zScrIWJZvJ5Xby4Wm"
+},
+{
+"path": "CHM 101 / 14 Atomic Theory and Nature of Atoms Lecture II.pdf",
+"kind": "file",
+"id": "1eyOitCwPM51Qn4PhWFX1vMYEBtqAEKwV"
+},
+{
+"path": "CHM 101 / 15 Atomic Theory and Nature of Atoms Lecture III.pdf",
+"kind": "file",
+"id": "1ds_bg6P5UCqIVI40Ce2LcoC_gt3nLp7h"
+},
+{
+"path": "CHM 101 / 16 Atomic Theory and Nature of Atoms Lecture IV.pdf",
+"kind": "file",
+"id": "1dmBaOvuDJYi58Y_MNSpwS5QpDdwyi6Ar"
+},
+{
+"path": "CHM 101 / 17 Atomic Theory and Nature of Atoms Lecture V FFFR.pdf",
+"kind": "file",
+"id": "1fE9uYSLkTj3qB8uqbhFVRXk1NClneA-j"
+},
+{
+"path": "CHM 101 / 18 CHEMICAL EQUILIBRIA OUTLINES.pdf",
+"kind": "file",
+"id": "1gINLUcQbghbBVnca9mgPHJnGDRe28iRL"
+},
+{
+"path": "CHM 101 / 18B CHEMICAL EQUILIBRIA.pdf",
+"kind": "file",
+"id": "1dv7erxb1_-VX4NLSMbSJg1djbevHNqRc"
+},
+{
+"path": "CHM 101 / 19 EQUILIBRIUM CONSTANT.pdf",
+"kind": "file",
+"id": "1dkVgVe2HN8TPFLKtfe6xU0KQ7aVVlp5U"
+},
+{
+"path": "CHM 101 / 2 Introduction to Matter.pptx",
+"kind": "file",
+"id": "1fJhkudyjJVjk2YojwCLdVvPNSb6NXCgL"
+},
+{
+"path": "CHM 101 / 20 EQUILIBRIUM CONSTANT 2.pdf",
+"kind": "file",
+"id": "1cz0Ngi2KOiipJ_cCaX7xe29CbL3RC0AQ"
+},
+{
+"path": "CHM 101 / 21 Equilibrium Constant in terms of Partial Pressure.pdf",
+"kind": "file",
+"id": "1g9rxlNKmiiHoUMm4AcOeWAMxrfesSe1r"
+},
+{
+"path": "CHM 101 / 22 PROBLEMS ON EQUILIBRIUM INVOLVING PARTIAL PRESSURES.pdf",
+"kind": "file",
+"id": "1eVbmj6_j6s5BNyKgBy9nje2XcYbQujUo"
+},
+{
+"path": "CHM 101 / 23 PRACTISE QUESTIONS.pptx",
+"kind": "file",
+"id": "1dn19hwjAXlj787Euhh37Mp7-a2RUpj_l"
+},
+{
+"path": "CHM 101 / 24 FACTORS AFFECTING EQUILIBRIUM POSITION.pdf",
+"kind": "file",
+"id": "1gL9duXhqYLJke3gOgivUe3Q7E9WrTcTC"
+},
+{
+"path": "CHM 101 / 25 EQUILIBRIA IN SOLUTION.pdf",
+"kind": "file",
+"id": "1gA1bsxwSjO6BeYbsBDOLIPTOqvIBChZ2"
+},
+{
+"path": "CHM 101 / 26 HYDROLYSIS OF IONS.pdf",
+"kind": "file",
+"id": "1f7fwqdxKGt_8plOGQ-0NHPrM-bOzd1Ly"
+},
+{
+"path": "CHM 101 / 27 Outline for Thermochemistry.docx",
+"kind": "file",
+"id": "1evz5n1lRiaXxXG79yht7iRswrCk10o3q"
+},
+{
+"path": "CHM 101 / 28 Thermochemistry 1 (intermolecular forces).pdf",
+"kind": "file",
+"id": "1gItu-Xk2Ret3HRkuVEak20hWFcLlEYsj"
+},
+{
+"path": "CHM 101 / 29 Thermochemistry 2 -Entropy and Enthalpy(1).pdf",
+"kind": "file",
+"id": "1d7pMtX1xDjB-YyGlKXyEfWFavDvRpRwc"
+},
+{
+"path": "CHM 101 / 3 STOICHIOMETRY.pdf",
+"kind": "file",
+"id": "1ewXSEuR9kpJLRhnCpHM2ul6367Vs9NRB"
+},
+{
+"path": "CHM 101 / 30 Thermochemistry_3_Enthalpy_of_reaction_2_and_Hess's_Law.pdf",
+"kind": "file",
+"id": "1fG07Ip7lYn91_RrPXVKEbuNmyoaY_nMm"
+},
+{
+"path": "CHM 101 / 31 Thermochemistry 4 (Born-Haber Cycle and Bond Energy).pdf",
+"kind": "file",
+"id": "1eC0SfmDYEeTOVUg316irmy0CzUlIvGZx"
+},
+{
+"path": "CHM 101 / 32 Thermochemistry 5 (Entropy and Free Energy).pdf",
+"kind": "file",
+"id": "1d438KphNfL9FDazXI1SnjCQd6bhpSBaW"
+},
+{
+"path": "CHM 101 / 33 ELECTROCHEMISTRY Module 1 Lecture Note.pdf",
+"kind": "file",
+"id": "1dtkyY7uY07abrP_KnH2OR3J9hlggc1NM"
+},
+{
+"path": "CHM 101 / 33B Thermochemistry 5 -example.pptx",
+"kind": "file",
+"id": "1nkYYV_BsCtzG6NX465AWVKuho33Nq1Xw"
+},
+{
+"path": "CHM 101 / 34 CHM 101 ELECTROCHEMISTRY Module 1 Powerpoint.pdf",
+"kind": "file",
+"id": "1g-battKL4oMYsDqn6laiaX2O4OTJeXYs"
+},
+{
+"path": "CHM 101 / 35 ASSIGNMENT 1 Electrochemistry module 1.pdf",
+"kind": "file",
+"id": "1fI0ymM4RwyvnHWI6hs6fgqdbURrm7wSN"
+},
+{
+"path": "CHM 101 / 35B SOLUTIONS TO ASSINGMENT 1 ON ELECTROCHEMISTRY.pdf",
+"kind": "file",
+"id": "1fdBEpwVvnkplNhWjwMY5Gld7jP2b66Wa"
+},
+{
+"path": "CHM 101 / 36 ELECTROCHEMISTRY Module 2  Lecture Note.pdf",
+"kind": "file",
+"id": "1eENuwpSxpyPeI6DR-WAT2yt46LIG0BdV"
+},
+{
+"path": "CHM 101 / 37 CHM 101 ELECTROCHEMISTRY Module 2 Powerpoint.pdf",
+"kind": "file",
+"id": "1dFZLedJAwVKuVGDu9LxM8RLCFRuxxUX0"
+},
+{
+"path": "CHM 101 / 38 ASSIGNMENT 2 Electrochemistry module  2.pdf",
+"kind": "file",
+"id": "1gh8laq8g_N9mII0Bn_wlGZJHNa_UWU7R"
+},
+{
+"path": "CHM 101 / 38B SOLUTIONS TO ASSIGNMENT 2 ON ELECTROCHEMISTRY.pdf",
+"kind": "file",
+"id": "1eHm3Ht8MwTdH9ZIql8CQgvkdXkpcAuAE"
+},
+{
+"path": "CHM 101 / 39 ELECTROCHEMISTRY Module 3  Lecture Note.pdf",
+"kind": "file",
+"id": "1dmn4lmY8FWa6ikXHDRuoT5UhTTpvkiUf"
+},
+{
+"path": "CHM 101 / 4 Stoichiometry Contd (1).ppt",
+"kind": "file",
+"id": "1gQ_ugl_AprQ5HLdFezPeWgEsl3twvO5w"
+},
+{
+"path": "CHM 101 / 40 CHM 101 ELECTROCHEMISTRY Module 3 Powerpoint.pdf",
+"kind": "file",
+"id": "1gAcYJpk2q-LDeF4JVOeZXjzeUgbxroVH"
+},
+{
+"path": "CHM 101 / 41 ASSIGNMENT 3 Electrochemistry module  3.pdf",
+"kind": "file",
+"id": "1gJ660_trOddLvF20B-AR9aMiv3RxXQHH"
+},
+{
+"path": "CHM 101 / 41A SOLUTIONS TO ASSIGNMENT 3 ON ELECTROCHEMISTRY.pdf",
+"kind": "file",
+"id": "1g-3YGU4wwxH6h2qNcWdJ2LkxhnQzE7hp"
+},
+{
+"path": "CHM 101 / 42 CHM 101 CHEMICAL KINETICS Powerpoin Modules 1 fff.pdf",
+"kind": "file",
+"id": "1er3U7M0r0HTrewUEBsZE0ckH3AhjDPWp"
+},
+{
+"path": "CHM 101 / 43 REACTION KINETICS Module 1 lecture Note.pdf",
+"kind": "file",
+"id": "1gg5hkW63it9W7_liaOC1v9K1pUMcFM9_"
+},
+{
+"path": "CHM 101 / 44 ASSIGNMENT 1.pdf",
+"kind": "file",
+"id": "1g3Kwc1GG0GgNhqsnZOXEM5xJMUP0Q7yT"
+},
+{
+"path": "CHM 101 / 44A SOLUTION TO ASSIGNMENT 1 KINETICS.pdf",
+"kind": "file",
+"id": "1ngsCi_YOWbYEviwHhx95vOdQ3X0Vkvn5"
+},
+{
+"path": "CHM 101 / 45 CHM 101 CHEMICAL KINETICS Powerpoint Modules 2.pdf",
+"kind": "file",
+"id": "1ejv4OwTdojxBNB8ea5bsZQ5HCElrNQvU"
+},
+{
+"path": "CHM 101 / 46 REACTION KINETICS Module 2 Lecture note.pdf",
+"kind": "file",
+"id": "1d9UhsJiTmepinrpHFRVwYW-imNPD9o9H"
+},
+{
+"path": "CHM 101 / 47 ASSIGNMENT 2.pdf",
+"kind": "file",
+"id": "1eV47At6HPkguZioHRFh4KJ2qUp4kQJul"
+},
+{
+"path": "CHM 101 / 47A SOLUTION TO ASSIGNMENT 2 KINETICS.pdf",
+"kind": "file",
+"id": "1nipWg_QCRS-6zbyAuKV-tEA4GRApLANk"
+},
+{
+"path": "CHM 101 / 48 RADIOACTIVITY.pptx",
+"kind": "file",
+"id": "1gBwJEyOIqOkGY_37fyePji3272soGkQP"
+},
+{
+"path": "CHM 101 / 5 Stoichiometry Contd (2).ppt",
+"kind": "file",
+"id": "1d1P5pSNEtWxoLrUnbrw4GnkOt6FOrtBO"
+},
+{
+"path": "CHM 101 / 6 Stoichiometry Cont'd (3).ppt",
+"kind": "file",
+"id": "1cwSG9JqpvgBZer1616K0JqpTNrXw_DEk"
+},
+{
+"path": "CHM 101 / 7 Stoichiometry Cont'd (4).ppt",
+"kind": "file",
+"id": "1dhiAZgvHXP2kLJQLTFDBiDAM9RuLFywE"
+},
+{
+"path": "CHM 101 / 8 Further Exercise on EF and EF.ppt",
+"kind": "file",
+"id": "1fk-T_GIzvHa836ed7UQrb02goULeWtS7"
+},
+{
+"path": "CHM 101 / 9 Stoichiometry cont'd (5).pptx",
+"kind": "file",
+"id": "1ezJToNr5KyyfY-9v8ZQX3KSz4DEPnsr7"
+},
+{
+"path": "CHM 102 / 10AUDIO -MODULE 7 --HYDROGEN BONDING.pptx",
+"kind": "file",
+"id": "17GD-xUEYOf1ShkYxHNced4IP3Aqz3F5r"
+},
+{
+"path": "CHM 102 / 11AUDIO --MODULE 8 -HYBRIDIZATION.pptx",
+"kind": "file",
+"id": "18EI1uRwJrDwsGv5jdCbcVkNuhO_ZBtZx"
+},
+{
+"path": "CHM 102 / 12AUDIO -MODULE  9 - THE NOBLE GASES.pptx",
+"kind": "file",
+"id": "18vzrAQyTGbG8_FBclPPxm7A81biTJ56e"
+},
+{
+"path": "CHM 102 / 13AUDIO -CLASS QUESTION-ANSWER--2.pptx",
+"kind": "file",
+"id": "18wgGzoZQrp4EN9X1m8UwKZDHl85OZTsV"
+},
+{
+"path": "CHM 102 / 14AUDIO -MODULE 10--THE ALKALI METALS.pptx",
+"kind": "file",
+"id": "1938IBlkRMWa0WZ_P_sIliX_gD3VCYKL7"
+},
+{
+"path": "CHM 102 / 15AUDIO -MODULE 11--THE ALKALINE EARTH METALS.pptx",
+"kind": "file",
+"id": "19Bn79rIqnJzBJ0P5maIyGT_CnHxnxYET"
+},
+{
+"path": "CHM 102 / 16AUDIO -MODULE 12 --CHEMISTRY OF HYDROGEN.pptx",
+"kind": "file",
+"id": "19iTFF-2EEemvNx_fCYvWcP5s533MYBvM"
+},
+{
+"path": "CHM 102 / 17TUTORIAL QS ON CHEMICAL BONDING, GROUPS 1, 11, VIII, HYDROGEN.docx",
+"kind": "file",
+"id": "1Bf6PuDBnDBj3-Kt6ONkIMoGM86pZQkVz"
+},
+{
+"path": "CHM 102 / 18Inorganic Lecture Series 2.pdf",
+"kind": "file",
+"id": "1X-qOYX6sTA-OvRe5pCgvamqojDPOWJJj"
+},
+{
+"path": "CHM 102 / 19CHM 102 Descriptive Chemistry of Grp 16 with audio pptx 2.pptx",
+"kind": "file",
+"id": "17OGpm83RdMWM4mub-4M-iKECXC2q8T2w"
+},
+{
+"path": "CHM 102 / 1AUDIO -CHM 102--MODULE 1 --QUALITATIVE ANALYSIS.pptx",
+"kind": "file",
+"id": "14bbHFio4LblTb409nfN3z_UZBlJPNZtg"
+},
+{
+"path": "CHM 102 / 20CHM 102 Descriptive Chemistry of Grp 17 with audio pptx 2.pptx",
+"kind": "file",
+"id": "17MLEZZ85ucNgLDNoJMgc7uvN37BdALEl"
+},
+{
+"path": "CHM 102 / 21CHM 102 Transition Metals with audio pptx 2.pptx",
+"kind": "file",
+"id": "1BRiF2y7CZnKvZo972EbjVB7akZF3si-O"
+},
+{
+"path": "CHM 102 / 2AUDIO -CHEMICAL BONDING--1.pptx",
+"kind": "file",
+"id": "14iTcBu8icZQi1oZQPCiZZdChdrSuFqJm"
+},
+{
+"path": "CHM 102 / 3AUDIO -MODULE 2 -CHEMICAL BONDING- 2.pptx",
+"kind": "file",
+"id": "14kjarmsk7aRpPfBPZI3bwnhX7aon6VvH"
+},
+{
+"path": "CHM 102 / 4AUDIO -MODULE 3 -CHEMICAL BONDING- 3.pptx",
+"kind": "file",
+"id": "14m2Qty61Wd3clTHRaDimJXxfvWTaRBDu"
+},
+{
+"path": "CHM 102 / 5AUDIO -MODULE 5 -VALENCE BOND THEORY, VSEPR THEORY.pptx",
+"kind": "file",
+"id": "163Z35_G7V-6Ks93A4j4KHHp5yiEHygbW"
+},
+{
+"path": "CHM 102 / 6AUDIO -MODULE 5 -VALENCE BOND THEORY, VSEPR THEORY.pptx",
+"kind": "file",
+"id": "16s7f1_GkiO3nJZqZ7fWoC7sDyJaGxuiC"
+},
+{
+"path": "CHM 102 / 7AUDIO -MODULE 5B--CHEMICAL BONDING --THE VALENCE BOND THEAORY--2.pptx",
+"kind": "file",
+"id": "172kGBIoh_NYsFQIoCBpWRXe-8PzlvSoa"
+},
+{
+"path": "CHM 102 / 8AUDIO --CLASS QUESTION-ANSWER.pptx",
+"kind": "file",
+"id": "17ARhOeK7Sd9j5e8LfpseYo41aZq57pBt"
+},
+{
+"path": "CHM 102 / 9AUDIO-MODULE 6 ---INTERMOLECULAR FORCES OF ATTRACTION.pptx",
+"kind": "file",
+"id": "17C0qnZoc3UkjNALenGBAmr02q3lUfvj7"
+},
+{
+"path": "CHM 102 B / 10Alcohol note.pptx",
+"kind": "file",
+"id": "17KjZbaMTOH-F0xSDkE_TjTgUN_-T8zCP"
+},
+{
+"path": "CHM 102 B / 11CARBOHYDRATES lecture notes [Autosaved].pptx",
+"kind": "file",
+"id": "1BLCJtUqp5bdfSjsDt-AHkn2beJKV8ggc"
+},
+{
+"path": "CHM 102 B / 1Lecture 1 picture presentation.pptx",
+"kind": "file",
+"id": "1EPzaPRh27uYKbpG_UnyQmxg5GwT5kS3w"
+},
+{
+"path": "CHM 102 B / 2Lecture 2 picture presentation.pptx",
+"kind": "file",
+"id": "1ERKqX8NR22tRzPgZPJxXYaLA7Ed5vBQs"
+},
+{
+"path": "CHM 102 B / 3CHM 102 ALKANES with audio.pptx",
+"kind": "file",
+"id": "1I8w59CLGUhDhLdm8r4XVOZO6Hd2hNCrj"
+},
+{
+"path": "CHM 102 B / 4CHM 102 ALKENES with audio.pptx",
+"kind": "file",
+"id": "1IAI-AjC-fGxHu3h7X6w_JcyDpilhEqGr"
+},
+{
+"path": "CHM 102 B / 5CHM 102 ALKYNES with audio.pptx",
+"kind": "file",
+"id": "1Kb5ZKW6yUHtnDjlWxC7GoOrQRZG6_TqT"
+},
+{
+"path": "CHM 102 B / 6carboxylic acid.pptx",
+"kind": "file",
+"id": "17DPw11qJJ7hdoFuN7bxk4-Ljue6e_KBZ"
+},
+{
+"path": "CHM 102 B / 7PROTEINS.pptx",
+"kind": "file",
+"id": "17EPgAbJ7VkFUKZ7QK9-169dbnL62Jwfj"
+},
+{
+"path": "CHM 102 B / 8FATS and OILS.pptx",
+"kind": "file",
+"id": "17EfMHzJofYjhR4AKDdU8k7N713vrnV4G"
+},
+{
+"path": "CHM 102 B / 9Amines lecture note.pptx",
+"kind": "file",
+"id": "17JRoTa6zCEInnEI7wBuMb5JhaSQUSycv"
+},
+{
+"path": "LIB 001 / 1LIB 001 COURSE STUDY GUIDE.docx",
+"kind": "file",
+"id": "1P0viRjvG_QWLED1xyYEo7E6iUd_18K7_"
+},
+{
+"path": "LIB 001 / 2a Module 2 Concept of Information.pdf",
+"kind": "file",
+"id": "1P2MK_wh97537uuBStZVJYSPg3nIxiJgw"
+},
+{
+"path": "LIB 001 / 2b Module 2 explanation",
+"kind": "file",
+"id": "1P3GmHHZSCCTSc6gnc4QSsqGJR5gezIoU"
+},
+{
+"path": "LIB 001 / 3a Module 3 Information Literacy.pptx",
+"kind": "file",
+"id": "1P3Jq0lXC30zTO7WOZRIMe0DLmhXdO8I0"
+},
+{
+"path": "LIB 001 / 3b information literacy explanation 1",
+"kind": "file",
+"id": "1P6H5329gGcbgaf6shJ8uLb9mg5k_juPI"
+},
+{
+"path": "LIB 001 / 3c information literacy explanation 2",
+"kind": "file",
+"id": "1P61kzWtNo5InH8CshORdlENKgCrtEHtG"
+},
+{
+"path": "LIB 001 / 4a Module 4 Information Access Tools.pdf",
+"kind": "file",
+"id": "1P8KE-kMTjO1z7TnXHgKOQch7A7EPlfto"
+},
+{
+"path": "LIB 001 / 4b module4 explanation 2",
+"kind": "file",
+"id": "1P9l7yo0UaTftH2WVN7yhD9EB5C-rtQow"
+},
+{
+"path": "LIB 001 / 5a Module 5 Reference Sources.pptx",
+"kind": "file",
+"id": "1PArTwD-E7uOqx8reLjS3beZgykMySBPj"
+},
+{
+"path": "LIB 001 / 5bmodule5explanation.aac",
+"kind": "file",
+"id": "1PDsMumYjpmB0RHEj1j-ulPzqmDwGjyMh"
+},
+{
+"path": "LIB 001 / 6a Module 6 Legal Issues.pdf",
+"kind": "file",
+"id": "1PE6aGYoxA5vMwTuP-c4YgRT9yTm6QJ4X"
+},
+{
+"path": "LIB 001 / 6b module 6a explanation",
+"kind": "file",
+"id": "1PEfFLhTn9qTzz1-ecxegjRohLp2e1GdS"
+},
+{
+"path": "LIB 001 / 6c explanation6b",
+"kind": "file",
+"id": "1PFdNPlWtwKvNu9_hkNHVmxzOJMtir7Ci"
+},
+{
+"path": "LIB 001 / 7a 'MODULE 7 REPORT WRITING AND CITATION.pptx'",
+"kind": "file",
+"id": "1PG83W8rZnGERknIIayu_5nzV-UrX18FG"
+},
+{
+"path": "LIB 001 / 7b explanation module7",
+"kind": "file",
+"id": "1PGCD8ICjNoju5j_M6qSdLrhcYX89uP4F"
+},
+{
+"path": "PHY 105 / 3. Module 2c.pdf",
+"kind": "file",
+"id": "1KxYGWgXDOP4KchHLK3OMspplXXydg48D"
+},
+{
+"path": "PHY 106 / 10PHY 106 – Physics for Biological Science Students II - 2021-3-VO.pptx",
+"kind": "file",
+"id": "1Ek7UoAQxnIRvuGjrw2G8ri-5s2sVh91Y"
+},
+{
+"path": "PHY 106 / 11PHY 106 – Physics for Biological Science Students II - 2021-4 -VO.pptx",
+"kind": "file",
+"id": "1ElJbGpdNQM_cyYK54x2hHm_rb3YOsFmn"
+},
+{
+"path": "PHY 106 / 12Mirror and lenses",
+"kind": "file",
+"id": "1NjL_yNhCGBTSJXpJasypbJV_tjtWkCOt"
+},
+{
+"path": "PHY 106 / 13Reflection and Refraction of light.pdf",
+"kind": "file",
+"id": "1NqPMR9IITzrjkDmMP3ylX5EvLG7M7qk6"
+},
+{
+"path": "PHY 106 / 14PHY 106 Experimentation 1 A.pdf",
+"kind": "file",
+"id": "1TWoRy42M3AomBpdG1tQLYW0wLoEB2Xj2"
+},
+{
+"path": "PHY 106 / 15PHY 106 Experimentation 2A.pdf",
+"kind": "file",
+"id": "1XLqU89Rjm5dBdT7QuWuvWndmDtyrEitK"
+},
+{
+"path": "PHY 106 / 16PHY106_Module 6_Lecture 1_Upload.ppt",
+"kind": "file",
+"id": "1ac6ZaQ41S_gIUEuW0Xl-o1LPhzXJBlhq"
+},
+{
+"path": "PHY 106 / 17PHY106_Module 6_Lecture 2_Upload.pptx",
+"kind": "file",
+"id": "1avi4gvr4f5P65IpQq-XBnjJJE7mvnl0_"
+},
+{
+"path": "PHY 106 / 18PHY106_19_20_Module 6 Tutorial Questions.pdf",
+"kind": "file",
+"id": "17rj3403JHVxRinYwdEbHVhqsUbSbYLPs"
+},
+{
+"path": "PHY 106 / 19Atomic_and_Nuclear_Physics.pptx",
+"kind": "file",
+"id": "17uxFPqrIQqlRJGksBa9d4ncgydpEbABY"
+},
+{
+"path": "PHY 106 / 1Phy 106 Pdf",
+"kind": "file",
+"id": "11_IlTeeaJjZAj7zedguJJ19mjgfxj3rm"
+},
+{
+"path": "PHY 106 / 20Photoelectric Effect lecture.pdf",
+"kind": "file",
+"id": "183IUhgkZGx6v0wzmN8UIFoF7o46YyiYs"
+},
+{
+"path": "PHY 106 / 21TRM-12.ppt",
+"kind": "file",
+"id": "186z-tXPajgM5LExn13QzRAEPtDZ_Ei-3"
+},
+{
+"path": "PHY 106 / 2PHY 106 for 2019_2020.pptx",
+"kind": "file",
+"id": "14pHMgLKW3aYIazNAjI-HQgqKMXYVgiTh"
+},
+{
+"path": "PHY 106 / 3PHY106_ELECTRIC _FLUX _and _GAUSS _LAW.pdf",
+"kind": "file",
+"id": "187Rj52VwQSS-ZYLIkiWx8q6yPRUOfAZS"
+},
+{
+"path": "PHY 106 / 4CURRENT_AND_RESISTANCE_PT1.pdf",
+"kind": "file",
+"id": "187f3g5sh1RzQMJSiVUL8i4Avy5_Hlj27"
+},
+{
+"path": "PHY 106 / 5CURRENT AND RESISTANCE_part2.pdf",
+"kind": "file",
+"id": "19ZBxjpRfmhpV7v_hrRNRtwSVSuoh2-bb"
+},
+{
+"path": "PHY 106 / 6BASIC ELECTRIC CIRCUIT.pdf",
+"kind": "file",
+"id": "1Bq3ApAH93IZeb1YxcjNb2prph-Vc2YhG"
+},
+{
+"path": "PHY 106 / 7BASIC_ELECTRIC_CIRCUIT_Part2.pdf",
+"kind": "file",
+"id": "1BtaBr2VmnNrmYre41KL0Or-6GLA7v6K7"
+},
+{
+"path": "PHY 106 / 8PHY 106 – Physics for Biological Science Students II - 2021-VO.pptx",
+"kind": "file",
+"id": "1Bv5dHlBdYBVleYf7JA-Kirr57mUlKiOS"
+},
+{
+"path": "PHY 106 / 9PHY 106 – Physics for Biological Science Students II - 2021-2 -VO.pptx",
+"kind": "file",
+"id": "1CETzgpn1Gbs_SGTSqUSHxSNGwbpRSvQ_"
+},
+{
+"path": "SEA 002 / 1HUMAN RESOURCES MANAGEMENT.docx",
+"kind": "file",
+"id": "15bwnkrMToQIAOVOg0wd7Ia0YDm6apgDT"
+},
+{
+"path": "SEA 002 / 2Marketing Note SEA 002.docx",
+"kind": "file",
+"id": "17PP5rjp6EY4043tM8IBKmtykb4CGXBMf"
+},
+{
+"path": "SEA 002 / 3SEA002 COMPLETE MATERIAL.pdf",
+"kind": "file",
+"id": "17lSZdQFVFehETIybCW-OJYS7j1Nvvq7o"
+},
+{
+"path": "SSC102 / 1SSC102 Audio Lecture on Topic One The Nature of Economics.mp4",
+"kind": "file",
+"id": "1XObbCCwUc_db8b3CDZzJhOku5Ng2Jz5A"
+},
+{
+"path": "SSC102 / 2SSC102 Topic Two The Scope and Methods of Econs.3gpp",
+"kind": "file",
+"id": "1XVFAPm5wbJNoj_9nSkWc-uMLgFgP7P4-"
+},
+{
+"path": "SSC102 / 3Topic 3_Economic Systems to Solve Economic Problems.pdf",
+"kind": "file",
+"id": "1XbnsIgLPuytk0v6KmI2xBP1PCU4xx_ka"
+},
+{
+"path": "SSC102 / 4Topic 4 _Comparative Analysis of World Economies.pdf",
+"kind": "file",
+"id": "1Xf4S2XPoE83iHDw1zL8vnmLA_AUD0kyU"
+},
+{
+"path": "SSC102 / 5SSC102 Lecture note on Inflation and Unempoyment.docx",
+"kind": "file",
+"id": "1WicJpYij0wmu_k4uwYojsFdZ3srmcXLR"
+},
+{
+"path": "SSC102 / 6SSC 102 Economic Agents.pdf",
+"kind": "file",
+"id": "1WjacOPnN8g5Phf-NfW49fBPqBU8M-JW5"
+},
+{
+"path": "SSC102 / 7SDGs.pdf",
+"kind": "file",
+"id": "1Wqtgmj7XSl9Zdasvf7tDU4ZTu4m-NWiE"
+},
+{
+"path": "ZOO 101 / 1 Module 1 - Animal complexity.pdf",
+"kind": "file",
+"id": "1gmo0AlSofXI0g_3r8fyAkxru_HPyGlz0"
+},
+{
+"path": "ZOO 101 / 2 Module 2 -Embryology, Animal classification and diversity.pdf",
+"kind": "file",
+"id": "1hKuoyEeQ7N7-dzAvGHGspS-chsO7Sh54"
+},
+{
+"path": "ZOO 101 / 3 Diagrams of Blastocoelomate.pdf",
+"kind": "file",
+"id": "1gkRZkwwWS9ErffZ2dUAMFbDGQBgwOkPY"
+},
+{
+"path": "ZOO 101 / 3B Module 3 -  Blastocoelomate Anmimals I (Pseudocoelomate).pdf",
+"kind": "file",
+"id": "1hW3Wkj6guCNcN6vbaykJ9M-5zwRDweg7"
+},
+{
+"path": "ZOO 101 / 4 Module 4 -  Eucoelomates Diagrams.pdf",
+"kind": "file",
+"id": "1hKVdQRTVHbK4GpVhbQ_z3HQeI014_GoK"
+},
+{
+"path": "ZOO 101 / 4B MODULE 4 - Eucoelomate Animals.pdf",
+"kind": "file",
+"id": "1h9ULe7HJ6hm7R-u_B83QPvW3s3JBtNEd"
+},
+{
+"path": "ZOO 101 / 5 Aquatic Mandibulates and Molluscs Diagrams.pdf",
+"kind": "file",
+"id": "1hRl5XFcCk0rEBFrmz87prj4NKphhUFYd"
+},
+{
+"path": "ZOO 101 / 5B AQUATIC MANDIBULATES and Molluscs.pdf",
+"kind": "file",
+"id": "1gjwT0NU8a_0YZ9h7aHzJCK0u7ZNg8Wzj"
+},
+{
+"path": "ZOO 101 / 6 4_5971867801332222036.pdf",
+"kind": "file",
+"id": "1kcphGsk4oKUjEAWQfX3NtpZz8AzvXDL_"
+},
+{
+"path": "ZOO 101 / 7 PHYLUM CHORDATA_UROCHORDATES AND CEPHALOCHORDATES.pdf",
+"kind": "file",
+"id": "1h04bxeBJn4_OLVrk_1nrstupvD97py9P"
+},
+{
+"path": "ZOO 101 / 8 PHYLUM CHORDATA 2.pdf",
+"kind": "file",
+"id": "1h9Vl-CgkFur3SN9piSyzqKFH96h0nDpU"
+},
+{
+"path": "ZOO 101 / 9 PHYLUM CHORDATA 3.pdf",
+"kind": "file",
+"id": "1h7Jr8g6e2L4sNvM7TR7b39bIr-02PDjw"
+}
+]

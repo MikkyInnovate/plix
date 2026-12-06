@@ -1,0 +1,2247 @@
+[
+{
+"path": "First Semester",
+"kind": "folder",
+"id": "14ME-PUWsmMBYFF3G0Wb3l33XoIHmQXIb"
+},
+{
+"path": "Second Semester",
+"kind": "folder",
+"id": "1dNr8cwZO45g7BwvMwQDMeKLZin7vHQpu"
+},
+{
+"path": "(ADOPTED) NASS CONSTITUTION.pdf",
+"kind": "file",
+"id": "19UVwwrxpFJV0uA789MyTYh80UlfJu0tj"
+},
+{
+"path": "First Semester / BOT 101 - Introductory botany 1",
+"kind": "folder",
+"id": "1MFL7xWOFXa4zKABNTaTK-LL8aX1pE4WD"
+},
+{
+"path": "First Semester / BOT 103 - Experimental botany 1",
+"kind": "folder",
+"id": "1WTxYJHKcZKI4YBcfe42qgDRjNSDym0Uz"
+},
+{
+"path": "First Semester / CHM 101 - Introductory chemistry 1",
+"kind": "folder",
+"id": "1KPjcu7OIwmRySrx6aIjKOPGCLKVu4nUK"
+},
+{
+"path": "First Semester / CHM 103 - Experimental chemistry 1",
+"kind": "folder",
+"id": "12dgv53EuJRrO__h4EneegcOS_ntRr7F3"
+},
+{
+"path": "First Semester / LIB 001 - Use of library",
+"kind": "folder",
+"id": "1DlqSeW_uFz8M4o3jHQVhwxfIwORpfLeK"
+},
+{
+"path": "First Semester / MTH 105",
+"kind": "folder",
+"id": "1Himxhpxk-7IxlLnPVPEM5-Z1MKdAzaWu"
+},
+{
+"path": "First Semester / PHY 105 - Physics for biological science 1",
+"kind": "folder",
+"id": "1GqMDI_SuJGoCpwOFe3mFvyCPFpozjvov"
+},
+{
+"path": "First Semester / PHY 107 - Experimental physics 1",
+"kind": "folder",
+"id": "1KSnBYnFLVaFyiVpVwZiMK4YTp9Lx15c1"
+},
+{
+"path": "First Semester / SER 001 - Use of English",
+"kind": "folder",
+"id": "17pnQB3LLZfye5r44HODF1skrP0np0Fk3"
+},
+{
+"path": "First Semester / SSC 101 - Man and his social environment",
+"kind": "folder",
+"id": "1OXBZiwjvbPcI2X35RkGJ1AGGEcRrGdV8"
+},
+{
+"path": "First Semester / ZOO 101 - Introductory zoology 1",
+"kind": "folder",
+"id": "1TdHFc2OYgSvO7B7fJA6btiVH4yiwr-g3"
+},
+{
+"path": "First Semester / ZOO 103 - Experimental zoology 1",
+"kind": "folder",
+"id": "1B4T4QPxVuUcWRswlBQjM_HKOR0LF44u4"
+},
+{
+"path": "Second Semester / BOT 102",
+"kind": "folder",
+"id": "1fe85NZ1bhF6o4rqIRNDcdMt6tMZPF3P9"
+},
+{
+"path": "Second Semester / BOT 104",
+"kind": "folder",
+"id": "1QflJOoaV-1VblSU99AmhX47hB6quVsBA"
+},
+{
+"path": "Second Semester / CHM 102",
+"kind": "folder",
+"id": "1dmppc4Sm_dAW_w61WwNau0ZiSC9CyB8-"
+},
+{
+"path": "Second Semester / CHM 104",
+"kind": "folder",
+"id": "1w8z8TjFi8ZsEJBw5zXPtB-mzv62WLIvd"
+},
+{
+"path": "Second Semester / LIB 001",
+"kind": "folder",
+"id": "1rcfSsWizXaES6y8O4X4-p67OQ-GSh_1X"
+},
+{
+"path": "Second Semester / PHY 106",
+"kind": "folder",
+"id": "1tUqkdW6slzWXAwXF6lZV9YZNtYI0Hhbd"
+},
+{
+"path": "Second Semester / PHY 108",
+"kind": "folder",
+"id": "1Hyd0B8FIbFwL4PaoWFjvJ9ZdoQoXkZs2"
+},
+{
+"path": "Second Semester / SER 001",
+"kind": "folder",
+"id": "1IZuYxuLFBQyYHzLDyk0y13drcy0GiMBd"
+},
+{
+"path": "Second Semester / SSC 102",
+"kind": "folder",
+"id": "1M2HFLpRrwnNYDHC5toq2RaId8ITAV-G0"
+},
+{
+"path": "Second Semester / ZOO 102",
+"kind": "folder",
+"id": "11oSwBmVVHKYAH3BQVJMuJKwmlE7aEz_8"
+},
+{
+"path": "Second Semester / ZOO 104",
+"kind": "folder",
+"id": "1BBt-1Cvv6v0xW7QRIXZ_7EKTlOpuRD8t"
+},
+{
+"path": "First Semester / BOT 101 - Introductory botany 1 / Lectures",
+"kind": "folder",
+"id": "10ZZkoDsdUn8htVfuuWHbDplt9_hQ_SrR"
+},
+{
+"path": "First Semester / BOT 101 - Introductory botany 1 / BOT 101 LECTURE SCHEDULE 19-20(1).pdf",
+"kind": "file",
+"id": "10ytmn8hMck6w2TEJmqpVViZBLbX00GKp"
+},
+{
+"path": "First Semester / BOT 101 - Introductory botany 1 / Course material.pdf",
+"kind": "file",
+"id": "10Rs4TZziXgXFOqTswpR3uphFeRW9H0Yp"
+},
+{
+"path": "First Semester / BOT 101 - Introductory botany 1 / General biology.pdf",
+"kind": "file",
+"id": "115nWcjZZlZgoyVJQIDf8vCPuMvz-REE1"
+},
+{
+"path": "First Semester / CHM 101 - Introductory chemistry 1 / Atomic Theory",
+"kind": "folder",
+"id": "14LrCbTqUCjnnhpc814fVvu0ier5iaPyn"
+},
+{
+"path": "First Semester / CHM 101 - Introductory chemistry 1 / Chemical Equilibrium",
+"kind": "folder",
+"id": "16iPcJUBybyNvLAoHKlOJ8Oec7ot_Db27"
+},
+{
+"path": "First Semester / CHM 101 - Introductory chemistry 1 / Chemical Kinetics (Reactions)",
+"kind": "folder",
+"id": "19v6xe2kLtBVyYv8NkyRPZ-u__Oq569VS"
+},
+{
+"path": "First Semester / CHM 101 - Introductory chemistry 1 / Course Outline",
+"kind": "folder",
+"id": "13ZK30z8C5Yc_wNdRwKsjdsMlvKcI6GVR"
+},
+{
+"path": "First Semester / CHM 101 - Introductory chemistry 1 / Electrochemistry",
+"kind": "folder",
+"id": "18Lm__dzOFTE_xapWBtL1ImdFdwEccXq6"
+},
+{
+"path": "First Semester / CHM 101 - Introductory chemistry 1 / Introduction and Matter",
+"kind": "folder",
+"id": "13fKtPN7lYA55wFVnz8jGC8W9HaercGzK"
+},
+{
+"path": "First Semester / CHM 101 - Introductory chemistry 1 / Radioactivity",
+"kind": "folder",
+"id": "1AlXFJ8GbJOWKHRaLISqbiPYOjuerGXA5"
+},
+{
+"path": "First Semester / CHM 101 - Introductory chemistry 1 / Stoichiometry",
+"kind": "folder",
+"id": "13pwKYsYXL9DLhnFzabA0VvHmGsKbkjtb"
+},
+{
+"path": "First Semester / CHM 101 - Introductory chemistry 1 / Thermochemistry",
+"kind": "folder",
+"id": "17i3qQPhwfRZaVn7A3og9R_jH8b20lqqk"
+},
+{
+"path": "First Semester / LIB 001 - Use of library / LIB material",
+"kind": "file",
+"id": "1AnStR4xZD-TQC22WOXG_sG3ByUE1_mGt"
+},
+{
+"path": "First Semester / MTH 105 / Differential Calculus",
+"kind": "folder",
+"id": "1MCGB42XPKM5a5zX64BlVCEv_T1Z74sik"
+},
+{
+"path": "First Semester / MTH 105 / Inequalities",
+"kind": "folder",
+"id": "1KVjG4hLVx6J81C3jMQ6tYwaKhH3OXck_"
+},
+{
+"path": "First Semester / MTH 105 / Matrices",
+"kind": "folder",
+"id": "1K62oeXzag25KSYjxNwAhOpS37-xhHZ_Q"
+},
+{
+"path": "First Semester / MTH 105 / Quadratic Equations",
+"kind": "folder",
+"id": "1JpwUfUlMj-ChNi8WwYxS9sdo1-1JCtzZ"
+},
+{
+"path": "First Semester / MTH 105 / Set Theory",
+"kind": "folder",
+"id": "1JHeyoDT261q14cZkmMTTvw6RUVfdXqb8"
+},
+{
+"path": "First Semester / MTH 105 / Trigonometry",
+"kind": "folder",
+"id": "1Kk11_pjHgtLxA__KqxziQnlsaGJWinOc"
+},
+{
+"path": "First Semester / PHY 105 - Physics for biological science 1 / 1. Forces and Newton's Laws",
+"kind": "folder",
+"id": "1C7by9c5RMLzklfFql6FdDo_RgTiZG9Vx"
+},
+{
+"path": "First Semester / PHY 105 - Physics for biological science 1 / 2. Forces and Newton's Laws cont'd",
+"kind": "folder",
+"id": "1C9DpZIjn3Iq-2H3_ROi_b0s1Jd0CSuy_"
+},
+{
+"path": "First Semester / PHY 105 - Physics for biological science 1 / 3. Friction, Work, Energy, and power",
+"kind": "folder",
+"id": "1CB31ma3gConNDbwBfKtgg5TKryioHQ3_"
+},
+{
+"path": "First Semester / PHY 105 - Physics for biological science 1 / 4. Work, Energy and power",
+"kind": "folder",
+"id": "1CFM4fWw6r-ZzrzWhEX1z4qkaJPkoTbiB"
+},
+{
+"path": "First Semester / PHY 105 - Physics for biological science 1 / 5. Work, Energy and power cont'd",
+"kind": "folder",
+"id": "1CGids26GlvFJNLyXndttyDi206CAZrkv"
+},
+{
+"path": "First Semester / PHY 105 - Physics for biological science 1 / 6. Momentum and Collision",
+"kind": "folder",
+"id": "1CHhk9vB9JiN1Ib84UnisM_Azb6fY_DQr"
+},
+{
+"path": "First Semester / PHY 105 - Physics for biological science 1 / Fluid Statics and Dynamics",
+"kind": "folder",
+"id": "1EBoaeWW1sqxNZYxmjn9ptW36yEGjOInB"
+},
+{
+"path": "First Semester / PHY 105 - Physics for biological science 1 / Gravitational force",
+"kind": "folder",
+"id": "1DTX0HLhb9rpLlnyjdQDr3u5dlt4LA3iC"
+},
+{
+"path": "First Semester / PHY 105 - Physics for biological science 1 / Rotational Motion",
+"kind": "folder",
+"id": "1EYCoDkn0mF3702OOMR0no1OkLhNxkK4U"
+},
+{
+"path": "First Semester / PHY 105 - Physics for biological science 1 / Solids",
+"kind": "folder",
+"id": "1FCTQOFtiS_BAJHPPnIAHTyF2JjZQbFPB"
+},
+{
+"path": "First Semester / PHY 105 - Physics for biological science 1 / Thermal Physics",
+"kind": "folder",
+"id": "1FlljOWzzkW0tVo7I4QHtjcwESCIYKUg8"
+},
+{
+"path": "First Semester / PHY 105 - Physics for biological science 1 / Thermodynamics",
+"kind": "folder",
+"id": "1FovXDKStC-CY0YwgMattx76b1CZXZPdX"
+},
+{
+"path": "First Semester / PHY 105 - Physics for biological science 1 / Vibrations and Waves",
+"kind": "folder",
+"id": "1GJLMmM4lX6nGMij12KvfX0Z_JYGwB6QB"
+},
+{
+"path": "First Semester / SER 001 - Use of English / Lectures",
+"kind": "folder",
+"id": "16mq8aIzCVcIP-bLe0xqXZp18ofvdeqeW"
+},
+{
+"path": "First Semester / SER 001 - Use of English / Outline",
+"kind": "folder",
+"id": "16oHNU1eQd-tahJ_azRFbwY2KhaX4MbEZ"
+},
+{
+"path": "First Semester / SSC 101 - Man and his social environment / Culture - How to Think Like an Anthropologist ( PDFDrive )_34-65.pdf",
+"kind": "file",
+"id": "16ykPk1JaVrsUiKWAY5SudvPXngP61Y8b"
+},
+{
+"path": "First Semester / SSC 101 - Man and his social environment / SSC 101 note.pdf",
+"kind": "file",
+"id": "16vaMS4nXkO6b_y2B7PP4JsBeLIZhQkfF"
+},
+{
+"path": "First Semester / SSC 101 - Man and his social environment / William A. Haviland - Cultural Anthropology (Case Studies in Cultural Anthropology)-Harcourt Brace College Publishers (1998)_65-88.pdf",
+"kind": "file",
+"id": "16yTv8u5KeMTeqKvpirw5kHv4ErPokqXV"
+},
+{
+"path": "First Semester / ZOO 101 - Introductory zoology 1 / 1. Animal complexity (Levels of organization)",
+"kind": "folder",
+"id": "1AqO1DmMiXpLdVU4de0YsVi53ZusZPEVs"
+},
+{
+"path": "First Semester / ZOO 101 - Introductory zoology 1 / 2. Animal classification and diversity",
+"kind": "folder",
+"id": "1Art4fmfU-a0eWcJkQNApwatNH_lhXQ6N"
+},
+{
+"path": "First Semester / ZOO 101 - Introductory zoology 1 / 3. Blastocoelomate Animals",
+"kind": "folder",
+"id": "1AwVNdhY1smG2vRJoJ3u5EuabcLy7zboo"
+},
+{
+"path": "First Semester / ZOO 101 - Introductory zoology 1 / 4. Eucoelomate animals",
+"kind": "folder",
+"id": "1B-WJorT2OVELMUlgx0Go_0mL_k7qmMM7"
+},
+{
+"path": "First Semester / ZOO 101 - Introductory zoology 1 / 5. Phylum Echinodermata",
+"kind": "folder",
+"id": "1B1HLnxY0wHSK-dHNgEaoePtexIsUW8hh"
+},
+{
+"path": "First Semester / ZOO 101 - Introductory zoology 1 / 6. Phylum Chordata",
+"kind": "folder",
+"id": "1B1_0U8sFf-BX3ffGLv3PDujsyri4Jk5u"
+},
+{
+"path": "First Semester / ZOO 101 - Introductory zoology 1 / Course Outline",
+"kind": "folder",
+"id": "1B3ShQTR9263sJoq6so6JIrBF3Q7m6ePM"
+},
+{
+"path": "Second Semester / BOT 102 / Lectures",
+"kind": "folder",
+"id": "1IC0zOcmrcUgONccqXiSKDdTqcxW47cUn"
+},
+{
+"path": "Second Semester / BOT 102 / BOT 102 LECTURE SCHEDULE 2019-2020.pdf",
+"kind": "file",
+"id": "1I4iBdmFIdHUAK4xYID0PzZfq_du2DEfp"
+},
+{
+"path": "Second Semester / BOT 102 / Past questions.pdf",
+"kind": "file",
+"id": "1I7q0rblBGSI-xycQBcYBMes0VqoYL9z7"
+},
+{
+"path": "Second Semester / CHM 102 / Course Outline",
+"kind": "folder",
+"id": "1KUDRN8sJSuHIvww_MVKjs-toL-bRDdmN"
+},
+{
+"path": "Second Semester / CHM 102 / Inorganic Chemistry",
+"kind": "folder",
+"id": "1KWOZRsDUWnkDnseWD_8I91pMf_TDBugG"
+},
+{
+"path": "Second Semester / CHM 102 / Organic Chemistry",
+"kind": "folder",
+"id": "1KUFPUHzDG5kzvc1i25zlvRApqcp09b32"
+},
+{
+"path": "Second Semester / LIB 001 / LIB compiled by Jesufunmiwo.pdf",
+"kind": "file",
+"id": "1GUH-7rQcuEHWm_Uy88rIYWrOMrZy5I5v"
+},
+{
+"path": "Second Semester / LIB 001 / MOD 1- The Library and Information organization.pptx",
+"kind": "file",
+"id": "1I2JBJQpeyOxj2oaChXuCnE2rZZTZ9xCj"
+},
+{
+"path": "Second Semester / LIB 001 / MOD 2- Concept of Information.pdf",
+"kind": "file",
+"id": "1I0_TAcERqp4T7wSw1PTcrk1sWIWn06ed"
+},
+{
+"path": "Second Semester / LIB 001 / MOD 3- Information Literacy.pptx",
+"kind": "file",
+"id": "1I13hJX-Yo8VnVpretFF7uBIf-cSFYDZ3"
+},
+{
+"path": "Second Semester / LIB 001 / MOD 4- Information Access Tools.pdf",
+"kind": "file",
+"id": "1Hs8jAMLMnxf_tMBU_8_ieNRtfsdXVruA"
+},
+{
+"path": "Second Semester / LIB 001 / MOD 5- Reference Sources.pptx",
+"kind": "file",
+"id": "1HwNWCla0TCnLu43994r-n2Dy-jLaUThX"
+},
+{
+"path": "Second Semester / LIB 001 / MOD 6- Legal Issues.pdf",
+"kind": "file",
+"id": "1HqexHAL3GRG8JH05S8EcLvb2TECY7cW6"
+},
+{
+"path": "Second Semester / PHY 106 / Atomic and Nuclear Physics",
+"kind": "folder",
+"id": "1NvCKjGqkVGLbqIIPJk8_2HW03ruUcxcv"
+},
+{
+"path": "Second Semester / PHY 106 / Basic Electric Circuits",
+"kind": "folder",
+"id": "1NFBtmYP62HDyhLwm93cCzFMCrPbSFC3T"
+},
+{
+"path": "Second Semester / PHY 106 / Current and Resistance",
+"kind": "folder",
+"id": "1NOpQfZTYUkOmAnlf9cGzVm8Va679mnqC"
+},
+{
+"path": "Second Semester / PHY 106 / Electrostatics and Electric field",
+"kind": "folder",
+"id": "1N6L8s6gslGq_9uRTr_Ze7--Ci4ofzyiw"
+},
+{
+"path": "Second Semester / PHY 106 / Light Waves",
+"kind": "folder",
+"id": "1NQ7eXIoo5a1AtnJd4yOFYchkAJ8zjpRN"
+},
+{
+"path": "Second Semester / PHY 106 / Magnetism and AC Circuits",
+"kind": "folder",
+"id": "1NQv5ZYXtyTzWDnU2Sz8Ukgjg-QOJtMYZ"
+},
+{
+"path": "Second Semester / PHY 106 / Quantum Physics",
+"kind": "folder",
+"id": "1Nb3G5FVQXvN0X3K4O-8DX4EXcX3uNbzB"
+},
+{
+"path": "Second Semester / PHY 106 / Relativity",
+"kind": "folder",
+"id": "1NYf02Y_GhjVBqRCwf2LJmgIVTh-_uOiT"
+},
+{
+"path": "Second Semester / PHY 106 / Tutorial Questions",
+"kind": "folder",
+"id": "1NjXGtqlho1lSWmywZ8LXcZJNAIambu8j"
+},
+{
+"path": "Second Semester / SSC 102 / Comparative Analysis of World Economies(4).pdf",
+"kind": "file",
+"id": "1JeJgWfV9twViPAqgFv-CcJZNCw58NfkA"
+},
+{
+"path": "Second Semester / SSC 102 / Economic Agents and Institutions.pdf",
+"kind": "file",
+"id": "1Jq5IoWlR-E2AiAwptkgxTo2X5JaFquH1"
+},
+{
+"path": "Second Semester / SSC 102 / Economic Systems to Solve Economic Problems(3).pdf",
+"kind": "file",
+"id": "1K-TUycni5si-fHaldmCAWgz7SvTRt531"
+},
+{
+"path": "Second Semester / SSC 102 / Inflation and Unempoyment.docx",
+"kind": "file",
+"id": "1K1Eiu36kBI66VAKCft0IzAIoJo2iDB5z"
+},
+{
+"path": "Second Semester / SSC 102 / SSC102 note.pdf",
+"kind": "file",
+"id": "1K2Gy14gz1-kdb1zGx0FD4_vYTUeg1p6Y"
+},
+{
+"path": "Second Semester / SSC 102 / Sustainable Development Goals.pdf",
+"kind": "file",
+"id": "1KAh0P0mcc_wg0RruuBOmFjx1uN9TmUVi"
+},
+{
+"path": "Second Semester / SSC 102 / The nature of Economics(1).mp3",
+"kind": "file",
+"id": "1KCmnioQFMiB1A8ONkHTq_WLhd37nXx0S"
+},
+{
+"path": "Second Semester / SSC 102 / The Scope and Methods of Economics(2).mp3",
+"kind": "file",
+"id": "1KFL0MseFb7Zmv1Vk-eby-BUmEbujy_Bn"
+},
+{
+"path": "Second Semester / ZOO 102 / 1. Ecology",
+"kind": "folder",
+"id": "1GaFxK1Hwn5sh2yTUzmkJROiDXMERv0CF"
+},
+{
+"path": "Second Semester / ZOO 102 / 2. Nutrition",
+"kind": "folder",
+"id": "1Ge5sUmJmTrT4j9MZ62AYmjG9-qobBWHy"
+},
+{
+"path": "Second Semester / ZOO 102 / 3. Excretion",
+"kind": "folder",
+"id": "1Gewc5YyRHvtP2d6yTq8mROL-gugpTVpc"
+},
+{
+"path": "Second Semester / ZOO 102 / 4. Respiration",
+"kind": "folder",
+"id": "1GkOWmjJNSFraPKfLGfa7lITIB6uWeOHA"
+},
+{
+"path": "Second Semester / ZOO 102 / 5. Reproduction",
+"kind": "folder",
+"id": "1Gk_zxCkKcnTiptKnZChJYkB6PhFFVA6F"
+},
+{
+"path": "Second Semester / ZOO 102 / 7. Genetics",
+"kind": "folder",
+"id": "1Gm9bKHxr46xU7RHz2_rRzdyfaGuJxo_3"
+},
+{
+"path": "Second Semester / ZOO 102 / Vertebrate Biology",
+"kind": "folder",
+"id": "1Glgunva_LXo_fzpZ3uGKGFkA-sEA_RCe"
+},
+{
+"path": "First Semester / BOT 101 - Introductory botany 1 / Lectures / CELLS AND MICROSCOPES (1)",
+"kind": "folder",
+"id": "10_LxLqIjFE_7oICMndftIjEFqCdP7JIG"
+},
+{
+"path": "First Semester / BOT 101 - Introductory botany 1 / Lectures / ECOLOGY (4)",
+"kind": "folder",
+"id": "13KKe807Tfb0sEPCgkDTR1bIrgT-YMx9x"
+},
+{
+"path": "First Semester / BOT 101 - Introductory botany 1 / Lectures / PHYSIOLOGY (3)",
+"kind": "folder",
+"id": "11i_z2fMLB2u638LRcB4bg_cRGbb3gdYG"
+},
+{
+"path": "First Semester / BOT 101 - Introductory botany 1 / Lectures / REPRODUCTION AND INHERITANCE (2)",
+"kind": "folder",
+"id": "116w6bf_M16ILNFhbiZVvaEsFpxKkQeii"
+},
+{
+"path": "First Semester / CHM 101 - Introductory chemistry 1 / Atomic Theory / Lecture 1",
+"kind": "folder",
+"id": "14Rza8RYTewwg2kvLz853StdnBWq1Qhjj"
+},
+{
+"path": "First Semester / CHM 101 - Introductory chemistry 1 / Atomic Theory / Lecture 2",
+"kind": "folder",
+"id": "14SGCMH6wSMjkyEnqww3oHFfAWNgmNRSN"
+},
+{
+"path": "First Semester / CHM 101 - Introductory chemistry 1 / Atomic Theory / Lecture 3",
+"kind": "folder",
+"id": "14_YDpmtyfcDGwRD40uj9_3Cn97ZT8guu"
+},
+{
+"path": "First Semester / CHM 101 - Introductory chemistry 1 / Atomic Theory / Lecture 4",
+"kind": "folder",
+"id": "14riSfZwOuzyllJdsIXQ5vxxn1jvbwmux"
+},
+{
+"path": "First Semester / CHM 101 - Introductory chemistry 1 / Atomic Theory / Lecture 5",
+"kind": "folder",
+"id": "14yd3TwK3BMajzv5koqb4ymI_ziMJblOi"
+},
+{
+"path": "First Semester / CHM 101 - Introductory chemistry 1 / Atomic Theory / Outline on Atomic Theory",
+"kind": "folder",
+"id": "14Qxu5M3Z-OoJxAjnLQ8nnAM98PzgPRxL"
+},
+{
+"path": "First Semester / CHM 101 - Introductory chemistry 1 / Chemical Equilibrium / Lectures",
+"kind": "folder",
+"id": "1710ErPboQzxy_v3jVASPtDwRv3LNqb1T"
+},
+{
+"path": "First Semester / CHM 101 - Introductory chemistry 1 / Chemical Equilibrium / Outline",
+"kind": "folder",
+"id": "172eE8zg2HOL3wUdwhH4_oG2iDKxGOAhZ"
+},
+{
+"path": "First Semester / CHM 101 - Introductory chemistry 1 / Chemical Equilibrium / Questions",
+"kind": "folder",
+"id": "17Al5WplBd-qqMKrUGea5vURjN40sleqn"
+},
+{
+"path": "First Semester / CHM 101 - Introductory chemistry 1 / Chemical Kinetics (Reactions) / Assignments",
+"kind": "folder",
+"id": "1A31gZLrCylBTzOSuCHztb2beSC2U8sB8"
+},
+{
+"path": "First Semester / CHM 101 - Introductory chemistry 1 / Chemical Kinetics (Reactions) / Lectures",
+"kind": "folder",
+"id": "19w-Bo5W7a2S3nz7HcpzI9bTlH2xHod2H"
+},
+{
+"path": "First Semester / CHM 101 - Introductory chemistry 1 / Course Outline / CHM 101 2019-2020 Outline and Distribution  list.pdf",
+"kind": "file",
+"id": "13eh0Hln2i2Bm0YLnVLYQvbc62qygeSVF"
+},
+{
+"path": "First Semester / CHM 101 - Introductory chemistry 1 / Electrochemistry / Assignments",
+"kind": "folder",
+"id": "18xznq16pbsXCiPUv3_JX--Bf4XMf0d9g"
+},
+{
+"path": "First Semester / CHM 101 - Introductory chemistry 1 / Electrochemistry / Lectures",
+"kind": "folder",
+"id": "18R_4ZN6LUxGk-61V98NeI74k-hbz0NWl"
+},
+{
+"path": "First Semester / CHM 101 - Introductory chemistry 1 / Introduction and Matter / Introduction.pdf",
+"kind": "file",
+"id": "13fvBQfuQyibS115kdifD_Fh87okgQWjf"
+},
+{
+"path": "First Semester / CHM 101 - Introductory chemistry 1 / Introduction and Matter / Matter.pptx",
+"kind": "file",
+"id": "13kROMK5qAfr_7bIh9jo-UcSy5P1E2_rp"
+},
+{
+"path": "First Semester / CHM 101 - Introductory chemistry 1 / Radioactivity / RADIOACTIVITY.pptx",
+"kind": "file",
+"id": "1AmHJLZUF2rqIEZt8RnpIQGBR92vWz1hj"
+},
+{
+"path": "First Semester / CHM 101 - Introductory chemistry 1 / Stoichiometry / Further Exercise on EF and EF (5).pptx",
+"kind": "file",
+"id": "14-JG0wiEVWBpgN62ECxrIQBAXIds_EaC"
+},
+{
+"path": "First Semester / CHM 101 - Introductory chemistry 1 / Stoichiometry / Stoichiometry cont'd (6).pptx",
+"kind": "file",
+"id": "145GYMflBysHWW8y6sjwlfh6tPHMozGiJ"
+},
+{
+"path": "First Semester / CHM 101 - Introductory chemistry 1 / Stoichiometry / Stoichiometry cont'd (7).pptx",
+"kind": "file",
+"id": "14AQq8CF7I1jZ-DjUivvJN4K-b_XSgdtH"
+},
+{
+"path": "First Semester / CHM 101 - Introductory chemistry 1 / Stoichiometry / Stoichiometry cont'd 1.pptx",
+"kind": "file",
+"id": "14C1lNZ64aVbXsfNPJ8YFhalgFTwOXIv0"
+},
+{
+"path": "First Semester / CHM 101 - Introductory chemistry 1 / Stoichiometry / Stoichiometry cont'd 2.pptx",
+"kind": "file",
+"id": "14Cbc7uRTolo3nMTjgu47a3_c0vpvZH-V"
+},
+{
+"path": "First Semester / CHM 101 - Introductory chemistry 1 / Stoichiometry / Stoichiometry cont'd 3.pptx",
+"kind": "file",
+"id": "14D3hRGySHqoYWigfZjjiSKg-3Suyk1yA"
+},
+{
+"path": "First Semester / CHM 101 - Introductory chemistry 1 / Stoichiometry / Stoichiometry Cont'd 4.pptx",
+"kind": "file",
+"id": "14FiQar9jH2H8cR55lKC61TvfHeQ6BHL6"
+},
+{
+"path": "First Semester / CHM 101 - Introductory chemistry 1 / Stoichiometry / STOICHIOMETRY.pdf",
+"kind": "file",
+"id": "14GSN5GNOwLya4m1le7hWz0skhFGSNuCe"
+},
+{
+"path": "First Semester / CHM 101 - Introductory chemistry 1 / Thermochemistry / Lectures",
+"kind": "folder",
+"id": "17kBIFtFfRBDrjWQlYPe0WXsTSmZGaEoA"
+},
+{
+"path": "First Semester / CHM 101 - Introductory chemistry 1 / Thermochemistry / Outline",
+"kind": "folder",
+"id": "17r1GDbGO0TXFg-XTbDvrYYI9o1tOvUAm"
+},
+{
+"path": "First Semester / MTH 105 / Differential Calculus / Differentiation 1",
+"kind": "folder",
+"id": "1MTsnOu-wVZocbY_9TBqNQItzFQVTSd6B"
+},
+{
+"path": "First Semester / MTH 105 / Differential Calculus / Differentiation 2",
+"kind": "folder",
+"id": "1MTvJES9y0elLGw8y8nA0MAdf66ttg1Kq"
+},
+{
+"path": "First Semester / MTH 105 / Differential Calculus / limits -MTH 105.pdf",
+"kind": "file",
+"id": "1Mca_V_W_UOvLtxH6wioULHcVGKNNRcGm"
+},
+{
+"path": "First Semester / MTH 105 / Inequalities / Inequalities 2.pdf",
+"kind": "file",
+"id": "1KgDB8isRudPVAMVwk6DDF9lonVhbJHoA"
+},
+{
+"path": "First Semester / MTH 105 / Inequalities / Inequalities.pdf",
+"kind": "file",
+"id": "1Kg8t-KJmYtULb_vbqZQZkWquxsVAsdZN"
+},
+{
+"path": "First Semester / MTH 105 / Matrices / Introduction to Matrices.pdf",
+"kind": "file",
+"id": "1K8DY3Hh5d_4IYC2PeErKj3OlNZjlEjZ_"
+},
+{
+"path": "First Semester / MTH 105 / Matrices / Inverse of Matrices.pdf",
+"kind": "file",
+"id": "1KK_EK4LFulGilNv1e3bAvioSx1N3DsSP"
+},
+{
+"path": "First Semester / MTH 105 / Matrices / Solution of systems of linear equations.pdf",
+"kind": "file",
+"id": "1KRPNkVp9L6PYmGC7b8DgcoqzEmfOv0sq"
+},
+{
+"path": "First Semester / MTH 105 / Quadratic Equations / Quadratic Equations 1.pdf",
+"kind": "file",
+"id": "1JxyYR4Rh0EfFtR6IEPoUh8NkB1gFyPEF"
+},
+{
+"path": "First Semester / MTH 105 / Quadratic Equations / Quadratic Equations 2.pdf",
+"kind": "file",
+"id": "1JyhGYJoXJ_RgV0G0ym0cEgciH-2KJaYJ"
+},
+{
+"path": "First Semester / MTH 105 / Quadratic Equations / Quadratic Equations 3.pdf",
+"kind": "file",
+"id": "1JvVwfouy_r5_YN4Go_jFhkCQ5xA4CnQx"
+},
+{
+"path": "First Semester / MTH 105 / Set Theory / Set Theory 1",
+"kind": "folder",
+"id": "1JLnZHShYtXX0ejNquM-wA6h6S84r_aB7"
+},
+{
+"path": "First Semester / MTH 105 / Set Theory / Set Theory 2",
+"kind": "folder",
+"id": "1JOMSEHVArmiHdvaVSlQ251kNErPny6t0"
+},
+{
+"path": "First Semester / MTH 105 / Trigonometry / MTH 105-Makinde.pdf",
+"kind": "file",
+"id": "1Kk87UbnXDFxACk14GrptLfKddBe5a-Yq"
+},
+{
+"path": "First Semester / PHY 105 - Physics for biological science 1 / 1. Forces and Newton's Laws / Moduled 2_1st Lecture.mp3",
+"kind": "file",
+"id": "1CHo2cbKCyI2ty6wvqHMRS37kAQKxhvBt"
+},
+{
+"path": "First Semester / PHY 105 - Physics for biological science 1 / 1. Forces and Newton's Laws / PHY 105 1st lecture.pdf",
+"kind": "file",
+"id": "1CHquhIy9YV3q5ZaDYr5KmtWX-i004m53"
+},
+{
+"path": "First Semester / PHY 105 - Physics for biological science 1 / 2. Forces and Newton's Laws cont'd / PHY 105 2nd lecture.pdf",
+"kind": "file",
+"id": "1CXPi60pVO7do22_gNeRnlFwkSb_ttlrB"
+},
+{
+"path": "First Semester / PHY 105 - Physics for biological science 1 / 3. Friction, Work, Energy, and power / 3rd lecture.pdf",
+"kind": "file",
+"id": "1Cg97_OUvhjVsF1WoKJnc7FDtPflkUWMX"
+},
+{
+"path": "First Semester / PHY 105 - Physics for biological science 1 / 3. Friction, Work, Energy, and power / Module 2_3rd Lecture.mp3",
+"kind": "file",
+"id": "1CilqRBUDI-lHVevBvnRJQcKfMvYr0DrD"
+},
+{
+"path": "First Semester / PHY 105 - Physics for biological science 1 / 4. Work, Energy and power / 4th lecture.pdf",
+"kind": "file",
+"id": "1CkUggvFy2_N2UBewtdIMOPVWWnh7gQXO"
+},
+{
+"path": "First Semester / PHY 105 - Physics for biological science 1 / 4. Work, Energy and power / Module 2_4th Lecture.mp3",
+"kind": "file",
+"id": "1CnrjLP7pegHTnwHSjVFTPfj_SiZb1_9q"
+},
+{
+"path": "First Semester / PHY 105 - Physics for biological science 1 / 5. Work, Energy and power cont'd / 5th lecture.pdf",
+"kind": "file",
+"id": "1CqgK_EpphKRtuCPBXpLSEN0d_MPGsUIZ"
+},
+{
+"path": "First Semester / PHY 105 - Physics for biological science 1 / 5. Work, Energy and power cont'd / Module 2_5th Lecture.mp3",
+"kind": "file",
+"id": "1CzcciAM_D4M5ltDoiA1PsPRt83AP1leo"
+},
+{
+"path": "First Semester / PHY 105 - Physics for biological science 1 / 6. Momentum and Collision / 6th lecture.pdf",
+"kind": "file",
+"id": "1D861sxpMKgnVgZgDj_MAT5mDJhi2fQG6"
+},
+{
+"path": "First Semester / PHY 105 - Physics for biological science 1 / 6. Momentum and Collision / Module 2_6th Lecture.mp3",
+"kind": "file",
+"id": "1DAATEgdnRkdjBorWxKlsD3ftrwOUv0jX"
+},
+{
+"path": "First Semester / PHY 105 - Physics for biological science 1 / Fluid Statics and Dynamics / Lecture 1 (Fluid Statics)",
+"kind": "folder",
+"id": "1EE2G3mfSOkuaY83lb8uX3jXSxM3_WIod"
+},
+{
+"path": "First Semester / PHY 105 - Physics for biological science 1 / Fluid Statics and Dynamics / Lecture 2 (Fluid Dynamics)",
+"kind": "folder",
+"id": "1EESWRxcE1YPMmLmgciqmz9__us48sb_r"
+},
+{
+"path": "First Semester / PHY 105 - Physics for biological science 1 / Gravitational force / Lecture 1",
+"kind": "folder",
+"id": "1DmWYQz33UmUw0OOMevu5C0w-hAcFZ_P4"
+},
+{
+"path": "First Semester / PHY 105 - Physics for biological science 1 / Gravitational force / Lecture 2",
+"kind": "folder",
+"id": "1DakPZfnwIGBKZvKOCybsNFWf9sY3Lhod"
+},
+{
+"path": "First Semester / PHY 105 - Physics for biological science 1 / Rotational Motion / 1st Lecture (Rotational motion).pptx",
+"kind": "file",
+"id": "1EZ1kNRdutuaN64D6ryn96rTHmY854HB5"
+},
+{
+"path": "First Semester / PHY 105 - Physics for biological science 1 / Rotational Motion / 2nd Lecture (rotational motion).pdf",
+"kind": "file",
+"id": "1EhEzfPB-Wns2D4jkf6ckOY1QscVp_3os"
+},
+{
+"path": "First Semester / PHY 105 - Physics for biological science 1 / Rotational Motion / 3rd Lecture (Rotational motion).pdf",
+"kind": "file",
+"id": "1EoWqujWHxvnVJfiOvfnAELmEZS6hQj8d"
+},
+{
+"path": "First Semester / PHY 105 - Physics for biological science 1 / Rotational Motion / 4th Lecture (Rotational motion).pdf",
+"kind": "file",
+"id": "1F2w0mEywLBlvThqwA4E355nX6TuH311g"
+},
+{
+"path": "First Semester / PHY 105 - Physics for biological science 1 / Solids / PHY 105- 4 SOLIDS-A.pptx",
+"kind": "file",
+"id": "1FQpleKf7zfPgnEvi5AOYQqBiO26vguzK"
+},
+{
+"path": "First Semester / PHY 105 - Physics for biological science 1 / Solids / PHY 105- 4 SOLIDS-B.pptx",
+"kind": "file",
+"id": "1FZJMWNyPWt0t2uKS4ZMc63AhrzolFKtG"
+},
+{
+"path": "First Semester / PHY 105 - Physics for biological science 1 / Solids / PHY 105- 4 SOLIDS-C.pptx",
+"kind": "file",
+"id": "1FUkpyfHriSOd8KMzTu7HkJY11dvYRqtC"
+},
+{
+"path": "First Semester / PHY 105 - Physics for biological science 1 / Thermal Physics / PHY 02 Thermal Physics.pdf",
+"kind": "file",
+"id": "1FnXrxLI5podik_Ue80qt4sPeVb66CXrW"
+},
+{
+"path": "First Semester / PHY 105 - Physics for biological science 1 / Thermal Physics / Thermal PHY 1.pptx",
+"kind": "file",
+"id": "1FoMdpGtf-uMIwQkUfn27hFTa9MaL5es2"
+},
+{
+"path": "First Semester / PHY 105 - Physics for biological science 1 / Thermodynamics / 1st Lecture",
+"kind": "folder",
+"id": "1FqdqbpIj4FQy4mr6jDvMEnWNkeC0V7Y8"
+},
+{
+"path": "First Semester / PHY 105 - Physics for biological science 1 / Thermodynamics / 2nd Lecture",
+"kind": "folder",
+"id": "1FuSgH_YdiCbMV-P5aW_ZJvinD2ES5cwD"
+},
+{
+"path": "First Semester / PHY 105 - Physics for biological science 1 / Thermodynamics / 3rd Lecture",
+"kind": "folder",
+"id": "1FvivK9ATl-UyboDEfQoXzahgigeAuXTh"
+},
+{
+"path": "First Semester / PHY 105 - Physics for biological science 1 / Thermodynamics / 4th Lecture",
+"kind": "folder",
+"id": "1FzA9-z3odGudqCR-SObErFvoa_NGcLG1"
+},
+{
+"path": "First Semester / PHY 105 - Physics for biological science 1 / Vibrations and Waves / Lecture_Phy105_Topic1_Vibrations and Waves.pptx",
+"kind": "file",
+"id": "1GRjjMYasEp1yru5VipeultAYHskiXpka"
+},
+{
+"path": "First Semester / PHY 105 - Physics for biological science 1 / Vibrations and Waves / Lecture_Phy105_Topic1_Vibrations and Waves_lecture 2.pptx",
+"kind": "file",
+"id": "1GQN66Fe7gT7o9jmrwEuANOCREWdLKeEx"
+},
+{
+"path": "First Semester / SER 001 - Use of English / Lectures / English word Stress (9).pptx",
+"kind": "file",
+"id": "160vooRvqAXPqxlGNoHMFlHJf3n5f5-Bs"
+},
+{
+"path": "First Semester / SER 001 - Use of English / Lectures / Internet English (11).pptx",
+"kind": "file",
+"id": "162cFVUG8weGWZaOHljNAUcE8HNYYuA-N"
+},
+{
+"path": "First Semester / SER 001 - Use of English / Lectures / Introduction (1).pptx",
+"kind": "file",
+"id": "163dTM-qeNuHjqpG9N0AqCr6Y4wWotzsb"
+},
+{
+"path": "First Semester / SER 001 - Use of English / Lectures / Listening skills (3).pptx",
+"kind": "file",
+"id": "16DC_k8zzqVN6xwbI_RkdqSbip5VbITT1"
+},
+{
+"path": "First Semester / SER 001 - Use of English / Lectures / Note taking and note making (2).pptx",
+"kind": "file",
+"id": "16DD2fjVN42Nq3bKahJ4tdmmxsIJPFTwC"
+},
+{
+"path": "First Semester / SER 001 - Use of English / Lectures / Reading Skills (Reading types and strategies) 5.pptx",
+"kind": "file",
+"id": "16R-4V6IOyodipTqf-j25_8Y1gtor3XTy"
+},
+{
+"path": "First Semester / SER 001 - Use of English / Lectures / Speaking and reading skills (4).pptx",
+"kind": "file",
+"id": "16RLqB9xGMDMbMvb3_yBK4jg56LwBsv5d"
+},
+{
+"path": "First Semester / SER 001 - Use of English / Lectures / The Dictionary (6).pptx",
+"kind": "file",
+"id": "16Sy4bGuOl8_MVAtiEJ0pDOstbT4QTckI"
+},
+{
+"path": "First Semester / SER 001 - Use of English / Lectures / The English Sounds (8).pptx",
+"kind": "file",
+"id": "16TDNycbj6qyGIfSgpcSB0zmMsmXpVIY7"
+},
+{
+"path": "First Semester / SER 001 - Use of English / Lectures / Varieties of English (7).pptx",
+"kind": "file",
+"id": "16Z1XUOX2MW1tpEeFCo6IHUrFUtrhmbVr"
+},
+{
+"path": "First Semester / SER 001 - Use of English / Lectures / Varieties of English 7.pptx",
+"kind": "file",
+"id": "16cN9TSutjwdqKjsZhWmda371bzwAU1IN"
+},
+{
+"path": "First Semester / SER 001 - Use of English / Lectures / Word formation processes in English (10).pptx",
+"kind": "file",
+"id": "16d0bEftUAH_WcpbNpK1t_fk1-uZAFrEu"
+},
+{
+"path": "First Semester / SER 001 - Use of English / Outline / SER 001 outline.pptx",
+"kind": "file",
+"id": "15yllVPohhzHO0W6--7h_UyAKRb9MRNXt"
+},
+{
+"path": "First Semester / ZOO 101 - Introductory zoology 1 / 1. Animal complexity (Levels of organization) / Animal complexity(1st).pdf",
+"kind": "file",
+"id": "1B3asyURIBGrjr2AW8WKvgOg-1PVb4ZBH"
+},
+{
+"path": "First Semester / ZOO 101 - Introductory zoology 1 / 1. Animal complexity (Levels of organization) / Levels_of_organisation_an_organism__Cells__Biology__FuseSchool(1080p).mp4",
+"kind": "file",
+"id": "1B5cj5KZ_MhXQaTUXUY3W5OYUzu3KpHd9"
+},
+{
+"path": "First Semester / ZOO 101 - Introductory zoology 1 / 1. Animal complexity (Levels of organization) / Levels_of_Organization_in_Biology(720p).mp4",
+"kind": "file",
+"id": "1B5_SLarTyEPRa6HkVgLKnt8aOowl4GMS"
+},
+{
+"path": "First Semester / ZOO 101 - Introductory zoology 1 / 2. Animal classification and diversity / Module 2 -Embryology, Animal classification and diversity.pdf",
+"kind": "file",
+"id": "1BYYZxO_bCf3hQqWwm_jNEncLsXHmvceu"
+},
+{
+"path": "First Semester / ZOO 101 - Introductory zoology 1 / 3. Blastocoelomate Animals / Diagrams of Blastocoelomate.pdf",
+"kind": "file",
+"id": "1B_TCLd6LW1DuG3bRZNri0eCp9l3OPZW8"
+},
+{
+"path": "First Semester / ZOO 101 - Introductory zoology 1 / 3. Blastocoelomate Animals / Module 3 -  Blastocoelomate Animals I (Pseudocoelomate).pdf",
+"kind": "file",
+"id": "1BZxtxDl1bBGejMzDyM8og3PesxrIqluF"
+},
+{
+"path": "First Semester / ZOO 101 - Introductory zoology 1 / 4. Eucoelomate animals / Module 4 -  Eucoelomates Diagrams.pdf",
+"kind": "file",
+"id": "1Ba6SkVGccCMDbPhq4VA7NJ_RgkpVsetH"
+},
+{
+"path": "First Semester / ZOO 101 - Introductory zoology 1 / 4. Eucoelomate animals / MODULE 4 - Eucoelomate Animals.pdf",
+"kind": "file",
+"id": "1BkNkbzLYxhNPHFLo1nJ2KhD82zIg2b2t"
+},
+{
+"path": "First Semester / ZOO 101 - Introductory zoology 1 / 5. Phylum Echinodermata / PHYLUM ECHINODERMATA.pdf",
+"kind": "file",
+"id": "1BkjWMDY1_WTpaZIkeZZBD9gI0neTTbdb"
+},
+{
+"path": "First Semester / ZOO 101 - Introductory zoology 1 / 6. Phylum Chordata / PHYLUM CHORDATA 2.pdf",
+"kind": "file",
+"id": "1Bn5ToFPthhSII3E7L6xp8Z_BSb6u9Yey"
+},
+{
+"path": "First Semester / ZOO 101 - Introductory zoology 1 / 6. Phylum Chordata / PHYLUM CHORDATA 3.pdf",
+"kind": "file",
+"id": "1BrTISgfBxyXK9zACBA9GhCRmCUgXj3A1"
+},
+{
+"path": "First Semester / ZOO 101 - Introductory zoology 1 / 6. Phylum Chordata / PHYLUM CHORDATA_UROCHORDATES AND CEPHALOCHORDATES.pdf",
+"kind": "file",
+"id": "1Bxi5i8GmXioAmB-0qa0hx9or0TCaTwmw"
+},
+{
+"path": "First Semester / ZOO 101 - Introductory zoology 1 / Course Outline / ZOO 101.jpg",
+"kind": "file",
+"id": "1C3kDBtT6_FRKmGeC_8pROVtUFx51L7tM"
+},
+{
+"path": "Second Semester / BOT 102 / Lectures / 1. Evolution of Plants",
+"kind": "folder",
+"id": "1IEr_EuD6Ybkk-4VJhvL0r1K-wfTRjAPK"
+},
+{
+"path": "Second Semester / BOT 102 / Lectures / 2. Gymnosperms",
+"kind": "folder",
+"id": "1IN4Xo6wOhoUo-w9XtRl0r3DeDiJ37AzQ"
+},
+{
+"path": "Second Semester / BOT 102 / Lectures / 3. Angiosperms Morphology",
+"kind": "folder",
+"id": "1IOu6-Hc5yIOS-GAY8grxSQi3m5YABH4F"
+},
+{
+"path": "Second Semester / BOT 102 / Lectures / 4. Cryptogams",
+"kind": "folder",
+"id": "1IQmDkWXcs63SKkodlmCqpK-GyEWERJk_"
+},
+{
+"path": "Second Semester / BOT 102 / Lectures / 5. Classification and Binomial nomenclature",
+"kind": "folder",
+"id": "1IUGpjL_AKAM4CowhLvtgvoXtJPnZDnsp"
+},
+{
+"path": "Second Semester / BOT 102 / Lectures / 6. Plant Anatomy",
+"kind": "folder",
+"id": "1IULEa_9pnwnCtbUzsb6bBdcaoRkBax6Y"
+},
+{
+"path": "Second Semester / BOT 102 / Lectures / 7. Ethnobotany",
+"kind": "folder",
+"id": "1IZvnqcpqqwll-gwJr0kXaafdEoLI90oH"
+},
+{
+"path": "Second Semester / CHM 102 / Course Outline / CHM 102 Course Outline.docx",
+"kind": "file",
+"id": "1LYYPiAgG7FgP_im9Wun5IMFHe8OJFOoK"
+},
+{
+"path": "Second Semester / CHM 102 / Inorganic Chemistry / Chemical Bonding",
+"kind": "folder",
+"id": "1Lc9IXZVyA_iNc_lQdSqzsA08XG5pvhTE"
+},
+{
+"path": "Second Semester / CHM 102 / Inorganic Chemistry / Groups and Elements of the periodic table",
+"kind": "folder",
+"id": "1LcNXQYC6tQ_WhiK3mfbsO-SPIuJG5m-H"
+},
+{
+"path": "Second Semester / CHM 102 / Inorganic Chemistry / Qualitative Analysis",
+"kind": "folder",
+"id": "1LbgljD2qqA8czMSZuD9X2Fc1oesu71Rd"
+},
+{
+"path": "Second Semester / CHM 102 / Organic Chemistry / 'Identification of Organic compounds.pdf",
+"kind": "file",
+"id": "1KX1szUIUlTcG5RS9GjUgj-UYM5cvFj1j"
+},
+{
+"path": "Second Semester / CHM 102 / Organic Chemistry / ALCOHOLS.pptx",
+"kind": "file",
+"id": "1KaGsXCDyoLg-fpJVBnUgUlxOdS9B8dd4"
+},
+{
+"path": "Second Semester / CHM 102 / Organic Chemistry / ALDEHYDES & KETONES.pptx",
+"kind": "file",
+"id": "1Kk3uD-Jqw1_OH_TUu_C878y4ZIH8E-PD"
+},
+{
+"path": "Second Semester / CHM 102 / Organic Chemistry / ALKANES.pdf",
+"kind": "file",
+"id": "1KkOvAUkBy5ipqTyHVoAvd2QQRh3kMQ3c"
+},
+{
+"path": "Second Semester / CHM 102 / Organic Chemistry / ALKENES.pdf",
+"kind": "file",
+"id": "1KlxI0Sz2UgUaVrTP_Q8WRBoqxYSiuaqn"
+},
+{
+"path": "Second Semester / CHM 102 / Organic Chemistry / ALKYL HALIDES.pdf",
+"kind": "file",
+"id": "1KnGi36ztxKdoXj_9TpxQOni4GL_mmycf"
+},
+{
+"path": "Second Semester / CHM 102 / Organic Chemistry / ALKYNES.pdf",
+"kind": "file",
+"id": "1KyxhjCbmRcob4U1a0kr5w6IYw416RDwg"
+},
+{
+"path": "Second Semester / CHM 102 / Organic Chemistry / Amines.pptx",
+"kind": "file",
+"id": "1L32LPQ05sUFg2WdxSzu8H3GJdaECts9q"
+},
+{
+"path": "Second Semester / CHM 102 / Organic Chemistry / CARBOHYDRATES.pptx",
+"kind": "file",
+"id": "1L38m3l1D4-UP1VfubZxQWFu16jFGFD0M"
+},
+{
+"path": "Second Semester / CHM 102 / Organic Chemistry / Carboxylic acids.pptx",
+"kind": "file",
+"id": "1L5Xu9iq5thtleZnlnGht8Ui9RlpNkVvb"
+},
+{
+"path": "Second Semester / CHM 102 / Organic Chemistry / FATS and OILS.pptx",
+"kind": "file",
+"id": "1LGB3Ew8u7u5_f9sPNc4bTCSqGjz9n0RY"
+},
+{
+"path": "Second Semester / CHM 102 / Organic Chemistry / Identification of Organic Compounds.pptx",
+"kind": "file",
+"id": "1LHYZ3I2IN-1NvPK0OA-VMd4wiHTMWOTb"
+},
+{
+"path": "Second Semester / CHM 102 / Organic Chemistry / Introduction to Organic Chemistry.pptx",
+"kind": "file",
+"id": "1LMR8XViRmzauvhV2pTTwn9dA4v17_MUG"
+},
+{
+"path": "Second Semester / CHM 102 / Organic Chemistry / Lecture 3 picture presentation.pptx",
+"kind": "file",
+"id": "1LP9Ktl3n-EDbaPp_MOH6bkQgkYosLvSg"
+},
+{
+"path": "Second Semester / CHM 102 / Organic Chemistry / PROTEINS.pptx",
+"kind": "file",
+"id": "1LQxLRKOnHghGEEFkeToc-9DA6GPkkRcr"
+},
+{
+"path": "Second Semester / PHY 106 / Atomic and Nuclear Physics / Atomic and Nuclear Physics.pptx",
+"kind": "file",
+"id": "1PHvqiUM4VpwxgEVp_IVkUs_B-O3f8fvB"
+},
+{
+"path": "Second Semester / PHY 106 / Atomic and Nuclear Physics / The atomic nucleus and Nuclear Physics.ppt",
+"kind": "file",
+"id": "1PS0cMGDFI6ua95Y-i6Tf3nT8LYxMZMsW"
+},
+{
+"path": "Second Semester / PHY 106 / Basic Electric Circuits / BASIC ELECTRIC CIRCUIT 2.pptx",
+"kind": "file",
+"id": "1O7Lcal-hEb08gB6taWMaNq_j89kFMBgs"
+},
+{
+"path": "Second Semester / PHY 106 / Basic Electric Circuits / BASIC ELECTRIC CIRCUIT.pptx",
+"kind": "file",
+"id": "1O9WgnJr_Pv13e3aOY3P_OMyX187e_et6"
+},
+{
+"path": "Second Semester / PHY 106 / Current and Resistance / CURRENT AND RESISTANCE 2.pptx",
+"kind": "file",
+"id": "1O9yWtdj8zWE2IPI6nTr9QE-Enul1gQQs"
+},
+{
+"path": "Second Semester / PHY 106 / Current and Resistance / CURRENT AND RESISTANCE.pptx",
+"kind": "file",
+"id": "1OKap25CFABGyZlxqwEA9QgBx9j_UgYkn"
+},
+{
+"path": "Second Semester / PHY 106 / Electrostatics and Electric field / Electric Flux and Gauss' Law",
+"kind": "folder",
+"id": "1O-LVt01CHeo-4WIFnXajjcknk_zY_j60"
+},
+{
+"path": "Second Semester / PHY 106 / Electrostatics and Electric field / Electrostatics(and fields), e. potential & Capacitance.pptx",
+"kind": "file",
+"id": "1NzFs9SuWz68YSjKThJMk388Pswhobebd"
+},
+{
+"path": "Second Semester / PHY 106 / Light Waves / Mirrors and Lenses.pptx",
+"kind": "file",
+"id": "1OPnMjWRVA2LZW81JWHf9og1YnlExBdf2"
+},
+{
+"path": "Second Semester / PHY 106 / Light Waves / Optical instruments.pdf",
+"kind": "file",
+"id": "1Ob9-JdxiXipoe7yBW4YSjQRp0Gi94emS"
+},
+{
+"path": "Second Semester / PHY 106 / Light Waves / Reflection and refraction.pdf",
+"kind": "file",
+"id": "1ObU2QTpCdmquPs-tUChWDoyNvKUnT1jl"
+},
+{
+"path": "Second Semester / PHY 106 / Light Waves / Wave optics and Optical instruments.pdf",
+"kind": "file",
+"id": "1Oe-L8CEUQ7hw7x2qufObAOn4T_0iyayS"
+},
+{
+"path": "Second Semester / PHY 106 / Magnetism and AC Circuits / Magnetism and AC Circuits.pptx",
+"kind": "file",
+"id": "1OeIf3gi9EnNm34KW5lXhtY2ZbxmpOPKd"
+},
+{
+"path": "Second Semester / PHY 106 / Magnetism and AC Circuits / Magnetism Lecture 1.pptx",
+"kind": "file",
+"id": "1OfsZvy2llEtrNn2vaUDmU4XSWtE8xyA9"
+},
+{
+"path": "Second Semester / PHY 106 / Magnetism and AC Circuits / Magnetism Lecture 2.pptx",
+"kind": "file",
+"id": "1Ogl5P7ZPuUpALOwjsMtxDgB1P1j4i1UT"
+},
+{
+"path": "Second Semester / PHY 106 / Magnetism and AC Circuits / Magnetism Lecture 3.pptx",
+"kind": "file",
+"id": "1Oj5PS0oh1wAhCnI3n26wsh6dcyuIRSEu"
+},
+{
+"path": "Second Semester / PHY 106 / Magnetism and AC Circuits / Magnetism Lecture 4 (AC Circuits).pptx",
+"kind": "file",
+"id": "1Oj8V9N393yWXUZGa_1yW69NE5uylylb0"
+},
+{
+"path": "Second Semester / PHY 106 / Quantum Physics / Photoelectric Effect.pdf",
+"kind": "file",
+"id": "1P1d8KW7BTtHH-my6ZhtgavGhfNjWPQUs"
+},
+{
+"path": "Second Semester / PHY 106 / Quantum Physics / Quantum Physics 2.pptx",
+"kind": "file",
+"id": "1P5pzvSAQyV-45bwPSRhZ1GmRaasntJ_J"
+},
+{
+"path": "Second Semester / PHY 106 / Quantum Physics / Quantum Physics 3.pptx",
+"kind": "file",
+"id": "1P92As9CWFE2g_XcFDhmm0hr2LA5y8RxD"
+},
+{
+"path": "Second Semester / PHY 106 / Quantum Physics / Relativity, Quantum Physics.pptx",
+"kind": "file",
+"id": "1PGMKSBIIYOdrY2lNI5davcAhd-EqaJh2"
+},
+{
+"path": "Second Semester / PHY 106 / Relativity / Relativity (1).pptx",
+"kind": "file",
+"id": "1OyrRaINqQpI8oow6mfDDxFBEhTyfGXRs"
+},
+{
+"path": "Second Semester / PHY 106 / Tutorial Questions / Module 6 Tutorial Questions.pdf",
+"kind": "file",
+"id": "1PH9WWENJLbQa37zXlqVSZVUp9fBiYU2u"
+},
+{
+"path": "Second Semester / ZOO 102 / 1. Ecology / Autecology and Synecology.pdf",
+"kind": "file",
+"id": "1H5pw1TaMhcP1k8ppalmM1upUeKdQLq8_"
+},
+{
+"path": "Second Semester / ZOO 102 / 1. Ecology / Community and Ecosystem Ecology.pdf",
+"kind": "file",
+"id": "1GoGJXmBOcp8zoCmKbI3XgOz5Y1bzFsWu"
+},
+{
+"path": "Second Semester / ZOO 102 / 1. Ecology / Ecological Niche and Habitats.pdf",
+"kind": "file",
+"id": "1GvVLfQtbSzW7anNL-YpoKDCenDDDY__P"
+},
+{
+"path": "Second Semester / ZOO 102 / 1. Ecology / Introduction to the Concepts of Ecology.pdf",
+"kind": "file",
+"id": "1GxwgJFZgZsqMJXFw8jY6G0Bki5Hte2aZ"
+},
+{
+"path": "Second Semester / ZOO 102 / 2. Nutrition / ANIMAL NUTRITION.docx",
+"kind": "file",
+"id": "1HB013i28CfCT_s53ZMiacz_YepQVKbMu"
+},
+{
+"path": "Second Semester / ZOO 102 / 3. Excretion / Excretion.docx",
+"kind": "file",
+"id": "1HEOADClsuz_Kn2d4UaSN1XHGcAeAIAwx"
+},
+{
+"path": "Second Semester / ZOO 102 / 4. Respiration / RESPIRATION.docx",
+"kind": "file",
+"id": "1HGW8sWiaA-F2a0trNpsJZ5LVJ_S8AFTu"
+},
+{
+"path": "Second Semester / ZOO 102 / 5. Reproduction / Reproduction in Animals.docx",
+"kind": "file",
+"id": "1HJcmDth4SVFxkEGCmwYXqzIS5iSdQ5cP"
+},
+{
+"path": "Second Semester / ZOO 102 / 7. Genetics / History of Genetics (1).docx",
+"kind": "file",
+"id": "1HSqwe6ghwhQ6YDPJIBQaq7FjKX9ExmzI"
+},
+{
+"path": "Second Semester / ZOO 102 / 7. Genetics / Importance of Genetics and others(2).docx",
+"kind": "file",
+"id": "1HUJlPhvxr_FRq6_NlXUagDylXlJlhir0"
+},
+{
+"path": "Second Semester / ZOO 102 / 7. Genetics / Mendel's Laws & Biochemical Basis of Heredity(3).docx",
+"kind": "file",
+"id": "1HelFZgVwvS14sptWoMsUmLknW4Uf8_Px"
+},
+{
+"path": "Second Semester / ZOO 102 / Vertebrate Biology / Introductory Vertebrate Biology.docx",
+"kind": "file",
+"id": "1HLVm0WvwH1Orhjvg_E91TENFlW3OTMOK"
+},
+{
+"path": "First Semester / BOT 101 - Introductory botany 1 / Lectures / CELLS AND MICROSCOPES (1) / Lecture 1 (Intro to cells).pdf",
+"kind": "file",
+"id": "10oqRZbWYCB8L-fIWDQ6XIRI29b-HhLlw"
+},
+{
+"path": "First Semester / BOT 101 - Introductory botany 1 / Lectures / CELLS AND MICROSCOPES (1) / Lecture 2 (Cells, Prokaryotes and Eukaryotes).pdf",
+"kind": "file",
+"id": "10qr17CwWRqJyc8-dRuZKX5IW_aKINQRD"
+},
+{
+"path": "First Semester / BOT 101 - Introductory botany 1 / Lectures / CELLS AND MICROSCOPES (1) / Lecture 3 (Organelles in cell).pdf",
+"kind": "file",
+"id": "10vpFDi8XmNKqlzkZAuwP2Xq7urvkqvF6"
+},
+{
+"path": "First Semester / BOT 101 - Introductory botany 1 / Lectures / CELLS AND MICROSCOPES (1) / Lecture 4 (Microscopes).pdf",
+"kind": "file",
+"id": "10w2uQBP006LxAjOFOUFSRV7pAD3aZt3e"
+},
+{
+"path": "First Semester / BOT 101 - Introductory botany 1 / Lectures / ECOLOGY (4) / Ecology Lecture 1.pptx",
+"kind": "file",
+"id": "13MDWPwhRWhc6-XeR3DYlYJx3f-3RJRLw"
+},
+{
+"path": "First Semester / BOT 101 - Introductory botany 1 / Lectures / ECOLOGY (4) / Ecology Lecture 2.pptx",
+"kind": "file",
+"id": "13NaJFINKJHFhM5yZwlHWBJ-c5QF-yVRI"
+},
+{
+"path": "First Semester / BOT 101 - Introductory botany 1 / Lectures / ECOLOGY (4) / Ecology Lecture 3.pptx",
+"kind": "file",
+"id": "13RubEr3nwqRw8WgaqhyOVZFZrQaQclhR"
+},
+{
+"path": "First Semester / BOT 101 - Introductory botany 1 / Lectures / ECOLOGY (4) / Ecology Lecture 4.pptx",
+"kind": "file",
+"id": "13SygfvvURxtJeRZlYXXmys-K4fjbj4mr"
+},
+{
+"path": "First Semester / BOT 101 - Introductory botany 1 / Lectures / PHYSIOLOGY (3) / PHYSIOLOGY LECTURE 1",
+"kind": "folder",
+"id": "11kpjwiimuqEBQuBkpUdb3MUJgezirw-z"
+},
+{
+"path": "First Semester / BOT 101 - Introductory botany 1 / Lectures / PHYSIOLOGY (3) / PHYSIOLOGY LECTURE 2",
+"kind": "folder",
+"id": "11tPFK4FRmp3bg35phRvV-UFo9jR-V0rY"
+},
+{
+"path": "First Semester / BOT 101 - Introductory botany 1 / Lectures / PHYSIOLOGY (3) / PHYSIOLOGY LECTURE 3",
+"kind": "folder",
+"id": "11yH-LnzHeUHf_MHNFKiC3B8ZDU1fpjzc"
+},
+{
+"path": "First Semester / BOT 101 - Introductory botany 1 / Lectures / PHYSIOLOGY (3) / PHYSIOLOGY LECTURE 4",
+"kind": "folder",
+"id": "120yIv3GdQe-4xlBp8X5NaNwhmZT3lfHn"
+},
+{
+"path": "First Semester / BOT 101 - Introductory botany 1 / Lectures / REPRODUCTION AND INHERITANCE (2) / CELL DIVISION (2).docx",
+"kind": "file",
+"id": "11cddSRM6A9u5NW7bAzK8EpB-OMnsxA5W"
+},
+{
+"path": "First Semester / BOT 101 - Introductory botany 1 / Lectures / REPRODUCTION AND INHERITANCE (2) / Mendelian Genetics (3).docx",
+"kind": "file",
+"id": "11gxtY9mkYM-pcp2B234sQWjFFgpjcUzz"
+},
+{
+"path": "First Semester / BOT 101 - Introductory botany 1 / Lectures / REPRODUCTION AND INHERITANCE (2) / Molecular Genetics 101 (4).docx",
+"kind": "file",
+"id": "11h8PtWvhW8oDRygTcQj9yBudabqlzEoj"
+},
+{
+"path": "First Semester / BOT 101 - Introductory botany 1 / Lectures / REPRODUCTION AND INHERITANCE (2) / REPRODUCTION (1).docx",
+"kind": "file",
+"id": "11gDP1_ZkWF359OmbnEcuUibwy9Jd7CNT"
+},
+{
+"path": "First Semester / CHM 101 - Introductory chemistry 1 / Atomic Theory / Lecture 1 / ATOMIC THEORY AND NATURE OF ATOMS- Lecture 1.pdf",
+"kind": "file",
+"id": "156CKwYzfrVuN2uArf52HKSCW4wnp0415"
+},
+{
+"path": "First Semester / CHM 101 - Introductory chemistry 1 / Atomic Theory / Lecture 1 / Atomic Theory Lecture 1 Audio.ogg",
+"kind": "file",
+"id": "1574MKQ1qWFjz2JhHg5qXi-yNf-xPjvRb"
+},
+{
+"path": "First Semester / CHM 101 - Introductory chemistry 1 / Atomic Theory / Lecture 2 / Atomic Theory and Nature of Atoms Lecture II.pdf",
+"kind": "file",
+"id": "15B-ozygfz6vphST3gBIWgbqymqiwHKZe"
+},
+{
+"path": "First Semester / CHM 101 - Introductory chemistry 1 / Atomic Theory / Lecture 2 / Atomic Theory LectureII_01.wav",
+"kind": "file",
+"id": "170wKnZlHc6XBb-HuvJ2JanvbbyF0VlJh"
+},
+{
+"path": "First Semester / CHM 101 - Introductory chemistry 1 / Atomic Theory / Lecture 3 / Atomic Theory and Nature of Atoms Lecture III.pdf",
+"kind": "file",
+"id": "15Ir3lHkxkkNy57JGBuo70wxxgfMq1yCc"
+},
+{
+"path": "First Semester / CHM 101 - Introductory chemistry 1 / Atomic Theory / Lecture 3 / Atomic Theory lecture III continued.mp3",
+"kind": "file",
+"id": "15OuJ5dxf6DMOYeCFyPY3s7_HdN_Uw-x4"
+},
+{
+"path": "First Semester / CHM 101 - Introductory chemistry 1 / Atomic Theory / Lecture 3 / Atomic Theory Lecture III.mp3",
+"kind": "file",
+"id": "15gPrsJfck55kyGBksc3C69YAlK4mdO4w"
+},
+{
+"path": "First Semester / CHM 101 - Introductory chemistry 1 / Atomic Theory / Lecture 4 / Atomic Theory and Nature of Atoms Lecture IV.pdf",
+"kind": "file",
+"id": "15k4Kk5k_yIZEDIQIbIJUKPhSC4U2a2A7"
+},
+{
+"path": "First Semester / CHM 101 - Introductory chemistry 1 / Atomic Theory / Lecture 4 / Atomic Theory Lecture IV.mp3",
+"kind": "file",
+"id": "15oA-Vj5cO5FhwEAnvfmIKTzmjdMIv7Ep"
+},
+{
+"path": "First Semester / CHM 101 - Introductory chemistry 1 / Atomic Theory / Lecture 5 / Atomic Theory and Nature of Atoms Lecture V.pdf",
+"kind": "file",
+"id": "15rDMsvnwdQlnlrFuNZDUt04U2D5w5zIB"
+},
+{
+"path": "First Semester / CHM 101 - Introductory chemistry 1 / Atomic Theory / Lecture 5 / Atomic theory Lecture V Audio.mp3",
+"kind": "file",
+"id": "15x20eZdVauPPFd8h2QA0CeNresFX4Lki"
+},
+{
+"path": "First Semester / CHM 101 - Introductory chemistry 1 / Atomic Theory / Outline on Atomic Theory / Brief Course Outline on Atomic Theory.docx",
+"kind": "file",
+"id": "150SaJSsYzSzkvf_Bv_0E4OQ8RDvYcfna"
+},
+{
+"path": "First Semester / CHM 101 - Introductory chemistry 1 / Chemical Equilibrium / Lectures / CHEMICAL EQUILIBRIA (1).pptx",
+"kind": "file",
+"id": "17GxPyvnURz6iebxHscmaZ0KJ1Whai96q"
+},
+{
+"path": "First Semester / CHM 101 - Introductory chemistry 1 / Chemical Equilibrium / Lectures / EQUILIBRIA IN SOLUTION (7).pptx",
+"kind": "file",
+"id": "17_CqxmycV50m0cRmxcw_TsSjDTDeyNw4"
+},
+{
+"path": "First Semester / CHM 101 - Introductory chemistry 1 / Chemical Equilibrium / Lectures / EQUILIBRIUM CONSTANT (2).pptx",
+"kind": "file",
+"id": "17co1Auv7s0LXPqvISlE4z2bh_hCLmSEx"
+},
+{
+"path": "First Semester / CHM 101 - Introductory chemistry 1 / Chemical Equilibrium / Lectures / EQUILIBRIUM CONSTANT (3).pptx",
+"kind": "file",
+"id": "17dNv9Hy6lMcWUbAVwHS9MTXOOyX-6BpX"
+},
+{
+"path": "First Semester / CHM 101 - Introductory chemistry 1 / Chemical Equilibrium / Lectures / Equilibrium Constant in terms of Partial Pressure (4).pptx",
+"kind": "file",
+"id": "17fCyMzXL0a_lEU_fYK3eok3LUI3547YA"
+},
+{
+"path": "First Semester / CHM 101 - Introductory chemistry 1 / Chemical Equilibrium / Lectures / FACTORS AFFECTING EQUILIBRIUM POSITION (6).pptx",
+"kind": "file",
+"id": "17J5xSULXQ9XUVSI1gWPNNlmceM4l7LcI"
+},
+{
+"path": "First Semester / CHM 101 - Introductory chemistry 1 / Chemical Equilibrium / Lectures / HYDROLYSIS OF IONS (8).pptx",
+"kind": "file",
+"id": "17OfDH6MwfIaQ2CXjHKoCgyyEand8dJsg"
+},
+{
+"path": "First Semester / CHM 101 - Introductory chemistry 1 / Chemical Equilibrium / Lectures / PROBLEMS ON EQUILIBRIUM INVOLVING PARTIAL PRESSURES (5).pptx",
+"kind": "file",
+"id": "17ItmyhUYvmP2yK9RgqUYYQB8c2u7pVqb"
+},
+{
+"path": "First Semester / CHM 101 - Introductory chemistry 1 / Chemical Equilibrium / Outline / CHEMICAL EQUILIBRIA OUTLINES.pdf",
+"kind": "file",
+"id": "17C53rEowNtmDPZ6LK2KOd1P-cxjllJ_1"
+},
+{
+"path": "First Semester / CHM 101 - Introductory chemistry 1 / Chemical Equilibrium / Questions / PRACTICE QUESTIONS.pptx",
+"kind": "file",
+"id": "17F8JDFp-ZDAiMJ9LkrQyDuMGc6Mxt5C9"
+},
+{
+"path": "First Semester / CHM 101 - Introductory chemistry 1 / Chemical Kinetics (Reactions) / Assignments / Questions",
+"kind": "folder",
+"id": "1A50o6efBeQsEfa5qmZr9fcw_o8aWWq_l"
+},
+{
+"path": "First Semester / CHM 101 - Introductory chemistry 1 / Chemical Kinetics (Reactions) / Assignments / Solutions",
+"kind": "folder",
+"id": "1A66C6yT-olBviq5Ge8Y67Y8JhsVJJVIS"
+},
+{
+"path": "First Semester / CHM 101 - Introductory chemistry 1 / Chemical Kinetics (Reactions) / Lectures / Module 1",
+"kind": "folder",
+"id": "1A8vF0H9GB4VshVhI2eZCVMuHPIQoIqvR"
+},
+{
+"path": "First Semester / CHM 101 - Introductory chemistry 1 / Chemical Kinetics (Reactions) / Lectures / Module 2",
+"kind": "folder",
+"id": "1AAowgV1UdpkHw6tkXSu424h_RLO9hz_y"
+},
+{
+"path": "First Semester / CHM 101 - Introductory chemistry 1 / Chemical Kinetics (Reactions) / Lectures / Module 3",
+"kind": "folder",
+"id": "1ABgPqPF7jOx7kXX-8TfStxL__mycJCFr"
+},
+{
+"path": "First Semester / CHM 101 - Introductory chemistry 1 / Electrochemistry / Assignments / Questions",
+"kind": "folder",
+"id": "191oKe1LT9UBrfjN8IQUbzenEa0dNjnan"
+},
+{
+"path": "First Semester / CHM 101 - Introductory chemistry 1 / Electrochemistry / Assignments / Solutions",
+"kind": "folder",
+"id": "19BX7ovhwzmtxFscP9V4N1ie89QEj4Sfa"
+},
+{
+"path": "First Semester / CHM 101 - Introductory chemistry 1 / Electrochemistry / Lectures / Module 1",
+"kind": "folder",
+"id": "18SihUZI_OW7xCL7sFiOpwn7pV2FFfhvh"
+},
+{
+"path": "First Semester / CHM 101 - Introductory chemistry 1 / Electrochemistry / Lectures / Module 2",
+"kind": "folder",
+"id": "18YxT3_WflO7C1bd7SBnwmknl5c3kF7HN"
+},
+{
+"path": "First Semester / CHM 101 - Introductory chemistry 1 / Electrochemistry / Lectures / Module 3",
+"kind": "folder",
+"id": "18bMKY4nju0ntZSpp6lRjupotWp3u5gRq"
+},
+{
+"path": "First Semester / CHM 101 - Introductory chemistry 1 / Thermochemistry / Lectures / Thermochemistry 1 (intermolecular forces).pptx",
+"kind": "file",
+"id": "18KMZZ2D8qnLPUhT6NRYySQJuhdYV63SR"
+},
+{
+"path": "First Semester / CHM 101 - Introductory chemistry 1 / Thermochemistry / Lectures / Thermochemistry 2 -Entropy and Enthalpy (2).pptx",
+"kind": "file",
+"id": "18LUGiOVRIMI8250JTb474s_YouBZMyvb"
+},
+{
+"path": "First Semester / CHM 101 - Introductory chemistry 1 / Thermochemistry / Lectures / Thermochemistry 3 (Enthalpy of reaction 2 and Hess's Law.pptx",
+"kind": "file",
+"id": "18HoX6KHpQauPQujnDddRp2n3YMDZEPTg"
+},
+{
+"path": "First Semester / CHM 101 - Introductory chemistry 1 / Thermochemistry / Lectures / Thermochemistry 4 (Born-Haber Cycle and Bond Energy).pptx",
+"kind": "file",
+"id": "18GZ-OhHoRpmWn6qR658rhvDYroecVvJY"
+},
+{
+"path": "First Semester / CHM 101 - Introductory chemistry 1 / Thermochemistry / Lectures / Thermochemistry 5 (Entropy and Free Energy).pdf",
+"kind": "file",
+"id": "188rcbO6ebuJfzqySyWcduKegzFeDxx8A"
+},
+{
+"path": "First Semester / CHM 101 - Introductory chemistry 1 / Thermochemistry / Lectures / Thermochemistry 5 -example.pptx",
+"kind": "file",
+"id": "189E_2Pxyqy-vcY9v184RH5wkO_At926b"
+},
+{
+"path": "First Semester / CHM 101 - Introductory chemistry 1 / Thermochemistry / Outline / Outline for Thermochemistry.docx",
+"kind": "file",
+"id": "184l-CzXZsIb6keD6El5XrZIjNuV59-Cq"
+},
+{
+"path": "First Semester / MTH 105 / Differential Calculus / Differentiation 1 / Diff A.wmv",
+"kind": "file",
+"id": "1MfKvNrM26Zjwg8eWU8Wjv75EX1_3XvXu"
+},
+{
+"path": "First Semester / MTH 105 / Differential Calculus / Differentiation 1 / Diff B.wmv",
+"kind": "file",
+"id": "1Mh-hE77_tSJyLosYwyDfWt9mmJyKFhR1"
+},
+{
+"path": "First Semester / MTH 105 / Differential Calculus / Differentiation 1 / Diff C.wmv",
+"kind": "file",
+"id": "1MiwJQN3BkRf88GGcQS34nM3thMz30c5C"
+},
+{
+"path": "First Semester / MTH 105 / Differential Calculus / Differentiation 1 / Diff D.wmv",
+"kind": "file",
+"id": "1MlODU2mdqCxGSyg3i8TanW3s0OxyeU7Y"
+},
+{
+"path": "First Semester / MTH 105 / Differential Calculus / Differentiation 1 / Diff E.wmv",
+"kind": "file",
+"id": "1MwNECHQd8MmHySH-7oVRYDPBt_mERGEI"
+},
+{
+"path": "First Semester / MTH 105 / Differential Calculus / Differentiation 1 / Diff F.wmv",
+"kind": "file",
+"id": "1N7E5WdN8_5aRbs33yAAINwTy3bNAC5IU"
+},
+{
+"path": "First Semester / MTH 105 / Differential Calculus / Differentiation 1 / Diff G.wmv",
+"kind": "file",
+"id": "1NDOAFaNTvoHTdqJvaQyaABV4NUKSniQ8"
+},
+{
+"path": "First Semester / MTH 105 / Differential Calculus / Differentiation 1 / Diff H.wmv",
+"kind": "file",
+"id": "1NFI63Msgd-buPB10nxn1_qOhL60wXqKh"
+},
+{
+"path": "First Semester / MTH 105 / Differential Calculus / Differentiation 1 / Diff I.wmv",
+"kind": "file",
+"id": "1NGfFt-ykI2rh6JGtzwhraaBz0WExy6Ak"
+},
+{
+"path": "First Semester / MTH 105 / Differential Calculus / Differentiation 1 / Diff J.wmv",
+"kind": "file",
+"id": "1NIiPizOQLvdXVgKITZPM6sjnp4O5DBWW"
+},
+{
+"path": "First Semester / MTH 105 / Differential Calculus / Differentiation 1 / Diff K.wmv",
+"kind": "file",
+"id": "1NO0uNtTDg6xfloo3GFeuCmvs-9QnuVwa"
+},
+{
+"path": "First Semester / MTH 105 / Differential Calculus / Differentiation 1 / Diff L.wmv",
+"kind": "file",
+"id": "1NK_mqqdvEJ2L0NGWDy7Guf2tHSAZDLOw"
+},
+{
+"path": "First Semester / MTH 105 / Differential Calculus / Differentiation 1 / Diff M.wmv",
+"kind": "file",
+"id": "1NPDuOjMItCiiaMIKH5Iat3ggAJFqu21w"
+},
+{
+"path": "First Semester / MTH 105 / Differential Calculus / Differentiation 2 / Diff I.wmv",
+"kind": "file",
+"id": "1NQbzl4NkvHv962OscLpC3zzyS4Lvwn7d"
+},
+{
+"path": "First Semester / MTH 105 / Differential Calculus / Differentiation 2 / Diff II.wmv",
+"kind": "file",
+"id": "1NToDlMsQJNRFathuhKETXoksZMnTdCg_"
+},
+{
+"path": "First Semester / MTH 105 / Differential Calculus / Differentiation 2 / Diff III.wmv",
+"kind": "file",
+"id": "1NU0TpGFnOnSYk3yzra0KgBjft81fwkmT"
+},
+{
+"path": "First Semester / MTH 105 / Differential Calculus / Differentiation 2 / Diff IV.wmv",
+"kind": "file",
+"id": "1NUnu4DgwiKmnNF2PavQaKOBw-Ottqd0H"
+},
+{
+"path": "First Semester / MTH 105 / Differential Calculus / Differentiation 2 / Diff IX.wmv",
+"kind": "file",
+"id": "1NW8gsIS4jODTIJLYobPteY2D-cdB5q1w"
+},
+{
+"path": "First Semester / MTH 105 / Differential Calculus / Differentiation 2 / Diff V.wmv",
+"kind": "file",
+"id": "1NefZRKHqjTid0uaT38SuE-WA1nfbBICH"
+},
+{
+"path": "First Semester / MTH 105 / Differential Calculus / Differentiation 2 / Diff VI.wmv",
+"kind": "file",
+"id": "1NehQNl4oOw-8lNs95A2BE7VmvWbwyHQa"
+},
+{
+"path": "First Semester / MTH 105 / Differential Calculus / Differentiation 2 / Diff VII.wmv",
+"kind": "file",
+"id": "1Nkn8wdkULKMrMaW9NuEd60oowWqLUhBp"
+},
+{
+"path": "First Semester / MTH 105 / Differential Calculus / Differentiation 2 / Diff VIII.wmv",
+"kind": "file",
+"id": "1Nq1tEIXG7Vrk8RNkjQ06scRWdCsmGSKD"
+},
+{
+"path": "First Semester / MTH 105 / Differential Calculus / Differentiation 2 / Diff X.wmv",
+"kind": "file",
+"id": "1NqrsB0TNY1YZeckJr2elBbTA9kKJafvF"
+},
+{
+"path": "First Semester / MTH 105 / Differential Calculus / Differentiation 2 / Diff XI.wmv",
+"kind": "file",
+"id": "1NrrM1Ww_Hb68HH7meV_Tggbmu7zb4l5p"
+},
+{
+"path": "First Semester / MTH 105 / Differential Calculus / Differentiation 2 / Diff XII.wmv",
+"kind": "file",
+"id": "1NuLM92d8prodi893AVPQbHTBvgICJyP8"
+},
+{
+"path": "First Semester / MTH 105 / Differential Calculus / Differentiation 2 / Diff XIII.wmv",
+"kind": "file",
+"id": "1Ny-CtT3C7h9tVjHBEJPA90u4Yg3x31YQ"
+},
+{
+"path": "First Semester / MTH 105 / Differential Calculus / Differentiation 2 / Diff XIV.wmv",
+"kind": "file",
+"id": "1NzFmFZD0gNCBV0REh3PpASOcNvgLUooo"
+},
+{
+"path": "First Semester / MTH 105 / Differential Calculus / Differentiation 2 / Diff XV.wmv",
+"kind": "file",
+"id": "1O7xqClKP1opI5QD8rGKbpHf71WgsPPDY"
+},
+{
+"path": "First Semester / MTH 105 / Differential Calculus / Differentiation 2 / Diff XVI.wmv",
+"kind": "file",
+"id": "1O85EF858s4UV4pjw_pY-Ds0O0akPBIg9"
+},
+{
+"path": "First Semester / MTH 105 / Set Theory / Set Theory 1 / Elementary Set Theory Lecture 1.pdf",
+"kind": "file",
+"id": "1JRN0Cd6RJba9OLiuuFe6u3Tsem0uY5vT"
+},
+{
+"path": "First Semester / MTH 105 / Set Theory / Set Theory 1 / Elementary Set Theory Lecture 2.pdf",
+"kind": "file",
+"id": "1J_qdVvX-6F28L1Dh1aIUxy-v31gmWaP-"
+},
+{
+"path": "First Semester / MTH 105 / Set Theory / Set Theory 2 / Cartesian Product.pdf",
+"kind": "file",
+"id": "1JemK-GLI6W-IQx0UldRN8Uljc0Pu2wYM"
+},
+{
+"path": "First Semester / MTH 105 / Set Theory / Set Theory 2 / Set Theory.pdf",
+"kind": "file",
+"id": "1JkPxEimB7ckodshTax9zgfZVxcUMlB33"
+},
+{
+"path": "First Semester / MTH 105 / Set Theory / Set Theory 2 / Venn Diagrams.pdf",
+"kind": "file",
+"id": "1JoGwqAkI1q4XDfz4vjptOqrEfInVn6JJ"
+},
+{
+"path": "First Semester / PHY 105 - Physics for biological science 1 / Fluid Statics and Dynamics / Lecture 1 (Fluid Statics) / PHY 105- 2 FLUIDS I- Lecture 1A.pptx",
+"kind": "file",
+"id": "1EFZblBmd3iuur2Tm_8bseJ_N28-T402z"
+},
+{
+"path": "First Semester / PHY 105 - Physics for biological science 1 / Fluid Statics and Dynamics / Lecture 1 (Fluid Statics) / PHY 105- 2 FLUIDS I- Lecture 1B.pptx",
+"kind": "file",
+"id": "1EIIhh6H4n7LLt8M-uklhHpZFjIBjyI13"
+},
+{
+"path": "First Semester / PHY 105 - Physics for biological science 1 / Fluid Statics and Dynamics / Lecture 2 (Fluid Dynamics) / PHY 105- 3 FLUIDS II-2A.pptx",
+"kind": "file",
+"id": "1EIvXNRBk_N7u-aMJyVfTTk0456TFB5ef"
+},
+{
+"path": "First Semester / PHY 105 - Physics for biological science 1 / Fluid Statics and Dynamics / Lecture 2 (Fluid Dynamics) / PHY 105- 3 FLUIDS II-2B.pptx",
+"kind": "file",
+"id": "1ERT23IBi5CnQZr5YLbX-VOiNkYWA4IAX"
+},
+{
+"path": "First Semester / PHY 105 - Physics for biological science 1 / Gravitational force / Lecture 1 / PHY 105- 1 GRAVITATION- Lecture 1A.pptx",
+"kind": "file",
+"id": "1DqTPagEBlpha48xLcj7rbVkznCKgpACw"
+},
+{
+"path": "First Semester / PHY 105 - Physics for biological science 1 / Gravitational force / Lecture 1 / PHY 105- 1 GRAVITATION- Lecture 1B.pptx",
+"kind": "file",
+"id": "1DrB1mjyRpAlHQwT6ENdbvEa7F8U52Jx7"
+},
+{
+"path": "First Semester / PHY 105 - Physics for biological science 1 / Gravitational force / Lecture 2 / PHY 105- 1 Gravitation- Lecture 2A.pptx",
+"kind": "file",
+"id": "1Du32qMcHS2ESYLoOjaqNRaJYZSiyfGhy"
+},
+{
+"path": "First Semester / PHY 105 - Physics for biological science 1 / Gravitational force / Lecture 2 / PHY 105- 1 Gravitation- Lecture 2B.pptx",
+"kind": "file",
+"id": "1EA0L5WrixfizNXeD2D9bQs1UjPmlQN2v"
+},
+{
+"path": "First Semester / PHY 105 - Physics for biological science 1 / Thermodynamics / 1st Lecture / Thermodynamics 1.pptx",
+"kind": "file",
+"id": "1G-st9wVUJAQtnDZzrqhSJIcNhOSMk2XT"
+},
+{
+"path": "First Semester / PHY 105 - Physics for biological science 1 / Thermodynamics / 1st Lecture / Thermodynamics 2.pptx",
+"kind": "file",
+"id": "1G3-N9WHZYQTzsIxxRCcZ9esYtkP27nio"
+},
+{
+"path": "First Semester / PHY 105 - Physics for biological science 1 / Thermodynamics / 1st Lecture / Thermodynamics 3.pptx",
+"kind": "file",
+"id": "1G3RVbxkReDxs53MmD4SD1woe2BwVUp89"
+},
+{
+"path": "First Semester / PHY 105 - Physics for biological science 1 / Thermodynamics / 2nd Lecture / PHY 105_Thermodynamics_2nd lecture_1.pptx",
+"kind": "file",
+"id": "1G5_t-RR0mdhnm8d6JTZE13YBV_Hn3V6z"
+},
+{
+"path": "First Semester / PHY 105 - Physics for biological science 1 / Thermodynamics / 2nd Lecture / PHY 105_Thermodynamics_2nd lecture_2.pptx",
+"kind": "file",
+"id": "1G66U6eFzjaiFv_-Eck8jz4g9TzWSE9VH"
+},
+{
+"path": "First Semester / PHY 105 - Physics for biological science 1 / Thermodynamics / 2nd Lecture / PHY 105_Thermodynamics_2nd lecture_3.pptx",
+"kind": "file",
+"id": "1G7H5s31tGA2_CQ6GY1hMsIuxyNfgoTN4"
+},
+{
+"path": "First Semester / PHY 105 - Physics for biological science 1 / Thermodynamics / 2nd Lecture / PHY 105_Thermodynamics_2nd lecture_4.pptx",
+"kind": "file",
+"id": "1G7eYNnpCXDngOBb_h4GUKFDCoQdLqkZ3"
+},
+{
+"path": "First Semester / PHY 105 - Physics for biological science 1 / Thermodynamics / 3rd Lecture / PHY 105_Thermodynamics_3rd lecture_1.pptx",
+"kind": "file",
+"id": "1G7f7BgeYOdqVF2YbnQuc7BGNBhgp6J8b"
+},
+{
+"path": "First Semester / PHY 105 - Physics for biological science 1 / Thermodynamics / 3rd Lecture / PHY 105_Thermodynamics_3rd lecture_2.pptx",
+"kind": "file",
+"id": "1G8iIQL1M1cNf_2tJkA5RWXxD5FtXJYAa"
+},
+{
+"path": "First Semester / PHY 105 - Physics for biological science 1 / Thermodynamics / 3rd Lecture / PHY 105_Thermodynamics_3rd lecture_3.pptx",
+"kind": "file",
+"id": "1GCx2QFoQT6SuVtvMDnuqE8X0o7yh-G1m"
+},
+{
+"path": "First Semester / PHY 105 - Physics for biological science 1 / Thermodynamics / 4th Lecture / PHY 105_Thermodynamics_4th lecture_1.pptx",
+"kind": "file",
+"id": "1GFj7Cx-CjYsSoV0geOriRTaibhI3PWEP"
+},
+{
+"path": "First Semester / PHY 105 - Physics for biological science 1 / Thermodynamics / 4th Lecture / PHY 105_Thermodynamics_4th lecture_2.pptx",
+"kind": "file",
+"id": "1GGefiHNYa6hDhCX-WQiI8XwRDZ4x6WOf"
+},
+{
+"path": "First Semester / PHY 105 - Physics for biological science 1 / Thermodynamics / 4th Lecture / PHY 105_Thermodynamics_4th lecture_3.pptx",
+"kind": "file",
+"id": "1GIZQxaQLCtjkQrNuT4jcbzsyiaCVEqup"
+},
+{
+"path": "Second Semester / BOT 102 / Lectures / 1. Evolution of Plants / PLANT FORMS AND EVOLUTION (1).pdf",
+"kind": "file",
+"id": "1JRqzheOtoS-BcTVB2xntSPytK4wX55Se"
+},
+{
+"path": "Second Semester / BOT 102 / Lectures / 2. Gymnosperms / Evolution and significance of seed habits in spermatophyta.pdf",
+"kind": "file",
+"id": "1JSxCdXpcrRJPhxKe-3wk1wzB34MZEVph"
+},
+{
+"path": "Second Semester / BOT 102 / Lectures / 3. Angiosperms Morphology / Fruit Morphology (5).pptx",
+"kind": "file",
+"id": "1IcxMuV5lgM6aIXviUCV0nDV807AaJTUA"
+},
+{
+"path": "Second Semester / BOT 102 / Lectures / 3. Angiosperms Morphology / Inflorescence Morphology (4).pptx",
+"kind": "file",
+"id": "1IlK0klvLHtALWlJiv1pxrhaSYdfYdbXF"
+},
+{
+"path": "Second Semester / BOT 102 / Lectures / 3. Angiosperms Morphology / Leaf Morphology (3).pptx",
+"kind": "file",
+"id": "1J-pNEPK04C0MQCGQyOH3gGRi751hiLX8"
+},
+{
+"path": "Second Semester / BOT 102 / Lectures / 3. Angiosperms Morphology / Root Morphology (1).pptx",
+"kind": "file",
+"id": "1J0e5p9OQUzXANH9NixubSozxsGb3oStN"
+},
+{
+"path": "Second Semester / BOT 102 / Lectures / 3. Angiosperms Morphology / Stem Morphology (2).pptx",
+"kind": "file",
+"id": "1J393pUkhloeFBbvXEynEb2ULXf1WNeH1"
+},
+{
+"path": "Second Semester / BOT 102 / Lectures / 4. Cryptogams / Cryptogams.pdf",
+"kind": "file",
+"id": "1JFhvsdVCnDHPWRygqRIypMmg9vBAtC49"
+},
+{
+"path": "Second Semester / BOT 102 / Lectures / 5. Classification and Binomial nomenclature / Variety classification and evolution.docx",
+"kind": "file",
+"id": "1JKH2Wo1jTDi4ggk7pNBeHOZiwm3sKYYn"
+},
+{
+"path": "Second Semester / BOT 102 / Lectures / 6. Plant Anatomy / Plant Anatomy Lecture 1.pdf",
+"kind": "file",
+"id": "1JOEyXZ-ZYi3H_FrUDPBkI4T8ojd0-rSL"
+},
+{
+"path": "Second Semester / BOT 102 / Lectures / 6. Plant Anatomy / PLANT ANATOMY Lecture 2.pptx",
+"kind": "file",
+"id": "1JOnlUWL_LbMVBS4RdFpTIcq1dcBP5HGu"
+},
+{
+"path": "Second Semester / BOT 102 / Lectures / 6. Plant Anatomy / Plant Anatomy Lecture 3.pdf",
+"kind": "file",
+"id": "1JP83c3OCBsLMW11Grm0FIQBevMDleJtW"
+},
+{
+"path": "Second Semester / BOT 102 / Lectures / 7. Ethnobotany / Ethnobotany (1).docx",
+"kind": "file",
+"id": "1JT-GZs2o9ybenLJsd22YIXu26keIUexb"
+},
+{
+"path": "Second Semester / BOT 102 / Lectures / 7. Ethnobotany / INTRODUCTORY TOPICS ON ETHNOBOTANY AND BIODIVERSITY (2).docx",
+"kind": "file",
+"id": "1JZFO8Tn3o8F8r8QQliQFXmSD4G7i6faV"
+},
+{
+"path": "Second Semester / CHM 102 / Inorganic Chemistry / Chemical Bonding / MOD 1- CHEMICAL BONDING.pptx",
+"kind": "file",
+"id": "1LkiJtPRWggRsfcR9vzgwc2MnXeU6BD0b"
+},
+{
+"path": "Second Semester / CHM 102 / Inorganic Chemistry / Chemical Bonding / MOD 2 CHEMICAL BONDING.pptx",
+"kind": "file",
+"id": "1LtUv7mWW1yZfIwK0KWV3Q1K_OJ84rDW5"
+},
+{
+"path": "Second Semester / CHM 102 / Inorganic Chemistry / Chemical Bonding / MOD 3- CHEMICAL BONDING.pptx",
+"kind": "file",
+"id": "1Lx_1wZnha5LrkQc4TFfYYGbwJIjRegSQ"
+},
+{
+"path": "Second Semester / CHM 102 / Inorganic Chemistry / Chemical Bonding / MOD 4- EXCEPTIONS TO OCTET RULE, RESONANCE.pptx",
+"kind": "file",
+"id": "1Lz-IWkMtNuLAjLZpZH8TsALrqNxOZQ6v"
+},
+{
+"path": "Second Semester / CHM 102 / Inorganic Chemistry / Chemical Bonding / MOD 5A- VALENCE BOND THEORY, VSEPR THEORY.pptx",
+"kind": "file",
+"id": "1M-s1_sURQY7qQoN6gClElz4gmD9IAqRM"
+},
+{
+"path": "Second Semester / CHM 102 / Inorganic Chemistry / Chemical Bonding / MOD 5B- THE VALENCE BOND THEORY.pptx",
+"kind": "file",
+"id": "1M5z7EmtbPvk-dRqMNZDUBhtJ3nUJ2HjJ"
+},
+{
+"path": "Second Semester / CHM 102 / Inorganic Chemistry / Chemical Bonding / MOD 6- INTERMOLECULAR FORCES OF ATTRACTION.pptx",
+"kind": "file",
+"id": "1M64gcgH1gRBP05Hq--C69wmOi-DUOxI5"
+},
+{
+"path": "Second Semester / CHM 102 / Inorganic Chemistry / Chemical Bonding / MOD 7- HYDROGEN BONDING.pptx",
+"kind": "file",
+"id": "1ME1LEKNYoTcVWN1GGHhd8Ks37bI3SXy2"
+},
+{
+"path": "Second Semester / CHM 102 / Inorganic Chemistry / Chemical Bonding / MOD 8- HYBRIDIZATION.pptx",
+"kind": "file",
+"id": "1MK21sL-jXzgbVVIZ6NiOUBNV_51DGZ8g"
+},
+{
+"path": "Second Semester / CHM 102 / Inorganic Chemistry / Chemical Bonding / TUTORIAL QS ON CHEMICAL BONDING, GROUPS 1, 11, VIII, HYDROGEN.docx",
+"kind": "file",
+"id": "1NxBkP2eKbN6LXEW23dchhoYEXh7gLs83"
+},
+{
+"path": "Second Semester / CHM 102 / Inorganic Chemistry / Groups and Elements of the periodic table / Descriptive Chemistry of Group 16 elements.pptx",
+"kind": "file",
+"id": "1MPiU32jCNQl7IIV6vJ21qAhklupCD-8v"
+},
+{
+"path": "Second Semester / CHM 102 / Inorganic Chemistry / Groups and Elements of the periodic table / Descriptive Chemistry of Group 17 elements.pptx",
+"kind": "file",
+"id": "1MRlrNVftFVMzPCK0q_hK9YgqTJDtNXcC"
+},
+{
+"path": "Second Semester / CHM 102 / Inorganic Chemistry / Groups and Elements of the periodic table / Group Vᵃ metals.pdf",
+"kind": "file",
+"id": "1MSo0DpM_PmnxE0OeWiPAHaTJ5YKL81NS"
+},
+{
+"path": "Second Semester / CHM 102 / Inorganic Chemistry / Groups and Elements of the periodic table / MOD 10- THE ALKALI METALS.pptx",
+"kind": "file",
+"id": "1MiM9h6Apuf2dHWX0bSXjZePa6kAUaSmg"
+},
+{
+"path": "Second Semester / CHM 102 / Inorganic Chemistry / Groups and Elements of the periodic table / MOD 11- THE ALKALINE EARTH METALS.pptx",
+"kind": "file",
+"id": "1MzinW_PdRiy22qbRukoWJwsytx8IKZmg"
+},
+{
+"path": "Second Semester / CHM 102 / Inorganic Chemistry / Groups and Elements of the periodic table / MOD 12- CHEMISTRY OF HYDROGEN.pptx",
+"kind": "file",
+"id": "1N-7SujxhGw-vYwf7S2M2pJaexFXWZjmn"
+},
+{
+"path": "Second Semester / CHM 102 / Inorganic Chemistry / Groups and Elements of the periodic table / MOD 9- THE NOBLE GASES.pptx",
+"kind": "file",
+"id": "1N1x1ZyFIVBT5MBhr7Cbc2o05gk3NAGmB"
+},
+{
+"path": "Second Semester / CHM 102 / Inorganic Chemistry / Groups and Elements of the periodic table / Transition Metals.pptx",
+"kind": "file",
+"id": "1N2DaP70n10avdr8v6pFj9Y8tsfkn3rZD"
+},
+{
+"path": "Second Semester / CHM 102 / Inorganic Chemistry / Qualitative Analysis / MOD 1- QUALITATIVE ANALYSIS.pptx",
+"kind": "file",
+"id": "1Lgv2IZyXGps8IRWtcDx10qATzW2dREWT"
+},
+{
+"path": "Second Semester / PHY 106 / Electrostatics and Electric field / Electric Flux and Gauss' Law / ELECTRIC FLUX and GAUSS'S LAW.pdf",
+"kind": "file",
+"id": "1O-lJKkx1XHveXOarszoygwRZ7kyy0VN8"
+},
+{
+"path": "Second Semester / PHY 106 / Electrostatics and Electric field / Electric Flux and Gauss' Law / ELECTRIC FLUX and GAUSS'S LAW.pptx",
+"kind": "file",
+"id": "1O3P0HkV0-mZ7em20wosCRt1tKAe5zgfe"
+},
+{
+"path": "First Semester / BOT 101 - Introductory botany 1 / Lectures / PHYSIOLOGY (3) / PHYSIOLOGY LECTURE 1 / Movement of materials in and out of cells Lecture 1.pptx",
+"kind": "file",
+"id": "129iwZf9LoDGmbWhf2V_MGB4ZMk4QNAoY"
+},
+{
+"path": "First Semester / BOT 101 - Introductory botany 1 / Lectures / PHYSIOLOGY (3) / PHYSIOLOGY LECTURE 2 / BOT 101 Physiology - Lecture 2 - 4.pptx",
+"kind": "file",
+"id": "12NJ7tqS-BoSMw-BqsLl8Fp8g6TPL5K4G"
+},
+{
+"path": "First Semester / BOT 101 - Introductory botany 1 / Lectures / PHYSIOLOGY (3) / PHYSIOLOGY LECTURE 2 / BOT 101 Physiology-Lecture 2 - 1.pptx",
+"kind": "file",
+"id": "12Sxs4FC2KYi5RkgL4H4fdtlcsiuqDmBb"
+},
+{
+"path": "First Semester / BOT 101 - Introductory botany 1 / Lectures / PHYSIOLOGY (3) / PHYSIOLOGY LECTURE 2 / BOT 101 Physiology-Lecture 2 - 2.pptx",
+"kind": "file",
+"id": "12puQJsEEgIg1PTThGUis7e-a-OItuG1B"
+},
+{
+"path": "First Semester / BOT 101 - Introductory botany 1 / Lectures / PHYSIOLOGY (3) / PHYSIOLOGY LECTURE 2 / BOT 101 Physiology-Lecture 2 - 3.pptx",
+"kind": "file",
+"id": "12qGAUsQRD9YI7whAEbhbrwFL0lOs0_t_"
+},
+{
+"path": "First Semester / BOT 101 - Introductory botany 1 / Lectures / PHYSIOLOGY (3) / PHYSIOLOGY LECTURE 3 / BOT 101 Physiology-Lecture 3 - 1.pptx",
+"kind": "file",
+"id": "12t8akek2BuOCDAlYDzMMRQB_MY3PzyJ1"
+},
+{
+"path": "First Semester / BOT 101 - Introductory botany 1 / Lectures / PHYSIOLOGY (3) / PHYSIOLOGY LECTURE 3 / BOT 101 Physiology-Lecture 3 - 2.pptx",
+"kind": "file",
+"id": "12tSMBRwWKP3UyAVq3S1aEaJGGNGFRCf0"
+},
+{
+"path": "First Semester / BOT 101 - Introductory botany 1 / Lectures / PHYSIOLOGY (3) / PHYSIOLOGY LECTURE 3 / BOT 101 Physiology-Lecture 3 - 3.pptx",
+"kind": "file",
+"id": "12wIdNP0UemqLNtca-nQA2y4cNlOOIbEb"
+},
+{
+"path": "First Semester / BOT 101 - Introductory botany 1 / Lectures / PHYSIOLOGY (3) / PHYSIOLOGY LECTURE 4 / BOT 101 Physiology-Lecture 4 - 1.pptx",
+"kind": "file",
+"id": "1361ZR66heybNBMcEHO7JfDKa08MxmHsl"
+},
+{
+"path": "First Semester / BOT 101 - Introductory botany 1 / Lectures / PHYSIOLOGY (3) / PHYSIOLOGY LECTURE 4 / BOT 101 Physiology-Lecture 4 - 2.pptx",
+"kind": "file",
+"id": "138ZZHQEQorFnl7R7A_tjQ28mPP2J8Rsh"
+},
+{
+"path": "First Semester / BOT 101 - Introductory botany 1 / Lectures / PHYSIOLOGY (3) / PHYSIOLOGY LECTURE 4 / BOT 101 Physiology-Lecture 4 - 3.pptx",
+"kind": "file",
+"id": "13I7Qf6KpqDG2kj7Ml4vxhKkJxseVltgG"
+},
+{
+"path": "First Semester / BOT 101 - Introductory botany 1 / Lectures / PHYSIOLOGY (3) / PHYSIOLOGY LECTURE 4 / BOT 101 Physiology-Lecture 4 - 4.pptx",
+"kind": "file",
+"id": "13KKG0dUjiw1IQwZCrl49ghHvw1ODLpgf"
+},
+{
+"path": "First Semester / CHM 101 - Introductory chemistry 1 / Chemical Kinetics (Reactions) / Assignments / Questions / ASSIGNMENT 1.pdf",
+"kind": "file",
+"id": "1ADjr4KhBsDtM72ZCcZyGlmemxxgm0RPQ"
+},
+{
+"path": "First Semester / CHM 101 - Introductory chemistry 1 / Chemical Kinetics (Reactions) / Assignments / Questions / ASSIGNMENT 2.pdf",
+"kind": "file",
+"id": "1ADqBvAHGJEzt9Z8EuFhzhOL2IA7gmsx5"
+},
+{
+"path": "First Semester / CHM 101 - Introductory chemistry 1 / Chemical Kinetics (Reactions) / Assignments / Solutions / SOLUTION TO ASSIGNMENT 1 KINETICS.pdf",
+"kind": "file",
+"id": "1AGwQsqeTc3KbOFLm6M7De3cKBpdE8XUY"
+},
+{
+"path": "First Semester / CHM 101 - Introductory chemistry 1 / Chemical Kinetics (Reactions) / Assignments / Solutions / SOLUTION TO ASSIGNMENT 2 KINETICS.pdf",
+"kind": "file",
+"id": "1AH9SkhtddrvOgiWh0m0obJpls1qQkOxc"
+},
+{
+"path": "First Semester / CHM 101 - Introductory chemistry 1 / Chemical Kinetics (Reactions) / Lectures / Module 1 / CHM 101 CHEMICAL KINETICS Powerpoin Modules 1 fff.pdf",
+"kind": "file",
+"id": "1AHIa4bvWbPMNI61BHW4c2btbqagm-Bho"
+},
+{
+"path": "First Semester / CHM 101 - Introductory chemistry 1 / Chemical Kinetics (Reactions) / Lectures / Module 1 / REACTION KINETICS Module 1 lecture Note.pdf",
+"kind": "file",
+"id": "1ALMsoTsDixZeVPYVMLNA94nvWDb7MNfO"
+},
+{
+"path": "First Semester / CHM 101 - Introductory chemistry 1 / Chemical Kinetics (Reactions) / Lectures / Module 2 / CHM 101 CHEMICAL KINETICS Powerpoint Modules 2.pdf",
+"kind": "file",
+"id": "1ASuwzCXuCTxj2M8LFjhh6B7XIRTYomAu"
+},
+{
+"path": "First Semester / CHM 101 - Introductory chemistry 1 / Chemical Kinetics (Reactions) / Lectures / Module 2 / REACTION KINETICS Module 2 Lecture note.pdf",
+"kind": "file",
+"id": "1AXa3UQ7wkIq_vDSWpsH1eBbSb2Hky-Dd"
+},
+{
+"path": "First Semester / CHM 101 - Introductory chemistry 1 / Chemical Kinetics (Reactions) / Lectures / Module 3 / CHEMICAL KINETICS Module 3 Lecture note.pdf",
+"kind": "file",
+"id": "1AbdElm3KHMxAreoMXgETcKQy306P2ku8"
+},
+{
+"path": "First Semester / CHM 101 - Introductory chemistry 1 / Chemical Kinetics (Reactions) / Lectures / Module 3 / CHM 101 CHEMICAL KINETICS Powerpoint Modules 3 F.pdf",
+"kind": "file",
+"id": "1Accu018PPUuPOZu1wj8Cw2jJna-YR3rX"
+},
+{
+"path": "First Semester / CHM 101 - Introductory chemistry 1 / Electrochemistry / Assignments / Questions / ASSIGNMENT 1 Electrochemistry module 1.pdf",
+"kind": "file",
+"id": "19ELArT8ESmiR80wJRvM04HL1FdIWkJb4"
+},
+{
+"path": "First Semester / CHM 101 - Introductory chemistry 1 / Electrochemistry / Assignments / Questions / ASSIGNMENT 2 Electrochemistry module  2.pdf",
+"kind": "file",
+"id": "19NA1X34aVM9AOzI0oHwxMHZl0iSChXH-"
+},
+{
+"path": "First Semester / CHM 101 - Introductory chemistry 1 / Electrochemistry / Assignments / Questions / ASSIGNMENT 3 Electrochemistry module  3.pdf",
+"kind": "file",
+"id": "19bF-9sK_iykJWnug-UcmgY6_IRnfD0DX"
+},
+{
+"path": "First Semester / CHM 101 - Introductory chemistry 1 / Electrochemistry / Assignments / Solutions / SOLUTIONS TO ASSIGNMENT 2 ON ELECTROCHEMISTRY.pdf",
+"kind": "file",
+"id": "19dwBhsQkfL6Usu-hLmk7btV68ul04GxR"
+},
+{
+"path": "First Semester / CHM 101 - Introductory chemistry 1 / Electrochemistry / Assignments / Solutions / SOLUTIONS TO ASSIGNMENT 3 ON ELECTROCHEMISTRY.pdf",
+"kind": "file",
+"id": "19iLY-14NnjLfVuOVvxl0pd1A6tIjUQWn"
+},
+{
+"path": "First Semester / CHM 101 - Introductory chemistry 1 / Electrochemistry / Assignments / Solutions / SOLUTIONS TO ASSINGMENT 1 ON ELECTROCHEMISTRY.pdf",
+"kind": "file",
+"id": "19sl_ag726UboU1nUJPgB16J-F7Kb3MEY"
+},
+{
+"path": "First Semester / CHM 101 - Introductory chemistry 1 / Electrochemistry / Lectures / Module 1 / CHM 101 ELECTROCHEMISTRY Module 1 Powerpoint-3.pdf",
+"kind": "file",
+"id": "18el1PjpJ2zxpGj_cVOUKuCjV2kgP6AWM"
+},
+{
+"path": "First Semester / CHM 101 - Introductory chemistry 1 / Electrochemistry / Lectures / Module 1 / ELECTROCHEMISTRY Module 1 Lecture Note.pdf",
+"kind": "file",
+"id": "18j0e5RrfZV-zU-K0z27JSodwVJsVa5UK"
+},
+{
+"path": "First Semester / CHM 101 - Introductory chemistry 1 / Electrochemistry / Lectures / Module 2 / CHM 101 ELECTROCHEMISTRY Module 2 Powerpoint.pdf",
+"kind": "file",
+"id": "18mvo3VAZUBS-kO2-fmEDzX92JhrAXkUP"
+},
+{
+"path": "First Semester / CHM 101 - Introductory chemistry 1 / Electrochemistry / Lectures / Module 2 / ELECTROCHEMISTRY Module 2  Lecture Note.pdf",
+"kind": "file",
+"id": "18nHLibv7WUlFnIgpJyV9EuxcPRXeZul6"
+},
+{
+"path": "First Semester / CHM 101 - Introductory chemistry 1 / Electrochemistry / Lectures / Module 3 / CHM 101 ELECTROCHEMISTRY Module 3 Powerpoint.pdf",
+"kind": "file",
+"id": "18qjWU8BGmSCcKgcXBvbKr3N5qyTCec3n"
+},
+{
+"path": "First Semester / CHM 101 - Introductory chemistry 1 / Electrochemistry / Lectures / Module 3 / ELECTROCHEMISTRY Module 3  Lecture Note.pdf",
+"kind": "file",
+"id": "18sHCiNY4EzWqZlA0JyhsTZfegOAL346w"
+}
+]
